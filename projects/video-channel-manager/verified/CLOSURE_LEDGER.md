@@ -464,3 +464,8 @@ Exact #1406 HEAD `3189f6b2c7f1b38befd8597699eb125ab88ca806` is now fully green:
 - Total exact-head hosted workflows: 8/8 PASS.
 - The crash-after-fake-provider subprocess test, transport classification tests, and conflicting Retry-After reconciliation test are included in this full exact-head matrix.
 - PR #1406 remains Draft/open. CI success does not create generic retry execution authority; `plan_recorded_retry()` remains pure, `REVIEW_DUE` is not a send permission, and no retry writer is wired. No merge or real Telegram action.
+
+
+### Archived retry-evidence branch triage — 24 Dec
+
+Found historical branch `agent/vcm-retry-evidence`, head `ea7e05c391c29e48d429c4a763ee09729a5ede73`, last updated 12 Dec. Compared with current MAIN `acf85313`, it is diverged: 16 commits ahead and 541 behind. It contains an experimental `GenericLedgerEntry.retry_history` tuple and tests for persisting generic retry budgets/evidence, but the current MAIN intentionally has no such field or writer; current MAIN keeps the generic planner pure and blocks non-pristine pending entries. The old branch also mixes unrelated Charnock/Telegraph presentation changes and old workflow edits. It is not safe to merge or cherry-pick wholesale. Useful retry-history ideas remain archived; any recovery requires a separate schema migration and authority review, not an implicit replay executor. No branch or PR was modified.
