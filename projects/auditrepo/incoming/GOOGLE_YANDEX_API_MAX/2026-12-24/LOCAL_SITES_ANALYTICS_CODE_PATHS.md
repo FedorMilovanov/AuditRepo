@@ -144,3 +144,10 @@ This is source-level confirmation of bounded retry and redacted diagnostics, not
 - GEO scheduler dependency: Daily 09:00 +03:00 and GEO 10:00 +03:00 both use `StartWhenAvailable=True`; after delayed availability they started simultaneously and GEO observed Daily unhealthy 33 seconds before Daily finished. Scheduled GEO wrote `DAILY_NOT_HEALTHY` and made no API requests.
 - Recovery: after `daily_run.py --check` returned `scheduled_ok=true`, one manual `geo_refresh.py --run` completed with `REFRESH_PASS`, requested `gsc` and `ga4`, no failure, exit 0 in 25.92s. Follow-up `geo_refresh.py --check` returned `HEALTH_PASS` with common end 2026-12-20.
 - Existing `test_geo_refresh.py` baseline is 17/17 PASS. The attempted surgical source edit to add bounded waiting did not complete through Desktop Commander; file remained unchanged on last read. No scheduler configuration or source was changed. Backups `geo_refresh.py.bak-20261224` and `test_geo_refresh.py.bak-20261224` exist locally.
+
+
+## 10. Effective Google OAuth metadata and refresh proof
+
+- Read only the non-secret metadata fields `scopes` and `expiry` from the local `google-token.json`; no token/client/refresh-token values were read. Persisted declared scopes are exactly `webmasters.readonly`, `analytics.readonly`, `youtube.readonly`, `yt-analytics.readonly`. Persisted access-token expiry is `2026-12-09T14:49:30.211185Z`.
+- `auth_health.ensure_ready()` requires a refresh token and refreshes expired credentials in memory, but it does not persist the refreshed credentials back to the token file. The 2026-12-24 accepted Daily and GEO API runs therefore prove the existing refresh path still succeeded despite the persisted access-token expiry being in the past; the exact refresh-token value and current validity metadata were not read.
+- Consequence: each new process will likely repeat one OAuth refresh while the on-disk expiry remains stale. This is not a current outage; consider an atomic, permission-preserving token-file update only if a future focused change adds tests and protects credential-file permissions. No token file was modified.
