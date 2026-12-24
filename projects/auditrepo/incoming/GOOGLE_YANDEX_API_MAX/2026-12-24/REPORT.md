@@ -260,3 +260,11 @@ The existing reader uses GET-only user/host/search-query endpoints. The generic 
 - AuditRepo Validate run `51591486232`: SUCCESS.
 - PR #807 remains Draft/open/mergeable/unmerged. Eight research-only files; no Product repository changes or credential modifications.
 - The unresolved old Desktop Commander `write_file` call `e20d7aa4-4480-49ab-a57f-220f4c380b9d` still reports `executing` despite no active local sessions. Do not retry or create another write operation until its actual effect is established. Earlier platform-property inventory call `b9503f43-76ac-4147-94ce-5d351623226f` returned NOT_FOUND/result-retention expiry; it did not provide a result and is not safe to repeat automatically. The workstation's active-session list was empty at the latest check.
+
+
+## Yandex OAuth app model — correction from current official documentation
+The earlier wording that Webmaster and Metrica necessarily need separate OAuth applications is superseded. Yandex OAuth API-access apps have no limit on the number of service API scope groups; one API-access app can in principle serve both readers if it has the required scopes and account permissions. Thus the existing shared `Yandex_APP_METRIC` token may be intentional, not inherently a misconfiguration. We have not inspected its registered app type/scopes or token metadata, so this remains unconfirmed.
+
+For the Metrica report reader, `metrika:read` is sufficient; `metrika:write` is not needed. Current Metrica FAQ says tokens auto-renew every year and become invalid after one year of non-use. Webmaster's dedicated guide states six months for its documented flow; general Yandex OAuth says lifetime depends on selected rights and adding rights can reduce it. Do not infer the effective lifetime of the existing mixed-scope token from one API's quickstart. Preserve the existing token/app; inspect only redacted metadata and granted scopes, with no rotation, duplication, relocation or scope change.
+
+Official docs: https://yandex.com/dev/id/doc/en/register-client ; https://yandex.com/dev/metrika/en/intro/authorization ; https://yandex.com/dev/metrika/en/faq ; https://yandex.com/dev/id/doc/en/concepts/ya-oauth-intro ; https://yandex.com/dev/webmaster/doc/en/tasks/how-to-get-oauth .
