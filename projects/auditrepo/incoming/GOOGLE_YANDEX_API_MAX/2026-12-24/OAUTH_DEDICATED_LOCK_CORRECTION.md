@@ -31,7 +31,7 @@ Regression command:
 Result: 25/25 PASS:
 
 - Auth-health classification: 6 tests.
-- OAuth lifecycle: 9 tests, including competing refreshers in separate OS processes.
+- OAuth lifecycle: 8 tests, including competing refreshers in separate OS processes.
 - Atomic token store: 5 tests, including 12 independent writer processes and wait on `auth.lock`.
 - Output redaction: 6 tests.
 
