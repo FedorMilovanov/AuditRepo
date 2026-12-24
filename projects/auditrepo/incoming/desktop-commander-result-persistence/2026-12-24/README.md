@@ -2,7 +2,7 @@
 
 | project | source_repo | agent | date | audited_anchor |
 |---|---|---|---|---|
-| Desktop Commander result persistence | wonderwhy-er/DesktopCommanderMCP | GPT-6.2 / Reliability Max | 2026-12-24 | PR #1176 head e93f852341686781decf87857b48b506cec12b6d |
+| Desktop Commander result persistence | wonderwhy-er/DesktopCommanderMCP | GPT-6.2 / Reliability Max | 2026-12-24 | PR #1176 head 178002243c56c276ee33453742f9055dc001a13c |
 
 ## Identity
 
@@ -10,9 +10,11 @@ This intake records the investigation, implementation proposal, and validation s
 
 ## Source commit
 
-Candidate source commit: `e93f852341686781decf87857b48b506cec12b6d`.
+Candidate source commit: `178002243c56c276ee33453742f9055dc001a13c`.
 
-Audited anchor: upstream PR #1176 head `e93f852341686781decf87857b48b506cec12b6d`.
+Latest implementation head includes the HTTP 413 deterministic fallback, log/telemetry privacy hardening, and assertions that both text-only fallback payloads omit the original result.
+
+Audited anchor: upstream PR #1176 head `178002243c56c276ee33453742f9055dc001a13c`.
 
 Upstream PR: https://github.com/wonderwhy-er/DesktopCommanderMCP/pull/1176
 
