@@ -136,3 +136,10 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - GitHub compare reports 62 commits ahead / 27 behind. The PR diff contains exactly eight GLOBAL API MAX intake files (985 additions, zero deletions); no unrelated Product files are included.
 - The 27 commits on main since original base remain confined to GB R27/R29/R30 intake/verified evidence; none overlap these eight files. No branch merge/update was performed while other agents are active.
 - PR #807 remains open Draft, mergeable, and unmerged. Latest commit's CI is being rechecked after the final platform-property transport note.
+
+
+## Follow-up integrity check — 2026-12-24 14:33 MSK
+- Milovi / Vlad device listing returned DESKTOP-O3FDOA4 Online, agent 0.3.5. A bounded PowerShell Get-FileHash command completed successfully.
+- `geo_refresh.py` and its pre-edit backup have identical SHA-256 `625CAEABEF70155695626C946EE640A44C4AF344A0C7BDA8308118B7EE7CF227`.
+- `test_geo_refresh.py` and its pre-edit backup have identical SHA-256 `E5F3C12E1E453B6C09CCFA1AA1EAF5F4451335D1B0E996F60D358A2FE229B3B4`.
+- This confirms byte-for-byte equality at the time of the check, stronger than prior timestamp/size evidence. The earlier remote call record is no longer retrievable; no original edit was retried. No scheduler or source changes were made in this check.
