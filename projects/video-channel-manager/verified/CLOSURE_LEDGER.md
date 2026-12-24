@@ -483,7 +483,7 @@ Re-read MAIN `acf85313` implementation in `telegram_multichannel_state.py` and `
 This boundary is fail-closed and should remain until an explicitly authorized, separately reviewed retry writer/schema migration exists. No code change made.
 
 
-Public readback follow-up: a read-only Windows GET to `https://t.me/s/lordchrist/1670` returned HTTP 200 and the page contained exact `data-post="lordchrist/1670"`, a canonical link to `https://t.me/lordchrist/1670`, and timestamp `2026-12-24T07:22:28+00:00`, matching the provider receipt and durable outcome. The response's Russian body rendered as question marks in the PowerShell console encoding, so exact body-text equality against the dispatch payload is not claimed. Public identity/time readback is confirmed; presentation-text comparison remains open.
+Public readback follow-up: a read-only Windows GET to `https://t.me/s/lordchrist/1670` returned HTTP 200 and the page contained exact `data-post="lordchrist/1670"`, a canonical link to `https://t.me/lordchrist/1670`, and the published timestamp `2026-12-24T07:22:28+00:00`, matching the provider receipt and durable outcome. A second raw-UTF-8 parse confirmed the target post body contains the exact opening sentence `Когда Христос воплотился, воплотилась Любовь.` and author `Томас Мэнтон`; the full body/hashtag set was not compared byte-for-byte. Public identity, opening text, author and timestamp readback are confirmed; full presentation-text equality remains open.
 
 
 ### AuditRepo #797 coverage regression closed — 24 Dec
