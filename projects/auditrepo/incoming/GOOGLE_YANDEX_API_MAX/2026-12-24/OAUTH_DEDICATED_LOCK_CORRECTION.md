@@ -45,7 +45,21 @@ Additional checks:
 
 ## End-to-end fixture status
 
-A synthetic Daily → Combined → child fixture with an expired credential initially failed at the Google child stage after the token refresh had persisted. A direct child run and a subsequent Daily run with the already-refreshed synthetic token succeeded. This does not constitute a clean end-to-end proof from expired token through Daily completion. The fixture's first-child failure must be diagnosed and the clean expired-token end-to-end run repeated before claiming full E2E PASS.
+The first dedicated-lock Daily fixture attempt failed because the synthetic fake credential refreshed its backing JSON but did not update its own in-memory `refresh_token` attribute; the test's post-refresh assertion then failed. This was a fixture defect, not an OAuth lock failure.
+
+After correcting the fake credential, reran from a fresh expired synthetic token through the real staged Daily → Combined → collector orchestration:
+
+- Daily process exit code: 0.
+- Synthetic credential version: 0 → 1; refresh persisted.
+- Exactly one backup file created.
+- Google, YouTube, and Yandex collector stages all completed.
+- Combined schema-2 report published with issue_count 0.
+- Anomaly report created and referenced by Daily state.
+- Parent Daily/Collector locks and dedicated auth lock coexisted without deadlock.
+
+A separate follow-up `daily_run.py --check` invocation did not return a retrievable Desktop Commander result because of a remote transport failure; do not count that check as verified in this fixture.
+
+This is a clean synthetic expired-token → Daily completion test for the corrected design. It does not call real Google/Yandex endpoints or validate a real OAuth refresh token.
 
 ## Safety
 
