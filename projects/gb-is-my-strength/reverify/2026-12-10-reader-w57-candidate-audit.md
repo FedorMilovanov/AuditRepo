@@ -103,3 +103,16 @@ All local build/browser results in this report remain bound to exact b9. The onl
 ## Evidence index and limitations
 
 Evidence directory: [`evidence/2026-12-10-reader-w57-b9/`](evidence/2026-12-10-reader-w57-b9/). `evidence-manifest.json` records SHA-256 and byte size for each saved report, harness copy, screenshot, and refreshed status snapshot. `product-live-status-refresh.json` is the newest exact-head/lease/check readback; earlier `product-pr-*-rollup.json` files are historical. Chromium frames were reviewed from the exact local b9 build; they are not the user’s missing reference screenshots, not physical-device captures, not local Firefox/WebKit, and not a public/live release. Hosted Reader Controls passes on 8c, but the full-site menu check remains failed and no exact-8c local rebuild is claimed.
+
+
+## 2026-12-24 follow-up — exact-head hosted CI retry and current ownership
+
+This dated addendum supersedes only the earlier statement that the full-site menu contract remains failed. The earlier failure was real on attempt 1; it was subsequently rerun on the **same Product head** without changing Product source or PR metadata.
+
+- Product `#2583` remains at exact head `8c68656e4efcbb16e6cd952d4260f930e7a84f3d`, open and Draft, stacked on `#2525`.
+- The full-site menu job's first attempt failed after 310 seconds. The same job was rerun (attempt 2) and passed after 750 seconds; the follow-up visual-geometry and desktop-filter steps also passed. The owner-authored PR comment at 2026-12-23T16:33:51Z records the rerun and its limits. The cause of the first attempt is **not established**; do not call it a diagnosed Product defect or prove it was flaky beyond the observed same-head retry.
+- Fresh exact-head GitHub check-run read: **23 total, 21 success, 2 skipped, 0 failures**. This supersedes the earlier 20/2/1 snapshot. Product `main` is now `1a9b1ecc492639e521ecacff04434e5443861110`.
+- Fresh PR metadata: `#2583` is still open/Draft and stacked on #2525; its head is not merged into Product main. #2525 remains open/Draft and its generation-4 Writer Lease is still active with `retirement: null`.
+- No explicit owner visual acceptance was found in the inspected #2583 discussion. The higher-priority owner reference captures `#19071` / `#19062` were not available in the evidence workspace. The 28×44 px mobile speed target therefore remains an unresolved owner/design decision against the archived 44 px reference.
+
+**Updated disposition:** the earlier full-site menu CI failure is no longer an active red check on the current exact head. The Product candidate still remains **HOLD for visual/owner acceptance and the stacked integration chain**, not because the full-site menu check is currently failing. Existing local build/browser evidence remains pinned to b9; no exact-8c local rebuild, physical-device review, public/live capture, Product merge, or release acceptance is claimed.
