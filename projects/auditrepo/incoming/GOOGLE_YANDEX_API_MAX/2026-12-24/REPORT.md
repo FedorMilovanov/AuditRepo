@@ -129,3 +129,10 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 
 ## Search Console platform-property discovery attempt
 - A single read-only `sites.list` call was attempted through the existing `webmasters.readonly` OAuth client, filtering output to `sc-creator-profile:` entries only. Desktop Commander returned `Timeout - no response from device`; the accompanying process-list call also failed to store its result. No site list or platform-property data was returned, no provider write was attempted, and the same call was not retried. Revisit only when the workstation transport is responsive.
+
+
+## Final PR and branch comparison checkpoint
+- Current main: `7b6cf6accf781efd8790ed825a12139ab4c0c396`; current research branch at comparison: `4ba6c661306aebd8c34dca6c7f4c4c2d7135b34c`.
+- GitHub compare reports 62 commits ahead / 27 behind. The PR diff contains exactly eight GLOBAL API MAX intake files (985 additions, zero deletions); no unrelated Product files are included.
+- The 27 commits on main since original base remain confined to GB R27/R29/R30 intake/verified evidence; none overlap these eight files. No branch merge/update was performed while other agents are active.
+- PR #807 remains open Draft, mergeable, and unmerged. Latest commit's CI is being rechecked after the final platform-property transport note.
