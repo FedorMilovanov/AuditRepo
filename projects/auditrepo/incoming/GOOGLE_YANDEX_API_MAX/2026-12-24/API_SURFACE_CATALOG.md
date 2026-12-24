@@ -239,3 +239,8 @@ This section records connector account metadata only. Connectors are intermediar
 - VCM's quota runbook records the approved 110,000 shared units/day grant for Cloud project 1067074369047 through 2027-05-23, but separately tracks the `search.list` and `videos.insert` daily buckets (approved Console snapshot: 100 each) and `video batch get stats` bucket. The 110,000 shared-unit grant does not replace these method-specific buckets.
 - `ProjectQuotaGuard` uses one SQLite journal keyed by Cloud project number across channel aliases; it accounts each attempt and fails closed on confirmed project quota exhaustion. The tests cover the separate method-cost buckets, concurrency, reset at Pacific midnight and no cross-project confusion. This is a local estimate/guard, not Google's live remaining quota.
 - Do not interpret the VCM grant as an available allowance for Sites Analytics or any other Google Cloud project.
+
+
+### OAuth scope boundary confirmed for the local Sites Analytics token
+
+The four persisted scopes are all read-only and cover only Search Console, GA4 Analytics, YouTube Data and YouTube Analytics. This token is not authorized for Google Ads, Merchant Center, Business Profile, Drive, Sheets, Docs, Slides, Maps or Indexing APIs. Do not reuse it for those APIs; each requires its own applicable OAuth grant/consent or service identity. VCM's separate writer uses its own YouTube OAuth token with `youtube.force-ssl`; it is not the Sites Analytics token.
