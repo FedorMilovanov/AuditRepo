@@ -524,3 +524,8 @@ AuditRepo #797 at matrix head `db13ad617b9b369714f6dff010dceaca83cbfa4b`: Valida
 ### Historical golden-quote research branch triage — 24 Dec
 
 Found branch `agent/lordchrist-golden-quote-research`, head `7f911d2f2995e8742aa86b8d33d03e48bc9d04ed`, last updated 17 Dec; compared with MAIN `acf85313`, it is 27 commits ahead / 404 behind. It contains research-only W21/W23/W25/W26/W27 artifacts, not runtime activation. W27 successor intake has 9 candidate quotes, all `admitted=false`, `provider_writes_authorized=false`, `formal_rights_clearance=false`, and `editorial_verdict=REVIEW_REQUIRED`. W25 staging calendar is `STAGED_INERT_NOT_SCHEDULED`, current admitted count 0, eight proposed slots, zero dispatch-authorized. W26 records four historical-original PD bases but zero formal rights clearances. README explicitly says this is not a release/queue/approval and must not mutate protected state or schedule. Do not merge this stale research branch or treat its staging calendar as dispatch permission; preserve as research input only.
+
+
+### #1406 exact-head Windows local certification — 24 Dec 08:29 UTC
+
+On isolated Windows worktree `C:\Users\Fedor\AppData\Local\Temp\vcm-youtube-state-phase5-20261224`, fetched and detached at exact #1406 HEAD `3189f6b2c7f1b38befd8597699eb125ab88ca806`. Local Python 3.12.16 Ruff check PASS, Ruff format --check PASS, and focused pytest across retry evidence, V6 publisher, multichannel CLI and transport tests completed **186 passed in 56.48s, exit 0**. Final read-only `git status --short --branch` confirms detached HEAD at the exact SHA and a clean worktree. This supplements the 8/8 hosted exact-head CI matrix; no local changes were made.
