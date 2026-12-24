@@ -182,3 +182,26 @@ This section records connector account metadata only. Connectors are intermediar
 - Quotas documented: 30 requests/sec per source IP, 3 parallel requests per user, 5,000 requests/user/day, 200 Reports API requests per user per rolling 5 minutes, and separate Logs API limits (10 requests/sec). Daily quota resets at 00:00 GMT. Avoid bursty reports; existing client retry is bounded but does not implement a dedicated user-level rate scheduler.
 - Existing local reader's accepted daily run confirms the configured Reports API path; Supermetrics YAM is NOT_AUTHENTICATED and Windsor Yandex Metrica has zero connected accounts.
 - Sources: https://yandex.com/dev/metrika/en/intro/authorization ; https://yandex.com/dev/metrika/en/intro/quotas .
+
+
+## Additional Yandex surfaces: Disk, Cloud, Business and Maps
+
+### Yandex Disk REST API
+
+- Official REST API exists for user-authorized file listing, metadata, upload/download and sharing workflows; OAuth access token is required. WebDAV is a separate interface.
+- No repository-owned Disk API client, OAuth scope, scheduled task or connected Yandex Disk connector was found in the 19-repository path/manifest scan. Research's Drive work is Google connector-based, not Yandex Disk.
+- Applicability: only if a project explicitly needs user-controlled Yandex storage; not a replacement for existing Drive connector or local canonical archives.
+- Source: https://yandex.com/dev/disk/rest/ .
+
+### Yandex Cloud API
+
+- Official services use IAM tokens in `Authorization: Bearer`; service accounts can obtain tokens via IAM API. API keys are scoped to service-account permissions and may have explicit expiry. Default API-key scopes are broad across multiple Cloud products unless explicitly constrained; least-privilege scope and expiry are recommended.
+- No repository-owned Yandex Cloud SDK/client, service account, IAM token path or Cloud automation was confirmed in the scan. The existing Sites Analytics Yandex token is Yandex OAuth for Webmaster/Metrica, not Yandex Cloud IAM.
+- Sources: https://yandex.cloud/en/docs/compute/api-ref/authentication ; https://yandex.cloud/en/docs/iam/concepts/authorization/api-key ; https://yandex.cloud/en/docs/iam/concepts/users/service-accounts .
+
+### Yandex Business and Yandex Maps
+
+- Yandex Business is the business profile management service. A general standalone public Business REST API was not confirmed in this review. Yandex Direct has a `businesses.get` method for profiles associated with the authenticated Direct user/ad account; that is not a general Business management API.
+- Yandex Maps offers separate commercial APIs: JavaScript maps, geocoder, organization search, static maps, tiles, distance matrix/routes and SDKs. Commercial usage is license/prepayment based, and products are quota/billing-separated. Organization Search has per-day request tiers and prohibits storing/modifying returned data under the basic license. Free Maps API use is restricted to publicly accessible projects; storage/reuse of API data is prohibited without the appropriate paid license, and required Yandex attribution/"Open in Maps" UI must remain visible.
+- GB's project-owned SVG atlas is not a Maps API client. Cake's Yandex Maps business listing link is not API usage. No Yandex Maps key/SDK/client or Business API client was confirmed.
+- Sources: https://yandex.com/dev/direct/doc/en/businesses/get ; https://yandex.com/dev/commercial/doc/en/concepts/geosearch ; https://yandex.com/maps-api/tariffs ; https://yandex.com/dev/commercial/doc/en/ .
