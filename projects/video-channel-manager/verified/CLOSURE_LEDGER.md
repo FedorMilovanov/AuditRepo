@@ -279,3 +279,17 @@ Product MAIN re-confirmed at `acf85313674413addc714d0d9d3b5bfeedfd529d`. PR meta
 3. Build a new detached #1404 + #1405 combined worktree and run current compatibility tests; preserve all existing dirty worktrees.
 4. Poll exact-head GitHub Actions; inspect failure logs/steps, correct only demonstrated failures, and record new SHAs.
 5. Update this ledger and the verification narrative with actual test exit codes and final CI conclusions. Phase 5 remains open.
+
+
+### Follow-up — exact-head Windows and combined compatibility results; formatting-only correction
+
+A subsequent Windows review fetched #1405 head `f0c48d5eb755bbd37c35356bd1f2d478a5b478c4` into the isolated worktree and confirmed the remote/local SHA match. It found only one Ruff-format issue in `tests/test_youtube_write_lock.py:118`.
+
+The same review produced new positive evidence on exact `f0c48d5e`:
+- Windows 11 / Python 3.11.9 focused YouTube suite: **257 passed, exit 0**.
+- Windows 11 / Python 3.12.16 focused YouTube suite: **257 passed, exit 0**.
+- Combined #1404 + #1405 targeted suite: **91 passed, exit 0** on Python 3.11.9 and 3.12.16; zero merge conflicts.
+- Combined compileall and Ruff lint: PASS.
+- Ruff format: failed only at the duplicate-key test expression.
+
+I applied the formatting-only correction and published #1405 commit `32400a36529e391a57cb3e922e9289fcb65f8e88`. This is the latest exact PR HEAD. The 257/91 test results and lint/compile results belong to the previous `f0c48d5e` SHA, not the formatting-only `32400a36` SHA. Exact-head Ruff format/CI and post-format test rerun remain required. No workflow runs were attached to `32400a36` at last read; the prior four workflows remain queued/pending on `f0c48d5e` and do not certify the new head.
