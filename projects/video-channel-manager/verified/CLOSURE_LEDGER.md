@@ -410,3 +410,24 @@ On current #1406 HEAD `3189f6b2c7f1b38befd8597699eb125ab88ca806`, fresh core run
 - Auxiliary exact-head gitleaks, feed contract, emoji harvest, provider-inert, Svodka rollout, slot alert, and gap-read checks have completed successfully; Pillow was queued at last poll.
 
 No full core CI PASS is claimed until Windows 7, Python 3.11 and Python 3.13 finish. The prior 1179530 run's single failing fixture assertion is superseded by the corrected 3189f6b2 head.
+
+
+### PR #1407 — host-bound diagnostic lease review and exact-head CI — 24 Dec
+
+Re-read current PR #1407 source and tests at exact head `ac4d89175aa1b7b1271daabf49bc13d6b515bb4d` (base MAIN `acf85313`). Scope is limited to `telegram_dispatch_claim.py` and `tests/test_telegram_dispatch_claim.py` (84 and 86 changed lines respectively).
+
+Implementation review:
+- New lease schema v2 binds hostname, PID, exact envelope digest, timestamp and nonce.
+- PID probing occurs only after claim content matches the exact envelope, lease schema and digest validate, and lease hostname matches the local host.
+- Legacy v1 leases have no host identity and remain unresolved.
+- Remote-host, malformed, mismatched and orphan leases remain diagnostic-only.
+- Every returned verdict retains `resend_permitted=false`; no replay or provider action is added.
+
+Regression tests explicitly cover mismatched envelope digest, remote-host PID, legacy v1 no-host, tampered claim content, live/dead same-host holder, exact committed witness and symlink/path redirection.
+
+Exact-head hosted CI:
+- Core CI run `51472976516`: Early lint, Windows PowerShell 5.1/7, Linux PowerShell 7, Python 3.11/3.12/3.13 — 7/7 PASS.
+- Each Python version: 8,222 passed, 5 skipped, 27 subtests; 91% coverage.
+- Secret scanning, Pillow, feed contract, provider-inert, slot alert, emoji harvest and Svodka rollout workflows — 7/7 PASS.
+- Total exact-head workflows: 8/8 PASS.
+- PR remains Draft/open. No merge, provider send, replay permission or production change.
