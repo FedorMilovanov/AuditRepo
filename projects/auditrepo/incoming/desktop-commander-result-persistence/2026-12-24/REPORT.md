@@ -39,6 +39,10 @@ Full coverage:
 - Superseded runs #51624916477, #51625416669, #51627273354, #51628292111, #51633243846 and #51633374037 were cancelled after candidate changes.
 - Latest head `178002243c56c276ee33453742f9055dc001a13c`: run #51633522664 queued/running on Ubuntu and Windows.
 
+## What the public repository documents about retention
+
+The upstream README states that terminal `mcp_remote_calls` rows are eligible for deletion shortly after completion (after one minute), with a one-hour creation-time backstop. This documents retention/cleanup, not a recovery contract: it does not establish how an `executing` row is transitioned after an ambiguous write, whether late completion writes are rejected, or the effective hosted RLS/terminal-state compare-and-set rules. Those remain maintainer/backend questions.
+
 ## Safety boundary and open gates
 
 This is client-side safety containment, not transport repair or result recovery. An ambiguous row is left unresolved for backend timeout/reconciliation. Hosted terminal-state, RLS and timeout behavior remain unconfirmed.
