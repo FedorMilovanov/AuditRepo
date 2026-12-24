@@ -135,3 +135,12 @@ This is source-level confirmation of bounded retry and redacted diagnostics, not
 2. Confirm with the owner whether Sites Analytics is intentionally dependent on the Yandex token stored in MP3Bot's local `.env`, and confirm the registered OAuth app's scopes.
 3. Compare code's declared scopes and error handling with the provider's current official documentation.
 4. Only after owner approval and a low-load window, use the existing report health checks or one bounded read-only request. Do not create a replacement collector.
+
+
+## 9. GEO read-only API refresh — source and live result
+
+- `research_gsc_ai_w04.py`: official Search Console `searchAnalytics/query` with `scope=generativeAi`, final state, four properties (Cake, School, Poet, GB), 20 validated response combinations across previous/current windows and total/page/country/device dimensions.
+- `research_ai_referrals_w03.py`: official GA4 Data API `properties/{id}:runReport`, Cake and Poet properties, previous/current windows, totals plus sessionSource/sessionMedium/landingPage detail; validates timezone, sampling/thresholding/data-loss and detail-to-total reconciliation.
+- GEO scheduler dependency: Daily 09:00 +03:00 and GEO 10:00 +03:00 both use `StartWhenAvailable=True`; after delayed availability they started simultaneously and GEO observed Daily unhealthy 33 seconds before Daily finished. Scheduled GEO wrote `DAILY_NOT_HEALTHY` and made no API requests.
+- Recovery: after `daily_run.py --check` returned `scheduled_ok=true`, one manual `geo_refresh.py --run` completed with `REFRESH_PASS`, requested `gsc` and `ga4`, no failure, exit 0 in 25.92s. Follow-up `geo_refresh.py --check` returned `HEALTH_PASS` with common end 2026-12-20.
+- Existing `test_geo_refresh.py` baseline is 17/17 PASS. The attempted surgical source edit to add bounded waiting did not complete through Desktop Commander; file remained unchanged on last read. No scheduler configuration or source was changed. Backups `geo_refresh.py.bak-20261224` and `test_geo_refresh.py.bak-20261224` exist locally.
