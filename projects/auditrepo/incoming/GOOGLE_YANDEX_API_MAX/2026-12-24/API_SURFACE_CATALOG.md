@@ -244,3 +244,36 @@ This section records connector account metadata only. Connectors are intermediar
 ### OAuth scope boundary confirmed for the local Sites Analytics token
 
 The four persisted scopes are all read-only and cover only Search Console, GA4 Analytics, YouTube Data and YouTube Analytics. This token is not authorized for Google Ads, Merchant Center, Business Profile, Drive, Sheets, Docs, Slides, Maps or Indexing APIs. Do not reuse it for those APIs; each requires its own applicable OAuth grant/consent or service identity. VCM's separate writer uses its own YouTube OAuth token with `youtube.force-ssl`; it is not the Sites Analytics token.
+
+
+## Google Workspace REST API quotas and connector billing model
+
+### Drive API
+
+- REST quota is resource-unit based: 1,000,000 units/minute/project and 325,000 units/minute/user/project. A 1 TiB/day/project egress cap is documented but not yet enforced. Upload limits: 750 GB/user/day across My Drive/shared drives; maximum single file 5 TB. There is no fixed daily REST request-count cap while per-minute quotas are respected. Method cost varies by operation; read methods are typically 5 quota units. Rate errors may be 403 or 429 and require exponential backoff.
+- Since 2026-05-01, Workspace API quotas have changed; Google Workspace Standard Tier is no-charge, while Scaled Tier adds billing thresholds. Standard Tier limits take effect for all projects by 2027-04-01; until then existing higher quotas may continue but cannot be increased after 2026-11-24 without Scaled Tier or an eligible internal-use exception.
+- Google Drive MCP server is a separate API surface: Standard Tier daily cap 5,000 requests/project/product; Scaled Tier MCP billing begins from the first successful HTTP 2xx call on 2027-04-01 (no daily no-charge allowance). Do not assume ChatGPT's connected Drive connector has the same project/tier without confirming its backing Cloud project.
+- Source: https://developers.google.com/workspace/drive/api/guides/quotas ; https://developers.google.com/workspace/guides/quota-pricing .
+
+### Sheets API
+
+- Standard REST quotas: 300 read requests/minute/project and 60/user/project; 300 write requests/minute/project and 60/user/project. No daily request cap if minute quotas are respected. Recommended payload <=2 MB; requests processing longer than 180 seconds time out. API use is free; on 429 use truncated exponential backoff.
+- Sheets MCP server has its own Standard Tier 5,000 requests/day/project/product; this is separate from REST request limits and any ChatGPT connector quota.
+- Source: https://developers.google.com/workspace/sheets/api/limits ; https://developers.google.com/workspace/guides/quota-overview .
+
+### Docs API
+
+- Standard REST quotas: 3,000 read requests/minute/project and 300/user/project; 600 write requests/minute/project and 60/user/project. Rate limit responses are generally 429; use truncated exponential backoff.
+- Docs MCP server is separately limited to 5,000 requests/day/project/product on Standard Tier.
+- Source: https://developers.google.com/workspace/docs/api/limits ; https://developers.google.com/workspace/guides/quota-pricing .
+
+### Slides API
+
+- Standard REST quotas: 3,000 read requests/minute/project and 600/user/project; 300 expensive thumbnail reads/minute/project and 60/user/project; 600 write requests/minute/project and 60/user/project. API REST use is free within quota.
+- Slides MCP server is separately limited to 5,000 requests/day/project/product on Standard Tier.
+- Source: https://developers.google.com/workspace/slides/api/limits ; https://developers.google.com/workspace/guides/quota-pricing .
+
+### Integration classification
+
+- The user's connected Google Drive/Sheets/Docs/Slides tools are connector integrations; no repository-owned direct REST/OAuth client for these APIs was confirmed in Research or the 19-repository path/manifest scan. Research's Drive audit/ledger workflows use connector operations and offline snapshots.
+- The Workspace REST quotas above are official provider defaults, not measured account usage. MCP daily caps/billing apply only if the underlying project uses Google's Workspace MCP servers; do not assume the connected ChatGPT app's backing project/tier.
