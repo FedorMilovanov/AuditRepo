@@ -163,3 +163,35 @@ Append compact verification/repair wave outcomes here.
 - PR #1404 compatibility: a no-commit local merge with #1405 HEAD 1fc5baa3 had no conflicts and passed 89 focused tests plus Ruff/format/compileall. This must be repeated with current 8e05065a before the compatibility criterion is closed.
 - Disposition: remaining; no merge, force-push, Product MAIN change, provider call, publication, protected-state write, schedule or secret change. Canonical Windows checkout remains untouched.
 - Detailed historical evidence: https://github.com/FedorMilovanov/AuditRepo/pull/797#issuecomment-8013709792
+
+## 2026-12-24 — End-to-end delivery guarantee / risk map (bounded fake-provider evidence)
+This is a map of tested guarantees and remaining limits, not a declaration that all production lanes are certified.
+
+### YouTube
+- Tested path: write lock -> stable state/journal -> upload plan -> provider session -> reconciliation.
+- Verified on previous candidate 1fc5baa3: process-crash/lock recovery, atomic complete lock metadata, PID reuse fail-closed, temp cleanup, strict JSON duplicate-key rejection, abandoned journal temp cleanup, prior journal preservation and ambiguous upload-session may_exist blocks replay.
+- Risk/limit: cross-host coordination is not established by a local OS lock; only claim coordination on a shared filesystem with tested atomic-create/link and lock semantics. Current owner-updated 8e05065a needs clean exact-head rerun and CI completion.
+
+### VK
+- Tested path: upload lifecycle reservation, journal migration, publishing/media authority/public boundary, wall-wave/editorial-correction/P1 megawave fake-provider flows.
+- Verified: lifecycle stages preserve reservation and remote object identity; unknown/ambiguous upload or publish effects go to reconciliation/attention rather than blindly creating another upload; wall-baseline and media authority gates remain enforced in tested fake-provider paths.
+- Risk/limit: this is controlled adapter/CLI coverage only. No live VK provider response, upload or wall publication was requested or performed. Do not infer every manual wave script or production account is certified by these tests.
+
+### Instagram
+- Tested path: resumable upload diagnostics, local resumable workflow + CLI, production CLI contract.
+- Verified: resumable session/container identity and upload state are persisted; restart/reconciliation uses the existing operation identity rather than inventing a fresh container after an ambiguous effect; fake-provider tests exercise error/unknown states and no-repeat boundaries.
+- Risk/limit: the final media_publish side effect remains non-idempotent/ambiguous unless provider readback proves outcome. No live Meta request, container creation, binary upload or publish was made. Host route/provider-specific rupload availability is outside this offline test.
+
+### Wave Engine
+- Tested path: CLI/contract, apply and reconciliation fault boundaries, evidence/identity faults.
+- Verified: durable operation evidence and exact object identity are checked before classifying a result; interrupted apply/reconcile paths preserve uncertainty and require evidence rather than blind replay.
+- Risk/limit: adapter-specific reconciliation capability remains decisive; a generic Wave Engine success cannot be generalized to an adapter whose provider effect cannot be read back. No live apply was executed.
+
+### Scheduler and manual operations
+- Tested path: single-scheduled-writer contract, scheduled transport slot guard, slot schedule, cron contract, Windows scheduler contract, VK manual-wave/editorial CLI, Instagram CLI and Wave Engine CLI.
+- Verified: tested paths enforce single-writer / no-slot-bypass rules and preserve explicit manual/CLI boundaries. Fake providers and temporary state only.
+- Risk/limit: this does not prove every Task Scheduler registration, GitHub workflow trigger, external scheduler or manual operator is enabled/healthy at runtime. A read-only Windows Task Scheduler enumeration attempt did not return a retained result, so no current active-task inventory is claimed.
+
+### Aggregate bounded evidence
+- Three isolated Windows 11 / Python 3.11.9 runs on the prior Product MAIN-based worktree: **257 passed, 1 skipped** across Instagram, VK, Wave Engine, scheduler and manual-wave test files.
+- No live provider requests, posts, uploads, media_publish, schedule changes, production mutation or secret changes. These tests are evidence for the named code paths only; all untested lanes remain open.
