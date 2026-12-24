@@ -38,7 +38,7 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 
 ### Live workstation verification boundary
 - The scheduled task metadata previously read showed LastTaskResult 0 at 2026-12-24 10:22:08 and next scheduled run 2026-12-25 09:00. This confirms Windows Task Scheduler's task exit code only, not provider-by-provider API success.
-- A follow-up read-only `daily_run.py --check`, `geo_refresh.py --check`, and report-reader check was started, but the Desktop Commander call remained pending. A separate read of `last-run.json` also remained pending. Do not retry those same call IDs or claim the health checks passed until results are recovered.
+- Initial combined read-only health-check and status-file calls were delayed by the Desktop Commander transport. They were subsequently recovered through separate bounded checks: `daily_run.py --check` returned `scheduled_ok=true`, all five project report readers returned PASS, and after GEO recovery `geo_refresh.py --check` returned `HEALTH_PASS`.
 - No collector, API probe, credential refresh, browser or bulk process scan was run in this wave.
 
 ### Next
@@ -56,10 +56,10 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Root cause: catch-up scheduling can dispatch both independent tasks together after the workstation becomes available. GEO performs a single health check and immediately records `DAILY_NOT_HEALTHY`; it does not wait/recheck. This is a scheduling race, not a Google/Yandex API failure.
 - Baseline local regression suite `python -m unittest test_geo_refresh -v`: 17 tests PASS in 0.047s.
 - Before considering a fix, backups were created beside the local private files: `geo_refresh.py.bak-20261224` and `test_geo_refresh.py.bak-20261224`. No credentials or report metrics were copied.
-- A bounded wait/recheck fix (max 60 seconds; 5-second poll; no API call until Daily health is accepted) is under investigation. It must preserve the existing 8-minute GEO task limit and be tested with deterministic unit tests before any scheduler or source change is accepted. No task trigger or provider credential has been changed.
+- A bounded wait/recheck fix (max 60 seconds; 5-second poll; no API call until Daily health is accepted) was investigated but not applied. The surgical Desktop Commander edit call remains stuck; last verified source/test timestamps and sizes match the backups, confirming no source change. No task trigger or provider credential has been changed.
 
 ## Current private-workstation verification
-- `daily_run.py --check` / `geo_refresh.py --check` combined shell call timed out at the remote-device layer; do not infer a PASS from that call. The local `last-run.json` evidence independently confirms the Daily status fields above.
+- The combined shell command timed out at the remote-device layer, but separate checks later completed: `daily_run.py --check` PASS and, after recovery, `geo_refresh.py --check` HEALTH_PASS. The local `last-run.json` and `geo-refresh-status.json` receipts support those results.
 - `geo-refresh-status.json` independently confirms GEO did not run provider children on the race day.
 
 
@@ -72,13 +72,13 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Baptist remains a separate browser-side Gemini candidate with owner handoff issue #14.
 
 ## Read-only GEO recovery attempt
-- After confirming `daily_run.py --check` returned `scheduled_ok=true`, one manual `geo_refresh.py --run` was started to recover the missed due refresh. The remote Desktop Commander call has not yet returned a process result; do not retry it or claim refresh success. Its status receipt and process outcome must be recovered before another run.
+- After confirming `daily_run.py --check` returned `scheduled_ok=true`, the first manual `geo_refresh.py --run` invocation timed out and left the prior status unchanged. A second controlled invocation completed successfully; see the GEO recovery evidence below. No repeated run was launched after the successful receipt.
 
 
 ## Additional local consumer checks
 - Ran the existing read-only project report checks against the current accepted report: `cake PASS current data present`, `school PASS current data present`, `poet PASS current data present`, `gb PASS current data present`, `youtube PASS current data present`.
 - Ran `daily_run.py --check`: output reported `scheduled_ok=true`, fresh schema-2 report, expected end `2026-12-20`.
-- Ran `geo_refresh.py --check`: `LAST_RUN_NOT_ACCEPTED`, last status `DAILY_NOT_HEALTHY`; this reflects the failed GEO receipt, not a provider API error.
+- Before recovery, `geo_refresh.py --check` returned `LAST_RUN_NOT_ACCEPTED` for the scheduled race receipt. After recovery, it returned `HEALTH_PASS` with `last_status=REFRESH_PASS`.
 
 
 ## Connected intermediary inventory — metadata only
@@ -107,7 +107,7 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 
 ## AuditRepo branch synchronization checkpoint
 - Current main: `7b6cf6accf781efd8790ed825a12139ab4c0c396`.
-- Research branch: `d246d78b6758281f7029a50a11ae84cf775582e2` at the time of comparison; compare reports 44 commits ahead / 27 behind because other agents continued advancing main.
+- Research branch: `216dc429aa757d088f3ac0597b959d5138b21693` at the time of the latest scope-boundary update; compare previously reported 44 commits ahead / 27 behind because other agents continued advancing main. Recheck before any branch synchronization.
 - The 27 commits on main since original base `b0dd558f028959e3bb4bef0f5760000b1b1f2b05` touch only GB R27/R29/R30 intake evidence and GB verified ledgers; none overlap the eight GLOBAL API MAX intake files.
 - No automatic merge/update was performed while other agents are active. Recheck current HEAD and CI before any branch synchronization. The PR remains Draft.
 
