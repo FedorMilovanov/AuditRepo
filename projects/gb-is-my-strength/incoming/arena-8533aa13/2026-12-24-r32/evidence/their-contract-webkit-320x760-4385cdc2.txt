@@ -1,0 +1,17 @@
+(node:10470) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/gb-audit/src/components/genealogy/gospelSequences.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/gb-audit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('dialog', { name: 'Две родословные Христа' }) to be visible
+
+    at assertSplitLifecycle (/tmp/gb-audit/scripts/genealogy-browser-contract.mjs:589:18)
+    at async runViewport (/tmp/gb-audit/scripts/genealogy-browser-contract.mjs:1757:5)
+    at async main (/tmp/gb-audit/scripts/genealogy-browser-contract.mjs:2859:26) {
+  log: [
+    "  - waiting for getByRole('dialog', { name: 'Две родословные Христа' }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+::error title=Genealogy browser contract::locator.waitFor: Timeout 30000ms exceeded. | Call log: |   - waiting for getByRole('dialog', { name: 'Две родословные Христа' }) to be visible | 
