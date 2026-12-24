@@ -385,3 +385,16 @@ This confirms the precise owner action if direct Webmaster or Metrica reporting 
 - Current source inspection found browser Metrika tags, not an API OAuth client. No Metrica OAuth token or Webmaster OAuth client was accessed or established in this audit. Do not reuse the MP3Bot VOT token for Webmaster/Metrica; they are separate applications and scopes.
 
 Read-only bootstrap, if explicitly approved later: register/identify the owner's Yandex OAuth app, request only the required read scopes (`webmaster:hostinfo` if host listing/info only; add `webmaster:verify` only if verification-state reads are needed; `metrika:read` for Metrica reports), authorize the intended Yandex account, store token in approved secret storage, and run a single bounded GET. Never request write permissions for reporting.
+
+
+## Superseding correction — local Sites Analytics direct APIs are confirmed, including Yandex Webmaster + Metrica
+
+**This section supersedes the earlier provisional statements in this catalog that no Yandex Webmaster/Metrica OAuth client or direct API reader had been confirmed.** A prior local-source evidence document in this same PR (`LOCAL_SITES_ANALYTICS_CODE_PATHS.md`) records actual Windows source inspection and identifies these direct clients:
+
+- `%LOCALAPPDATA%\\SitesAnalytics\\collect_yandex_report.py` uses `https://api.webmaster.yandex.net/v4/user`, then `/hosts`, then `/hosts/{host_id}/search-queries/all/history` for four aliases (Cake, School, Poet, GB), with bounded current/prior 30-day windows and clicks/impressions indicators.
+- The same Yandex reader uses `https://api-metrika.yandex.net/stat/v1/data` for six aliases/counters (Cake, School, Poet, GB, GB legacy, Maps), requesting visits/users/pageviews for bounded current/prior 30-day windows.
+- The reader loads the setting `Yandex_APP_METRIC` from MP3Bot's local `.env` and reuses it for both Webmaster and Metrica. This is a source-level configuration dependency; no `.env` content, actual token value, effective scopes, or current token validity was inspected. Do not confuse `Yandex_APP_METRIC` with the separate MP3Bot VOT LiveDub variables `VOT_API_TOKEN` / `YANDEX_OAUTH_TOKEN`.
+- Historical live evidence is positive: earlier handoff records direct official Webmaster reads; Metrica counter 92195831 (Maps) returned HTTP 200 and unsampled results. This does not prove all six counters or all current sites are healthy.
+- The separate superseding workstation checkpoint records Google token scopes metadata only (`webmasters.readonly`, `analytics.readonly`, `youtube.readonly`, `yt-analytics.readonly`) and successful 2026-12-24 refresh in memory. It does **not** establish the scopes/effective validity of the shared Yandex token.
+
+Accordingly: Yandex Webmaster and Metrica are **direct API clients confirmed; historical live reads evidenced; current Yandex auth/scopes unverified**. The next step is not to create an app or client. It is to inspect only redacted token metadata/owner app scopes on an idle workstation, then a single low-load read if needed and approved. Do not rotate, duplicate, relocate or repurpose the shared token in this audit.
