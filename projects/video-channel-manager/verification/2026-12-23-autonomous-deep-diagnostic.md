@@ -476,3 +476,11 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - Fixed in the same PR #1405 branch by explicitly selecting the POSIX branch for that test subsection (`yt_lock.os.name = "posix"` via pytest monkeypatch), while retaining the separate Win32 kernel32 tests. Production behavior is unchanged by this test-only correction.
 - Latest PR #1405 head is `15098b980047e96f78f036329b942661bf6e192f`; exact-head CI runs `51469622703` (CI), `51469622469` (Pillow), `51469622434` (Milovi quality) and `51469622520` (secret scan) are queued/pending. No exact-head pass is claimed yet.
 - A separate local Windows run of the earlier targeted state-integrity suite passed, but the latest combined command's result was not returned by Desktop Commander; no PASS claim is made for the latest head's two new regression cases.
+
+
+### 15.13 Latest isolated Windows regression result — 24 Dec 00:10 MSK
+
+- Updated the Phase 5 temporary worktree to exact Product PR #1405 head `8e05065a46908403bf739612b8fd6684fce07e46`; verified its Python import path points to that isolated worktree's `src`, not the canonical checkout.
+- Two focused regressions passed on Windows 11 / Python 3.11.9: the pre-existing POSIX PID-probe test now explicitly uses a proxy OS object and restores the native OS module before filesystem operations; the stable-lock precheck-release race test also passed (**2 passed**).
+- Seven-file targeted YouTube suite exited **0**; Ruff check, Ruff format check and `git diff --check` exited **0**. No exact test count was captured for the seven-file suite.
+- Exact-head GitHub Actions for `8e05065` had only started/queued the four top-level PR checks at the last read. Full Python matrix and platform CI are still pending; no merge or certification claim.
