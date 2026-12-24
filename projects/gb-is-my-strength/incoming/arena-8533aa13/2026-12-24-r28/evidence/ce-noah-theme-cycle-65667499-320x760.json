@@ -1,0 +1,571 @@
+{
+ "tool": "ce-noah-theme-cycle.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "vp": "320x760",
+ "steps": {
+  "chromium153": {
+   "s1_initial": {
+    "tag": "initial-load",
+    "level": "0",
+    "dark": false,
+    "scale": 0.0252924,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   },
+   "s2_afterDark": {
+    "tag": "after-dark",
+    "level": "0",
+    "dark": true,
+    "scale": 0.0252924,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   },
+   "s3_afterRestoreLight": {
+    "tag": "after-restore-light",
+    "level": "0",
+    "dark": false,
+    "scale": 0.0252924,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   },
+   "s4_settled": {
+    "tag": "settled",
+    "level": "0",
+    "dark": false,
+    "scale": 0.0252924,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   }
+  },
+  "webkit272": {
+   "s1_initial": {
+    "tag": "initial-load",
+    "level": "0",
+    "dark": false,
+    "scale": 0.025292,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   },
+   "s2_afterDark": {
+    "tag": "after-dark",
+    "level": "0",
+    "dark": true,
+    "scale": 0.025292,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   },
+   "s3_afterRestoreLight": {
+    "tag": "after-restore-light",
+    "level": "0",
+    "dark": false,
+    "scale": 0.025292,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   },
+   "s4_settled": {
+    "tag": "settled",
+    "level": "0",
+    "dark": false,
+    "scale": 0.025292,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "statusText": "ОбзорПоказано 5 из 154Пунктир — путь через скрытые персоны. Нажмите имя, чтобы р",
+    "anchors": {
+     "adam": {
+      "inDom": true,
+      "visible": true,
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "noah": {
+      "inDom": true,
+      "visible": true,
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "abram": {
+      "inDom": true,
+      "visible": true,
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "david": {
+      "inDom": true,
+      "visible": true,
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     },
+     "jesus": {
+      "inDom": true,
+      "visible": true,
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12
+     }
+    },
+    "canvasRect": {
+     "x": 0,
+     "y": 3539,
+     "w": 320,
+     "h": 438
+    }
+   }
+  }
+ }
+}
