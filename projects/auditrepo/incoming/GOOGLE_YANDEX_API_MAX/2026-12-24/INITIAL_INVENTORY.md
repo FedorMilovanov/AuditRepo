@@ -30,7 +30,7 @@ All 19 accessible repositories were enumerated from GitHub. All report `main` as
 | `PromptRepo` | Minimal repository; no API path surfaced. |
 | `arena-local-bridge` | No Google/Yandex API path surfaced; bridge-specific local integrations require workstation audit. |
 
-A filename/path scan is a discovery aid, not proof that a repository contains no integration. Full source, workflow, history, PR and issue review remains open.
+A second recursive Git tree inventory was completed across all 19 listed repositories (18 trees readable; `baptist---2` returned GitHub 409 because its Git repository is empty). The tree scan surfaced no new Google/Yandex direct API-client paths beyond the already classified candidates. It is still a path-level scan, not proof that a repository contains no integration; commit history, PRs, Issues, Actions, runtime and local tools remain to be checked.
 
 ## 2. Confirmed source-level integration candidates
 
@@ -66,7 +66,8 @@ Evidence:
 
 - TheLegendaryPoet contains `src/components/AnalyticsConsent.tsx`, `src/utils/analytics.ts`, a consent validator and IndexNow workflow/scripts.
 - Milovi School contains `public/analytics-consent.js`, an AnalyticsConsent component, verification files and an IndexNow submitter.
-- These appear to be separate site-level analytics/consent implementations, not a shared OAuth API client.
+- Source review confirms distinct browser-side consent loaders: School reads `PUBLIC_GA_ID` / `PUBLIC_YANDEX_METRIKA_ID`; TLP reads `VITE_GA_ID` / `VITE_YANDEX_METRIKA_ID` and initializes providers only after explicit consent.
+- These are separate site-level analytics/consent implementations, not GA4 Data API or Metrica Reports API OAuth clients.
 
 **Disposition:** inspect exact configured IDs, runtime privacy guards, production behavior and duplicated code only after checking each repository's ownership rules. Do not merge implementations merely because they use the same vendors.
 
@@ -74,7 +75,8 @@ Evidence:
 
 - `docs/refactor-2026/YANDEX_WEBMASTER_SEO_CONTRACT_2026.md` documents verification, sitemap, canonical, redirects, robots and Webmaster monitoring.
 - `scripts/lib/metrika-fixture-core.mjs` and related tests are present; these remain test evidence, not proof of API OAuth in the GB Product itself.
-- A separate, existing local Sites Analytics collector now confirms direct Yandex Webmaster and Metrica REST readers for GB and other properties. Do not attribute that collector to the GB Product repository.
+- A separate, existing local Sites Analytics collector confirms direct Yandex Webmaster and Metrica REST readers for GB and other properties. Do not attribute that collector to the GB Product repository.
+- The GB atlas engine (`karty/_engine/map-engine.js`) renders its own SVG geometry and loads route/base-geography resources via configurable URLs. The inspected IShod wrapper sets a relative `base.svg`; no Google Maps or Yandex Maps SDK was found in the inspected engine/wrapper. This is not a provider Maps API integration.
 
 **Disposition:** reuse the canonical Sites Analytics readers for provider data; preserve GB Product's separate ownership of site runtime and analytics tags.
 
@@ -112,6 +114,7 @@ This checkpoint is stored under the AuditRepo project evidence intake. It does n
 - Desktop Commander account Milovi / Влад now reports `DESKTOP-O3FDOA4` Online (agent 0.3.9). `list_sessions` returned no active terminal sessions. A lightweight metadata check located `%LOCALAPPDATA%\\SitesAnalytics\\` and confirmed the local store and token filenames exist.
 - Read-only source inspection confirmed `collect_google_report.py`, `collect_yandex_report.py`, the first 55 lines of `authorize_and_probe.py`, `api_retry.py`, `auth_health.py` and `OPERATIONS.md`. No collection, scheduled task, browser, Playwright, bulk scan or live provider request was run.
 - Google OAuth scopes declared in source: `webmasters.readonly`, `analytics.readonly`, `youtube.readonly`, `yt-analytics.readonly`; current token validity was not checked. Yandex token setting is sourced from MP3Bot `.env`; its contents were not accessed and effective scopes remain unverified.
+- AuditRepo PR #807 CI repair is confirmed: both `preflight` and `validate` passed at commit `a1e0eb0e5a41f46544a370644e40e1fcfd4f6b6e`; validator regression suites and matrix coverage regression passed. The PR remains Draft.
 - GitHub Actions secrets, other local clients, other repositories' local worktrees and the full process inventory remain unverified.
 - GSC Wizard returned `payment_required / subscription_required`; its Search Console and Yandex Webmaster read tools are unavailable until the account subscription is restored.
 - No secret values, OAuth tokens, private keys or customer records were read into this report.
@@ -145,3 +148,8 @@ This checkpoint is stored under the AuditRepo project evidence intake. It does n
 5. Perform bounded read-only provider probes only where current credentials, authorization and quota are explicitly available.
 6. Extend this register with per-API status, exact owning repository, code path, auth model/scopes, last successful probe, limits, and next owner action.
 7. Only then propose the smallest necessary restoration PRs to the owning repositories. Never create competing API clients or bypass a quota refusal by switching Cloud projects/accounts.
+
+
+## 6. Additional source checkpoint
+
+**Audited anchor:** `a1e0eb0e5a41f46544a370644e40e1fcfd4f6b6e` (AuditRepo PR #807; both CI jobs PASS). Subsequent catalog refinements are being added to the same research branch. The current report distinguishes browser measurement tags, IndexNow, project-owned SVG map engines, connector actions, third-party CLI services and direct provider REST clients; these categories must not be conflated.
