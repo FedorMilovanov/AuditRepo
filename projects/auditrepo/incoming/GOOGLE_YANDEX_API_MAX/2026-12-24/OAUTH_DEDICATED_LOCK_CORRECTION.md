@@ -61,6 +61,23 @@ After restoring the unmodified, successfully compiled staging `collector_stages.
 
 This is a clean synthetic expired-token → Daily completion and health-check proof for the corrected dedicated `auth.lock` design. The collectors use synthetic fixture data; no real Google/Yandex endpoint or real OAuth credential was used.
 
+## Independent revalidation — 2026-12-25
+
+The previously reported failed review-panel execution was recovered and its exact cause confirmed from the isolated fixture log: a diagnostic PowerShell edit had inserted a literal `\`n sequence into the temporary `collector_stages.py`, causing a Python `SyntaxError` before collector execution. This was not a failure of the auth-lock implementation.
+
+The separate fresh fixture `daily-authlock-final-564537b931a34f78bbdb7d90793d68be` was then inspected directly on DESKTOP-O3FDOA4:
+
+- `last-run.json`: status `ok`, exit code 0.
+- Expected report end: `2026-12-20`; combined schema-2 report exists and is fresh.
+- Anomaly report exists and is referenced by Daily state.
+- Synthetic token metadata only: `valid=true`, version `1`; exactly one backup file.
+- Read-only `daily_run.py --check`: `scheduled_ok=true`, exit code 0.
+- Daily log shows Google, YouTube, and Yandex stages completed and `REPORT PASS issue_count 0`.
+
+The regression suite was also executed again on the workstation: 25 tests passed in 1.181 seconds; all 18 staging Python modules compiled; the installed `AuthorizedSession` supports `refresh_status_codes` and implicit 401 refresh remains disabled.
+
+No token values were printed or copied. This is a mocked synthetic E2E; it does not prove live provider connectivity or production OAuth readiness.
+
 ## Safety
 
 All tests use synthetic credentials and temporary directories. No live token, OAuth refresh endpoint, Google/Yandex provider API, scheduled task, report, or production source was modified. The staging tree is not a production deployment. No PR merge is authorized by these results.
