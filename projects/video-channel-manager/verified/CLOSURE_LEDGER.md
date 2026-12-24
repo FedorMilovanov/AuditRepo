@@ -267,7 +267,7 @@ Product MAIN re-confirmed at `acf85313674413addc714d0d9d3b5bfeedfd529d`. PR meta
 ### PR relationship and Windows recovery
 
 - PR #1404 exact head `af205871d0dea3b953430401d1e72d1e4d32aa00`, Draft/open, 4/4 hosted workflows PASS.
-- GitHub compare #1404 ↔ #1405 reports `diverged`: #1405 is 44 commits ahead and 2 behind #1404; merge base is current Product MAIN. Prior 89-test combined result was on historical #1405 `1fc5baa3` and is not current combined certification.
+- GitHub compare #1404 ↔ #1405 reports `diverged`: #1405 is 45 commits ahead and 2 behind #1404; merge base is current Product MAIN. Prior 89-test combined result was on historical #1405 `1fc5baa3` and is not current combined certification.
 - Milovi Windows canonical checkout remains dirty on `agent/youtube-synthetic-response-evidence`, HEAD `f376b99d6c83b1a1746448bf610718d66370fae3`; untouched. Isolated #1405 worktree was confirmed clean at historical `cffa3358` after fetch/checkout, but movement to latest `f0c48d5e` has no returned final result. Historical combined worktrees contain staged changes and remain preserved.
 - Desktop Commander has concurrent pending/executing operations, including the original history call `f7a47c08-ce47-4e03-948f-7a215fee0679`, an outstanding `start_process`, a `read_process_output`, and a `write_file`. Do not repeat these calls or issue more Windows commands until each exact call state is resolved. Recent bridge errors include timeout and `Result could not be stored (TypeError: fetch failed)`.
 - No Product MAIN, production, schedule, secret, real provider, or merge operation was performed.
