@@ -312,3 +312,20 @@ The four persisted scopes are all read-only and cover only Search Console, GA4 A
 - Cloud resource APIs use IAM authentication; send an IAM token as `Authorization: Bearer <IAM_token>`. Yandex Cloud supports Yandex ID, federated, local and service accounts. Prefer a least-privilege service account for unattended workloads; avoid embedding service-account keys in source, config files or environment variables where workload identity/metadata-based credentials are available.
 - IAM quotas are cloud/organization-specific and can be inspected/managed through Quota Manager; published limits include per-cloud service-account and API-key counts. Do not treat these IAM resource quotas as request-rate limits for every Yandex Cloud service.
 - Sources: https://yandex.cloud/en/docs/iam/concepts/authorization/index ; https://yandex.cloud/en/docs/iam/concepts/limits ; https://yandex.cloud/en/docs/security/standard/authentication .
+
+
+## Search Console platform properties + generative AI API update — official Google docs, 2026-12-24
+
+Google announced on 2026-12-09 that platform properties are supported by the existing Sites API and Search Analytics API. The supported platform identifiers are `youtube`, `instagram`, `tiktok`, and `x`. `sites.list` returns each property as a `siteEntry`; platform properties use a `siteUrl` beginning `sc-creator-profile:` and may include `platformProperty.platform` and `platformProperty.handle`. The exact returned `siteUrl` must be passed unchanged as `siteUrl` to `searchanalytics.query`. `sites.list` requires `https://www.googleapis.com/auth/webmasters.readonly` or the broader `webmasters` scope. The existing Sites Analytics Google token metadata already records `webmasters.readonly`; therefore no scope expansion is needed for discovery.
+
+The platform-property Search Analytics API coverage includes Search, Discover and News. Generative AI performance is requested with optional `scope=generativeAi`; supported search types include `web`, `webMultimedia`, and `discover` (confirm exact API enum spelling from the live reference before implementation). The response contains clicks, impressions and CTR, but not average position; query-level breakdowns are not available. Google documents historical data from 2026-05-18 for generative AI data. Platform-property history starts from the date each property was verified. Platform properties cannot be added or deleted through the API; ownership/verification is a manual Search Console flow and availability is still gradually rolling out.
+
+Official sources:
+- https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
+- https://developers.google.com/webmaster-tools/v1/sites/list
+- https://developers.google.com/webmaster-tools/v1/sites
+- https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- https://support.google.com/webmasters/answer/17148418
+- https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content
+
+Operational rule: first call the existing authenticated `sites.list` reader once, enumerate only already-authorized properties, and record redacted property metadata (`siteUrl`, permissionLevel, platform, handle). Do not add/verify/delete properties or alter OAuth scopes. If one or more `sc-creator-profile:` entries exist, make at most one bounded query per relevant property only after confirming current report coverage; do not blindly query every property.
