@@ -177,3 +177,10 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Latest PR head `c7943a1914049f898f392993b9047f66e5a02449`: AuditRepo `preflight` PASS and `validate` PASS. PR #807 remains Draft/open/mergeable/unmerged; 8 files only. Main `7b6cf6accf781efd8790ed825a12139ab4c0c396`; compare 72 ahead / 27 behind. No Product code included.
 - Official Yandex API quota documentation is now captured in API_SURFACE_CATALOG: Metrica 5,000 requests/day/user, 200 Reports API requests/5 minutes/user, 3 concurrent requests/login, 30 requests/sec/IP (10 Logs API); Webmaster current v4.1 and per-host limits endpoint. Actual shared-token scopes/app owner remain unverified.
 - A further cache-only `geo_refresh.py --run` followed by `--check` was attempted after the health PASS. Desktop Commander result storage failed (`fetch failed`); no retry was launched. A separate status-file read is pending at call `8917b512-e3a9-4744-989f-859446e6a57f`. Inspect that exact call before deciding whether the cache-only run updated its receipt; never repeat it blindly.
+
+
+## Cache-only execution verification — 2026-12-24 15:21 MSK
+- The original `geo_refresh.py --run` compound-call result could not be stored by the Desktop Commander transport, so its status file was inspected rather than repeating the run.
+- `geo-refresh-status.json` confirms the original process completed `CACHE_PASS`, expected report end `2026-12-20`, latest common GSC/GA4 end `2026-12-20`, `due=false`, no invalid reports, `requested=[]` (no Google/Yandex API calls).
+- A separate read-only `geo_refresh.py --check` completed successfully (PID 37288): `HEALTH_PASS`, `last_status=CACHE_PASS`, no missing reports. This confirms the newly deployed runtime path writes an accepted cache receipt and the health checker accepts it.
+- No provider requests were made; no second `--run` was launched.
