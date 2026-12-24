@@ -1,0 +1,9 @@
+{
+  "status": "ahead",
+  "ahead_by": 47,
+  "behind_by": 0,
+  "base_sha": "c0200e456a509fc445cf3243c86ef641698e2123",
+  "head_sha": "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+  "merge_base_sha": "c0200e456a509fc445cf3243c86ef641698e2123",
+  "source": "GitHub compare API; main...b9f10dd8. No local merge or branch update performed."
+}
