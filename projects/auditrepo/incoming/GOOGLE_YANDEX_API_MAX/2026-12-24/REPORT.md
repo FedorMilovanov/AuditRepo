@@ -211,3 +211,10 @@ Workstation verification remains pending; no platform-property inventory was ret
 - Important Yandex classification: MP3Bot's `services/yandex_live_dub.py` and `vot_helper/vot_live.mjs` use unofficial `@vot.js/node` 2.4.12 against the Yandex VOT/LiveDub service, with a VOT OAuth token supplied via `VOT_API_TOKEN` / `YANDEX_OAUTH_TOKEN`. This is not a public Yandex developer API. Upstream `FOSWLY/vot.js` explicitly says research-only, not intended for commercial use, and unaffiliated with Yandex/rightsholders. Owner should confirm the use is within that stated restriction and identify the OAuth app/scopes in the Yandex account. Do not infer this is owner-registered OAuth. No live token, `.env`, process, or account was accessed.
 - MP3Bot's helper is intentionally pinned to major 2 (`@vot.js/node` 2.4.12); tests require 2.x because 3.x changed the client API surface. Do not upgrade without a dedicated compatibility migration. No MP3Bot code, dependency, configuration or credential changed. Gemini integration remains excluded.
 - Latest AuditRepo PR #807 head at the previous checkpoint passed both `preflight` and `validate`; the newest Yandex VOT and repository inventory evidence must now be committed and CI rerun before considering PR ready. PR remains Draft/open; no merge.
+
+
+## Latest PR validation — 2026-12-24 16:00 MSK
+- Latest branch / PR HEAD: `b014c8c2e776ef745f84a922a781c6d5f360c8f6`.
+- AuditRepo Workflow Preflight run `51589882283`: SUCCESS.
+- AuditRepo Validate run `51589882279`: SUCCESS. All executed validation steps passed: compile, structure, artifact admission, workflow pins, repository rules, validator/scaffold/ref-retirement regression checks, matrix/evidence owners and clean tracked tree. Ref-retirement forensic diagnostics were correctly skipped because no matching changes were present.
+- PR #807 remains Draft/open/mergeable, eight added research-only files; no merge or product repository change.
