@@ -115,3 +115,5 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 ## Effective Google OAuth metadata
 - Read only the non-secret `scopes` and `expiry` metadata from `google-token.json`. Scopes are `webmasters.readonly`, `analytics.readonly`, `youtube.readonly`, `yt-analytics.readonly`; persisted access-token expiry is 2026-12-09T14:49:30.211185Z.
 - `auth_health.ensure_ready()` refreshes expired credentials in memory, requires a refresh token, and does not persist the refreshed token file. The accepted 2026-12-24 Daily and GEO reads prove the current refresh path succeeded after the stored expiry; exact credential values were not read. A new process likely refreshes again because on-disk expiry remains stale. No token file was modified.
+
+- Post-recovery verification repeated `python -m unittest test_geo_refresh -v`: 17/17 PASS in 0.026s. The GEO refresh script and task settings were not changed; the race remains a known scheduling reliability issue, while today's missed refresh has been recovered.
