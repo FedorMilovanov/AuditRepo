@@ -547,3 +547,14 @@ Re-read the full 19-file PR #1394 branch at `a548f104`; the previous matrix shor
 - S06 and S07 runtime files on the PR branch also say `release_authorized=true`; their signoffs say `owner_publish_first_post_publication_human_review`, chat-derived owner direction, no independent pre-publication human review, and no GitHub APPROVED review/decision URL. This is not an EDITORIAL HOLD, but the owner-direction provenance is chat-derived and distinct from GitHub review provenance.
 - The accompanying `docs/audits/lordchrist-s06-s07-owner-decision-preparation.md` still calls itself `proposal_only_not_authorization` and says candidates remain `release_authorized=false`, contradicting the runtime/signoff JSON. This branch-internal contradiction requires reconciliation before integration.
 - PR #1394 remains open, 4 ahead/10 behind MAIN, 7/7 hosted workflows PASS on its own stale head. No rebase, merge, schedule change or provider action. Given this task's explicit prohibition on real publications and schedule changes, do not integrate or dispatch this workflow without a fresh explicit owner decision.
+
+
+### S05 runtime/ledger payload-digest divergence — fail-closed release blocker — 24 Dec
+
+Read-only comparison of current MAIN S05 runtime `content/telegram/lordchrist/quiz/lordchrist-quiz-series-05-runtime.json` (blob `21a59029`) with protected state ledger at `state/lordchrist-telegram` HEAD `d7e8c1e5` found one mismatch:
+- Publication `lordchrist-quiz-s05-julian-2100-to-2101`
+- Runtime `provider_payload_sha256`: `sha256:b0ad12e159e9598ac9c9adb4c54bfd6ce1e21a012b0cc269db1966893396a47f`
+- Ledger `provider_payload_sha256`: `sha256:724503203975bcc1733c411e918487965e30a48e909a5906f923fd053e7c5741`
+- Ledger state is `pending`, `provider_effect=impossible`, `intent_id=null`, `message_id=null`; no send was attempted.
+
+All other nine S05 item payload digests match. Current `verify_ledger_against_release()` in `telegram_multichannel_state.py` rejects any mismatch with `ValueError("provider payload changed after ledger initialization: ...")`; `lordchrist_quiz.state_check()` loads/validates the ledger against the current release before publish. Therefore this single stale pending digest fails closed and blocks the S05 ledger from dispatch, including otherwise-pristine later slots. Do not repair/reinitialize the protected state ledger without owner authorization; no state change or provider action was made. This is an additional integration blocker for PR #1394's proposed scheduled writer.
