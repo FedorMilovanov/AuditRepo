@@ -168,3 +168,12 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - `geo_refresh.py --check`: `HEALTH_PASS`, `last_status=REFRESH_PASS`, latest common end 2026-12-20, `age_days=0` relative to the collector's report-end window, `due=false`, `missing_current=[]`.
 - Final production SHA-256 remained source `68F92569D129508CAEC1576EA99266D4631D71AACB4961D0BFFCCCDA99BDFFC3` and tests `99B1A5E672928D1932F0D61C8DE6975C2BC890D7E724A051A0D45CC46B8B5E5F`.
 - No Google/Yandex provider call was made by the post-checks; both are read-only health/status checks. Daily/GEO task definitions unchanged.
+
+
+## Superseding mission checkpoint — 2026-12-24 15:25 MSK
+- This section supersedes earlier staged-only statements: the GEO race fix is deployed in the production Sites Analytics working directory, not merely staged. It also supersedes earlier PR CI pending/cancelled status.
+- Production `geo_refresh.py` SHA-256 `68F92569D129508CAEC1576EA99266D4631D71AACB4961D0BFFCCCDA99BDFFC3`; `test_geo_refresh.py` SHA-256 `99B1A5E672928D1932F0D61C8DE6975C2BC890D7E724A051A0D45CC46B8B5E5F`. Timestamped pre-change backups are retained in the same folder.
+- Production-path regression: 19/19 PASS. Post-deployment Daily check `scheduled_ok=true`; GEO check `HEALTH_PASS`, prior accepted receipt `REFRESH_PASS`, `due=false`, no missing current reports. Scheduler and provider credentials unchanged.
+- Latest PR head `c7943a1914049f898f392993b9047f66e5a02449`: AuditRepo `preflight` PASS and `validate` PASS. PR #807 remains Draft/open/mergeable/unmerged; 8 files only. Main `7b6cf6accf781efd8790ed825a12139ab4c0c396`; compare 72 ahead / 27 behind. No Product code included.
+- Official Yandex API quota documentation is now captured in API_SURFACE_CATALOG: Metrica 5,000 requests/day/user, 200 Reports API requests/5 minutes/user, 3 concurrent requests/login, 30 requests/sec/IP (10 Logs API); Webmaster current v4.1 and per-host limits endpoint. Actual shared-token scopes/app owner remain unverified.
+- A further cache-only `geo_refresh.py --run` followed by `--check` was attempted after the health PASS. Desktop Commander result storage failed (`fetch failed`); no retry was launched. A separate status-file read is pending at call `8917b512-e3a9-4744-989f-859446e6a57f`. Inspect that exact call before deciding whether the cache-only run updated its receipt; never repeat it blindly.
