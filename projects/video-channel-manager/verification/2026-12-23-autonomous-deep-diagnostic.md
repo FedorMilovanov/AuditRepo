@@ -583,3 +583,13 @@ On exact #1406 HEAD `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9`, these workflows 
 - `51474833417` Custom emoji harvest — success for public historical exemplar harvesting and proof upload. Read-only Bot API verification and downstream checkpoint steps were skipped on pull_request, as expected.
 
 Still queued: core CI `51474833496` and gitleaks `51474833508`; Svodka rollout candidate `51474833439` also remained queued. The auxiliary passes do not certify the full PR or the provider-boundary crash test. No real Bot API call or Telegram publication was made.
+
+
+### 15.19 Telegram mutation timeout classification — additional regression candidate — 24 Dec 00:48 UTC
+
+PR #1406 advanced to exact HEAD `72ac0d8f58da4c6f18f284b26941b3c19d82e96b`. Added offline fake-transport cases:
+- `ConnectTimeout` and `PoolTimeout` must produce `not_dispatched` with retryable evidence.
+- `WriteTimeout` and `RemoteProtocolError` must produce `may_exist`, non-retryable.
+- Each case asserts exactly one request attempt; ambiguous effects have no retry delay.
+
+This supplements existing read-timeout tests and explicit HTTP 503/5xx mutation-response coverage, plus the 429 conflicting/extra-parameter delay tests. No real Telegram API call occurred. No local or hosted result is available yet for exact head `72ac0d8f`; previous #1406 auxiliary workflow successes apply to `2736d36e`, not this new head. The new head had no workflow runs attached at last read.
