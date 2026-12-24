@@ -519,3 +519,8 @@ Product MAIN remains `acf85313674413addc714d0d9d3b5bfeedfd529d`; no PR was merge
 - Generic retry writer remains absent by design; ambiguous outcomes remain reconciliation-only, and `REVIEW_DUE` is not send permission.
 
 AuditRepo #797 at matrix head `db13ad617b9b369714f6dff010dceaca83cbfa4b`: Validate run `51545365428` PASS; Workflow Preflight `51545365441` PASS. Matrix reports 10 active IDs, 22 evidence files, 5 direct witnesses, 0 diagnostics, and `OK: compact active matrix coverage checks passed`. This ledger update will be revalidated on its new head. No provider send, schedule change, production mutation, or merge was performed by this audit.
+
+
+### Historical golden-quote research branch triage — 24 Dec
+
+Found branch `agent/lordchrist-golden-quote-research`, head `7f911d2f2995e8742aa86b8d33d03e48bc9d04ed`, last updated 17 Dec; compared with MAIN `acf85313`, it is 27 commits ahead / 404 behind. It contains research-only W21/W23/W25/W26/W27 artifacts, not runtime activation. W27 successor intake has 9 candidate quotes, all `admitted=false`, `provider_writes_authorized=false`, `formal_rights_clearance=false`, and `editorial_verdict=REVIEW_REQUIRED`. W25 staging calendar is `STAGED_INERT_NOT_SCHEDULED`, current admitted count 0, eight proposed slots, zero dispatch-authorized. W26 records four historical-original PD bases but zero formal rights clearances. README explicitly says this is not a release/queue/approval and must not mutate protected state or schedule. Do not merge this stale research branch or treat its staging calendar as dispatch permission; preserve as research input only.
