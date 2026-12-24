@@ -2,6 +2,10 @@
 
 ## Finding
 
+### Technical detail
+
+Evidence: upstream `remote-channel.ts` and `device.ts` show the result PATCH is awaited after tool execution; PostgREST fetch failures can carry status 0, and the previous code could issue a second terminal write. The relevant current source candidate is anchored at commit `e93f852341686781decf87857b48b506cec12b6d`.
+
 The original client code treated PostgREST errors as deterministic failures. With Supabase JS 2.90.0, a rejected fetch can be normalized into a resolved PostgREST response with `status: 0`; a response may be lost after the server has committed. The previous fallback could then issue a second terminal `failed` PATCH. A separate caller catch could also report a persistence error as a tool-execution failure after the tool had already returned successfully.
 
 A fresh reproduction occurred during this investigation on Windows 11 / Desktop Commander 0.3.9: the device remained listed Online while Remote Desktop Commander returned `Result could not be stored (TypeError: fetch failed)` for result retrieval on `read_process_output` and `read_file`.
