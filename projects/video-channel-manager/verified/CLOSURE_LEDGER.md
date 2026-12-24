@@ -494,3 +494,6 @@ The first validation at head `4ed8341a` correctly failed because the active matr
 ### Final AuditRepo #797 checkpoint — 24 Dec
 
 After the public Telegram readback note and direct CI witness corrections, the current #797 head `1b09f4d4469642497ff64da7d68bdcc1fd11645e` passed both checks: AuditRepo Validate `51544075874` PASS and Workflow Preflight `51544075919` PASS. Matrix coverage remains 10 active IDs, 5 direct witnesses, 0 diagnostics; `VCM-RETRY` and `VCM-YOUTUBE-STATE-INTEGRITY` are explicitly witnessed by their exact certified PR heads. No new central registry was created.
+
+
+Quote-batch V8 ledger reconciliation at state branch HEAD `d7e8c1e5a9ce21b43be74cecc9e16ded681aba51`: parsed `quote-batch-v8-publication-ledger.json` contains exactly six entries and all six are `published / verified`, with Telegram message IDs 1664, 1665, 1667, 1668, 1669 and 1670. Thus the 23 Dec snapshot's 5/6 state is superseded; current durable V8 state is 6/6 provider-verified. A23 (#1670) additionally has public identity and opening-text readback; full body/hashtag byte equality was not tested.
