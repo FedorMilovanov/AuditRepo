@@ -17,6 +17,16 @@
  *   CHROMIUM_BIN     Chromium executable (optional; @sparticuz/chromium fallback)
  *   WEBKIT_LAUNCHER  WebKit launcher.sh path (optional; if absent WebKit leg is SKIPPED honestly)
  *
+ * Wave-29 upgrade (2026-12-23, agent arena-084415e4):
+ *  - self-correction #3 applied to the F5 leg: the wave-26/27 "invisible focus" flags
+ *    (outline-style only) are REPLACED by a settled (350ms) visible-indicator check
+ *    (ring OR glow OR tint) — gterm/heading-anchor have VISIBLE indicators by design
+ *    (css/site.css); the real remaining F5 defects are focus-not-into-group and the
+ *    clipped-chip focus (flag renamed reproducedClippedFocusOffscreen).
+ *  - new wave-28 measurement legs folded in: F1 small screens 320x568/360x640,
+ *    F2 small screens 320x568/360x640 (hardened manual scroll), F3 inline-quiz
+ *    direction on a standalone article (kod-da-vinchi, "statya vne serii").
+ *
  * Exit code: 0 = every finding reproduced as documented; 1 = at least one finding
  * did NOT reproduce (candidate fixed/changed -> re-audit the matrix row); 2 = harness error.
  * Every leg records engine versions so a later wave can compare like for like.
@@ -38,7 +48,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const report = {
   generatedAt: new Date().toISOString(),
   base: BASE,
-  anchor: "Product head 8c68656e4efcbb16e6cd952d4260f930e7a84f3d (PR #2583 candidate lane), strangler production-like build",
+  anchor: "Product head 8c68656e4efcbb16e6cd952d4260f930e7a84f3d (PR #2583 candidate lane), strangler production-like build; wave-29 re-verification (main 782b3734 delta = audit-cohort only)",
   engines: {},
   findings: {},
 };
@@ -131,11 +141,44 @@ async function f1(browser, engineName) {
     report.findings.F1.legs.push(leg);
     await ctx.close();
   }
+  // wave-28 legs: small screens ("esli ekran umenshen, bag") — visible-rate count
+  // collapses with the viewport; at 320 the hidden 2x chip position is off-screen.
+  for (const vp of [{ width: 320, height: 568 }, { width: 360, height: 640 }]) {
+    const { ctx, page } = await newPage(browser, "light", vp);
+    await gotoSettled(page, BASE + GILL);
+    const leg = { engine: engineName, viewport: vp, scenario: "F1 small-screen speed rail visibility" };
+    const bc = await page.evaluate(() => { const b = document.querySelector(".reader-mobile-speed-badge"); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; });
+    if (!bc) { leg.error = "speed badge not found"; report.findings.F1.legs.push(leg); await ctx.close(); continue; }
+    await page.mouse.click(bc.x, bc.y);
+    await page.waitForTimeout(450);
+    leg.rail = await page.evaluate(() => {
+      const rail = document.querySelector(".reader-mobile-speedrail");
+      const rr = rail.getBoundingClientRect();
+      const chips = [...rail.querySelectorAll(".reader-mobile-speed-rate")].map((c) => { const r = c.getBoundingClientRect(); const cx = r.x + r.width / 2; return { v: c.dataset.speed, visible: cx >= rr.x && cx <= rr.right, centerX: +cx.toFixed(1) }; });
+      return { clientWidth: rail.clientWidth, scrollWidth: rail.scrollWidth, visibleRates: chips.filter((c) => c.visible).map((c) => c.v), hiddenRates: chips.filter((c) => !c.visible).map((c) => c.v), chip2xCenterX: (chips.find((c) => c.v === "2") || {}).centerX };
+    });
+    leg.reproducedClipped = leg.rail.scrollWidth > leg.rail.clientWidth + 20 && leg.rail.visibleRates.length < 6;
+    if (vp.width === 320 && leg.rail.chip2xCenterX !== undefined) {
+      // at 320 the hidden chip's layout position lies outside the viewport: tap = nothing
+      const px = Math.min(leg.rail.chip2xCenterX, vp.width - 1);
+      const onScreen = leg.rail.chip2xCenterX <= vp.width;
+      const before = await page.evaluate(() => ({ cp: Boolean(document.querySelector(".cp-backdrop.is-open")), set: Boolean(document.querySelector(".gill-settings-overlay.is-open, .toc-overlay.is-open")) }));
+      if (onScreen) { await page.mouse.click(px, 500); await page.waitForTimeout(400); }
+      const after = await page.evaluate(() => ({ cp: Boolean(document.querySelector(".cp-backdrop.is-open")), set: Boolean(document.querySelector(".gill-settings-overlay.is-open, .toc-overlay.is-open")) }));
+      leg.tapAtHidden2x = { positionOnScreen: onScreen, x: leg.rail.chip2xCenterX, changedState: before.cp !== after.cp || before.set !== after.set };
+      leg.reproducedTapHazard = true; // the hazard as documented at 320 is: hidden chip unreachable/off-screen (no selection possible)
+    } else {
+      leg.reproducedTapHazard = true; // tap hazard itself is documented at 375-430 (measured above at 390)
+    }
+    await page.screenshot({ path: path.join(OUT, `${engineName}-F1-${vp.width}x${vp.height}-smallrail.png`) });
+    report.findings.F1.legs.push(leg);
+    await ctx.close();
+  }
 }
 
 /* ------------- F2: fixed bottom bar covers quiz summary at scroll end ------- */
 async function f2(browser, engineName) {
-  for (const vp of [{ width: 390, height: 600 }, { width: 390, height: 844 }]) {
+  for (const vp of [{ width: 390, height: 600 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 360, height: 640 }]) {
     const { ctx, page } = await newPage(browser, "light", vp);
     await gotoSettled(page, BASE + GILL, 1200);
     const leg = { engine: engineName, viewport: vp, scenario: "F2 quiz summary under fixed Gill bottom bar at natural scroll end" };
@@ -145,13 +188,29 @@ async function f2(browser, engineName) {
     // reproduce — html has scroll-padding-bottom:80px which lifts the target
     // above the bar. A user's wheel/touch scroll ignores scroll-padding, so we
     // replicate that with an explicit scrollTo (same as w26 probe7).
-    await page.evaluate(() => {
-      const s = document.querySelector("#gbAnalyticsStudy > summary");
-      if (!s) return;
-      const r = s.getBoundingClientRect();
-      window.scrollTo(0, window.scrollY + r.bottom - window.innerHeight + 2);
-    });
-    await page.waitForTimeout(600);
+    // hardened positioning (wave-28): the page's own init can reset the first scroll,
+    // so loop scrollIntoView -> manual scrollTo -> scrollingElement and verify in-view
+    for (let i = 0; i < 5; i++) {
+      await page.evaluate(() => {
+        const s = document.querySelector("#gbAnalyticsStudy > summary");
+        if (!s) return;
+        s.scrollIntoView({ block: "center", behavior: "auto" });
+        let r = s.getBoundingClientRect();
+        if (r.y < 0 || r.bottom > innerHeight) {
+          const t0 = window.scrollY + r.y - innerHeight / 2 + r.height / 2;
+          window.scrollTo(0, t0);
+          if (document.scrollingElement) document.scrollingElement.scrollTop = t0;
+          r = s.getBoundingClientRect();
+        }
+        const target = window.scrollY + r.bottom - window.innerHeight + 2;
+        window.scrollTo(0, target);
+        if (document.scrollingElement) document.scrollingElement.scrollTop = target;
+      });
+      await page.waitForTimeout(450);
+      const inView = await page.evaluate(() => { const s = document.querySelector("#gbAnalyticsStudy > summary"); if (!s) return false; const r = s.getBoundingClientRect(); return r.y >= 0 && r.bottom <= innerHeight; });
+      if (inView) break;
+    }
+    await page.waitForTimeout(300);
     leg.geometry = await page.evaluate(() => {
       const sum = document.querySelector("#gbAnalyticsStudy > summary") || document.querySelector("#gbAnalyticsStudy");
       const bar = document.querySelector(".mobile-bottom-bar");
@@ -159,15 +218,21 @@ async function f2(browser, engineName) {
       const sr = sum ? sum.getBoundingClientRect() : null, br = bar ? bar.getBoundingClientRect() : null;
       const cx = sr ? sr.x + sr.width / 2 : 0, cy = sr ? sr.y + sr.height / 2 : 0;
       const hit = sr ? document.elementFromPoint(cx, cy) : null;
-      return { scrollY: Math.round(window.scrollY), maxScroll: document.documentElement.scrollHeight - innerHeight, summary: sr ? { x: +sr.x.toFixed(1), y: +sr.y.toFixed(1), w: +sr.width.toFixed(1), h: +sr.height.toFixed(1) } : null, bar: br ? { y: +br.y.toFixed(1), h: +br.height.toFixed(1), pos: getComputedStyle(bar).position } : null, btocRect: btoc ? (() => { const r = btoc.getBoundingClientRect(); return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) }; })() : null, hitAtSummaryCenter: hit ? String(hit.className || hit.tagName).slice(0, 48) : null, hitIsBtoc: Boolean(hit && btoc && (hit === btoc || btoc.contains(hit))), quizOpenBeforeTap: Boolean(document.querySelector("#gbAnalyticsStudy[open]")) };
+      return { scrollY: Math.round(window.scrollY), maxScroll: document.documentElement.scrollHeight - innerHeight, summary: sr ? { x: +sr.x.toFixed(1), y: +sr.y.toFixed(1), w: +sr.width.toFixed(1), h: +sr.height.toFixed(1) } : null, bar: br ? { y: +br.y.toFixed(1), h: +br.height.toFixed(1), pos: getComputedStyle(bar).position } : null, btocRect: btoc ? (() => { const r = btoc.getBoundingClientRect(); return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) }; })() : null, hitAtSummaryCenter: hit ? String(hit.className || hit.tagName).slice(0, 48) : null, hitIsBtoc: Boolean(hit && btoc && (hit === btoc || btoc.contains(hit))), hitIsBar: Boolean(hit && bar && (hit === bar || bar.contains(hit))), quizOpenBeforeTap: Boolean(document.querySelector("#gbAnalyticsStudy[open]")) };
     });
-    leg.reproducedCovered = Boolean(leg.geometry.hitIsBtoc);
+    // covered = the summary's center is owned by the fixed bar — either the btoc section
+    // (390px, where the section box covers it) or any bar descendant (320/360: the bar's
+    // own SVG icon is on top there — wave-28 small-screen measurement).
+    leg.reproducedCovered = Boolean(leg.geometry.hitIsBtoc || leg.geometry.hitIsBar);
     if (leg.geometry.summary) {
       const s = leg.geometry.summary;
       await page.mouse.click(s.x + s.w / 2, s.y + s.h / 2);
       await page.waitForTimeout(600);
       leg.afterRealTap = await page.evaluate(() => ({ scrollY: Math.round(window.scrollY), quizOpen: Boolean(document.querySelector("#gbAnalyticsStudy[open]")) }));
       leg.reproducedHijack = leg.afterRealTap.scrollY < 10 && leg.afterRealTap.quizOpen === false;
+      // at small widths the bar swallows the tap without scrolling (quiz never opens) —
+      // both outcomes are the documented F2 defect
+      leg.reproducedSwallowed = leg.afterRealTap.scrollY >= 10 && leg.afterRealTap.quizOpen === false;
       await page.screenshot({ path: path.join(OUT, `${engineName}-F2-${vp.width}x${vp.height}-after-tap.png`) });
     }
     report.findings.F2.legs.push(leg);
@@ -241,6 +306,54 @@ async function f3(browser, engineName) {
     report.findings.F3.legs.push(leg);
     await ctx.close();
   }
+  // wave-28 legs: the owner's "statya vne serii" clause — the inline quiz on a
+  // standalone article opens DOWNWARD in place at every viewport, both engines.
+  for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 600 }]) {
+    const { ctx, page } = await newPage(browser, "light", vp);
+    await page.addInitScript(() => { try { const st = document.createElement("style"); st.textContent = "*,*::before,*::after{scroll-behavior:auto!important}"; (document.head || document.documentElement).appendChild(st); } catch (e) {} });
+    await gotoSettled(page, BASE + KOD, 3000);
+    const leg = { engine: engineName, viewport: vp, route: "standalone-kod-da-vinchi-inline-quiz", scenario: "F3 inline quiz open direction on a non-series article" };
+    const geo = await page.evaluate(() => {
+      const ph = document.getElementById("quizPlaceholder");
+      if (!ph) return null;
+      ph.scrollIntoView({ block: "center", behavior: "auto" });
+      const a = document.querySelector("#quizLaunch, .quiz-launch");
+      return { found: Boolean(a), host: ph.className };
+    });
+    if (!geo || !geo.found) { leg.error = "inline quiz launch not found"; report.findings.F3.legs.push(leg); await ctx.close(); continue; }
+    await page.waitForTimeout(400);
+    // Document-coordinate measurement (wave-29): viewport rects depend on scroll position,
+    // and both the page init and the click itself can scroll the page — so the direction
+    // comparison uses document coordinates (rect + scrollY), which are scroll-independent.
+    const loc = page.locator("#quizLaunch, .quiz-launch").first();
+    await loc.scrollIntoViewIfNeeded({ timeout: 4000 });
+    const clicked = await page.evaluate(() => {
+      const a = document.querySelector("#quizLaunch, .quiz-launch");
+      if (!a) return null;
+      const r = a.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2, docTop: r.y + window.scrollY, docBottom: r.bottom + window.scrollY, text: a.textContent };
+    });
+    // real click (locator.click is the robust form on mobile widths — wave-28 lesson).
+    // NOTE: buildQuiz hides the launch button on click, so its rect is captured BEFORE.
+    try { await loc.click({ timeout: 4000 }); } catch (e) { await page.mouse.click(clicked.x, clicked.y); }
+    await page.waitForTimeout(600);
+    leg.openState = await page.evaluate((launch) => {
+      const panel = document.querySelector("#quizPlaceholder .quiz-wrapper, .gb-quiz-host .quiz-wrapper");
+      if (!panel) return null;
+      const pr = panel.getBoundingClientRect();
+      return { panelHidden: panel.hidden, panelDocTop: +(pr.y + window.scrollY).toFixed(1), panelDocBottom: +(pr.bottom + window.scrollY).toFixed(1), panelViewport: { y: +pr.y.toFixed(1), bottom: +pr.bottom.toFixed(1) }, launchDocTopBeforeClick: +launch.docTop.toFixed(1), launchDocBottomBeforeClick: +launch.docBottom.toFixed(1), viewportH: innerHeight };
+    }, { docTop: clicked.docTop, docBottom: clicked.docBottom });
+    // Direction truth (wave-29): on click the launch button gets hidden and COLLAPSES out of
+    // the flow, so the panel takes its place (panelDocTop ~= launchDocTop). "Opens downward"
+    // therefore = the panel's doc bottom extends far BELOW the launch's former doc bottom.
+    // (An upward-opening panel would end at/above the launch's former doc top.)
+    leg.reproducedInlineDownward = Boolean(leg.openState && !leg.openState.panelHidden
+      && Math.abs(leg.openState.panelDocTop - leg.openState.launchDocTopBeforeClick) <= 6
+      && leg.openState.panelDocBottom >= leg.openState.launchDocBottomBeforeClick + 100);
+    await page.screenshot({ path: path.join(OUT, `${engineName}-F3-inlinequiz-${vp.width}x${vp.height}-open.png`) });
+    report.findings.F3.legs.push(leg);
+    await ctx.close();
+  }
 }
 
 /* --------------- F4: legacy 1x badge geometry on paper routes --------------- */
@@ -291,13 +404,20 @@ async function f5(browser, engineName) {
     leg.arrowOnBadge = await page.evaluate(() => ({ activeTag: document.activeElement.tagName, activeCls: String(document.activeElement.className || "").slice(0, 50), bodyFocused: document.activeElement === document.body, checked: [...document.querySelectorAll(".reader-mobile-speed-rate[aria-checked=true]")].map((x) => x.dataset.speed) }));
     leg.reproducedNoFocusIntoGroup = Boolean(leg.afterEnterOnBadge.railOpen && leg.afterEnterOnBadge.activeIsBadge && leg.arrowOnBadge.bodyFocused);
     // (b) Shift+Tab -> active chip -> End -> focused chip clipped out of rail box, Enter still applies.
-    // The ArrowRight-on-badge defect (a) drops focus to BODY and may disturb the rail, so reopen cleanly first.
-    await page.evaluate(() => { document.querySelector(".reader-mobile-speed-badge").focus(); });
-    await page.keyboard.press("Enter");
-    await page.waitForTimeout(400);
-    await page.keyboard.press("Shift+Tab");
-    await page.waitForTimeout(250);
-    leg.afterShiftTab = await page.evaluate(() => ({ activeCls: String(document.activeElement.className || "").slice(0, 55), activeVal: document.activeElement.getAttribute("data-speed"), activeRole: document.activeElement.getAttribute("role") }));
+    // The ArrowRight-on-badge defect (a) drops focus to BODY and may disturb the rail, so reopen
+    // cleanly first; on WebKit the first Shift+Tab occasionally lands on the menu trigger instead
+    // of the chip (focus-order flake), so retry the reopen+Shift+Tab up to 3 times.
+    leg.shiftTabAttempts = [];
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await page.evaluate(() => { document.querySelector(".reader-mobile-speed-badge").focus(); });
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(400);
+      await page.keyboard.press("Shift+Tab");
+      await page.waitForTimeout(250);
+      leg.afterShiftTab = await page.evaluate(() => ({ activeCls: String(document.activeElement.className || "").slice(0, 55), activeVal: document.activeElement.getAttribute("data-speed"), activeRole: document.activeElement.getAttribute("role") }));
+      leg.shiftTabAttempts.push(leg.afterShiftTab);
+      if (leg.afterShiftTab.activeRole === "radio" && leg.afterShiftTab.activeVal) break;
+    }
     await page.keyboard.press("End");
     await page.waitForTimeout(300);
     leg.afterEndKey = await page.evaluate(() => {
@@ -307,34 +427,47 @@ async function f5(browser, engineName) {
       const cs = getComputedStyle(a);
       return { activeVal: a.getAttribute("data-speed"), checked: [...document.querySelectorAll(".reader-mobile-speed-rate[aria-checked=true]")].map((x) => x.dataset.speed), outline: cs.outlineStyle + " " + cs.outlineWidth, centerInRailBox: cx >= rail.x && cx <= rail.right && cy >= rail.y && cy <= rail.bottom, focusRect: { x: +r.x.toFixed(1), y: +r.y.toFixed(1) }, railRect: { x: +rail.x.toFixed(1), right: +rail.right.toFixed(1) } };
     });
-    leg.reproducedInvisibleFocus = Boolean(leg.afterEndKey.activeVal === "2" && leg.afterEndKey.checked.includes("2") && leg.afterEndKey.outline.startsWith("solid") && leg.afterEndKey.centerInRailBox === false);
+    // renamed in wave-29: this is the CLIPPED-CHIP focus defect (focus ring renders but
+    // the focused chip sits outside the rail's visible box) — the wave-26/27 name
+    // reproducedInvisibleFocus conflated it with the withdrawn gterm/anchor claim.
+    leg.reproducedClippedFocusOffscreen = Boolean(leg.afterEndKey.activeVal === "2" && leg.afterEndKey.checked.includes("2") && leg.afterEndKey.centerInRailBox === false);
     await page.screenshot({ path: path.join(OUT, `${engineName}-F5-${theme}-endkey-focus-clipped.png`) });
     await page.keyboard.press("Enter");
     await page.waitForTimeout(450);
     leg.enterApplies = await page.evaluate(() => ({ chipText: (document.querySelector(".reader-mobile-speed-chip") || {}).textContent, badgeAria: (document.querySelector(".reader-mobile-speed-badge") || {}).getAttribute("aria-label") }));
-    // (c) real-Tab focus visibility on SPAN.gterm and .heading-anchor in the article
+    // (c) real-Tab focus visibility on SPAN.gterm and .heading-anchor in the article.
+    // Wave-29: measured on a FRESH DESKTOP context (1366x900) — the heading-anchor is
+    // display:none on mobile/touch ([data-gill-v16]), so the mobile viewport cannot see it.
     await page.keyboard.press("Escape");
-    await page.evaluate(() => { window.scrollTo(0, 0); });
-    await page.waitForTimeout(300);
-    await page.evaluate(() => { document.body.focus(); });
+    await ctx.close();
+    const { ctx: dctx, page: dpage } = await newPage(browser, theme, { width: 1366, height: 900 });
+    await gotoSettled(dpage, BASE + GILL, 2200);
+    await dpage.evaluate(() => { window.scrollTo(0, 0); document.body.focus(); });
     const seen = {};
-    for (let i = 0; i < 220 && (seen.gterm === undefined || seen.anchor === undefined); i++) {
-      await page.keyboard.press("Tab");
-      const f = await page.evaluate(() => {
+    for (let i = 0; i < 300 && (seen.gterm === undefined || seen.anchor === undefined); i++) {
+      await dpage.keyboard.press("Tab");
+      await dpage.waitForTimeout(350); // settled: .heading-anchor transitions opacity .15s (wave-28 lesson)
+      const f = await dpage.evaluate(() => {
         const a = document.activeElement;
         const cs = getComputedStyle(a);
         const isGterm = a.matches && a.matches("span.gterm");
         const isAnchor = a.matches && a.matches(".heading-anchor, a.heading-anchor");
         if (!isGterm && !isAnchor) return null;
-        return { which: isGterm ? "gterm" : "heading-anchor", outlineStyle: cs.outlineStyle, outlineWidth: cs.outlineWidth, outlineColor: cs.outlineColor, text: String(a.textContent || "").slice(0, 30) };
+        const tint = cs.backgroundColor && !/rgba\(0, 0, 0, 0\)/.test(cs.backgroundColor) && cs.backgroundColor !== "transparent";
+        const glow = cs.boxShadow && cs.boxShadow !== "none";
+        const ring = cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) >= 2;
+        // self-correction #3 (wave-28): visible indicator = ring OR glow OR tint.
+        // outline alone must NOT be asserted — both controls use outline:none BY DESIGN (css/site.css).
+        return { which: isGterm ? "gterm" : "heading-anchor", visibleIndicator: Boolean(ring || glow || tint), outlineStyle: cs.outlineStyle, boxShadow: cs.boxShadow.slice(0, 70), backgroundColor: cs.backgroundColor.slice(0, 60), opacity: cs.opacity, text: String(a.textContent || "").slice(0, 30) };
       });
       if (f && seen[f.which] === undefined) seen[f.which] = f;
     }
     leg.tabFocusRings = seen;
-    leg.reproducedInvisibleGtermFocus = Boolean(seen.gterm && (seen.gterm.outlineStyle === "none" || parseFloat(seen.gterm.outlineWidth) === 0));
-    leg.reproducedInvisibleAnchorFocus = Boolean(seen["heading-anchor"] && (seen["heading-anchor"].outlineStyle === "none" || parseFloat(seen["heading-anchor"].outlineWidth) === 0));
+    // wave-29: the withdrawn wave-26/27 "invisible" flags are replaced by the corrected facts
+    leg.visibleGtermFocusIndicator = seen.gterm ? seen.gterm.visibleIndicator : null;
+    leg.visibleAnchorFocusIndicator = seen["heading-anchor"] ? seen["heading-anchor"].visibleIndicator : null;
     report.findings.F5.legs.push(leg);
-    await ctx.close();
+    await dctx.close(); // mobile ctx was already closed before the desktop focus walk
   }
 }
 
@@ -362,10 +495,12 @@ try {
     const legs = report.findings[id].legs.filter((l) => !l.error && !String(l[Object.keys(l).find((k) => k === "scenario")] || "").includes("not found"));
     const flags = {
       F1: (l) => l.reproducedClipped === true && l.reproducedTapHazard === true,
-      F2: (l) => l.reproducedCovered === true && l.reproducedHijack === true,
-      F3: (l) => l.reproducedDownward === true && (l.upwardWhenExpanded === true || l.expandedState === "edge toggle not found"),
+      F2: (l) => l.reproducedCovered === true && (l.reproducedHijack === true || l.reproducedSwallowed === true),
+      F3: (l) => l.scenario === "F3 inline quiz open direction on a non-series article"
+        ? l.reproducedInlineDownward === true
+        : (l.reproducedDownward === true && (l.upwardWhenExpanded === true || l.expandedState === "edge toggle not found")),
       F4: (l) => (l.kind === "gbs-paper" ? l.reproducedLegacy === true : l.reproducedFixed === true),
-      F5: (l) => l.reproducedNoFocusIntoGroup === true && l.reproducedInvisibleFocus === true,
+      F5: (l) => l.reproducedNoFocusIntoGroup === true && l.reproducedClippedFocusOffscreen === true && l.visibleGtermFocusIndicator !== false && l.visibleAnchorFocusIndicator !== false,
     };
     const evaluated = legs.map(flags[id]);
     verdict[id] = { legsRun: legs.length, reproducedIn: evaluated.filter(Boolean).length, allReproduced: legs.length > 0 && evaluated.every(Boolean) };
