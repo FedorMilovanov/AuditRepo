@@ -87,3 +87,11 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Windsor catalog also exposes Google Ads, Google Merchant, Google Business Profile and Yandex Metrica connectors but none have connected accounts. No Yandex Webmaster or Yandex Direct account appeared in the returned Windsor catalog.
 - Supermetrics authenticated sources: Google Analytics (GAWA) and PageSpeed Insights (PSI). Not authenticated: Google Ads (AW), Merchant Center (GMC), Google Business Profile (GMB), Search Console (GW), YouTube sources (YT2/YTPD), Yandex.Direct (YAD) and Yandex.Metrica (YAM).
 - These are connector authorization states, separate from the direct local Google/Yandex tokens and repository clients. No authorization links were opened and no account, campaign, listing, product, post or external data was modified.
+
+
+## Google GenAI official documentation cross-check
+
+- Official SDK docs confirm the `google-genai` Python SDK and `GEMINI_API_KEY` environment-variable path. `models.generate_content()` is described as the legacy interface but remains supported for existing apps; Interactions API is now the standard interface for new code.
+- Gemini Files API documents 48-hour automatic file retention, 20 GB per-project storage and 2 GB maximum per file. Sermon bot cleanup is skipped on failure paths, but this is a temporary storage/retention exposure (up to automatic expiry), not an indefinite leak.
+- The hardcoded `gemini-3.1-flash` model ID in sermon_MP3_bot is absent from Google's current published AI Studio model catalog (updated 2026-12-24). The catalog lists `gemini-3.1-flash-lite` as stable and `gemini-3-flash-preview` as preview; no silent substitution is recommended. Model availability for the bot's project remains unverified until owner confirmation or a bounded authenticated probe.
+- Official references: https://googleapis.github.io/python-genai/ ; https://ai.google.dev/gemini-api/docs/models ; https://ai.google.dev/gemini-api/docs/files .
