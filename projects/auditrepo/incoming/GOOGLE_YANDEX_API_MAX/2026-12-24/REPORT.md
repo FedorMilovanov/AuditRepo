@@ -151,3 +151,12 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Existing failure test uses mocked sleep; two new tests cover delayed readiness and bounded failure without provider calls. Windows unittest: 19/19 PASS in 0.045s (PID 25880).
 - Staged source SHA256 `68F92569D129508CAEC1576EA99266D4631D71AACB4961D0BFFCCCDA99BDFFC3`; staged test SHA256 `99B1A5E672928D1932F0D61C8DE6975C2BC890D7E724A051A0D45CC46B8B5E5F`.
 - Production source and scheduler not changed by staging. Before deployment verify original hashes, task inactivity and staged hashes; retain backups and run local regression and read-only health checks. No provider requests made by tests.
+
+
+## GEO race fix deployed to local Sites Analytics — 2026-12-24 15:18 MSK
+- Revalidated production baseline hashes before write: `geo_refresh.py` `625CAEABEF70155695626C946EE640A44C4AF344A0C7BDA8308118B7EE7CF227`; `test_geo_refresh.py` `E5F3C12E1E453B6C09CCFA1AA1EAF5F4451335D1B0E996F60D358A2FE229B3B4`. Both matched the recorded pre-edit hashes.
+- Initial process guard accidentally matched the PowerShell wrapper itself because its command line contained the filename strings; it aborted before creating backups or changing files. A corrected guard excluded the current PID and matched only Python/Pythonw processes. It returned `NO_GEO_DAILY_PYTHON_PROCESS`; both scheduled tasks were Ready, not Running.
+- Transactional deployment then backed up both production files and copied the previously tested staged versions. Production-path `python -m unittest test_geo_refresh -v`: 19/19 PASS in 0.026s.
+- Deployed SHA256: source `68F92569D129508CAEC1576EA99266D4631D71AACB4961D0BFFCCCDA99BDFFC3`; tests `99B1A5E672928D1932F0D61C8DE6975C2BC890D7E724A051A0D45CC46B8B5E5F`. Backups: `geo_refresh.py.bak-20261224-151824`, `test_geo_refresh.py.bak-20261224-151824` in the same SitesAnalytics directory.
+- The deployed behavior polls `scheduled_health(end)` immediately and then at five-second intervals for at most 60 seconds (13 checks total); it makes no provider request until Daily is accepted and retains the original fail-closed `DAILY_NOT_HEALTHY` outcome at timeout. Scheduler definitions and provider credentials were not changed.
+- A separate read-only post-deployment `daily_run.py --check` followed by `geo_refresh.py --check` is still pending at Desktop Commander call `940c2f6f-eab9-4cf1-9207-54dfac09553e`; recover this exact call before any duplicate check.
