@@ -79,3 +79,26 @@ This is a research routing catalog for the global API MAX inventory. It records 
 - **Unknown / blocked:** required source, account access, token or current provider response is unavailable.
 
 Do not collapse these states. A verification HTML file, browser analytics tag, IndexNow key, third-party CLI, MCP connector or manually exported CSV is not a direct API client.
+
+
+## Connected intermediary / MCP connector inventory — 2026-12-24
+
+This section records connector account metadata only. Connectors are intermediary integrations, not repository-owned API clients; no source rows or private metrics were requested.
+
+### Windsor.ai
+
+- Connected GA4: 2 properties/accounts — Milovi Cake and The Legendary Poet.
+- Connected Search Console: 5 properties — Cake, Poet, Gospod Bog, and two legacy GB article URL properties.
+- Connected YouTube: 1 account. Connector metadata explicitly says this login is read-only and cannot read/change comments, upload videos, or change videos/playlists. This is distinct from VCM's direct OAuth client.
+- Available but zero connected accounts: Google Ads, Google Merchant, Google Business Profile, Yandex Metrica. No Yandex Webmaster or Yandex Direct account appeared in the connector catalog returned for this team.
+
+### Supermetrics
+
+- Authenticated sources: Google Analytics (GAWA) and Google PageSpeed Insights (PSI).
+- Not authenticated: Google Ads (AW), Google Merchant Center (GMC), Google Business Profile / Google My Business (GMB), Google Search Console (GW), YouTube advertising/public sources (YT2/YTPD), Yandex.Direct (YAD) and Yandex.Metrica (YAM).
+- These statuses describe Supermetrics' own connector authorization, not the user's direct Google/Yandex OAuth tokens. In particular, Supermetrics GSC is not authenticated even though Windsor Search Console has five connected properties and the local Sites Analytics collector has its own direct GSC client.
+
+### Access boundary
+
+- Only connector metadata and authentication-status labels were read. No accounts were connected, disconnected, reauthorized or modified; no login/authorization URLs were opened; no campaigns, posts, products, locations or other external data were changed.
+- Do not infer a provider API permission from a connected connector. For example, the Windsor YouTube connector's read-only restriction is separate from VCM's direct YouTube OAuth scope and project quota.
