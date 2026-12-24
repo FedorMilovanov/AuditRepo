@@ -447,3 +447,6 @@ Verified provider outcome:
 - Durable outcome file `content/telegram/lordchrist/dispatches/quote-batch-v8/51535057511-1/outcome.json`; durable ledger `content/telegram/lordchrist/quote-batch-v8-publication-ledger.json` records `published/verified`, timestamp and message identity.
 
 Only one `sent=true` result appears in the job log. The separate public GET readback was not independently verified in this audit (the public t.me URL was inaccessible through the available browser fetch); do not conflate provider receipt verification with public readback. No schedule or production setting was changed; no publication was initiated by this session.
+
+
+Follow-up on scheduled run claim evidence: the exact dispatch, claim, outcome and quote-batch V8 ledger were fetched at state commit `d7e8c1e5`. The claim metadata is lease schema v1 and contains no hostname, so under PR #1407's new diagnostic policy this historical lease would remain unresolved if PID recovery were needed; it must not be locally probed or used to authorize replay. This run has a verified provider receipt and published ledger, so no recovery/retry is indicated. New claims will use v2 hostname binding after that PR is integrated.
