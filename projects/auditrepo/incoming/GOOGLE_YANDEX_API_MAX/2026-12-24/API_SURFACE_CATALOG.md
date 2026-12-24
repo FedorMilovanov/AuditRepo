@@ -132,3 +132,9 @@ This section records connector account metadata only. Connectors are intermediar
 - Official Metrica docs distinguish `metrika:read` (statistics/counter metadata) from `metrika:write` (counter changes and data uploads). The local Reports API reader needs read access only; no write/import scopes should be granted for this job.
 - The Yandex Webmaster OAuth quickstart currently lists `webmaster:hostinfo` and `webmaster:verify` for its sample application. The local collector uses only GET endpoints (`/user`, `/hosts`, search-query history) and does not verify/add hosts. Confirm the provider's actual minimum permission requirements for these read methods before assuming `webmaster:verify` is necessary; do not broaden scopes without evidence.
 - Sources: https://yandex.com/dev/metrika/en/intro/authorization ; https://yandex.com/dev/webmaster/doc/en/tasks/how-to-get-oauth .
+
+
+### Supermetrics GA4 account reconciliation
+
+- Supermetrics GAWA account discovery returned exactly two properties: Milovi Cake and The Legendary Poet. These names match the two connected GA4 properties returned by Windsor.ai. No additional GA4 property was surfaced by these two connector accounts.
+- Account identifiers and login emails were not written to the public registry. This corroborates connector-level property coverage only; it does not replace the direct Sites Analytics OAuth reader or certify every metric/query permission.
