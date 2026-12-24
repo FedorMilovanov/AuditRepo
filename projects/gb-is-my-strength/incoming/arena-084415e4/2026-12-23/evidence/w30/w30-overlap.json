@@ -1,0 +1,512 @@
+{
+ "generatedAt": "2026-12-24T00:18:30.769Z",
+ "anchor": "Product head 8c68656e4 (PR #2583), served strangler build",
+ "legs": [
+  {
+   "engine": "chromium",
+   "scenario": "S1 gill 1366x900 expanded right column, quiz open upward",
+   "before": {
+    "docH": 27784,
+    "scrollerRect": {
+     "y": 0,
+     "bottom": 96
+    }
+   },
+   "after": {
+    "panelRect": {
+     "x": 1077.5,
+     "y": 514,
+     "right": 1354,
+     "bottom": 882
+    },
+    "viewport": {
+     "w": 1366,
+     "h": 900
+    },
+    "docHeight": 27784,
+    "overlaps": []
+   },
+   "panelOpen": true,
+   "docHeightDelta": 0
+  },
+  {
+   "engine": "chromium",
+   "scenario": "S2 gill 1366x768 default, quiz open downward (flow vs overlay)",
+   "panelOpen": true,
+   "before": {
+    "docH": 27679
+   },
+   "after": {
+    "panelRect": {
+     "x": 361.4,
+     "y": 361.2,
+     "right": 1004.6,
+     "bottom": 778
+    },
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "docHeight": 28036,
+    "overlaps": [
+     {
+      "sel": "ARTICLE.article-body",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 416.8
+      },
+      "blockRect": {
+       "y": -23982,
+       "bottom": 2854.3,
+       "x": 324.5,
+       "right": 1041.5
+      },
+      "panelWinsHit": true,
+      "hitCls": "BUTTON"
+     },
+     {
+      "sel": "DIV.",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 416.8
+      },
+      "blockRect": {
+       "y": 361.2,
+       "bottom": 778,
+       "x": 361.4,
+       "right": 1004.6
+      },
+      "panelWinsHit": true,
+      "hitCls": "BUTTON"
+     }
+    ]
+   },
+   "docHeightDelta": 357
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 1366,
+    "height": 768
+   },
+   "scenario": "S3 kod-da-vinchi inline quiz open (flow vs overlay)",
+   "before": {
+    "docH": 31550
+   },
+   "after": {
+    "panelRect": {
+     "x": 361.4,
+     "y": 298.8,
+     "right": 1004.6,
+     "bottom": 696.4
+    },
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "docHeight": 31892,
+    "overlaps": [
+     {
+      "sel": "ARTICLE.article-body",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 397.6
+      },
+      "blockRect": {
+       "y": -22297.2,
+       "bottom": 7546.4,
+       "x": 324.5,
+       "right": 1041.5
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     },
+     {
+      "sel": "DIV.gb-quiz-host",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 397.6
+      },
+      "blockRect": {
+       "y": 298.8,
+       "bottom": 696.4,
+       "x": 361.4,
+       "right": 1004.6
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     }
+    ]
+   },
+   "docHeightDelta": 342
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 390,
+    "height": 600
+   },
+   "scenario": "S3 kod-da-vinchi inline quiz open (flow vs overlay)",
+   "before": {
+    "docH": 40135
+   },
+   "after": {
+    "panelRect": {
+     "x": 39.6,
+     "y": 148.6,
+     "right": 350.4,
+     "bottom": 528.3
+    },
+    "viewport": {
+     "w": 390,
+     "h": 600
+    },
+    "docHeight": 40458,
+    "overlaps": [
+     {
+      "sel": "ARTICLE.article-body",
+      "overlapPx": {
+       "x": 310.8,
+       "y": 379.7
+      },
+      "blockRect": {
+       "y": -30219,
+       "bottom": 8217.4,
+       "x": 39.6,
+       "right": 350.4
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     },
+     {
+      "sel": "DIV.gb-quiz-host",
+      "overlapPx": {
+       "x": 310.8,
+       "y": 379.7
+      },
+      "blockRect": {
+       "y": 148.6,
+       "bottom": 528.3,
+       "x": 39.6,
+       "right": 350.4
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     }
+    ]
+   },
+   "docHeightDelta": 323
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 390,
+    "height": 600
+   },
+   "scenario": "S4 gill mobile: OPEN quiz options vs fixed bottom bar",
+   "openAfterTap": false,
+   "note": "bottom-edge tap did not open (F2) — retrying from a cleared position",
+   "openAfterRetry": false,
+   "locatorClickError": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#gbAnalytic",
+   "openAfterLocator": false,
+   "openState": {
+    "open": false
+   }
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 320,
+    "height": 568
+   },
+   "scenario": "S4 gill mobile: OPEN quiz options vs fixed bottom bar",
+   "openAfterTap": false,
+   "note": "bottom-edge tap did not open (F2) — retrying from a cleared position",
+   "openAfterRetry": true,
+   "atDocEnd": {
+    "open": true,
+    "scrollY": 46813,
+    "barRect": {
+     "y": 506,
+     "h": 62
+    },
+    "panelBottom": -2347.8,
+    "controlsTotal": 4,
+    "controlsInViewport": 0,
+    "controlsInBarZone": 0,
+    "barZoneControls": [],
+    "belowFold": 4
+   },
+   "openState": {
+    "open": true,
+    "panelRect": {
+     "y": -3091.1,
+     "bottom": -2347.8
+    },
+    "barRect": {
+     "y": 506,
+     "h": 62
+    },
+    "controlsTotal": 4,
+    "controlsInViewport": 0,
+    "controlsCoveredByBar": 0,
+    "covered": [],
+    "belowFold": 4,
+    "docH": 47381
+   }
+  },
+  {
+   "engine": "webkit",
+   "scenario": "S1 gill 1366x900 expanded right column, quiz open upward",
+   "before": {
+    "docH": 27731,
+    "scrollerRect": {
+     "y": 0,
+     "bottom": 96
+    }
+   },
+   "after": {
+    "panelRect": {
+     "x": 1077.5,
+     "y": 514,
+     "right": 1354,
+     "bottom": 882
+    },
+    "viewport": {
+     "w": 1366,
+     "h": 900
+    },
+    "docHeight": 27731,
+    "overlaps": []
+   },
+   "panelOpen": true,
+   "docHeightDelta": 0
+  },
+  {
+   "engine": "webkit",
+   "scenario": "S2 gill 1366x768 default, quiz open downward (flow vs overlay)",
+   "panelOpen": true,
+   "before": {
+    "docH": 27625
+   },
+   "after": {
+    "panelRect": {
+     "x": 361.4,
+     "y": 361.5,
+     "right": 1004.6,
+     "bottom": 778.3
+    },
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "docHeight": 27982,
+    "overlaps": [
+     {
+      "sel": "ARTICLE.article-body",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 416.8
+      },
+      "blockRect": {
+       "y": -23927.2,
+       "bottom": 2854.6,
+       "x": 324.5,
+       "right": 1041.5
+      },
+      "panelWinsHit": true,
+      "hitCls": "BUTTON"
+     },
+     {
+      "sel": "DIV.",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 416.8
+      },
+      "blockRect": {
+       "y": 361.5,
+       "bottom": 778.3,
+       "x": 361.4,
+       "right": 1004.6
+      },
+      "panelWinsHit": true,
+      "hitCls": "BUTTON"
+     }
+    ]
+   },
+   "docHeightDelta": 357
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 1366,
+    "height": 768
+   },
+   "scenario": "S3 kod-da-vinchi inline quiz open (flow vs overlay)",
+   "before": {
+    "docH": 31461
+   },
+   "after": {
+    "panelRect": {
+     "x": 361.4,
+     "y": 297.9,
+     "right": 1004.6,
+     "bottom": 695.5
+    },
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "docHeight": 31802,
+    "overlaps": [
+     {
+      "sel": "ARTICLE.article-body",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 397.6
+      },
+      "blockRect": {
+       "y": -22237.3,
+       "bottom": 7516.9,
+       "x": 324.5,
+       "right": 1041.5
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     },
+     {
+      "sel": "DIV.gb-quiz-host",
+      "overlapPx": {
+       "x": 643.2,
+       "y": 397.6
+      },
+      "blockRect": {
+       "y": 297.9,
+       "bottom": 695.5,
+       "x": 361.4,
+       "right": 1004.6
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     }
+    ]
+   },
+   "docHeightDelta": 341
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 390,
+    "height": 600
+   },
+   "scenario": "S3 kod-da-vinchi inline quiz open (flow vs overlay)",
+   "before": {
+    "docH": 40093
+   },
+   "after": {
+    "panelRect": {
+     "x": 39.6,
+     "y": 148.3,
+     "right": 350.4,
+     "bottom": 527.9
+    },
+    "viewport": {
+     "w": 390,
+     "h": 600
+    },
+    "docHeight": 40416,
+    "overlaps": [
+     {
+      "sel": "ARTICLE.article-body",
+      "overlapPx": {
+       "x": 310.8,
+       "y": 379.6
+      },
+      "blockRect": {
+       "y": -30194,
+       "bottom": 8200.3,
+       "x": 39.6,
+       "right": 350.4
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     },
+     {
+      "sel": "DIV.gb-quiz-host",
+      "overlapPx": {
+       "x": 310.8,
+       "y": 379.6
+      },
+      "blockRect": {
+       "y": 148.3,
+       "bottom": 527.9,
+       "x": 39.6,
+       "right": 350.4
+      },
+      "panelWinsHit": true,
+      "hitCls": "quiz-option"
+     }
+    ]
+   },
+   "docHeightDelta": 323
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 390,
+    "height": 600
+   },
+   "scenario": "S4 gill mobile: OPEN quiz options vs fixed bottom bar",
+   "openAfterTap": false,
+   "note": "bottom-edge tap did not open (F2) — retrying from a cleared position",
+   "openAfterRetry": false,
+   "locatorClickError": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#gbAnalytic",
+   "openAfterLocator": false,
+   "openState": {
+    "open": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 320,
+    "height": 568
+   },
+   "scenario": "S4 gill mobile: OPEN quiz options vs fixed bottom bar",
+   "openAfterTap": false,
+   "note": "bottom-edge tap did not open (F2) — retrying from a cleared position",
+   "openAfterRetry": true,
+   "atDocEnd": {
+    "open": true,
+    "scrollY": 47131,
+    "barRect": {
+     "y": 506,
+     "h": 62
+    },
+    "panelBottom": -2347.4,
+    "controlsTotal": 4,
+    "controlsInViewport": 0,
+    "controlsInBarZone": 0,
+    "barZoneControls": [],
+    "belowFold": 4
+   },
+   "openState": {
+    "open": true,
+    "panelRect": {
+     "y": -3090.6,
+     "bottom": -2347.4
+    },
+    "barRect": {
+     "y": 506,
+     "h": 62
+    },
+    "controlsTotal": 4,
+    "controlsInViewport": 0,
+    "controlsCoveredByBar": 0,
+    "covered": [],
+    "belowFold": 4,
+    "docH": 47699
+   }
+  }
+ ]
+}
