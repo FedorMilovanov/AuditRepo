@@ -497,3 +497,12 @@ After the public Telegram readback note and direct CI witness corrections, the c
 
 
 Quote-batch V8 ledger reconciliation at state branch HEAD `d7e8c1e5a9ce21b43be74cecc9e16ded681aba51`: parsed `quote-batch-v8-publication-ledger.json` contains exactly six entries and all six are `published / verified`, with Telegram message IDs 1664, 1665, 1667, 1668, 1669 and 1670. Thus the 23 Dec snapshot's 5/6 state is superseded; current durable V8 state is 6/6 provider-verified. A23 (#1670) additionally has public identity and opening-text readback; full body/hashtag byte equality was not tested.
+
+
+### Telegram state-branch inventory — 24 Dec
+
+Read-only current branch snapshots:
+- `state/lordchrist-telegram` HEAD `d7e8c1e5`: Quote-batch V8 ledger 6/6 published/verified; latest A23 #1670, provider receipt and public identity/opening-text readback confirmed.
+- `state/milovi-cake-telegram` HEAD `8a5bea9f` (last update 24 Nov): feed index has 23 entries, 3 published/verified (message IDs 27, 28, 30) and 20 pending with `provider_effect=impossible`, `intent_id=null`, `message_id=null`, and no attempted/updated timestamp. These 20 are unattempted queue items, not failed sends; their freshness/approval policy must be checked before any future action. No dispatch was initiated.
+- `state/svodka-telegram` HEAD `b7c06009` (last update 19 Aug): 14/14 entries are `skipped`, `provider_effect=impossible`; each records a freshness deadline expired before dispatch. This is a terminal no-send state, not a retry backlog.
+No state branch was mutated by this audit.
