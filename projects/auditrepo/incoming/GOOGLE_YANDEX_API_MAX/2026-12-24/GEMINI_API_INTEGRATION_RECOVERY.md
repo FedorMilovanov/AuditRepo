@@ -63,7 +63,7 @@ Official sources:
 
 ## 3. Ownership and safe action
 
-No Baptist Product file was changed. This is a global API department finding and must be handed to the Baptist Product owner for a narrow repair. Do not create a competing branch if a current owner/agent already controls that repository.
+No Baptist Product file was changed. The finding has been handed off as [Baptist issue #14](https://github.com/FedorMilovanov/baptist/issues/14). The issue is unassigned; the repository currently has several open Dependabot PRs, but none changes the Gemini SDK or client secret boundary. Do not create a competing implementation branch if a project owner/agent takes the issue.
 
 The exact next steps are:
 1. Check Baptist repository current open PRs/issues and assigned owner.
