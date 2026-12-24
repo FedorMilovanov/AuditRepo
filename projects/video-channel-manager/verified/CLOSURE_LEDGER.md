@@ -195,3 +195,38 @@ This is a map of tested guarantees and remaining limits, not a declaration that 
 ### Aggregate bounded evidence
 - Three isolated Windows 11 / Python 3.11.9 runs on the prior Product MAIN-based worktree: **257 passed, 1 skipped** across Instagram, VK, Wave Engine, scheduler and manual-wave test files.
 - No live provider requests, posts, uploads, media_publish, schedule changes, production mutation or secret changes. These tests are evidence for the named code paths only; all untested lanes remain open.
+
+## 2026-12-24 — GitHub scheduler / manual-operation trigger map (Product MAIN acf85313)
+This trigger map is source-level evidence only. No workflow was dispatched by this audit.
+
+- Instagram:
+  - lord-god-instagram-carousel-cloud-20261116.yml: workflow_dispatch only; explicit owner-approval hold, LORD_GOD_CLOUD_MODE=preflight, contents:read; no cron.
+  - lord-god-instagram-quote-cloud-20261111.yml: workflow_dispatch only; cloud mode preflight; no cron.
+  - lord-god-instagram-quote-readback-20261112.yml: workflow_dispatch only; GET-only readback, no POST; no cron.
+  - Consequence: these three Instagram workflows do not provide an active scheduled publisher. The local resumable CLI and manual preflight paths remain distinct; no real Instagram action was run.
+
+- VK:
+  - lord-god-vk-postponed-wave.yml: workflow_dispatch only; separate provider-inert prepare and guarded apply jobs. Apply requires the exact successful prepare run ID, plan_self_digest, operation_set_digest and confirmation string. It is not a cron workflow.
+  - lord-god-vk-community-key-canary.yml: workflow_dispatch only; the explicitly confirmed one-post canary can cause a real provider effect. It was not dispatched because Phase 5 forbids real publications.
+  - Consequence: VK wave preparation is manual; an apply is a separately guarded manual operation, not an unattended scheduler.
+
+- Telegram / Telegraph:
+  - lordchrist-telegram-poster.yml: workflow_dispatch only; historical cycle ended 2026-10-03 with backfill_policy=none.
+  - lordchrist-telegraph-poster.yml: workflow_dispatch only; explicitly confirmed manual Telegraph actions; automated Charnock reissues are assigned to the separate scheduled workflow.
+  - lordchrist-reconcile-provider-outcome.yml: workflow_dispatch only; requires exact source run ID/attempt, publication ID, queue digest and recovery confirmation. It is an operator reconciliation path, not a resend path.
+
+- Charnock scheduled reissue:
+  - lordchrist-charnock-scheduled-reissue.yml has Tuesday/Friday cron attempts around the 12:05 Moscow slot, plus a daily 08:19 UTC GET-only readback trigger. The workflow source explicitly limits actual sends to the 12:05–13:59 MSK window, has no missed-day backfill, and requires owner-only exact confirmation for manual fallback.
+  - Job concurrency is serialized with cancel-in-progress=false and queue=max. A workflow rerun is explicitly forbidden; reconciliation is the required response to an ambiguous outcome.
+
+- Quote-v6 scheduled publisher:
+  - lordchrist-quote-v6-publisher.yml has daily cron attempts with an initial read-only admission job and a durable ledger gate intended to permit at most one verified publication per day. Manual actions include initialize, publish, migrate and skip-blocked, each with action-specific confirmation.
+  - The admission job is advisory/read-only; it does not itself grant mutation authority.
+
+- Shorts4 and release backlog:
+  - lordchrist-shorts4-publisher.yml is manual-only because the Nov 8–15 2026 schedule window elapsed; its workflow comment says consumed CI workflow_run and expired crons were retired.
+  - lordchrist-release-backlog.yml retains a daily schedule but is a contents:read/actions:read backlog report, not a provider writer.
+
+- Operational boundary:
+  - Workflow definitions prove trigger configuration and guards, not that every scheduled run was delivered, executed, or had provider success. No active Task Scheduler inventory was established in this audit; a read-only local enumeration did not return a retained result.
+  - No schedule, secret, environment, state branch, publication ledger or provider was modified.
