@@ -571,3 +571,15 @@ No changes were made to dirty historical combined worktrees. No provider, produc
 - #1406 latest exact PR HEAD remains `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9`. CI `51474833496`, Pillow `51474833437`, gitleaks `51474833508`, feed contract `51474833462`, and Svodka/harvest review workflows were still queued at the last poll. Two auxiliary workflows have now completed successfully: Slot alert acceptance `51474833419` and provider-inert quality `51474833421`. The latter's exact-head steps all completed successfully, including focused regressions and provider-inert policy assertions.
 - Desktop Commander still has concurrent pending/executing calls from other sessions, including process starts and reads. No new Windows command was issued; do not retry outstanding calls.
 - The AuditRepo PR #797 documents were updated again to reflect the new #1405 HEAD, the Windows dual-Python/combined compatibility results on its previous code-equivalent head, and the #1406 provider-inert workflow PASS. Phase 5 remains open.
+
+
+### 15.18 #1406 auxiliary workflow completion — 24 Dec 00:47 UTC
+
+On exact #1406 HEAD `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9`, these workflows are now confirmed completed:
+- `51474833419` Slot alert acceptance — success.
+- `51474833421` Provider-inert quality — success; all job steps completed, including focused regressions and provider-inert policy assertions.
+- `51474833437` Pillow runtime compatibility — success; exact hash-locked Milovi photo publisher runtime and perceptual-hash path passed.
+- `51474833462` Permanent feed contract — success; every exact Milovi feed bundle and permanent workflow topology passed.
+- `51474833417` Custom emoji harvest — success for public historical exemplar harvesting and proof upload. Read-only Bot API verification and downstream checkpoint steps were skipped on pull_request, as expected.
+
+Still queued: core CI `51474833496` and gitleaks `51474833508`; Svodka rollout candidate `51474833439` also remained queued. The auxiliary passes do not certify the full PR or the provider-boundary crash test. No real Bot API call or Telegram publication was made.
