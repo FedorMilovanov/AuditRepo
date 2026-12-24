@@ -95,3 +95,22 @@ Official sources:
 - https://yandex.com/dev/direct/doc/en/concepts/access
 - https://yandex.com/dev/direct/doc/en/concepts/auth-token
 - https://yandex.com/dev/direct/doc/en/concepts/units
+
+
+## 8. Yandex Maps commercial licensing and data-retention constraints
+
+Yandex Maps API products are separately licensed and billed (JavaScript/geocoder, Organization Search, Static API, MapKit, routing/distance matrix, etc.). Organization Search basic license prohibits storing or modifying returned data. Free API use is limited to publicly accessible projects; the Yandex attribution and "Open in Maps" button must remain visible. The GB Atlas uses a project-owned SVG engine and local route/geography resources, so introducing Yandex Maps would add a new recurring license and data-use constraints without a demonstrated feature need.
+
+Official sources:
+- https://yandex.com/dev/commercial/doc/en/concepts/geosearch
+- https://yandex.com/maps-api/tariffs
+- https://yandex.com/dev/commercial/doc/en/
+
+## 9. Yandex Cloud authentication model
+
+Yandex Cloud APIs use IAM Bearer tokens. Service accounts can obtain short-lived IAM tokens, while API keys are service-account credentials that can be restricted by scope and validity. The Cloud API key docs list a broad default scope set when no explicit scopes are supplied; create narrowly scoped, expiring keys only where a concrete service requires them. This is separate from Yandex OAuth tokens used by Webmaster/Metrica.
+
+Official sources:
+- https://yandex.cloud/en/docs/compute/api-ref/authentication
+- https://yandex.cloud/en/docs/iam/concepts/authorization/api-key
+- https://yandex.cloud/en/docs/iam/concepts/users/service-accounts
