@@ -170,3 +170,20 @@ This section supersedes any earlier statements in this file that the workstation
 - GitHub Actions secret endpoints are unavailable through the GitHub connector. No secret values were accessed. Vercel project listing returned zero projects.
 
 The original cloud-only/no-load checkpoint remains valid as historical provenance, but must not be used as current status after this superseding evidence.
+
+
+## Repository tree inventory extension — 2026-12-24
+
+A complete owner repository listing returned 19 repositories: 18 non-archived repositories with populated Git trees and one archived empty repository (`baptist---2`, GitHub returned 409 `Git Repository is empty`). Recursive `main` tree inspection completed without truncation for all 18 non-empty repositories. The inventory included public and private repositories; the GitHub code-search index was unavailable for most, so the recursive tree method was used rather than treating empty code-search results as proof of absence.
+
+API-related path findings include:
+- `gb-is-my-strength`: Yandex Webmaster SEO contract, Metrica fixture contract, verification files, browser-side analytics runtime (no direct server API client inferred from these alone).
+- `Milovi_Cake`, `Milovi_School`, `TheLegendaryPoet`: Google/Yandex verification files and consent-gated browser analytics. These are website tag/verification surfaces, not direct server API clients.
+- `mp3telegrambot`: unofficial Yandex VOT LiveDub client (`services/yandex_live_dub.py`, `vot_helper/`, 2.x dependency contract); this is separate from the Gemini integration excluded by the owner.
+- `video-channel-manager`: canonical YouTube Data API OAuth reader and quota controls.
+- `baptist`: frontend Gemini client candidate already documented separately; no other API source was established by path-name scan.
+- `Research`: Google Drive-related offline/connector audit helper, not evidence of direct Drive REST OAuth client.
+- `FedorMilovanov.github.io`: Yandex verification file only.
+- `bible-bot`, `sermon_MP3_bot`, `baptist2`, `gb-vosk-tts`, `DeepMovieReview`, `PromptRepo`, `arena-local-bridge`, `FedorMilovanov`: no API-related path matched the bounded filename scan; this is not a full source-code negative proof. `sermon_MP3_bot` has a separately known Google GenAI integration and was not investigated further here.
+
+This is a repository-tree path inventory, not a line-by-line code audit of all 18 repositories. Source evidence and confidence must remain scoped to inspected files.
