@@ -320,5 +320,5 @@ grid-изоляция / initial-letter-буквица.
 - **Их контракт на `8d43b3c5`:** WebKit 1440×1000 **FAIL** (Split View dialog timeout — регрессия с `7e0b9069` НЕ починена); WebKit 320×760 **флаки** (прогон 1 FAIL negative witness «for the wrong reason», прогон 2 PASS — нестабильность, не стабильная регрессия); Chromium 320×760 **PASS** (Ной жив, initial=5).
 - **ce-history v4 на `8d43b3c5`:** app-Back нормален (A2: l1, камера PRESERVED, фокус g[abram]); **L2 reload сломан** (R0 hrefBefore=?atlas=svg БЕЗ person, R1 после reload level=l0, BODY, href без person); browser Back регрессии живы (L1 skip, камера RESET, BODY); Escape/app-Back камера PRESERVED.
 - **Обновлённая таблица голов в r35 §4:** `8d43b3c5` не изменил картину P1 — единственное полное решение по-прежнему Draft PR #2601 `603f853a`.
-- **Evidence:** `2026-12-24-r35/` (REPORT §1–5, таблица 5 голов, 6 evidence, tools/ce-history.cjs v4); ждёт интеграции PR.
+- **Evidence:** `2026-12-24-r35/` (REPORT §1–5, таблица 5 голов, 6 evidence, tools/ce-history.cjs v4). **ИНТЕГРИРОВАНО В MAIN:** PR #834 (MERGED). Ответ-статус отправлен в #798 (новая голова `8d43b3c5` — числа и таблица) + копия #739.
 - **Следующий шаг:** интеграция r35 в MAIN; краткий ответ-статус в #798 (новая голова `8d43b3c5` — что изменилось по числам); продолжение мониторинга.
