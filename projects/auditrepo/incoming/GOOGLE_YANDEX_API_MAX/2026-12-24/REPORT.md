@@ -239,3 +239,12 @@ Workstation verification remains pending; no platform-property inventory was ret
 - Yandex Metrica reporting requires a separate OAuth app with `metrika:read`; do not request `metrika:write` for read-only reports. Reporting endpoint `/stat/v1/data`. Published quotas: 200 report calls / 5 minutes, 3 concurrent calls per user, 5,000 API requests/day per user. No Metrica Reporting API client or OAuth token has been confirmed in inspected source.
 - Do not reuse VOT token. VOT, Webmaster and Metrica are separate OAuth clients and permissions. Next step is inventory existing owner's authorized app/token metadata only, without exposing token values, before considering new registration or consent.
 - Official docs: https://yandex.ru/dev/webmaster/doc/ru/tasks/how-to-get-oauth ; https://yandex.com/dev/webmaster/doc/en/reference/hosts ; https://yandex.com/dev/metrika/en/intro/authorization ; https://yandex.com/dev/metrika/en/stat/openapi/data ; https://yandex.com/dev/metrika/en/intro/quotas .
+
+
+## Critical correction to provisional Yandex API status — 2026-12-24 16:20 MSK
+
+The prior paragraph stating that no Yandex Webmaster or Metrica OAuth client had been confirmed was too broad and is superseded by `LOCAL_SITES_ANALYTICS_CODE_PATHS.md` and `SITES_ANALYTICS_AND_EXISTING_AUTH_EVIDENCE.md` already present in this PR.
+
+The local Windows `SitesAnalytics` source was inspected: `collect_yandex_report.py` directly calls Webmaster API v4 (user → hosts → search-query history for four site aliases) and Metrica Reports API (`/stat/v1/data` for six aliases). It reads `Yandex_APP_METRIC` from MP3Bot's local `.env` and uses it for both APIs. The actual `.env`, token value and effective scopes were not opened; current Yandex token validity remains unverified. Historical live evidence includes direct Webmaster reads and HTTP 200 unsampled Metrica response for Maps counter 92195831.
+
+The correct status is **both direct Yandex API clients confirmed; historical live evidence exists; current auth/scopes require a redacted check**. `Yandex_APP_METRIC` is distinct from VOT LiveDub's `VOT_API_TOKEN` / `YANDEX_OAUTH_TOKEN`. Do not create a replacement client, request new scopes, rotate, duplicate or move the token. Preserve the existing owner-managed credential path until its owner confirms scope and lifecycle.
