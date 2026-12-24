@@ -376,3 +376,10 @@ Exact PR head `32400a36529e391a57cb3e922e9289fcb65f8e88` is now fully green:
 - Total exact-head workflow certification: 10/10 PASS.
 - #1404 remains independently 4/4 PASS at `af205871d0dea3b953430401d1e72d1e4d32aa00`.
 - Combined #1404+#1405 compatibility is not yet recertified on exact #1405 `32400a36`; previous 91-test integration was on code-equivalent pre-format head `f0c48d5e`. Do not promote that result to the current exact head.
+
+
+### Wave 6 follow-up — tighten the conflicting-header fixture — 24 Dec
+
+Windows 11 / Python 3.12 focused run on #1406 head `1179530d` passed Ruff lint and format but exposed one remaining assertion mismatch in `tests/test_telegram_retry_evidence.py::test_conflicting_http_header_requires_reconciliation`: the fixture expected `payload_sha256` even though the V6 publisher writes both `observed_at_utc` and `payload_sha256` only when `exc.retryable is True`. With conflicting HTTP/body delay evidence, the transport correctly emits `code: null`, `retryable: false`, and no retry timestamp or payload hash. This is intentionally incomplete evidence and must force reconciliation, not authorize retry.
+
+Corrected the fixture to assert the exact non-retryable rejection object `{"code": null, "retryable": false, "retry_after_seconds": null}` when the HTTP header conflicts. Normal unambiguous 429 still asserts timestamp and payload digest. New exact #1406 head: `3189f6b2c7f1b38befd8597699eb125ab88ca806`. Local re-run on this head and fresh CI `51540555221` are pending; no PASS is claimed yet.
