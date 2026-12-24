@@ -1,6 +1,64 @@
 {
   "schemaVersion": 1,
   "productSnapshot": "43fc2d9af2229fcc2e4fcf87094b7977142d3179",
+  "fixtureStatus": "historical-43fc2d9-main-baseline-cases; not current rendered captures",
+  "sourceReadbackAtW13": "e86fac109c7d6888d60c0e4c47925e387daf42ca",
+  "sourceProvenanceAtW13Readback": {
+    "enginePath": "karty/_engine/map-engine.js",
+    "engineGitBlob": "328ff380d622e9617250365fa817911069a5b6cc",
+    "avraamRoutePath": "karty/avraam/route.json",
+    "avraamRouteGitBlob": "5f1abddb90f5781188eb0bfd6d30ac260f50fc23",
+    "ishodRoutePath": "karty/ishod/route.json",
+    "ishodRouteGitBlob": "003dc13674dfa472fae707bad2a065f07f221f66",
+    "ishodAuthorityPath": "karty/ishod/pihahiroth-authority.json",
+    "ishodAuthorityGitBlob": "23d659fb0769cbd0bf97da77af697536e36ad3ab",
+    "avraamBrowserHarnessPath": "scripts/avraam-reference-baseline.mjs",
+    "avraamBrowserHarnessGitBlob": "203299f8f5c31d75e2b074bf4f53fe3e4978c1e0",
+    "ishodBrowserHarnessPath": "scripts/ishod-basemap-browser-test.mjs",
+    "ishodBrowserHarnessGitBlob": "1ed892996df7612b9d4ba2752f8427843e3893bf"
+  },
+  "latestMainSourceRefresh": {
+    "productMain": "1a9b1ecc492639e521ecacff04434e5443861110",
+    "readAtUtc": "2026-12-23T23:52:50Z",
+    "method": "GitHub contents API blob readback; source identity only",
+    "sourceBlobs": {
+      "karty/_engine/map-engine.js": "328ff380d622e9617250365fa817911069a5b6cc",
+      "karty/avraam/route.json": "5f1abddb90f5781188eb0bfd6d30ac260f50fc23",
+      "karty/ishod/route.json": "003dc13674dfa472fae707bad2a065f07f221f66",
+      "karty/ishod/pihahiroth-authority.json": "23d659fb0769cbd0bf97da77af697536e36ad3ab",
+      "scripts/avraam-reference-baseline.mjs": "203299f8f5c31d75e2b074bf4f53fe3e4978c1e0",
+      "scripts/ishod-basemap-browser-test.mjs": "1ed892996df7612b9d4ba2752f8427843e3893bf"
+    }
+  },
+  "w13MergedRelease": {
+    "pullRequest": 2570,
+    "productHead": "3af87ddb60026d361c4bca0a11a2fcca09e1b616",
+    "mergeCommit": "7de3dfafc06a7b47a8902dd52b565997db2fbcff",
+    "productMainAtReadback": "e86fac109c7d6888d60c0e4c47925e387daf42ca",
+    "routePath": "public/karty/avraam/atlas-w13/route-1d0708dfd4909c48.json",
+    "routeGitBlob": "94ff91e9b73f72c5ff4532588baaa11eafbe4389",
+    "enginePath": "public/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js",
+    "engineGitBlob": "09b63f4371d4ea382d364c3bbc928979f6734209",
+    "integrityPath": "public/karty/avraam/atlas-w13/integrity.json",
+    "integrityGitBlob": "ce70eb3e7e9b1fd859819b57340490b90f4dadf0"
+  },
+  "ishodBrowserWitness": {
+    "productMain": "e86fac109c7d6888d60c0e4c47925e387daf42ca",
+    "routeGitBlob": "003dc13674dfa472fae707bad2a065f07f221f66",
+    "authorityGitBlob": "23d659fb0769cbd0bf97da77af697536e36ad3ab",
+    "contractPath": "scripts/ishod-basemap-browser-test.mjs",
+    "harnessGitBlob": "1ed892996df7612b9d4ba2752f8427843e3893bf",
+    "contractChecksPassed": 13,
+    "viewport": "1440x900",
+    "mapState": "ready",
+    "exactCoordinateStatus": "UNRESOLVED",
+    "renderSinglePoint": false,
+    "authoritativePoints": 0,
+    "corridors": 3,
+    "visibleSvgTextLabels": 22,
+    "svgTextOverlapPairsAtLeast8CssPx2": 0,
+    "visuallyObservedCorridorCaptions": ["Баллах", "Тимсах / Горькие"]
+  },
   "provenance": {
     "enginePath": "karty/_engine/map-engine.js",
     "engineGitBlob": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
@@ -11,6 +69,83 @@
     "ishodAuthorityPath": "karty/ishod/pihahiroth-authority.json",
     "ishodAuthorityGitBlob": "23d659fb0769cbd0bf97da77af697536e36ad3ab"
   },
+  "w13AkedaBrowserWitness": {
+    "productMain": "e86fac109c7d6888d60c0e4c47925e387daf42ca",
+    "routeGitBlob": "94ff91e9b73f72c5ff4532588baaa11eafbe4389",
+    "harnessPath": "scripts/avraam-reference-baseline.mjs",
+    "harnessGitBlob": "203299f8f5c31d75e2b074bf4f53fe3e4978c1e0",
+    "viewport": "390x844",
+    "story": "akeda",
+    "markers": [
+      { "id": "salem", "storyRole": "focus", "helperTier": 0, "labelOpacity": 1, "labelAnchor": "e" },
+      { "id": "beersheba", "storyRole": "focus", "helperTier": 0, "labelOpacity": 1, "labelAnchor": "w" },
+      { "id": "kadesh", "storyRole": "context", "helperTier": 1, "labelOpacity": 0.86, "labelAnchor": "e" },
+      { "id": "lahairoi", "storyRole": "candidate", "helperTier": 2, "labelOpacity": 0.86, "labelAnchor": "w" }
+    ],
+    "baseDetailLabels": 0,
+    "labelOverlapPairs": 2,
+    "offscreenLabels": 0,
+    "verificationFailures": 0
+  },
+  "w13AkedaRoleInputs": {
+    "productMain": "e86fac109c7d6888d60c0e4c47925e387daf42ca",
+    "routeGitBlob": "94ff91e9b73f72c5ff4532588baaa11eafbe4389",
+    "storyId": "akeda",
+    "focusPlaceIds": ["beersheba", "salem"],
+    "contextPlaceIds": ["kadesh"],
+    "candidatePlaceIds": ["lahairoi"]
+  },
+  "w13RouteFacts": [
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "salem",
+      "sourceType": "main",
+      "storyRole": "focus",
+      "kind": "place",
+      "position": { "x": 680.2137956521739, "y": 928.1943084435799 },
+      "labelAnchor": "e",
+      "reviewHold": true,
+      "overviewLabel": false
+    },
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "beersheba",
+      "sourceType": "main",
+      "storyRole": "focus",
+      "kind": "place",
+      "position": { "x": 647.720986956522, "y": 980.590665592905 },
+      "labelAnchor": "w",
+      "reviewHold": false,
+      "overviewLabel": true
+    },
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "kadesh",
+      "sourceType": "main",
+      "storyRole": "context",
+      "kind": "place",
+      "position": { "x": 613.1400782608694, "y": 1039.3347294414768 },
+      "labelAnchor": "e",
+      "reviewHold": true,
+      "overviewLabel": false
+    },
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "lahairoi",
+      "sourceType": "candidate",
+      "storyRole": "candidate",
+      "kind": "place",
+      "position": { "x": 605.7970739130437, "y": 1035.476796534 },
+      "labelAnchor": "w",
+      "reviewHold": false,
+      "overviewLabel": false,
+      "locationStatus": "approximate; exact locality unknown"
+    }
+  ],
   "cases": [
     {
       "route": "avraam",
