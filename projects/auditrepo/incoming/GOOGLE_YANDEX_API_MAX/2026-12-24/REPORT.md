@@ -103,3 +103,10 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - The recovered run requested exactly `gsc` and `ga4`; both report files passed validators and the common report end reached 2026-12-20. No provider write endpoint was called. No metric values were copied to AuditRepo.
 
 - Supermetrics GA4 account discovery returned the same two properties as Windsor.ai: Milovi Cake and The Legendary Poet. Account IDs and login emails were excluded from the public record.
+
+
+## AuditRepo branch synchronization checkpoint
+- Current main: `7b6cf6accf781efd8790ed825a12139ab4c0c396`.
+- Research branch: `d246d78b6758281f7029a50a11ae84cf775582e2` at the time of comparison; compare reports 44 commits ahead / 27 behind because other agents continued advancing main.
+- The 27 commits on main since original base `b0dd558f028959e3bb4bef0f5760000b1b1f2b05` touch only GB R27/R29/R30 intake evidence and GB verified ledgers; none overlap the eight GLOBAL API MAX intake files.
+- No automatic merge/update was performed while other agents are active. Recheck current HEAD and CI before any branch synchronization. The PR remains Draft.
