@@ -36,3 +36,5 @@ Additional checks:
 No real Google OAuth refresh, provider API request, real credential access, or production mutation was performed. The tests validate helper behavior and the lock handoff contract with synthetic credentials and mocked child processes. A complete end-to-end Daily → Combined → collector fixture with a fake refresh transport remains to be run.
 
 Production remains HOLD. Do not merge or deploy based on these mocked results alone.
+
+> **Superseded on 2026-12-24:** The test results above validate the rejected parent-lock-marker design and must not be used as current acceptance evidence. The corrected dedicated `auth.lock` design has a separate 25-test regression result and cross-process refresh test documented in [OAUTH_DEDICATED_LOCK_CORRECTION.md](OAUTH_DEDICATED_LOCK_CORRECTION.md).
