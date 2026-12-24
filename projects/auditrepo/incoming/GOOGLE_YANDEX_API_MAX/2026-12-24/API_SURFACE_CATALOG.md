@@ -359,3 +359,17 @@ A complete recursive tree inspection of `FedorMilovanov/mp3telegrambot` found an
 5. No MP3Bot source, dependency, token, process or configuration was changed in this audit. Gemini integration remains excluded exactly as instructed.
 
 Sources: upstream project README https://github.com/FOSWLY/vot.js (research-only / non-commercial disclaimer); package release listing https://www.npmjs.com/package/%40vot.js/node (current upstream version 3.1.0); Yandex OAuth token guidance https://www.yandex.ru/dev/id/doc/en/access ; Yandex OAuth app registration https://www.yandex.ru/dev/id/doc/en/register-api .
+
+
+## Source-code confirmation: Yandex website analytics vs Webmaster API and VCM OAuth — 2026-12-24
+
+A second focused read of production source in the owner repositories establishes these distinctions:
+
+- `FedorMilovanov/Milovi_Cake/js/consent-analytics.js`: loads Google Analytics (`googletagmanager.com/gtag/js`) and Yandex Metrika (`mc.yandex.ru/metrika/tag.js`) only after explicit visitor consent. This is browser measurement-tag integration, not a GA4 Data API or Metrica Reporting API OAuth client. The consent code includes event/LCP collection; no OAuth or server-side reporting API client is shown in this file.
+- `FedorMilovanov/TheLegendaryPoet/src/utils/analytics.ts`: same broad category, optional GA4/Metrika browser tags behind explicit consent; environment variables hold measurement IDs, not provider API OAuth credentials.
+- `FedorMilovanov/Milovi_School/src/components/AnalyticsConsent.astro`: passes public measurement IDs into the site's consent loader. This is not a reporting API client.
+- `FedorMilovanov/gb-is-my-strength/docs/refactor-2026/YANDEX_WEBMASTER_SEO_CONTRACT_2026.md`: operational SEO checklist and references (canonical, sitemap, indexation, Metrika). `scripts/lib/metrika-fixture-core.mjs` strictly matches browser tag/pixel URLs and uses local fixtures to keep tests from reaching a real provider. These are not evidence of a direct Yandex Webmaster REST or Metrica Reporting API client. A focused source search for `api.webmaster.yandex.net`, `YANDEX_WEBMASTER_TOKEN`, and `metrika.yandex.net/stat` returned no indexed matches; repository code-search indexing is incomplete, so absence is not proven.
+- `FedorMilovanov/video-channel-manager/src/video_channel_manager/platforms/youtube/oauth.py`: explicit Google OAuth desktop PKCE flow with default `youtube.readonly` scope; supports exchange, refresh, revoke and refresh-token storage in VCM's local secret store. It is the YouTube Data API credential path, not Search Console/GA4. Its `docs/youtube-oauth.md` says app External Testing can issue refresh tokens with limited lifetime for sensitive scopes; production/publishing status should be reviewed for durable personal use. Never reuse this token for other Google APIs unless new scopes are explicitly authorized.
+- VCM Instagram/Facebook token lifecycle is a distinct Meta Graph API credential contract, not Google/Yandex.
+
+Confidence: direct source confirmation for the listed browser tags and VCM YouTube OAuth; no claim of global absence for uninspected files or local workstation code.
