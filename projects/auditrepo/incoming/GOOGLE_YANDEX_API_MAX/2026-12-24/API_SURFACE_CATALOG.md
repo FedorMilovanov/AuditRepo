@@ -232,3 +232,10 @@ This section records connector account metadata only. Connectors are intermediar
 - Google added `scope=generativeAi` to Search Analytics API on 2026-12-09. It returns clicks, impressions and CTR for generative AI features; supported search types are `web`, `webMultimodal` and `discover`; historical data begins 2026-05-18. Query-level breakdown and average position are not returned for this scope. The existing Sites Analytics GEO collector already uses `scope=generativeAi` and has a fresh live read receipt from 2026-12-24.
 - Search Console API also added platform properties for YouTube, Instagram, TikTok and X. `sites.list` / `sites.get` can return `sc-creator-profile:` properties with a `platformProperty` object containing platform and handle. The current collector's configured inventory is website properties only; platform-property discovery has not yet been run. This is a potential extension for verified owner-controlled social profiles, not an assumption that they are already accessible.
 - Official sources: https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms ; https://developers.google.com/webmaster-tools/v1/searchanalytics/query .
+
+
+### VCM YouTube quota buckets — implementation cross-check
+
+- VCM's quota runbook records the approved 110,000 shared units/day grant for Cloud project 1067074369047 through 2027-05-23, but separately tracks the `search.list` and `videos.insert` daily buckets (approved Console snapshot: 100 each) and `video batch get stats` bucket. The 110,000 shared-unit grant does not replace these method-specific buckets.
+- `ProjectQuotaGuard` uses one SQLite journal keyed by Cloud project number across channel aliases; it accounts each attempt and fails closed on confirmed project quota exhaustion. The tests cover the separate method-cost buckets, concurrency, reset at Pacific midnight and no cross-project confusion. This is a local estimate/guard, not Google's live remaining quota.
+- Do not interpret the VCM grant as an available allowance for Sites Analytics or any other Google Cloud project.
