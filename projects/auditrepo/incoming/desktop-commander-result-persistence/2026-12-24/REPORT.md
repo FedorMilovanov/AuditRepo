@@ -39,6 +39,8 @@ Full coverage:
 - Superseded runs #51624916477, #51625416669, #51627273354, #51628292111, #51633243846 and #51633374037 were cancelled after candidate changes.
 - Latest head `178002243c56c276ee33453742f9055dc001a13c`: run #51633522664 queued/running on Ubuntu and Windows.
 
+A separate upstream report, issue #1054, describes calls completing on the device while results never reach one client, including repeated `still running` responses and recovery after restarting the bridge. That is a result-delivery/bridge symptom, not evidence that the database write failed. This PR #1176 is intentionally narrower: it prevents unsafe terminal overwrites after uncertain persistence and does not claim to repair delivery or recover lost results.
+
 ## What the public repository documents about retention
 
 The upstream `docs/mqtt-doorbell.md` further states that a successful claim requires a returned row, recovery scans only unexpired `pending` calls, and `tool_call_completed` is emitted before result persistence. It explicitly warns that device completion alone does not confirm the result was saved. Therefore the client must not equate execution success with persisted delivery, and the documented reconnect recovery path does not pick up a row that remains `executing`.
