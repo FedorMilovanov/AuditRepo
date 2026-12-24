@@ -41,6 +41,8 @@ Full coverage:
 
 ## What the public repository documents about retention
 
+The upstream `docs/mqtt-doorbell.md` further states that a successful claim requires a returned row, recovery scans only unexpired `pending` calls, and `tool_call_completed` is emitted before result persistence. It explicitly warns that device completion alone does not confirm the result was saved. Therefore the client must not equate execution success with persisted delivery, and the documented reconnect recovery path does not pick up a row that remains `executing`.
+
 The upstream README states that terminal `mcp_remote_calls` rows are eligible for deletion shortly after completion (after one minute), with a one-hour creation-time backstop. This documents retention/cleanup, not a recovery contract: it does not establish how an `executing` row is transitioned after an ambiguous write, whether late completion writes are rejected, or the effective hosted RLS/terminal-state compare-and-set rules. Those remain maintainer/backend questions.
 
 ## Safety boundary and open gates
