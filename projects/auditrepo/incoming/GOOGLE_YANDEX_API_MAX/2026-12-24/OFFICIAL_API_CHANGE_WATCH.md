@@ -72,3 +72,26 @@ The VCM runbook already records the approved 110,000 shared units per Pacific da
 
 Source:
 - video-channel-manager/docs/operations/youtube-shared-project-quota.md
+
+
+## 6. Google Business Profile API access is gated
+
+Google requires an Organization account, an active verified Business Profile managed for at least 60 days, and a website representing the business on that profile before requesting API access. Quota 0 QPM means the project has not been approved; approved Basic access currently reports 300 QPM for Business Information API, with per-method daily limits. OAuth scope `business.manage` is powerful and supports both read and write operations.
+
+**Ecosystem action:** Windsor and Supermetrics expose GBP connectors but neither currently has a connected GBP account. No repository-owned direct client was found. Do not start an application or request the broad write scope until the owner decides a concrete feature and confirms the profile eligibility.
+
+Official sources:
+- https://developers.google.com/my-business/content/prereqs
+- https://developers.google.com/my-business/content/limits
+- https://developers.google.com/my-business/content/implement-oauth
+
+## 7. Yandex Direct API: app approval and dynamic unit budgets
+
+Yandex Direct requires app registration with the `direct:api` access permission, a separate API-access request and approval, acceptance of the Direct API user agreement, and user consent/OAuth token. The token grants access to manage actual advertising content; it is not a harmless reporting-only token. The API permits at most five simultaneous requests per advertiser. Daily units are dynamically assigned based on advertiser/agency campaign activity and are reported in the `Units` response header; there is no universal fixed daily request count.
+
+**Ecosystem action:** no direct repository client or connected Yandex Direct account was confirmed. Supermetrics Yandex.Direct is NOT_AUTHENTICATED. No app registration, access request, token or campaign action was attempted.
+
+Official sources:
+- https://yandex.com/dev/direct/doc/en/concepts/access
+- https://yandex.com/dev/direct/doc/en/concepts/auth-token
+- https://yandex.com/dev/direct/doc/en/concepts/units
