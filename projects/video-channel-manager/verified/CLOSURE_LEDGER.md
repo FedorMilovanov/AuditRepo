@@ -383,3 +383,17 @@ Exact PR head `32400a36529e391a57cb3e922e9289fcb65f8e88` is now fully green:
 Windows 11 / Python 3.12 focused run on #1406 head `1179530d` passed Ruff lint and format but exposed one remaining assertion mismatch in `tests/test_telegram_retry_evidence.py::test_conflicting_http_header_requires_reconciliation`: the fixture expected `payload_sha256` even though the V6 publisher writes both `observed_at_utc` and `payload_sha256` only when `exc.retryable is True`. With conflicting HTTP/body delay evidence, the transport correctly emits `code: null`, `retryable: false`, and no retry timestamp or payload hash. This is intentionally incomplete evidence and must force reconciliation, not authorize retry.
 
 Corrected the fixture to assert the exact non-retryable rejection object `{"code": null, "retryable": false, "retry_after_seconds": null}` when the HTTP header conflicts. Normal unambiguous 429 still asserts timestamp and payload digest. New exact #1406 head: `3189f6b2c7f1b38befd8597699eb125ab88ca806`. Local re-run on this head and fresh CI `51540555221` are pending; no PASS is claimed yet.
+
+
+### Wave 6 — exact-head #1404 + #1405 combined integration re-certified — 24 Dec
+
+Created a fresh independent local clone at `C:\Users\Fedor\AppData\Local\Temp\vcm-pr1404-pr1405-wave6-exact-20261224`, using shared objects from the local repository but leaving all existing dirty historical combined worktrees untouched. Checked out #1405 exact head `32400a36529e391a57cb3e922e9289fcb65f8e88`, then merged #1404 exact head `af205871d0dea3b953430401d1e72d1e4d32aa00` with `--no-commit --no-ff`. Git reported “Automatic merge went well”; zero unmerged paths/conflicts. The merge remained local and uncommitted.
+
+Combined targeted test set (91 collected tests across `test_youtube_stable_state.py`, `test_youtube_write_lock.py`, `test_youtube_stable_state_integrity.py`, and `test_youtube_release_execution.py`) completed with exit 0 on both Windows 11 / Python 3.11.9 and Python 3.12.16. This is now exact-head evidence for the #1405 side, unlike the earlier 91-test run on pre-format `f0c48d5e`.
+
+On the same combined tree, Python 3.12.16:
+- Ruff check across all eight changed source/test files — PASS.
+- Ruff format --check across all eight changed source/test files — PASS.
+- compileall `src/video_channel_manager` — exit 0.
+
+The supplementary Wave 11 cross-platform coverage file collected 4 tests and its verbose output showed all four test functions PASS on Python 3.11.9 and Python 3.12.16. Isolated invocation exits nonzero after reporting all four passed, so it is not counted as a clean command-level pass; the 91-test combined run above is the clean exit-0 certification. No merge commit, push, MAIN change, or provider call occurred.
