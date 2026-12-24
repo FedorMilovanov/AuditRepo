@@ -91,3 +91,17 @@ Because multiple agents are active and the owner reports Windows is sluggish:
 ## 9. Provenance
 
 All observations above are transcribed from the existing AuditRepo report: projects/milovi-cake/verification/2026-12-10-sites-analytics-waves/REPORT.md, especially sections 3, 4, 8 and 11–14. The source report remains unchanged; this addendum is a navigation and classification aid, not a replacement for raw evidence.
+
+
+## 10. Superseding live workstation validation — 2026-12-24
+
+This section supersedes the earlier "workstation is offline now" and "no collection ... was run" statements above. Those accurately described the cloud-only recovery pass at the time, but the workstation later became available and bounded live checks were completed.
+
+- Direct Sites Analytics Daily run accepted with `status=ok`, `exit_code=0`, fresh schema-2 report through 2026-12-20; `daily_run.py --check` returned `scheduled_ok=true`.
+- Five read-only report consumers (Cake, School, Poet, GB, YouTube) returned PASS.
+- GEO scheduler race produced `DAILY_NOT_HEALTHY` before Daily completed. Controlled recovery then completed `REFRESH_PASS` requesting exactly GSC and GA4, no failure; follow-up health check returned `HEALTH_PASS` and common end 2026-12-20.
+- `test_geo_refresh.py` re-run after recovery: 17/17 PASS. The source and scheduler were not changed; bounded wait/recheck fix remains a proposed improvement only.
+- Effective Google token scopes were read from metadata only: webmasters.readonly, analytics.readonly, youtube.readonly, yt-analytics.readonly. Stored access-token expiry was 2026-12-09; accepted API runs on 2026-12-24 prove refresh succeeded in memory. Refreshed credentials are not persisted. No credential values were accessed.
+- GEO's Search Console Generative AI reader queried four properties (Cake, School, Poet, GB) with 20 validated response combinations; GA4 AI-referral reader queried Cake and Poet, reconciled totals with source/medium/landing detail and rejected sampling/thresholding/data-loss metadata.
+- Separate GSC platform-property discovery timed out at the desktop transport and returned no result; no repeated request was sent.
+- No provider write, credential change, Product repository change or token-file modification occurred.
