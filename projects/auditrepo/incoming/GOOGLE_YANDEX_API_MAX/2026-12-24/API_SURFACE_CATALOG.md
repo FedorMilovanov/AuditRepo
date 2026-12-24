@@ -1,0 +1,74 @@
+# Google + Yandex API surface catalog — 2026-12-24
+
+This is a research routing catalog for the global API MAX inventory. It records applicability and current evidence, not a declaration that credentials are configured.
+
+## Google
+
+| API / surface | What it is useful for | Auth / access gate | Repository evidence at this checkpoint | Next verification |
+|---|---|---|---|---|
+| Search Console API | Search performance, sitemap submission, URL inspection | OAuth 2.0; property-level permission and API quota | Historical Sites Analytics evidence and Milovi Cake #84/#145. GSC Wizard currently refuses calls due to subscription_required; Supermetrics GSC was previously NOT_AUTHENTICATED. | Restore one existing provider path; verify property permissions and exact API transport. |
+| Analytics Data API (GA4) | Reports, events, channel and conversion analytics | OAuth 2.0 or service account with property access; Data API token/concurrency quotas | Local Sites Analytics collector was historically reported as a separate OAuth path; browser gtag loaders in sites are not this API. | Inspect collector source/config locally; prove scopes, property ID and successful bounded report. |
+| Analytics Admin API | GA4 accounts/properties/streams/configuration | OAuth 2.0; separate Admin API quotas; some methods Alpha | No repository-owned direct client confirmed. | Only add if a real account/property administration need exists. |
+| YouTube Data API | Channel/video/playlist inventory and authorized metadata operations | API key for public data; OAuth for private channel data and writes | Strong existing VCM client; documented PKCE OAuth and youtube.readonly; shared Cloud-project quota guard. | Verify current main implementation and local token/refresh health after workstation reconnect. |
+| YouTube Analytics API / Reporting API | Private channel metrics and bulk reports; revenue requires additional monetary scope and permissions | OAuth 2.0; yt-analytics.readonly; monetary scope for revenue | AuditRepo has YouTube analytics reporting, but a separate direct API client was not established by this first source scan. | Trace the local Sites Analytics collector and compare with official YouTube Analytics API; do not infer direct API use from reports alone. |
+| Google Ads API | Campaign, keyword, conversion and account reporting/management | OAuth 2.0; access level now assigned to Google Cloud project | No repository-owned direct client confirmed; Supermetrics/GSC Wizard connectors are separate. | Check for existing account/Cloud project only if ads analytics or management is required. |
+| Google Business Profile APIs | Manage business locations, reviews, posts and profile data | OAuth 2.0 scope business.manage; API access application approval; verified active profile and website prerequisites | No direct client found. Business listings, map links and structured data are not API use. | Assess Milovi Cake business profile needs; apply only if approved access and an actual automation requirement justify it. |
+| Merchant API | Merchant Center accounts, products, inventory, diagnostics and reports | OAuth 2.0 or service account; developer registration; per-method quota groups | No direct client found. Schema.org Product markup is not Merchant API. | Assess only if a Merchant Center account is actively used. Prefer current Merchant API over legacy Content API for new work. |
+| Indexing API | Notify Google of eligible page changes | OAuth 2.0; restricted supported page types (not general-purpose website sitemap submission) | No direct client found. Existing IndexNow is not Google Indexing API. | Verify supported page types and eligibility before considering; ordinary cake/content pages are not presumed eligible. |
+| Drive API | Files, permissions, exports and change tracking | OAuth 2.0 or service-account access where supported; Drive API quota units | Research Drive-link audit workflow and connected Google Drive tools exist; direct repository client not proven. | Inspect Research helper and whether it uses Drive API, connector export, or link parsing. |
+| Sheets API | Spreadsheet read/write and batch operations | OAuth 2.0; per-minute project/user quotas | No repository-owned direct client confirmed; Google Sheets connector exists. | Do not build a second client where connector workflows suffice. |
+| Docs API | Document read/write and batch updates | OAuth 2.0; per-minute project/user quotas | No repository-owned direct client confirmed; Google Docs connector exists. | Reuse connected Drive/Docs workflows unless code automation is required. |
+| Slides API | Presentation read/write | OAuth 2.0; per-minute project/user quotas | No repository-owned direct client confirmed; Google Slides connector exists. | Reuse connected Drive/Slides workflows unless code automation is required. |
+| Maps Platform | Maps, Places, Geocoding, Routes and related services | API key, enabled API, key restrictions and active billing; per-SKU pricing/free caps | No direct client confirmed; sites contain map links/schema and map labels. | Only assess if a product feature requires map/route/places data; estimate SKU costs first. |
+| OAuth / Google Identity | Shared authorization foundation | OAuth client, narrow scopes, consent/verification and refresh-token policy | VCM owns a documented installed-app PKCE flow; other integrations need their own owner/source confirmation. | Inventory OAuth client IDs by project metadata only; never export secrets. |
+| Gemini API | Generative AI requests | API key or supported Google auth depending on product/model; project quotas | `baptist/src/services/gemini.ts` surfaced as a candidate. | Inspect endpoint, key storage, model, quota and error handling. |
+
+### Material current Google changes
+
+- Google Ads API developer tokens were sunset on 2026-09-09. Access levels are now attached to the Google Cloud project used by the OAuth client/service account. New projects start with Test access; Explorer, Basic and Standard have different production/operation limits. Never assume a historical developer-token record describes current project access.
+- Merchant API is the current modular Merchant Center API; it requires authenticated OAuth/service-account identity and developer registration. Do not start a new Content API integration without checking the current migration/deprecation status.
+- YouTube Data API quota is project-shared. Default limits include 10,000 units/day for most methods, with separate search.list and videos.insert buckets; VCM's approved 110,000-unit grant is project-specific and must be checked in the Cloud Console.
+- YouTube Analytics/Reporting APIs are OAuth-only. Revenue reporting needs the monetary scope and corresponding content-owner/channel permissions.
+- Google Business Profile API access is gated by a separate application process; a zero QPM quota means access has not been granted.
+- Google Maps Platform is pay-as-you-go by SKU, with per-SKU monthly free usage caps; an active billing account is required for production API usage.
+
+## Yandex
+
+| API / surface | What it is useful for | Auth / access gate | Repository evidence at this checkpoint | Next verification |
+|---|---|---|---|---|
+| Yandex Webmaster API | Site lists, verification, indexing statistics, diagnostics and supported site operations | Registered OAuth application/client; user OAuth token; user ID in API resource paths; partnership/service terms may apply | GB Webmaster SEO contract and historical Yandex exports; direct OAuth REST client not confirmed. | Determine whether any current local collector uses this API or exports from UI. |
+| Yandex Metrica API | Reports, counter settings, goals, permissions and raw Logs API data | OAuth token in Authorization header; separate management/report/log quotas | Site-level browser tags exist in Milovi Cake/TLP/School; GB has Metrica fixtures/tests. These do not prove Metrica API OAuth. | Inspect Sites Analytics reader and fixture/runtime boundary; test counters only when credentials are available. |
+| Yandex Direct API | Advertising campaigns and reports | Yandex OAuth token; API app registration; advertiser/agency points and concurrent-request limits | No direct client confirmed. | Only investigate if a real Direct account/campaign reporting need exists. |
+| Yandex Business | Business profile/listing information and management | Determine supported current API/product access and account role before implementation | Milovi Cake and other sites contain business listing links/IDs; not evidence of API access. | Prefer current owner-authorized workflow; verify API availability and terms before any integration. |
+| Yandex Maps API | Maps, geocoding, routing and place functionality | Product-specific API key and usage terms/limits | Map links and structured-data `hasMap` references found; no API client confirmed. | Evaluate only against concrete site feature requirements and cost/terms. |
+| Yandex Cloud API | Cloud resource/service management | IAM/OAuth or service-account credentials; cloud roles and service-specific quotas | No direct client confirmed. | Check local CLI/config only after workstation reconnect and if an actual Cloud dependency exists. |
+| Yandex Disk API | File storage and synchronization | OAuth token with Disk scopes; per-method/rate constraints | No direct client confirmed. | Check whether any project uses Disk as a source/backup; otherwise not a priority. |
+| IndexNow (Yandex endpoint) | URL change notifications | Site key published at keyLocation; host ownership proof | Existing submitters in Milovi Cake, TLP, School and GB. This is a separate protocol, not Webmaster API. | Verify endpoint receipts and workflow release guards; no need to replace working implementations. |
+| Yandex LiveDub via vot-cli-live | Third-party live voice translation | CLI's own service/auth mechanism | mp3telegrambot invokes third-party `vot-cli-live`; not proven to be a public Yandex API client. | Audit CLI provenance, version, authentication and service terms; keep distinct from public Yandex APIs. |
+
+## Official documentation used
+
+- YouTube Data API overview and quota: https://developers.google.com/youtube/data/getting-started and https://developers.google.com/youtube/data/determine_quota_cost
+- YouTube Data API authorization: https://developers.google.com/youtube/data/guides/authentication
+- YouTube Analytics/Reporting authorization and scopes: https://developers.google.com/youtube/reporting/guides/authorization
+- Google Analytics Data API quotas: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- Google Analytics Admin API: https://developers.google.com/analytics/devguides/config/admin/v1
+- Google Ads access levels / developer-token sunset: https://developers.google.com/google-ads/api/docs/api-policy/developer-token and https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+- Merchant API overview and quotas: https://developers.google.com/merchant/api/overview and https://developers.google.com/merchant/api/guides/quotas-limits/quotas
+- Google Business Profile OAuth and prerequisites: https://developers.google.com/my-business/content/implement-oauth and https://developers.google.com/my-business/content/prereqs
+- Drive, Sheets, Docs and Slides quotas: https://developers.google.com/workspace/drive/api/guides/quotas ; https://developers.google.com/workspace/sheets/api/limits ; https://developers.google.com/docs/api/limits ; https://developers.google.com/slides/api/limits
+- Maps pricing: https://developers.google.com/maps/billing-and-pricing/pricing
+- Yandex Webmaster API overview and OAuth: https://yandex.com/dev/webmaster/doc/en/ and https://yandex.com/dev/webmaster/doc/en/tasks/how-to-get-oauth
+- Yandex Metrica API OAuth and quotas: https://yandex.com/dev/metrika/en/intro/authorization and https://yandex.com/dev/metrika/en/intro/quotas
+- Yandex Direct OAuth and points: https://yandex.ru/dev/direct/doc/en/concepts/auth-token and https://yandex.ru/dev/direct/doc/en/concepts/units
+
+## Evidence labels
+
+- **Source found:** a file, workflow or documented integration candidate exists.
+- **Direct client confirmed:** source code demonstrably calls the provider's official API.
+- **Auth configured:** local credential metadata exists and maps to the correct account/project/scopes.
+- **Live read passed:** a bounded provider GET returned expected data with the exact identity.
+- **Production used:** current workflows/production evidence show it is actually used.
+- **Unknown / blocked:** required source, account access, token or current provider response is unavailable.
+
+Do not collapse these states. A verification HTML file, browser analytics tag, IndexNow key, third-party CLI, MCP connector or manually exported CSV is not a direct API client.
