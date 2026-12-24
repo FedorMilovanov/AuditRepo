@@ -461,3 +461,10 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - PR #1405 latest head is `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72` and remains Draft. This head includes the follow-up for a lock disappearing between the precheck's `exists()` and metadata read; if the path vanished, guarded acquisition now arbitrates again, while a still-present malformed/legacy lock remains blocking.
 - The GitHub CI rerun attempt for this head (`51468559272`, attempt 2) was cancelled before full validation; `gitleaks` and `permanent-feed-contract` were queued separately. This is **not** a pass. Latest exact-head CI must be re-triggered/observed before merge or certification.
 - The Windows process call started to move the isolated Phase 5 worktree to `b641bc4` and run the new targeted regression, but Desktop Commander did not return a final result; no local pass is claimed for that latest test. The earlier 251/251 local focused run applies to the prior tested head only.
+
+
+### 15.11 CI evidence after the compatibility fix — 24 Dec
+
+- Product PR #1405 head `1fc5baa30ad5f7e47bb105cbf11a831471657287`: exact-head Python 3.13 completed **8,239 passed / 5 skipped / 27 subtests**, with pip-audit, mypy and tests successful. PowerShell Linux 7, Windows 5.1 and Windows 7 also passed. Python 3.12 was cancelled and Python 3.11 remained queued at the last read. This validates the low-level no-progress `os.write` correction on Python 3.13, not the later precheck-race change.
+- Product PR #1405 then advanced to head `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72` with the precheck-race regression. Its CI attempt 2 (`51468559272`) was cancelled before full validation; no exact-head pass is claimed for that new change.
+- Product PR #1406: Windows PowerShell 5.1/7, early lint, gitleaks, permanent-feed-contract and milovi-gap-read passed; Python 3.11/3.12/3.13 and Linux PowerShell 7 were still queued. No full exact-head certification is claimed.
