@@ -46,3 +46,18 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 2. If the workstation remains overloaded, rely on the already successful scheduled run and wait for an idle window; do not start a second collector.
 3. Inspect the remaining repository candidates for direct Yandex Direct/Business/Maps and Google Ads/Merchant/Business Profile clients; distinguish browser tags and connector actions from direct REST clients.
 4. Confirm the shared Yandex token's app ownership/scopes with the owner before changing its location or permissions.
+
+
+## Scheduled GEO race — confirmed Windows evidence
+
+- Read the private local `last-run.json` metadata (not the metrics payload): Daily started `2026-12-24T07:22:08.955459Z`, finished `07:22:41.596288Z`, `status=ok`, `exit_code=0`, no error. Expected report end `2026-12-20`; combined report exists, is fresh, schema 2; anomaly receipt `anomalies-2026-12-20.json` is referenced.
+- Read `geo-refresh-status.json`: `DAILY_NOT_HEALTHY`, `requested=[]`, expected end `2026-12-20`, started `07:22:08.962457Z`, finished `07:22:08.983864Z`. No GEO API child process was launched.
+- Windows Task Scheduler metadata: Daily trigger 09:00 +03:00; GEO trigger 10:00 +03:00. Both have `StartWhenAvailable=True`, `MultipleInstances=IgnoreNew`, and `RunOnlyIfIdle=False`. On this day both actually started at 10:22:08 local after delayed availability; GEO checked health before Daily completed 33 seconds later. GEO task exit code was 2; Daily task exit code was 0.
+- Root cause: catch-up scheduling can dispatch both independent tasks together after the workstation becomes available. GEO performs a single health check and immediately records `DAILY_NOT_HEALTHY`; it does not wait/recheck. This is a scheduling race, not a Google/Yandex API failure.
+- Baseline local regression suite `python -m unittest test_geo_refresh -v`: 17 tests PASS in 0.047s.
+- Before considering a fix, backups were created beside the local private files: `geo_refresh.py.bak-20261224` and `test_geo_refresh.py.bak-20261224`. No credentials or report metrics were copied.
+- A bounded wait/recheck fix (max 60 seconds; 5-second poll; no API call until Daily health is accepted) is under investigation. It must preserve the existing 8-minute GEO task limit and be tested with deterministic unit tests before any scheduler or source change is accepted. No task trigger or provider credential has been changed.
+
+## Current private-workstation verification
+- `daily_run.py --check` / `geo_refresh.py --check` combined shell call timed out at the remote-device layer; do not infer a PASS from that call. The local `last-run.json` evidence independently confirms the Daily status fields above.
+- `geo-refresh-status.json` independently confirms GEO did not run provider children on the race day.
