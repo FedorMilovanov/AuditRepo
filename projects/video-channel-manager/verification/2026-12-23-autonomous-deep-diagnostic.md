@@ -698,3 +698,14 @@ Auxiliary gitleaks, feed contract, emoji harvest, provider-inert, Svodka rollout
 For YouTube, a new independent clone was created at `C:\Users\Fedor\AppData\Local\Temp\vcm-pr1404-pr1405-wave6-exact-20261224`; existing dirty historical combined worktrees were not modified. Checked out exact #1405 `32400a36` and merged #1404 `af205871` with `--no-commit --no-ff`. Git automatic merge succeeded with zero conflicts/unmerged paths. The combined 91-test suite passed exit 0 on Windows 11/Python 3.11.9 and 3.12.16. Combined-tree Ruff check and format across all eight changed files PASS; compileall PASS. Four supplementary Wave 11 cross-platform coverage tests all displayed PASS on both runtimes, but their isolated pytest invocations returned nonzero after reporting all four passed, so they are not counted as clean command-level passes. No merge commit or push was created.
 
 PR #1407 exact head `ac4d89175aa1b7b1271daabf49bc13d6b515bb4d` was independently re-read. Its two-file scope adds host-bound lease schema v2 and gates PID resolution on exact claim content, complete lease schema/digest, and same-host identity. Legacy v1 and remote-host leases remain unresolved; all verdicts preserve `resend_permitted=false`. Regression coverage includes mismatched digest, remote host, legacy lease, tampered claim, live/dead same-host holder, committed witness and path redirection. Exact-head hosted CI: core 7/7 PASS (Python 3.11/3.12/3.13 each 8,222 passed, 5 skipped, 27 subtests, 91% coverage; PowerShell Windows 5.1/7 and Linux 7); seven auxiliary workflows PASS, total 8/8. PR remains Draft/open; no replay or provider action.
+
+
+### 15.26 #1406 exact-head full CI closure — 24 Dec
+
+Exact current #1406 head `3189f6b2c7f1b38befd8597699eb125ab88ca806` completed all hosted checks:
+- Core CI `51540555221`: Early lint/scope, PowerShell Windows 5.1, Windows 7, Linux 7, Python 3.11, 3.12 and 3.13 — 7/7 PASS.
+- Python 3.11/3.12/3.13 each: 8,226 passed, 5 skipped, 27 subtests; 91% coverage.
+- Gitleaks `51540555152`, feed contract `51540555155`, emoji harvest `51540555168`, Pillow `51540555122`, provider-inert `51540555118`, Svodka rollout `51540555170`, slot alert `51540555179` — 7/7 PASS.
+- All exact-head workflows: 8/8 PASS.
+
+This certifies the test-only crash-recovery regression, the new transport timeout classes, and the 429/conflicting-header behavior on the current exact PR head. PR #1406 remains Draft/open. The broader generic retry writer is still absent by design: `plan_recorded_retry()` is a pure planner, `REVIEW_DUE` is not authorization, and non-pristine pending entries remain blocked. No actual Telegram request was made by this audit.
