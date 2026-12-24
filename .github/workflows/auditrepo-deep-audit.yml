@@ -25,6 +25,11 @@ jobs:
           python3 scripts/validate_audit_repo.py
           python3 scripts/validate_audit_repo_regression_test.py
 
+      - name: Audit tracked evidence sidecars against retained bytes
+        run: |
+          python3 scripts/check_artifact_admission_regression_test.py
+          python3 scripts/check_artifact_admission.py --audit-tracked-sidecars
+
       - name: Run full matrix/evidence coverage for every governed project
         shell: bash
         run: |

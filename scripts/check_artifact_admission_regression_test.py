@@ -6,7 +6,8 @@ import tempfile
 import subprocess
 
 from check_artifact_admission import (
-    artifact_admission_errors, capture_changed_paths, git_index_modes, read_changed_paths,
+    artifact_admission_errors, audit_tracked_sidecars, capture_changed_paths,
+    git_index_modes, read_changed_paths,
 )
 
 with tempfile.TemporaryDirectory(prefix='auditrepo-artifacts-') as temp:
@@ -269,5 +270,91 @@ with tempfile.TemporaryDirectory(prefix='auditrepo-git-artifact-modes-') as temp
     (root / 'image.png').unlink()
     modes = git_index_modes(root)
     assert artifact_admission_errors(root, ['image.png'], list(modes), tracked_modes=modes) == []
+
+# Scheduled full-tree audit checks unchanged, tracked evidence too; untracked
+# scratch does not enter the canonical evidence inventory.
+with tempfile.TemporaryDirectory(prefix='auditrepo-sidecar-audit-') as temp:
+    root = Path(temp)
+    artifact_rel = 'evidence/reference.png'
+    sidecar_rel = artifact_rel + '.artifact.json'
+    artifact = root / artifact_rel
+    sidecar = root / sidecar_rel
+    artifact.parent.mkdir(parents=True)
+    artifact.write_bytes(b'canonical evidence')
+    manifest = {
+        'schemaVersion': 1,
+        'path': artifact_rel,
+        'sha256': hashlib.sha256(artifact.read_bytes()).hexdigest(),
+        'sizeBytes': artifact.stat().st_size,
+        'purpose': 'regression fixture',
+        'provenance': 'synthetic test bytes',
+        'retention': 'test only',
+    }
+    sidecar.write_text(json.dumps(manifest), encoding='utf-8')
+    modes = {artifact_rel: '100644', sidecar_rel: '100644'}
+    errors, checked = audit_tracked_sidecars(root, modes)
+    assert errors == [] and checked == 1
+
+    # A sidecar makes a JSON witness an admitted artifact even though .json is
+    # not a binary-artifact extension; changes to either side must verify it.
+    json_rel = 'evidence/readback.json'
+    json_sidecar_rel = json_rel + '.artifact.json'
+    json_artifact = root / json_rel
+    json_sidecar = root / json_sidecar_rel
+    json_artifact.write_text('{"witness": true}', encoding='utf-8')
+    json_manifest = {
+        'schemaVersion': 1,
+        'path': json_rel,
+        'sha256': hashlib.sha256(json_artifact.read_bytes()).hexdigest(),
+        'sizeBytes': json_artifact.stat().st_size,
+        'purpose': 'readback fixture',
+        'provenance': 'synthetic test bytes',
+        'retention': 'test only',
+    }
+    json_sidecar.write_text(json.dumps(json_manifest), encoding='utf-8')
+    json_tracked = [json_rel, json_sidecar_rel]
+    assert artifact_admission_errors(root, json_tracked, json_tracked) == []
+    json_modes = {**modes, json_rel: '100644', json_sidecar_rel: '100644'}
+    errors, checked = audit_tracked_sidecars(root, json_modes)
+    assert errors == [] and checked == 2
+
+    json_artifact.write_text('{"witness": false}', encoding='utf-8')
+    assert any('identity does not match' in error for error in
+               artifact_admission_errors(root, [json_rel], json_tracked))
+    errors, checked = audit_tracked_sidecars(root, json_modes)
+    assert checked == 2 and any('identity does not match' in error for error in errors)
+
+    json_artifact.write_text('{"witness": true}', encoding='utf-8')
+    json_manifest['sha256'] = '0' * 64
+    json_sidecar.write_text(json.dumps(json_manifest), encoding='utf-8')
+    assert any('identity does not match' in error for error in
+               artifact_admission_errors(root, [json_sidecar_rel], json_tracked))
+
+    # A malformed untracked evidence pair is deliberately out of scope.
+    untracked = root / 'evidence/untracked.zip.artifact.json'
+    untracked.write_text('not-json', encoding='utf-8')
+    errors, checked = audit_tracked_sidecars(root, modes)
+    assert errors == [] and checked == 1
+
+    artifact.write_bytes(b'changed bytes, stale sidecar')
+    errors, checked = audit_tracked_sidecars(root, modes)
+    assert checked == 1 and any('identity does not match' in error for error in errors)
+
+    artifact.write_bytes(b'canonical evidence')
+    manifest['path'] = 'evidence/elsewhere.png'
+    sidecar.write_text(json.dumps(manifest), encoding='utf-8')
+    errors, checked = audit_tracked_sidecars(root, modes)
+    assert checked == 1 and any('identity does not match' in error for error in errors)
+
+    manifest['path'] = artifact_rel
+    manifest['sha256'] = hashlib.sha256(artifact.read_bytes()).hexdigest()
+    sidecar.write_text(json.dumps(manifest), encoding='utf-8')
+    errors, checked = audit_tracked_sidecars(root, {sidecar_rel: '100644'})
+    assert checked == 0 and any('artifact is not tracked' in error for error in errors)
+
+    errors, checked = audit_tracked_sidecars(
+        root, {artifact_rel: '100644', sidecar_rel: '120000'},
+    )
+    assert checked == 0 and any('artifact sidecar Git mode 120000' in error for error in errors)
 
 print('AUDITREPO ARTIFACT ADMISSION REGRESSION: PASS')

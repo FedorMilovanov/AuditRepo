@@ -77,6 +77,57 @@ def git_index_modes(root: Path) -> dict[str, str]:
     return modes
 
 
+def audit_tracked_sidecars(
+    root: Path, tracked_modes: dict[str, str],
+) -> tuple[list[str], int]:
+    """Verify every tracked artifact sidecar against its tracked sibling bytes.
+
+    The regular admission gate intentionally ignores unchanged historical files.
+    This read-only full-tree audit gives the scheduled deep audit a way to detect
+    stale or malformed provenance without widening every ordinary PR check.
+    """
+    errors: list[str] = []
+    sidecar_suffix = '.artifact.json'
+    sidecars = sorted(path for path in tracked_modes if path.endswith(sidecar_suffix))
+    checked = 0
+
+    for sidecar_rel in sidecars:
+        artifact_rel = sidecar_rel[:-len(sidecar_suffix)]
+        if not artifact_rel:
+            errors.append(f'{sidecar_rel}: sidecar has no sibling artifact path')
+            continue
+        sidecar_mode = tracked_modes[sidecar_rel]
+        if sidecar_mode not in REGULAR_GIT_MODES:
+            errors.append(f'{sidecar_rel}: artifact sidecar Git mode {sidecar_mode} is not a regular blob')
+            continue
+        artifact_mode = tracked_modes.get(artifact_rel)
+        if artifact_mode is None:
+            errors.append(f'{sidecar_rel}: artifact is not tracked: {artifact_rel}')
+            continue
+        if artifact_mode not in REGULAR_GIT_MODES:
+            errors.append(f'{artifact_rel}: artifact Git mode {artifact_mode} is not a regular blob')
+            continue
+
+        artifact = root / artifact_rel
+        sidecar = root / sidecar_rel
+        if artifact.is_symlink() or sidecar.is_symlink():
+            errors.append(f'{sidecar_rel}: artifact and sidecar must not be symbolic links')
+            continue
+        if not artifact.is_file():
+            errors.append(f'{sidecar_rel}: tracked artifact is missing: {artifact_rel}')
+            continue
+        if not sidecar.is_file():
+            errors.append(f'{sidecar_rel}: tracked sidecar is missing from the worktree')
+            continue
+
+        checked += 1
+        errors.extend(manifest_errors(
+            root, artifact_rel, artifact.stat().st_size, sha256(artifact),
+        ))
+
+    return errors, checked
+
+
 def artifact_admission_errors(
     root: Path, changed: list[str], tracked: list[str],
     *, tracked_modes: dict[str, str] | None = None,
@@ -85,11 +136,14 @@ def artifact_admission_errors(
     # Reject links before is_file()/hashing, including dangling links.
     errors: list[str] = []
     sidecar_suffix = '.artifact.json'
+    sidecar_artifact_paths = {
+        p[:-len(sidecar_suffix)] for p in changed if p.endswith(sidecar_suffix)
+        and p[:-len(sidecar_suffix)]
+    }
     candidates = {
         p for p in changed if Path(p).suffix.lower() in ARTIFACT_EXTENSIONS
-    } | {
-        p[:-len(sidecar_suffix)] for p in changed if p.endswith(sidecar_suffix)
-        and Path(p[:-len(sidecar_suffix)]).suffix.lower() in ARTIFACT_EXTENSIONS
+    } | sidecar_artifact_paths | {
+        p for p in changed if (root / f'{p}{sidecar_suffix}').is_file()
     }
     modes = tracked_modes or {}
     invalid_modes = {
@@ -108,17 +162,22 @@ def artifact_admission_errors(
             errors.append(f'{relative}: artifact sidecar Git mode {modes[sidecar]} is not a regular blob')
         if (root / relative).is_file() and (root / f'{relative}{sidecar_suffix}').is_symlink():
             errors.append(f'{relative}: artifact sidecar must not be a symbolic link')
-    changed_artifacts = [
+    changed_artifacts = sorted(({
         p for p in changed if Path(p).suffix.lower() in ARTIFACT_EXTENSIONS
-        and p not in linked and (root / p).is_file()
-    ]
+        and (root / p).is_file()
+    } | {
+        p for p in changed if (root / p).is_file()
+        and (root / f'{p}{sidecar_suffix}').is_file()
+    } | {
+        p[:-len(sidecar_suffix)] for p in changed if p.endswith(sidecar_suffix)
+        and (root / p[:-len(sidecar_suffix)]).is_file()
+    }) - linked)
     # A sidecar is part of the evidence identity. Editing or removing only
     # the sidecar must still validate its surviving artifact. Unchanged
     # historical artifacts otherwise remain outside the prospective gate.
     sidecar_artifacts = sorted({
         p[:-len(sidecar_suffix)] for p in changed if p.endswith(sidecar_suffix)
         and (root / p[:-len(sidecar_suffix)]).is_file()
-        and Path(p[:-len(sidecar_suffix)]).suffix.lower() in ARTIFACT_EXTENSIONS
     } - set(changed_artifacts) - linked)
     for relative in sidecar_artifacts:
         path = root / relative
@@ -202,6 +261,7 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--changed-paths', type=Path)
     mode.add_argument('--capture-changed-paths', type=Path)
+    mode.add_argument('--audit-tracked-sidecars', action='store_true')
     parser.add_argument('--push-before', help='Previous tip from a push event (capture only)')
     args = parser.parse_args()
     if args.push_before is not None and args.capture_changed_paths is None:
@@ -213,12 +273,22 @@ def main() -> int:
             print(f'AUDITREPO CHANGED PATHS: FAIL: {error}', file=sys.stderr)
             return 1
         return 0
-    changed = read_changed_paths(args.changed_paths)
     try:
         modes = git_index_modes(ROOT)
     except (OSError, UnicodeError, ValueError, subprocess.CalledProcessError) as error:
-        print(f'AUDITREPO ARTIFACT ADMISSION: FAIL: {error}', file=sys.stderr)
+        label = 'AUDITREPO ARTIFACT SIDECAR AUDIT' if args.audit_tracked_sidecars else 'AUDITREPO ARTIFACT ADMISSION'
+        print(f'{label}: FAIL: {error}', file=sys.stderr)
         return 1
+    if args.audit_tracked_sidecars:
+        errors, checked = audit_tracked_sidecars(ROOT, modes)
+        if errors:
+            print('AUDITREPO ARTIFACT SIDECAR AUDIT: FAIL')
+            for error in errors:
+                print('-', error)
+            return 1
+        print(f'AUDITREPO ARTIFACT SIDECAR AUDIT: PASS ({checked} tracked sidecars)')
+        return 0
+    changed = read_changed_paths(args.changed_paths)
     errors = artifact_admission_errors(ROOT, changed, list(modes), tracked_modes=modes)
     if errors:
         print('AUDITREPO ARTIFACT ADMISSION: FAIL')
