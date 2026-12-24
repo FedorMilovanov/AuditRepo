@@ -187,3 +187,12 @@ API-related path findings include:
 - `bible-bot`, `sermon_MP3_bot`, `baptist2`, `gb-vosk-tts`, `DeepMovieReview`, `PromptRepo`, `arena-local-bridge`, `FedorMilovanov`: no API-related path matched the bounded filename scan; this is not a full source-code negative proof. `sermon_MP3_bot` has a separately known Google GenAI integration and was not investigated further here.
 
 This is a repository-tree path inventory, not a line-by-line code audit of all 18 repositories. Source evidence and confidence must remain scoped to inspected files.
+
+
+## 7. Additional focused source classification — 2026-12-24
+
+- Milovi Cake and The Legendary Poet have consent-gated browser-side GA4 + Yandex Metrika tags. They hold measurement IDs and send browser measurement events after consent; this is not a direct provider reporting API client.
+- Milovi School passes public analytics IDs into its consent loader; not a direct reporting API client.
+- GB's Yandex Webmaster SEO document is an operational SEO checklist. Its Metrika fixture helper intercepts browser tag/pixel URLs and prevents test traffic reaching the real provider. Neither file establishes a direct Yandex Webmaster REST or Metrica Reporting API client.
+- VCM has a separate Google OAuth desktop PKCE flow for YouTube (`youtube.readonly` by default), with refresh/revoke and local token storage. Do not treat it as a Search Console or GA4 token. The docs flag limited refresh-token lifetime while the OAuth app is in External Testing.
+- This confirms that the actual existing Search Console + GA4 read/refresh path is the separate SitesAnalytics-Daily/GEO workstation pipeline recorded in the superseding workstation checkpoint, not these website tag loaders or VCM's YouTube OAuth.
