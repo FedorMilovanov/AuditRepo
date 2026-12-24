@@ -1,0 +1,4 @@
+packages: 35
+wildcard refs (notation, not errors): 28
+broken refs WITH explanatory note: 32
+broken refs WITHOUT note: 0

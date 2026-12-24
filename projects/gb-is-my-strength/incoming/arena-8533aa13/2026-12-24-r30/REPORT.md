@@ -40,8 +40,8 @@
 
 ## 4. Свежие факты на owner head `cb2250b48b` (2026-12-24)
 
-1. **Фикса Ноя в owner head НЕТ** (подтверждено): их контракт chromium 320×760 падает «Initial L0 must show every story anchor», actual `['abram','adam','david','jesus']` (-noah) — `evidence/their-contract-chromium-320x760-cb2250b.log`. Единственные изменения `056f3d5feb..cb2250b48b` — два Avraam-файла (atlas CSS +35/−11, integrity.json); в `semanticGraph.ts` следов фикса нет.
-2. **Гонка Split View 1440×1000 жива на owner head** — их контракт WebKit 1440×1000 падает на «Две родословные Христа» dialog timeout 30000ms (`evidence/their-contract-webkit-1440x1000-cb2250b.log`) — та же гонка, что и на recovery-ветке.
+1. **Фикса Ноя в owner head НЕТ** (подтверждено): их контракт chromium 320×760 падает «Initial L0 must show every story anchor», actual `['abram','adam','david','jesus']` (-noah) — `evidence/their-contract-chromium-320x760-cb2250b.txt`. Единственные изменения `056f3d5feb..cb2250b48b` — два Avraam-файла (atlas CSS +35/−11, integrity.json); в `semanticGraph.ts` следов фикса нет.
+2. **Гонка Split View 1440×1000 жива на owner head** — их контракт WebKit 1440×1000 падает на «Две родословные Христа» dialog timeout 30000ms (`evidence/their-contract-webkit-1440x1000-cb2250b.txt`) — та же гонка, что и на recovery-ветке.
 3. **Селектор negative witness присутствует на owner head** (`DetailPanel.tsx:304` `genealogy-person-relation`, `GenealogyTree.css:308`) — моё опровержение «selector absent» остаётся в силе.
 4. **Их `genealogy-semantic-projection-contract.mjs` на owner head ОТСУТСТВУЕТ** (MODULE_NOT_FOUND) — этот контракт существует только в recovery-ветке PR #2597 (`552860971`), что уточняет область моего подтверждения r29 §4.
 
