@@ -268,3 +268,10 @@ The earlier wording that Webmaster and Metrica necessarily need separate OAuth a
 For the Metrica report reader, `metrika:read` is sufficient; `metrika:write` is not needed. Current Metrica FAQ says tokens auto-renew every year and become invalid after one year of non-use. Webmaster's dedicated guide states six months for its documented flow; general Yandex OAuth says lifetime depends on selected rights and adding rights can reduce it. Do not infer the effective lifetime of the existing mixed-scope token from one API's quickstart. Preserve the existing token/app; inspect only redacted metadata and granted scopes, with no rotation, duplication, relocation or scope change.
 
 Official docs: https://yandex.com/dev/id/doc/en/register-client ; https://yandex.com/dev/metrika/en/intro/authorization ; https://yandex.com/dev/metrika/en/faq ; https://yandex.com/dev/id/doc/en/concepts/ya-oauth-intro ; https://yandex.com/dev/webmaster/doc/en/tasks/how-to-get-oauth .
+
+
+## Latest post-correction CI — 2026-12-24
+- Exact head: `a0c2c7c7f72866357c5e413814a9239f38d43b34`.
+- AuditRepo Workflow Preflight `51592601758`: SUCCESS, including Git-history secret scan, workflow syntax/action pin checks and clean tracked tree.
+- AuditRepo Validate `51592601610`: SUCCESS. Compile, structure, artifact admission, workflow pins, repository rules, validator/scaffold/ref-retirement regression checks, matrix/evidence owners, diagnostics upload and clean tracked tree passed; retirement-history diagnostics were skipped because not applicable.
+- PR #807 remains Draft/open/mergeable/unmerged. Eight research-only files; no product repo or credential changes.
