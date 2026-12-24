@@ -195,3 +195,10 @@ The exact siteUrl returned by Sites API is used unchanged in Search Analytics qu
 Official references: https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms ; https://developers.google.com/webmaster-tools/v1/sites/list ; https://developers.google.com/webmaster-tools/v1/sites ; https://developers.google.com/webmaster-tools/v1/searchanalytics/query ; https://support.google.com/webmasters/answer/17148418 .
 
 Workstation verification remains pending; no platform-property inventory was returned. The existing desktop call `b9503f43-76ac-4147-94ce-5d351623226f` is still pending and must be recovered before any retry.
+
+
+## Search Console platform-property follow-up checkpoint — 2026-12-24 15:48 MSK
+- Reviewed the official Google Search Central announcement (2026-12-09), Sites API list/get and Search Analytics query reference. Platform properties are exposed through existing `sites.list`; supported platforms are YouTube, Instagram, TikTok and X. Exact property identifiers use `sc-creator-profile:` and are passed unchanged to `searchanalytics.query`. `webmasters.readonly` is sufficient; no OAuth scope expansion is needed.
+- Important enum correction applied to `API_SURFACE_CATALOG.md`: Search Analytics uses `type=webMultimodal` (not `webMultimedia`); generative AI scope is supported for `web`, `webMultimodal`, and `discover`; `searchType` is deprecated in favor of `type`. Official docs also distinguish `googleNews` from `news`.
+- Workstation inventory command `b9503f43-76ac-4147-94ce-5d351623226f` ended with Desktop Commander result-storage transport error `fetch failed`. No output was received, so no file inventory or property list is claimed. Do not retry the same call ID; when Desktop Commander transport is stable and workstation idle, use a single narrowly scoped inventory command before any API read.
+- PR #807 remains Draft/open/mergeable with exactly eight added intake files. Latest HEAD `0c068c817735869b688d5ab81482677d1bbc158d`; its AuditRepo Validate and Workflow Preflight runs `51588339539` and `51588339421` are in progress. Previous HEAD `1fccde8d` passed both.
