@@ -17,3 +17,32 @@ Evidence: Desktop Commander Milovi read-only Get-ScheduledTaskInfo returned Last
 
 ### Intake validation repair
 Root cause: job 159274114101 rejected missing labelled evidence anchor and report evidence structure. Added actual source commit and observed receipt using the existing validator contract; no validator edits.
+
+
+## Follow-up verification — 2026-12-24
+
+### AuditRepo CI repair confirmed
+- Head: `326513623f5ba18f1b6811d5996354c5544cc11c`.
+- GitHub Actions `preflight`: PASS.
+- `validate`: PASS; log confirms structure regression, structure check, artifact admission regression/check, workflow preflight regression/check, `AUDITREPO VALIDATION: PASS`, validator regression, scaffold regression, ref retirement regression and matrix coverage regression all PASS.
+- Branch comparison against the then-current main base `b0dd558f028959e3bb4bef0f5760000b1b1f2b05`: ahead 25, behind 0; exactly these eight intake files changed. No unrelated Product files are in the PR diff.
+- PR #807 remains Draft and has not been merged.
+
+### Existing collector design inspected (source only)
+- `collect_combined_report.py` runs Google and Yandex in an isolated temporary staging directory, combines only matching date windows, and publishes a new combined report only when the contract has no issues. A failed report is recorded separately and the previous accepted combined report is retained.
+- `report_contract.py` rejects missing/incomplete Google and Yandex search evidence, requires 30-day Webmaster coverage, requires unsampled full Metrica totals, requires GA4 quality receipts, and validates YouTube channel discovery and report structure.
+- `ga4_report_quality.py` checks timezone, sampling/thresholding/data-loss metadata, dimension and metric headers, row counts, truncation and numeric value shape. This is a strong fail-closed design; top-20 sources/landing rows are explicitly partial when truncated.
+- `authorize_and_probe.py` uses an existing local OAuth token and refresh helper; the Google helper maps API non-200 responses to empty data at its wrapper boundary, but downstream report contracts detect missing required datasets and prevent accepted publication. No credentials were opened.
+- `collect_yandex_report.py` reads a setting named `Yandex_APP_METRIC` from the MP3Bot local .env file. No .env content or token value was accessed. This cross-project credential coupling remains an owner-level configuration risk; Gemini in MP3Bot remains excluded.
+- Milovi Cake's browser-side Google Analytics and Yandex Metrica tags are a separate consent-gated client-side measurement path, not OAuth reporting API clients. Runtime analytics is centralized in `js/consent-analytics.js`; the site's analytics contract prevents duplicate direct tags in other runtime files.
+
+### Live workstation verification boundary
+- The scheduled task metadata previously read showed LastTaskResult 0 at 2026-12-24 10:22:08 and next scheduled run 2026-12-25 09:00. This confirms Windows Task Scheduler's task exit code only, not provider-by-provider API success.
+- A follow-up read-only `daily_run.py --check`, `geo_refresh.py --check`, and report-reader check was started, but the Desktop Commander call remained pending. A separate read of `last-run.json` also remained pending. Do not retry those same call IDs or claim the health checks passed until results are recovered.
+- No collector, API probe, credential refresh, browser or bulk process scan was run in this wave.
+
+### Next
+1. Recover the pending read-only health-check results without duplicating their calls.
+2. If the workstation remains overloaded, rely on the already successful scheduled run and wait for an idle window; do not start a second collector.
+3. Inspect the remaining repository candidates for direct Yandex Direct/Business/Maps and Google Ads/Merchant/Business Profile clients; distinguish browser tags and connector actions from direct REST clients.
+4. Confirm the shared Yandex token's app ownership/scopes with the owner before changing its location or permissions.
