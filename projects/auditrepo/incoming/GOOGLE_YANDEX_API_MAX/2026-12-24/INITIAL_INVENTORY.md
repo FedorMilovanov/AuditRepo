@@ -153,3 +153,20 @@ This checkpoint is stored under the AuditRepo project evidence intake. It does n
 ## 6. Additional source checkpoint
 
 **Audited anchor:** `a1e0eb0e5a41f46544a370644e40e1fcfd4f6b6e` (AuditRepo PR #807; both CI jobs PASS). Subsequent catalog refinements are being added to the same research branch. The current report distinguishes browser measurement tags, IndexNow, project-owned SVG map engines, connector actions, third-party CLI services and direct provider REST clients; these categories must not be conflated.
+
+
+## 6. Superseding workstation and live-API evidence — 2026-12-24
+
+This section supersedes any earlier statements in this file that the workstation was offline, no live request had been run, or Sites Analytics health/auth was unverified on this date. The earlier statements describe an intermediate checkpoint only.
+
+- Milovi / Влад Desktop Commander connection was confirmed active on DESKTOP-O3FDOA4.
+- SitesAnalytics-Daily completed on 2026-12-24 with `status=ok`, `exit_code=0`, no error; combined schema-2 report was fresh through 2026-12-20. `daily_run.py --check` returned `scheduled_ok=true`; Cake, School, Poet, GB and YouTube report readers returned PASS.
+- GEO scheduled task raced Daily after delayed workstation availability and recorded `DAILY_NOT_HEALTHY` before Daily finished. A single controlled cache-first recovery subsequently completed `REFRESH_PASS` for exactly GSC and GA4, no failure, exit 0 in 25.92s. Follow-up `geo_refresh.py --check` returned `HEALTH_PASS`; `test_geo_refresh.py` passed 17/17 after recovery.
+- The accepted Daily and GEO runs prove the existing configured direct API read/refresh path completed for the current report window. GEO uses Search Console `scope=generativeAi` for Cake, School, Poet and GB and GA4 Data API for Cake and Poet. No provider write was performed.
+- Google token metadata only was inspected: four read-only scopes (webmasters.readonly, analytics.readonly, youtube.readonly, yt-analytics.readonly); stored access-token expiry is 2026-12-09, while 2026-12-24 accepted runs prove the refresh-token path worked. Refresh is in-memory and not persisted. No token/client/refresh-token values were read.
+- GEO wait/recheck fix was investigated but not applied; source and scheduler unchanged. A Desktop Commander edit operation remains stuck. Do not retry the edit while its status is unknown.
+- One separate read-only Search Console `sites.list` platform-property discovery timed out at the Desktop Commander transport and returned no result; no retry or provider write.
+- Current GitHub PR #807 is Draft, open and mergeable. At the latest verified head `413e0cbcb65d2aedf1056cdf3c317f37fe3c19f0`, both AuditRepo `preflight` and `validate` passed. PR contains only the eight intake files; no Product repository changed.
+- GitHub Actions secret endpoints are unavailable through the GitHub connector. No secret values were accessed. Vercel project listing returned zero projects.
+
+The original cloud-only/no-load checkpoint remains valid as historical provenance, but must not be used as current status after this superseding evidence.
