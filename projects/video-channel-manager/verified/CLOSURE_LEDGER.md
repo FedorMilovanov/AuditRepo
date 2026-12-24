@@ -343,3 +343,7 @@ Fresh checks are now registered for the corrected current head: CI `51480020543`
 
 ### Wave 4 — 24 Dec 07:29 UTC
 #1405 exact HEAD 32400a36: all seven core CI jobs and three auxiliary jobs PASS; combined #1404 integration remains uncertified. #1406 exact HEAD 30593fe9: seven auxiliary workflows PASS, core CI fails F821 undefined cli at line 1251 (run 51480020543). Prior replacement targeted the earlier matching clone call, not the subprocess regression. Scoped replacement to the named crash test, published c97b9cb55598bed897e6273a81e04a4838424747 and read back exact commit: local import and unqualified helper call at lines 1251/1253. New CI not yet certified. No production changes or merges.
+
+
+### Wave 5 — exact-head Telegram formatting and Windows recovery
+At c97b9cb5 CI 51536326147 early lint passed; Ruff format alone failed at line 1257 (one file, 1707 formatted). Applied exact logged formatting change in ff537e489d27f7161af33f5e6ec0aaa6e6b41ed9. Windows bridge responded; original history call f7a47c08 expired/not_found, not retried. Both isolated worktrees clean before checkout; YouTube at 32400a36, Telegram fetched and detached at ff537e48. Python launcher 3.12 unavailable; reused existing vcm-pr1405-py312-venv interpreter without installing packages. Exact-head local Ruff lint and format exit 0. Focused Telegram pytest PID 28952 running, output call d4dbe38f-f09e-40a1-9b65-d61306f9ef3e pending. No test PASS claimed yet. No production changes.
