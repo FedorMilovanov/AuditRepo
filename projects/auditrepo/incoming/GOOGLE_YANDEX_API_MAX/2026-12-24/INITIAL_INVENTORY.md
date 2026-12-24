@@ -36,8 +36,8 @@ A filename/path scan is a discovery aid, not proof that a repository contains no
 
 ### 2.1 Video Channel Manager — YouTube Data API
 
-- `docs/youtube-oauth.md` documents OAuth 2.0 with PKCE, state validation, offline access and local refresh-token storage.
-- The documented initial reader scope is `https://www.googleapis.com/auth/youtube.readonly`.
+- Direct implementation confirmed in `src/video_channel_manager/platforms/youtube/client.py` and `oauth.py`; OAuth 2.0 uses PKCE, state validation, offline refresh-token storage and a default `youtube.readonly` scope.
+- `ProjectQuotaGuard` is wired into the official client. A separate guarded writer can request `youtube.force-ssl`; read-only inventory remains a distinct path.
 - The documented reader paginates uploads playlists, batches `videos.list`, reads user playlists/memberships and produces versioned AuditPackages.
 - Local secret locations are documented as ignored paths; their contents were not accessed or copied.
 - Three YouTube OAuth aliases are documented: `fedor-milovanov`, `legendary-poet`, `milovi-cake`.
@@ -80,9 +80,10 @@ Evidence:
 
 ### 2.5 Research and Drive
 
-- Research contains a Google Drive upload-link audit workflow and helper script.
-- This proves a Drive-related workflow exists, but does not yet prove direct Drive API OAuth, scopes or a live credential.
-- Google Drive connector usage must be distinguished from repository-owned Google Drive API clients.
+- `SOURCE_LIBRARY/tools/audit_google_drive_chatgpt_upload_links.py` checks 46 official OpenAI/Google documentation and status URLs; it does not call Google Drive API.
+- `scripts/audit_drive_ledger.py` is an offline deterministic comparison of a saved Drive connector snapshot against repository ledgers and local file hashes.
+- Drive mirror scripts document `upload_file` connector operations; no repository-owned direct Google Drive REST/OAuth client was confirmed.
+- The connected Google Drive app is a separate connector surface. Do not treat connector presence or historical connector operations as a repository-owned Drive API client.
 
 ### 2.6 mp3telegrambot
 
