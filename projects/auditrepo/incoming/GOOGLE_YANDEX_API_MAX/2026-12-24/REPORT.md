@@ -117,3 +117,9 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - `auth_health.ensure_ready()` refreshes expired credentials in memory, requires a refresh token, and does not persist the refreshed token file. The accepted 2026-12-24 Daily and GEO reads prove the current refresh path succeeded after the stored expiry; exact credential values were not read. A new process likely refreshes again because on-disk expiry remains stale. No token file was modified.
 
 - Post-recovery verification repeated `python -m unittest test_geo_refresh -v`: 17/17 PASS in 0.026s. The GEO refresh script and task settings were not changed; the race remains a known scheduling reliability issue, while today's missed refresh has been recovered.
+
+
+## CI and external secret-store boundary
+- Public workflow source search across the connected GitHub installation found no indexed references to `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_TOKEN`, or `GSC_API`; the `GEMINI_API_KEY` reference found belongs to the separate Baptist browser-side client. `YANDEX_` matches were site analytics/verification source, not workflow secret bindings.
+- GitHub connector explicitly does not support repository/organization Actions secrets endpoints, so actual secret names/values cannot be inventoried through this connection. No secret values were accessed.
+- Authenticated Vercel project listing returned zero projects; no Vercel project environment-variable inventory was available through that account.
