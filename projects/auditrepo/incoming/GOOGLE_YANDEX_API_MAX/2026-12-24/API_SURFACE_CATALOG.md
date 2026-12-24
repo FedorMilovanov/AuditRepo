@@ -339,3 +339,23 @@ Source: https://developers.google.com/webmaster-tools/v1/searchanalytics/query (
 ## Repository-wide negative-search evidence limitation
 
 A supplementary GitHub code search was run for `google.ads`, `google-ads`, `googleads.googleapis.com`, `businessprofile.googleapis.com`, `merchantapi.googleapis.com`, and `content.googleapis.com` across the owner namespace. It returned no matches, but the repository inventory shows most relevant repositories are not indexed for code search (including AuditRepo, gb-is-my-strength, bible-bot and several private repositories). Therefore those empty search results are **not evidence of absence**. Existing statements such as "no direct client confirmed" mean only that no client was found in the specific source paths inspected during this wave; they do not establish that no integration exists elsewhere in the owner's repositories or local workstation. A definitive negative finding requires a bounded tree/file inventory of each relevant repository or an indexed local search, with credentials excluded.
+
+
+## Yandex VOT LiveDub — existing third-party integration in MP3Bot (not a public official Yandex developer API)
+
+A complete recursive tree inspection of `FedorMilovanov/mp3telegrambot` found an existing Yandex VOT integration, separate from the excluded Gemini work:
+- `services/yandex_live_dub.py` launches a Node helper and supports OAuth token aliases `VOT_API_TOKEN` / `YANDEX_OAUTH_TOKEN`.
+- `vot_helper/vot_live.mjs` uses `@vot.js/node` `VOTClient({ apiToken })`, invokes `translateVideo`, `translateVideoCache`, `requestVtransFailAudio`, and `requestVtransAudio`; it classifies auth-required status and confirms the cloning cache is finished before accepting Live Voices output.
+- `vot_helper/package.json` pins the dependency range to `^2.4.12`; the lockfile resolves 2.4.12. Contract tests explicitly enforce major 2 because 3.x moved methods to `client.provider.*`; CI smoke tests are intended to catch API drift.
+- `.env.example` instructs the operator to obtain a token through a third-party VOT login/redirect service using the VOT OAuth client, then place the access token in the local environment. No live token, `.env`, runtime process or account was inspected.
+- This is **not** Yandex Webmaster, Metrica, Direct, Disk, Cloud, or a documented public Yandex developer API. It is an unofficial community client for Yandex VOT/LiveDub service protocol. The upstream `FOSWLY/vot.js` README says it is for research purposes only, not intended for commercial use, and not affiliated with Yandex/rightsholders. The MP3Bot repo's `OWNER.md` classifies Yandex LiveDub as third-party technology.
+
+### Owner decision / risk
+
+1. Confirm whether the MP3Bot LiveDub use is personal/non-commercial or falls within the upstream's stated non-commercial restriction. Do not assume either way.
+2. Confirm which Yandex OAuth app appears in the Yandex account's granted-apps list, the actual scopes and revocation path. The current `.env.example` flow obtains a token for the VOT OAuth client, not a separately evidenced owner-created OAuth app. Do not call it an owner-controlled OAuth integration.
+3. Keep the token secret and local. The helper passes it via child environment/SDK, not a repository literal. Do not print or commit it.
+4. Do not upgrade `@vot.js/node` to 3.x as a routine dependency bump: current repository contract deliberately pins 2.x due provider-method migration. Any migration needs a dedicated compatibility port and smoke/contract tests.
+5. No MP3Bot source, dependency, token, process or configuration was changed in this audit. Gemini integration remains excluded exactly as instructed.
+
+Sources: upstream project README https://github.com/FOSWLY/vot.js (research-only / non-commercial disclaimer); package release listing https://www.npmjs.com/package/%40vot.js/node (current upstream version 3.1.0); Yandex OAuth token guidance https://www.yandex.ru/dev/id/doc/en/access ; Yandex OAuth app registration https://www.yandex.ru/dev/id/doc/en/register-api .
