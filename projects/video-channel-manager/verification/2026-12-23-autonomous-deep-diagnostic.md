@@ -454,3 +454,10 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - A further liveness edge was found in the PR #1405 legacy-lock precheck: a compliant owner can release the lock after `Path.exists()` returns true but before `read_json()` opens it. The old code treated that disappearing file as malformed/legacy and refused, despite no remaining lock.
 - Fixed on the same PR #1405 branch in commit `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72`: after metadata-read failure, the wrapper rechecks the lock path. If it still exists, legacy/incomplete metadata remains a manual-review blocker; if it vanished, the wrapper proceeds to the OS-guarded acquisition, which still arbitrates any newly arriving writer. Added `test_stable_key_lock_tolerates_lock_release_during_metadata_precheck`.
 - Latest PR #1405 head is `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72`; exact-head CI is pending. No test PASS claim is made for this latest addition yet.
+
+
+### 15.10 Latest PR #1405 CI disposition — 24 Dec
+
+- PR #1405 latest head is `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72` and remains Draft. This head includes the follow-up for a lock disappearing between the precheck's `exists()` and metadata read; if the path vanished, guarded acquisition now arbitrates again, while a still-present malformed/legacy lock remains blocking.
+- The GitHub CI rerun attempt for this head (`51468559272`, attempt 2) was cancelled before full validation; `gitleaks` and `permanent-feed-contract` were queued separately. This is **not** a pass. Latest exact-head CI must be re-triggered/observed before merge or certification.
+- The Windows process call started to move the isolated Phase 5 worktree to `b641bc4` and run the new targeted regression, but Desktop Commander did not return a final result; no local pass is claimed for that latest test. The earlier 251/251 local focused run applies to the prior tested head only.
