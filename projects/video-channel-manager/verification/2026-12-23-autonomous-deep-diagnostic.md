@@ -6,8 +6,10 @@
 
 | Surface | Anchor |
 |---|---|
-| Product `main` | `66f2d286bb7972cbc3ab9edae3abcb266d0df096` |
-| Main CI | [Run 51419415975](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51419415975), 7/7 jobs successful |
+| Product `main` | `acf85313674413addc714d0d9d3b5bfeedfd529d` |
+| Latest MAIN code-bearing base | `66f2d286bb7972cbc3ab9edae3abcb266d0df096`; PR #1403 is documentation-only |
+| Latest MAIN integration CI | [PR #1403 head `a7d4b5f3`](https://github.com/FedorMilovanov/video-channel-manager/commit/a7d4b5f3f259fabd0f8901e1b37b6aa13c00bf40): 4/4 workflows success (CI `51426666632`, Pillow `51426666659`, gitleaks `51426666578`, feed contract `51426666580`) |
+| Code-bearing MAIN CI | [Run 51419415975](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51419415975), 7/7 jobs successful on `66f2d286` |
 | Durable state branch | `state/lordchrist-telegram@0f560437e11b62f0c95be7c85eb044080eac9ff3` |
 | QUIZ S04 ledger blob | `9e4a70bb0b5b142cd679790d2b2479d01441abee` |
 | QUIZ S05 ledger blob | `af288494f021e103d01de23259d98ea4607a3a64` |
