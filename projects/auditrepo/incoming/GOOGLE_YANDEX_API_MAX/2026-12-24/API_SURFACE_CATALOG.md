@@ -277,3 +277,22 @@ The four persisted scopes are all read-only and cover only Search Console, GA4 A
 
 - The user's connected Google Drive/Sheets/Docs/Slides tools are connector integrations; no repository-owned direct REST/OAuth client for these APIs was confirmed in Research or the 19-repository path/manifest scan. Research's Drive audit/ledger workflows use connector operations and offline snapshots.
 - The Workspace REST quotas above are official provider defaults, not measured account usage. MCP daily caps/billing apply only if the underlying project uses Google's Workspace MCP servers; do not assume the connected ChatGPT app's backing project/tier.
+
+
+## Yandex API quota and authorization details — official documentation review (2026-12-24)
+
+### Yandex.Metrica
+- OAuth token is sent in the `Authorization: OAuth <token>` header. The API includes separate Management, Reporting, Logs and Data Import surfaces; a read-only analytics client should use only reporting/read access and must not inherit write permissions unnecessarily.
+- Standard documented API limits: 30 requests/sec per source IP (10/sec for Logs API); 3 concurrent requests per Yandex user login; 5,000 API requests/day per user; Reports API `/stat/v1/data/` capped at 200 requests per 5 minutes per user. HTTP 429 indicates a quota block. Limits are counted separately for method groups, including `client_read`, `client_write` and `report_read`; therefore a reporting quota cannot be inferred from management usage alone.
+- Yandex.Metrica Pro advertises expanded per-tag limits, including up to 20,000 daily Reports API requests versus 5,000 standard, 100 GB Logs API export per request versus 10 GB, and higher goals/segments. Do not assume Pro is active on this account.
+- Sources: https://yandex.com/dev/metrika/en/intro/quotas ; https://yandex.com/dev/metrika/en/intro/authorization ; https://yandex.ru/support/metrica/en/pro/quotas .
+
+### Yandex.Webmaster
+- Current documentation is API v4.1; v3.2 and earlier are no longer supported. Requests use `https://api.webmaster.yandex.net/`, user ID is required for user resources, and authorization is `Authorization: OAuth <token>`.
+- OAuth application must be registered for Webmaster API. Documented scopes for site information and verification are `webmaster:hostinfo` and `webmaster:verify`; token lifetime documented as six months. Actual granted scopes for the shared local token remain unverified and must not be inferred from configuration alone.
+- Per-host/per-access quota can be inspected read-only via `GET /v4/user/{user-id}/hosts/{host-id}/pro/limits`. This is the preferred source for account-specific limit values rather than hardcoding a generic global quota.
+- Sources: https://yandex.ru/dev/webmaster/doc/ru/tasks/how-to-get-oauth ; https://yandex.ru/dev/webmaster/doc/en/reference/domain-limits ; https://yandex.ru/dev/webmaster/doc/en/ .
+
+### Practical implications for existing Sites Analytics reader
+- Keep Metrica reporting calls within the 200-per-5-minute per-user ceiling and 5,000/day ceiling unless the account's Pro status and current quota endpoint prove a higher allowance. Limit parallel requests to 3 per Yandex login and treat 429 as a bounded backoff condition.
+- Before changing the shared token's location, scopes or owner, verify which registered Yandex OAuth client issued it and which local projects consume it. Never print or store the token itself in diagnostics.
