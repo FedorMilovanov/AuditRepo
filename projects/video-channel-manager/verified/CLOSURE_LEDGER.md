@@ -230,3 +230,13 @@ This trigger map is source-level evidence only. No workflow was dispatched by th
 - Operational boundary:
   - Workflow definitions prove trigger configuration and guards, not that every scheduled run was delivered, executed, or had provider success. No active Task Scheduler inventory was established in this audit; a read-only local enumeration did not return a retained result.
   - No schedule, secret, environment, state branch, publication ledger or provider was modified.
+
+
+## 2026-12-24 — Generic Telegram claim survives process crash (test candidate)
+- Scope: `VCM-INTENT` no-replay regression only; test-only PR #1406.
+- Signal class: Product synthetic process/runtime test candidate; exact-head hosted CI pending.
+- Exact anchor: MAIN `acf85313674413addc714d0d9d3b5bfeedfd529d`; PR #1406 head `8cc976381612c6e7c842d03242522ee4655e6278`.
+- Result: remaining — the subprocess test is authored but not yet independently verified. It crashes immediately after a fake provider boundary, then checks the remote claim/lease from a fresh clone and asserts a second send is blocked before the sender.
+- Regression witness: `tests/test_telegram_multichannel_cli.py::test_process_crash_after_provider_boundary_keeps_remote_claim_and_blocks_reentry`; local run returned no final result from the Remote Desktop bridge, and exact-head GitHub checks were queued.
+- Live evidence: not required / not claimed. The provider adapter is a fake; no Telegram API, send or protected production-state write is involved.
+- Detailed evidence: [Phase 5 process-crash test](../verification/2026-12-23-autonomous-deep-diagnostic.md#15.14-process-crash-no-replay-regression--24-dec).
