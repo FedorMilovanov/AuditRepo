@@ -110,3 +110,11 @@ This section records connector account metadata only. Connectors are intermediar
 - Official Gemini Files API documentation states uploaded files are stored for 48 hours, with up to 20 GB per project and a 2 GB maximum per file. Thus the sermon bot's missing delete-on-error path can leave temporary files consuming storage/exposure window until automatic expiry, but does not imply indefinite retention.
 - The sermon bot hardcodes `gemini-3.1-flash`. This exact model ID does not appear in the current published Google AI Studio model catalog (updated 2026-12-24); the published stable sibling is `gemini-3.1-flash-lite`, and the preview text model is `gemini-3-flash-preview`. Treat the configured ID as unverified/likely stale; do not silently substitute another model. A bounded authenticated model/API probe or owner confirmation is needed to establish whether this endpoint is available to the bot's project.
 - Official references: https://googleapis.github.io/python-genai/ ; https://ai.google.dev/gemini-api/docs/models ; https://ai.google.dev/gemini-api/docs/files .
+
+
+## Live collector checkpoint — 2026-12-24
+
+- The existing Sites Analytics daily run on 2026-12-24 completed with `status=ok`, `exit_code=0`, no error; its combined schema-2 report for 2026-12-20 was fresh and accepted. The standard read-only `daily_run.py --check` returned `scheduled_ok=true`.
+- Read-only report-consumer checks returned PASS/current data present for Cake, School, Poet, GB and YouTube.
+- The collector's acceptance contract validates the required Google and Yandex source sections before publishing the new combined report; an accepted run therefore confirms the configured GSC, GA4, YouTube and Yandex Webmaster/Metrica collection path completed for that report window. This does not certify unrelated accounts/properties or provider write permissions.
+- The separate GEO AI refresh is not included in this PASS: its scheduled attempt raced the daily run and recorded `DAILY_NOT_HEALTHY`; recovery attempt status remains under investigation.
