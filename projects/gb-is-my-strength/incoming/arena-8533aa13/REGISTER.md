@@ -14,6 +14,12 @@
 - Коллеги: CONTOUR-08 (`arena/08a46aa2`, PR #741) — взаимные перегоны 1:1 (их checkpoint `69a66f1c` воспроизведён: 25/25+8/8+8/8+9/9+15/15); TACTILE (#2536) — CE1–CE3, барьер, fit-floor, ARIA-контракт, проверка их фикса `3160388aa` PASS; RISMER (#2536) — проходы 12–14 разобраны, контракты выданы; АСТРО — meet-фикс в очереди.
 
 ## Что интегрировано в MAIN
+- **2026-12-24 (волна 30): PR #806 влит → MAIN `b0dd558f`** — r28: ОТЗЫВ вердикта волны 29
+  («Noah is missing» РЕАЛЕН: воспроизведён мной на 320×760 в обоих движках на головах
+  65667499d1 и 24b01f3896; механизм пойман CE-DIAG: theme-lifecycle+scroll → refit →
+  collision suppression в projectGenealogy); обновление гонки Split View (390×844 вылечена,
+  1440×1000 жива); инструменты ce-noah-320/ce-noah-theme-cycle/ce-dark-check. Ответ: issue #798
+  (issuecomment-8014641911) + копия в #739 (8014642332).
 - **2026-12-23 (волна 29): PR #801 влит → MAIN `38737bad`** — r27: независимая проверка утверждений
   #798 на голове #2536 `ce89328e5` («Noah is missing» не воспроизводится нигде; WebKit L2-history
   пробел закрыт; spatial WebKit подтверждён; negative-witness «selector absent» опровергнут;
