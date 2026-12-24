@@ -450,3 +450,6 @@ Only one `sent=true` result appears in the job log. The separate public GET read
 
 
 Follow-up on scheduled run claim evidence: the exact dispatch, claim, outcome and quote-batch V8 ledger were fetched at state commit `d7e8c1e5`. The claim metadata is lease schema v1 and contains no hostname, so under PR #1407's new diagnostic policy this historical lease would remain unresolved if PID recovery were needed; it must not be locally probed or used to authorize replay. This run has a verified provider receipt and published ledger, so no recovery/retry is indicated. New claims will use v2 hostname binding after that PR is integrated.
+
+
+#1406 core CI update for exact head `3189f6b2`: Python 3.11 also completed PASS with 8,226 passed, 5 skipped, 27 subtests, 91% coverage. Together with the already-green Python 3.12, Early lint, both Windows PowerShell versions and Linux PowerShell 7 are green. Python 3.13 remains the sole running core matrix job at this checkpoint.
