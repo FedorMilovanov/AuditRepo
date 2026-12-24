@@ -549,15 +549,15 @@ Re-read the full 19-file PR #1394 branch at `a548f104`; the previous matrix shor
 - PR #1394 remains open, 4 ahead/10 behind MAIN, 7/7 hosted workflows PASS on its own stale head. No rebase, merge, schedule change or provider action. Given this task's explicit prohibition on real publications and schedule changes, do not integrate or dispatch this workflow without a fresh explicit owner decision.
 
 
-### S05 runtime/ledger payload-digest divergence — fail-closed release blocker — 24 Dec
+### Correction — S05 V2 runtime/ledger digest comparison and scheduled-write exposure — 24 Dec
 
-Read-only comparison of current MAIN S05 runtime `content/telegram/lordchrist/quiz/lordchrist-quiz-series-05-runtime.json` (blob `21a59029`) with protected state ledger at `state/lordchrist-telegram` HEAD `d7e8c1e5` found one mismatch:
-- Publication `lordchrist-quiz-s05-julian-2100-to-2101`
-- Runtime `provider_payload_sha256`: `sha256:b0ad12e159e9598ac9c9adb4c54bfd6ce1e21a012b0cc269db1966893396a47f`
-- Ledger `provider_payload_sha256`: `sha256:724503203975bcc1733c411e918487965e30a48e909a5906f923fd053e7c5741`
-- Ledger state is `pending`, `provider_effect=impossible`, `intent_id=null`, `message_id=null`; no send was attempted.
+The preceding “digest mismatch” finding was a false positive caused by comparing the V1 runtime file `lordchrist-quiz-series-05-runtime.json` against the V2 state ledger. The proposed workflow calls `select-future-runtime` and chooses the V2 runtime because the protected ledger's `release_id` is `lordchrist-quiz-series-05-v2`. Correct comparison:
+- Active-series release digest: `sha256:c0b22bfb2bd1fd12fb980874a30acc2fa20ddd0b4f64a01ce585b20a3a640638`.
+- Protected V2 ledger release digest: same `sha256:c0b22bfb2bd1fd12fb980874a30acc2fa20ddd0b4f64a01ce585b20a3a640638`.
+- Selected V2 runtime: `content/telegram/lordchrist/quiz/lordchrist-quiz-series-05-v2-runtime.json`, reviewed candidate `sha256:49747bf63e52d709703e23a8254693fb2a05eb0f6a018a7d41596dd7c057b60e`.
+- All 10 V2 runtime `provider_payload_sha256` values match the protected ledger. The V1 runtime differs for one pending item but is not selected by the workflow.
+- Current S05 ledger: one published (#1666), one skipped (the 23 Dec slot expired before dispatch), eight pending and unattempted.
 
-All other nine S05 item payload digests match. Current `verify_ledger_against_release()` in `telegram_multichannel_state.py` rejects any mismatch with `ValueError("provider payload changed after ledger initialization: ...")`; `lordchrist_quiz.state_check()` loads/validates the ledger against the current release before publish. Therefore this single stale pending digest fails closed and blocks the S05 ledger from dispatch, including otherwise-pristine later slots. Do not repair/reinitialize the protected state ledger without owner authorization; no state change or provider action was made. This is an additional integration blocker for PR #1394's proposed scheduled writer.
+The next pending V2 item is `lordchrist-quiz-s05-hosea11-exodus-typology`, scheduled `2026-12-24T15:00:00+03:00`; its ledger entry is `pending`, `provider_effect=impossible`, with no intent, workflow run, attempt or message receipt. The previous #2 item `lordchrist-quiz-s05-origen-chrysostom-star` is terminally skipped because its freshness deadline expired at `2026-12-23T18:00:00Z` before dispatch.
 
-
-Follow-up on PR #1394's scheduled admission: the workflow's read-only admission calls `telegram_publication_freshness admission`; `scheduled_writer_admission()` calls `verify_ledger_against_release(ledger, release)` before evaluating the due slot. The S05 digest mismatch therefore fails in the read-only admission job before `requires_writer=true`, before acquiring the serialized writer lock, and before any provider access. This is a fail-closed block, not a pending send. It must not be bypassed by reinitializing the protected ledger; any reconciliation requires explicit owner authority.
+Therefore `verify_ledger_against_release()` passes for the selected V2 runtime; there is no digest-mismatch block. If PR #1394's proposed schedule is merged and its admission/CI/authority gates pass, it can hand off to the writer for the pending S05 slot at 15:00 MSK on 24 Dec. The workflow adds nine cron triggers and top-level `contents: write`; this is a real potential provider-write path. It is not present on MAIN now. No workflow was dispatched, no schedule changed, and no provider send was made by this audit. Do not merge or activate it under the current no-publication/no-schedule-change mission.
