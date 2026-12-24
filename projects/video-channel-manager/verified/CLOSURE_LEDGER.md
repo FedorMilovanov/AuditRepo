@@ -240,3 +240,42 @@ This trigger map is source-level evidence only. No workflow was dispatched by th
 - Regression witness: `tests/test_telegram_multichannel_cli.py::test_process_crash_after_provider_boundary_keeps_remote_claim_and_blocks_reentry`; local run returned no final result from the Remote Desktop bridge, and exact-head GitHub checks were queued.
 - Live evidence: not required / not claimed. The provider adapter is a fake; no Telegram API, send or protected production-state write is involved.
 - Detailed evidence: [Phase 5 process-crash test](../verification/2026-12-23-autonomous-deep-diagnostic.md#15.14-process-crash-no-replay-regression--24-dec).
+
+
+## 2026-12-24 — Phase 5 Wave 2 exact-head recovery and new regression findings
+
+Product MAIN re-confirmed at `acf85313674413addc714d0d9d3b5bfeedfd529d`. PR metadata was fetched directly; both PRs remain Draft/open on `main`.
+
+### YouTube Stable Lock — PR #1405
+
+- Exact PR head: `f0c48d5eb755bbd37c35356bd1f2d478a5b478c4`, branch `agent/youtube-state-integrity-phase4`, 7 files, +808/-105.
+- Independent source review found fail-open recovery cases not covered by the prior checkpoint: old incomplete/empty locks could be reclaimed by age; malformed/missing PID metadata could also fall back to age; unexpected POSIX `OSError` from the PID probe was treated as proof of death; duplicate JSON keys were accepted.
+- Added commits: `c2ffaf644f63cf5dff9792f13baabd2712481c42` (fail closed for ambiguous metadata and unknown PID-probe errors), `cffa3358ee02461c7350a8c1a197642f04610364` (regressions and local OS proxy), `f73894d732708ec5d85ad3160e40e04e6c475f25` (duplicate-key parser rejection), `ec52a20afd047b2eeeb0c600cd15ae26c9d20cdf` (duplicate-key preservation test), `80e083b030853449d2cb93b1c8729491dcca3481` and `f0c48d5eb755bbd37c35356bd1f2d478a5b478c4` (test/import cleanup).
+- New rule: only a complete, same-host, positive PID that the OS probe proves is no longer running is eligible for automatic stale-lock reclamation. Empty, malformed, duplicate-key, remote-host, and unqueryable owner states remain blocked for manual inspection. This deliberately favors safety over automatic cleanup.
+- Exact-head workflows: CI `51474133882` pending; Pillow `51474133934` queued; gitleaks `51474133803` queued; feed contract `51474133819` queued. No local exact-head test result has been confirmed for these latest commits.
+- Historical local/hosted results on `8e05065a`, `1fc5baa3` and earlier are not evidence for the current `f0c48d5e` head.
+
+### Telegram Retry Integrity — PR #1406
+
+- Exact PR head: `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9`, branch `agent/telegram-no-replay-retry-evidence-test`, 4 files, +200/-9.
+- The process-crash test now preserves the real `_send_persisted_once` / `_send_exact_payload` path and replaces only the fake `send_photo_once` provider adapter. The fake records its invocation and exits with code 47. A fresh clone must find the protected claim and lease plus `dispatching/may_exist`; re-entry must be rejected before another provider call. This is a process-crash regression candidate, not yet a locally or hosted-certified PASS.
+- Additional independent finding: mutation HTTP 429 retryability was not gated by the already-computed unambiguous-delay predicate. A body `retry_after` could still be used despite extra provider parameters or a conflicting HTTP `Retry-After` header. Commits `ad6e7ac21cce6b6807d78167927c90034e31646a` and `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9` gate mutation retryability and persisted delay on exactly one valid body `retry_after` and no conflicting header, with two fake-response regressions.
+- Existing claim tests independently cover two clean clones racing for one claim (one winner), lost push response (no re-entry), stale clones, lease/digest/path validation and recovery-vs-claim races. These support protected claim at-most-once consumption, not exactly-once provider delivery. No generic retry executor was added; issue #1308 remains the owner decision.
+- Exact-head workflows: CI `51474833496` queued; Pillow `51474833437` queued; gitleaks `51474833508` queued; feed contract `51474833462` queued. Slot alert acceptance `51474833419` completed success. Other review/provider-inert workflows remain queued/pending. No local exact-head test result has been confirmed.
+- No real Telegram API calls or publications were made.
+
+### PR relationship and Windows recovery
+
+- PR #1404 exact head `af205871d0dea3b953430401d1e72d1e4d32aa00`, Draft/open, 4/4 hosted workflows PASS.
+- GitHub compare #1404 ↔ #1405 reports `diverged`: #1405 is 44 commits ahead and 2 behind #1404; merge base is current Product MAIN. Prior 89-test combined result was on historical #1405 `1fc5baa3` and is not current combined certification.
+- Milovi Windows canonical checkout remains dirty on `agent/youtube-synthetic-response-evidence`, HEAD `f376b99d6c83b1a1746448bf610718d66370fae3`; untouched. Isolated #1405 worktree was confirmed clean at historical `cffa3358` after fetch/checkout, but movement to latest `f0c48d5e` has no returned final result. Historical combined worktrees contain staged changes and remain preserved.
+- Desktop Commander has concurrent pending/executing operations, including the original history call `f7a47c08-ce47-4e03-948f-7a215fee0679`, an outstanding `start_process`, a `read_process_output`, and a `write_file`. Do not repeat these calls or issue more Windows commands until each exact call state is resolved. Recent bridge errors include timeout and `Result could not be stored (TypeError: fetch failed)`.
+- No Product MAIN, production, schedule, secret, real provider, or merge operation was performed.
+
+### Next required work
+
+1. Resolve the existing Desktop Commander call IDs without replay; re-establish isolated worktree HEAD/status.
+2. Run exact-head local YouTube and Telegram tests only after worktree ownership/cleanliness is proven.
+3. Build a new detached #1404 + #1405 combined worktree and run current compatibility tests; preserve all existing dirty worktrees.
+4. Poll exact-head GitHub Actions; inspect failure logs/steps, correct only demonstrated failures, and record new SHAs.
+5. Update this ledger and the verification narrative with actual test exit codes and final CI conclusions. Phase 5 remains open.
