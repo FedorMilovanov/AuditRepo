@@ -126,3 +126,6 @@ rail at <=960px») this exact hygiene defect was addressed by the owner.
 | «negative witness selector absent from HEAD» | Refuted (selector present); works in both engines where reached |
 | My P1 Split View reopen race | Narrowed: 390×844 healed on `24b01f3896`; 1440×1000 still live in WebKit (fails without delay, passes with 200ms) |
 | Their red CI cause | W12's precise cause accepted (blank line at EOF in atlas CSS); fixed by owner in `24b01f3896` |
+
+
+> **Примечание (волна 36, r34):** `.log`-evidence этого пакета не были закоммичены в git из-за `.gitignore:*.log` с base-коммита. Точные дословные фрагменты приведены в `2026-12-24-r30/evidence/LOGBACKFILL.md` (MAIN). Ссылки на `.log` в тексте — исторические указатели на те фрагменты.

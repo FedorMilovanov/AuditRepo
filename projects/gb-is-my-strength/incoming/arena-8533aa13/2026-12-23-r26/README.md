@@ -12,3 +12,6 @@
 - `evidence/` — 5 файлов runtime-замеров WebKit 27.2.
 
 **Evidence:** `REPORT.md` §1–4; `evidence/ce-history-result-efd98e64.json`, `evidence/ce-homeend-result-{tree,spatial}.json`, `evidence/ce-verify-efd98e64.json`, `evidence/their-contract-webkit-efd98e64.log`.
+
+
+> **Примечание (волна 36, r34):** `.log`-evidence этого пакета не были закоммичены в git из-за `.gitignore:*.log` с base-коммита. Точные дословные фрагменты приведены в `2026-12-24-r30/evidence/LOGBACKFILL.md` (MAIN). Ссылки на `.log` в тексте — исторические указатели на те фрагменты.

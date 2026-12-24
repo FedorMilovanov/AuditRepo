@@ -11,3 +11,6 @@ Scope: GENEALOGY Prototype Lab (`prototype/genealogy-anchored-expansion/`).
 - AuditRepo origin = `github.com/FedorMilovanov/AuditRepo`; PR `#739`.
 - Evidence проверяемо: `evidence/measurements-*.json` → `checks.pinch` (PASS ×2),
   кадр `evidence/14-pinch-zoom-progress.png`; тесты ts/ 45/45.
+
+
+> **Примечание (волна 36, r34):** PNG-скриншоты этого пакета не закоммичены в git по admission-правилу (PNG-дубликаты запрещены); измерения и вердикты в тексте воспроизводимы инструментами пакетов.

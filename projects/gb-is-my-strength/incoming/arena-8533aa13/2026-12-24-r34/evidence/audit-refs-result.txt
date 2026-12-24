@@ -1,0 +1,9 @@
+packages: 35
+wildcard refs (notation, not errors): 28
+broken refs WITH explanatory note: 32
+broken refs WITHOUT note: 5
+  UNNOTED: 2026-12-24-r34/REPORT.md: tools/ce-history.cjs
+  UNNOTED: 2026-12-24-r34/REPORT.md: tools/run-lab.cjs
+  UNNOTED: 2026-12-24-r34/REPORT.md: tools/run-telescope-full.py
+  UNNOTED: 2026-12-24-r34/REPORT.md: evidence/14-pinch-zoom-progress.png
+  UNNOTED: 2026-12-24-r34/REPORT.md: evidence/measurements-desktop.json
