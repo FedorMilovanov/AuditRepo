@@ -5,7 +5,9 @@
 - Project: `gb-is-my-strength`
 - Source repo: `FedorMilovanov/gb-is-my-strength`
 - Agent: `arena/2906d1a0-auditrepo`
-- Date recorded: `2026-12-01` (UTC)
+- Original intake date/path label: `2026-12-01` (UTC; retained without treating it as the QA run date)
+- QA execution date: **UNVERIFIED** — temporary run logs, JSON outputs, screenshots, and an execution timestamp were unavailable in the resumed workspace.
+- Verified surrounding chronology (UTC; GitHub commit/PR metadata): Product checkpoint `5695c98b55e9135238b72a8b04366b366a58f5ff` was authored/committed `2026-12-22T12:00:19Z`; this AuditRepo report was first committed as [`abe402137eea24ec1cde35436b75cd00cbb62942`](https://github.com/FedorMilovanov/AuditRepo/commit/abe402137eea24ec1cde35436b75cd00cbb62942) at `2026-12-23T14:55:22Z`; PR [#781](https://github.com/FedorMilovanov/AuditRepo/pull/781) opened at `2026-12-23T14:55:32Z` and merged at `2026-12-23T14:56:35Z` as `935677639d68c0c7fa9b183270b95eb6fb241077`. These dates establish checkpoint/report/publication chronology only; they do not establish when the local QA ran.
 - Audited branch/ref: `checkpoint/max-gb-reader-2525-2583-20261222`
 - Audited anchor: Product commit [`5695c98b55e9135238b72a8b04366b366a58f5ff`](https://github.com/FedorMilovanov/gb-is-my-strength/commit/5695c98b55e9135238b72a8b04366b366a58f5ff), tree `ee1f36d5c4ba3c295a3b195dda6579cfffae61f2`
 - Environment: isolated Product checkout; Node `22.23.4`; npm lockfile dependency install (`npm ci --ignore-scripts`, 378 packages); Playwright `1.62.1`; Chromium `153.0.8010.0` for browser checks.
@@ -57,4 +59,10 @@ The isolated Product checkout remained free of tracked changes. Some browser run
 
 ## 4. Recommended use
 
-Retain this as historical, exact-anchor QA. Before using it as acceptance for any later candidate or live release, rerun the relevant checks against that exact new SHA and obtain the required browser-engine and owner visual witnesses. Do not infer that current #2583 `8c68656…` or Product `main` passed this run.
+Retain this as historical, exact-anchor QA. Before using it as acceptance for any later candidate or live release, rerun the relevant checks against that exact new SHA and obtain the required browser-engine and owner visual witnesses. Do not infer that current #2583 `8c68656…` or Product `main` passed this checkpoint run.
+
+## 5. Separate, non-retroactive follow-up on Product PR #2583
+
+A distinct exact-head browser-gate audit for Product PR #2583 at `8c68656e4efcbb16e6cd952d4260f930e7a84f3d` is now preserved in [`verification/arena-browser-competency-gate-2026-12-01/REPORT.md`](../../../../../verification/arena-browser-competency-gate-2026-12-01/REPORT.md). GitHub reports that the first hosted attempt failed at the behavior-contract step and a second attempt on the same SHA passed the behavior, visual-geometry, and desktop-filter steps. The first-attempt cause remains unresolved because both hosted log retrievals returned EOF. Separate local runs passed 1,568 checks per engine but used custom adapters and browser versions that do not match the lockfile-derived hosted matrix.
+
+This later-head result does not change the exact-checkpoint claims or preservation limitations above. The original checkpoint's QA execution date remains **UNVERIFIED**; the supplemental later-head package also flags a mismatch between the declared audit-date label and timestamps returned by the Product GitHub API.

@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "browser.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed",
+  "stack": "browser.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed\n    at /tmp/gb-reader-gate-webkit-smoke.cjs:2:437"
+}

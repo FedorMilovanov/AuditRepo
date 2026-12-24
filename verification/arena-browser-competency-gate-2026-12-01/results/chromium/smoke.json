@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "browserVersion": "153.0.8010.0",
+  "expectedVersion": "153.0.8010.0",
+  "playwright": "1.64.1",
+  "chromiumPackage": "153.0.0",
+  "title": "Arena smoke",
+  "text": "Arena browser ready",
+  "interaction": "yes",
+  "screenshot": {
+    "path": "/tmp/arena-browser-gate-chromium-644d5a58/results/chromium-smoke.png",
+    "bytes": 7647,
+    "width": 1280,
+    "height": 800
+  }
+}

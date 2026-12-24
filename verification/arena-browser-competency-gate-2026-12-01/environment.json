@@ -1,0 +1,96 @@
+{
+  "productSource": {
+    "repository": "FedorMilovanov/gb-is-my-strength",
+    "commit": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "workingTree": "clean after local build and test runs",
+    "workflowPath": ".github/workflows/site-sections-menu.yml",
+    "workflowSha256": "7282869bb1914955c3450d5c068475e594834b152ee2cbe3638ac52981117145",
+    "contractPath": "scripts/reader-controls-residual-browser-contract.mjs",
+    "contractSha256": "95f368ae470a1aac96e078d97072f6aac5b5a8209a4e1107ee0d6f3dd08545c6",
+    "packageLockSha256": "5fa7defa3c535c0d9a9f9d8d6f86575298dfa2a83fddd03a162550e121964cf8"
+  },
+  "hostedWorkflow": {
+    "runnerLabel": "ubuntu-latest",
+    "runnerImagePin": "none; the ubuntu-latest image is mutable",
+    "timeoutMinutes": 35,
+    "node": "22.23.4",
+    "dependencyInstall": "npm ci",
+    "browserInstall": "npx playwright install --with-deps chromium webkit",
+    "playwright": "1.62.1 (package-lock exact)",
+    "playwrightCore": "1.62.1 (package-lock exact)",
+    "playwrightCoreBrowsersManifestSha256": "f306eed529599b1eaf2f8a85db9de2b23e1a3fe36c2b66434b7c9434fb627a99",
+    "browserManifest": {
+      "chromium": {
+        "revision": "1234",
+        "browserVersion": "151.0.7922.34"
+      },
+      "webkit": {
+        "revision": "2336",
+        "browserVersion": "26.5"
+      }
+    },
+    "versionEvidenceBoundary": "The browser versions above are declared by the exact lockfile-installed Playwright 1.62.1 browser manifest. The hosted step logs were not retrievable, so runner OS image details and runtime version stdout were not independently captured.",
+    "sourceSha": "Set by the workflow as github.event.pull_request.head.sha || github.sha and separately proven by a commit-identity step.",
+    "browserMatrix": "The workflow sets SOURCE_SHA only. The contract default is chromium,webkit; the hosted behavior step invokes the script once with that combined default matrix.",
+    "commands": [
+      "npm run strangler:build:production-like",
+      "SOURCE_SHA=<exact PR head> node scripts/reader-controls-residual-browser-contract.mjs",
+      "SOURCE_SHA=<exact PR head> node scripts/site-sections-menu-visual-contract.mjs",
+      "SOURCE_SHA=<exact PR head> node scripts/site-sections-menu-filter-browser-contract.mjs"
+    ]
+  },
+  "localReproduction": {
+    "common": {
+      "node": "22.23.4",
+      "os": "Debian GNU/Linux 12 (bookworm), x86_64, glibc 2.36",
+      "sourceSha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+      "dependencyInstall": "npm ci; 378 packages installed; npm audit output reported 8 advisories (5 moderate, 3 high), not triaged in this browser-gate task",
+      "build": {
+        "command": "npm run strangler:build:production-like",
+        "result": "PASS",
+        "astroPages": 115,
+        "legacyFilesCopied": 1087,
+        "cspWasmVerified": 119,
+        "assetAndProjectionDrift": 0,
+        "distSize": "144 MiB",
+        "distFileCount": 1412,
+        "log": "results/product-build.log"
+      },
+      "contractInvocationShape": "The same Product contract file was run twice as separate Node processes, once per engine, with READER_CONTROLS_BROWSERS=chromium and then webkit. This differs from the hosted single process using the default combined matrix.",
+      "sourceShaEnv": "SOURCE_SHA was explicitly set to the exact Product SHA.",
+      "adapter": "An external ESM loader and engine adapters redirected the contract's playwright import to installed runtimes. Product source, workflow, package files, and contract were not changed. Adapter source snapshots are in adapters/ and their execution logs are preserved under results/.",
+      "productWorktree": "Clean after local build and browser runs."
+    },
+    "chromium": {
+      "playwright": "Product lockfile Playwright 1.62.1",
+      "browserPackage": "@sparticuz/chromium 153.0.0",
+      "browserVersion": "153.0.8010.0",
+      "runtimeRestore": "VERIFIED_SESSION_SPECIFIC; 2 verified, 0 blocked",
+      "adapterChanges": "Adapter supplied an external executablePath and launch args --no-sandbox --disable-dev-shm-usage; the hosted script calls the default Playwright launcher with headless:true.",
+      "matrixOverride": "READER_CONTROLS_BROWSERS=chromium",
+      "result": "PASS, 1568/1568 checks, 80 menu routes, 6 article routes, mobile and desktop",
+      "smoke": "PASS; title, text, click, screenshot (1280x800). Separate Product-Playwright smoke also passed with Playwright 1.62.1 and Chromium 153.0.8010.0.",
+      "artifacts": "results/chromium/"
+    },
+    "webkit": {
+      "playwright": "1.65.2 (not the Product lockfile version 1.62.1)",
+      "browserRevision": 2388,
+      "browserVersion": "27.2",
+      "runtime": "Fresh isolated Debian 12 WebKit/WPE bundle; headless software Mesa; not an official Playwright browser download artifact.",
+      "matrixOverride": "READER_CONTROLS_BROWSERS=webkit",
+      "result": "PASS, 1568/1568 checks, 80 menu routes, 6 article routes, mobile and desktop",
+      "acceptance": "10/10 runtime acceptance parts, 13/13 interaction checks, dependency audit clean",
+      "limits": [
+        "WebKit internal OS process sandbox is not established in this build; external bwrap mode is separate.",
+        "No GPU, headful, physical-device, or mobile Safari claim.",
+        "Product Playwright 1.62.1 against this separate WebKit runtime failed a compatibility smoke at Emulation.setAuthCredentials; the contract pass used Playwright 1.65.2 via an adapter."
+      ],
+      "artifacts": "results/webkit/"
+    }
+  },
+  "parityConclusion": "Both local engine-specific contract runs passed, but neither pair of browser binaries/runtime launch paths matches the lockfile-derived hosted matrix exactly. The hosted run attempt 2 subsequently passed the workflow itself on the same Product SHA, including the combined behavior contract, visual contract, and desktop-filter contract.",
+  "otherBrowserBoundary": {
+    "firefox": "Not part of the Site Sections Menu Contract workflow. Official Playwright Firefox restore was blocked at the approved-egress boundary; the alternative Firefox binary could not launch because libgtk-3.so.0/libgdk-3.so.0 were missing.",
+    "scope": "These Firefox constraints do not affect the two-engine workflow result and are retained only as environment limitations."
+  }
+}

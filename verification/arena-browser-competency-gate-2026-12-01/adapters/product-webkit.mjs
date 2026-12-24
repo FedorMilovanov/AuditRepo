@@ -1,0 +1,17 @@
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const repo=process.env.PRODUCT_REPO;
+const install=process.env.WEBKIT_INSTALL;
+if(!repo||!install) throw new Error('PRODUCT_REPO and WEBKIT_INSTALL are required');
+const nodeModules=path.join(install,'node/node_modules');
+process.env.NODE_PATH=nodeModules;
+process.env.PLAYWRIGHT_BROWSERS_PATH=path.join(install,'browsers');
+process.env.ARENA_WEBKIT_LIBS_ROOT=path.join(install,'libs');
+process.env.ARENA_WEBKIT_BROWSER_DIR=path.join(install,'browsers/webkit-2388');
+process.env.ARENA_WEBKIT_STATE_DIR=path.join(install,'.cache');
+const require=createRequire(pathToFileURL(path.join(install,'node/node_modules/playwright/package.json')));
+const real=require(path.join(install,'node/node_modules/playwright'));
+const env={...process.env,NODE_PATH:nodeModules,PLAYWRIGHT_BROWSERS_PATH:path.join(install,'browsers'),ARENA_WEBKIT_LIBS_ROOT:path.join(install,'libs'),ARENA_WEBKIT_BROWSER_DIR:path.join(install,'browsers/webkit-2388'),ARENA_WEBKIT_STATE_DIR:path.join(install,'.cache')};
+export const webkit={launch:(options={})=>real.webkit.launch({...options,executablePath:path.join(install,'launcher.sh'),env,timeout:180000})};
+export const chromium=real.chromium;
