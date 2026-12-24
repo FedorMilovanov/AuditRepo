@@ -453,3 +453,14 @@ Follow-up on scheduled run claim evidence: the exact dispatch, claim, outcome an
 
 
 #1406 core CI update for exact head `3189f6b2`: Python 3.11 also completed PASS with 8,226 passed, 5 skipped, 27 subtests, 91% coverage. Together with the already-green Python 3.12, Early lint, both Windows PowerShell versions and Linux PowerShell 7 are green. Python 3.13 remains the sole running core matrix job at this checkpoint.
+
+
+### #1406 exact-head CI closure — 24 Dec
+
+Exact #1406 HEAD `3189f6b2c7f1b38befd8597699eb125ab88ca806` is now fully green:
+- Core CI run `51540555221`: Early lint/scope, PowerShell Windows 5.1, Windows 7, Linux 7, Python 3.11, 3.12 and 3.13 — 7/7 PASS.
+- Python 3.11/3.12/3.13 each: 8,226 passed, 5 skipped, 27 subtests passed; 91% coverage.
+- Secret scanning `51540555152`, feed contract `51540555155`, emoji harvest `51540555168`, Pillow `51540555122`, provider-inert `51540555118`, Svodka rollout `51540555170`, slot alert `51540555179` — 7/7 PASS.
+- Total exact-head hosted workflows: 8/8 PASS.
+- The crash-after-fake-provider subprocess test, transport classification tests, and conflicting Retry-After reconciliation test are included in this full exact-head matrix.
+- PR #1406 remains Draft/open. CI success does not create generic retry execution authority; `plan_recorded_retry()` remains pure, `REVIEW_DUE` is not a send permission, and no retry writer is wired. No merge or real Telegram action.
