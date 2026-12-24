@@ -484,3 +484,8 @@ This boundary is fail-closed and should remain until an explicitly authorized, s
 
 
 Public readback follow-up: a read-only Windows GET to `https://t.me/s/lordchrist/1670` returned HTTP 200 and the page contained exact `data-post="lordchrist/1670"`, a canonical link to `https://t.me/lordchrist/1670`, and timestamp `2026-12-24T07:22:28+00:00`, matching the provider receipt and durable outcome. The response's Russian body rendered as question marks in the PowerShell console encoding, so exact body-text equality against the dispatch payload is not claimed. Public identity/time readback is confirmed; presentation-text comparison remains open.
+
+
+### AuditRepo #797 coverage regression closed — 24 Dec
+
+The first validation at head `4ed8341a` correctly failed because the active matrix rows `VCM-RETRY` and `VCM-YOUTUBE-STATE-INTEGRITY` had no direct current witness; merely linking to the general ledger was insufficient under the coverage engine. Added explicit exact-head `verified-ci` witnesses to both rows (`3189f6b2...` and `32400a36...`). The latest validated matrix at #797 head `c3658b42` now reports 10 active IDs, 5 direct witnesses including both rows, 0 diagnostics, and `OK: compact active matrix coverage checks passed`. AuditRepo Validate run `51543897615` PASS; Workflow Preflight run `51543897613` PASS. The evidence changes are retained in the existing #797 branch; no new registry or parallel ledger created.
