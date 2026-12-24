@@ -334,3 +334,8 @@ Operational rule: first call the existing authenticated `sites.list` reader once
 ### API enum spelling correction
 The Search Analytics API reference explicitly spells the supported multimodal search `type` as `webMultimodal` (not `webMultimedia`). Generative AI `scope=generativeAi` is supported for `type=web`, `type=webMultimodal`, and `type=discover`. `googleNews` and `news` are separate API types and are not listed as supported for `generativeAi`. The API reference also marks legacy `searchType` as deprecated in favor of `type`. This exact enum spelling supersedes any earlier draft wording.
 Source: https://developers.google.com/webmaster-tools/v1/searchanalytics/query (checked 2026-12-24).
+
+
+## Repository-wide negative-search evidence limitation
+
+A supplementary GitHub code search was run for `google.ads`, `google-ads`, `googleads.googleapis.com`, `businessprofile.googleapis.com`, `merchantapi.googleapis.com`, and `content.googleapis.com` across the owner namespace. It returned no matches, but the repository inventory shows most relevant repositories are not indexed for code search (including AuditRepo, gb-is-my-strength, bible-bot and several private repositories). Therefore those empty search results are **not evidence of absence**. Existing statements such as "no direct client confirmed" mean only that no client was found in the specific source paths inspected during this wave; they do not establish that no integration exists elsewhere in the owner's repositories or local workstation. A definitive negative finding requires a bounded tree/file inventory of each relevant repository or an indexed local search, with credentials excluded.
