@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 7957,
-      "sha256": "7120ebde9fb4021dc9a4bce797a5757e0c84ca4bb3e9048b8fd4aba9bb28a8cf"
+      "bytes": 9179,
+      "sha256": "c395495b2fdd573cbe50e067912918fa5fdbfaf99aa4c9fa319589b1b4531420"
     },
     {
       "path": "auditrepo-pr786-live-verification.json",
-      "bytes": 84236,
-      "sha256": "53f119edc0b696d675d80adf579a0e3b34259ebe853bec3296d87e263276f7c0"
+      "bytes": 88925,
+      "sha256": "70e3424a3f9138d4d0ef548078c9ffa1ba554cc274441e5ee799a6e44c74e1bb"
     },
     {
       "path": "build-summary.md",

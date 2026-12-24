@@ -1,6 +1,6 @@
 {
   "schema": "auditrepo-pr-live-verification/v1",
-  "purpose": "GitHub snapshot of AuditRepo PR #786 at old remote head 017bdd344227bf82ce2fb0372856fc7183202c79 against current main c00ac180b7fbf6655d0c588ecef68ca42d8bbe22; includes exact path/blob/review/check reconciliation, the prior ordinary sync, and the refreshed W57 semantic review.",
+  "purpose": "Historical GitHub snapshot of AuditRepo PR #786 at old remote head 017bdd344227bf82ce2fb0372856fc7183202c79 against main c00ac180b7fbf6655d0c588ecef68ca42d8bbe22, with exact path/blob/stale-base reconciliation and the prior ordinary sync; it also records a later exact-head post-publication readback for d5713f075b885940744f5cf328a583a02dea20d3. Historical snapshots are labeled by head and must not be conflated.",
   "clock_provenance": {
     "controlling_task_date": "2026-12-10",
     "API commit/run dates returned": [
@@ -1584,7 +1584,7 @@
     }
   },
   "semantic_review": {
-    "stage": "Content review of all 92 net paths at remote PR head 017bdd before this refresh; then exact-tree reconciliation after ordinary main merge 1c58b35.",
+    "stage": "Original content review of all 92 net paths at remote PR head 017bdd and exact-tree reconciliation after the ordinary main sync; second-pass review of the published d5713f0 head found and corrected an obsolete statement that hosted checks were still pending.",
     "prepublication_paths_reviewed": 92,
     "classes": [
       {
@@ -1657,7 +1657,8 @@
       "Noted that the G09 replay script hardcodes a Product anchor and validates source markers/counts but does not assert git HEAD equals that SHA; keep it a source-level geometry replay only.",
       "Re-read the current Reader matrix: GBS-READER-OWNER-VISUAL-BATCH is OPEN; separate SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE is also OPEN on stale 1fc27564… evidence. No matrix edit/closure performed.",
       "R28 #809 self-audit read: repaired own R13 JSON/four README callsigns; verified b9-to-8c sole helper delta and attempt retry, while owner comment identifies nondeterminism but no attempt-1 cause or statistical rate. Reader owner visual row remains OPEN.",
-      "Remote path reconciliation refreshed at main c00ac18: 92 head-side file blobs exact and absent from main; 16 main-side changes since merge-base disjoint; stale-base 43 residuals = 42 same blob + 1 main-updated REGISTER.md from #810/R29."
+      "Remote path reconciliation refreshed at main c00ac18: 92 head-side file blobs exact and absent from main; 16 main-side changes since merge-base disjoint; stale-base 43 residuals = 42 same blob + 1 main-updated REGISTER.md from #810/R29.",
+      "Second-pass self-audit corrected the stale hosted-check instruction: both workflows had already passed on exact published head d5713f0. Added the precise PR readback and stated that any later self-audit commit needs its own exact-head checks."
     ],
     "product_mutation": false,
     "matrix_mutation": false,
@@ -1680,8 +1681,8 @@
       "path_sets_match": true,
       "all_byte_sizes_match": true,
       "all_sha256_match": true,
-      "current_readme_bytes": 7957,
-      "current_readme_sha256": "7120ebde9fb4021dc9a4bce797a5757e0c84ca4bb3e9048b8fd4aba9bb28a8cf",
+      "current_readme_bytes": 9179,
+      "current_readme_sha256": "c395495b2fdd573cbe50e067912918fa5fdbfaf99aa4c9fa319589b1b4531420",
       "alias_listed": false,
       "verification_json_listed": true
     }
@@ -1715,7 +1716,7 @@
     }
   },
   "publication_checks_to_run": [
-    "Push only arena/4e10987e-auditrepo; then refresh GitHub validate and preflight on the exact pushed head. Do not treat old 017bdd34 runs as current."
+    "Pre-push plan completed on exact head d5713f075b885940744f5cf328a583a02dea20d3: push only the assigned branch and verify validate/preflight on that exact head. Both passed; see postpublication_exact_head_readback. Any subsequent commit requires new checks on its exact SHA; do not reuse old-head runs."
   ],
   "remote_readback_refresh": {
     "checked_at": "The fresh read was taken after GitHub merged PR #809 at 2026-12-24T01:36:54Z; API chronology is later than the controlling task date.",
@@ -1777,6 +1778,85 @@
       "git_diff_check": "PASS"
     },
     "worktree_validator_note": "Direct invocation from the linked worktree sees .git as a file and the validator rejects that checkout shape; rerun with AUDITREPO_ROOT pointed at a temporary symlink mirror with a directory-form .git, matching the GitHub checkout. No repository file was changed for the workaround.",
-    "hosted_checks": "Not yet run for the new branch head at the time of this prepublication snapshot; old runs 51477709116/51477709059 are pinned to 017bdd34 and do not validate the merge."
+    "hosted_checks": "Not yet run at the time of this prepublication snapshot; old runs 51477709116/51477709059 were pinned to 017bdd34. The later exact-head result on d5713f075b885940744f5cf328a583a02dea20d3 is recorded under postpublication_exact_head_readback; neither set validates a commit created after d5713f0."
+  },
+  "postpublication_exact_head_readback": {
+    "source": "GitHub pull, compare, commit check-runs, and PR checks API read after publishing the assigned branch.",
+    "head_sha": "d5713f075b885940744f5cf328a583a02dea20d3",
+    "base_sha": "c00ac180b7fbf6655d0c588ecef68ca42d8bbe22",
+    "pull_request": {
+      "number": 786,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean"
+    },
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 22,
+      "behind_by": 0,
+      "total_commits": 22,
+      "merge_base": "c00ac180b7fbf6655d0c588ecef68ca42d8bbe22",
+      "file_count": 92,
+      "status_counts": {
+        "added": 92
+      }
+    },
+    "discussion_counts": {
+      "issue_comments": 0,
+      "inline_review_comments": 0,
+      "formal_reviews": 0,
+      "assignees": 0,
+      "requested_reviewers": 0
+    },
+    "hosted_checks": [
+      {
+        "name": "validate",
+        "run_id": 51485768126,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d5713f075b885940744f5cf328a583a02dea20d3",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51485768126"
+      },
+      {
+        "name": "preflight",
+        "run_id": 51485768109,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d5713f075b885940744f5cf328a583a02dea20d3",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51485768109"
+      }
+    ],
+    "interpretation": "This exact-head snapshot supersedes remote_readback_refresh for d5713f0. The follow-up self-audit commit is a different head and requires its own fresh hosted checks. AuditRepo documentation checks do not constitute Product owner visual acceptance; Product #2583 remains HOLD."
+  },
+  "self_audit_followup": {
+    "audit_base_head": "d5713f075b885940744f5cf328a583a02dea20d3",
+    "finding": "The report still said the hosted validate/preflight checks needed to run, despite both having passed on the exact published d5713f0 head.",
+    "correction": "Replaced the stale instruction with a head-scoped post-publication readback in the report, README, and this JSON; refreshed the evidence manifest.",
+    "validation_scope": "The prior d5713f0 checks do not validate this follow-up commit. Fresh local validation and hosted checks are required for the new exact head.",
+    "product_boundary": "Product #2583 remains open/Draft and HOLD pending explicit owner visual acceptance; no Product source or matrix was edited.",
+    "local_validation": {
+      "fresh_clone_head": "d5713f075b885940744f5cf328a583a02dea20d3",
+      "compare_base": "c00ac180b7fbf6655d0c588ecef68ca42d8bbe22",
+      "changed_path_reconciliation": "PASS: final Git path set is the pre-refresh 92-path set minus the removed redundant alias plus this verification JSON; 92 added, 0 modified, 0 deleted.",
+      "repository_checks": {
+        "python_core_compile": "PASS",
+        "structure_and_regression": "PASS",
+        "artifact_admission_regression_and_changed_path_gate": "PASS (92 paths)",
+        "workflow_syntax_regression_and_check": "PASS (6 workflows)",
+        "repository_validator": "PASS (normal clone with directory-form .git and AUDITREPO_CHANGED_PATHS_FILE set)",
+        "validator_scaffold_ref_retirement_regressions": "PASS",
+        "gb_is_my_strength_matrix_coverage": "PASS (55 active IDs, 0 closed, 55 open; 2,145 evidence-only IDs are non-blocking)",
+        "git_diff_check": "PASS"
+      },
+      "evidence_checks": {
+        "json": "PASS (20 files)",
+        "manifest": "PASS (87/87 paths, bytes, SHA-256)",
+        "markdown_links": "PASS (7 changed Markdown files, 19 relative links)",
+        "screenshots": "PASS (55 unique JPEGs, full ImageMagick decode)"
+      },
+      "scope": "AuditRepo documentation/evidence only; no Product source or matrix changes."
+    }
   }
 }
