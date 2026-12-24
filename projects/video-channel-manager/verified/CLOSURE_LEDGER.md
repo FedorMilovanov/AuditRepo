@@ -347,3 +347,21 @@ Fresh checks are now registered for the corrected current head: CI `51480020543`
 
 ### Wave 5 — exact-head Telegram formatting and Windows recovery
 At c97b9cb5 CI 51536326147 early lint passed; Ruff format alone failed at line 1257 (one file, 1707 formatted). Applied exact logged formatting change in ff537e489d27f7161af33f5e6ec0aaa6e6b41ed9. Windows bridge responded; original history call f7a47c08 expired/not_found, not retried. Both isolated worktrees clean before checkout; YouTube at 32400a36, Telegram fetched and detached at ff537e48. Python launcher 3.12 unavailable; reused existing vcm-pr1405-py312-venv interpreter without installing packages. Exact-head local Ruff lint and format exit 0. Focused Telegram pytest PID 28952 running, output call d4dbe38f-f09e-40a1-9b65-d61306f9ef3e pending. No test PASS claimed yet. No production changes.
+
+
+### Wave 6 — #1406 CI regression triage and targeted correction — 24 Dec
+
+Exact failing #1406 head `ff537e489d27f7161af33f5e6ec0aaa6e6b41ed9`, core CI run `51536738600`:
+- Early lint/scope PASS.
+- PowerShell Windows 5.1/7 and Linux 7 PASS.
+- Python 3.11/3.12/3.13 all ran the full suite and each reported 8,224 passed, 2 failed, 5 skipped, 27 subtests passed.
+- Failures: (1) `test_resolver_rejects_transient_or_unclassified_response[429-extras0]` expected a provider-confirmed HTTP 429 with no `parameters` object to be retryable, but `retryable = unambiguous and throttle` forced false because `throttle` requires a valid Retry-After parameter. (2) `test_conflicting_http_header_requires_reconciliation` expected an observation timestamp even when conflicting HTTP/body delay evidence correctly made the outcome non-retryable; the production outcome schema deliberately omits retry-observation timestamps for non-retryable outcomes.
+- The second test's expected disposition is still `RECONCILE_REQUIRED`; no replay should be authorized by contradictory delay evidence.
+
+Published minimal changes on #1406 branch:
+- `b571a5d3a6447ad1d861f87f36ed97a3b1c9d0ec`: retryability now follows the independently computed `unambiguous` predicate. A bare HTTP 429 with no competing delay metadata may use policy-level backoff (no provider Retry-After is asserted); malformed/extra parameters or conflicting HTTP Retry-After remain non-retryable.
+- `1179530d7d814c740bc95ab3e9b0f4978658ed44`: test helper now expects the observation timestamp only when delay evidence is non-conflicting; with conflicting header it asserts timestamp absence, while the separate test continues to require `RECONCILE_REQUIRED`.
+- Exact current #1406 HEAD: `1179530d7d814c740bc95ab3e9b0f4978658ed44`; PR #1406 remains Draft/open. Fresh core CI `51539876205` has Early lint PASS, PowerShell Windows 5.1/7 and Linux 7 PASS; Python 3.11/3.12/3.13 still running at last poll. Auxiliary provider-inert, gitleaks, feed, Pillow, slot, Svodka and emoji workflows are completing/passing; no full CI PASS claimed.
+- Windows 11 / Python 3.12 local Ruff lint and format both PASS on exact `1179530d`. Focused local pytest is still being retrieved; do not claim a local test result until output is recovered.
+- Previous local run on `ff537e48` that included `tests/test_telegram_dispatch_claim.py` failed only because Windows symlink creation lacked SeCreateSymbolicLinkPrivilege (WinError 1314), not because a product assertion failed. Linux CI is the relevant symlink-capable platform; no bypass or privilege change attempted.
+- MAIN remains `acf85313674413addc714d0d9d3b5bfeedfd529d`; no merge, release, or real provider call.
