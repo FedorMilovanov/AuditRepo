@@ -38,7 +38,7 @@ Official sources:
 
 ## 3. Yandex Webmaster API: official OAuth and resource model
 
-Current official documentation describes Webmaster API v4.1 as a REST API over HTTPS using JSON/XML. It requires an identified user, a registered OAuth application/client ID, an OAuth token, and the user ID in resource paths. Documented scopes include webmaster:hostinfo and webmaster:verify for the described access flow. The authorization guide says the token obtained through its sample flow is valid for six months; refresh/re-authorize according to the current OAuth flow rather than treating a historical token as permanent.
+Current official documentation describes Webmaster API v4.1 as a REST API over HTTPS using JSON/XML. It requires an identified user, a registered OAuth application/client ID, an OAuth token, and the user ID in resource paths. Documented scopes include webmaster:hostinfo and webmaster:verify for the described access flow. The Webmaster-specific Russian authorization guide says the sample token is valid for six months. The general Yandex OAuth documentation clarifies that actual token lifetime depends on the selected access-right type; treat six months as the Webmaster guide's sample flow, not a universal Yandex token lifetime.
 
 **Ecosystem action:** the older Sites Analytics report explicitly records direct read-only Yandex Webmaster API verification. The later sparse supplementary export is separate evidence. On the next low-load local verification, recover the exact current auth/refresh path and read-only methods used; do not replace the historical implementation without inspecting it.
 
@@ -56,7 +56,7 @@ Official documentation currently lists:
 - Reports API: 200 requests per 5 minutes per user login.
 - Quota groups are separated by method family; a 429 response identifies the exceeded quota class.
 
-The API exposes Management, Data Import, Reports and Logs API surfaces. Do not conflate browser Metrica tag delivery with OAuth API report collection.
+The API exposes Management, Data Import, Reports and Logs API surfaces. Logs API has separate data-volume constraints: current documentation lists 10 GB total prepared/downloaded log data per tag, at most one year per request, and current-day data is unavailable because it may be incomplete. Yandex says 99% of sessions conclude within three days, so very recent log windows may be incomplete. Do not conflate browser Metrica tag delivery with OAuth API report collection.
 
 **Ecosystem action:** existing collector already has bounded retry behavior and historically successful Metrica reads. When source can be inspected later, ensure 429 handling is quota-aware and never loops retries; preserve per-user concurrency and daily budgets.
 
