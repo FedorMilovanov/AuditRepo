@@ -1,0 +1,517 @@
+{
+  "repo": "FedorMilovanov/TheLegendaryPoet",
+  "head_commit": "941d945d7af3b004128d1768d016f9d85b7ab73f",
+  "poet_count": 16,
+  "published_essay_count": 13,
+  "published_essay_expressions": [
+    "publishEssay(fetNewYearEssay)",
+    "publishEssay(fetSiyalaNochEssay)",
+    "simonovSonArtilleristaPublished",
+    "benislavskayaPublished",
+    "lermontovRoadPublished",
+    "prorokPublished",
+    "yeseninKutezhiPublished",
+    "yeseninPartOnePublished",
+    "yeseninPartTwoPublished",
+    "yeseninDuncanPublished",
+    "mayakovskyPartOnePublished",
+    "mayakovskyPartTwoPublished",
+    "brikCasePublished"
+  ],
+  "poets": [
+    {
+      "file": "src/data/library/afanasyFet.ts",
+      "sha256": "9edc9a595bf45fdf2b6532a648512fbff6b41d4d6d14c87fbedc0d031c7f7144",
+      "poet_id": "afanasy-fet",
+      "lines": 439,
+      "testimony_count": 8,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [
+        173
+      ],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/alekseyKonstantinovichTolstoy.ts",
+      "sha256": "60a2d193ccf0153718a63f82a4810560201f88b30383c817fcead727dc5250a2",
+      "poet_id": "aleksey-konstantinovich-tolstoy",
+      "lines": 72,
+      "testimony_count": 0,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [
+        23,
+        32
+      ],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/alexanderBlok.ts",
+      "sha256": "7a02d952ff35fd08e6c603f65b4cbb2d105683fe3044a519ee91eeaa31d86d6f",
+      "poet_id": "alexander-blok",
+      "lines": 756,
+      "testimony_count": 9,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [
+        459,
+        473,
+        476,
+        493,
+        510,
+        527,
+        544,
+        561,
+        578,
+        595,
+        612,
+        710,
+        711,
+        713
+      ],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": [
+        "PR #727"
+      ]
+    },
+    {
+      "file": "src/data/library/alexanderPushkin.ts",
+      "sha256": "8d0fdce3feafb3b5f10072da4ec5d7ecd4073d56ccdd9219c5fa4726bf809a68",
+      "poet_id": "alexander-pushkin",
+      "lines": 289,
+      "testimony_count": 7,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [
+        141,
+        153,
+        165,
+        177,
+        188,
+        200,
+        212
+      ],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/annaAkhmatova.ts",
+      "sha256": "c61a81f92d2ebd41b6fadb3ec9558e02d961cedc3b36123ac115ba79bdaed290",
+      "poet_id": "anna-akhmatova",
+      "lines": 159,
+      "testimony_count": 3,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/borisPasternak.ts",
+      "sha256": "a005f074175980fe89c993ecf73ebc95fdc103b8f8aadf26d374eb2a9b6bfa39",
+      "poet_id": "boris-pasternak",
+      "lines": 194,
+      "testimony_count": 7,
+      "truncation_lines": [
+        105
+      ],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/fyodorTyutchev.ts",
+      "sha256": "e1989de23416abdfd930883c7517d9c0440dbea092aa6bf067c43bfd19550250",
+      "poet_id": "fyodor-tyutchev",
+      "lines": 349,
+      "testimony_count": 7,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [
+        199,
+        212,
+        223,
+        235,
+        247,
+        259,
+        272
+      ],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/konstantinSimonov.ts",
+      "sha256": "75c5ee138831d62fb3de4abb77ebf7d71507822f42b65f0e9f18673abd3aa1f1",
+      "poet_id": "konstantin-simonov",
+      "lines": 81,
+      "testimony_count": 0,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/marinaTsvetaeva.ts",
+      "sha256": "6bc7d6df6c85dfb3cc6bdaf6dff86d3a08093dccb3493fa602a6e91ac962a057",
+      "poet_id": "marina-tsvetaeva",
+      "lines": 46,
+      "testimony_count": 0,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [
+        44
+      ],
+      "fragment_poem_id_lines": [
+        23,
+        33
+      ],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/mikhailLermontov.ts",
+      "sha256": "45b536e2da009f1ab426ad422885c2e0205370d7c7cf926feca76c4895f21670",
+      "poet_id": "mikhail-lermontov",
+      "lines": 434,
+      "testimony_count": 8,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [
+        188,
+        200,
+        211,
+        222,
+        235,
+        299,
+        316,
+        333,
+        350
+      ],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/nikolayGumilev.ts",
+      "sha256": "af0505e2a2639073445850ef8efc69ca406e86c0e46c98704b371944109f63f5",
+      "poet_id": "nikolay-gumilev",
+      "lines": 269,
+      "testimony_count": 8,
+      "truncation_lines": [
+        134
+      ],
+      "internal_workflow_note_lines": [
+        65
+      ],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/nikolayNekrasov.ts",
+      "sha256": "306c029142d35646744740d66a840086e0b3b14e4566816617101809fc6edff3",
+      "poet_id": "nikolay-nekrasov",
+      "lines": 46,
+      "testimony_count": 0,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [
+        23,
+        33
+      ],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/osipMandelstam.ts",
+      "sha256": "0a624f101d7db37059425ce308212841a56f3d5d73ceaf0c6df8f9563109659e",
+      "poet_id": "osip-mandelstam",
+      "lines": 74,
+      "testimony_count": 0,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [
+        23,
+        33
+      ],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/sergeiYesenin.ts",
+      "sha256": "12a9907b057c94657254e5c2f17850e9faf387baafb08913a57f831a8eca9332",
+      "poet_id": "sergei-yesenin",
+      "lines": 452,
+      "testimony_count": 7,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [
+        63,
+        119,
+        155,
+        217
+      ],
+      "djvu_mirror_lines": [
+        182,
+        193,
+        205,
+        218,
+        242,
+        254,
+        266,
+        278,
+        290,
+        302,
+        315,
+        327,
+        339,
+        352
+      ],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/library/valeryBryusov.ts",
+      "sha256": "87b19fc5a740cbaa944dcd777060f692ec32e20d38f4927c8784155489f8a16a",
+      "poet_id": "valery-bryusov",
+      "lines": 66,
+      "testimony_count": 0,
+      "truncation_lines": [],
+      "internal_workflow_note_lines": [
+        56
+      ],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [
+        23,
+        33
+      ],
+      "open_pr_overlap": [
+        "PR #727"
+      ]
+    },
+    {
+      "file": "src/data/library/vladimirMayakovsky.ts",
+      "sha256": "ca0c90aa70db937756886011c5939b7409be825efaec53b08767ec754d58d8a4",
+      "poet_id": "vladimir-mayakovsky",
+      "lines": 251,
+      "testimony_count": 10,
+      "truncation_lines": [
+        114,
+        127,
+        136
+      ],
+      "internal_workflow_note_lines": [],
+      "djvu_mirror_lines": [],
+      "fragment_poem_id_lines": [],
+      "open_pr_overlap": []
+    }
+  ],
+  "essay_source_files": [
+    {
+      "file": "src/data/essays/benislavskayaDraft.ts",
+      "sha256": "fdfd76b01538b7188b1912cbebb49dbeee0a7c597ffe0a9dd5fd689b438f5892",
+      "lines": 396,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/benislavskayaPublished.ts",
+      "sha256": "8aa681c55a4f705a590d3279705f7db3c4b5ec22b12b976c20b1f5cc0dde149c",
+      "lines": 61,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/brikCase.ts",
+      "sha256": "99e9e9d1159d74793e3f42695a3ee729f3f35ed9fb80f3f38bbb12384c99b614",
+      "lines": 286,
+      "open_pr_overlap": [
+        "PR #676"
+      ]
+    },
+    {
+      "file": "src/data/essays/brikCaseVisual.ts",
+      "sha256": "35afeb4354612e47ff9e2275be764328411ad021c3b959b7e96f15c18fdff46b",
+      "lines": 141,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/browserEssayData.ts",
+      "sha256": "8fec3aef96900cc228634d85af9238cfa56e4224fdadb2f173a1c4cd269c12d5",
+      "lines": 178,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/essayCitations.ts",
+      "sha256": "e207ed33d90c78e2f2359467ba1f59b6b96c48a8d42f21bfe9db3c66776f577d",
+      "lines": 142,
+      "open_pr_overlap": [
+        "PR #676"
+      ]
+    },
+    {
+      "file": "src/data/essays/essayVisualLayout.ts",
+      "sha256": "9ff1f5a70cac5e275a37830c76dacd4d38ff5085911e78d2ae4b6c81237ea429",
+      "lines": 37,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/fetNewYearEssay.ts",
+      "sha256": "00f6cbd36ab09b128102fd5a88f9c3554fdfe5cf7ed7c07a56282f04b40f176a",
+      "lines": 79,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/fetSiyalaNochEssay.ts",
+      "sha256": "212314398615bfcb93c5690c5149f7a51d64b10f186489b083f3a9dd4c7d5fe0",
+      "lines": 73,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/index.ts",
+      "sha256": "7cee79b9a3015e8b989c185b40854e7978425c88ef5635a83049541e5e4db96b",
+      "lines": 584,
+      "open_pr_overlap": [
+        "PR #676"
+      ]
+    },
+    {
+      "file": "src/data/essays/lermontovRoadEssay.ts",
+      "sha256": "a4b79993160fe159391e251a6a99df24aab960c4cdd875fea5fe74f4f2ea4127",
+      "lines": 252,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/mayakovskyGromovoy.ts",
+      "sha256": "5bb550c61be5d382ccacf48f3e9e635797ac0f62a9bdaf42fb78462bad0ec6b4",
+      "lines": 356,
+      "open_pr_overlap": [
+        "PR #676"
+      ]
+    },
+    {
+      "file": "src/data/essays/mayakovskyPartOne.ts",
+      "sha256": "9c294784ca8ef71e39cf78d8325ffecd430391e1769bfd664d82d6799128e5c5",
+      "lines": 241,
+      "open_pr_overlap": [
+        "PR #676"
+      ]
+    },
+    {
+      "file": "src/data/essays/mayakovskyPartTwoVisual.ts",
+      "sha256": "28bbb5645614ae41588e4437c982927411026fff51413b50371303b006107ccb",
+      "lines": 158,
+      "open_pr_overlap": [
+        "PR #676"
+      ]
+    },
+    {
+      "file": "src/data/essays/mayakovskySources.ts",
+      "sha256": "e5c564eab59621c18499ab4f1bf6ca6b3a332c10560cc693829691320956d6b0",
+      "lines": 726,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/mayakovskySupplementalSources.ts",
+      "sha256": "4687cbe6ee4917465db37202f1eea30306ff993512497b824a11f543a7e39a9d",
+      "lines": 98,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/prorokDraft.ts",
+      "sha256": "f818b1d41eb10a933c20fec786f99bcc51b6c9557eb35698ff0cbc1bc5540fe3",
+      "lines": 282,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/publishEssay.ts",
+      "sha256": "429ede360485415d6feeecdd2869a32ba635fa0358dd122aa8c2957b4bb9e52d",
+      "lines": 74,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/simonovSonArtilleristaDraft.ts",
+      "sha256": "1deeb325f97f03c510ff8f34b265e98642a2577acc04d69aa1b7f824cff28f4d",
+      "lines": 461,
+      "open_pr_overlap": [
+        "PR #669"
+      ]
+    },
+    {
+      "file": "src/data/essays/simonovSonArtilleristaPublished.ts",
+      "sha256": "f6428a1414031e7c732febcb54c61923f03482e5c79c641eb3b00690a75a8f42",
+      "lines": 128,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/verifiedEssayMedia.ts",
+      "sha256": "f2aeafa65e5a6b0485768aa28c52b80c84dbe10686c66622168909ab68852aa9",
+      "lines": 128,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/visualArchive.ts",
+      "sha256": "f3ceef4cddc65eb9360647f32df2feb46b034f4d26c7a24f14ba00022e8d1126",
+      "lines": 28,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/yeseninArchiveSources.ts",
+      "sha256": "5b5eebe0beb381c9568a7b913ab9ae5570b92da31aa34808bf44250f2b0e622d",
+      "lines": 94,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/yeseninDuncanFirstMeeting.ts",
+      "sha256": "ef6fe06df51ea1108ff0104ae521baf7575e6999fa713b6553503ee5e5f4727d",
+      "lines": 395,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/yeseninDuncanFirstMeetingPublished.ts",
+      "sha256": "b28cbd527ad923b35ec961b143378ecd43824e8ab8469f3a1c21a27aebed7db3",
+      "lines": 18,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/yeseninKutezhi.ts",
+      "sha256": "5e82432d9442fb791b664fa2cc9f6971d56640670cc01db270e3fc7086ac95f8",
+      "lines": 767,
+      "open_pr_overlap": [
+        "PR #672"
+      ]
+    },
+    {
+      "file": "src/data/essays/yeseninPartOnePublic.ts",
+      "sha256": "896374ffbbb6e0773c24b7141bd5f928d0965b84ac7e4b3ca136e8512f86dd03",
+      "lines": 1774,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/yeseninPartTwoExpansion.ts",
+      "sha256": "7e224b5b8ef420d5dc2b7090237bbeb81c2b760169809398f3f9a8e6a37af0db",
+      "lines": 733,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/yeseninPartTwoPublic.ts",
+      "sha256": "16128a2f075af6dc27b94fb0c15a1c8182c84636ccdd8e9a7d09217ca06a6e5d",
+      "lines": 997,
+      "open_pr_overlap": [
+        "PR #672"
+      ]
+    },
+    {
+      "file": "src/data/essays/yeseninPartTwoSupplement.ts",
+      "sha256": "a795cbf90580bf2164a5ba8c9f98fa71438b5deabd094adb596d9e7d78b15f79",
+      "lines": 211,
+      "open_pr_overlap": []
+    },
+    {
+      "file": "src/data/essays/yeseninVisual.ts",
+      "sha256": "31056e75d29af13f9c9b4278b9c33f653f24725a122b750bd6afbd3321d32d13",
+      "lines": 124,
+      "open_pr_overlap": []
+    }
+  ]
+}
