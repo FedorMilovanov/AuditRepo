@@ -225,3 +225,10 @@ This section records connector account metadata only. Connectors are intermediar
 - YouTube Data API default project quota is 10,000 units/day for most endpoints, plus separate 100 calls/day buckets for `search.list` and `videos.insert`. Method costs vary (e.g. `channels.list` 1 unit, captions download 200, video insert 100). All requests including invalid ones cost at least one unit. The VCM project has a separate owner-recorded 110,000 units/day grant through 2027-05-23; do not confuse that with the default quota or remaining balance.
 - YouTube Analytics API: each request counts as one unit; report data may be limited for small cohorts/demographic/geographic/traffic-source values. No additional quota grant is assumed for the Sites Analytics token.
 - Sources: https://developers.google.com/youtube/data/determine_quota_cost ; https://developers.google.com/youtube/analytics/data_model .
+
+
+### Search Console API release — generative AI and platform properties (2026-12-09)
+
+- Google added `scope=generativeAi` to Search Analytics API on 2026-12-09. It returns clicks, impressions and CTR for generative AI features; supported search types are `web`, `webMultimodal` and `discover`; historical data begins 2026-05-18. Query-level breakdown and average position are not returned for this scope. The existing Sites Analytics GEO collector already uses `scope=generativeAi` and has a fresh live read receipt from 2026-12-24.
+- Search Console API also added platform properties for YouTube, Instagram, TikTok and X. `sites.list` / `sites.get` can return `sc-creator-profile:` properties with a `platformProperty` object containing platform and handle. The current collector's configured inventory is website properties only; platform-property discovery has not yet been run. This is a potential extension for verified owner-controlled social profiles, not an assumption that they are already accessible.
+- Official sources: https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms ; https://developers.google.com/webmaster-tools/v1/searchanalytics/query .
