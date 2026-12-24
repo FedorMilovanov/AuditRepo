@@ -506,3 +506,16 @@ Read-only current branch snapshots:
 - `state/milovi-cake-telegram` HEAD `8a5bea9f` (last update 24 Nov): feed index has 23 entries, 3 published/verified (message IDs 27, 28, 30) and 20 pending with `provider_effect=impossible`, `intent_id=null`, `message_id=null`, and no attempted/updated timestamp. These 20 are unattempted queue items, not failed sends; their freshness/approval policy must be checked before any future action. No dispatch was initiated.
 - `state/svodka-telegram` HEAD `b7c06009` (last update 19 Aug): 14/14 entries are `skipped`, `provider_effect=impossible`; each records a freshness deadline expired before dispatch. This is a terminal no-send state, not a retry backlog.
 No state branch was mutated by this audit.
+
+
+### Wave 6 final reconciliation checkpoint — 24 Dec 08:27 UTC
+
+Product MAIN remains `acf85313674413addc714d0d9d3b5bfeedfd529d`; no PR was merged.
+- YouTube #1404 `af205871`: 4/4 hosted workflows PASS. #1405 `32400a36`: 10/10 hosted workflows PASS. Independent no-commit combined integration had zero conflicts and 91/91 targeted tests PASS on Windows Python 3.11.9 and 3.12.16; combined Ruff/format/compileall PASS.
+- Telegram #1406 `3189f6b2`: 8/8 hosted workflows PASS; 8,226 passed, 5 skipped, 27 subtests, 91% coverage on Python 3.11/3.12/3.13 and all PowerShell targets PASS. PR remains Draft.
+- Telegram claim diagnostics #1407 `ac4d8917`: 8/8 hosted workflows PASS; host-bound v2 lease diagnostic remains Draft and is not integrated.
+- Old PRs #1394 (4 ahead/10 behind), #1396 (5 ahead/9 behind), #1397 (2 ahead/10 behind) each have green CI on their own stale heads, but are not revalidated on MAIN and were not rebased or modified.
+- Telegram state: LordChrist Quote V8 6/6 published/verified; A23 #1670 has public identity, opening sentence and author readback. Milovi Cake feed 3/23 published, 20 unattempted pending. Svodka 14/14 expired-window skips.
+- Generic retry writer remains absent by design; ambiguous outcomes remain reconciliation-only, and `REVIEW_DUE` is not send permission.
+
+AuditRepo #797 at matrix head `db13ad617b9b369714f6dff010dceaca83cbfa4b`: Validate run `51545365428` PASS; Workflow Preflight `51545365441` PASS. Matrix reports 10 active IDs, 22 evidence files, 5 direct witnesses, 0 diagnostics, and `OK: compact active matrix coverage checks passed`. This ledger update will be revalidated on its new head. No provider send, schedule change, production mutation, or merge was performed by this audit.
