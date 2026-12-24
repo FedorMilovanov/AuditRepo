@@ -73,3 +73,9 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 
 ## Read-only GEO recovery attempt
 - After confirming `daily_run.py --check` returned `scheduled_ok=true`, one manual `geo_refresh.py --run` was started to recover the missed due refresh. The remote Desktop Commander call has not yet returned a process result; do not retry it or claim refresh success. Its status receipt and process outcome must be recovered before another run.
+
+
+## Additional local consumer checks
+- Ran the existing read-only project report checks against the current accepted report: `cake PASS current data present`, `school PASS current data present`, `poet PASS current data present`, `gb PASS current data present`, `youtube PASS current data present`.
+- Ran `daily_run.py --check`: output reported `scheduled_ok=true`, fresh schema-2 report, expected end `2026-12-20`.
+- Ran `geo_refresh.py --check`: `LAST_RUN_NOT_ACCEPTED`, last status `DAILY_NOT_HEALTHY`; this reflects the failed GEO receipt, not a provider API error.
