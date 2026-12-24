@@ -105,3 +105,12 @@ This section supersedes the earlier "workstation is offline now" and "no collect
 - GEO's Search Console Generative AI reader queried four properties (Cake, School, Poet, GB) with 20 validated response combinations; GA4 AI-referral reader queried Cake and Poet, reconciled totals with source/medium/landing detail and rejected sampling/thresholding/data-loss metadata.
 - Separate GSC platform-property discovery timed out at the desktop transport and returned no result; no repeated request was sent.
 - No provider write, credential change, Product repository change or token-file modification occurred.
+
+
+## Google Search Console platform-property API update — 2026-12-24
+
+Google's 2026-12-09 official announcement and current Sites API reference confirm that `sites.list` now includes verified YouTube, Instagram, TikTok and X platform properties. The response exposes `siteUrl` with `sc-creator-profile:` prefix and an optional `platformProperty` object containing platform and handle. The existing Google token's declared `webmasters.readonly` scope is sufficient for `GET https://www.googleapis.com/webmasters/v3/sites`; no new OAuth scope or credential change is required.
+
+The earlier desktop platform-property discovery attempt timed out without a response. A subsequent narrow file-inventory request is still pending at Desktop Commander call `b9503f43-76ac-4147-94ce-5d351623226f`; no local token was opened and no API request was confirmed. Next step, once the workstation call resolves and the computer is idle: inspect only the existing `authorize_and_probe.py` helper and current `collect_google_report.py` call structure, then perform one bounded, redacted `sites.list` read through the existing helper. Never print token contents. Only query newly discovered platform properties if report coverage is absent and the owner has approved the load.
+
+Official sources: Google Search Central announcement (2026-12-09), Sites API list/get reference (updated 2026-12-09), Search Analytics API reference, and platform properties Help Center.
