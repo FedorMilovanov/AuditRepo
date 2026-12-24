@@ -330,6 +330,41 @@ with tempfile.TemporaryDirectory(prefix='auditrepo-sidecar-audit-') as temp:
     assert any('identity does not match' in error for error in
                artifact_admission_errors(root, [json_sidecar_rel], json_tracked))
 
+    # JSON's bool/int and number coercions must not let malformed manifest types
+    # masquerade as schemaVersion 1 or a one-byte size.
+    one_byte_rel = 'evidence/one-byte.png'
+    one_byte_sidecar_rel = one_byte_rel + '.artifact.json'
+    one_byte = root / one_byte_rel
+    one_byte_sidecar = root / one_byte_sidecar_rel
+    one_byte.write_bytes(b'x')
+    strict_manifest = {
+        'schemaVersion': 1,
+        'path': one_byte_rel,
+        'sha256': hashlib.sha256(b'x').hexdigest(),
+        'sizeBytes': 1,
+        'purpose': 'type check fixture',
+        'provenance': 'synthetic test bytes',
+        'retention': 'test only',
+    }
+    strict_tracked = [one_byte_rel, one_byte_sidecar_rel]
+    for bad_version in (True, 1.0):
+        strict_manifest['schemaVersion'] = bad_version
+        one_byte_sidecar.write_text(json.dumps(strict_manifest), encoding='utf-8')
+        errors = artifact_admission_errors(root, strict_tracked, strict_tracked)
+        assert any('schemaVersion must be integer 1' in error for error in errors)
+    strict_manifest['schemaVersion'] = 1
+    for bad_size in (True, 1.0):
+        strict_manifest['sizeBytes'] = bad_size
+        one_byte_sidecar.write_text(json.dumps(strict_manifest), encoding='utf-8')
+        errors = artifact_admission_errors(root, strict_tracked, strict_tracked)
+        assert any('identity does not match' in error for error in errors)
+    strict_manifest['sizeBytes'] = 1
+    one_byte_sidecar.write_text(json.dumps(strict_manifest), encoding='utf-8')
+    errors, checked = audit_tracked_sidecars(
+        root, {one_byte_rel: '100644', one_byte_sidecar_rel: '100644'},
+    )
+    assert errors == [] and checked == 1
+
     # A malformed untracked evidence pair is deliberately out of scope.
     untracked = root / 'evidence/untracked.zip.artifact.json'
     untracked.write_text('not-json', encoding='utf-8')

@@ -48,9 +48,17 @@ def manifest_errors(root: Path, relative: str, size: int, digest: str) -> list[s
     expected = {'schemaVersion', 'path', 'sha256', 'sizeBytes', 'purpose', 'provenance', 'retention'}
     missing = sorted(expected - data.keys())
     errors = [f'{relative}: sidecar missing fields {missing}'] if missing else []
-    if data.get('schemaVersion') != 1:
-        errors.append(f'{relative}: sidecar schemaVersion must be 1')
-    if data.get('path') != relative or data.get('sha256') != digest or data.get('sizeBytes') != size:
+    version = data.get('schemaVersion')
+    if type(version) is not int or version != 1:
+        errors.append(f'{relative}: sidecar schemaVersion must be integer 1')
+    manifest_path = data.get('path')
+    manifest_digest = data.get('sha256')
+    manifest_size = data.get('sizeBytes')
+    if (
+        not isinstance(manifest_path, str) or manifest_path != relative
+        or not isinstance(manifest_digest, str) or manifest_digest != digest
+        or type(manifest_size) is not int or manifest_size != size
+    ):
         errors.append(f'{relative}: sidecar identity does not match path/hash/size')
     for field in ('purpose', 'provenance', 'retention'):
         if not isinstance(data.get(field), str) or not data[field].strip():
