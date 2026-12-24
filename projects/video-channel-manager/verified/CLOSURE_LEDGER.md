@@ -365,3 +365,14 @@ Published minimal changes on #1406 branch:
 - Windows 11 / Python 3.12 local Ruff lint and format both PASS on exact `1179530d`. Focused local pytest is still being retrieved; do not claim a local test result until output is recovered.
 - Previous local run on `ff537e48` that included `tests/test_telegram_dispatch_claim.py` failed only because Windows symlink creation lacked SeCreateSymbolicLinkPrivilege (WinError 1314), not because a product assertion failed. Linux CI is the relevant symlink-capable platform; no bypass or privilege change attempted.
 - MAIN remains `acf85313674413addc714d0d9d3b5bfeedfd529d`; no merge, release, or real provider call.
+
+
+### #1405 exact-head certification closure — 24 Dec
+
+Exact PR head `32400a36529e391a57cb3e922e9289fcb65f8e88` is now fully green:
+- Core CI run `51475958439`: Early lint/scope, PowerShell Windows 5.1, Windows 7, Linux 7, Python 3.11, 3.12 and 3.13 — 7/7 PASS.
+- Python 3.11, 3.12 and 3.13 each: 8,241 passed, 5 skipped, 27 subtests passed; 91% coverage.
+- Gitleaks `51475958604`, feed contract `51475958521`, Pillow compatibility `51475958559` — 3/3 PASS.
+- Total exact-head workflow certification: 10/10 PASS.
+- #1404 remains independently 4/4 PASS at `af205871d0dea3b953430401d1e72d1e4d32aa00`.
+- Combined #1404+#1405 compatibility is not yet recertified on exact #1405 `32400a36`; previous 91-test integration was on code-equivalent pre-format head `f0c48d5e`. Do not promote that result to the current exact head.
