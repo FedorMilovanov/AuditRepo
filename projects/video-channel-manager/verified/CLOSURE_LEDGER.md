@@ -469,3 +469,15 @@ Exact #1406 HEAD `3189f6b2c7f1b38befd8597699eb125ab88ca806` is now fully green:
 ### Archived retry-evidence branch triage — 24 Dec
 
 Found historical branch `agent/vcm-retry-evidence`, head `ea7e05c391c29e48d429c4a763ee09729a5ede73`, last updated 12 Dec. Compared with current MAIN `acf85313`, it is diverged: 16 commits ahead and 541 behind. It contains an experimental `GenericLedgerEntry.retry_history` tuple and tests for persisting generic retry budgets/evidence, but the current MAIN intentionally has no such field or writer; current MAIN keeps the generic planner pure and blocks non-pristine pending entries. The old branch also mixes unrelated Charnock/Telegraph presentation changes and old workflow edits. It is not safe to merge or cherry-pick wholesale. Useful retry-history ideas remain archived; any recovery requires a separate schema migration and authority review, not an implicit replay executor. No branch or PR was modified.
+
+
+### Generic Telegram retry authority boundary — exact MAIN source review — 24 Dec
+
+Re-read MAIN `acf85313` implementation in `telegram_multichannel_state.py` and `telegram_retry_policy.py`:
+- `GenericLedgerEntry.retry_evidence` is one consumed-attempt evidence field, explicitly documented as not an active intent; no generic retry writer exists.
+- `pending_blocker()` compares a pending entry against a freshly constructed pristine entry; any prior attempt metadata/evidence blocks it for reconciliation.
+- Both `strict_next_item()` and `skip_expired_pending()` call `pending_blocker()`, so a non-pristine pending row cannot be selected for dispatch or silently expired.
+- `prepare_next()` delegates to `strict_next_item()`; it creates a fresh intent only for an untouched pending row.
+- `plan_recorded_retry()` returns `WAIT`, `RECONCILE_REQUIRED` or `REVIEW_DUE` as a pure decision. The decision object is not consumed by a writer and never authorizes reuse of an old intent.
+- `plan_retry()` still refuses `confirmed_absent` without valid Retry-After evidence; bare 429 classification as retryable does not itself authorize a retry. The minimum delay is used for `not_dispatched` connection failures only.
+This boundary is fail-closed and should remain until an explicitly authorized, separately reviewed retry writer/schema migration exists. No code change made.
