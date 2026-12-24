@@ -654,3 +654,8 @@ On exact #1405 HEAD 32400a36529e391a57cb3e922e9289fcb65f8e88, hosted checks now 
 - Pillow runtime compatibility PASS.
 
 Python 3.11 and 3.13 quality jobs remain queued at last poll. #1405 is not fully certified until those finish. No merge or MAIN change occurred.
+
+
+### 15.22 Scope correction to Telegram crash-test fix — 24 Dec 01:11 UTC
+
+A further parent/child scope review caught that the first correction (`cli._state_git`) was still invalid: the `cli` alias was imported only inside the subprocess script, not in the parent pytest function. Replaced the call with a local import of `_state_git` from `video_channel_manager.telegram_multichannel_cli` in the test function, then used the imported helper for the fresh clone. Latest #1406 HEAD: `30593fe9d1208755c59d283a8570a5312ea609d0`. The `11799a0d` head is superseded and no result is transferred to `30593fe9`. Test-only change; production code unchanged. Exact-head workflows and execution remain unconfirmed.
