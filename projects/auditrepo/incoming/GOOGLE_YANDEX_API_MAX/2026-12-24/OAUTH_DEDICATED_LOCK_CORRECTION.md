@@ -57,7 +57,7 @@ After correcting the fake credential, reran from a fresh expired synthetic token
 - Anomaly report created and referenced by Daily state.
 - Parent Daily/Collector locks and dedicated auth lock coexisted without deadlock.
 
-A separate follow-up `daily_run.py --check` invocation did not return a retrievable Desktop Commander result because of a remote transport failure; do not count that check as verified in this fixture.
+The follow-up read-only `daily_run.py --check` returned `scheduled_ok=true` with the expected report present and fresh.
 
 This is a clean synthetic expired-token → Daily completion test for the corrected design. It does not call real Google/Yandex endpoints or validate a real OAuth refresh token.
 
