@@ -10,7 +10,7 @@
 
 ## 1. Procedure followed
 
-Executed `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` in full, without substitution:
+Executed `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` **[wave-33 citation note (HEB): this is an Arena environment-provided document — present in the sandbox workspace at `working/scratch-main/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` — and is NOT part of the committed repository tree; the path is cited as provided by the environment]** in full, without substitution:
 
 1. Read the instruction + `verification/arena-capability-expansion-2026-12-13/` receipts and `verification/arena-webkit-original-2026-12-13/` scripts from `origin/main`.
 2. Canonical material `/home/user/arena-webkit-material-github` and target `/home/user/arena-webkit-clean3` were absent (fresh sandbox) → ran the documented one-shot clean install from an extraction of `verification/arena-webkit-original-2026-12-13/` (kept in `/tmp`, repository not dirtied):

@@ -1,0 +1,135 @@
+{
+ "generatedAt": "2026-12-24T07:29:32.526Z",
+ "anchor": "Product head 8c68656e4 (PR #2583), served strangler build",
+ "purpose": "w26 D4 badge-centre shift receipt (gap closure)",
+ "legs": [
+  {
+   "engine": "chromium",
+   "theme": "light",
+   "scenario": "paper-route corner badge centre across rate strings",
+   "at1x": {
+    "text": "1×",
+    "centreX": 1294.05,
+    "rect": {
+     "x": 1284.91,
+     "w": 18.28
+    },
+    "font": "8px/800"
+   },
+   "at1.25x": {
+    "text": "1.25×",
+    "centreX": 1291.21,
+    "rect": {
+     "x": 1274.99,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   },
+   "at0.75x": {
+    "text": "0.75×",
+    "centreX": 1291.21,
+    "rect": {
+     "x": 1274.99,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   }
+  },
+  {
+   "engine": "chromium",
+   "theme": "dark",
+   "scenario": "paper-route corner badge centre across rate strings",
+   "at1x": {
+    "text": "1×",
+    "centreX": 1294.05,
+    "rect": {
+     "x": 1284.91,
+     "w": 18.28
+    },
+    "font": "8px/800"
+   },
+   "at1.25x": {
+    "text": "1.25×",
+    "centreX": 1291.21,
+    "rect": {
+     "x": 1274.99,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   },
+   "at0.75x": {
+    "text": "0.75×",
+    "centreX": 1291.21,
+    "rect": {
+     "x": 1274.99,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   }
+  },
+  {
+   "engine": "webkit",
+   "theme": "light",
+   "scenario": "paper-route corner badge centre across rate strings",
+   "at1x": {
+    "text": "1×",
+    "centreX": 1293.96,
+    "rect": {
+     "x": 1284.82,
+     "w": 18.28
+    },
+    "font": "8px/800"
+   },
+   "at1.25x": {
+    "text": "1.25×",
+    "centreX": 1291.08,
+    "rect": {
+     "x": 1274.85,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   },
+   "at0.75x": {
+    "text": "0.75×",
+    "centreX": 1291.08,
+    "rect": {
+     "x": 1274.85,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   }
+  },
+  {
+   "engine": "webkit",
+   "theme": "dark",
+   "scenario": "paper-route corner badge centre across rate strings",
+   "at1x": {
+    "text": "1×",
+    "centreX": 1293.96,
+    "rect": {
+     "x": 1284.82,
+     "w": 18.28
+    },
+    "font": "8px/800"
+   },
+   "at1.25x": {
+    "text": "1.25×",
+    "centreX": 1291.08,
+    "rect": {
+     "x": 1274.85,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   },
+   "at0.75x": {
+    "text": "0.75×",
+    "centreX": 1291.08,
+    "rect": {
+     "x": 1274.85,
+     "w": 32.45
+    },
+    "font": "8px/800"
+   }
+  }
+ ]
+}
