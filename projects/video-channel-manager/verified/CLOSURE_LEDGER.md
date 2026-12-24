@@ -303,3 +303,18 @@ PR #1406 advanced to exact HEAD `72ac0d8f58da4c6f18f284b26941b3c19d82e96b` with 
 - Each simulated failure must result in exactly one request attempt; ambiguous effects retain no retry delay.
 
 This supplements existing read-timeout and HTTP 503/5xx coverage, plus the two mutation-429 ambiguous-delay regressions. It is test-only; no actual Telegram call was made. No exact-head local or hosted result is available yet for `72ac0d8f`. Earlier auxiliary workflow PASS results apply to the prior #1406 head `2736d36e`; core CI and gitleaks were still queued there.
+
+
+### #1406 latest-head CI registration — 24 Dec 00:49 UTC
+
+For the new exact head `72ac0d8f58da4c6f18f284b26941b3c19d82e96b`, fresh workflows have now been created:
+- CI `51476422462`
+- Secret scanning `51476422447`
+- Pillow runtime `51476422439`
+- Permanent feed contract `51476422471`
+- Custom emoji harvest `51476422513`
+- Provider-inert quality `51476422547`
+- Slot alert acceptance `51476422466`
+- Svodka rollout candidate `51476422496`
+
+All were queued at last read. The prior auxiliary workflow successes on `2736d36e` do not certify this new commit.
