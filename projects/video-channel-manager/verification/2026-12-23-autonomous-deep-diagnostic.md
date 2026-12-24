@@ -534,7 +534,7 @@ Latest exact-head workflows: CI `51474833496` queued; Pillow `51474833437` queue
 
 #### #1404/#1405 compatibility and Windows
 
-GitHub compare reports #1404 and #1405 as diverged: #1405 is 44 commits ahead and 2 behind #1404, with current MAIN as merge base. The prior 89-test combined result was on historical #1405 `1fc5baa3`; it is not certification of the latest `f0c48d5e` head. A new detached combined worktree and exact-head compatibility run remain required.
+GitHub compare reports #1404 and #1405 as diverged: #1405 is 45 commits ahead and 2 behind #1404, with current MAIN as merge base. The prior 89-test combined result was on historical #1405 `1fc5baa3`; it is not certification of the latest `f0c48d5e` head. A new detached combined worktree and exact-head compatibility run remain required.
 
 The Windows canonical checkout remains dirty on `agent/youtube-synthetic-response-evidence`, HEAD `f376b99d6c83b1a1746448bf610718d66370fae3`; it was not touched. Isolated #1405 worktree was confirmed clean at historical `cffa3358`, but the later fetch/checkout to `f0c48d5e` did not return a final result. Historical combined worktrees with staged changes remain preserved.
 
