@@ -39,3 +39,5 @@ Additional checks:
 All credentials were synthetic and the fixture ran under a temporary LOCALAPPDATA root. No actual Google/Yandex API call, real OAuth token, production token, production report, schedule, or production source was touched. This proves the mocked end-to-end lock handoff and persistence path, not actual Google OAuth/provider behavior.
 
 Production remains HOLD pending final review, PR CI, and a separately authorized live OAuth smoke test.
+
+> **Superseded on 2026-12-24:** This earlier E2E result exercised the rejected parent-lock-marker design. It does not validate the dedicated `auth.lock` architecture. A later dedicated-lock fixture attempt failed on its first Google child; a subsequent Daily run passed only after the synthetic token had already been refreshed manually. Therefore a clean expired-token → Daily completion test for the corrected design remains OPEN. See [OAUTH_DEDICATED_LOCK_CORRECTION.md](OAUTH_DEDICATED_LOCK_CORRECTION.md).
