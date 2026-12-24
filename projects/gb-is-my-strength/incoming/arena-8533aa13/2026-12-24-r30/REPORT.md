@@ -48,3 +48,9 @@
 ## 5. Метод (для воспроизведения)
 
 Клон GB READ-ONLY: `git fetch origin main 'pull/2536/head'`; `git checkout cb2250b48b44047faad818e9637837ace4b1ba0b`; `npm ci` + `npm run strangler:build:production-like` (NODE_OPTIONS='--require /tmp/node-ver.cjs'); ESM-шим playwright (webkit→/tmp/webkit-install/launcher.sh, chromium→/tmp/chromium-install/chromium-launcher.sh --no-sandbox); CE-H v2: `NODE_PATH=/tmp/webkit-install/node/node_modules ARENA_WEBKIT_INSTALL=/tmp/webkit-install DIST_DIR=/tmp/gb-audit/dist OUT_JSON=… node ce-history.cjs`.
+
+## 6. ERRATA: битые ссылки на `.log`-evidence в r26–r29 (найдено самоаудитом)
+
+`.gitignore:5` содержит `*.log` с base-коммита; при обычном `git add` файлы `*.log` НЕ попадают в индекс (старые пакеты других агентов добавляли их через `git add -f` — `commands.log` в git есть, 38 шт.). Мои их-логи (`their-contract-*.log`, `wk-*.log`, `their-semantic-projection-contract-*.log`) из r26/r27/r28/r29 в git **не попали ни разу**, хотя README/REPORT этих пакетов на них ссылаются (`evidence/their-contract-*-320x760-*.log` и т.п.). Фактически в MAIN: r29 — 3 .json evidence (не 9, как писал REGISTER); r28 — 5 .json; r27 — 7 .json + 1 .txt; r26 — 4 .json. Числа и вердикты в REPORT при этом верны (я их цитировал из живых логов в песочнице до сноса /tmp), но **указанные файлы отсутствуют в MAIN**.
+
+Исправление: (1) в r30 их-логи сохранены как `.txt` (`their-contract-chromium-320x760-cb2250b.txt`, `their-contract-webkit-1440x1000-cb2250b.txt`) и реально попадают в git; (2) `evidence/LOGBACKFILL.md` содержит точные процитированные фрагменты утраченных `.log`-файлов r26–r29 (взяты из моих же REPORT, где они приведены дословно), чтобы каждая цифра имела доступный источник; (3) в следующих пакетах их-логи сохраняю только в `.txt`/`.json`.
