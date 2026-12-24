@@ -196,3 +196,8 @@ This is a repository-tree path inventory, not a line-by-line code audit of all 1
 - GB's Yandex Webmaster SEO document is an operational SEO checklist. Its Metrika fixture helper intercepts browser tag/pixel URLs and prevents test traffic reaching the real provider. Neither file establishes a direct Yandex Webmaster REST or Metrica Reporting API client.
 - VCM has a separate Google OAuth desktop PKCE flow for YouTube (`youtube.readonly` by default), with refresh/revoke and local token storage. Do not treat it as a Search Console or GA4 token. The docs flag limited refresh-token lifetime while the OAuth app is in External Testing.
 - This confirms that the actual existing Search Console + GA4 read/refresh path is the separate SitesAnalytics-Daily/GEO workstation pipeline recorded in the superseding workstation checkpoint, not these website tag loaders or VCM's YouTube OAuth.
+
+
+## Superseding correction: local SitesAnalytics direct Yandex readers confirmed
+
+Earlier path-only conclusions about GB source did not capture the separate local Windows collector. The local `SitesAnalytics/collect_yandex_report.py` is a direct client for Yandex Webmaster API v4 and Yandex Metrica Reports API. It reads `Yandex_APP_METRIC` from MP3Bot's local `.env` and reuses it for both APIs. The credential file and value were not opened, so current scopes/validity are unverified. Historical direct Webmaster success and HTTP 200 unsampled Metrica result for Maps counter 92195831 are documented. Do not treat the browser tags/fixtures as the only Yandex integration; do not create a replacement client or change the shared token.
