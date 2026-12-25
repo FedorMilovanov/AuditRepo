@@ -1,0 +1,16 @@
+Product main 267d40f66cb54ec7e9374cb7e34d9604f9c83ee6 (2026-12-24, PR #730), Node v22.22.3, npm ci (172 packages)
+npm run typecheck ................ exit 0
+npm run build (vite build) ....... exit 0 (vite build alone skips prerender)
+npm run validate:suno ............ exit 0
+npm run check:content ............ exit 0
+npm run validate:style ........... exit 0
+npm run validate:route-audit ..... exit 0
+npm run validate:images .......... exit 0
+npm run validate:brand ........... exit 0
+npm run validate:app-shell ....... exit 0
+npm run validate:hover-stability . exit 0
+npm run validate:build-output .... exit 0
+npm run validate:browser-runtime . exit 0
+npm run validate:audio ........... exit 0 ("12/12 uploaded master(s), 0 warning(s), 0 error(s)")
+npm run prerender + validate:seo-output ... exit 0 (49 canonical URLs, 5 legacy aliases, 58 HTML docs, Atom feed, noindex 404)
+NOTE: validate:seo-output FAILS on a plain `vite build` without `npm run prerender` first. This is an ordering artifact of the local run, not a repo defect: deploy.yml runs prerender before the check.

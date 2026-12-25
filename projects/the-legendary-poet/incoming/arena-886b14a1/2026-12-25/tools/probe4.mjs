@@ -1,0 +1,11 @@
+import { chromium as core } from "playwright-core";
+import chromium from "@sparticuz/chromium";
+process.env.LD_LIBRARY_PATH = "/tmp/al2023/lib:" + (process.env.LD_LIBRARY_PATH ?? "");
+const browser = await core.launch({ executablePath: await chromium.executablePath(), args: chromium.args, headless: true });
+const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+const p = await c.newPage();
+await p.goto("http://127.0.0.1:4173/ratings/", { waitUntil: "load" }); await p.waitForTimeout(2500);
+const t = await p.evaluate(() => (document.querySelector("main")?.innerText ?? "").replace(/\s+/g, " "));
+const m = t.match(/.{0,120}(связ|недоступ|нет |пока|голос|комментар|Включ|офлайн|Синхрон|очеред).{0,140}/gi) ?? [];
+console.log(JSON.stringify(m.slice(0, 8), null, 1));
+await browser.close();
