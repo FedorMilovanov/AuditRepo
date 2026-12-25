@@ -399,3 +399,11 @@ grid-изоляция / initial-letter-буквица.
 - **Спот-чек:** `js/reader-state.js` @candidate — `userInteracted` гейт строка 451 (`shouldPersist` 448–456), регистрация жест-событий 614–616; цитирования FUNCTIONAL точны.
 - **Чеклист п.9 (не запускался):** build exit0, verify.mjs PASS, cache-bust с пересчётом по merged-дереву (не предполагать `dc88e38e`), матрица полос candidate-дизайна, скриншоты vs одобренные панели, SW-паритет, роут-смоук. Блокеры прежние: FF lane + lease transfer + hosted CI → MERGE.
 - **Ограничения:** локальной матрицы нет (песочница сброшена); спот-чек — одна цитата, не полный аудит; PNG не коммитятся.
+
+## 2026-12-25 — волна 46 (r44) — «ПРОДОЛЖАЙ»: CANON-COMPARISON совпал по всему кроме регистра «АНАЛИТИКА» vs «Аналитика»; MAX подтвердил #2605 третьим пересчётом; lane не продвинут
+
+- **CANON-COMPARISON (`39395c6bb`, 22:26Z, a7200f4c, evidence-only 7 файлов):** первая прямая визуальная сверка dist candidate (WebKit 27.2, 390×844 DPR2 + 1440×900 DPR1) с двумя одобренными панелями (transport sha `d905adde…`, только правый верх/правый низ): mobile совпадает полностью (roster, strips, eyebrow, заголовок/аннотация/автор, карточка серии, низ с «СЕЙЧАС ЧИТАЕТЕ»); desktop совпадает (rail 317px/22.0%, article 758.39px, overflow 0). Pixel equality/matched conditions не заявлены, PARTIAL.
+- **Единственное различие — регистр:** панель рисует «АНАЛИТИКА», код — «Аналитика». Наша проверка @candidate (trigger-компонент строка 27 sentence case; `text-transform`/`font-variant` нет в trigger/canonical.css/GillBar; «АНАЛИТИКА» 0 вхождений в трёх файлах) подтверждает scoped-часть; git log -S и computed-style — слова агента. **Вопрос владельцу: CAPS как на панели или sentence case как в коде?** CAPS = одна строка до FF.
+- **MAX #2605 (22:37Z, в PR #2525):** третий независимый пересчёт — оба дайджеста stale как в r38; blob `24c08a19…` при нашей проверке совпал с `research/reader-w57-pilot/MANIFEST.json` @`8f784c93b` побайтно; путь в комментарии MAX (`research/gb-w57-pilot/…`) — 404, опечатка. В issue #2605 по-прежнему 0 комментариев.
+- **Статус 22:38Z:** lane `8f784c93b`, lease gen6, repair без PR, Gmail пуст. Блокеры: решение по регистру → выбор repair head → FF + lease transfer → hosted CI → MERGE → проверка MAIN по чеклисту r43.
+- **Ограничения:** визуальная сверка не перезапускалась (нет браузеров); PNG не коммитятся.
