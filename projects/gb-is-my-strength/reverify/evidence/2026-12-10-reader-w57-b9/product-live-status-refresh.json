@@ -211,7 +211,7 @@
           },
           {
             "id": 158700920529,
-            "name": "Public surfaces \u2014 webkit touch/scroll",
+            "name": "Public surfaces — webkit touch/scroll",
             "status": "in_progress",
             "conclusion": null,
             "completed_at": null,
@@ -1110,7 +1110,7 @@
         375,
         460
       ],
-      "exact_contract": "scripts/reader-play-size-consistency-browser-contract.cjs:61 requires 28px for 375\u2013460px.",
+      "exact_contract": "scripts/reader-play-size-consistency-browser-contract.cjs:61 requires 28px for 375–460px.",
       "broader_contract_thresholds": [
         "scripts/reader-controls-a11y-browser-contract.mjs:883 allows 24px for 375px <= viewport < 456px.",
         "scripts/series-layout-browser-contract.mjs:208 allows 24px for 375px <= viewport < 456px."
@@ -1195,7 +1195,7 @@
       "other_relevant_open_matrix_row": {
         "matrix_id": "SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE",
         "state": "OPEN",
-        "matrix_recorded_anchor": "1fc27564\u2026",
+        "matrix_recorded_anchor": "1fc27564…",
         "fresh_evidence": "R24/R25 and live API read refer to #2583@8c68656e4efcbb16e6cd952d4260f930e7a84f3d; 21 success / 2 skipped / 0 failure; R24 local exact-8c Chromium build/menu contracts pass, local WebKit unavailable.",
         "interpretation": "The matrix row still carries an older 1fc snapshot and has not been rewritten by this continuation. Do not mark it closed from CI or this read; its row owner should reconcile the newer receipts and remaining visual/acceptance requirements."
       },
@@ -1215,7 +1215,7 @@
           "queued": 28,
           "total": 52
         },
-        "scope_note": "Separate G09 lane; direct current Product API head cb2250b4 (updated 2026-12-24T01:16:25Z) has 17 success / 4 skipped / 3 in progress / 28 queued. R28\u2019s earlier #2536@056f3d5 pin is historical. R27 W37 donor receipt is pinned to #2536@65667499. Do not infer W57 disposition.",
+        "scope_note": "Separate G09 lane; direct current Product API head cb2250b4 (updated 2026-12-24T01:16:25Z) has 17 success / 4 skipped / 3 in progress / 28 queued. R28’s earlier #2536@056f3d5 pin is historical. R27 W37 donor receipt is pinned to #2536@65667499. Do not infer W57 disposition.",
         "updated_at": "2026-12-24T01:16:25Z"
       },
       "pr2561": {
@@ -1254,7 +1254,14 @@
     }
   },
   "latest_product_lane_readback": {
-    "source": "Read-only GitHub REST API read of current Product main, PR #2525/#2583 metadata and body lease marker, comments, and check-runs; no Product refs or files were modified.",
+    "source": "Read-only GitHub REST API read of Product main, PR #2525/#2583 metadata and lease marker, exact-head check-runs, issue comments/reviews, and the latest owner evidence comment; no Product refs, source, matrix, or PR metadata were modified.",
+    "api_chronology": {
+      "returned_timestamps_include": [
+        "2026-12-25T22:26:04Z"
+      ],
+      "controlling_task_date": "2026-12-10",
+      "warning": "Returned API dates are later than the controlling task date and cannot be reconciled; preserve exact refs and results without presenting a reliable as-of chronology."
+    },
     "product_main": {
       "ref": "main",
       "sha": "1a9b1ecc492639e521ecacff04434e5443861110"
@@ -1264,7 +1271,7 @@
         "state": "open",
         "draft": true,
         "merged": false,
-        "updated_at": "2026-12-25T21:12:19Z",
+        "updated_at": "2026-12-25T22:26:04Z",
         "head": {
           "ref": "lane/system-reader-selection-safety-20261210",
           "sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00"
@@ -1278,13 +1285,17 @@
           "success": 22,
           "failure": 46,
           "skipped": 4,
-          "cancelled": 2
+          "cancelled": 2,
+          "source": "GET commits/8f784c93b5bff4505de124427e7f0034fb3d3e00/check-runs, per_page=100; 74 returned of 74."
         },
-        "issue_comments": 200,
+        "issue_comments": 210,
+        "inline_review_comments": 0,
         "formal_reviews": 0,
         "latest_owner_comment": {
-          "id": 8076541570,
-          "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8076541570"
+          "id": 8077901964,
+          "created_at": "2026-12-25T22:26:04Z",
+          "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8077901964",
+          "classification": "evidence-only comparison marked PARTIAL; not owner acceptance"
         }
       },
       "2583": {
@@ -1313,12 +1324,46 @@
       "status": "active",
       "retirement": null
     },
+    "latest_owner_panel_comparison": {
+      "comment_id": 8077901964,
+      "comment_url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8077901964",
+      "evidence_commit": "39395c6bb62a4b0fea31eb915718c860d2a8e6ce",
+      "comparison_document": "audit/evidence/reader-unified-2026-12-25/CANON-COMPARISON.md",
+      "composite": "audit/evidence/reader-unified-2026-12-25/acceptance/canon-vs-candidate.png",
+      "canon_transport_ref": "arena/f4bdf44c-gb-is-my-strength",
+      "canon_sha256": "d905adde6aebc3550b64f8d211178001f060d8cfeff0337a32d6b427b493d999",
+      "panels_used": [
+        "upper-right Gill mobile · WebKit",
+        "lower-right W57 desktop · 1440 px"
+      ],
+      "panels_rejected_and_not_used": [
+        "upper-left Gill mobile · 320 px",
+        "lower-left Gill desktop transition · 1121 px"
+      ],
+      "candidate": {
+        "sha": "7f42656f4c0c23a29cab162fa9e02d82f6b40d73",
+        "capture_engine": "WebKit 27.2",
+        "mobile_viewport_dpr": "390x844, DPR 2",
+        "desktop_viewport_dpr": "1440x900, DPR 1",
+        "check_runs_endpoint_total": 0
+      },
+      "reported_difference": "Approved mobile panel shows «АНАЛИТИКА»; candidate renders «Аналитика». The comment asks the owner which case is the target.",
+      "status": "PARTIAL",
+      "not_claimed": [
+        "pixel equality",
+        "matched capture conditions",
+        "owner sign-off"
+      ],
+      "interpretation": "A real comparison against two identified approved panels exists, but the capitalization question is unresolved and this comment is not acceptance."
+    },
+    "writer_lease_source": "Live PR #2525 body lease marker; generation 6 is active on exact lane head 8f784c93; retirement is null.",
     "acceptance_and_release_boundary": {
       "explicit_owner_visual_acceptance_found": false,
-      "owner_reference_image": "Still recorded as absent in the current PR description/evidence package.",
-      "320_339px_analytics_placement_decision": "Open; the 2026-12-25 evidence package presents option (c) for owner decision and says no code was changed for it.",
+      "owner_reference_image": "The approved-panel composite is now identified and compared via the read-only transport ref recorded in the latest evidence; no owner sign-off is attached.",
+      "analytics_capitalization_decision": "Open: approved panel has «АНАЛИТИКА» while candidate has «Аналитика»; latest comment asks which case is intended.",
+      "320_339px_analytics_placement_decision": "Still open in the earlier owner evidence; this comparison does not decide it and no code was changed for it.",
       "product_release": "HOLD",
-      "interpretation": "The #2583 closure is a merge into the existing Product lane, not Product main and not visual/owner acceptance. AuditRepo CI is unrelated to Product release approval."
+      "interpretation": "PR #2583 was merged into the Reader lane, not Product main and not as visual acceptance. AuditRepo CI and the comparison are not release approval."
     }
   }
 }
