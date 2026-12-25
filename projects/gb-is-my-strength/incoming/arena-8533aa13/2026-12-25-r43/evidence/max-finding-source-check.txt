@@ -1,0 +1,40 @@
+arena-8533aa13 MAX-finding source check — wave45/r43 — @6df7c6248f4f56ca2aca8a40472e73f82d765977 (PR #2598 head)
+
+workflow .github/workflows/reader-controls-a11y.yml gating lines:
+208:        id: reader_source
+262:      - name: Run exact-head reading progress and lazy boundary contract
+272:      - name: Build production-like dist
+274:        if: ${{ !cancelled() && steps.reader_source.outcome == 'success' }}
+
+build step block:
+      - name: Run exact-head reading progress and lazy boundary contract
+        if: ${{ !cancelled() && steps.reader_dependencies.outcome == 'success' }}
+        run: |
+          mkdir -p reports
+          set -o pipefail
+          {
+            printf 'SOURCE_SHA=%s\n' "$(git rev-parse HEAD)"
+            node scripts/reader-library-v3-progress-test.cjs
+          } 2>&1 | tee reports/reader-library-v3-progress-test.log
+
+      - name: Build production-like dist
+        id: reader_build
+        if: ${{ !cancelled() && steps.reader_source.outcome == 'success' }}
+        run: |
+          mkdir -p reports
+
+verdict: build step if=${{ !cancelled() && steps.reader_source.outcome == 'success' }} (line 274) — does NOT include the progress step outcome; no id on progress step, no continue-on-error anywhere in grep. MAX description of the gate is accurate.
+reader-library-v3-progress-test.cjs lines 300-310 @6df7c6248:
+     1	 assert.equal(geometry.articleHeight,820,'article scroll fixture must retain its height');
+     2	 assert(geometry.cardHeight<geometry.articleHeight,'Library card must not inherit artificial article height');
+     3	 const first=await page.locator('[data-research-action=never-quote]').getAttribute('data-value');
+     4	 await page.locator('[data-research-action=never-quote]').click();
+     5	 await page.waitForFunction(()=>Object.keys(JSON.parse(localStorage.getItem('gb-library-revisit-v1')||'{}').suppressed||{}).length===1);
+     6	 assert.equal(await page.locator('.gb-hl-daily').count(),1,'next quote suggested');
+     7	 const second=await page.locator('[data-research-action=never-quote]').getAttribute('data-value');
+     8	 assert.notEqual(first,second);
+     9	 await page.locator('[data-research-action=never-quote]').click();
+    10	 await page.locator('.gb-hl-daily').waitFor({state:'hidden'});
+    11	 assert.equal(await page.locator('.gb-hl-daily').count(),0);
+
+note: assert.notEqual(first,second) follows click + waitForFunction(suppressed===1) + count==1, then immediate second data-value read — a timing window is visible in source; defect-vs-race still requires reproduction (MAX restraint stands).
