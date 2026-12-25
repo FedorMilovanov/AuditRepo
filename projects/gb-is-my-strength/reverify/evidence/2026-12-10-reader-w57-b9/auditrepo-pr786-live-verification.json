@@ -44,9 +44,9 @@
         "ahead": 21
       }
     },
-    "latest_main_after_sync": "391f4b426750df39295934e177fae588875c4346",
-    "latest_published_sync_head": "537aaa97b13faff044ac9d046e310fec236b3ffe",
-    "latest_published_sync_head_tree": "0a1b6544431b3b675eb9bc7473947c6f7be846e3"
+    "latest_main_after_sync": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+    "latest_published_sync_head": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+    "latest_published_sync_head_tree": "45a28d426a05151453a403ef0663681d6c9967e4"
   },
   "pull_request": {
     "number": 786,
@@ -1914,10 +1914,10 @@
     }
   },
   "post_sync_exact_head_readback": {
-    "source": "Fresh GitHub PR, compare, branch-ref, and commit-check API reads after publishing the ordinary merge of latest fetched main.",
-    "head_sha": "537aaa97b13faff044ac9d046e310fec236b3ffe",
-    "tree_sha": "0a1b6544431b3b675eb9bc7473947c6f7be846e3",
-    "base_sha": "391f4b426750df39295934e177fae588875c4346",
+    "source": "Fresh GitHub PR, compare, branch-ref, and commit-check API reads after pushing the ordinary merge of latest fetched main.",
+    "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+    "tree_sha": "45a28d426a05151453a403ef0663681d6c9967e4",
+    "base_sha": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
     "pull_request": {
       "number": 786,
       "state": "open",
@@ -1933,10 +1933,10 @@
     },
     "compare": {
       "status": "ahead",
-      "ahead_by": 27,
+      "ahead_by": 29,
       "behind_by": 0,
-      "total_commits": 27,
-      "merge_base": "391f4b426750df39295934e177fae588875c4346",
+      "total_commits": 29,
+      "merge_base": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
       "file_count": 92,
       "status_counts": {
         "added": 92
@@ -1945,22 +1945,22 @@
     "hosted_checks": [
       {
         "name": "validate",
-        "run_id": 51858106689,
+        "run_id": 51858923420,
         "status": "completed",
         "conclusion": "success",
-        "head_sha": "537aaa97b13faff044ac9d046e310fec236b3ffe",
-        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858106689"
+        "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858923420"
       },
       {
         "name": "preflight",
-        "run_id": 51858106677,
+        "run_id": 51858923425,
         "status": "completed",
         "conclusion": "success",
-        "head_sha": "537aaa97b13faff044ac9d046e310fec236b3ffe",
-        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858106677"
+        "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858923425"
       }
     ],
-    "interpretation": "Both required workflows passed on this exact current-main merge head. They do not validate the later report/evidence-only commit; that new SHA requires separate exact-head checks. The PR remains open/unmerged. AuditRepo checks do not constitute Product visual or release acceptance."
+    "interpretation": "Both required workflows passed on exact current-main merge head d3c9ebdf. The PR remains open and unmerged. These runs do not validate the later report/evidence-only follow-up commit, which receives separate exact-SHA checks. AuditRepo checks do not constitute Product visual/release acceptance."
   },
   "post_sync_evidence_refresh_plan": {
     "scope": [
@@ -1970,11 +1970,11 @@
       "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/auditrepo-pr786-live-verification.json",
       "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/evidence-manifest.json"
     ],
-    "product_boundary": "Evidence/report only. Product source and matrix are untouched. Product #2525 remains Draft/HOLD without owner visual acceptance; the new approved-panel comparison is PARTIAL and leaves the capitalization decision open.",
-    "check_result_storage_boundary": "The latest main-sync merge checks are recorded for exact SHA 537aaa97. A later report/evidence-only commit receives independent checks; do not reuse the merge-SHA results for it.",
+    "product_boundary": "Evidence/report only. Product source and matrix remain untouched. Product #2525 stays Draft/HOLD without W57 owner visual acceptance; latest overall #8078102867 is a separate read-only #2605 manifest digest comment.",
+    "check_result_storage_boundary": "Exact checks for current-main merge d3c9ebdf are recorded in post_sync_exact_head_readback. The following evidence-only commit must receive its own exact-SHA hosted workflows; results are read after publication and reported separately.",
     "local_validation": {
-      "worktree_basis": "After ordinary merge 537aaa97 and the report/evidence/JSON/manifest refresh; the checked file bytes are the prepublication content for the subsequent evidence-only commit.",
-      "compare_base": "391f4b426750df39295934e177fae588875c4346",
+      "worktree_basis": "After ordinary merge d3c9ebdf and the refreshed Product comment/report/evidence/JSON/manifest edits, before the next evidence-only commit.",
+      "compare_base": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
       "net_path_set": {
         "added": 92,
         "modified": 0,
@@ -1984,7 +1984,7 @@
       "repository_checks": {
         "python_core_compile": "PASS (15 CI core modules)",
         "auditrepo_structure_and_regression": "PASS",
-        "artifact_admission_regression": "PASS (negative invalid-object probe is expected; test exit 0)",
+        "artifact_admission_regression": "PASS (expected negative invalid-object probe; test exit 0)",
         "artifact_admission_changed_path_gate": "PASS (92 paths)",
         "workflow_syntax_and_regression": "PASS (6 workflows)",
         "repository_validator": "PASS (AUDITREPO_CHANGED_PATHS_FILE set)",
@@ -2002,9 +2002,9 @@
         "relative_markdown_links": "PASS (21 links across 7 changed Markdown files)",
         "jpeg_decode": "PASS (55 frames)"
       },
-      "product_boundary": "No Product source, Product matrix, Product branch, Product PR, or release state was changed. The latest approved-panel comparison is PARTIAL; owner visual acceptance is absent and Product release remains HOLD."
+      "product_boundary": "No Product source, matrix, branch, PR, or release state was changed. Latest W57 comparison is PARTIAL and explicit owner visual acceptance is absent; Product release remains HOLD."
     },
-    "readback_storage_boundary": "Exact hosted results for current-main merge commit 537aaa97 are stored in post_sync_exact_head_readback. The later evidence-only commit must be checked on its exact published SHA; its fresh exact-SHA results are read separately and reported without another self-mutating commit.",
+    "readback_storage_boundary": "Exact hosted results for current-main merge d3c9ebdf are stored in post_sync_exact_head_readback. After publishing the latest evidence-only commit, read its exact SHA and workflow results from GitHub and report them separately without another self-mutating commit.",
     "previous_local_validation_ba1c2b2": {
       "worktree_basis": "The 5 report/evidence/JSON/manifest edits were validated on top of ba1c2b22992f33cac4146899b6f77df722ac4a30 before committing; the committed tree contains these exact file bytes. Hosted checks are required on the resulting published commit SHA.",
       "compare_base": "400f7372d9680cdc9898ece60ca00092d3b62881",
@@ -2036,6 +2036,38 @@
         "jpeg_decode": "PASS (55 frames)"
       },
       "product_boundary": "No Product source, Product matrix, Product branch, Product PR, or release state was changed. #2583 lane merge does not establish owner acceptance; Product release remains HOLD."
+    },
+    "previous_local_validation_cfa231bc": {
+      "worktree_basis": "After ordinary merge 537aaa97 and the report/evidence/JSON/manifest refresh; the checked file bytes are the prepublication content for the subsequent evidence-only commit.",
+      "compare_base": "391f4b426750df39295934e177fae588875c4346",
+      "net_path_set": {
+        "added": 92,
+        "modified": 0,
+        "deleted": 0,
+        "scope": "Evidence/report paths only; no Product source or matrix path changed."
+      },
+      "repository_checks": {
+        "python_core_compile": "PASS (15 CI core modules)",
+        "auditrepo_structure_and_regression": "PASS",
+        "artifact_admission_regression": "PASS (negative invalid-object probe is expected; test exit 0)",
+        "artifact_admission_changed_path_gate": "PASS (92 paths)",
+        "workflow_syntax_and_regression": "PASS (6 workflows)",
+        "repository_validator": "PASS (AUDITREPO_CHANGED_PATHS_FILE set)",
+        "validator_regression": "PASS",
+        "scaffold_regression": "PASS",
+        "ref_retirement_regression": "PASS",
+        "matrix_coverage_regression": "PASS",
+        "matrix_coverage": "PASS (56 active IDs, 0 closed, 56 open; 2,149 evidence-only IDs remain non-blocking)",
+        "node_harness_syntax": "PASS (2 CJS harnesses)",
+        "git_diff_check": "PASS (working-tree and current-main comparison)"
+      },
+      "evidence_checks": {
+        "json_parse": "PASS (20 bundle JSON files)",
+        "manifest_integrity": "PASS (87/87 files: paths, byte counts, SHA-256)",
+        "relative_markdown_links": "PASS (21 links across 7 changed Markdown files)",
+        "jpeg_decode": "PASS (55 frames)"
+      },
+      "product_boundary": "No Product source, Product matrix, Product branch, Product PR, or release state was changed. The latest approved-panel comparison is PARTIAL; owner visual acceptance is absent and Product release remains HOLD."
     }
   },
   "latest_main_sync_after_9f_analysis": {
@@ -2137,5 +2169,151 @@
       }
     ],
     "interpretation": "Both required workflows passed on this exact merge-sync head. They do not validate a later report/evidence update commit; that new SHA must be read and checked independently. These AuditRepo checks do not constitute Product visual or release acceptance."
+  },
+  "latest_main_sync_after_391_analysis": {
+    "source": "Fresh fetch of origin/main and local graph/path/merge-tree checks in the assigned-branch clone; root checkout was not used or changed.",
+    "branch": "arena/4e10987e-auditrepo",
+    "pre_sync_branch_head": "cfa231bcf9dcdfc1b4d49977a2958786333137ad",
+    "previous_main_sha": "391f4b426750df39295934e177fae588875c4346",
+    "main_sha": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+    "main_commits_since_previous_sync": [
+      "d5be20df docs(auditrepo): update Ads and Merchant API onboarding rules",
+      "26b2e0ce Merge PR #851: refresh Google Ads and Merchant API onboarding"
+    ],
+    "merge_base_before_sync": "391f4b426750df39295934e177fae588875c4346",
+    "divergence_before_sync": {
+      "branch_ahead": 28,
+      "main_ahead": 2
+    },
+    "path_analysis_before_sync": {
+      "branch_paths_since_merge_base": 92,
+      "main_side_paths_since_merge_base": 1,
+      "overlap_paths": 0,
+      "main_side_status_counts": {
+        "modified": 1
+      },
+      "main_side_paths": [
+        "projects/auditrepo/incoming/GOOGLE_YANDEX_API_MAX/2026-12-26/PRODUCTION_API_INVENTORY.md"
+      ]
+    },
+    "pre_merge_tree": {
+      "tree_sha": "45a28d426a05151453a403ef0663681d6c9967e4",
+      "command": "git merge-tree --write-tree origin/main HEAD",
+      "conflicts_reported": 0
+    },
+    "actual_merge_commit": {
+      "sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+      "tree_sha": "45a28d426a05151453a403ef0663681d6c9967e4",
+      "parents": [
+        "cfa231bcf9dcdfc1b4d49977a2958786333137ad",
+        "26b2e0ce6d42bdd889249afbe66a5ab9680baf52"
+      ],
+      "method": "Ordinary ort merge, no conflicts, no rebase/reset/force-push.",
+      "computed_tree_matches_actual": true
+    },
+    "post_sync_net_diff_against_main": {
+      "base_sha": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+      "ahead": 29,
+      "behind": 0,
+      "main_is_ancestor": true,
+      "commit_count": 29,
+      "paths": 92,
+      "status_counts": {
+        "added": 92,
+        "modified": 0,
+        "deleted": 0
+      },
+      "git_diff_check": "PASS"
+    }
+  },
+  "previous_post_sync_exact_head_readback_537aaa97": {
+    "source": "Fresh GitHub PR, compare, branch-ref, and commit-check API reads after publishing the ordinary merge of latest fetched main.",
+    "head_sha": "537aaa97b13faff044ac9d046e310fec236b3ffe",
+    "tree_sha": "0a1b6544431b3b675eb9bc7473947c6f7be846e3",
+    "base_sha": "391f4b426750df39295934e177fae588875c4346",
+    "pull_request": {
+      "number": 786,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "issue_comments": 0,
+      "inline_review_comments": 0,
+      "formal_reviews": 0,
+      "assignees": 0,
+      "requested_reviewers": 0
+    },
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 27,
+      "behind_by": 0,
+      "total_commits": 27,
+      "merge_base": "391f4b426750df39295934e177fae588875c4346",
+      "file_count": 92,
+      "status_counts": {
+        "added": 92
+      }
+    },
+    "hosted_checks": [
+      {
+        "name": "validate",
+        "run_id": 51858106689,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "537aaa97b13faff044ac9d046e310fec236b3ffe",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858106689"
+      },
+      {
+        "name": "preflight",
+        "run_id": 51858106677,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "537aaa97b13faff044ac9d046e310fec236b3ffe",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858106677"
+      }
+    ],
+    "interpretation": "Both required workflows passed on this exact current-main merge head. They do not validate the later report/evidence-only commit; that new SHA requires separate exact-head checks. The PR remains open/unmerged. AuditRepo checks do not constitute Product visual or release acceptance."
+  },
+  "previous_evidence_commit_readback_cfa231bc": {
+    "source": "Fresh GitHub PR/compare/check-run readback at the evidence-only commit before main advanced to PR #851.",
+    "head_sha": "cfa231bcf9dcdfc1b4d49977a2958786333137ad",
+    "base_sha": "391f4b426750df39295934e177fae588875c4346",
+    "pull_request": {
+      "number": 786,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean"
+    },
+    "compare": {
+      "ahead_by": 28,
+      "behind_by": 0,
+      "total_commits": 28,
+      "file_count": 92,
+      "status_counts": {
+        "added": 92
+      }
+    },
+    "hosted_checks": [
+      {
+        "name": "validate",
+        "run_id": 51858556621,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "cfa231bcf9dcdfc1b4d49977a2958786333137ad",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858556621"
+      },
+      {
+        "name": "preflight",
+        "run_id": 51858556631,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "cfa231bcf9dcdfc1b4d49977a2958786333137ad",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858556631"
+      }
+    ],
+    "interpretation": "Both checks passed on the exact cfa231bc evidence commit. A subsequent main advance required another normal sync; these results do not validate the later d3c9ebdf merge or its following evidence update."
   }
 }

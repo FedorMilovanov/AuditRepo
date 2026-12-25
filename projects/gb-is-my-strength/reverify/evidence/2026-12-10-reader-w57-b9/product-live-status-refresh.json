@@ -1254,10 +1254,12 @@
     }
   },
   "latest_product_lane_readback": {
-    "source": "Read-only GitHub REST API read of Product main, PR #2525/#2583 metadata and lease marker, exact-head check-runs, issue comments/reviews, and the latest owner evidence comment; no Product refs, source, matrix, or PR metadata were modified.",
+    "source": "Read-only GitHub REST API read of Product main, PR #2525/#2583 metadata and lease marker, exact-head check-runs, comments/reviews, latest issue comment, and body update; no Product refs, source, matrix, or PR metadata were modified.",
     "api_chronology": {
       "returned_timestamps_include": [
-        "2026-12-25T22:26:04Z"
+        "2026-12-25T22:26:04Z",
+        "2026-12-25T22:37:07Z",
+        "2026-12-25T22:39:53Z"
       ],
       "controlling_task_date": "2026-12-10",
       "warning": "Returned API dates are later than the controlling task date and cannot be reconciled; preserve exact refs and results without presenting a reliable as-of chronology."
@@ -1271,7 +1273,7 @@
         "state": "open",
         "draft": true,
         "merged": false,
-        "updated_at": "2026-12-25T22:26:04Z",
+        "updated_at": "2026-12-25T22:39:53Z",
         "head": {
           "ref": "lane/system-reader-selection-safety-20261210",
           "sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00"
@@ -1288,14 +1290,22 @@
           "cancelled": 2,
           "source": "GET commits/8f784c93b5bff4505de124427e7f0034fb3d3e00/check-runs, per_page=100; 74 returned of 74."
         },
-        "issue_comments": 210,
+        "issue_comments": 211,
         "inline_review_comments": 0,
         "formal_reviews": 0,
-        "latest_owner_comment": {
+        "latest_w57_related_comment": {
           "id": 8077901964,
           "created_at": "2026-12-25T22:26:04Z",
           "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8077901964",
           "classification": "evidence-only comparison marked PARTIAL; not owner acceptance"
+        },
+        "latest_issue_comment": {
+          "id": 8078102867,
+          "created_at": "2026-12-25T22:37:07Z",
+          "updated_at": "2026-12-25T22:37:07Z",
+          "author": "FedorMilovanov",
+          "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078102867",
+          "scope": "Read-only #2605 artifact-manifest digest verification; not W57 owner-visual acceptance."
         }
       },
       "2583": {
@@ -1363,7 +1373,36 @@
       "analytics_capitalization_decision": "Open: approved panel has «АНАЛИТИКА» while candidate has «Аналитика»; latest comment asks which case is intended.",
       "320_339px_analytics_placement_decision": "Still open in the earlier owner evidence; this comparison does not decide it and no code was changed for it.",
       "product_release": "HOLD",
-      "interpretation": "PR #2583 was merged into the Reader lane, not Product main and not as visual acceptance. AuditRepo CI and the comparison are not release approval."
+      "interpretation": "The latest overall comment is a read-only #2605 manifest audit, separate from W57. The W57 comparison remains PARTIAL with «АНАЛИТИКА»/«Аналитика» unresolved. PR #2583 was merged into the Reader lane, not Product main; neither event is owner visual acceptance. Product release remains HOLD."
+    },
+    "separate_latest_read_only_comment": {
+      "comment_id": 8078102867,
+      "comment_url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078102867",
+      "created_at": "2026-12-25T22:37:07Z",
+      "finding": "#2605",
+      "verified_head": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+      "manifest_path": "research/gb-w57-pilot/MANIFEST.json",
+      "manifest_blob": "24c08a1981b6add5e95e1d31a1aefa913e53213f",
+      "reported_stale_digests": [
+        {
+          "asset": "reader_argon_first.css",
+          "manifest_sha256": "63b2a87160c6768a3404686686821b6a229ed58344f0e884f31879682c4b0b81",
+          "reported_actual_sha256": "1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c",
+          "bytes": 155603,
+          "byte_count_matches": true
+        },
+        {
+          "asset": "reader_universal_preview.js",
+          "manifest_sha256": "adf11e854cd16eb3ee38b9ab8a339d0e270f8c54358cc7a6b09d7f75aeb1c4f9",
+          "reported_actual_sha256": "705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df",
+          "bytes": 156584,
+          "byte_count_matches": true
+        }
+      ],
+      "source_boundary": "These digest results are reported by the comment author as a read-only verification; they were not independently recomputed in this AuditRepo continuation.",
+      "author_disposition": "The comment asks the lane owner to apply the bounded digest correction and rerun exact-head build/CI; it says no Product files were changed during the verification.",
+      "excluded_question": "7.5 px label legibility remains owner-sensitive and is not included in that correction.",
+      "scope_interpretation": "Separate from the W57 capitalization comparison and visual-acceptance gate; does not constitute Product source change or owner visual sign-off."
     }
   }
 }
