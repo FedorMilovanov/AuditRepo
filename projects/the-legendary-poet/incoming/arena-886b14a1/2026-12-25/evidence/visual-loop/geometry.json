@@ -1,0 +1,24 @@
+{
+  "browserVersion": "153.0.8010.0",
+  "poetHero": {
+    "viewport": 844,
+    "bottomNavTop": 768.5625,
+    "h1Top": 686,
+    "h1Bottom": 791.59375,
+    "subTop": 815.59375,
+    "subBottom": 843.59375,
+    "subOverlapsNav": true
+  },
+  "poetHeroAfterScroll400": {
+    "h1Top": 286,
+    "h1Bottom": 391.59375
+  },
+  "searchPlaceholder": {
+    "placeholder": "Поиск по имени или фамилии...",
+    "inputWidth": 324,
+    "availableForText": 212,
+    "placeholderNeedsPx": 279,
+    "truncated": true,
+    "fontSize": "18px"
+  }
+}
