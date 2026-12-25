@@ -68,3 +68,17 @@ The local Yandex reader loads `Yandex_APP_METRIC` from the existing MP3TelegramB
 ## Related records
 - Merged AuditRepo PR #807: Google/Yandex API surface catalog and OAuth lifecycle research.
 - Latest production acceptance comment on PR #807 records Daily/GEO status and Google token refresh receipt, 2026-12-26 00:28 MSK.
+
+## Current Google Ads and Merchant API onboarding rules (checked 2026-12-26)
+
+Official documentation checked after the initial inventory:
+
+- Google Ads developer tokens were sunset on **2026-09-09**. API access levels are now managed by the Google Cloud project that owns the OAuth client (or service account), not by the former developer-token record. New projects start with Test access; Explorer access enables production-account requests up to 2,880 operations/day. A Google Ads manager account is no longer required merely to start API development. The Google Ads API Overview in Google Cloud Console is the current place to enable the API and apply for access. Do not start a new integration by requesting a legacy developer token through the old API Center.
+  - Official: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+  - Official sunset FAQ: https://developers.google.com/google-ads/api/docs/api-policy/developer-token
+  - Official onboarding announcement (2026-09-10): https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api
+- Merchant API requires an existing production Merchant Center account and a dedicated Google Cloud project. The project must be registered with the Merchant Center account using `registerGcp`; registration is one-time per Google Cloud project. Registration requires an eligible Merchant Center account and a verified homepage for ordinary merchant accounts. The registering user must authenticate as the account being registered (a separate parent/manager identity cannot register a subaccount). The API developer role created by registration does not by itself grant every product/account permission.
+  - Official registration: https://developers.google.com/merchant/api/guides/quickstart/registration
+  - Official authorization overview: https://developers.google.com/merchant/api/guides/authorization/overview
+
+Operational consequence: first establish whether the owner has a real Ads customer account and/or Merchant Center production account, and identify the correct Google login and Cloud project. Only then assess whether an existing OAuth client can be safely reused or whether a dedicated project is needed. No onboarding, project creation, consent, registration, or account linking was performed during this review.
