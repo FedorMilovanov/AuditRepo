@@ -1,0 +1,313 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "01e54fac8c64f8ac85d53aeec98dd074f27f0cb99d8ab246a5effa9e78091213",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [
+    {
+      "bytes": 23070854,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "@ffmpeg-installer/linux-x64",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "4.1.0"
+      },
+      "path": "node_modules/@ffmpeg-installer/linux-x64",
+      "sha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "url": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz"
+    },
+    {
+      "bytes": 28996468,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "@ffprobe-installer/linux-x64",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "5.2.0"
+      },
+      "path": "node_modules/@ffprobe-installer/linux-x64",
+      "sha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "url": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/-/linux-x64-5.2.0.tgz"
+    },
+    {
+      "bytes": 9189030,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "espeak-ng",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "1.0.2"
+      },
+      "path": "node_modules/espeak-ng",
+      "sha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "url": "https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz"
+    },
+    {
+      "bytes": 29498237,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "imageio-ffmpeg",
+        "requires": [],
+        "version": "0.6.0"
+      },
+      "name": "imageio-ffmpeg",
+      "sha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "url": "https://files.pythonhosted.org/packages/a0/2d/43c8522a2038e9d0e7dbdf3a61195ecc31ca576fb1527a528c877e87d973/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl"
+    },
+    {
+      "bytes": 7641168,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [
+          "docs",
+          "fpx",
+          "mic",
+          "test-arrow",
+          "tests",
+          "typing",
+          "xmp"
+        ],
+        "name": "pillow",
+        "requires": [
+          "furo; extra == \"docs\"",
+          "olefile; extra == \"docs\"",
+          "sphinx>=8.2; extra == \"docs\"",
+          "sphinx-autobuild; extra == \"docs\"",
+          "sphinx-copybutton; extra == \"docs\"",
+          "sphinx-inline-tabs; extra == \"docs\"",
+          "sphinxext-opengraph; extra == \"docs\"",
+          "olefile; extra == \"fpx\"",
+          "olefile; extra == \"mic\"",
+          "pyarrow; extra == \"test-arrow\"",
+          "check-manifest; extra == \"tests\"",
+          "coverage>=7.4.2; extra == \"tests\"",
+          "defusedxml; extra == \"tests\"",
+          "markdown2; extra == \"tests\"",
+          "olefile; extra == \"tests\"",
+          "packaging; extra == \"tests\"",
+          "pyroma; extra == \"tests\"",
+          "pytest; extra == \"tests\"",
+          "pytest-cov; extra == \"tests\"",
+          "pytest-timeout; extra == \"tests\"",
+          "pytest-xdist; extra == \"tests\"",
+          "trove-classifiers>=2024.10.12; extra == \"tests\"",
+          "typing-extensions; python_version < \"3.10\" and extra == \"typing\"",
+          "defusedxml; extra == \"xmp\""
+        ],
+        "version": "11.3.0"
+      },
+      "name": "pillow",
+      "sha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "url": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    }
+  ],
+  "dependencyClosure": "VERIFIED_SESSION_SPECIFIC",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-media-runtime/node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
+    },
+    {
+      "after": "0o755",
+      "before": "0o644",
+      "path": "/tmp/arena-media-runtime/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+    },
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-media-runtime/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
+    }
+  ],
+  "generatedAt": "2026-12-25T23:44:35Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/arena-media-runtime/npm-cache",
+        "--userconfig",
+        "/tmp/arena-media-runtime/npm-user.npmrc",
+        "--globalconfig",
+        "/tmp/arena-media-runtime/npm-global.npmrc"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 3 packages in 1s",
+      "stdoutSha256": "f9ad4f2993c8acab1f54b352b6bd5a4a9ef08f85c585cc105e1bfd94af66e729"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--only-binary=:all:",
+        "--no-cache-dir",
+        "--disable-pip-version-check",
+        "--no-compile",
+        "--target",
+        "/tmp/arena-media-runtime/site-packages",
+        "/tmp/arena-media-runtime/verified-artifacts/pypi-closure/c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl",
+        "/tmp/arena-media-runtime/verified-artifacts/pypi-closure/91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "Processing /tmp/arena-media-runtime/verified-artifacts/pypi-closure/c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl\nProcessing /tmp/arena-media-runtime/verified-artifacts/pypi-closure/91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nInstalling collected packages: pillow, imageio-ffmpeg\nSuccessfully installed imageio-ffmpeg-0.6.0 pillow-11.3.0",
+      "stdoutSha256": "1fcafafaf9801d7372bfc0e6c06578bb29bbad275031a4521438a7207f99c3de"
+    }
+  ],
+  "installSourceBinding": "all selected npm/PyPI archives verified by SHA-256/size and package identity before local-only install",
+  "installedClosureComparison": {
+    "match": true,
+    "npm": {
+      "expected": 3,
+      "observed": {
+        "node_modules/@ffmpeg-installer/linux-x64": {
+          "name": "@ffmpeg-installer/linux-x64",
+          "version": "4.1.0"
+        },
+        "node_modules/@ffprobe-installer/linux-x64": {
+          "name": "@ffprobe-installer/linux-x64",
+          "version": "5.2.0"
+        },
+        "node_modules/espeak-ng": {
+          "name": "espeak-ng",
+          "version": "1.0.2"
+        }
+      }
+    },
+    "pypi": {
+      "expected": {
+        "imageio-ffmpeg": "0.6.0",
+        "pillow": "11.3.0"
+      },
+      "observed": {
+        "imageio-ffmpeg": "0.6.0",
+        "pillow": "11.3.0"
+      }
+    }
+  },
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/arena-media-runtime/package-lock.json",
+    "sha256": "fc1514e15f87b155e57411293a7e443fa1976e79ae41a25a151a53f429413c32"
+  },
+  "pipListJson": [
+    {
+      "name": "imageio-ffmpeg",
+      "version": "0.6.0"
+    },
+    {
+      "name": "pillow",
+      "version": "11.3.0"
+    }
+  ],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/arena-media-runtime",
+  "profiles": [
+    "media"
+  ],
+  "requestedArtifactIds": [
+    "ffmpeg-npm",
+    "ffprobe-npm",
+    "imageio-ffmpeg",
+    "pillow",
+    "espeak-ng"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 23070854,
+      "actualSha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "expectedBytes": 23070854,
+      "expectedSha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "hashMatch": true,
+      "id": "ffmpeg-npm",
+      "localVerifiedPath": "/tmp/arena-media-runtime/verified-artifacts/ffmpeg-npm.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz"
+    },
+    {
+      "actualBytes": 28996468,
+      "actualSha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "expectedBytes": 28996468,
+      "expectedSha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "hashMatch": true,
+      "id": "ffprobe-npm",
+      "localVerifiedPath": "/tmp/arena-media-runtime/verified-artifacts/ffprobe-npm.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/-/linux-x64-5.2.0.tgz"
+    },
+    {
+      "actualBytes": 29498237,
+      "actualSha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "expectedBytes": 29498237,
+      "expectedSha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "hashMatch": true,
+      "id": "imageio-ffmpeg",
+      "localVerifiedPath": "/tmp/arena-media-runtime/verified-artifacts/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/a0/2d/43c8522a2038e9d0e7dbdf3a61195ecc31ca576fb1527a528c877e87d973/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl"
+    },
+    {
+      "actualBytes": 7641168,
+      "actualSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "expectedBytes": 7641168,
+      "expectedSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "hashMatch": true,
+      "id": "pillow",
+      "localVerifiedPath": "/tmp/arena-media-runtime/verified-artifacts/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "actualBytes": 9189030,
+      "actualSha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "expectedBytes": 9189030,
+      "expectedSha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "hashMatch": true,
+      "id": "espeak-ng",
+      "localVerifiedPath": "/tmp/arena-media-runtime/verified-artifacts/espeak-ng.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz"
+    }
+  ]
+}

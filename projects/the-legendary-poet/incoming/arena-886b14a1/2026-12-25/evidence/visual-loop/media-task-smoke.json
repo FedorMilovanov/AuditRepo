@@ -1,0 +1,12 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 80,
+            "height": 46
+        }
+    ]
+}

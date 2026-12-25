@@ -1,0 +1,85 @@
+{
+  "browserVersion": "153.0.8010.0",
+  "shots": [
+    {
+      "vn": "desktop",
+      "name": "home",
+      "status": 200
+    },
+    {
+      "vn": "desktop",
+      "name": "poets-index",
+      "status": 200
+    },
+    {
+      "vn": "desktop",
+      "name": "poet-pushkin",
+      "status": 200
+    },
+    {
+      "vn": "desktop",
+      "name": "ratings",
+      "status": 200
+    },
+    {
+      "vn": "desktop",
+      "name": "essay-brik",
+      "status": 200
+    },
+    {
+      "vn": "desktop",
+      "name": "music-kulikovo",
+      "status": 200
+    },
+    {
+      "vn": "desktop",
+      "name": "unknown-404",
+      "status": 200
+    },
+    {
+      "vn": "mobile",
+      "name": "home",
+      "status": 200
+    },
+    {
+      "vn": "mobile",
+      "name": "poets-index",
+      "status": 200
+    },
+    {
+      "vn": "mobile",
+      "name": "poet-pushkin",
+      "status": 200
+    },
+    {
+      "vn": "mobile",
+      "name": "ratings",
+      "status": 200
+    },
+    {
+      "vn": "mobile",
+      "name": "essay-brik",
+      "status": 200
+    },
+    {
+      "vn": "mobile",
+      "name": "music-kulikovo",
+      "status": 200
+    },
+    {
+      "vn": "mobile",
+      "name": "unknown-404",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [
+    "desktop essay-brik: Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "desktop essay-brik: Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "mobile essay-brik: Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "mobile essay-brik: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+  ],
+  "pageErrors": [],
+  "videoFiles": [
+    "page@8d17317a19eb247ba66d9454bd38f12c.webm"
+  ]
+}
