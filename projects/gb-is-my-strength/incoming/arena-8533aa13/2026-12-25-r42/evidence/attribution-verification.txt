@@ -1,0 +1,14 @@
+arena-8533aa13 attribution verification — wave44/r42 — 2026-12-25T22:20Z
+method: contents-API raw at exact refs; cache-bust = md5(content)[:8] (scripts/cache-bust.js:58)
+
+REF main (1a9b1ecc492639e521ecacff04434e5443861110)
+ css/floating-cluster.css bytes 244598 md5[:8]= c6b46f62
+ sw.js literal: css/floating-cluster.css?v=c6b46f62
+REF efed71be8 (efed71be8e19f2e21d260ba2aa87575e5ebb302a)
+ css/floating-cluster.css bytes 244352 md5[:8]= af59f24b
+ sw.js literal: css/floating-cluster.css?v=5b41a8b3
+REF main W57 surface:
+ argon sha256=f28b95c6531b4ba88b49f09cff27875bb07e9b06eeb59d38e3fa94b1a0a48747
+ manifest[reader_argon_first.css]= f28b95c6531b4ba88b49f09cff27875bb07e9b06eeb59d38e3fa94b1a0a48747 149362
+
+verdict: main consistent on both surfaces (c6b46f62==c6b46f62; f28b95c6==f28b95c6). At efed71be8 css md5=af59f24b but sw.js still says 5b41a8b3 -> sw drift introduced in efed71be8 (matches MAX expected af59f24b at 5291caf9).
