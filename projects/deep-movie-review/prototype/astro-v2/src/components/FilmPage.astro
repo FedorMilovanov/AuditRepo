@@ -1,0 +1,130 @@
+---
+import Base from "@/layouts/Base.astro";
+import SpoilerLadder from "@/components/SpoilerLadder.astro";
+import SceneMap from "@/components/SceneMap.astro";
+import type { FilmView } from "@/lib/film-view";
+import { spoilerLevelName } from "@/lib/spoilers";
+
+interface Props { view: FilmView }
+const { view } = Astro.props;
+const { film } = view;
+const base = `/films/${film.slug}/`;
+const shown = view.scenes.filter((s) => s.visible).length;
+const desc = film.thesisQuestion;
+---
+<Base title={`${film.title} — разбор · DeepMovieReview`} description={desc} current="film">
+  <div class="wrap">
+    <header class="film-head">
+      <p class="eyebrow">{film.year} · {film.director} · {film.runtime}</p>
+      <h1>{film.title}</h1>
+      <p class="film-head__meta">{film.originalTitle} · {film.genre.join(" · ")}</p>
+      <p class="muted" style="font-size:18px;max-width:58ch">{film.premise}</p>
+      <SpoilerLadder slug={film.slug} view={view} />
+      <div class="progress" aria-hidden="true"><span style={`--p:${shown / view.scenes.length}`}></span></div>
+      <p class="muted" style="font-size:14px">Открыто сцен: {shown} из {view.scenes.length}. Уровень: «{view.levelName}».</p>
+    </header>
+  </div>
+
+  <section id="map" class="wrap-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">01 · Карта</p>
+          <h2>Весь фильм одним взглядом</h2>
+        </div>
+        <p>Ведите пальцем или курсором по таймлайну: он покажет, где вы находитесь. Нажмите открытую сцену — страница перейдёт к её карточке. Закрытые сцены не раскрывают содержания.</p>
+      </div>
+      <div data-runtime={view.runtimeSeconds}>
+        <SceneMap scenes={view.scenes} runtime={view.runtimeSeconds} />
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">02 · Сцены</p>
+          <h2>Двадцать одна сцена</h2>
+        </div>
+        <p>Порядок необязателен: читайте подряд или перепрыгивайте через карту. Каждая карточка содержит таймкод и короткий разбор.</p>
+      </div>
+      <ol class="scenes">
+        {view.scenes.map((s) => (
+          <li class={`scene reveal ${s.visible ? "" : "scene--locked"}`} id={`scene-${s.id}`}>
+            <div class="scene__img">
+              {s.visible && s.stillSrc
+                ? <img src={s.stillSrc} alt={`Кадр фильма, ${s.startLabel}`} loading="lazy" decoding="async" width="640" height="360" />
+                : null}
+            </div>
+            <div class="scene__body">
+              <span class="scene__meta">{String(s.index).padStart(2, "0")} · {s.startLabel}–{s.endLabel}</span>
+              {s.visible
+                ? <>
+                    <h3>{s.label}</h3>
+                    <p>{s.summary}</p>
+                  </>
+                : <>
+                    <h3>Сцена скрыта</h3>
+                    <p class="lock">Откроется на уровне «{spoilerLevelName(s.spoiler)}» и выше.</p>
+                  </>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="lenses">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">03 · Линзы</p>
+          <h2>Один фильм — несколько взглядов</h2>
+        </div>
+        <p>Каждая линза — отдельный вопрос к фильму. Линзы, которые зависят от финала, появятся, когда вы откроете нужный уровень.</p>
+      </div>
+      <div class="lenses">
+        {view.lenses.map((l) => (
+          <article class="lens reveal" id={`lens-${l.id}`}>
+            <p class="lens__title">{l.title}</p>
+            <h3>{l.heading}</h3>
+            {l.summary && <p>{l.summary}</p>}
+            {l.beats.length > 0 && (
+              <ol>{l.beats.map((b) => <li><strong>{b.label}.</strong> {b.summary}</li>)}</ol>
+            )}
+          </article>
+        ))}
+        {view.locked.map((l) => (
+          <article class="lens lens--locked reveal">
+            <p class="lens__title">{l.title}</p>
+            <h3>Линза закрыта</h3>
+            <p class="lock">Откроется на уровне «{spoilerLevelName(l.spoiler)}».</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">04 · Метод</p>
+          <h2>Источники и как мы читаем</h2>
+        </div>
+        <p>Разбор опирается на смотрение файла-мастера с таймкодами. Вторичные источники помечены по роли; ничего не выдаётся за установленное, если не проверено.</p>
+      </div>
+      <dl class="meta-grid">
+        <div class="meta"><dt>Версия методики</dt><dd>{view.method.version}</dd></div>
+        <div class="meta"><dt>Редакция</dt><dd>{view.method.revision}</dd></div>
+        <div class="meta"><dt>Анализируемое издание</dt><dd>{view.method.analyzed}</dd></div>
+        {view.edition.identity && <div class="meta"><dt>Файл-мастер</dt><dd>{view.edition.identity.slice(0, 160)}</dd></div>}
+      </dl>
+      <h3 style="margin-top:40px">Источники, доступные на этом уровне</h3>
+      <ul class="sources" style="margin-top:16px">
+        {view.sources.map((s) => <li>{s.href ? <a href={s.href} rel="noopener">{s.label}</a> : s.label}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

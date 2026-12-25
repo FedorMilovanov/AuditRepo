@@ -1,0 +1,75 @@
+---
+import Base from "@/layouts/Base.astro";
+import { publishedFilmSlugs, buildFilmView } from "@/lib/film-view";
+
+const slug = publishedFilmSlugs()[0];
+const view = buildFilmView(slug, "NONE");
+---
+<Base title="DeepMovieReview — фильмы, разобранные по сценам" description="Разбор фильмов на таймкодах и сценах: выберите, сколько вы уже видели, и идите своим путём." current="home">
+  <section class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <video autoplay muted loop playsinline poster="/film/truman-show-poster.webp" preload="metadata">
+        <source src="/film/truman-show-motion.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="wrap hero__inner">
+      <p class="eyebrow">{view.film.year} · {view.film.director}</p>
+      <h1>{view.film.title}</h1>
+      <p class="hero__question">{view.film.thesisQuestion}</p>
+      <div class="cta">
+        <a class="btn btn--solid" href={`/films/${slug}/`}>Смотреть разбор</a>
+        <a class="btn btn--ghost" href={`/films/${slug}/#map`}>Карта фильма</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Три входа</p>
+          <h2>Идите любым путём</h2>
+        </div>
+        <p>Нет обязательного порядка. Начните с карты, с сюжета или с линзы — и возвращайтесь к карте, когда захотите.</p>
+      </div>
+      <div class="paths">
+        <a class="path" href={`/films/${slug}/#map`}>
+          <span class="path__n">01</span>
+          <h3>Карта</h3>
+          <p>Весь фильм на одном таймлайне. Ведите по нему и выбирайте любой момент.</p>
+          <span class="path__go">Открыть карту →</span>
+        </a>
+        <a class="path" href={`/films/${slug}/#scenes`}>
+          <span class="path__n">02</span>
+          <h3>Сцены</h3>
+          <p>Двадцать одна сцена с кадрами и таймкодами. Что закрыто — видно, но не раскрыто.</p>
+          <span class="path__go">Листать сцены →</span>
+        </a>
+        <a class="path" href={`/films/${slug}/#lenses`}>
+          <span class="path__n">03</span>
+          <h3>Линзы</h3>
+          <p>Сюжет, связи, мораль, ремесло, источники — каждая линза отвечает на свой вопрос.</p>
+          <span class="path__go">Смотреть линзы →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Фильмы</p>
+          <h2>Сейчас в каталоге</h2>
+        </div>
+        <p>Новые фильмы добавляются тем же шаблоном: карта, сцены, линзы, метод. Пока открыт один.</p>
+      </div>
+      <a class="path" href={`/films/${slug}/`} style="max-width:520px">
+        <span class="path__n">{view.film.year}</span>
+        <h3>{view.film.title}</h3>
+        <p>{view.film.catalogTeaser}</p>
+        <span class="path__go">Открыть →</span>
+      </a>
+    </div>
+  </section>
+</Base>

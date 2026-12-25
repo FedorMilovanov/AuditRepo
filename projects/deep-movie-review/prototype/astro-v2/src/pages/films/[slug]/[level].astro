@@ -1,0 +1,15 @@
+---
+import FilmPage from "@/components/FilmPage.astro";
+import { buildFilmView, publishedFilmSlugs } from "@/lib/film-view";
+import { SPOILER_LEVELS, type SpoilerLevel } from "@/lib/spoilers";
+
+// One prerendered page per spoiler level. Projection happens at build time,
+// so a reader on MAJOR never receives ENDING text in the HTML at all.
+export function getStaticPaths() {
+  const levels = SPOILER_LEVELS.filter((l) => l !== "NONE");
+  return publishedFilmSlugs().flatMap((slug) => levels.map((level) => ({ params: { slug, level } })));
+}
+const { slug, level } = Astro.params;
+const view = buildFilmView(slug!, level as SpoilerLevel);
+---
+<FilmPage view={view} />

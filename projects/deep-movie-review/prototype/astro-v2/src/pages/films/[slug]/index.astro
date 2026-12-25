@@ -1,0 +1,11 @@
+---
+import FilmPage from "@/components/FilmPage.astro";
+import { buildFilmView, publishedFilmSlugs } from "@/lib/film-view";
+
+export function getStaticPaths() {
+  return publishedFilmSlugs().map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const view = buildFilmView(slug!, "NONE");
+---
+<FilmPage view={view} />

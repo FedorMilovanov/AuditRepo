@@ -1,0 +1,13 @@
+---
+import type { FilmView } from "@/lib/film-view";
+interface Props { slug: string; view: FilmView }
+const { slug, view } = Astro.props;
+const href = (level: string) => (level === "NONE" ? `/films/${slug}/` : `/films/${slug}/${level}/`);
+---
+<nav class="ladder" aria-label="Сколько фильма вы уже видели">
+  <span class="ladder__label">Я видел до:</span>
+  {view.levels.map((l) => (
+    <a href={href(l.level)} aria-current={l.level === view.level ? "page" : undefined}>{l.name}</a>
+  ))}
+  <p class="ladder__hint">Закрытое скрыто уже при сборке страницы: в исходнике этой страницы его нет.</p>
+</nav>

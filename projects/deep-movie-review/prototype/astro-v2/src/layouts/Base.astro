@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+interface Props { title: string; description: string; image?: string; current?: string }
+const { title, description, image, current } = Astro.props;
+const site = "Шоу Трумана — разбор";
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0c0c0e" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={image} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/film/truman-show-poster.webp" />
+  </head>
+  <body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="top">
+      <div class="wrap top__row">
+        <a class="brand" href="/">Deep<span>Movie</span>Review</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="/films/the-truman-show/" aria-current={current === "film" ? "true" : undefined}>Фильм</a>
+          <a href="/films/the-truman-show/#scenes">Сцены</a>
+          <a href="/films/the-truman-show/#lenses">Линзы</a>
+          <a href="/films/the-truman-show/#sources">Источники</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>Разбор фильма на проверяемых сценах и таймкодах. Спойлеры открываются только по вашему выбору.</p>
+        <p>Прототип · Astro 6.3 · данные из DeepMovieReview</p>
+      </div>
+    </footer>
+    <script>
+      // Scroll-spy for the header nav: marks the section currently in view.
+      const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav a[href*='#']")];
+      const targets = links.map((a) => document.querySelector(a.getAttribute("href")!.split("#")[1] ? "#" + a.getAttribute("href")!.split("#")[1] : "#main")).filter(Boolean) as Element[];
+      if ("IntersectionObserver" in window && targets.length) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const id = "#" + e.target.id;
+            links.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href")!.endsWith(id) ? "true" : "false"));
+          }
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        targets.forEach((t) => io.observe(t));
+      }
+    </script>
+  </body>
+</html>
