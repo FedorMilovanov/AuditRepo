@@ -1,0 +1,12 @@
+arena-8533aa13 lane-promotion verification — wave47/r45 — 2026-12-25T23:58Z snapshot
+head=lane@3563d070c5b249b4181238dffb1c2fe787fef432 main@0c89d3e27
+
+compare main...lane: ahead=82 behind=0 status=ahead (PR mergeable=MERGEABLE, draft=true, mergeState=BLOCKED)
+
+css/floating-cluster.css bytes 244578 md5[:8]= dc88e38e
+sw.js literal: css/floating-cluster.css?v=dc88e38e
+argon sha256=1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c
+manifest: reader_argon_first.css 1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c 155603
+manifest: reader_universal_preview.js 705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df 156584
+
+hosted snapshot @3563 (23:58Z): runs total=45 success=35 failure=2 in_progress=8; failing workflows: Reader W57 pilot browser visual QA, Gill pre-v16 submenu contract; failing jobs: pilot-browser, live-submenu, public-surface-browser-matrix (Route Registry Validators run still in_progress). Job logs unretrievable: results-receiver EOF (same egress wall as agents).
