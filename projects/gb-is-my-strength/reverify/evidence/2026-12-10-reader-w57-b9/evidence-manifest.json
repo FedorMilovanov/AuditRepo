@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 9179,
-      "sha256": "c395495b2fdd573cbe50e067912918fa5fdbfaf99aa4c9fa319589b1b4531420"
+      "bytes": 10928,
+      "sha256": "dcc61067a3512f0be85caf0d71eeec1f128ac693cc22a66fc76c57272b33dc9a"
     },
     {
       "path": "auditrepo-pr786-live-verification.json",
-      "bytes": 88925,
-      "sha256": "70e3424a3f9138d4d0ef548078c9ffa1ba554cc274441e5ee799a6e44c74e1bb"
+      "bytes": 96174,
+      "sha256": "65c22cbdf6d0a7ee042788931699d99e6268121eeda5896230b12daa6f451a18"
     },
     {
       "path": "build-summary.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "product-live-status-refresh.json",
-      "bytes": 47573,
-      "sha256": "55e73cd388d051a30b04de4fb2aeed7a71e5ba241e7e3edf3e28070811d3cc13"
+      "bytes": 50225,
+      "sha256": "2d06cb3257477f16b0b62856241423ff3c88fabdeae4b770449c636d0d9ad348"
     },
     {
       "path": "product-main-to-b9-compare-summary.json",

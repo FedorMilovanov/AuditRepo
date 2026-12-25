@@ -1,13 +1,16 @@
 {
   "schema": "auditrepo-pr-live-verification/v1",
-  "purpose": "Historical GitHub snapshot of AuditRepo PR #786 at old remote head 017bdd344227bf82ce2fb0372856fc7183202c79 against main c00ac180b7fbf6655d0c588ecef68ca42d8bbe22, with exact path/blob/stale-base reconciliation and the prior ordinary sync; it also records a later exact-head post-publication readback for d5713f075b885940744f5cf328a583a02dea20d3. Historical snapshots are labeled by head and must not be conflated.",
+  "purpose": "Historical snapshots of AuditRepo PR #786 at prior heads 017bdd344227bf82ce2fb0372856fc7183202c79 and d5713f075b885940744f5cf328a583a02dea20d3, plus the post-sync exact-head readback for ba1c2b22992f33cac4146899b6f77df722ac4a30. Earlier snapshots remain labeled by head and must not be conflated.",
   "clock_provenance": {
     "controlling_task_date": "2026-12-10",
     "API commit/run dates returned": [
       "2026-12-23",
       "2026-12-24"
     ],
-    "warning": "The API chronology is later than the controlling date and cannot be reconciled. Preserve refs and results as returned; do not restate as reliable as-of chronology."
+    "warning": "The API chronology is later than the controlling date and cannot be reconciled. Preserve refs and results as returned; do not restate as reliable as-of chronology.",
+    "later_refreshed_api_dates_returned": [
+      "2026-12-25"
+    ]
   },
   "repository": "FedorMilovanov/AuditRepo",
   "refs": {
@@ -40,7 +43,10 @@
         "behind": 0,
         "ahead": 21
       }
-    }
+    },
+    "latest_main_after_sync": "400f7372d9680cdc9898ece60ca00092d3b62881",
+    "latest_published_sync_head": "ba1c2b22992f33cac4146899b6f77df722ac4a30",
+    "latest_published_sync_head_tree": "0fef2420f1c8a3c065adff144e0c22726f1182a5"
   },
   "pull_request": {
     "number": 786,
@@ -62,7 +68,7 @@
     "requested_reviewers": [],
     "commit_count_api": 42,
     "changed_files_api": 135,
-    "merge_state_observed_note": "Fresh API read: current main c00ac18 is 8 commits ahead of merge-base 845f0113; GitHub reports mergeable=true / mergeable_state=behind. Pull API base.sha remains stale at 2840979d….",
+    "merge_state_observed_note": "Fresh API read: current main c00ac18 is 8 commits ahead of merge-base 845f0113; GitHub reports mergeable=true / mergeable_state=behind. Pull API base.sha remains stale at 2840979d\u2026.",
     "updated_at": "2026-12-24T00:56:52Z"
   },
   "exact_live_main_compare": {
@@ -1532,7 +1538,7 @@
         "bytes": 3837
       }
     ],
-    "reader_matrix_state": "At current main c00ac18, GBS-READER-OWNER-VISUAL-BATCH remains OPEN; R28 self-audit independently confirms the same-head retry record and that owner visual acceptance is unrecorded. Owner comment limits the retry conclusion to observed non-determinism; attempt-1 cause/rate remain unknown. The separate SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE row remains OPEN at stale 1fc27564…; this continuation does not edit either row.",
+    "reader_matrix_state": "At current main c00ac18, GBS-READER-OWNER-VISUAL-BATCH remains OPEN; R28 self-audit independently confirms the same-head retry record and that owner visual acceptance is unrecorded. Owner comment limits the retry conclusion to observed non-determinism; attempt-1 cause/rate remain unknown. The separate SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE row remains OPEN at stale 1fc27564\u2026; this continuation does not edit either row.",
     "pr810": {
       "number": 810,
       "merged_at": "2026-12-24T01:22:14Z",
@@ -1554,7 +1560,7 @@
       "number": 809,
       "merged_at": "2026-12-24T01:36:54Z",
       "merge_commit": "c00ac180b7fbf6655d0c588ecef68ca42d8bbe22",
-      "title": "audit(gb): r28 self-audit of own r13–r27 work — 2 bugs found & fixed, risky claims re-grounded at primary sources",
+      "title": "audit(gb): r28 self-audit of own r13\u2013r27 work \u2014 2 bugs found & fixed, risky claims re-grounded at primary sources",
       "scope": "Self-audit fixes its own R13 invalid JSON and four early README callsigns; verifies prior R24-R27 claims and current Reader row without Product mutation.",
       "changed_paths": [
         "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r13/evidence/avraam-w13-release-checks.json",
@@ -1606,7 +1612,7 @@
     "machine_integrity": {
       "all_json_parse": true,
       "prior_manifest_entries": 87,
-      "prior_manifest_only_mismatch": "README.md: manifest 5503 bytes SHA256 95ce7a8b…; actual 6229 bytes SHA256 56415100…; regenerated after refresh.",
+      "prior_manifest_only_mismatch": "README.md: manifest 5503 bytes SHA256 95ce7a8b\u2026; actual 6229 bytes SHA256 56415100\u2026; regenerated after refresh.",
       "browser_summary_counts": {
         "reader_controls_cases": 82,
         "reader_controls_checks": 597,
@@ -1655,7 +1661,7 @@
       "Removed broken claims that raw 28/28 and 29/41 logs are present; counts are retained as prior-audit summaries, with raw logs explicitly noted absent.",
       "Noted the visual compression/wrapping in representative 1121/1359 desktop panel tabs as an owner-review subject, not acceptance.",
       "Noted that the G09 replay script hardcodes a Product anchor and validates source markers/counts but does not assert git HEAD equals that SHA; keep it a source-level geometry replay only.",
-      "Re-read the current Reader matrix: GBS-READER-OWNER-VISUAL-BATCH is OPEN; separate SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE is also OPEN on stale 1fc27564… evidence. No matrix edit/closure performed.",
+      "Re-read the current Reader matrix: GBS-READER-OWNER-VISUAL-BATCH is OPEN; separate SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE is also OPEN on stale 1fc27564\u2026 evidence. No matrix edit/closure performed.",
       "R28 #809 self-audit read: repaired own R13 JSON/four README callsigns; verified b9-to-8c sole helper delta and attempt retry, while owner comment identifies nondeterminism but no attempt-1 cause or statistical rate. Reader owner visual row remains OPEN.",
       "Remote path reconciliation refreshed at main c00ac18: 92 head-side file blobs exact and absent from main; 16 main-side changes since merge-base disjoint; stale-base 43 residuals = 42 same blob + 1 main-updated REGISTER.md from #810/R29.",
       "Second-pass self-audit corrected the stale hosted-check instruction: both workflows had already passed on exact published head d5713f0. Added the precise PR readback and stated that any later self-audit commit needs its own exact-head checks."
@@ -1716,7 +1722,8 @@
     }
   },
   "publication_checks_to_run": [
-    "Pre-push plan completed on exact head d5713f075b885940744f5cf328a583a02dea20d3: push only the assigned branch and verify validate/preflight on that exact head. Both passed; see postpublication_exact_head_readback. Any subsequent commit requires new checks on its exact SHA; do not reuse old-head runs."
+    "Both required hosted workflows passed on exact merge-sync head ba1c2b22992f33cac4146899b6f77df722ac4a30; see post_sync_exact_head_readback. The subsequent W57 evidence/report/manifest refresh creates a different commit and must receive fresh exact-head checks. Do not transfer either the ba1c2b2 runs or earlier runs to that later head.",
+    "The final GitHub API readback for any later evidence-only commit belongs to its exact SHA. It is intentionally read from the live PR after push rather than embedded by another commit, because editing this receipt after the run would itself create a new head."
   ],
   "remote_readback_refresh": {
     "checked_at": "The fresh read was taken after GitHub merged PR #809 at 2026-12-24T01:36:54Z; API chronology is later than the controlling task date.",
@@ -1858,5 +1865,145 @@
       },
       "scope": "AuditRepo documentation/evidence only; no Product source or matrix changes."
     }
+  },
+  "latest_main_sync_local_analysis": {
+    "source": "Fresh git fetch and local graph/path comparison in isolated clone before pushing; root checkout was not used or changed.",
+    "branch": "arena/4e10987e-auditrepo",
+    "pre_sync_branch_head": "54d554fc31383a5cb11b2345400c71d1ac75969e",
+    "main_sha": "400f7372d9680cdc9898ece60ca00092d3b62881",
+    "merge_base_before_sync": "c00ac180b7fbf6655d0c588ecef68ca42d8bbe22",
+    "divergence_before_sync": {
+      "branch_ahead": 23,
+      "main_ahead": 197
+    },
+    "path_analysis_before_sync": {
+      "branch_paths": 92,
+      "main_side_paths_since_merge_base": 139,
+      "main_side_status_counts": {
+        "added": 124,
+        "modified": 15
+      },
+      "overlap_paths": 0
+    },
+    "pre_merge_tree": {
+      "tree_sha": "0fef2420f1c8a3c065adff144e0c22726f1182a5",
+      "command": "git merge-tree --write-tree origin/main HEAD",
+      "conflicts_reported": 0
+    },
+    "actual_merge_commit": {
+      "sha": "ba1c2b22992f33cac4146899b6f77df722ac4a30",
+      "tree_sha": "0fef2420f1c8a3c065adff144e0c22726f1182a5",
+      "parents": [
+        "54d554fc31383a5cb11b2345400c71d1ac75969e",
+        "400f7372d9680cdc9898ece60ca00092d3b62881"
+      ],
+      "method": "Ordinary ort merge commit; no conflicts; computed merge tree exactly matched; no rebase/reset/force-push.",
+      "computed_tree_matches_actual": true
+    },
+    "post_sync_net_diff_against_main": {
+      "base_sha": "400f7372d9680cdc9898ece60ca00092d3b62881",
+      "ahead": 24,
+      "behind": 0,
+      "commit_count": 24,
+      "paths": 92,
+      "status_counts": {
+        "added": 92,
+        "modified": 0,
+        "deleted": 0
+      }
+    }
+  },
+  "post_sync_exact_head_readback": {
+    "source": "GitHub PR, compare, ref, and commit-check API reads after publishing the ordinary main-sync merge.",
+    "head_sha": "ba1c2b22992f33cac4146899b6f77df722ac4a30",
+    "tree_sha": "0fef2420f1c8a3c065adff144e0c22726f1182a5",
+    "base_sha": "400f7372d9680cdc9898ece60ca00092d3b62881",
+    "pull_request": {
+      "number": 786,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "issue_comments": 0,
+      "inline_review_comments": 0,
+      "formal_reviews": 0,
+      "assignees": 0,
+      "requested_reviewers": 0
+    },
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 24,
+      "behind_by": 0,
+      "total_commits": 24,
+      "merge_base": "400f7372d9680cdc9898ece60ca00092d3b62881",
+      "file_count": 92,
+      "status_counts": {
+        "added": 92
+      }
+    },
+    "hosted_checks": [
+      {
+        "name": "validate",
+        "run_id": 51850082254,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ba1c2b22992f33cac4146899b6f77df722ac4a30",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51850082254"
+      },
+      {
+        "name": "preflight",
+        "run_id": 51850082264,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ba1c2b22992f33cac4146899b6f77df722ac4a30",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51850082264"
+      }
+    ],
+    "interpretation": "Both required workflows passed on this exact merge-sync head. They do not validate a later report/evidence update commit; that new SHA must be read and checked independently. These AuditRepo checks do not constitute Product visual or release acceptance."
+  },
+  "post_sync_evidence_refresh_plan": {
+    "scope": [
+      "projects/gb-is-my-strength/reverify/2026-12-10-reader-w57-candidate-audit.md",
+      "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/README.md",
+      "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/product-live-status-refresh.json",
+      "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/auditrepo-pr786-live-verification.json",
+      "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/evidence-manifest.json"
+    ],
+    "product_boundary": "Documentation/evidence only. No Product source, Product matrix, or Product PR/branch metadata changes; Product release stays HOLD absent owner visual acceptance.",
+    "check_result_storage_boundary": "Exact hosted results for ba1c2b2 are recorded above. A later evidence commit receives new checks; its latest run state is read back from GitHub at the final pushed head and reported separately without mutating that checked tree.",
+    "local_validation": {
+      "worktree_basis": "The 5 report/evidence/JSON/manifest edits were validated on top of ba1c2b22992f33cac4146899b6f77df722ac4a30 before committing; the committed tree contains these exact file bytes. Hosted checks are required on the resulting published commit SHA.",
+      "compare_base": "400f7372d9680cdc9898ece60ca00092d3b62881",
+      "net_path_set": {
+        "added": 92,
+        "modified": 0,
+        "deleted": 0,
+        "scope": "AuditRepo documentation and evidence only; no Product source or matrix path changed."
+      },
+      "repository_checks": {
+        "python_core_compile": "PASS",
+        "auditrepo_structure_and_regression": "PASS",
+        "artifact_admission_regression": "PASS (negative invalid-object probe is expected; test exit 0)",
+        "artifact_admission_changed_path_gate": "PASS (92 paths)",
+        "workflow_syntax_and_regression": "PASS (6 workflows)",
+        "repository_validator": "PASS (AUDITREPO_CHANGED_PATHS_FILE set)",
+        "validator_regression": "PASS",
+        "scaffold_regression": "PASS",
+        "ref_retirement_regression": "PASS",
+        "matrix_coverage_regression": "PASS",
+        "matrix_coverage": "PASS (56 active IDs, 0 closed, 56 open; 2,147 evidence-only IDs are non-blocking)",
+        "node_harness_syntax": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "evidence_checks": {
+        "json_parse": "PASS (20 bundle JSON files)",
+        "manifest_integrity": "PASS (87/87 non-manifest bundle files: paths, byte counts, SHA-256)",
+        "relative_markdown_links": "PASS (21 links across 7 changed Markdown files)",
+        "jpeg_decode": "PASS (55 frames)"
+      },
+      "product_boundary": "No Product source, Product matrix, Product branch, Product PR, or release state was changed. #2583 lane merge does not establish owner acceptance; Product release remains HOLD."
+    },
+    "readback_storage_boundary": "The exact hosted checks for merge commit ba1c2b2 are stored in post_sync_exact_head_readback. The later evidence-update commit receives its own GitHub checks; its live exact-SHA result is read back after publication and reported separately rather than followed by another self-mutating commit."
   }
 }
