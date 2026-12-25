@@ -11,3 +11,5 @@ No provider credentials or token values are included. No credentials, account se
 
 ## Evidence boundary
 Direct local API clients, live production reads, and intermediary connector authentication are classified separately. A connector marked not authenticated does not prove that the underlying provider account does not exist.
+
+Live snapshot: SitesAnalytics last-run.json — 2026-12-25T21:01:28.199488Z; log 20261225T210128199488Z.log; Combined Report schema 2, end 2026-12-22.
