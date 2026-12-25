@@ -54,3 +54,13 @@ Append compact verification/repair wave outcomes here.
 ## 2026-12-12 — ASTRO W10
 
 - [Независимая проверка](../verification/2026-12-12-astro-delivery.md#w10) по [запросу MAX](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7647018042). MAIN f07fbff8 содержит #1239. Девять активных строк сохранены. Ожидается push CI, исправления #1240 и #1242, синхронизация #1241 и #1238. Проверки кандидатов не подтверждают публичную доставку.
+
+## 2026-12-25 — VCM-RETRY scoped sub-defect: read-only header-only Retry-After
+- Scope: только изолированный поддефект «Generic (read-only) транспорт теряет Retry-After, переданный только в HTTP-заголовке» в telegram_transport._api_call; фасеты V6 retryable-loss (429/ConnectTimeout) и классификация безопасного pending в отчёте остаются открыты — VCM-RETRY целиком НЕ закрыт.
+- Signal class: Product; verified-source / verified-runtime (реальный Windows, old-vs-new регрессия).
+- Exact anchor: [video-channel-manager 9f2a595ea1a85873cd3b708bc6f8e155ef90da42](https://github.com/FedorMilovanov/video-channel-manager/commit/9f2a595ea1a85873cd3b708bc6f8e155ef90da42), ветка `fix/vcm-readonly-retry-after-1798159885`, [PR #1416](https://github.com/FedorMilovanov/video-channel-manager/pull/1416), base main `7d50c9b1d980301b5c1964e8fcdae6208538f759`.
+- Result: remaining — изолированный поддефект исправлен и подтверждён; координированный дефект VCM-RETRY открыт.
+- Source-repo evidence: реальный push ветки `fix/vcm-readonly-retry-after-1798159885` в FedorMilovanov/video-channel-manager через Windows keyring (credential.helper=!gh auth git-credential); SHA ветки `9f2a595ea1a85873cd3b708bc6f8e155ef90da42` подтверждён ls-remote и GitHub API; PR #1416 открыт в репозитории источника.
+- Regression witness: `tests/test_vcm_retry_after_header.py` на реальном Windows (Python 3.11.9): старый код OLD_EXIT=1 (1 failed, 1 passed in 0.39s; header-only Retry-After терялся, retry_after_seconds=None), новый код NEW_EXIT=0 (2 passed in 0.26s; retry_after_seconds=120). Подписанный результат моста arena-local-bridge issue #225 (ECDSA P-521, signature VALID).
+- Live evidence: not claimed; no provider dispatch or publication authority.
+- Detailed evidence: [incoming/arena-16c8f83f/2026-12-25](../incoming/arena-16c8f83f/2026-12-25/README.md).
