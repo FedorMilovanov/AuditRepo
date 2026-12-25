@@ -1,0 +1,18 @@
+GillSeriesMobileBar.astro markup-claim check (a7200f4c ACCEPTANCE §1: header markup identical 5291caf9 vs 7f42656, only CSS block differs)
+method: fetch file at both refs via contents-API raw, strip <style>...</style>, unified diff of remainder (frontmatter script + HTML markup)
+@5291caf9 no-style bytes=16858 sha256=43d951c923d85597d265bab60d295ffb29f9ca4b52b4e0b5a23f5fa658430de4
+@7f42656 no-style bytes=17100 sha256=5d36337490507392542e0afd11e63fbf909c3dfc3609c833c4ca31838ce60486
+diff lines total: 10
+
+--- 
++++ 
+@@ -257,3 +257,6 @@
+      Only below the physical 8 × 44px targets + 12px safe padding threshold
+-     does the existing Save button move to the lower action row. */
++     (8 × 44 + 12 = 364px) does the existing Save button move to the lower
++     action row. Canon is four trailing actions in the header and three in the
++     lower row: 364px and up keep Save in the header, so the Analytics word is
++     fitted inside the remaining slot instead of pushing Save downstairs. */
+   function initGillCompactFavouritePlacement() {
+
+verdict: HTML markup identical; the ONLY outside-<style> difference is one JS comment block inside initGillCompactFavouritePlacement (364px canon wording from 7f42656). No executable script/markup change. ACCEPTANCE claim holds in substance.

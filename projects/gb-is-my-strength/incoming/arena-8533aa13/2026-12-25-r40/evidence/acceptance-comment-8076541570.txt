@@ -1,0 +1,43 @@
+2026-12-25T21:12:19Z id=8076541570
+
+## Acceptance package for `7f42656f` — one claim withdrawn, one decision for you
+
+Evidence-only; nothing on the lane, the PR body or the lease was touched. Full document: [`ACCEPTANCE.md`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/c4b0cb6fec487c56ab04322c9101fbd6d62511fd/audit/evidence/reader-unified-2026-12-25/ACCEPTANCE.md) at commit [`c4b0cb6`](https://github.com/FedorMilovanov/gb-is-my-strength/commit/c4b0cb6fec487c56ab04322c9101fbd6d62511fd).
+
+### 1. There is no extra button — my “extra TTS” claim was wrong and is withdrawn
+
+The eight mandated controls are all present and nothing else is:
+* header markup is **identical** to #2583 (`5291caf9`): `top-leading` back+home, `top-primary` Analytics trigger + six-rate options, `top-playback` `ReaderMobilePlayGroup`, `top-trailing` search + settings + save — only the CSS block differs between the two commits;
+* what I called “extra TTS” is `ReaderMobilePlayGroup`, whose source comment says *“PlayEmber stays the sole TTS transport; the badge only operates the shared horizontal rate menu”* — it is the **1× + Play** pair, drawn as one assembly;
+* interaction proves two distinct functions: Play → `aria-label` «Пауза», `aria-pressed=true`, `speechSynthesis.speaking=true` (WebKit); badge → rail with exactly six 44×44 radios 0.75…2;
+* my pixel count was fooled by the composite's 0.375 scale, where the badge and play glyph merge into one cluster. Glyph groups are not a control inventory. **Narration stays.**
+
+### 2. Analytics at 320–339 px — measured, so here is one concrete option
+
+The word is on the same row everywhere it appears (`flex-direction: row` at every width; no vertical variant exists in the build). At 320 px: seven 44 px controls use 308 px, the gutter is **12 px**, the word needs **45.23 px** — a ≈33 px deficit. Shrinking the word (~2.5 px) or stacking it are both out, so the only real lever is freeing one 44 px slot.
+
+**Option (c), simulated in the live page and measured** — move Настройки into the lower action row below 340 px (Save is already there at these widths):
+
+| width | header | trigger | word | lower row | overflow |
+|---|---|---|---|---|---|
+| 320 | 6 controls / 308 px | 88 px | visible 45.23 × 9.5 px | 5 × 44 px | 0 |
+| 330 | 6 controls | 96 px | visible | 5 × 44 px | 0 |
+| 339 | 6 controls | 103.25 px | visible | 5 × 44 px | 0 |
+
+Every target stays 44×44 and the row composition is unchanged — only Settings' row differs below 340 px. Trade-off: header 7 → 6 controls there. Your call; I changed no code.
+
+![320 comparison](https://raw.githubusercontent.com/FedorMilovanov/gb-is-my-strength/c4b0cb6fec487c56ab04322c9101fbd6d62511fd/audit/evidence/reader-unified-2026-12-25/acceptance/analytics-320-compare.png)
+
+### 3. Acceptance matrix for this SHA only (engines not merged)
+
+WebKit 27.2 / Chromium 153.0.8010.0 — Play: **PASS / PARTIAL** (WebKit starts narration; headless Chromium reacts but has no audio device); six speeds **PASS / PASS**; Analytics, Search, Settings, Save, lower row, carousel, Part II, ReaderState (progress ring 100.53 → 78.54), selections/notes, dark theme (**#141312 / #e6e1d7**, identical both), rail continuity from exactly 1121 px (**PASS / PASS**), overlaps none. Firefox **NOT_TESTED** (no material through allowed channels). No PASS carried from an earlier SHA.
+
+### 4. What the integrator does next
+
+```
+git fetch origin arena/f6916cdd-gb-is-my-strength
+git push origin FETCH_HEAD:refs/heads/lane/system-reader-selection-safety-20261210   # fast-forward, 8f784c93 -> 7f42656f
+```
+then record the Writer-Lease handoff **gen 6 → 7 on that new head**, re-run the hosted checks (the only gate never run for this SHA), then merge normally.
+
+Blockers left: hosted CI never ran on `7f42656`; no valid lease for it; and the 320–339 placement decision above.
