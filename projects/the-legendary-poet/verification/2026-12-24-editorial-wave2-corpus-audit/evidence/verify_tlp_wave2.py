@@ -202,6 +202,12 @@ def main() -> int:
                     "lines": find_line_matches(read_lines("src/data/library/sergeiYesenin.ts")[1], r"copy-text"),
                     "note": "copy-text in Yesenin PoemCard textualNote (overlaps PR #628).",
                 },
+                {
+                    "file": "src/data/collections/fetNewYear.ts",
+                    "sha256": sha256_file(REPO_ROOT / "src/data/collections/fetNewYear.ts"),
+                    "lines": find_line_matches(read_lines("src/data/collections/fetNewYear.ts")[1], r"печатный свидетель"),
+                    "note": "Literal calque 'печатный свидетель 1901 года' (from 'printed witness') propagated into fetNewYearEssay.ts.",
+                },
             ],
         ),
         make_candidate(

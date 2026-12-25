@@ -55,7 +55,7 @@ Before starting any lane, inspect current Product `main`, open PRs/branches and 
 
 - Exact #1584 Route Registry Validators head `9a8d71a5cbd546b8880072132f1d869d0ae2cf55` passed the route/sitemap/RSS/SEO/security surface and failed only because `js/glossary.js` measured 12,457 bytes against the audit's 12,000-byte hard cap.
 - `js/glossary.js` changed again between that head and later current main, so the old number is not current authority.
-- Re-run the same size audit on settled current main before promotion. Treat this as quality/performance ratchet work unless a reader-visible latency/download regression is measured.
+- **2026-12-24 re-measurement on `main@1a9b1ecc4`:** `js/glossary.js` measures **`11,967` bytes** (`33` bytes under the `12,000`-byte cap), alongside `103/103` `llms.txt` ↔ `sitemap.xml` parity (`verification/2026-12-24-editorial-wave2-assets-and-queue-reverify/REPORT.md`). Treat any future size work only as an optional ratchet check unless a reader-visible latency/download regression is measured.
 
 ### Dependency advisory/reachability reverify
 

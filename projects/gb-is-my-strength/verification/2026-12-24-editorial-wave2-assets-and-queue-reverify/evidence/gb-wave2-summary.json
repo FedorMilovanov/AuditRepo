@@ -1,0 +1,56 @@
+{
+  "repo": "FedorMilovanov/gb-is-my-strength",
+  "head_commit": "1a9b1ecc492639e521ecacff04434e5443861110",
+  "mdx_count": 71,
+  "missing_mdx_og_images": [
+    {
+      "file": "src/content/articles/dzhon-gill-chast-1-chelovek.mdx",
+      "line": 21,
+      "ogImage": "/images/og-gill-authentic-study-cover.webp",
+      "sha256": "d1670b145ec4904c378c74aae1b2511e5fec094688dbfb64c92c064c81acb05a"
+    },
+    {
+      "file": "src/content/articles/dzhon-gill-spravochnik.mdx",
+      "line": 19,
+      "ogImage": "/images/og-gill-five-volumes-shelf.webp",
+      "sha256": "90bfea57537bf0c2a68717cb97458655c46f950293cf594f950e2afe6fc0792e"
+    }
+  ],
+  "glossary_js_bytes": 11967,
+  "glossary_js_under_12000_cap": true,
+  "sitemap_url_count": 106,
+  "llms_url_count": 103,
+  "llms_missing_in_sitemap": [],
+  "plain_http_external_urls": [
+    {
+      "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiSectionSummaryTitleAuto.astro",
+      "line": 40,
+      "url": "http://www.danbrown.com/media/todayshow.htm"
+    },
+    {
+      "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+      "line": 126,
+      "url": "http://e-heritage.ru/Book/10071267"
+    },
+    {
+      "file": "src/components/journal/G3Dossier.astro",
+      "line": 129,
+      "url": "http://g3min.org/about/who-we-are/"
+    },
+    {
+      "file": "src/content/articles/kod-da-vinchi.mdx",
+      "line": 302,
+      "url": "http://www.danbrown.com/media/todayshow.htm"
+    },
+    {
+      "file": "src/content/articles/spravochnik.mdx",
+      "line": 46,
+      "url": "http://e-heritage.ru/Book/10071267"
+    },
+    {
+      "file": "src/data/journal/g3HistorySources.ts",
+      "line": 11,
+      "url": "http://www.g3conference.com:80/?feed=rss2"
+    }
+  ]
+}

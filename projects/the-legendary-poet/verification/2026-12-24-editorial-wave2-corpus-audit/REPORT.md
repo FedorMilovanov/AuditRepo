@@ -50,6 +50,8 @@ Wave 2 expands the `941d455d` / `941d945d` Wave 1 re-verification across all rem
   - `src/data/essays/yeseninPartTwoExpansion.ts:240`: `'Сергей Есенин, 1923 — отдельный архивный cover witness'`.
   - `src/data/essays/yeseninPartTwoSupplement.ts:20, 101, 119`: `'точный минимальный witness...'`, `'прямой witness...'`.
   - `src/data/library/sergeiYesenin.ts:155`: `'Для строгой согласованности с copy-text...'` (`PR #628`).
+  - `src/data/collections/fetNewYear.ts:19`: `'печатный свидетель 1901 года подтверждает «мощно»'` (calque of *"printed witness"* propagated into `fetNewYearEssay.ts`).
+  - *(Side asset parity note: `mayakovskyPartOne.ts:13-14` also holds dead cover paths `/images/essays/mayakovsky-gromovoy-card.jpg` overridden in `essays/index.ts:523-524`, matching the `ESSAY-DEAD-COVER-FIELDS` pattern noted in `WORK_QUEUE.md` for `brikCase.ts` and `mayakovskyGromovoy.ts`.)*
 
 ### `TLP-W2-04` — Internal Suno Pro commercial-license hedging in `musicTracks.ts`
 - **Disposition:** `Hold for PR #628` | **Severity:** `S3` | **Open PR overlap:** `PR #628`
