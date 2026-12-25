@@ -1,0 +1,22 @@
+{
+  "repo": "FedorMilovanov/TheLegendaryPoet",
+  "head_commit": "267d40f66cb54ec7e9374cb7e34d9604f9c83ee6",
+  "head_note": "Advances 941d945d -> 267d40f6 via PR #730 (suno/clips/PROMO.md only; src/data unchanged)",
+  "parity_invariants": {
+    "plain_http_files": [],
+    "broken_music_track_refs": [],
+    "broken_poet_refs": [],
+    "track_ids_indexed": 12,
+    "poet_ids_indexed": 16
+  },
+  "candidate_counts": {
+    "total": 5,
+    "confirmed_current": 5,
+    "by_disposition": {
+      "Admit (editorial)": 2,
+      "Hold for PR #628": 1,
+      "Hold for PR #669": 1,
+      "Hold for PR #676/#678": 1
+    }
+  }
+}
