@@ -1254,26 +1254,28 @@
     }
   },
   "latest_product_lane_readback": {
-    "source": "Read-only GitHub REST API read of Product main, PR #2525/#2583 metadata and lease marker, exact-head check-runs, comments/reviews, latest issue comment, and body update; no Product refs, source, matrix, or PR metadata were modified.",
+    "source": "Fresh read-only Product GitHub API read after comment #8078251299: Product main, commit files, PR #2525 metadata/body lease, main-to-lane compare, exact-head check-runs, workflow-run/job details, reviews, and latest issue comments; also read-only review of AuditRepo R44. No Product refs, source, matrix, PR metadata, or lease were changed.",
     "api_chronology": {
       "returned_timestamps_include": [
         "2026-12-25T22:26:04Z",
         "2026-12-25T22:37:07Z",
-        "2026-12-25T22:39:53Z"
+        "2026-12-25T22:39:53Z",
+        "2026-12-25T22:45:20Z",
+        "2026-12-25T22:45:23Z"
       ],
       "controlling_task_date": "2026-12-10",
-      "warning": "Returned API dates are later than the controlling task date and cannot be reconciled; preserve exact refs and results without presenting a reliable as-of chronology."
+      "warning": "Returned API dates are later than the controlling task date and cannot be reconciled; preserve exact refs/results without presenting a reliable as-of chronology."
     },
     "product_main": {
       "ref": "main",
-      "sha": "1a9b1ecc492639e521ecacff04434e5443861110"
+      "sha": "0c89d3e2764e07ad3c704a8a37c846dc2fad1b17"
     },
     "pull_requests": {
       "2525": {
         "state": "open",
         "draft": true,
         "merged": false,
-        "updated_at": "2026-12-25T22:39:53Z",
+        "updated_at": "2026-12-25T22:45:23Z",
         "head": {
           "ref": "lane/system-reader-selection-safety-20261210",
           "sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00"
@@ -1282,24 +1284,48 @@
           "ref": "main",
           "sha": "1a9b1ecc492639e521ecacff04434e5443861110"
         },
+        "mergeable": true,
+        "mergeable_state": "behind",
+        "current_main_compare": {
+          "status": "diverged",
+          "ahead_by": 73,
+          "behind_by": 1,
+          "total_commits": 73,
+          "merge_base": "1a9b1ecc492639e521ecacff04434e5443861110",
+          "file_count": 66
+        },
         "check_runs_at_exact_head": {
-          "total": 74,
+          "total_count": 74,
           "success": 22,
           "failure": 46,
           "skipped": 4,
           "cancelled": 2,
           "source": "GET commits/8f784c93b5bff4505de124427e7f0034fb3d3e00/check-runs, per_page=100; 74 returned of 74."
         },
-        "issue_comments": 211,
+        "issue_comments": 212,
         "inline_review_comments": 0,
         "formal_reviews": 0,
         "latest_w57_related_comment": {
+          "id": 8078251299,
+          "created_at": "2026-12-25T22:45:23Z",
+          "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078251299",
+          "classification": "Wave-45 measured-candidate checklist and W57 trigger-case clarification; explicitly no merge/publication claim and status remains PARTIAL, not owner visual acceptance."
+        },
+        "previous_w57_comparison_comment": {
           "id": 8077901964,
           "created_at": "2026-12-25T22:26:04Z",
           "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8077901964",
           "classification": "evidence-only comparison marked PARTIAL; not owner acceptance"
         },
         "latest_issue_comment": {
+          "id": 8078251299,
+          "created_at": "2026-12-25T22:45:23Z",
+          "updated_at": "2026-12-25T22:45:23Z",
+          "author": "FedorMilovanov",
+          "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078251299",
+          "scope": "Wave-45 checklist-vs-measured-candidate report with clarification that the uppercase canon label is the header trigger, not the static eyebrow; no merge/publication and status stays PARTIAL."
+        },
+        "previous_issue_comment_8078102867": {
           "id": 8078102867,
           "created_at": "2026-12-25T22:37:07Z",
           "updated_at": "2026-12-25T22:37:07Z",
@@ -1364,18 +1390,181 @@
         "matched capture conditions",
         "owner sign-off"
       ],
-      "interpretation": "A real comparison against two identified approved panels exists, but the capitalization question is unresolved and this comment is not acceptance."
+      "interpretation": "A real comparison against two identified approved panels exists, but the capitalization question is unresolved and this comment is not acceptance.",
+      "subsequent_wording_clarification_comment": 8078251299,
+      "acceptance_state_after_clarification": "Still PARTIAL: the target capitalization remains a question; no owner sign-off."
     },
-    "writer_lease_source": "Live PR #2525 body lease marker; generation 6 is active on exact lane head 8f784c93; retirement is null.",
+    "writer_lease_source": "Live PR #2525 body lease marker; generation 6 is active on exact lane head 8f784c93, acquisitionSha matches the lane head, and retirement is null (read-only).",
     "acceptance_and_release_boundary": {
       "explicit_owner_visual_acceptance_found": false,
-      "owner_reference_image": "The approved-panel composite is now identified and compared via the read-only transport ref recorded in the latest evidence; no owner sign-off is attached.",
-      "analytics_capitalization_decision": "Open: approved panel has «АНАЛИТИКА» while candidate has «Аналитика»; latest comment asks which case is intended.",
-      "320_339px_analytics_placement_decision": "Still open in the earlier owner evidence; this comparison does not decide it and no code was changed for it.",
+      "analytics_capitalization_decision": "Open: approved «АНАЛИТИКА» is identified as the header trigger, candidate renders «Аналитика», and the latest owner comment still frames case as an open question.",
+      "320_339px_analytics_placement_decision": "The latest comment distinguishes the static visible kicker from the trigger text that is hidden at <=339px; it reports measurements but does not record owner approval of that behavior.",
       "product_release": "HOLD",
-      "interpretation": "The latest overall comment is a read-only #2605 manifest audit, separate from W57. The W57 comparison remains PARTIAL with «АНАЛИТИКА»/«Аналитика» unresolved. PR #2583 was merged into the Reader lane, not Product main; neither event is owner visual acceptance. Product release remains HOLD."
+      "interpretation": "Latest issue comment #8078251299 explicitly says no merge/publication claim and status remains PARTIAL. The previous #8078102867 comment is a separate #2605 manifest audit. Neither is owner visual acceptance; the W57 case/placement decisions remain open. Product release remains HOLD."
     },
-    "separate_latest_read_only_comment": {
+    "auditrepo_main_r44_followup": {
+      "auditrepo_main_sha": "e92471276351961cb58ef6341bc8b0f8414561fe",
+      "auditrepo_pr": 852,
+      "observed_at_in_r44": "2026-12-25T22:38Z",
+      "intake_paths": [
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/REPORT.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/caps-source-check.txt",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/max2605-path-blob-check.txt"
+      ],
+      "candidate_caps_source_check": {
+        "candidate_sha": "7f42656f4c0c23a29cab162fa9e02d82f6b40d73",
+        "scope": "Three candidate files in the label rendering/style path; sentence-case markup and no uppercase token/text-transform/font-variant in those files.",
+        "limit": "R44 did not rerun the broader git-history search, browser computed style, or visual capture."
+      },
+      "manifest_path_blob_check": {
+        "correct_path": "research/reader-w57-pilot/MANIFEST.json",
+        "blob_sha": "24c08a1981b6add5e95e1d31a1aefa913e53213f",
+        "comment_path_typo": "research/gb-w57-pilot/MANIFEST.json",
+        "typo_result": "404 Not Found"
+      },
+      "stale_asset_hashes": "R44 records the #8078102867/MAX two-asset SHA recomputation as the third independent recomputation; this continuation did not independently download or recompute those Product assets.",
+      "interpretation": "R44 corroborates the exact manifest path/blob and a scoped candidate-source observation. It does not redo visual comparison or supply owner acceptance; no Product files or matrix entries changed."
+    },
+    "superseded_readback_before_2026_12_25T22_45Z": {
+      "product_main": {
+        "ref": "main",
+        "sha": "1a9b1ecc492639e521ecacff04434e5443861110"
+      },
+      "pull_requests_2525": {
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "updated_at": "2026-12-25T22:39:53Z",
+        "head": {
+          "ref": "lane/system-reader-selection-safety-20261210",
+          "sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00"
+        },
+        "base": {
+          "ref": "main",
+          "sha": "1a9b1ecc492639e521ecacff04434e5443861110"
+        },
+        "check_runs_at_exact_head": {
+          "total": 74,
+          "success": 22,
+          "failure": 46,
+          "skipped": 4,
+          "cancelled": 2,
+          "source": "GET commits/8f784c93b5bff4505de124427e7f0034fb3d3e00/check-runs, per_page=100; 74 returned of 74."
+        },
+        "issue_comments": 211,
+        "inline_review_comments": 0,
+        "formal_reviews": 0,
+        "latest_w57_related_comment": {
+          "id": 8077901964,
+          "created_at": "2026-12-25T22:26:04Z",
+          "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8077901964",
+          "classification": "evidence-only comparison marked PARTIAL; not owner acceptance"
+        },
+        "latest_issue_comment": {
+          "id": 8078102867,
+          "created_at": "2026-12-25T22:37:07Z",
+          "updated_at": "2026-12-25T22:37:07Z",
+          "author": "FedorMilovanov",
+          "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078102867",
+          "scope": "Read-only #2605 artifact-manifest digest verification; not W57 owner-visual acceptance."
+        }
+      },
+      "latest_owner_panel_comparison": {
+        "comment_id": 8077901964,
+        "comment_url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8077901964",
+        "evidence_commit": "39395c6bb62a4b0fea31eb915718c860d2a8e6ce",
+        "comparison_document": "audit/evidence/reader-unified-2026-12-25/CANON-COMPARISON.md",
+        "composite": "audit/evidence/reader-unified-2026-12-25/acceptance/canon-vs-candidate.png",
+        "canon_transport_ref": "arena/f4bdf44c-gb-is-my-strength",
+        "canon_sha256": "d905adde6aebc3550b64f8d211178001f060d8cfeff0337a32d6b427b493d999",
+        "panels_used": [
+          "upper-right Gill mobile · WebKit",
+          "lower-right W57 desktop · 1440 px"
+        ],
+        "panels_rejected_and_not_used": [
+          "upper-left Gill mobile · 320 px",
+          "lower-left Gill desktop transition · 1121 px"
+        ],
+        "candidate": {
+          "sha": "7f42656f4c0c23a29cab162fa9e02d82f6b40d73",
+          "capture_engine": "WebKit 27.2",
+          "mobile_viewport_dpr": "390x844, DPR 2",
+          "desktop_viewport_dpr": "1440x900, DPR 1",
+          "check_runs_endpoint_total": 0
+        },
+        "reported_difference": "Approved mobile panel shows «АНАЛИТИКА»; candidate renders «Аналитика». The comment asks the owner which case is the target.",
+        "status": "PARTIAL",
+        "not_claimed": [
+          "pixel equality",
+          "matched capture conditions",
+          "owner sign-off"
+        ],
+        "interpretation": "A real comparison against two identified approved panels exists, but the capitalization question is unresolved and this comment is not acceptance.",
+        "subsequent_wording_clarification_comment": 8078251299,
+        "acceptance_state_after_clarification": "Still PARTIAL: the target capitalization remains a question; no owner sign-off."
+      },
+      "acceptance_and_release_boundary": {
+        "explicit_owner_visual_acceptance_found": false,
+        "owner_reference_image": "The approved-panel composite is now identified and compared via the read-only transport ref recorded in the latest evidence; no owner sign-off is attached.",
+        "analytics_capitalization_decision": "Open: approved panel has «АНАЛИТИКА» while candidate has «Аналитика»; latest comment asks which case is intended.",
+        "320_339px_analytics_placement_decision": "Still open in the earlier owner evidence; this comparison does not decide it and no code was changed for it.",
+        "product_release": "HOLD",
+        "interpretation": "The latest overall comment is a read-only #2605 manifest audit, separate from W57. The W57 comparison remains PARTIAL with «АНАЛИТИКА»/«Аналитика» unresolved. PR #2583 was merged into the Reader lane, not Product main; neither event is owner visual acceptance. Product release remains HOLD."
+      },
+      "separate_latest_read_only_comment": {
+        "comment_id": 8078102867,
+        "comment_url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078102867",
+        "created_at": "2026-12-25T22:37:07Z",
+        "finding": "#2605",
+        "verified_head": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+        "manifest_path": "research/gb-w57-pilot/MANIFEST.json",
+        "manifest_blob": "24c08a1981b6add5e95e1d31a1aefa913e53213f",
+        "reported_stale_digests": [
+          {
+            "asset": "reader_argon_first.css",
+            "manifest_sha256": "63b2a87160c6768a3404686686821b6a229ed58344f0e884f31879682c4b0b81",
+            "reported_actual_sha256": "1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c",
+            "bytes": 155603,
+            "byte_count_matches": true
+          },
+          {
+            "asset": "reader_universal_preview.js",
+            "manifest_sha256": "adf11e854cd16eb3ee38b9ab8a339d0e270f8c54358cc7a6b09d7f75aeb1c4f9",
+            "reported_actual_sha256": "705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df",
+            "bytes": 156584,
+            "byte_count_matches": true
+          }
+        ],
+        "source_boundary": "These digest results are reported by the comment author as a read-only verification; they were not independently recomputed in this AuditRepo continuation.",
+        "author_disposition": "The comment asks the lane owner to apply the bounded digest correction and rerun exact-head build/CI; it says no Product files were changed during the verification.",
+        "excluded_question": "7.5 px label legibility remains owner-sensitive and is not included in that correction.",
+        "scope_interpretation": "Separate from the W57 capitalization comparison and visual-acceptance gate; does not constitute Product source change or owner visual sign-off."
+      },
+      "auditrepo_main_r44_followup": {
+        "auditrepo_main_sha": "e92471276351961cb58ef6341bc8b0f8414561fe",
+        "auditrepo_pr": 852,
+        "observed_at_in_r44": "2026-12-25T22:38Z",
+        "intake_paths": [
+          "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/REPORT.md",
+          "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/caps-source-check.txt",
+          "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/max2605-path-blob-check.txt"
+        ],
+        "candidate_caps_source_check": {
+          "candidate_sha": "7f42656f4c0c23a29cab162fa9e02d82f6b40d73",
+          "scope": "Three candidate files in the label rendering/style path; sentence-case markup and no uppercase token/text-transform/font-variant in those files.",
+          "limit": "R44 did not rerun the broader git-history search, browser computed style, or visual capture."
+        },
+        "manifest_path_blob_check": {
+          "correct_path": "research/reader-w57-pilot/MANIFEST.json",
+          "blob_sha": "24c08a1981b6add5e95e1d31a1aefa913e53213f",
+          "comment_path_typo": "research/gb-w57-pilot/MANIFEST.json",
+          "typo_result": "404 Not Found"
+        },
+        "stale_asset_hashes": "R44 records the #8078102867/MAX two-asset SHA recomputation as the third independent recomputation; this continuation did not independently download or recompute those Product assets.",
+        "interpretation": "R44 corroborates the exact manifest path/blob and a scoped candidate-source observation. It does not redo visual comparison or supply owner acceptance; no Product files or matrix entries changed."
+      }
+    },
+    "previous_separate_read_only_comment_8078102867": {
       "comment_id": 8078102867,
       "comment_url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078102867",
       "created_at": "2026-12-25T22:37:07Z",
@@ -1403,6 +1592,71 @@
       "author_disposition": "The comment asks the lane owner to apply the bounded digest correction and rerun exact-head build/CI; it says no Product files were changed during the verification.",
       "excluded_question": "7.5 px label legibility remains owner-sensitive and is not included in that correction.",
       "scope_interpretation": "Separate from the W57 capitalization comparison and visual-acceptance gate; does not constitute Product source change or owner visual sign-off."
+    },
+    "product_main_advance_since_previous_readback": {
+      "previous_sha": "1a9b1ecc492639e521ecacff04434e5443861110",
+      "current_sha": "0c89d3e2764e07ad3c704a8a37c846dc2fad1b17",
+      "commit_message": "fix(dependabot): remove missing Actions labels",
+      "committer_date": "2026-12-25T22:45:20Z",
+      "changed_files": [
+        {
+          "path": ".github/dependabot.yml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 3
+        }
+      ],
+      "interpretation": "The only Product main commit since the prior readback edits Dependabot configuration; it does not touch Product source or the matrix. This continuation did not change Product files."
+    },
+    "latest_wave45_comment_8078251299": {
+      "comment_id": 8078251299,
+      "comment_url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078251299",
+      "created_at": "2026-12-25T22:45:23Z",
+      "author": "FedorMilovanov",
+      "candidate_sha": "7f42656f4c0c23a29cab162fa9e02d82f6b40d73",
+      "lane_head_sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+      "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "comment_reports": {
+        "capture": "WebKit 27.2, light paper, scroll top; report labels measurements on the candidate, not an owner-approved release capture.",
+        "320px": "Seven visible 44x44 controls; Analytics trigger text hidden; Save absent. Comment says the trigger retains its accessible name and aria-expanded=false while the word is removed from the box tree.",
+        "340_to_363px": "Seven controls; trigger visible; Save absent.",
+        "364px_and_wider": "Eight controls after Save enters the header at 364px.",
+        "element_wording": "Static p.section-label «Биографии служителей» is visible; the «Аналитика» trigger span is the text hidden at <=339px and visible from 340px. The comment says the checklist should identify the element rather than call the visible kicker sr-only.",
+        "canon_case": "Comment clarifies approved «АНАЛИТИКА» is the header trigger, not the eyebrow; the comparison in #8077901964 remains an owner question about target case, not a defect or sign-off.",
+        "hosted_accessibility": "Comment identifies workflow 327464292 run 51699915025 as the only run at exact lane head, attempt 1, conclusion failure, step 6 “Syntax and source boundary”; it says the local 37 node checks and two greps pass but the hosted-only failure is unexplained and logs were not retrievable.",
+        "gates": "Comment states #2525 remains Draft, no merge or publication claim, status PARTIAL."
+      },
+      "independently_read_from_github": {
+        "workflow_run_id": 51699915025,
+        "workflow_id": 327464292,
+        "run_number": 1395,
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+        "created_at": "2026-12-25T01:13:19Z",
+        "updated_at": "2026-12-25T01:21:27Z",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51699915025",
+        "failed_job": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+        "failed_step": "Syntax and source boundary",
+        "attempts_for_this_workflow_on_exact_head": 1,
+        "current_exact_head_check_run_counts": {
+          "total": 74,
+          "success": 22,
+          "failure": 46,
+          "skipped": 4,
+          "cancelled": 2
+        }
+      },
+      "source_boundary": "The detailed breakpoint/case observations and local check claims above are attributed to the Product issue comment; this continuation did not rerun Product browser/source tests or fetch Product assets. The hosted run conclusion/attempt/job step, PR refs, compare, and check counts were read independently from GitHub.",
+      "interpretation": "The comment adds measurement/wording detail but explicitly preserves PARTIAL status. It is not owner visual acceptance. Product PR #2525 remains open/Draft/unmerged and one commit behind current Product main. Product source/matrix were not changed; release remains HOLD."
+    },
+    "separate_latest_read_only_comment": {
+      "comment_id": 8078251299,
+      "comment_url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078251299",
+      "classification": "Wave-45 measured-candidate checklist and W57 label clarification; no merge/publication claim, PARTIAL status.",
+      "not_acceptance": true,
+      "previous_separate_read_only_comment_id": 8078102867
     }
   }
 }

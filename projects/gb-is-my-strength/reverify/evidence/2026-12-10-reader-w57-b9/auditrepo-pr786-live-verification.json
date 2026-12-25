@@ -10,6 +10,10 @@
     "warning": "The API chronology is later than the controlling date and cannot be reconciled. Preserve refs and results as returned; do not restate as reliable as-of chronology.",
     "later_refreshed_api_dates_returned": [
       "2026-12-25"
+    ],
+    "later_refreshed_api_timestamps_returned": [
+      "2026-12-25T22:45:20Z",
+      "2026-12-25T22:45:23Z"
     ]
   },
   "repository": "FedorMilovanov/AuditRepo",
@@ -44,9 +48,9 @@
         "ahead": 21
       }
     },
-    "latest_main_after_sync": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
-    "latest_published_sync_head": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
-    "latest_published_sync_head_tree": "45a28d426a05151453a403ef0663681d6c9967e4"
+    "latest_main_after_sync": "e92471276351961cb58ef6341bc8b0f8414561fe",
+    "latest_published_sync_head": "4eee00fc1658d62cc1e1d5d785c75f1413fb78d1",
+    "latest_published_sync_head_tree": "17be85413a18258fe2228d504a85d35d12845902"
   },
   "pull_request": {
     "number": 786,
@@ -1572,6 +1576,14 @@
         "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r4/README.md",
         "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10/README.md"
       ]
+    },
+    "pr852_r44": {
+      "merge_commit": "e92471276351961cb58ef6341bc8b0f8414561fe",
+      "merged_at": "2026-12-25T22:42:56Z",
+      "title": "wave46 r44: direct canon comparison/case-source check and #2605 path/blob clarification",
+      "files": 7,
+      "summary": "Imported R44 evidence captures #8077901964 PARTIAL comparison, checks the candidate label in three files, and confirms correct manifest path/blob while identifying a typo in #8078102867 path.",
+      "boundary": "No new visual capture or owner acceptance; no Product mutation. The two asset-digest recomputation is attributed to MAX in comment #8078102867 and reported in R44, not independently repeated by this continuation."
     }
   },
   "source_inventory_and_methods": {
@@ -1914,10 +1926,10 @@
     }
   },
   "post_sync_exact_head_readback": {
-    "source": "Fresh GitHub PR, compare, branch-ref, and commit-check API reads after pushing the ordinary merge of latest fetched main.",
-    "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
-    "tree_sha": "45a28d426a05151453a403ef0663681d6c9967e4",
-    "base_sha": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+    "source": "Fresh GitHub PR, compare, branch-ref, and commit-check API reads after publishing ordinary merge of the latest fetched main.",
+    "head_sha": "4eee00fc1658d62cc1e1d5d785c75f1413fb78d1",
+    "tree_sha": "17be85413a18258fe2228d504a85d35d12845902",
+    "base_sha": "e92471276351961cb58ef6341bc8b0f8414561fe",
     "pull_request": {
       "number": 786,
       "state": "open",
@@ -1933,10 +1945,10 @@
     },
     "compare": {
       "status": "ahead",
-      "ahead_by": 29,
+      "ahead_by": 31,
       "behind_by": 0,
-      "total_commits": 29,
-      "merge_base": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+      "total_commits": 31,
+      "merge_base": "e92471276351961cb58ef6341bc8b0f8414561fe",
       "file_count": 92,
       "status_counts": {
         "added": 92
@@ -1945,22 +1957,22 @@
     "hosted_checks": [
       {
         "name": "validate",
-        "run_id": 51858923420,
+        "run_id": 51859292234,
         "status": "completed",
         "conclusion": "success",
-        "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
-        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858923420"
+        "head_sha": "4eee00fc1658d62cc1e1d5d785c75f1413fb78d1",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51859292234"
       },
       {
         "name": "preflight",
-        "run_id": 51858923425,
+        "run_id": 51859292148,
         "status": "completed",
         "conclusion": "success",
-        "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
-        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858923425"
+        "head_sha": "4eee00fc1658d62cc1e1d5d785c75f1413fb78d1",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51859292148"
       }
     ],
-    "interpretation": "Both required workflows passed on exact current-main merge head d3c9ebdf. The PR remains open and unmerged. These runs do not validate the later report/evidence-only follow-up commit, which receives separate exact-SHA checks. AuditRepo checks do not constitute Product visual/release acceptance."
+    "interpretation": "Both required workflows passed on exact latest-main merge head 4eee00fc. PR #786 remains open/unmerged. The later report/evidence update requires its own exact-SHA checks. These AuditRepo checks do not constitute Product visual or release acceptance."
   },
   "post_sync_evidence_refresh_plan": {
     "scope": [
@@ -1970,11 +1982,11 @@
       "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/auditrepo-pr786-live-verification.json",
       "projects/gb-is-my-strength/reverify/evidence/2026-12-10-reader-w57-b9/evidence-manifest.json"
     ],
-    "product_boundary": "Evidence/report only. Product source and matrix remain untouched. Product #2525 stays Draft/HOLD without W57 owner visual acceptance; latest overall #8078102867 is a separate read-only #2605 manifest digest comment.",
-    "check_result_storage_boundary": "Exact checks for current-main merge d3c9ebdf are recorded in post_sync_exact_head_readback. The following evidence-only commit must receive its own exact-SHA hosted workflows; results are read after publication and reported separately.",
+    "product_boundary": "Documentation/evidence only. Product source and matrix remain untouched. Fresh readback after Product comment #8078251299 shows PR #2525 still Draft/HOLD and PARTIAL, with no visual owner acceptance; the comment adds measured-candidate detail, not sign-off. Product main has moved by one Dependabot-config-only commit and the lane is one commit behind; no Product sync or mutation is part of this task.",
+    "check_result_storage_boundary": "Exact checks for latest-main merge 4eee00fc are in post_sync_exact_head_readback. The following report/evidence-only commit must receive its own exact-SHA checks after publication.",
     "local_validation": {
-      "worktree_basis": "After ordinary merge d3c9ebdf and the refreshed Product comment/report/evidence/JSON/manifest edits, before the next evidence-only commit.",
-      "compare_base": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+      "worktree_basis": "After ordinary main merge 4eee00fc, R44 read-only intake review, latest Product API readback including comment #8078251299, and the refreshed report/evidence/JSON/manifest edits; before the evidence-only commit.",
+      "compare_base": "e92471276351961cb58ef6341bc8b0f8414561fe",
       "net_path_set": {
         "added": 92,
         "modified": 0,
@@ -1992,19 +2004,19 @@
         "scaffold_regression": "PASS",
         "ref_retirement_regression": "PASS",
         "matrix_coverage_regression": "PASS",
-        "matrix_coverage": "PASS (56 active IDs, 0 closed, 56 open; 2,149 evidence-only IDs remain non-blocking)",
+        "matrix_coverage": "PASS (56 active IDs, 0 closed, 56 open; 1,343 evidence files; 2,150 evidence-only IDs remain non-blocking)",
         "node_harness_syntax": "PASS (2 CJS harnesses)",
         "git_diff_check": "PASS (working-tree and current-main comparison)"
       },
       "evidence_checks": {
         "json_parse": "PASS (20 bundle JSON files)",
         "manifest_integrity": "PASS (87/87 files: paths, byte counts, SHA-256)",
-        "relative_markdown_links": "PASS (21 links across 7 changed Markdown files)",
+        "relative_markdown_links": "PASS (23 links across 7 changed Markdown files)",
         "jpeg_decode": "PASS (55 frames)"
       },
-      "product_boundary": "No Product source, matrix, branch, PR, or release state was changed. Latest W57 comparison is PARTIAL and explicit owner visual acceptance is absent; Product release remains HOLD."
+      "product_boundary": "No Product source, matrix, branch, PR metadata, or lease was changed. Latest Product #2525 remains open/Draft/HOLD; comment #8078251299 adds measurements but says status remains PARTIAL, with no explicit visual owner acceptance. AuditRepo CI and R44 do not constitute Product acceptance."
     },
-    "readback_storage_boundary": "Exact hosted results for current-main merge d3c9ebdf are stored in post_sync_exact_head_readback. After publishing the latest evidence-only commit, read its exact SHA and workflow results from GitHub and report them separately without another self-mutating commit.",
+    "readback_storage_boundary": "Exact hosted results for latest-main merge 4eee00fc are stored in post_sync_exact_head_readback. The new evidence-only commit will receive an exact-SHA GitHub readback after publication; report those run IDs and PR state separately without another self-mutating commit.",
     "previous_local_validation_ba1c2b2": {
       "worktree_basis": "The 5 report/evidence/JSON/manifest edits were validated on top of ba1c2b22992f33cac4146899b6f77df722ac4a30 before committing; the committed tree contains these exact file bytes. Hosted checks are required on the resulting published commit SHA.",
       "compare_base": "400f7372d9680cdc9898ece60ca00092d3b62881",
@@ -2068,6 +2080,38 @@
         "jpeg_decode": "PASS (55 frames)"
       },
       "product_boundary": "No Product source, Product matrix, Product branch, Product PR, or release state was changed. The latest approved-panel comparison is PARTIAL; owner visual acceptance is absent and Product release remains HOLD."
+    },
+    "previous_local_validation_4eee00fc": {
+      "worktree_basis": "After ordinary merge d3c9ebdf and the refreshed Product comment/report/evidence/JSON/manifest edits, before the next evidence-only commit.",
+      "compare_base": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+      "net_path_set": {
+        "added": 92,
+        "modified": 0,
+        "deleted": 0,
+        "scope": "Evidence/report paths only; no Product source or matrix path changed."
+      },
+      "repository_checks": {
+        "python_core_compile": "PASS (15 CI core modules)",
+        "auditrepo_structure_and_regression": "PASS",
+        "artifact_admission_regression": "PASS (expected negative invalid-object probe; test exit 0)",
+        "artifact_admission_changed_path_gate": "PASS (92 paths)",
+        "workflow_syntax_and_regression": "PASS (6 workflows)",
+        "repository_validator": "PASS (AUDITREPO_CHANGED_PATHS_FILE set)",
+        "validator_regression": "PASS",
+        "scaffold_regression": "PASS",
+        "ref_retirement_regression": "PASS",
+        "matrix_coverage_regression": "PASS",
+        "matrix_coverage": "PASS (56 active IDs, 0 closed, 56 open; 2,149 evidence-only IDs remain non-blocking)",
+        "node_harness_syntax": "PASS (2 CJS harnesses)",
+        "git_diff_check": "PASS (working-tree and current-main comparison)"
+      },
+      "evidence_checks": {
+        "json_parse": "PASS (20 bundle JSON files)",
+        "manifest_integrity": "PASS (87/87 files: paths, byte counts, SHA-256)",
+        "relative_markdown_links": "PASS (21 links across 7 changed Markdown files)",
+        "jpeg_decode": "PASS (55 frames)"
+      },
+      "product_boundary": "No Product source, matrix, branch, PR, or release state was changed. Latest W57 comparison is PARTIAL and explicit owner visual acceptance is absent; Product release remains HOLD."
     }
   },
   "latest_main_sync_after_9f_analysis": {
@@ -2315,5 +2359,264 @@
       }
     ],
     "interpretation": "Both checks passed on the exact cfa231bc evidence commit. A subsequent main advance required another normal sync; these results do not validate the later d3c9ebdf merge or its following evidence update."
+  },
+  "latest_main_sync_after_852_analysis": {
+    "source": "Fresh fetch of origin/main, local path/merge-tree analysis, and read-only inspection of the merged PR #852/R44 intake in the assigned-branch clone.",
+    "branch": "arena/4e10987e-auditrepo",
+    "pre_sync_branch_head": "e63d9a86a520502b668fc221602bd33f05f29d1f",
+    "previous_main_sha": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+    "main_sha": "e92471276351961cb58ef6341bc8b0f8414561fe",
+    "main_pr852": {
+      "number": 852,
+      "title": "wave46: canon comparison matches except label case (CAPS panel vs sentence-case code — owner question); MAX confirms #2605 third time; lane not advanced (r44)",
+      "merged": true,
+      "merged_at": "2026-12-25T22:42:56Z",
+      "merge_commit_sha": "e92471276351961cb58ef6341bc8b0f8414561fe",
+      "changed_files": 7,
+      "additions": 203,
+      "deletions": 0
+    },
+    "merge_base_before_sync": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+    "divergence_before_sync": {
+      "branch_ahead": 30,
+      "main_ahead": 3
+    },
+    "path_analysis_before_sync": {
+      "branch_paths_since_merge_base": 92,
+      "main_side_paths_since_merge_base": 7,
+      "overlap_paths": 0,
+      "main_side_paths": [
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/README.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/REPORT.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/CANON-COMPARISON-a7200f4c-39395c6bb.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/caps-source-check.txt",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/comments-2226-2237.txt",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/max2605-path-blob-check.txt",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md"
+      ]
+    },
+    "pre_merge_tree": {
+      "tree_sha": "17be85413a18258fe2228d504a85d35d12845902",
+      "command": "git merge-tree --write-tree origin/main HEAD",
+      "conflicts_reported": 0
+    },
+    "actual_merge_commit": {
+      "sha": "4eee00fc1658d62cc1e1d5d785c75f1413fb78d1",
+      "tree_sha": "17be85413a18258fe2228d504a85d35d12845902",
+      "parents": [
+        "e63d9a86a520502b668fc221602bd33f05f29d1f",
+        "e92471276351961cb58ef6341bc8b0f8414561fe"
+      ],
+      "method": "Ordinary ort merge, no conflicts, no rebase/reset/force-push.",
+      "computed_tree_matches_actual": true
+    },
+    "post_sync_net_diff_against_main": {
+      "base_sha": "e92471276351961cb58ef6341bc8b0f8414561fe",
+      "ahead": 31,
+      "behind": 0,
+      "main_is_ancestor": true,
+      "commit_count": 31,
+      "paths": 92,
+      "status_counts": {
+        "added": 92,
+        "modified": 0,
+        "deleted": 0
+      },
+      "git_diff_check": "PASS"
+    }
+  },
+  "latest_main_followup_r44": {
+    "source": "Read-only inspection of PR #852 materials after they landed on AuditRepo main; not Product source or matrix changes.",
+    "auditrepo_main_sha": "e92471276351961cb58ef6341bc8b0f8414561fe",
+    "auditrepo_pr": 852,
+    "product_anchor_reported_by_r44": {
+      "product_main": "1a9b1ecc492639e521ecacff04434e5443861110",
+      "lane_head": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+      "candidate": "7f42656f4c0c23a29cab162fa9e02d82f6b40d73",
+      "integrator": "3f14f97c5a2174b1b21c6ab8f7cdfdcfd6a5beff",
+      "panel_evidence": "39395c6bb62a4b0fea31eb915718c860d2a8e6ce",
+      "lease_generation": 6
+    },
+    "documents": [
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/README.md",
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/REPORT.md",
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/CANON-COMPARISON-a7200f4c-39395c6bb.md",
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/caps-source-check.txt",
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/comments-2226-2237.txt",
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-25-r44/evidence/max2605-path-blob-check.txt"
+    ],
+    "visual_comparison_boundary": "R44 packages the existing 39395c6bb comparison as PARTIAL; it did not rerun the visual capture, matched-condition comparison, pixel diff, or owner acceptance.",
+    "candidate_caps_source_check": {
+      "scope": "Three candidate files that render/style the label at exact 7f42656f; sentence-case markup; no uppercase occurrence or text-transform/font-variant in those scoped files.",
+      "broader_git_history_and_browser_computed_style": "Attributed to the 39395c6bb comparison author; R44 did not rerun those checks."
+    },
+    "max2605_path_blob_check": {
+      "comment_id": 8078102867,
+      "commented_path": "research/gb-w57-pilot/MANIFEST.json",
+      "commented_path_result": "404 Not Found",
+      "correct_path": "research/reader-w57-pilot/MANIFEST.json",
+      "correct_manifest_blob": "24c08a1981b6add5e95e1d31a1aefa913e53213f",
+      "comment_blob_matches_correct_path": true,
+      "asset_digest_recomputation": "R44 records the MAX comment as a third independent recomputation of the two stale asset digests; this continuation did not independently fetch/recompute those Product asset bytes."
+    },
+    "interpretation": "R44 clarifies the #807810 manifest-path typo and adds a narrow candidate-source check. It corroborates evidence provenance but neither decides the W57 case target nor grants owner visual acceptance; no Product files were changed."
+  },
+  "previous_post_sync_exact_head_readback_4eee00fc": {
+    "source": "Fresh GitHub PR, compare, branch-ref, and commit-check API reads after pushing the ordinary merge of latest fetched main.",
+    "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+    "tree_sha": "45a28d426a05151453a403ef0663681d6c9967e4",
+    "base_sha": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+    "pull_request": {
+      "number": 786,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "issue_comments": 0,
+      "inline_review_comments": 0,
+      "formal_reviews": 0,
+      "assignees": 0,
+      "requested_reviewers": 0
+    },
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 29,
+      "behind_by": 0,
+      "total_commits": 29,
+      "merge_base": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+      "file_count": 92,
+      "status_counts": {
+        "added": 92
+      }
+    },
+    "hosted_checks": [
+      {
+        "name": "validate",
+        "run_id": 51858923420,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858923420"
+      },
+      {
+        "name": "preflight",
+        "run_id": 51858923425,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d3c9ebdf1235c4b9f1ba831c2b14bbf8fe05bf4a",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51858923425"
+      }
+    ],
+    "interpretation": "Both required workflows passed on exact current-main merge head d3c9ebdf. The PR remains open and unmerged. These runs do not validate the later report/evidence-only follow-up commit, which receives separate exact-SHA checks. AuditRepo checks do not constitute Product visual/release acceptance."
+  },
+  "previous_evidence_commit_readback_e63d9a86": {
+    "source": "Exact-head API/check read after publishing evidence commit e63d9a86, before the next main advancement was synced.",
+    "head_sha": "e63d9a86a520502b668fc221602bd33f05f29d1f",
+    "base_sha": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+    "pull_request_at_readback": {
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": null,
+      "mergeable_state": "unknown"
+    },
+    "compare_at_readback": {
+      "ahead_by": 30,
+      "behind_by": 3,
+      "merge_base": "26b2e0ce6d42bdd889249afbe66a5ab9680baf52",
+      "file_count": 92,
+      "status_counts": {
+        "added": 92
+      }
+    },
+    "hosted_checks": [
+      {
+        "name": "validate",
+        "run_id": 51859164370,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e63d9a86a520502b668fc221602bd33f05f29d1f",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51859164370"
+      },
+      {
+        "name": "preflight",
+        "run_id": 51859164378,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e63d9a86a520502b668fc221602bd33f05f29d1f",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/51859164378"
+      }
+    ],
+    "interpretation": "Both workflows passed on exact SHA e63d9a86. The subsequent main advance made this head behind; do not treat these results as validating the later merge or evidence update."
+  },
+  "latest_product_followup_after_comment_8078251299": {
+    "source": "Read-only GitHub API refresh after Product PR #2525 comment #8078251299; no Product mutation.",
+    "product_main_sha": "0c89d3e2764e07ad3c704a8a37c846dc2fad1b17",
+    "product_main_commit": {
+      "message": "fix(dependabot): remove missing Actions labels",
+      "committer_date": "2026-12-25T22:45:20Z",
+      "changed_paths": [
+        ".github/dependabot.yml"
+      ],
+      "additions": 0,
+      "deletions": 3
+    },
+    "product_pr2525": {
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+      "base_sha": "1a9b1ecc492639e521ecacff04434e5443861110",
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "updated_at": "2026-12-25T22:45:23Z",
+      "compare_to_current_product_main": {
+        "main_sha": "0c89d3e2764e07ad3c704a8a37c846dc2fad1b17",
+        "ahead_by": 73,
+        "behind_by": 1,
+        "total_commits": 73,
+        "merge_base": "1a9b1ecc492639e521ecacff04434e5443861110",
+        "files_count": 66
+      },
+      "issue_comments": 212,
+      "inline_review_comments": 0,
+      "formal_reviews": 0,
+      "writer_lease": {
+        "generation": 6,
+        "status": "active",
+        "acquisitionSha": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+        "retirement": null
+      }
+    },
+    "latest_issue_comment": {
+      "id": 8078251299,
+      "created_at": "2026-12-25T22:45:23Z",
+      "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8078251299",
+      "classification": "Wave-45 measured checklist, W57 label-case clarification; status explicitly PARTIAL, no merge/publication claim; not visual acceptance."
+    },
+    "exact_lane_head_checks": {
+      "head_sha": "8f784c93b5bff4505de124427e7f0034fb3d3e00",
+      "counts": {
+        "total": 74,
+        "success": 22,
+        "failure": 46,
+        "skipped": 4,
+        "cancelled": 2
+      },
+      "hosted_accessibility_run": {
+        "run_id": 51699915025,
+        "workflow_id": 327464292,
+        "run_attempt": 1,
+        "conclusion": "failure",
+        "job": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+        "failed_step": "Syntax and source boundary",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51699915025",
+        "exact_head_run_count_for_workflow": 1
+      },
+      "boundary": "The comment reports local 37 node checks and two greps passing; this continuation did not rerun Product tests. The hosted failure is directly confirmed and is not an AuditRepo check."
+    },
+    "interpretation": "The comment supplies additional measured candidate/label wording context but preserves PARTIAL and no publication. Product PR remains Draft/HOLD, exact lane head unchanged and one commit behind Product main. No Product source/matrix change was made; AuditRepo CI and R44 do not confer Product acceptance.",
+    "api_chronology_warning": "Returned timestamps 2026-12-25 are later than controlling task date 2026-12-10; chronology remains unreconciled."
   }
 }
