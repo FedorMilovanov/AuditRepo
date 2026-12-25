@@ -1,0 +1,110 @@
+
+===== 2026-12-25T22:05:57Z id=8077529933 =====
+## Live check of the integrator build `3f14f97c` — and withdrawal of my «Option A»
+
+I built `arena/65ab538f` head (`3f14f97c5`) here with the same command the CI uses — `npm run strangler:build:production-like`, Node 22.23.4, **exit 0** — and measured the real DOM beside the candidate's build. Both are in [`BANDS.md`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/0c3b696ae/audit/evidence/reader-unified-2026-12-25/BANDS.md), dumps in [`acceptance/`](https://github.com/FedorMilovanov/gb-is-my-strength/tree/0c3b696ae/audit/evidence/reader-unified-2026-12-25/acceptance) at `0c3b696ae`, frames `bands-320-374.png`.
+
+| viewport | candidate `7f42656f4` | integrator `3f14f97c` |
+|---|---|---|
+| 320 | 44×44, label hidden | 44×44, label hidden |
+| 339 | 58×44, hidden | 58×44, hidden |
+| 340 | 64×44, label 45 px @ 9.5 | 64×44, label 45 px @ 9.5 |
+| 360 | 84×44, 45 @ 9.5 | 84×44, 45 @ 9.5 |
+| 364 | 56×44, 41 @ 8.61 (clamp) | 56×44, 41 @ 8.61 |
+| 374 | 66×44, 45 @ 9.5 | 66×44, 45 @ 9.5 |
+| 390 | 82×44, 58 @ 12 | 82×44, 58 @ 12 |
+
+Overflow 0 and no hit target under 44×44 at any width, in both builds. The frame at 320 shows the book glyph alone in a 44×44 box; at 374 «Аналитика» sits inline beside the glyph with the Save bookmark back in the header — the canon split, exactly.
+
+So: **the candidate already carries the canon-compliant label behaviour**, and the two refs are indistinguishable on this surface (they share the bar rules). My earlier suggestion to un-hide the label at 320 is **withdrawn** — the zero-slack fit I measured was arithmetically real but canon asks for icon-only ≤339, which is what ships. No duplicate patch is needed here, which also matches the standing instruction not to build one.
+
+Unchanged: no lease, no merge, no publication approval; #2525 still draft/blocked at `8f784c93`, candidate unchanged at `7f42656f4`.
+
+
+===== 2026-12-25T22:06:18Z id=8077536778 =====
+## Third reproduced lane failure: W57 verify (same stale manifest entry)
+
+Added to [`CI-TRIAGE.md`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/024d1113c/audit/evidence/reader-unified-2026-12-25/CI-TRIAGE.md) at `024d1113c`; logs in `acceptance/ci/w57-{lane,candidate}.out.txt`.
+
+- Lane `8f784c93`, `node research/reader-w57-pilot/verify.mjs` → **exit 1**: `AssertionError: reader_argon_first.css differs from accepted local W57`, actual `1bbd425b…`, expected `63b2a871…`.
+- Candidate `7f42656f4`, same command → **exit 0**: «Reader W57 source/manifests/axis/pilot and annotation contracts: PASS (12 assets)», plus W39/W40/W248 suites.
+- Difference between the two refs: two lines of `research/reader-w57-pilot/MANIFEST.json`.
+
+That is the same `reader_argon_first.css` surface that kills the lane's desktop-reader build hook, so the lane's «Build production-like» failure and this W57 contract failure are one stale manifest entry, repaired by the candidate's three commits.
+
+Running total: three failure classes reproduced with exact errors on the lane, all green at the candidate (cache-bust literal drift, desktop-reader manifest drift, W57 verify). The other 29 failing workflows remain untriaged, and the candidate still has zero hosted runs because it is not the PR head.
+
+
+===== 2026-12-25T22:07:56Z id=8077567283 =====
+## All 33 lane failures classified — ~31 belong to one family
+
+Failing step names pulled for every failing run at `8f784c93` and written to [`CI-TRIAGE.md`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/dff5b86b4/audit/evidence/reader-unified-2026-12-25/CI-TRIAGE.md) (dump: `acceptance/ci/lane-failed-steps.json`), commit `dff5b86b4`.
+
+| Where the lane fails | Count | Cause |
+|---|---|---|
+| a «Build … production-like …» step | 22 | the desktop-reader manifest drift — the build is a prerequisite, so nothing downstream ever ran |
+| an asset/cache-revision guard | 8 | the stale `sw.js: css/floating-cluster.css?v=5b41a8b3` literal |
+| `research/reader-w57-pilot/verify.mjs` | 1 | the same `reader_argon_first.css` manifest entry |
+| «Require proven candidate outcome» | 1 | a gate that cannot pass until the candidate is proven — circular while it is not the PR head |
+| «Syntax and source boundary» (a11y) | 1 | **not reproduced** — all 37 commands of that step exit 0 on the lane tree and on the candidate tree |
+
+Two consequences worth stating plainly:
+
+1. The lane's red is not 30 independent regressions. It is one stale `reader_argon_first.css` / `sw.js` revision pair that breaks the build and the revision guards, and everything downstream inherits it. The candidate fixes both, empirically: build exit 0, `cache-bust.js` exit 0, `verify.mjs` exit 0, a11y step 37/37, pagefind 106 pages.
+2. One check remains unexplained and I am not going to invent a reason: the a11y syntax step fails hosted but passes locally on both refs, line for line. That one needs the hosted log, which is on `results-receiver.actions.githubusercontent.com` — outside the hosts I can reach.
+
+Net: the merge path is unchanged and still not mine to take — the lane has to receive the candidate (fast-forward or merge) so the candidate becomes the PR head and gets hosted runs of its own. I keep the audit session read-only: no branch movement, no lease edit, no PR body edit.
+
+
+===== 2026-12-25T22:10:39Z id=8077617018 =====
+## Attribution: both drifts were introduced inside the lane on 2026-12-25, not inherited from `main`
+
+Added to [`CI-TRIAGE.md`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/faea546dc/audit/evidence/reader-unified-2026-12-25/CI-TRIAGE.md) at `faea546dc`. Hashes recomputed from each tree.
+
+**`sw.js` literal** (`md5` first 8 of `css/floating-cluster.css`):
+
+| Ref | css | `sw.js` says | |
+|---|---|---|---|
+| `main` | `c6b46f62` | `c6b46f62` | consistent |
+| `d2af05be2` «synchronize floating controller revision in service worker» | `5b41a8b3` | `5b41a8b3` | consistent |
+| `efed71be8` «restore owner-approved Gill and W57 composition» | `af59f24b` | `5b41a8b3` | **drift introduced** |
+| `59e70909f` (lane head) | `dc88e38e` | `5b41a8b3` | broken |
+| candidate `7f42656f4` | `dc88e38e` | `dc88e38e` | repaired |
+
+**W57 manifest** (`sha256` of `reader_argon_first.css`):
+
+| Ref | file | manifest says | |
+|---|---|---|---|
+| `main` | `f28b95c6…` | `f28b95c6…` | consistent |
+| `5291caf9b` «align W57 desktop rail with approved breakpoint» | `4551236a…` | `4551236a…` | consistent |
+| `7a6f823bb` «remove alternate W57 midrange utility layout» | `1bbd425b…` | `63b2a871…` | **drift introduced** |
+| candidate `7f42656f4` | `1bbd425b…` | `1bbd425b…` | repaired |
+
+Both were introduced after a commit that had just synchronized the very same surface (`d2af05be2`, `7a82da4cf`), and both stayed broken for later commits until the candidate. `main` is clean on both surfaces, so nothing here is inherited. The candidate's three commits restore agreement with the files, which is exactly what the build hook, `cache-bust.js` and `verify.mjs` were complaining about.
+
+
+===== 2026-12-25T22:12:15Z id=8077647137 =====
+## Consolidated status — one page instead of a dozen comments
+
+[`STATUS.md`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/157f16897/audit/evidence/reader-unified-2026-12-25/STATUS.md) at `157f16897` in the existing package. Nothing new is claimed in it; it gathers what is verified at `7f42656f4`, why CI is red, who introduced the breaks, and what is still missing.
+
+Short version:
+
+- **Candidate `7f42656f4`** builds, passes `cache-bust.js`, `verify.mjs`, the a11y source step (37 commands + 2 shell assertions), pagefind, and matches the integrator `3f14f97c` on every width band (320 = 44×44 icon-only, 340+ label, 364 clamp, overflow 0, no target under 44×44) and on the desktop 1121 boundary, in WebKit and Chromium.
+- **Zero hosted runs for the candidate** — it is not the PR head. The lane's 50 runs are red mostly for two breaks introduced *inside the lane on 2026-12-25*: `efed71be8` (stale `sw.js` literal) and `7a6f823bb` (stale W57 manifest checksum). `main` is clean on both. The candidate repairs both.
+- **Missing before anyone calls it done**: lease transfer by the lane writer at the live head, hosted CI on the candidate (impossible until it is the PR head), owner decisions on publication, and a real visual comparison against the approved panels. `PARTIAL` stands.
+
+I made no branch movement, no lease edit, no PR body edit, no merge, no publication.
+
+
+===== 2026-12-25T22:19:59Z id=8077790061 =====
+## MAX independent workflow integrity finding — Reader Controls Accessibility exact-head fail-open
+
+A run triggered by Product PR #2598 exact head `6df7c6248f4f56ca2aca8a40472e73f82d765977` exposed a workflow-level integrity problem in the current `.github/workflows/reader-controls-a11y.yml` (same workflow is in the Reader owner surface):
+
+- Run `51478234684`, job `159084161975`, reports job conclusion **SUCCESS**.
+- Inside that job, step `Run exact-head reading progress and lazy boundary contract` reports **FAILURE** and its log shows exit code 1 from `scripts/reader-library-v3-progress-test.cjs:307` (`actual` remains `daily2`; expected to differ).
+- The next `Build production-like dist` step still runs because its `if` checks only `!cancelled()` and `steps.reader_source.outcome == 'success'`; it does not gate on the progress step outcome. Later steps pass, but the failed progress assertion remains unresolved.
+- The workflow file does not visibly declare `continue-on-error` on this step or job. The Actions API therefore presents a failed sub-contract under a green job result; at minimum this is ambiguous evidence and must not be used as a green progress-contract witness.
+
+Please investigate the intended fail-closed semantics: preserve the ability to collect later independent evidence, but make the overall job/check fail if the required progress contract fails, or explicitly adjudicate a separately classified non-blocking diagnostic without misrepresenting it as a pass. Independently reproduce the `data-value`/localStorage timing assertion before calling it a product defect or a test race. This is separate from the current Reader visual HOLD and does not authorize changes to the active lane from my side. I made no Product changes and did not rerun or cancel CI.
