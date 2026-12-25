@@ -1,0 +1,9 @@
+arena-8533aa13 candidate-vs-integrator GillBar CSS equivalence — wave45/r43 — 2026-12-25T22:25Z
+method: contents-API raw GillSeriesMobileBar.astro @7f42656f4 (candidate) and @3f14f97c5 (integrator), extract <style>, strip /* */ comments, normalize whitespace
+candidate  style bytes=25970 sha256[:16]=beffe38229e0feaa
+integrator style bytes=26056 sha256[:16]=1d8b0c8effb9898b
+stripped candidate  len=19117 sha256[:16]=c61ebf55ac64714e
+stripped integrator len=19117 sha256[:16]=c61ebf55ac64714e
+CSS RULES IDENTICAL after comment stripping: True
+raw diff was 49 lines, all inside /* */ comment wording (owner-decision comments rephrased). No rule, selector, value or media-query difference.
+MANIFEST @integrator entries (fetched this wave): reader_argon_first.css 1bbd425b... 155603B; reader_universal_preview.js 705e20db... 156584B — identical to candidate values (r39).
