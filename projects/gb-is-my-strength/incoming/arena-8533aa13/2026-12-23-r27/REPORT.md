@@ -155,3 +155,6 @@ modified. Engines and versions are recorded inside each result JSON.
 | WebKit passed the L0/L1/L2 and app-Back spatial contract | Confirmed (their contract, WebKit, both heads) |
 | Negative witness «selector absent from HEAD, mutation no-op, guard never fires» | Not confirmed: selector present (DetailPanel.tsx:304, GenealogyTree.css:308); Chromium witness rejects mutation; WebKit failure is caused by the §6 race |
 | (new, not claimed) | `ce89328e` WebKit race: Split View reopen lost after themeToggle→dark (4/4 vs 2/2 PASS on `efd98e64d`; healed by 200ms wait; Chromium unaffected); their CI red on `ce89328e5` (source-authority publication, exit code 2) |
+
+
+> **Примечание (волна 36, r34):** `.log`-evidence этого пакета не были закоммичены в git из-за `.gitignore:*.log` с base-коммита. Точные дословные фрагменты приведены в `2026-12-24-r30/evidence/LOGBACKFILL.md` (MAIN). Ссылки на `.log` в тексте — исторические указатели на те фрагменты.

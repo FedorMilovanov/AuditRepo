@@ -1,0 +1,1683 @@
+{
+ "url": "http://127.0.0.1:8123/articles/dzhon-gill-chast-2-uchenyi/",
+ "commit": "f35a3c98 (PR #2583 head)",
+ "date": "2026-12-25T01:22:02.475Z",
+ "mobile": [
+  {
+   "engine": "chromium",
+   "width": 320,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 44,
+     "h": 44,
+     "top": 7,
+     "left": 94
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 13,
+    "mainWidth": 294,
+    "viewportCenter": 160,
+    "mainCenter": 160
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-320.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 360,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 74,
+     "h": 44,
+     "top": 7,
+     "left": 98
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 14,
+    "mainWidth": 331,
+    "viewportCenter": 180,
+    "mainCenter": 180
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-360.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 375,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 67,
+     "h": 44,
+     "top": 7,
+     "left": 88
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 15,
+    "mainWidth": 345,
+    "viewportCenter": 188,
+    "mainCenter": 188
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-375.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 390,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 82,
+     "h": 44,
+     "top": 7,
+     "left": 88
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 16,
+    "mainWidth": 359,
+    "viewportCenter": 195,
+    "mainCenter": 195
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-390.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 414,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 83,
+     "h": 44,
+     "top": 7,
+     "left": 96
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 17,
+    "mainWidth": 381,
+    "viewportCenter": 207,
+    "mainCenter": 207
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-414.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 430,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 98,
+     "h": 44,
+     "top": 7,
+     "left": 96
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 17,
+    "mainWidth": 396,
+    "viewportCenter": 215,
+    "mainCenter": 215
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-430.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 320,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 44,
+     "h": 44,
+     "top": 7,
+     "left": 94
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 13,
+    "mainWidth": 294,
+    "viewportCenter": 160,
+    "mainCenter": 160
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-320.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 360,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 74,
+     "h": 44,
+     "top": 7,
+     "left": 98
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 14,
+    "mainWidth": 331,
+    "viewportCenter": 180,
+    "mainCenter": 180
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-360.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 375,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 67,
+     "h": 44,
+     "top": 7,
+     "left": 88
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 15,
+    "mainWidth": 345,
+    "viewportCenter": 188,
+    "mainCenter": 188
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-375.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 390,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 82,
+     "h": 44,
+     "top": 7,
+     "left": 88
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 16,
+    "mainWidth": 359,
+    "viewportCenter": 195,
+    "mainCenter": 195
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-390.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 414,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 83,
+     "h": 44,
+     "top": 7,
+     "left": 96
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 17,
+    "mainWidth": 381,
+    "viewportCenter": 207,
+    "mainCenter": 207
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-414.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 430,
+   "analytics": {
+    "openerVisible": true,
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 98,
+     "h": 44,
+     "top": 7,
+     "left": 96
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": true
+   },
+   "integratedRail": {
+    "visible": false,
+    "width": null,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": null
+   },
+   "topBarVisible": true,
+   "bottomBarVisible": true,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 1,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 17,
+    "mainWidth": 396,
+    "viewportCenter": 215,
+    "mainCenter": 215
+   },
+   "leftPanels": [],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-430.png"
+  }
+ ],
+ "desktop": [
+  {
+   "engine": "chromium",
+   "width": 1121,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 489,
+    "viewportCenter": 561,
+    "mainCenter": 561
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1121.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1199,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 567,
+    "viewportCenter": 600,
+    "mainCenter": 600
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1199.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1200,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 568,
+    "viewportCenter": 600,
+    "mainCenter": 600
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1200.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1280,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 648,
+    "viewportCenter": 640,
+    "mainCenter": 640
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1280.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1359,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 299,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 323,
+    "mainWidth": 713,
+    "viewportCenter": 680,
+    "mainCenter": 679
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 299
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1359.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1360,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 299,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 323,
+    "mainWidth": 714,
+    "viewportCenter": 680,
+    "mainCenter": 680
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 299
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1360.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1440,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 317,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 341,
+    "mainWidth": 758,
+    "viewportCenter": 720,
+    "mainCenter": 720
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 317
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1440.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1600,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 328,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 376,
+    "mainWidth": 848,
+    "viewportCenter": 800,
+    "mainCenter": 800
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 328
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1600.png"
+  },
+  {
+   "engine": "chromium",
+   "width": 1920,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 328,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 414,
+    "mainWidth": 1092,
+    "viewportCenter": 960,
+    "mainCenter": 960
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 328
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/chromium-1920.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1121,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 489,
+    "viewportCenter": 561,
+    "mainCenter": 561
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1121.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1199,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 567,
+    "viewportCenter": 600,
+    "mainCenter": 600
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1199.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1200,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 568,
+    "viewportCenter": 600,
+    "mainCenter": 600
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1200.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1280,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 292,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 316,
+    "mainWidth": 648,
+    "viewportCenter": 640,
+    "mainCenter": 640
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 292
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1280.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1359,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 299,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 323,
+    "mainWidth": 713,
+    "viewportCenter": 680,
+    "mainCenter": 679
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 299
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1359.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1360,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 299,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 323,
+    "mainWidth": 714,
+    "viewportCenter": 680,
+    "mainCenter": 680
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 299
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1360.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1440,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 317,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 341,
+    "mainWidth": 758,
+    "viewportCenter": 720,
+    "mainCenter": 720
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 317
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1440.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1600,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 328,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 376,
+    "mainWidth": 848,
+    "viewportCenter": 800,
+    "mainCenter": 800
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 328
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1600.png"
+  },
+  {
+   "engine": "webkit",
+   "width": 1920,
+   "analytics": {
+    "openerVisible": false,
+    "labelVisible": false,
+    "labelText": "Аналитика",
+    "accessibleName": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "hitbox": {
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "left": 0
+    }
+   },
+   "carousel": {
+    "shelfVisible": true,
+    "shelfText": "Серия о Джоне Гилле",
+    "controlsVisible": false
+   },
+   "integratedRail": {
+    "visible": true,
+    "width": 328,
+    "darkBg": true
+   },
+   "outlinePanel": {
+    "visible": false,
+    "width": null,
+    "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 30 §СЕЙЧАС ЧИТАЕТЕI. Богословские труды и итог всей жизниП"
+   },
+   "topBarVisible": false,
+   "bottomBarVisible": false,
+   "play": null,
+   "speeds": {
+    "count": 1,
+    "visible": 0,
+    "labels": [
+     "1×"
+    ]
+   },
+   "overflow": false,
+   "center": {
+    "mainLeft": 414,
+    "mainWidth": 1092,
+    "viewportCenter": 960,
+    "mainCenter": 960
+   },
+   "leftPanels": [
+    {
+     "id": null,
+     "cls": "gbs-rail",
+     "text": "var e=[{label:`Библейский тренажёр`,selector:`.gbs2-rfoot > a.gbs2-ctl[href=\"/ap",
+     "left": 0,
+     "w": 328
+    }
+   ],
+   "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+   "shot": "/tmp/gb-reader-audit/out/webkit-1920.png"
+  }
+ ]
+}

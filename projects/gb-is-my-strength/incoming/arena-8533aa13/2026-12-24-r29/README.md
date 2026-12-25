@@ -12,3 +12,6 @@
 - `evidence/` — 9 файлов: логи их контракта на обеих головах (320×760 оба движка, дефолтные вьюпорты, 200ms-тест), их semantic-контракт EXIT=0, CE-H JSON, theme-cycle JSON, splitview JSON.
 
 **Evidence:** `REPORT.md` §1–6; `evidence/their-contract-*-{5528609,056f3d5}.log`, `evidence/their-contract-webkit-320x760-5528609-200ms.log`, `evidence/their-semantic-projection-contract-5528609.log`, `evidence/ce-history-result-5528609.json`, `evidence/ce-noah-theme-cycle-5528609.json`.
+
+
+> **Примечание (волна 36, r34):** `.log`-evidence этого пакета не были закоммичены в git из-за `.gitignore:*.log` с base-коммита. Точные дословные фрагменты приведены в `2026-12-24-r30/evidence/LOGBACKFILL.md` (MAIN). Ссылки на `.log` в тексте — исторические указатели на те фрагменты.

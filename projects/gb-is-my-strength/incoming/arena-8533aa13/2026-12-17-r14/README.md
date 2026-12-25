@@ -11,3 +11,6 @@ Scope: GENEALOGY interaction (`ts/src/barrier.ts` + замер в лаборат
 - AuditRepo origin = `github.com/FedorMilovanov/AuditRepo`; PR `#739`.
 - Evidence проверяемо: тесты **60/60** (`cd ts && npm install && npm test`);
   `checks.barrier` в `evidence/measurements-desktop.json` (все метрики 0).
+
+
+> **Примечание (волна 36, r34):** ссылка `evidence/measurements-desktop.json` в этом пакете битая (файл не коммитился в этой волне; аналогичные замеры есть в `2026-12-10-r5/evidence/measurements-desktop.json`).

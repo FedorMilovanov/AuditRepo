@@ -1,0 +1,14 @@
+arena-8533aa13 independent hash verification — 2026-12-25T21:12Z wave41/r39
+method: gh api contents (raw) at exact refs -> sha256sum / python hashlib
+
+7f42656f4 research/reader-w57-pilot/assets/reader_argon_first.css sha256=1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c
+7f42656f4 research/reader-w57-pilot/assets/reader_universal_preview.js sha256=705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df
+MANIFEST.json entries @7f42656:
+  reader_argon_first.css 1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c 155603
+  reader_universal_preview.js 705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df 156584
+
+cache-bust: scripts/cache-bust.js:58 crypto md5(content).slice(0,8)
+7f42656f4 css/floating-cluster.css sha256=e536b5ef821764662e38cc57c166cc81825c78a1fb1a9efc19bc329715beb4bf
+  bytes=244578 md5[:8]=dc88e38e  (repair literal dc88e38e; stale at lane head 5b41a8b3)
+8f784c93b css/floating-cluster.css sha256=e536b5ef821764662e38cc57c166cc81825c78a1fb1a9efc19bc329715beb4bf
+  bytes=244578 md5[:8]=dc88e38e  (repair literal dc88e38e; stale at lane head 5b41a8b3)
