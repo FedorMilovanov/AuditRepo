@@ -1,0 +1,118 @@
+{
+ "browserVersion": "153.0.8010.0",
+ "count": 16,
+ "rows": [
+  {
+   "id": "afanasy-fet",
+   "status": 200,
+   "libLen": 4535,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "aleksey-konstantinovich-tolstoy",
+   "status": 200,
+   "libLen": 1805,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "alexander-blok",
+   "status": 200,
+   "libLen": 4546,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "alexander-pushkin",
+   "status": 200,
+   "libLen": 4950,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "anna-akhmatova",
+   "status": 200,
+   "libLen": 4630,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "boris-pasternak",
+   "status": 200,
+   "libLen": 3840,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "fyodor-tyutchev",
+   "status": 200,
+   "libLen": 4595,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "konstantin-simonov",
+   "status": 200,
+   "libLen": 2646,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "marina-tsvetaeva",
+   "status": 200,
+   "libLen": 2127,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "mikhail-lermontov",
+   "status": 200,
+   "libLen": 4620,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "nikolay-gumilev",
+   "status": 200,
+   "libLen": 4665,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "nikolay-nekrasov",
+   "status": 200,
+   "libLen": 2114,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "osip-mandelstam",
+   "status": 200,
+   "libLen": 1855,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "sergei-yesenin",
+   "status": 200,
+   "libLen": 4595,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "valery-bryusov",
+   "status": 200,
+   "libLen": 1729,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  },
+  {
+   "id": "vladimir-mayakovsky",
+   "status": 200,
+   "libLen": 5062,
+   "libFirstInBody": true,
+   "fallbackWarning": false
+  }
+ ]
+}
