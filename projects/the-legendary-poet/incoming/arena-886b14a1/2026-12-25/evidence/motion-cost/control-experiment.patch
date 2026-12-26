@@ -1,0 +1,9 @@
+--- /tmp/tlp/src/components/poet-detail/InteractivePoemText.tsx	2026-12-26 21:01:08.927712640 +0000
++++ /tmp/tlp-control/src/components/poet-detail/InteractivePoemText.tsx	2026-12-26 21:02:25.260098180 +0000
+@@ -1,5 +1,5 @@
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+-import { motion } from 'framer-motion';
++const motion = { span: ({ animate, transition, initial, exit, whileHover, whileTap, layout, ...rest }: any) => <span {...rest} /> };
+ 
+ // Reuse fixed motion targets instead of rebuilding identical objects per word.
+ const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];

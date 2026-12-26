@@ -1,0 +1,14 @@
+{
+ "baseline": {
+  "bodyChars": 38324,
+  "poemSample": true,
+  "willChangeTransform": 1004,
+  "domNodes": 5104
+ },
+ "control": {
+  "bodyChars": 38324,
+  "poemSample": true,
+  "willChangeTransform": 1004,
+  "domNodes": 5104
+ }
+}
