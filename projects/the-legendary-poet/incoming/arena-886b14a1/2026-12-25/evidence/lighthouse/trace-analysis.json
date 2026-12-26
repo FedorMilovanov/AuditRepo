@@ -1,0 +1,40 @@
+[
+ {
+  "name": "home",
+  "longTasks": 2,
+  "approxTBTms": 85,
+  "longestTaskMs": 123,
+  "topEventTypesMs": [
+   "FunctionCall=381ms",
+   "Paint=203ms",
+   "UpdateLayoutTree=116ms",
+   "Commit=79ms",
+   "FireAnimationFrame=63ms",
+   "MinorGC=50ms",
+   "V8.GC_SCAVENGER=48ms",
+   "V8.GC_SCAVENGER_SCAVENGE=48ms",
+   "Layout=46ms",
+   "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY=30ms"
+  ],
+  "topSelfTimeMs": []
+ },
+ {
+  "name": "poet",
+  "longTasks": 8,
+  "approxTBTms": 557,
+  "longestTaskMs": 172,
+  "topEventTypesMs": [
+   "FunctionCall=1061ms",
+   "FireAnimationFrame=294ms",
+   "UpdateLayoutTree=224ms",
+   "MinorGC=101ms",
+   "V8.StackGuard=100ms",
+   "V8.HandleInterrupts=96ms",
+   "V8.GC_SCAVENGER=96ms",
+   "Layout=96ms",
+   "V8.GC_SCAVENGER_SCAVENGE=96ms",
+   "Paint=92ms"
+  ],
+  "topSelfTimeMs": []
+ }
+]
