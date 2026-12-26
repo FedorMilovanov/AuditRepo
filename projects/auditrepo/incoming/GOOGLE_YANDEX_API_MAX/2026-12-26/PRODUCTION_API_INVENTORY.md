@@ -9,7 +9,7 @@ Evidence labels: **direct client confirmed** means local source calls an officia
 
 | Provider surface | Production source / operation | Evidence and status |
 |---|---|---|
-| Google Search Console API | `%LOCALAPPDATA%\\SitesAnalytics\\collect_google_report.py`; Search Analytics query for Cake, School, Poet, GB and GB legacy property | Direct client confirmed; live read passed |
+| Google Search Console API | `%LOCALAPPDATA%\SitesAnalytics\collect_google_report.py`; Search Analytics query for Cake, School, Poet, GB and GB legacy property | Direct client confirmed; live read passed |
 | Google Analytics Data API (GA4) | Same reader; `runReport` for Cake property 537251354 and Poet property 547331637 | Direct client confirmed; live read passed for two properties only |
 | Google Analytics Admin API | Same reader; `dataStreams` for Cake and Poet | Direct client confirmed; live read passed for two properties only |
 | YouTube Data API | Same reader; `channels.list(mine=true)` | Direct client confirmed; live read passed |
