@@ -9,7 +9,7 @@ Evidence labels: **direct client confirmed** means local source calls an officia
 
 | Provider surface | Production source / operation | Evidence and status |
 |---|---|---|
-| Google Search Console API | `%LOCALAPPDATA%\SitesAnalytics\collect_google_report.py`; Search Analytics query for Cake, School, Poet, GB and GB legacy property | Direct client confirmed; live read passed |
+| Google Search Console API | `%LOCALAPPDATA%\\SitesAnalytics\\collect_google_report.py`; Search Analytics query for Cake, School, Poet, GB and GB legacy property | Direct client confirmed; live read passed |
 | Google Analytics Data API (GA4) | Same reader; `runReport` for Cake property 537251354 and Poet property 547331637 | Direct client confirmed; live read passed for two properties only |
 | Google Analytics Admin API | Same reader; `dataStreams` for Cake and Poet | Direct client confirmed; live read passed for two properties only |
 | YouTube Data API | Same reader; `channels.list(mine=true)` | Direct client confirmed; live read passed |
@@ -43,7 +43,7 @@ Windsor.ai:
 - Yandex Metrica: no connected account.
 
 Supermetrics:
-- Google Analytics (GAWA): `AUTHENTICATED`.
+- Google Analytics (GAWA): `AUTHENTICATED`; account discovery returns Milovi Cake (537251354) and The Legendary Poet (547331637).
 - Google PageSpeed Insights (PSI): `AUTHENTICATED`.
 - Google Ads (AW): `NOT_AUTHENTICATED`.
 - Google Merchant Center (GMC): `NOT_AUTHENTICATED`.
@@ -82,3 +82,32 @@ Official documentation checked after the initial inventory:
   - Official authorization overview: https://developers.google.com/merchant/api/guides/authorization/overview
 
 Operational consequence: first establish whether the owner has a real Ads customer account and/or Merchant Center production account, and identify the correct Google login and Cloud project. Only then assess whether an existing OAuth client can be safely reused or whether a dedicated project is needed. No onboarding, project creation, consent, registration, or account linking was performed during this review.
+
+## Wave 5 — fresh connector entitlement and account-state verification (2026-12-26)
+
+This section records a second, read-only verification against the live connected services. It supersedes any assumption that a connector being listed in a catalogue means an account is connected.
+
+### Windsor.ai
+- A fresh `get_connectors(include_not_yet_connected=true)` returned both `google_ads` and `google_merchant` as available connector definitions but with **no connected account entries**.
+- A fresh connection-info lookup for each connector returned the same team entitlement barrier: plan `Free`, account limit 1, current account count 8. The eight existing accounts are Search Console ×5, GA4 ×2 and YouTube ×1.
+- The provider consent links were retrieved for diagnostic purposes only. Neither was opened, no OAuth consent was initiated, and no account selection or plan change occurred.
+- Therefore Windsor cannot currently add either connector account under the observed plan. Do not remove any of the eight existing accounts merely to create a slot.
+
+### Supermetrics
+- The connected ChatGPT session is scoped to `Team milomilovlad` (team ID 1351567). The account-info endpoint returned `LICENSE_NOT_FOUND` for a subscription covering ChatGPT AI Chats on this team. It also notes that a subscription on another team/email would not be visible in this session.
+- Google Ads (`AW`) and Google Merchant Center (`GMC`) config both report `NOT_AUTHENTICATED`. Account discovery independently confirms there are no AW or GMC connections in this team.
+- GA4 (`GAWA`) remains authenticated and account discovery returns the two existing properties: Milovi Cake (537251354) and The Legendary Poet (547331637). This proves the existing GA4 connection is present in this team; it does not prove that the team has an active ChatGPT AI Chats subscription.
+- Login URLs were returned by Supermetrics for AW/GMC, but no sign-in was started. Do not treat those URLs as evidence of account existence or permission.
+
+### GSC Wizard and local Cloud CLI
+- GSC Wizard `get_account_info` and `list_sites` both returned `payment_required / subscription_required`; the service explicitly says the account has no running trial or active subscription. No repeated calls should be made until subscription status changes.
+- On DESKTOP-O3FDOA4, a read-only PowerShell check found that `gcloud` is not installed or not available on PATH. This is not evidence that no Google Cloud projects exist; it only means the workstation cannot enumerate them through the gcloud CLI in its current state.
+- Desktop Commander is online (agent 0.3.9). No files, credentials, or local configuration were changed in this check.
+
+### Updated disposition
+- Confirmed: existing direct SitesAnalytics Google/Yandex collectors remain separate from intermediary connector authorizations.
+- Confirmed: no connected Ads or Merchant accounts are visible in Windsor.ai or the currently connected Supermetrics team.
+- Not established: whether a Google Ads customer account, Merchant Center production account, or suitable Cloud project exists under another Google login/team.
+- Not established: whether Supermetrics has an active paid subscription on another team/email.
+- Blockers: Windsor Free entitlement is over its account limit; Supermetrics team has no ChatGPT AI Chats license and no AW/GMC connections; GSC Wizard subscription is inactive; gcloud CLI is unavailable locally.
+- Safe next step: use existing Google account/Cloud Console browser sessions or account records to identify the provider account IDs and Cloud project ownership. This must remain read-only until account identity is established. Do not create a Cloud project, enable APIs, request consent, register Merchant API, or change any Ads/Merchant data as part of discovery.
