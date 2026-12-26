@@ -1,0 +1,30 @@
+[
+ {
+  "page": "home",
+  "willChangeTransformFilter": 18,
+  "inlineTransformEls": 78,
+  "domNodes": 698,
+  "poemSections": 0
+ },
+ {
+  "page": "poet-pushkin",
+  "willChangeTransformFilter": 1002,
+  "inlineTransformEls": 1047,
+  "domNodes": 5104,
+  "poemSections": 12
+ },
+ {
+  "page": "poet-tyutchev",
+  "willChangeTransformFilter": 793,
+  "inlineTransformEls": 838,
+  "domNodes": 4413,
+  "poemSections": 13
+ },
+ {
+  "page": "poet-akhmatova",
+  "willChangeTransformFilter": 186,
+  "inlineTransformEls": 231,
+  "domNodes": 1863,
+  "poemSections": 5
+ }
+]
