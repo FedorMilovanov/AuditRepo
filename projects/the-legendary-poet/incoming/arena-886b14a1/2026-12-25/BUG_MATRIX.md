@@ -80,3 +80,10 @@
 - Остающийся риск: в сборке без `VITE_COMMUNITY_API_URL` мета-описание и JSON-LD всё ещё обещают рейтинг, а UI честно говорит «backend не подключён». Текущий production-билд не проверен (сеть недоступна).
 - Действие: держать как дубликат отложенного `RATINGS-PROMISE-VS-CAPABILITY`. Нужен продакшен-снимок `/ratings/` (view-source и UI) и подтверждение наличия `COMMUNITY_API_URL` от оператора.
 - Строка `TLP-AUD-001` в таблице выше не меняется, но вердикт аудита по ней — «дубликат отложенного, не допущен».
+
+
+## Снятие открытого пункта: soft-404 на неизвестном маршруте (2026-12-25)
+- Наблюдение из пакета («HTTP 200 + noindex») было артефактом локального `vite preview` (SPA-фолбэк).
+- Проверено Pages-подобным сервером проекта `scripts/serve-pages-static.mjs dist` (тот же контракт, что `docs/AUDIT_2026-10-31.md`): `/this-page-does-not-exist-xyz/` → **HTTP 404**, `noindex,follow`; `/poets/` и `/ratings/` → 200, `index,follow`.
+- Ledger уже закрыл это как `closed-by-404-contract` (CLOSURE_LEDGER.md:501) и `closed-by-live-pages-proof` (:603).
+- Вывод: **не дефект, не допускается**. Строка удаляется из открытых пунктов аудита.
