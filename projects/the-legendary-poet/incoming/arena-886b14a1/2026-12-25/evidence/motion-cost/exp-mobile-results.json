@@ -1,0 +1,38 @@
+[
+ {
+  "label": "baseline",
+  "url": "http://127.0.0.1:4173/poets/alexander-pushkin/",
+  "perf": 0.78,
+  "tbtMs": 1049.3720000000003,
+  "lcpMs": 923.383,
+  "fcpMs": 344.162,
+  "cpuSlowdown": 4
+ },
+ {
+  "label": "control",
+  "url": "http://127.0.0.1:4174/poets/alexander-pushkin/",
+  "perf": 1,
+  "tbtMs": 69.54899999999992,
+  "lcpMs": 641.682,
+  "fcpMs": 342.993,
+  "cpuSlowdown": 4
+ },
+ {
+  "label": "baseline",
+  "url": "http://127.0.0.1:4173/poets/alexander-pushkin/",
+  "perf": 0.78,
+  "tbtMs": 1031.0030000000002,
+  "lcpMs": 907.328,
+  "fcpMs": 303.095,
+  "cpuSlowdown": 4
+ },
+ {
+  "label": "control",
+  "url": "http://127.0.0.1:4174/poets/alexander-pushkin/",
+  "perf": 1,
+  "tbtMs": 60.62000000000012,
+  "lcpMs": 631.578,
+  "fcpMs": 359.763,
+  "cpuSlowdown": 4
+ }
+]
