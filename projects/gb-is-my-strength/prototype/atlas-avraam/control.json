@@ -1,0 +1,220 @@
+{
+  "projection": {
+    "type": "equirectangular",
+    "standardParallel": 33,
+    "bounds": [
+      27,
+      26.682171063302636,
+      50,
+      41.2
+    ],
+    "viewBox": [
+      0,
+      0,
+      1900,
+      1430
+    ],
+    "unitsPerDegreeLatitude": 98.4995763647087,
+    "formula": "x=(lng-west)*s*cos(33°); y=(north-lat)*s"
+  },
+  "records": [
+    {
+      "id": "ur",
+      "placeId": "ur",
+      "type": "city",
+      "projected": {
+        "x": 1578.1932,
+        "y": 1008.416796
+      }
+    },
+    {
+      "id": "urfa",
+      "placeId": "urfa",
+      "type": "city",
+      "projected": {
+        "x": 974.113478,
+        "y": 398.154988
+      }
+    },
+    {
+      "id": "harran",
+      "placeId": "harran",
+      "type": "city",
+      "projected": {
+        "x": 994.012096,
+        "y": 427.050429
+      }
+    },
+    {
+      "id": "damascus",
+      "placeId": "damascus",
+      "type": "city",
+      "projected": {
+        "x": 768.788739,
+        "y": 757.352211
+      }
+    },
+    {
+      "id": "shechem",
+      "placeId": "shechem",
+      "type": "city",
+      "projected": {
+        "x": 684.160591,
+        "y": 885.15551
+      }
+    },
+    {
+      "id": "bethel",
+      "placeId": "bethel",
+      "type": "city",
+      "projected": {
+        "x": 680.810396,
+        "y": 913.802437
+      }
+    },
+    {
+      "id": "egypt",
+      "placeId": "egypt",
+      "type": "region",
+      "projected": {
+        "x": 355.836957,
+        "y": 1090.445076
+      }
+    },
+    {
+      "id": "hebron",
+      "placeId": "mamre",
+      "type": "city",
+      "projected": {
+        "x": 669.571235,
+        "y": 949.877119
+      }
+    },
+    {
+      "id": "dan",
+      "placeId": "dan",
+      "type": "city",
+      "projected": {
+        "x": 714.730435,
+        "y": 783.170132
+      }
+    },
+    {
+      "id": "hovah",
+      "placeId": "hovah",
+      "type": "region",
+      "projected": {
+        "x": 831.59423,
+        "y": 684.572056
+      }
+    },
+    {
+      "id": "salem",
+      "placeId": "salem-moriah",
+      "type": "city",
+      "projected": {
+        "x": 680.213796,
+        "y": 928.194308
+      }
+    },
+    {
+      "id": "sodom",
+      "placeId": "sodom",
+      "type": "city",
+      "projected": {
+        "x": 697.979291,
+        "y": 984.159502
+      }
+    },
+    {
+      "id": "hammam",
+      "placeId": "hammam",
+      "type": "city",
+      "projected": {
+        "x": 716.58087,
+        "y": 921.985585
+      }
+    },
+    {
+      "id": "zoar",
+      "placeId": "zoar",
+      "type": "city",
+      "projected": {
+        "x": 701.154274,
+        "y": 1001.060651
+      }
+    },
+    {
+      "id": "gerar",
+      "placeId": "gerar",
+      "type": "city",
+      "projected": {
+        "x": 628.363043,
+        "y": 967.058991
+      }
+    },
+    {
+      "id": "beersheba",
+      "placeId": "beersheba",
+      "type": "city",
+      "projected": {
+        "x": 647.720987,
+        "y": 980.590666
+      }
+    },
+    {
+      "id": "kadesh",
+      "placeId": "kadesh-barnea",
+      "type": "city",
+      "projected": {
+        "x": 613.140078,
+        "y": 1039.334729
+      }
+    },
+    {
+      "id": "shur",
+      "placeId": "shur",
+      "type": "region",
+      "projected": {
+        "x": 492.072491,
+        "y": 1054.602164
+      }
+    },
+    {
+      "id": "lahairoi",
+      "placeId": "lahairoi",
+      "type": "spring",
+      "projected": {
+        "x": 605.797074,
+        "y": 1035.476797
+      }
+    },
+    {
+      "id": "babylon",
+      "placeId": "babylon",
+      "type": "city",
+      "projected": {
+        "x": 1439.227035,
+        "y": 852.678032
+      }
+    },
+    {
+      "id": "mari",
+      "placeId": "mari",
+      "type": "city",
+      "projected": {
+        "x": 1147.360435,
+        "y": 654.835034
+      }
+    },
+    {
+      "id": "paran-region",
+      "placeId": "paran",
+      "type": "region",
+      "projected": {
+        "x": 636.086957,
+        "y": 1113.045213
+      }
+    }
+  ]
+}

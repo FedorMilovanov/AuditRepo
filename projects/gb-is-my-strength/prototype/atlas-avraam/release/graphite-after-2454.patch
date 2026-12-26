@@ -1,0 +1,19 @@
+--- a/scripts/avraam-reference-baseline.mjs
++++ b/scripts/avraam-reference-baseline.mjs
+@@ -238,12 +238,13 @@
+     result.surfaces.overviewAccess=overviewAccess;
+     if(!overviewAccess.ok)result.verificationFailures.push('overview first route point not pointer reachable or footer overlap: '+JSON.stringify(overviewAccess));
+ 
+-    const darkGeography=await page.evaluate(()=>[...document.querySelectorAll('#me-base-geo .lbl-overview.region-label,#me-base-geo .lbl-overview.sea-label')].map(el=>{
++    const darkGeography=await page.evaluate(()=>[...document.querySelectorAll('#stage .script.land,#stage .script.marine,#stage .seaName')].map(el=>{
+       const css=getComputedStyle(el);
+-      return{text:el.textContent,fill:css.fill,kind:el.classList.contains('sea-label')?'sea':'region'};
++      return{text:el.textContent,fill:css.fill,kind:el.classList.contains('seaName')?'sea':el.classList.contains('marine')?'marine':'region'};
+     }));
+     result.surfaces.darkGeography=darkGeography;
+-    if(!darkGeography.length||darkGeography.some(el=>el.fill!==(el.kind==='sea'?'rgb(154, 194, 215)':'rgb(198, 183, 151)')))result.verificationFailures.push('dark overview geography palette missing: '+JSON.stringify(darkGeography));
++    const graphite={sea:'rgb(218, 244, 255)',marine:'rgb(219, 244, 255)',region:'rgb(238, 238, 241)'};
++    if(Object.keys(graphite).some(kind=>!darkGeography.some(el=>el.kind===kind))||darkGeography.some(el=>el.fill!==graphite[el.kind]))result.verificationFailures.push('dark overview geography palette missing: '+JSON.stringify(darkGeography));
+ 
+     const themeButton=page.locator('.me-theme-btn').first();
+     if(await themeButton.isVisible().catch(()=>false)){
