@@ -428,3 +428,12 @@ grid-изоляция / initial-letter-буквица.
 - **Регистр:** триггер @ec9202c5d по-прежнему «Аналитика» sentence case; ответа владельца нет (Gmail пуст complete). #2604/#2605 OPEN.
 - **Осталось:** снять Draft → обычный MERGE #2525 (владелец/gen8) → наша проверка MAIN по чеклисту r43/r45 (label@320 виден 8.61px по финальному дизайну, три текста поимённо). Если CAPS нужен — одна строка до merge.
 - **Ограничения:** логи упавших джобов старого head недоступны (egress); локальной матрицы нет; PNG не коммитятся.
+
+## 2026-12-26 — волна 49 (r47) — PR #2525 МЕРЖЕН в Product MAIN `67426ef82` и live; MAIN верифицирован по чеклисту r43 §5
+
+- **Merge:** PR #2525 merged владельцем 2026-12-26T18:55:36Z после acceptance 18:54:51Z (Windows Node 22.23.4 Playwright dist: build production-like ✓, a11y 633/633, mobile canonical 102/102, speed 52/52, SSR 74×2, share/print 82/82, real assets 180/180, W57 64 сцены/30 кадров без ошибок; замер полосы 320–339: граница/одна строка/последняя буква ✓). Merge commit `67426ef82a6058baed056f3bee00da08af93f7d5`, parents `0c89d3e27`+`ec9202c5d`; lane-ветка удалена. Compare ec9202c5d...67426ef82: **files=0** — дерево MAIN ≡ верифицированному lane (48/48 hosted волны 48).
+- **Hosted @MAIN (наш пересчёт):** runs 117 = 51S/66 skipped/**0F**; checks 140 = 69S/71 skipped/**0F**. Deploy to GitHub Pages run 51993192221 attempt1 success; Reader Controls Accessibility, Gill submenu, Final Source Reconciliation, lease CAS — success. Skipped = path-gated на push.
+- **Live:** gospod-bog.ru/deployments/current.json → releaseSha 67426ef82, candidate digest sha256:730c0d05… (1563 файла, node 22.23.4 в provenance); witnesses: Diotrophes route HTTP 200 (20:28Z), release candidate accepted (20:40Z).
+- **Governed @main:** css md5 `dc88e38e`==sw; argon `df763beb…`==MANIFEST; preview `705e20db…`==MANIFEST. Регистр: «АНАЛИТИКА» в GillSeriesMobileBar.astro нет (sentence case); CSS полосы 320 строки 685–694 на месте. Gmail пуст.
+- **Issues:** #2604 CLOSED not_planned 25.12 22:37Z (поправка к stale-состоянию r45/r46); #2605 OPEN — дрейф-фикс уже в MAIN, рекомендовано владельцу закрыть.
+- **Ограничения:** локальный build/матрица на MAIN в песочнице не перезапускались (Node 22.22.3 < 22.23.4, нет браузеров); верификация = тождество дерева + hosted + live + governed + owner dist. «Очередной прогон» АСТРО MAX нового head не запушил (lane-ранов после 09:29Z нет) — разрешён merge-решением владельца. **Цель кампании (Gill Mobile + Desktop W57 в MAIN Product, live) достигнута.**
