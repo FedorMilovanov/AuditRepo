@@ -72,6 +72,8 @@ AuditRepo — evidence/reasoning слой для мультиагентной р
 
 AuditRepo **не является** зеркалом Product и **не является летописью всех когда-либо найденных/закрытых багов в активной матрице**.
 
+**Директива владельца 10.12.2026 — рабочий накопитель, не шлюз.** MASTER и WORK_QUEUE — рекомендательные списки известных задач, дефектов и возможностей, а не обязательный реестр текущего состояния. Допустимы отставание, неполное покрытие, незакрытые устаревшие строки и несведённые исследования. Добавлять полезное evidence, исправлять Product или интегрировать независимую поставку можно без синхронизации матрицы, пересчёта статусов или достижения ZERO. Наведение порядка проводится по необходимости, отдельной необязательной consolidation wave. При выборе задачи проверяй её фактическую применимость по Product. Состояние AuditRepo не блокирует Product; действительные Product QA/release/ownership gates сохраняются. Обычная проверка AuditRepo защищает структуру, целостность и происхождение самой поставки, а не свежесть всего накопителя. Матрица и её coverage — диагностика, не обязательный merge gate.
+
 Короткая модель:
 
 ```text
@@ -113,7 +115,7 @@ AuditRepo не обязан переписывать глобальный Produc
 
 `projects/<project>/verified/MASTER_BUG_MATRIX.md` — единственная рабочая матрица проекта.
 
-В MASTER разрешены только:
+При удобной актуализации MASTER стремимся оставлять:
 
 - `current-local` / current-confirmed defects;
 - verified necessary implementations/improvements;
@@ -122,7 +124,7 @@ AuditRepo не обязан переписывать глобальный Produc
 - current system/root-cause lanes;
 - owner decisions, без которых работа не может продолжиться.
 
-Не держать в MASTER:
+При плановой уборке MASTER по возможности убираем:
 
 - `closed-by-fix`;
 - `absorbed-by-system-fix`;
@@ -134,7 +136,7 @@ AuditRepo не обязан переписывать глобальный Produc
 - suspected-only claims без current witness;
 - необязательные performance/refactor/polish идеи.
 
-Закрытое/неактуальное удаляется из MASTER **в той же closure/consolidation wave** и при необходимости кратко уходит в `legacy/`. Подробная старая версия уже остаётся в Git history; не надо копировать её обратно в активную матрицу.
+Закрытое/неактуальное можно удалить при любой удобной актуализации MASTER и при необходимости кратко перенести в `legacy/`; это не обязательная часть закрытия Product-задачи или интеграции отчёта. Подробная старая версия уже остаётся в Git history; не надо копировать её обратно в активную матрицу.
 
 Если 30 старых symptom-ID объясняются одной текущей системной причиной, MASTER должен содержать **одну** `SYS-*` строку, а не 30 строк ради исторического счётчика.
 
@@ -210,7 +212,7 @@ AuditRepo не обязан переписывать глобальный Produc
 5. один контракт реализован несколькими владельцами;
 6. один общий owner дешевле и надёжнее набора костылей.
 
-После объединения старые symptom rows убираются из MASTER; текущая `SYS-*` строка хранит краткий список absorbed historical IDs и конкретный next check.
+При удобной уборке старые symptom rows можно объединить в `SYS-*` с кратким списком absorbed historical IDs и конкретным next check; исправление не ждёт такой уборки.
 
 ---
 
@@ -304,27 +306,28 @@ MASTER не обязан обновляться после каждого Produc
 - current surface проверена;
 - mechanism понятен;
 - fix слит;
-- regression witness есть;
-- строка удалена из MASTER.
+- regression witness есть.
+
+Обновление или удаление записи MASTER — отдельная необязательная уборка, не критерий закрытия Product finding.
 
 ### Системный finding
 
 - доказан общий mechanism;
 - реализован общий owner/process/contract;
 - репрезентативные manifestations проверены;
-- class-level guard есть;
-- absorbed symptom rows удалены из MASTER;
-- если независимого остатка нет — `SYS-*` строка тоже удаляется.
+- class-level guard есть.
+
+При удобной уборке MASTER можно убрать absorbed symptom rows и `SYS-*` без независимого остатка. Это не условие технического closure.
 
 ### Owner decision
 
-После решения владельца строка либо превращается в конкретную repair lane, либо удаляется как accepted/parked/not-planned.
+После решения владельца работа может начаться в конкретной repair lane либо быть прекращена как accepted/parked/not-planned. Строку можно обновить позднее.
 
 ---
 
 ## Automation
 
-Обычный PR: структура, валидность intake, canonical IDs, чужие проекты, diff hygiene; глубокий matrix/evidence forensic — только когда меняются соответствующие owners или запускается consolidation wave.
+Обычный PR: структура, валидность intake, безопасность, provenance, diff hygiene. Matrix summary/coverage и reconciliation всей истории — необязательная диагностика. Полный matrix/evidence audit доступен вручную, строгий локальный режим — `AUDITREPO_STRICT_MATRIX=1 python3 scripts/validate_audit_repo.py`. Не превращать найденные расхождения в обязательную доработку независимого PR. Периодический forensic Git-истории и конкретные обязательные Product gates сохраняются.
 
 Не создавать штатно:
 
@@ -342,6 +345,6 @@ Audit deeply.
 Keep evidence where evidence belongs.
 Keep MASTER small and actionable.
 Collapse symptoms into current roots.
-Solved or obsolete means removed from MASTER.
+Remove solved or obsolete entries when convenient; never block independent delivery on cleanup.
 Do not turn the problem matrix into project biography.
 ```
