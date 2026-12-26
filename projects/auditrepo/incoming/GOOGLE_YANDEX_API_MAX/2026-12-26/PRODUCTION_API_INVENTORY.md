@@ -101,6 +101,7 @@ This section records a second, read-only verification against the live connected
 
 ### GSC Wizard and local Cloud CLI
 - GSC Wizard `get_account_info` and `list_sites` both returned `payment_required / subscription_required`; the service explicitly says the account has no running trial or active subscription. No repeated calls should be made until subscription status changes.
+- The 2026-10-13 support email titled “GSC data is back + Merchant Center is paused” states that Google had not yet verified GSC Wizard's Merchant API read/write scopes, its 100-user connection cap had been reached, and Merchant Center was disabled in both the web app and MCP pending Google's verification. A mailbox search for later messages from the same support sender mentioning Merchant Center found no restoration announcement through the latest matching message on 2026-11-10; this is mailbox evidence only, not proof of the provider's current internal status.
 - On DESKTOP-O3FDOA4, a read-only PowerShell check found that `gcloud` is not installed or not available on PATH. This is not evidence that no Google Cloud projects exist; it only means the workstation cannot enumerate them through the gcloud CLI in its current state.
 - Desktop Commander is online (agent 0.3.9). No files, credentials, or local configuration were changed in this check.
 
