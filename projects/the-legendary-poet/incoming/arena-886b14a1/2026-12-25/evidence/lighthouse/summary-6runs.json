@@ -1,0 +1,457 @@
+{
+ "lighthouse": "12.8.2",
+ "browserVersionExpected": "153.0.8010.0",
+ "runs": [
+  {
+   "preset": "mobile",
+   "page": "/",
+   "finalUrl": "http://127.0.0.1:4173/",
+   "runtimeError": null,
+   "categories": {
+    "performance": 72,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "lcp": {
+     "score": 0.33,
+     "displayValue": "4.7 s"
+    },
+    "cls": {
+     "score": 1,
+     "displayValue": "0"
+    },
+    "tbt": {
+     "score": 0.95,
+     "displayValue": "140 ms"
+    },
+    "fcp": {
+     "score": 0.24,
+     "displayValue": "3.9 s"
+    },
+    "si": {
+     "score": 0.82,
+     "displayValue": "3.9 s"
+    }
+   },
+   "failingAudits": [
+    {
+     "id": "first-contentful-paint",
+     "score": 0.24,
+     "title": "First Contentful Paint"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "score": 0.33,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "id": "speed-index",
+     "score": 0.82,
+     "title": "Speed Index"
+    },
+    {
+     "id": "max-potential-fid",
+     "score": 0.51,
+     "title": "Max Potential First Input Delay"
+    },
+    {
+     "id": "interactive",
+     "score": 0.73,
+     "title": "Time to Interactive"
+    },
+    {
+     "id": "forced-reflow-insight",
+     "score": 0,
+     "title": "Forced reflow"
+    },
+    {
+     "id": "network-dependency-tree-insight",
+     "score": 0,
+     "title": "Network dependency tree"
+    }
+   ]
+  },
+  {
+   "preset": "mobile",
+   "page": "/poets/alexander-pushkin/",
+   "finalUrl": "http://127.0.0.1:4173/poets/alexander-pushkin/",
+   "runtimeError": null,
+   "categories": {
+    "performance": 38,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "lcp": {
+     "score": 0.09,
+     "displayValue": "6.5 s"
+    },
+    "cls": {
+     "score": 1,
+     "displayValue": "0"
+    },
+    "tbt": {
+     "score": 0,
+     "displayValue": "5,250 ms"
+    },
+    "fcp": {
+     "score": 0.23,
+     "displayValue": "4.0 s"
+    },
+    "si": {
+     "score": 0.8,
+     "displayValue": "4.0 s"
+    }
+   },
+   "failingAudits": [
+    {
+     "id": "first-contentful-paint",
+     "score": 0.23,
+     "title": "First Contentful Paint"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "score": 0.09,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "id": "speed-index",
+     "score": 0.8,
+     "title": "Speed Index"
+    },
+    {
+     "id": "total-blocking-time",
+     "score": 0,
+     "title": "Total Blocking Time"
+    },
+    {
+     "id": "max-potential-fid",
+     "score": 0,
+     "title": "Max Potential First Input Delay"
+    },
+    {
+     "id": "interactive",
+     "score": 0.27,
+     "title": "Time to Interactive"
+    },
+    {
+     "id": "forced-reflow-insight",
+     "score": 0,
+     "title": "Forced reflow"
+    },
+    {
+     "id": "lcp-discovery-insight",
+     "score": 0,
+     "title": "LCP request discovery"
+    },
+    {
+     "id": "network-dependency-tree-insight",
+     "score": 0,
+     "title": "Network dependency tree"
+    }
+   ]
+  },
+  {
+   "preset": "mobile",
+   "page": "/ratings/",
+   "finalUrl": "http://127.0.0.1:4173/ratings/",
+   "runtimeError": null,
+   "categories": {
+    "performance": 67,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "lcp": {
+     "score": 0.19,
+     "displayValue": "5.5 s"
+    },
+    "cls": {
+     "score": 1,
+     "displayValue": "0"
+    },
+    "tbt": {
+     "score": 0.86,
+     "displayValue": "230 ms"
+    },
+    "fcp": {
+     "score": 0.27,
+     "displayValue": "3.8 s"
+    },
+    "si": {
+     "score": 0.84,
+     "displayValue": "3.8 s"
+    }
+   },
+   "failingAudits": [
+    {
+     "id": "first-contentful-paint",
+     "score": 0.27,
+     "title": "First Contentful Paint"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "score": 0.19,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "id": "speed-index",
+     "score": 0.84,
+     "title": "Speed Index"
+    },
+    {
+     "id": "total-blocking-time",
+     "score": 0.86,
+     "title": "Total Blocking Time"
+    },
+    {
+     "id": "max-potential-fid",
+     "score": 0.51,
+     "title": "Max Potential First Input Delay"
+    },
+    {
+     "id": "interactive",
+     "score": 0.7,
+     "title": "Time to Interactive"
+    },
+    {
+     "id": "forced-reflow-insight",
+     "score": 0,
+     "title": "Forced reflow"
+    },
+    {
+     "id": "network-dependency-tree-insight",
+     "score": 0,
+     "title": "Network dependency tree"
+    }
+   ]
+  },
+  {
+   "preset": "desktop",
+   "page": "/",
+   "finalUrl": "http://127.0.0.1:4173/",
+   "runtimeError": null,
+   "categories": {
+    "performance": 74,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "lcp": {
+     "score": 0.35,
+     "displayValue": "4.6 s"
+    },
+    "cls": {
+     "score": 1,
+     "displayValue": "0"
+    },
+    "tbt": {
+     "score": 0.97,
+     "displayValue": "110 ms"
+    },
+    "fcp": {
+     "score": 0.26,
+     "displayValue": "3.9 s"
+    },
+    "si": {
+     "score": 0.83,
+     "displayValue": "3.9 s"
+    }
+   },
+   "failingAudits": [
+    {
+     "id": "first-contentful-paint",
+     "score": 0.26,
+     "title": "First Contentful Paint"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "score": 0.35,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "id": "speed-index",
+     "score": 0.83,
+     "title": "Speed Index"
+    },
+    {
+     "id": "max-potential-fid",
+     "score": 0.61,
+     "title": "Max Potential First Input Delay"
+    },
+    {
+     "id": "interactive",
+     "score": 0.77,
+     "title": "Time to Interactive"
+    },
+    {
+     "id": "forced-reflow-insight",
+     "score": 0,
+     "title": "Forced reflow"
+    },
+    {
+     "id": "network-dependency-tree-insight",
+     "score": 0,
+     "title": "Network dependency tree"
+    }
+   ]
+  },
+  {
+   "preset": "desktop",
+   "page": "/poets/alexander-pushkin/",
+   "finalUrl": "http://127.0.0.1:4173/poets/alexander-pushkin/",
+   "runtimeError": null,
+   "categories": {
+    "performance": 37,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "lcp": {
+     "score": 0.09,
+     "displayValue": "6.5 s"
+    },
+    "cls": {
+     "score": 1,
+     "displayValue": "0"
+    },
+    "tbt": {
+     "score": 0,
+     "displayValue": "5,460 ms"
+    },
+    "fcp": {
+     "score": 0.21,
+     "displayValue": "4.1 s"
+    },
+    "si": {
+     "score": 0.79,
+     "displayValue": "4.1 s"
+    }
+   },
+   "failingAudits": [
+    {
+     "id": "first-contentful-paint",
+     "score": 0.21,
+     "title": "First Contentful Paint"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "score": 0.09,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "id": "speed-index",
+     "score": 0.79,
+     "title": "Speed Index"
+    },
+    {
+     "id": "total-blocking-time",
+     "score": 0,
+     "title": "Total Blocking Time"
+    },
+    {
+     "id": "max-potential-fid",
+     "score": 0,
+     "title": "Max Potential First Input Delay"
+    },
+    {
+     "id": "interactive",
+     "score": 0.24,
+     "title": "Time to Interactive"
+    },
+    {
+     "id": "forced-reflow-insight",
+     "score": 0,
+     "title": "Forced reflow"
+    },
+    {
+     "id": "lcp-discovery-insight",
+     "score": 0,
+     "title": "LCP request discovery"
+    },
+    {
+     "id": "network-dependency-tree-insight",
+     "score": 0,
+     "title": "Network dependency tree"
+    }
+   ]
+  },
+  {
+   "preset": "desktop",
+   "page": "/ratings/",
+   "finalUrl": "http://127.0.0.1:4173/ratings/",
+   "runtimeError": null,
+   "categories": {
+    "performance": 65,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "metrics": {
+    "lcp": {
+     "score": 0.08,
+     "displayValue": "6.6 s"
+    },
+    "cls": {
+     "score": 1,
+     "displayValue": "0"
+    },
+    "tbt": {
+     "score": 0.9,
+     "displayValue": "190 ms"
+    },
+    "fcp": {
+     "score": 0.26,
+     "displayValue": "3.9 s"
+    },
+    "si": {
+     "score": 0.83,
+     "displayValue": "3.9 s"
+    }
+   },
+   "failingAudits": [
+    {
+     "id": "first-contentful-paint",
+     "score": 0.26,
+     "title": "First Contentful Paint"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "score": 0.08,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "id": "speed-index",
+     "score": 0.83,
+     "title": "Speed Index"
+    },
+    {
+     "id": "max-potential-fid",
+     "score": 0.73,
+     "title": "Max Potential First Input Delay"
+    },
+    {
+     "id": "interactive",
+     "score": 0.55,
+     "title": "Time to Interactive"
+    },
+    {
+     "id": "forced-reflow-insight",
+     "score": 0,
+     "title": "Forced reflow"
+    },
+    {
+     "id": "network-dependency-tree-insight",
+     "score": 0,
+     "title": "Network dependency tree"
+    }
+   ]
+  }
+ ]
+}

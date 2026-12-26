@@ -1,0 +1,108 @@
+{
+ "home": {
+  "totalProfiledMs": 3101,
+  "top": [
+   {
+    "fn": "(idle) @ :-1",
+    "selfMs": 2374
+   },
+   {
+    "fn": "(program) @ :-1",
+    "selfMs": 378
+   },
+   {
+    "fn": "(anon) @ index-Cy-E1If6.js:34",
+    "selfMs": 47
+   },
+   {
+    "fn": "(garbage collector) @ :-1",
+    "selfMs": 30
+   },
+   {
+    "fn": "E @ Reveal-yFNG6qmQ.js:0",
+    "selfMs": 30
+   },
+   {
+    "fn": "(anon) @ motion-B-hZf7fD.js:0",
+    "selfMs": 16
+   },
+   {
+    "fn": "j @ index-Cy-E1If6.js:8",
+    "selfMs": 7
+   },
+   {
+    "fn": "Ec @ index-Cy-E1If6.js:8",
+    "selfMs": 7
+   },
+   {
+    "fn": "_1 @ index-Cy-E1If6.js:8",
+    "selfMs": 7
+   },
+   {
+    "fn": "(anon) @ index-Cy-E1If6.js:0",
+    "selfMs": 7
+   },
+   {
+    "fn": "(anon) @ :12",
+    "selfMs": 6
+   },
+   {
+    "fn": "cm @ index-Cy-E1If6.js:8",
+    "selfMs": 6
+   }
+  ]
+ },
+ "poet": {
+  "totalProfiledMs": 3106,
+  "top": [
+   {
+    "fn": "(idle) @ :-1",
+    "selfMs": 1442
+   },
+   {
+    "fn": "(program) @ :-1",
+    "selfMs": 692
+   },
+   {
+    "fn": "(garbage collector) @ :-1",
+    "selfMs": 150
+   },
+   {
+    "fn": "(anon) @ motion-B-hZf7fD.js:0",
+    "selfMs": 56
+   },
+   {
+    "fn": "(anon) @ index-Cy-E1If6.js:34",
+    "selfMs": 56
+   },
+   {
+    "fn": "co @ motion-B-hZf7fD.js:0",
+    "selfMs": 35
+   },
+   {
+    "fn": "appendChild @ :-1",
+    "selfMs": 34
+   },
+   {
+    "fn": "Ec @ index-Cy-E1If6.js:8",
+    "selfMs": 28
+   },
+   {
+    "fn": "si @ index-Cy-E1If6.js:8",
+    "selfMs": 23
+   },
+   {
+    "fn": "build @ motion-B-hZf7fD.js:0",
+    "selfMs": 18
+   },
+   {
+    "fn": "_1 @ index-Cy-E1If6.js:8",
+    "selfMs": 15
+   },
+   {
+    "fn": "onKeyframesResolved @ motion-B-hZf7fD.js:0",
+    "selfMs": 14
+   }
+  ]
+ }
+}
