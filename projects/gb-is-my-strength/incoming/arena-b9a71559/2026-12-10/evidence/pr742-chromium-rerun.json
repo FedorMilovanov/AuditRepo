@@ -1,0 +1,249 @@
+{
+  "recordedOnUtcDate": "2026-12-10",
+  "purpose": "Read-only independent Chromium rerun of AuditRepo PR #742 at current open head 70cc80e, including the TimeNet-style Gospel alignment view and all current fan-out, mobile, deep-link, and cartography checks.",
+  "source": {
+    "repository": "FedorMilovanov/AuditRepo",
+    "pullRequest": 742,
+    "state": "OPEN",
+    "branch": "arena/f2bcb980-auditrepo",
+    "baseBranch": "main",
+    "headSha": "70cc80e464c41ecf95ce7672936bba0f412ef1ee",
+    "productRepository": "FedorMilovanov/gb-is-my-strength",
+    "productAnchorSha": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+    "productCheckoutReadOnly": true,
+    "productCheckoutCleanAtEnd": true,
+    "pr742ModifiedByThisRun": false,
+    "commitsSincePreviousPeerHead": [
+      {
+        "sha": "70cc80e464c41ecf95ce7672936bba0f412ef1ee",
+        "change": "TimeNet-style Matthew/Luke alignment view; 11-sheet/OpenBible/Gospels source audit; current Gospels screenshot/report."
+      }
+    ],
+    "comparisonToPreviousPeerCheck": {
+      "previousChromiumHeadSha": "cb9a88012d70a5d3e17e73ded8734f3fb5be900b",
+      "latestHeadAddsTimeNetGospelAlignmentView": true,
+      "latestHeadAddsGospelDesktopScreenshot": true,
+      "latestHeadChangesBuilderAndGenealogyPage": true,
+      "latestHeadAddsSheetsOpenBibleGospelsAudit": true,
+      "latestHeadChangesVerifierOnlyForGospelScreenshot": true,
+      "measureAtlasBaselinesScriptUnchanged": true,
+      "pdfMultiZoomScriptAndSubmittedOutputUnchangedSinceCb9": true,
+      "trackCShvatimAuditScriptAndSubmittedOutputUnchangedSinceCb9": true
+    },
+    "currentHeadChecks": {
+      "preflight": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:13Z"
+      },
+      "validate": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:28Z"
+      }
+    },
+    "regeneratedHtmlMatchedCurrentHeadGitBlobs": {
+      "index.html": "6589e2b03ae4a7cacbbedace51c240cf3898ab6f",
+      "genealogy-atlas.html": "c71fd9fc2ca2d859fcddace293ff445c518f483c",
+      "cartography-atlas.html": "c25761618844e6dcda6ff9a374186fe0c3e23243"
+    },
+    "verifierGitBlobSha": "e7dbcf0b345cd69e090d44c195978d967d264d09",
+    "builderGitBlobSha": "2825dbd56683c2e4fb9f9e5288c5e769755882e6",
+    "submittedVerifierReportGitBlobSha": "12b1d133a861653609f5e1bdfe422375eff70847",
+    "measureAtlasBaselinesGitBlobSha": "a2c2b5ace8f4086abcefeadf799bb4ca70b692a0",
+    "commitsSincePrevious70aPeerHead": [
+      "84941b867ce1c25422cf4b69be0f0c9ccc3840e4",
+      "cb9a88012d70a5d3e17e73ded8734f3fb5be900b",
+      "70cc80e464c41ecf95ce7672936bba0f412ef1ee"
+    ]
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "architecture": "x86_64",
+    "nodeVersion": "v22.22.3",
+    "npmVersion": "10.9.8",
+    "playwrightPackage": "playwright",
+    "playwrightVersion": "1.64.1",
+    "chromiumPackage": "@sparticuz/chromium",
+    "chromiumPackageVersion": "153.0.0",
+    "browserVersion": "153.0.8010.0",
+    "bootstrap": {
+      "archive": "@sparticuz/chromium/bin/al2023.tar.br",
+      "extractedTo": "/tmp/arena-browser/libs",
+      "ldLibraryPathPrefix": "/tmp/arena-browser/libs/lib",
+      "freshJobOwnedTmpdirExportedBeforeExecutablePath": true,
+      "systemWideLibrariesInstalled": false,
+      "extraSecurityFlagsOrLdPreload": false
+    },
+    "smokeTest": {
+      "result": "PASS",
+      "expectedBrowserVersion": "153.0.8010.0",
+      "observedBrowserVersion": "153.0.8010.0",
+      "title": "Arena smoke",
+      "pageText": "Arena browser ready",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "screenshot": "pr742-chromium/smoke.png",
+      "screenshotSha256": "263dfdea6851cd3e8e105985123f139c98e0ed9c20dddb0b8dc083cea499cdf6",
+      "browserClosedCleanly": true
+    }
+  },
+  "verification": {
+    "verifierPathAtPrHead": "projects/gb-is-my-strength/prototype/spatial-atlas-lab/verify_lab.mjs",
+    "verifierSha256": "269ba59ba8fe8719ce0fde92ccfdc3917618055727538f4fd320cc4c21427d73",
+    "builderPathAtPrHead": "projects/gb-is-my-strength/prototype/spatial-atlas-lab/build_lab.mjs",
+    "builderSha256": "a08d4ab70d9ade388e5a53f38690957bba39d2453e68f7507de5d5859ccc227f",
+    "rawReportPath": "pr742-chromium/verify-report.json",
+    "rawReportSha256": "c66cfba97db095a24ce5bd95ca96cb5806aaa91ad0154c780f7c753414076f34",
+    "independentAssertions": {
+      "browserVersionMatchesExpected": true,
+      "verifierReportOk": true,
+      "consolePageAndFailedRequestArraysEmpty": true,
+      "allGenealogyViewsAtOrBelow1500SvgMarks": true,
+      "genealogyMarks": {
+        "l0": 220,
+        "l0WithFans": 236,
+        "expandedFanMembers": 16,
+        "spineMaxShiftPx": 0,
+        "tribes": 96,
+        "family": 53,
+        "gospels": 88,
+        "dualTree": 23,
+        "cap": 1500
+      },
+      "genealogyToCartographyShvatimLinkPresent": true,
+      "svgViewTransition": {
+        "supported": true,
+        "tribesCallCount": 1,
+        "tribesReadyCount": 1,
+        "tribesSkippedOrErrors": 0,
+        "jacobAnchor": "vt-anchor-jacob",
+        "judahAnchor": "vt-anchor-judah",
+        "reducedMotionBypassed": true,
+        "finalCallCount": 3,
+        "finalReadyCount": 3,
+        "finalSkippedOrErrors": 0
+      },
+      "cartography": {
+        "renderedSaLabels": 54,
+        "renderedGreedyLabels": 48,
+        "saScreenLabelOverlaps": 0,
+        "pihahirothPointPins": 0,
+        "uncertaintyCorridors": 3,
+        "corridorDossierOpened": true,
+        "paperFxToggleHidesFilter": true,
+        "shvatimTerritoryRegions": 13,
+        "shvatimCrossLinkPresent": true
+      },
+      "mobileAndDeeplink": {
+        "genealogyNoHorizontalOverflow": true,
+        "cartographyNoHorizontalOverflow": true,
+        "cartographyRouteSwitchToShvatim": true,
+        "deepLinkTitle": "12 Колен Израиля",
+        "deepLinkDossierOpen": true,
+        "deepLinkDossierHeading": "Иуда"
+      },
+      "mobileScreenshotsCaptured": true,
+      "shvatimScreenshotCaptured": true,
+      "l0FanOutScreenshotCaptured": true,
+      "timeNetGospelsScreenshotCaptured": true,
+      "mobileAccessibilityKeyboardAndTouchAssertionsPerformed": false
+    }
+  },
+  "screenshots": [
+    {
+      "path": "pr742-chromium/smoke.png",
+      "sha256": "263dfdea6851cd3e8e105985123f139c98e0ed9c20dddb0b8dc083cea499cdf6",
+      "width": 1280,
+      "height": 800,
+      "bytes": 7122,
+      "purpose": "Bootstrap smoke page"
+    },
+    {
+      "path": "pr742-chromium/01-genealogy-l0-desktop.png",
+      "sha256": "8eccb795bf4e3e202cd268a52cebf607fe02e0c35c9aa3ebed69b14d68dba17c",
+      "width": 1440,
+      "height": 900,
+      "bytes": 500904,
+      "purpose": "Genealogy L0 desktop baseline at current PR head"
+    },
+    {
+      "path": "pr742-chromium/02-genealogy-tribes-desktop.png",
+      "sha256": "e0ed8f122e4c78665aaa8e7154fe85835b934d1d8b7dd5d2891a2c9a7f8bf011",
+      "width": 1440,
+      "height": 900,
+      "bytes": 521929,
+      "purpose": "Genealogy tribes view after SVG transition and Judah selection"
+    },
+    {
+      "path": "pr742-chromium/03-genealogy-family-desktop.png",
+      "sha256": "13ba49ed51207196d05f8749753673581d13ace5bd435b3eb7b37aaa452e5672",
+      "width": 1440,
+      "height": 900,
+      "bytes": 511311,
+      "purpose": "Genealogy family view after SVG transition"
+    },
+    {
+      "path": "pr742-chromium/04-genealogy-dualtree-mobile.png",
+      "sha256": "d438f912a43ddacf36f8b4f302f42ad58ff2bd9e160ab11ed3f85088dff84b63",
+      "width": 390,
+      "height": 844,
+      "bytes": 99707,
+      "purpose": "Genealogy 390x844 view; horizontal-overflow assertion passed"
+    },
+    {
+      "path": "pr742-chromium/05-carto-avraam-sa-desktop.png",
+      "sha256": "04daaa1047e9312b2b9087f0381e9bd6e6fb5584c8a7a226a1a04ac4dabe9527",
+      "width": 1440,
+      "height": 900,
+      "bytes": 1135205,
+      "purpose": "Cartography Avraam route with SA labels at current PR head"
+    },
+    {
+      "path": "pr742-chromium/06-carto-ishod-corridors-desktop.png",
+      "sha256": "4c21ef0362738eda10a0278e580f5aee0b70ce3d8630b378ebfa22c9a390fb1a",
+      "width": 1440,
+      "height": 900,
+      "bytes": 1100060,
+      "purpose": "Cartography Ishod route and uncertainty corridors"
+    },
+    {
+      "path": "pr742-chromium/07-carto-mobile.png",
+      "sha256": "fee61db2c914b5310680bac39423c24a0c98013f83ccf5c3b9e308739f4ee8fc",
+      "width": 390,
+      "height": 844,
+      "bytes": 168217,
+      "purpose": "Cartography 390x844 view; overflow and route-switch assertions passed"
+    },
+    {
+      "path": "pr742-chromium/08-carto-shvatim-desktop.png",
+      "sha256": "4b05f067d0bdf6c28f0fcade4c8676e37cc023302d57d9b66ae1514ea5898825",
+      "width": 1440,
+      "height": 900,
+      "bytes": 1006931,
+      "purpose": "Shvatim territories and Judah dossier cross-link"
+    },
+    {
+      "path": "pr742-chromium/09-genealogy-l0-fan-desktop.png",
+      "sha256": "5091de48b17d0fa3053919858b4d1ac8ce5ccd594f9d2285f3cead57a70f5749",
+      "width": 1440,
+      "height": 900,
+      "bytes": 501223,
+      "purpose": "Genealogy L0 after expanding two in-place cluster fan-outs"
+    },
+    {
+      "path": "pr742-chromium/10-genealogy-gospels-desktop.png",
+      "sha256": "c563441dd0a2aa88fc0e73bef522889be12ba0f8e03a55abb67f1ebbdc5050a4",
+      "width": 1440,
+      "height": 900,
+      "bytes": 510069,
+      "purpose": "Latest TimeNet-style Matthew/Luke alignment view"
+    }
+  ],
+  "limitations": [
+    "This is Chromium-only verification of PR #742 isolated prototype pages at the pinned Product anchor, not the live Product route or Product/owner visual acceptance.",
+    "Mobile assertions cover horizontal overflow at 390x844, route switching, and the Judah deep link only; keyboard, accessibility, touch, and physical-device behavior were not tested.",
+    "Firefox, WebKit/Safari, GPU rendering, interactive multi-zoom behavior, and PDF visual fidelity were not tested.",
+    "G09 Dagre/d3-dag candidates received no browser or visual comparison; this peer evidence is not G09 engine evidence or an adoption recommendation."
+  ]
+}
