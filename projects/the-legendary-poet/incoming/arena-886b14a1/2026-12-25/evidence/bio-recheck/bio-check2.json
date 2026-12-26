@@ -1,0 +1,26 @@
+{
+ "browser": "153.0.8010.0",
+ "results": {
+  "marina-tsvetaeva": {
+   "fullBioPhraseVisible": true,
+   "stubPhraseVisible": true,
+   "stubCount": 1,
+   "fullCount": 1,
+   "visibleChars": 12613
+  },
+  "alexander-pushkin": {
+   "fullBioPhraseVisible": true,
+   "stubPhraseVisible": true,
+   "stubCount": 1,
+   "fullCount": 1,
+   "visibleChars": 38205
+  },
+  "fyodor-tyutchev": {
+   "fullBioPhraseVisible": true,
+   "stubPhraseVisible": true,
+   "stubCount": 1,
+   "fullCount": 50,
+   "visibleChars": 35302
+  }
+ }
+}
