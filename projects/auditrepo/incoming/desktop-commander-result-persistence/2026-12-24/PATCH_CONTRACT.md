@@ -10,6 +10,7 @@
 | status=0 / fetch rejected | unknown | never |
 | HTTP 5xx / gateway error | unknown | never |
 | HTTP 400 + SQLSTATE 22P05 on completed result write | rejection_reported only if text-only failed receipt is confirmed | narrowly allowed |
+| HTTP 413 (Request Entity Too Large) | rejection_reported only if small text-only fallback is confirmed | narrowly allowed |
 | other HTTP/server errors | unknown unless backend contract proves no commit | no |
 
 ## Caller separation
@@ -33,6 +34,12 @@
 10. Genuine tool-execution exception writes failed exactly once.
 11. Persistence exception after successful tool return does not call failure reporter.
 12. Returned unknown persistence outcome does not call failure reporter.
+
+## Privacy and fallback payload checks
+
+- Arbitrary PostgREST error messages and exception text must not appear in telemetry or console logs.
+- Normalized error codes are accepted only when they match `[A-Z0-9_]{1,32}`.
+- The 22P05 and 413 fallback writes must omit the original `result` property and contain only a short fixed `error_message`.
 
 ## Acceptance
 
