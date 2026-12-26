@@ -437,3 +437,10 @@ grid-изоляция / initial-letter-буквица.
 - **Governed @main:** css md5 `dc88e38e`==sw; argon `df763beb…`==MANIFEST; preview `705e20db…`==MANIFEST. Регистр: «АНАЛИТИКА» в GillSeriesMobileBar.astro нет (sentence case); CSS полосы 320 строки 685–694 на месте. Gmail пуст.
 - **Issues:** #2604 CLOSED not_planned 25.12 22:37Z (поправка к stale-состоянию r45/r46); #2605 OPEN — дрейф-фикс уже в MAIN, рекомендовано владельцу закрыть.
 - **Ограничения:** локальный build/матрица на MAIN в песочнице не перезапускались (Node 22.22.3 < 22.23.4, нет браузеров); верификация = тождество дерева + hosted + live + governed + owner dist. «Очередной прогон» АСТРО MAX нового head не запушил (lane-ранов после 09:29Z нет) — разрешён merge-решением владельца. **Цель кампании (Gill Mobile + Desktop W57 в MAIN Product, live) достигнута.**
+
+## 2026-12-26 — волна 50 (r48) — пост-merge стабильность: MAIN/live без изменений, живой sw.js = dc88e38e; #2605 открыт, регистр без решения
+
+- **Снапшот вечера 26.12:** Product MAIN по-прежнему `67426ef82` (новых коммитов после merge 18:55:36Z нет); последние main-раны — CI Failure Diagnostics до 20:56:21Z, failures нет; live current.json → тот же релиз run 51993192221-1 digest `sha256:730c0d05…`. PR #2525 frozen: 222 комментария, updated 20:40:31Z. Evidence-ветка a7200f4c без изменений (`1fa284fd2`); lane кампании удалена (404).
+- **Живой SW-паритет (новый datum):** fetch gospod-bog.ru/sw.js → precache `/css/floating-cluster.css?v=dc88e38e` == repo css md5[:8] == repo sw.js литерал (r47). Дрейфа кэша live нет; CACHE_VERSION `gb-v264-reader-w57-candidate-20261217`.
+- **Открыто (владелец):** #2605 OPEN без активности с 25.12 22:47Z — фикс в MAIN, рекомендация закрыть как выполненный; регистр «АНАЛИТИКА» по-прежнему нет (sentence case), решения ни в комментариях, ни в Gmail (пуст, complete) нет; successor-PR'а по регистру нет. Отдельная draft-лейн #2575 (gill-settings touch targets) обновилась 19:15Z — вне кампании, не аудировалась.
+- **Ограничения:** READ-ONLY снапшот; локальной сборки нет (Node <22.23.4). Дальше по «ПРОДОЛЖАЙ» — мониторинг стабильности + фиксация решений владельца по #2605/регистру.
