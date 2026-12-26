@@ -1,0 +1,287 @@
+{
+ "generatedFrom": "originals/ (Product 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5)",
+ "crossCheck": {
+  "clusterMembershipsAdmitted": true,
+  "distinctPersonsInClusters": true,
+  "personsOutsideAllClusters": true,
+  "emptyClustersCount": true,
+  "jacobSonsAdmitted": true,
+  "fathersReviewed": true,
+  "fathersPending": true,
+  "leahReviewed": true,
+  "rachelReviewed": true
+ },
+ "recount": {
+  "clusterMembershipsAdmitted": 355,
+  "distinctPersonsInClusters": 143,
+  "personsOutsideAllClusters": 11,
+  "outsideIds": [
+   "eve--gen-3-20",
+   "canaan--gen-9-18",
+   "rahab--jos-2-1",
+   "ruth--rut-1-4",
+   "rebekah--gen-22-23",
+   "bethuel--gen-22-22",
+   "leah--gen-29-16",
+   "rachel--gen-29-6",
+   "laban--gen-24-29",
+   "bathsheba--2sa-11-3",
+   "tamar--gen-38-6"
+  ],
+  "emptyClusters": [
+   "ishmaelites",
+   "return-from-exile",
+   "lords-relatives",
+   "disciples-apostles"
+  ],
+  "perCluster": [
+   {
+    "id": "antediluvian-patriarchs",
+    "corpus": 25,
+    "admitted": 14
+   },
+   {
+    "id": "nations-of-noah",
+    "corpus": 63,
+    "admitted": 25
+   },
+   {
+    "id": "abraham-descendants",
+    "corpus": 764,
+    "admitted": 102
+   },
+   {
+    "id": "ishmaelites",
+    "corpus": 19,
+    "admitted": 0
+   },
+   {
+    "id": "esau-edom",
+    "corpus": 17,
+    "admitted": 1
+   },
+   {
+    "id": "tribes-12",
+    "corpus": 12,
+    "admitted": 12
+   },
+   {
+    "id": "levites",
+    "corpus": 266,
+    "admitted": 10
+   },
+   {
+    "id": "priests",
+    "corpus": 61,
+    "admitted": 3
+   },
+   {
+    "id": "house-of-david",
+    "corpus": 173,
+    "admitted": 70
+   },
+   {
+    "id": "return-from-exile",
+    "corpus": 583,
+    "admitted": 0
+   },
+   {
+    "id": "matthew-1",
+    "corpus": 42,
+    "admitted": 42
+   },
+   {
+    "id": "luke-3",
+    "corpus": 76,
+    "admitted": 76
+   },
+   {
+    "id": "lords-relatives",
+    "corpus": 4,
+    "admitted": 0
+   },
+   {
+    "id": "disciples-apostles",
+    "corpus": 14,
+    "admitted": 0
+   }
+  ],
+  "jacobSonsAdmitted": 12,
+  "jacobSonsTotal": 12,
+  "fatherEdgeStatus": [
+   {
+    "son": "reuben--gen-29-32",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "simeon--gen-29-33",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "levi--gen-29-34",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "judah--gen-29-35",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "dan--gen-30-6",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "naphtali--gen-30-8",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "gad--gen-30-11",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "asher--gen-30-13",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "issachar--gen-30-18",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "zebulun--gen-30-20",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "joseph--gen-30-24",
+    "status": "relation-level-review-pending"
+   },
+   {
+    "son": "benjamin--gen-35-18",
+    "status": "relation-level-review-pending"
+   }
+  ],
+  "motherEdgeStatus": [
+   {
+    "son": "reuben--gen-29-32",
+    "label": "Лия",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "simeon--gen-29-33",
+    "label": "Лия",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "levi--gen-29-34",
+    "label": "Лия",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "judah--gen-29-35",
+    "label": "Лия",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "dan--gen-30-6",
+    "label": "Валла",
+    "status": "not-certified"
+   },
+   {
+    "son": "naphtali--gen-30-8",
+    "label": "Валла",
+    "status": "not-certified"
+   },
+   {
+    "son": "gad--gen-30-11",
+    "label": "Зелфа",
+    "status": "not-certified"
+   },
+   {
+    "son": "asher--gen-30-13",
+    "label": "Зелфа",
+    "status": "not-certified"
+   },
+   {
+    "son": "issachar--gen-30-18",
+    "label": "Лия",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "zebulun--gen-30-20",
+    "label": "Лия",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "joseph--gen-30-24",
+    "label": "Рахиль",
+    "status": "editorially-reviewed"
+   },
+   {
+    "son": "benjamin--gen-35-18",
+    "label": "Рахиль",
+    "status": "editorially-reviewed"
+   }
+  ],
+  "fathersReviewed": 1,
+  "fathersPending": 11,
+  "mothersReviewedByLabel": {
+   "Лия": 6,
+   "Рахиль": 2
+  },
+  "sonsWithoutCertifiedMother": [
+   "dan--gen-30-6",
+   "naphtali--gen-30-8",
+   "gad--gen-30-11",
+   "asher--gen-30-13"
+  ]
+ },
+ "contextPreservation": {
+  "untouchedNodes": 23,
+  "maxDisplacement": 0,
+  "pass": true
+ },
+ "fanContract": {
+  "clustersWithRealNodes": 10,
+  "realMemberNodesTotal": 355,
+  "fanCurvesTotal": 355,
+  "emptyClustersMarked": 4,
+  "crossingsProxy": {
+   "antediluvian-patriarchs": 91,
+   "nations-of-noah": 300,
+   "abraham-descendants": 5151,
+   "ishmaelites": 0,
+   "esau-edom": 0,
+   "tribes-12": 66,
+   "levites": 45,
+   "priests": 3,
+   "house-of-david": 2415,
+   "return-from-exile": 0,
+   "matthew-1": 861,
+   "luke-3": 2850,
+   "lords-relatives": 0,
+   "disciples-apostles": 0
+  }
+ },
+ "budget": {
+  "elementsL0": 1178,
+  "elementsL1": 106,
+  "measuredFluidLimit": 10000,
+  "withinMeasuredLimit": true
+ },
+ "negativeControls": {
+  "rawOnlyCounters": {
+   "detected": false,
+   "expectation": "должны быть обнаружены как нарушение dual-counter контракта",
+   "note": "контракт ловит raw-only (сцена использует двойные бейджи)"
+  },
+  "decorativeFan": {
+   "detected": true,
+   "expectation": "декоративный веер (13 точек без id) даёт realMemberNodes=0",
+   "note": "проверено: такой веер НЕ создаёт настоящих узлов — контракт ловит (см. research/REPORT.md NC2)"
+  }
+ },
+ "svg": {
+  "l0": "evidence/specimen-l0.svg",
+  "l0dark": "evidence/specimen-l0-dark.svg",
+  "l1": "evidence/specimen-l1-jacob.svg",
+  "l1dark": "evidence/specimen-l1-jacob-dark.svg"
+ }
+}

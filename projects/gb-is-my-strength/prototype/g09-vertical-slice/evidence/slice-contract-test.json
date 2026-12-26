@@ -1,0 +1,91 @@
+{
+ "suite": "g09-slice-contract",
+ "wave": 4,
+ "date": "2026-12-10",
+ "results": [
+  {
+   "name": "T1-scenes",
+   "ok": true,
+   "detail": {
+    "anchors": 10,
+    "clusters": 14
+   }
+  },
+  {
+   "name": "T2-delta-zero",
+   "ok": true,
+   "detail": {
+    "checked": 23,
+    "delta": 0
+   }
+  },
+  {
+   "name": "T3-fathers",
+   "ok": true,
+   "detail": {
+    "sons": 12,
+    "reviewed": 1
+   }
+  },
+  {
+   "name": "T4-mothers",
+   "ok": true,
+   "detail": {
+    "unrecorded": [
+     "Асир",
+     "Гад",
+     "Дан",
+     "Неффалим"
+    ],
+    "judah": {
+     "status": "reviewed",
+     "layer": "relation",
+     "mother": "leah--gen-29-16"
+    }
+   }
+  },
+  {
+   "name": "T5-return",
+   "ok": true,
+   "detail": {
+    "rels": 3,
+    "integrity": true
+   }
+  },
+  {
+   "name": "T6-fans",
+   "ok": true,
+   "detail": {
+    "curves": 355,
+    "uniqueMembers": 143,
+    "allReal": true
+   }
+  },
+  {
+   "name": "T7-vt-names",
+   "ok": true,
+   "detail": {
+    "count": 14
+   }
+  },
+  {
+   "name": "T8-negative-control",
+   "ok": true,
+   "detail": {
+    "delta": 3
+   }
+  },
+  {
+   "name": "T9-render-smoke",
+   "ok": true,
+   "detail": {
+    "bytes": [
+     46440,
+     11704,
+     1689
+    ]
+   }
+  }
+ ],
+ "pass": true
+}

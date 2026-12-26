@@ -1,0 +1,36 @@
+{
+ "kind": "g09-l2-person",
+ "person": "judah--gen-29-35",
+ "name": "Иуда",
+ "nameHe": "יְהוּדָה",
+ "role": "patriarch",
+ "lineage": "messianic",
+ "firstRef": "Быт 29:35",
+ "ref": "Быт 29:35, 38:1–30, 49:8–12; Мф 1:2–3; Откр 5:5",
+ "significance": "Царственное колено. «Не отойдёт скипетр от Иуды» (Быт 49:10).",
+ "chronologyMT": null,
+ "relations": [
+  {
+   "to": "israel--gen-25-26",
+   "name": "Иаков",
+   "dir": "in",
+   "role": "father",
+   "status": "reviewed"
+  },
+  {
+   "to": "perez--gen-38-29",
+   "name": "Фарес",
+   "dir": "out",
+   "role": "father",
+   "status": "reviewed"
+  },
+  {
+   "to": "leah--gen-29-16",
+   "name": "Лия",
+   "dir": "in",
+   "role": "mother",
+   "status": "reviewed"
+  }
+ ],
+ "returnContract": "возврат к предыдущему виду с сохранением контекста (Δ=0)"
+}
