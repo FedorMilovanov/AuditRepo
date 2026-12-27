@@ -9,3 +9,5 @@
 - Отдельное обращение о сторонних платных действиях: см. PAID_ACTIONS. Не публиковать частные номера и переписку.
 
 Не писать повторно без нового факта или запроса поддержки. При новом письме сверить оригинал и обновить только соответствующий случай.
+
+Dec 27 supplemental search: five older distinct support threads recovered (Aug 5–9, Oct 4, Nov 5, Nov 8/Dec 3, Dec 2). See HISTORICAL_PRODUCT_FEEDBACK.md. Latest usage reply remains Dec 23 in searched mailbox; no newer substantive reply surfaced. Private originals remain in Gmail.
