@@ -16,3 +16,5 @@
 
 - [Historical product feedback](HISTORICAL_PRODUCT_FEEDBACK.md): August–December cases OA-009–016.
 - [Public community contributions](PUBLIC_COMMUNITY.md): verified author post and external reports.
+
+- [Image generation research](IMAGE_GENERATION_RESEARCH.md): recovered TheLegendaryPoet evidence and existing mitigation protocols.
