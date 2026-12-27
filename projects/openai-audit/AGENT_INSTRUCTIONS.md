@@ -1,3 +1,5 @@
 # Agent instructions
 
 Read DOC_MAP, MASTER_FINDINGS, relevant #773 sections/comments before any work. Preserve stable IDs; update existing records, do not create duplicate cases or repeat public posts. Separate observation, documentation, support acknowledgement, hypothesis, verified cause and fix. Check current evidence only when needed; no generic repeated experiments. Do not claim refund, escalation, backend routing or erroneous debit without evidence. Never publish private correspondence, raw HAR, credentials or account identifiers. No paid reproduction or support submission without owner authorization. For new evidence record date, source, conditions, missing fields, status and next action. Autonomy belongs to PromptRepo, Commander/Arena to their own projects. This department is a navigation layer, not a second active engineering bug matrix.
+
+Use constructive, neutral language. Seek useful improvements for OpenAI and its users, not publicity through accusations. Record successful changes and corrections as well as unresolved issues. Distinguish the Instant autonomy track from the wider scope of PromptRepo.
