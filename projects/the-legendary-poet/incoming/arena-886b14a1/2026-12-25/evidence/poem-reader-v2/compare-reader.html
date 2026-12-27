@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение: интерактивное чтение стихов — старая и новая версия</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #0b0b0b; color: #e8e2d0; }
+  header { padding: 18px 20px 8px; border-bottom: 1px solid #222; }
+  h1 { font-size: 20px; margin: 0 0 6px; color: #d4af37; font-weight: 600; }
+  .lead { margin: 0; color: #b9b2a0; max-width: 980px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 20px; position: sticky; top: 0; background: #0b0b0b; z-index: 5; border-bottom: 1px solid #222; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #3a3320; background: #15130c; color: #e8e2d0; cursor: pointer; }
+  button[aria-pressed="true"] { background: #d4af37; color: #111; border-color: #d4af37; font-weight: 600; }
+  .note { color: #9c957f; font-size: 13px; }
+  .grid { display: grid; gap: 16px; padding: 16px 20px 40px; }
+  .mobile .grid { grid-template-columns: 390px 390px; justify-content: start; }
+  .desktop .grid { grid-template-columns: 1fr; }
+  .panel h2 { font-size: 15px; margin: 0 0 8px; color: #d4af37; font-weight: 600; }
+  .panel p { margin: 0 0 8px; color: #9c957f; font-size: 13px; }
+  iframe { border: 1px solid #2a2415; border-radius: 14px; background: #000; display: block; }
+  .mobile iframe { width: 390px; height: 844px; }
+  .desktop iframe { width: 100%; height: 900px; }
+  .checks { padding: 0 20px 30px; color: #b9b2a0; max-width: 980px; }
+  .checks li { margin: 4px 0; }
+</style>
+</head>
+<body class="mobile">
+<header>
+  <h1>Интерактивное чтение стихов: старая и новая версия</h1>
+  <p class="lead">Слева — текущая версия (покомпонентная анимация framer-motion). Справа — прототип v2 (CSS, слои чернил). Наведите указатель на слово или коснитесь его и подержите: увеличение, свечение, соседи, размытие и отметка «прочитано» должны совпадать. Страница Пушкина, «Пророк».</p>
+</header>
+<div class="controls">
+  <button id="m" aria-pressed="true">Мобильная 390×844</button>
+  <button id="d" aria-pressed="false">Компьютер 1440</button>
+  <span class="note">Обе панели живые: можно листать и наводить в каждой отдельно.</span>
+</div>
+<div class="grid" id="grid">
+  <section class="panel">
+    <h2>Старая версия (текущая, framer-motion)</h2>
+    <p>Сборка 267d40f6 без изменений. Основа сравнения.</p>
+    <iframe src="/poets/alexander-pushkin/" title="Старая версия" loading="eager"></iframe>
+  </section>
+  <section class="panel">
+    <h2>Новая версия (прототип v2, CSS)</h2>
+    <p>Та же страница с переключателем ?poemReader=css. Внешний вид тот же, вычисления другие.</p>
+    <iframe src="/poets/alexander-pushkin/?poemReader=css" title="Новая версия" loading="eager"></iframe>
+  </section>
+</div>
+<section class="checks">
+  <p><strong>Что смотреть:</strong></p>
+  <ul>
+    <li>Наведение на слово: масштаб, золотой цвет, свечение, сдвиг соседних слов.</li>
+    <li>Задержка ~0,65 с: слово укрупняется и светится, остальные строки размываются.</li>
+    <li>Уход курсора: возврат слова, золотая отметка «прочитано» и черта под словом остаются.</li>
+    <li>Мобильная: прокрутите и коснитесь слова. Касание на телефоне не проверено на реальном экране.</li>
+  </ul>
+  <p class="note">Замеры производительности (Lighthouse, мобильный CPU ×4): TBT 5,1–5,5 с → 0,6–0,9 с. Подробности в REPORT.md. Это сравнение внешнего вида, не финальное решение.</p>
+</section>
+<script>
+  const body = document.body, grid = document.getElementById('grid');
+  const m = document.getElementById('m'), d = document.getElementById('d');
+  function set(mode) {
+    body.className = mode;
+    m.setAttribute('aria-pressed', mode === 'mobile');
+    d.setAttribute('aria-pressed', mode === 'desktop');
+  }
+  m.onclick = () => set('mobile');
+  d.onclick = () => set('desktop');
+</script>
+</body>
+</html>
