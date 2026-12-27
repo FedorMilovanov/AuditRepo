@@ -13,3 +13,8 @@
 ## AuditRepo lifecycle
 
 [WORK_QUEUE](WORK_QUEUE.md) · [Verified matrix](verified/MASTER_BUG_MATRIX.md) · [System themes](verified/SYSTEM_THEMES.md) · [Closure ledger](verified/CLOSURE_LEDGER.md). The findings register is research history, not a confirmed defect matrix. External product source is not owned by this project.
+
+- [Historical product feedback](HISTORICAL_PRODUCT_FEEDBACK.md): August–December cases OA-009–016.
+- [Public community contributions](PUBLIC_COMMUNITY.md): verified author post and external reports.
+
+- [Image generation research](IMAGE_GENERATION_RESEARCH.md): recovered TheLegendaryPoet evidence and existing mitigation protocols.
