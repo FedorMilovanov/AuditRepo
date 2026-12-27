@@ -23,3 +23,38 @@ Implementation anchors: [PR 663](https://github.com/FedorMilovanov/TheLegendaryP
 [Cover AGENT](https://github.com/FedorMilovanov/TheLegendaryPoet/blob/main/suno/covers/AGENT.md), blob fd678c5b6c58ae02fdc2937c9cb4073bc0114427, includes Nov 25 GPT Image limitations, independent-artwork contract, base/reference role separation and protected-region verification. Local master-lock compositing is an explicitly authorized alternative, not equivalent to generator editing. [Borodino manifest](https://github.com/FedorMilovanov/TheLegendaryPoet/blob/main/suno/clips/projects/borodino.md) blob aad70c4f257821dc12a75ecd6bb7ffabad8127ea; [Mayakovsky manifest](https://github.com/FedorMilovanov/TheLegendaryPoet/blob/main/suno/clips/projects/mayakovsky-elka-budet.md) blob 61c8534999b6521bd657c51f913472413a910ec4.
 
 Official [Image generation API guide](https://developers.openai.com/api/docs/guides/image-generation), checked Dec 27, documents explicit generate/edit/auto action in Responses API and separate Image API endpoints. Constructive ChatGPT proposal: expose explicit new-image versus edit intent, reference roles and independent-output count; provide visible confirmation of actual inputs and protected-region limitations. API capabilities do not establish ChatGPT internal routing or historical model version. No new experiment performed.
+
+## Recovered contemporary conversation excerpts (Nov 5 and 8)
+Private Library transcript dated Nov 5: requested ten standalone 16:9 scenes; reported three attempts yielding two collages and one portrait, zero accepted of ten. Two subsequent distinct briefs (ice-covered maple without people; macro maple branch without people) reportedly returned the previous young-man/birch portrait. Contemporary assistant claimed stale description was passed upstream; raw tool payload and original output files not independently verified. Owner corrected tree identification. Support escalation reportedly included three example images; previously indexed support thread remains authoritative for correspondence. This enriches OA-013/016, not a new independent incident.
+Nov 8 Library conversation excerpts associated with two image files report a 22-item support escalation covering approved-title drift, wrong image workflow, portrait fidelity, translation consistency, unnecessary complexity and premature completion claims. Owner explicitly objected to another generation after selection. Full 22-item letter and actual attachments should be recovered before claiming complete item-level coverage. Enriches OA-014/011. Private filenames, images and identifiers withheld from public repository.
+
+## Original support report recovered in full — Nov 7–8
+The original sent Gmail report and three subsequent messages were re-read Dec 27. The 22 reported failures are indexed below in original order; these are session observations, not 22 confirmed platform defects.
+
+1. Approved title replaced by literal source translation.
+2. HIGHLIGHTS label repeated on SHORTS.
+3. Same title recycled across distinct videos.
+4. Unrequested regeneration after owner acceptance.
+5. Confused aspect ratio and approved asset inventory.
+6. Python/PIL substituted for explicitly requested GPT Image.
+7. Whole portrait regenerated instead of text-only edit.
+8. Large black rectangle obscured original design.
+9. Face/mouth distortion during localized correction.
+10. Brightness, composition and typography drift.
+11. Old titles repeated without text validation.
+12. Incorrect count and duplicate outputs counted as progress.
+13. Known Scripture citation-to-clock-time defect in third-party dubbing not caught by agent QA.
+14. Translation lost substantive qualifiers.
+15. ASR treated as listening approval.
+16. Arbitrary short excerpts and overlapping subtitles/waveforms.
+17. Excessive scripts, branches, renders and process complexity for bounded task.
+18. Drafts mixed with final deliverables.
+19. Premature completion claims despite unresolved checks.
+20. Unsupported delivery links and empty visual placeholders.
+21. Explicit constraints lost across long conversation.
+22. Escalation delayed while repeating failing workflow.
+
+Items 13–16 concern editorial QA, including third-party dubbing, not proven OpenAI image defects. Items 17–22 concern agent execution quality, not billing or autonomy duration. Existing OA-014 covers this report; no duplicate OA IDs.
+
+## Dec 3–4 follow-up: stronger paired evidence
+Approximately 23:57–00:30 UTC+3. French night bivouac requested -> Russian daylight artillery; French dragoon tending horse -> Russian infantry assault with artillery; quiet closing scene without people -> pointing artillery commander (less specified brief, weaker case); close-up hands sharing rye bread without faces/weapons -> successful control. Four surfaced generation IDs retained in private original email, not verified API request IDs. New conversation reportedly did not reliably resolve symptoms. No HAR captured. Support requested conversation link, per-ID times, creation/edit distinction and browser version; no engineering resolution or escalation completion confirmed. Do not publish private IDs or share conversations without owner authorization.
