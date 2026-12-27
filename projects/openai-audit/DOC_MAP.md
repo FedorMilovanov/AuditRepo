@@ -9,3 +9,7 @@
 - [CHRONOLOGY](CHRONOLOGY.md): события.
 - [AGENT_INSTRUCTIONS](AGENT_INSTRUCTIONS.md): правила без повторов.
 - [AuditRepo #773](https://github.com/FedorMilovanov/AuditRepo/issues/773): полный исторический отчёт и комментарии.
+
+## AuditRepo lifecycle
+
+[WORK_QUEUE](WORK_QUEUE.md) · [Verified matrix](verified/MASTER_BUG_MATRIX.md) · [System themes](verified/SYSTEM_THEMES.md) · [Closure ledger](verified/CLOSURE_LEDGER.md). The findings register is research history, not a confirmed defect matrix. External product source is not owned by this project.
