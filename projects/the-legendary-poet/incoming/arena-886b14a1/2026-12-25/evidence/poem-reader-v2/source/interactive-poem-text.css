@@ -1,0 +1,139 @@
+/*
+ * Presentation for InteractivePoemTextCss.
+ *
+ * Mirrors the framer-motion states of InteractivePoemText (resting, read, hovered,
+ * neighbour, focused, sibling-blurred, returning). Colour and glow are drawn in two
+ * "ink" layers that are copies of the word (content: attr(data-ink)):
+ *   ::before  read / returning / hovered gold layer, fades by opacity
+ *   ::after   hovered and focused glow layer, fades by opacity; focus uses a paler tint
+ * Opacity and transform are compositor-friendly; colour and text-shadow are not
+ * transitioned on the many words that a pointer sweep touches.
+ */
+
+.ipt-root .pw {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  color: rgba(255, 255, 255, 0.9);
+  transform: none;
+  opacity: 1;
+  transition: transform var(--poem-spring-rest-duration) var(--poem-spring-rest);
+}
+
+.ipt-root .pw::before,
+.ipt-root .pw::after {
+  content: attr(data-ink);
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ipt-root .pw::before {
+  color: #d4af37;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.22);
+  transition: opacity 0.55s var(--poem-ease);
+}
+
+.ipt-root .pw::after {
+  color: #d4af37;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.45), 0 0 24px rgba(212, 175, 55, 0.12);
+  transition: opacity 0.3s var(--poem-ease);
+}
+
+/* Read: gold layer stays visible after the pointer leaves. */
+.ipt-root .pw.is-read::before,
+.ipt-root .pw.is-return::before,
+.ipt-root .pw.is-hover::before {
+  opacity: 1;
+}
+
+/* Hovered word: spring overshoot (stiffness 420, damping 16). */
+.ipt-root .pw.is-hover {
+  z-index: 1;
+  transform: translateY(-3px) scale(1.1);
+  transition: transform var(--poem-spring-hover-duration) var(--poem-spring-hover);
+}
+.ipt-root .pw.is-hover::after {
+  opacity: 1;
+}
+
+/* Returning after leaving a word. */
+.ipt-root .pw.is-return {
+  transform: translateY(-1px) scale(1.06);
+  transition: transform 0.7s var(--poem-ease);
+}
+
+/* Immediate neighbours of the hovered word (only before focus). */
+.ipt-root .pw.is-near {
+  transform: translate(var(--nx, 0px), -1px) scale(1.035);
+  color: rgba(255, 255, 255, 0.86);
+  opacity: 0.9;
+  transition: transform var(--poem-spring-near-duration) var(--poem-spring-near), opacity 0.3s var(--poem-ease);
+}
+
+/* Focused word after dwell: large lift, pale glow. */
+.ipt-root .pw.is-focus {
+  z-index: 20;
+  transform: translateY(-7px) scale(1.42);
+  transition: transform 0.82s var(--poem-ease);
+}
+.ipt-root .pw.is-focus::after {
+  opacity: 1;
+  color: #f5e6a3;
+  text-shadow: 0 0 16px rgba(245, 230, 163, 0.62), 0 0 42px rgba(212, 175, 55, 0.22);
+}
+
+/* Words that carry a gold ink layer hide their white base so the glyph edges do not fringe. */
+.ipt-root .pw.is-read,
+.ipt-root .pw.is-hover,
+.ipt-root .pw.is-focus {
+  color: transparent;
+}
+
+/* While one word is focused, every other word recedes. */
+.ipt-root.is-focusing .pw:not(.is-focus) {
+  transform: scale(0.98);
+  opacity: 0.42;
+  filter: blur(3.2px);
+  transition: transform 0.62s var(--poem-ease), opacity 0.62s var(--poem-ease), filter 0.62s var(--poem-ease);
+}
+.ipt-root.is-focusing .pw:not(.is-focus)::before,
+.ipt-root.is-focusing .pw:not(.is-focus)::after {
+  opacity: 0;
+}
+.ipt-root.is-focusing .pw:not(.is-focus) {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Underline rule: read, hovered and focused words (same 1px rule as the original). */
+.ipt-root .pw-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: rgba(212, 175, 55, 0.4);
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+.ipt-root .pw.is-read .pw-rule,
+.ipt-root .pw.is-hover .pw-rule,
+.ipt-root .pw.is-focus .pw-rule {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ipt-root .pw,
+  .ipt-root .pw::before,
+  .ipt-root .pw::after,
+  .ipt-root .pw-rule {
+    transition-duration: 0.01ms !important;
+    transition-timing-function: linear !important;
+  }
+}

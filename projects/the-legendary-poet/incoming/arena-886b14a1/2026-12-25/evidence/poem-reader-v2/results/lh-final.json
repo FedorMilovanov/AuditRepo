@@ -1,0 +1,74 @@
+[
+ {
+  "label": "old",
+  "profile": "mobile_cpu4",
+  "perf": 0.7,
+  "tbt": 5538,
+  "lcp": 1439,
+  "fcp": 728,
+  "tti": 7503
+ },
+ {
+  "label": "old",
+  "profile": "desktop",
+  "perf": 0.69,
+  "tbt": 1072,
+  "lcp": 1109,
+  "fcp": 513,
+  "tti": 1941
+ },
+ {
+  "label": "css",
+  "profile": "mobile_cpu4",
+  "perf": 0.84,
+  "tbt": 639,
+  "lcp": 1343,
+  "fcp": 773,
+  "tti": 2361
+ },
+ {
+  "label": "css",
+  "profile": "desktop",
+  "perf": 0.97,
+  "tbt": 120,
+  "lcp": 898,
+  "fcp": 441,
+  "tti": 772
+ },
+ {
+  "label": "old",
+  "profile": "mobile_cpu4",
+  "perf": 0.7,
+  "tbt": 5094,
+  "lcp": 1490,
+  "fcp": 804,
+  "tti": 7017
+ },
+ {
+  "label": "old",
+  "profile": "desktop",
+  "perf": 0.69,
+  "tbt": 1088,
+  "lcp": 1126,
+  "fcp": 447,
+  "tti": 2007
+ },
+ {
+  "label": "css",
+  "profile": "mobile_cpu4",
+  "perf": 0.8,
+  "tbt": 874,
+  "lcp": 1283,
+  "fcp": 645,
+  "tti": 2620
+ },
+ {
+  "label": "css",
+  "profile": "desktop",
+  "perf": 0.98,
+  "tbt": 99,
+  "lcp": 849,
+  "fcp": 418,
+  "tti": 707
+ }
+]

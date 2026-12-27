@@ -1,0 +1,50 @@
+{
+ "desktop.old": {
+  "n": 120,
+  "mean": 5.12,
+  "median": 4,
+  "p95": 15.5,
+  "max": 18.5,
+  "visualWords": 134,
+  "scriptS": 1.661,
+  "styleS": 0.703,
+  "layoutS": 0.206,
+  "taskS": 3.418
+ },
+ "desktop.css": {
+  "n": 120,
+  "mean": 4.97,
+  "median": 4.3,
+  "p95": 11.7,
+  "max": 20.5,
+  "visualWords": 134,
+  "scriptS": 0.416,
+  "styleS": 0.603,
+  "layoutS": 0.176,
+  "taskS": 1.843
+ },
+ "mobile_cpu4.old": {
+  "n": 120,
+  "mean": 14.98,
+  "median": 15.2,
+  "p95": 21.1,
+  "max": 45.4,
+  "visualWords": 134,
+  "scriptS": 3.567,
+  "styleS": 2.295,
+  "layoutS": 0.872,
+  "taskS": 8.416
+ },
+ "mobile_cpu4.css": {
+  "n": 120,
+  "mean": 16.15,
+  "median": 16.6,
+  "p95": 25.4,
+  "max": 37.3,
+  "visualWords": 134,
+  "scriptS": 1.002,
+  "styleS": 2.084,
+  "layoutS": 0.621,
+  "taskS": 5.325
+ }
+}

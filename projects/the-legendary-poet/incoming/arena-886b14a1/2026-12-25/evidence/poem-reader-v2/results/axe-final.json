@@ -1,0 +1,16 @@
+{
+ "old": {
+  "violations": [],
+  "passes": 1,
+  "incomplete": 1,
+  "visualAriaHidden": "true",
+  "selectable": "text"
+ },
+ "css": {
+  "violations": [],
+  "passes": 1,
+  "incomplete": 1,
+  "visualAriaHidden": "true",
+  "selectable": "text"
+ }
+}

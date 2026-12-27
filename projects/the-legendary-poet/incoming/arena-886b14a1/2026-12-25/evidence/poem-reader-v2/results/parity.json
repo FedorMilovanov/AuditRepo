@@ -1,0 +1,318 @@
+{
+ "desktop.old": {
+  "keyWord": "мрачной",
+  "rest": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "restNeighbor": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "hover": {
+   "scale": 1.096,
+   "ty": -2.9,
+   "colour": "rgba(214, 179, 74, 0.996)",
+   "glow": true,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "focusedAtHover": false,
+  "hoverNeighbor": {
+   "scale": 1.033,
+   "ty": -1,
+   "colour": "rgba(255, 255, 255, 0.863)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 0.9
+  },
+  "hoverFarWord": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "focus": {
+   "scale": 1.42,
+   "ty": -7,
+   "colour": "rgb(245, 230, 163)",
+   "glow": true,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "focusSibling": {
+   "scale": 0.98,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.68)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 0.42
+  },
+  "afterLeave": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgb(212, 175, 55)",
+   "glow": true,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "afterLeaveSibling": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "canonicalText": "Духовной жаждою томим,\nВ пустыне мрачной я влачился, —\nИ шестикрылый серафим\nНа перепутье мне явился.\nПерстами легкими как сон\nМоих зениц коснулся он.\nОтверзлись вещие зеницы,\nКак у испуганной орлицы.",
+  "visualAriaHidden": "true",
+  "wordCount": 0
+ },
+ "desktop.css": {
+  "keyWord": "мрачной",
+  "rest": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "restNeighbor": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "hover": {
+   "scale": 1.106,
+   "ty": -3.2,
+   "colour": "rgb(212, 175, 55)",
+   "glow": true,
+   "filter": "none",
+   "opacity": 1
+  },
+  "focusedAtHover": false,
+  "hoverNeighbor": {
+   "scale": 1.034,
+   "ty": -1,
+   "colour": "rgba(255, 255, 255, 0.86)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 0.9
+  },
+  "hoverFarWord": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "focus": {
+   "scale": 1.42,
+   "ty": -7,
+   "colour": "rgb(245, 230, 163)",
+   "glow": true,
+   "filter": "none",
+   "opacity": 1
+  },
+  "focusSibling": {
+   "scale": 0.98,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.68)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 0.42
+  },
+  "afterLeave": {
+   "scale": 1.005,
+   "ty": -0.1,
+   "colour": "rgb(212, 175, 55)",
+   "glow": true,
+   "filter": "none",
+   "opacity": 1
+  },
+  "afterLeaveSibling": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "canonicalText": "Духовной жаждою томим,\nВ пустыне мрачной я влачился, —\nИ шестикрылый серафим\nНа перепутье мне явился.\nПерстами легкими как сон\nМоих зениц коснулся он.\nОтверзлись вещие зеницы,\nКак у испуганной орлицы.",
+  "visualAriaHidden": "true",
+  "wordCount": 1002
+ },
+ "mobile.old": {
+  "keyWord": "мрачной",
+  "rest": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "restNeighbor": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "hover": {
+   "scale": 1.108,
+   "ty": -3.2,
+   "colour": "rgb(208, 167, 0)",
+   "glow": true,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "focusedAtHover": false,
+  "hoverNeighbor": {
+   "scale": 1.034,
+   "ty": -1,
+   "colour": "rgba(255, 255, 255, 0.863)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 0.9
+  },
+  "hoverFarWord": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "focus": {
+   "scale": 1.42,
+   "ty": -7,
+   "colour": "rgb(245, 230, 163)",
+   "glow": true,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "focusSibling": {
+   "scale": 0.98,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.68)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 0.42
+  },
+  "afterLeave": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgb(212, 175, 55)",
+   "glow": true,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "afterLeaveSibling": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 1
+  },
+  "canonicalText": "Духовной жаждою томим,\nВ пустыне мрачной я влачился, —\nИ шестикрылый серафим\nНа перепутье мне явился.\nПерстами легкими как сон\nМоих зениц коснулся он.\nОтверзлись вещие зеницы,\nКак у испуганной орлицы.",
+  "visualAriaHidden": "true",
+  "wordCount": 0
+ },
+ "mobile.css": {
+  "keyWord": "мрачной",
+  "rest": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "restNeighbor": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "hover": {
+   "scale": 1.101,
+   "ty": -3,
+   "colour": "rgb(212, 175, 55)",
+   "glow": true,
+   "filter": "none",
+   "opacity": 1
+  },
+  "focusedAtHover": false,
+  "hoverNeighbor": {
+   "scale": 1.033,
+   "ty": -1,
+   "colour": "rgba(255, 255, 255, 0.86)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 0.9
+  },
+  "hoverFarWord": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "focus": {
+   "scale": 1.42,
+   "ty": -7,
+   "colour": "rgb(245, 230, 163)",
+   "glow": true,
+   "filter": "none",
+   "opacity": 1
+  },
+  "focusSibling": {
+   "scale": 0.98,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.68)",
+   "glow": false,
+   "filter": "blur",
+   "opacity": 0.42
+  },
+  "afterLeave": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgb(212, 175, 55)",
+   "glow": true,
+   "filter": "none",
+   "opacity": 1
+  },
+  "afterLeaveSibling": {
+   "scale": 1,
+   "ty": 0,
+   "colour": "rgba(255, 255, 255, 0.9)",
+   "glow": false,
+   "filter": "none",
+   "opacity": 1
+  },
+  "canonicalText": "Духовной жаждою томим,\nВ пустыне мрачной я влачился, —\nИ шестикрылый серафим\nНа перепутье мне явился.\nПерстами легкими как сон\nМоих зениц коснулся он.\nОтверзлись вещие зеницы,\nКак у испуганной орлицы.",
+  "visualAriaHidden": "true",
+  "wordCount": 1002
+ }
+}
