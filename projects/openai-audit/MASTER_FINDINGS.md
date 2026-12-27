@@ -12,3 +12,6 @@
 | OA-008 | Client-side fallback/override | Поля запроса наблюдались; семантика backend неизвестна |
 
 Не считать эти строки подтверждёнными дефектами. Полные измерения, публикации, отрицательные результаты и история: #773 и тематические документы. Не открывать дубли.
+
+## Additional historical findings OA-009–016
+See [Historical product feedback](HISTORICAL_PRODUCT_FEEDBACK.md) for eight additional distinct observations from five support threads. No current defect admission.
