@@ -4,6 +4,7 @@
 - **AuditRepo intake:** `arena-72d45781`, dated `2026-12-10`
 - **Report type:** `production-like-dist-audit` + `browser-audit` / current-main reverify
 - **Product source anchor:** `475e575d387399f5a846abfe44b98f1610378f2d`
+- **Audited anchor:** Product `main` at `475e575d387399f5a846abfe44b98f1610378f2d`; isolated production-like dist snapshot
 - **Scope:** read-only reproduction of the five existing Reader findings represented by the open `SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE` lane
 
 ## Decision boundary
