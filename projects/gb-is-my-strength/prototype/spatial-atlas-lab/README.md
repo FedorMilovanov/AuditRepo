@@ -23,6 +23,7 @@ Pure, zero-global-state, dependency-free TypeScript modules ready for `TACTILE` 
 - [`render-core/benchmark_pflp.mjs`](./render-core/benchmark_pflp.mjs) — Comparative 4-model PFLP benchmark across all 11 `karty/<map>/route.json` (`144` places) + D-12 dense cluster (`evidence/pflp-hybrid-benchmark.json`).
 - [`render-core/verify_max_solo_defects.mjs`](./render-core/verify_max_solo_defects.mjs) — Reproducible probe & fix verification for 6 open `MAX SOLO` rows on `main@475e575d` & `PR #2536@462af36f` (`evidence/max-solo-defects-repro-475e575d.json`).
 - [`render-core/audit_all_maps_w13_readiness.mjs`](./render-core/audit_all_maps_w13_readiness.mjs) — Readiness & `SA+Leader Hybrid` audit across all 11 `karty/*/route.json` (`144/144` placed, `0` overlaps) + shared `karty/_engine/map-engine.js` `L1880` resize-cancel check (`evidence/all-11-maps-readiness-475e575d.json`).
+- [`patches/`](./patches/) — 3 read-only reference patches for `MAX SOLO` (`map-engine.js` `ResizeObserver` `flyTo` retargeting, `PR #2536` `afterprint` + `W13` `kmPerUnit=1.131276` calibration alignment, `SplitView.css` short-viewport footer reset).
 
 ## Lab Deliverables
 
