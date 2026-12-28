@@ -1,0 +1,143 @@
+check-runs @main merge 67426ef82a6058baed056f3bee00da08af93f7d5 (our recount, wave49)
+total=140 by_conclusion={'skipped': 71, 'success': 69}
+
+success	Browser contract
+success	Build and validate immutable release candidate
+skipped	Canonical headline autofix
+success	Chromium + Firefox + WebKit Reader controls and real-asset contracts
+success	Chromium + WebKit full-site menu contract
+success	Chromium WebKit Intro focus lifecycle
+success	Chromium WebKit cold bootstrap
+success	Chromium WebKit reader semantic projection
+success	Consent UI and reader-route browser contract
+success	Consent, assets and release source contract
+success	Dependabot
+success	Deterministic source index and dist witness
+skipped	Diotrophes live extension source contract
+success	Exact Scripture occurrences before Pagefind
+success	Exact production SHA, 73 mobile PDFs and 9 theme/motion cases
+success	G3/JOURNAL mobile keyboard and sources (chromium)
+success	G3/JOURNAL mobile keyboard and sources (firefox)
+success	G3/JOURNAL mobile keyboard and sources (webkit)
+success	G3/JOURNAL real PDF A4/Letter JS/noJS
+success	Grok flag-ON and flag-OFF real Product browser contract
+success	Hermenevtika Chromium WebKit chrome contract
+success	Home Chromium WebKit contract
+success	Machine writer lease and workflow CAS contract
+success	Manifest and RSS/sitemap normalizer contract
+success	NEWS document exhibit (chromium)
+success	NEWS document exhibit (firefox)
+success	NEWS document exhibit (webkit)
+success	Native owners + Chromium WebKit
+success	Pagefind scripture, noindex and RSS/sitemap contract
+skipped	Placement and asset autofix
+success	Promote exact readiness candidate
+success	Real Vosk cache, audio and UI responsiveness
+success	Record verified release witness
+success	Resolve exact deployment witness target
+success	Resolve exact successful Pages deployment
+skipped	Scripture occurrence index autofix
+success	Search combobox, modal and touch contract
+skipped	Search manifest, RSS and sitemap autofix
+success	SearchAction opens and queries canonical Home search
+success	Source and Chromium favorite-store contract
+success	Source and Chromium lifecycle contracts
+success	Source and Chromium projection contract
+success	Source contract
+success	Truthful manifest-backed Scripture suggestions
+success	Validate mobile PDF witness and 73-route corpus
+success	Validate source metadata without building dist
+success	Verify Diotrophes on the exact live release
+success	Vosk loader retry contract
+success	actionlint offline / darwin-x64
+success	actionlint offline / linux-x64
+success	actionlint offline / win32-x64
+success	audit
+success	bible-reference-contract
+success	contract
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+success	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+success	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+success	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+success	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+success	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+success	diagnostics
+skipped	diagnostics
+success	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+skipped	diagnostics
+success	exact-pins
+success	gitleaks
+success	guard
+success	head-asset-authority
+success	interactive-audit
+success	live-submenu
+success	metadata-ssot-closure
+success	native-source-contract
+success	pixel-diff
+success	production-like-contract
+success	production-like-coverage
+success	publication-admission
+success	validate

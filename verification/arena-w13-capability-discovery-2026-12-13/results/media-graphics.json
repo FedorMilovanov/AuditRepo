@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "2026-12-13-w13-media-graphics",
+  "status": "PARTIAL",
+  "workDir": "/tmp/arena-w13-smoke/media",
+  "pythonPath": "/tmp/arena-w13-runtime/site-packages-w13:/tmp/arena-w13-runtime/site-packages",
+  "nodePath": "/tmp/arena-w13-runtime/node_modules:/home/user/arena-w13-webkit/node/node_modules",
+  "capabilities": {
+    "ffmpegFfprobe": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "ffmpegVersion": "ffmpeg version N-47683-g0e8eb07980-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2018 the FFmpeg developers",
+      "ffprobeVersion": "ffprobe version N-66595-gc2b38619c0-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2023 the FFmpeg developers",
+      "videoSha256": "e71d1a375fa81b0912e9419d2376cd08e06f4a63e1fddc7d0e6c117575871798",
+      "frameSha256": "e055b4064b56d57cadb5f07c589341dadb8dd0c5ec77dbf43a5500f705e21a8e",
+      "audioSha256": "7ee3e966aa767fd1150680a0f954a87e23c9cc70455dc2734b675dc5b4ba0f29",
+      "resampledAudioSha256": "cd9bb1903087f4d4c84d5b635dc2386f5c6bb39317ff5b56ce42c1a4abe82f46",
+      "videoStream": {
+        "codec_name": "h264",
+        "width": 160,
+        "height": 120,
+        "pix_fmt": "yuv420p"
+      },
+      "resampledAudioStream": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "48000",
+        "channels": 1
+      },
+      "encodeStderrTail": "",
+      "extractStderrTail": "",
+      "resampleStderrTail": ""
+    },
+    "imageioFfmpeg": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "binary": "/tmp/arena-w13-runtime/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+      "version": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+      "sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99"
+    },
+    "pillow": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "pillowVersion": "11.3.0",
+      "sourceSha256": "bbe4792233482b8a18f896ed8b1ac29c15d3bcc1d4ff59066c26b47c19eb45ac",
+      "jpegSha256": "6fc3b1a05ca2fe7390519d26bf237642389c52115216f917b1b5e3b888c06694",
+      "resizedSha256": "301c4caa04dcde91b15eac18bc62ff776550c67ee6853edd151d95e0188d09af",
+      "sourceSize": [
+        800,
+        600
+      ],
+      "resizedSize": [
+        400,
+        300
+      ]
+    },
+    "opencv": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "cv2Version": "5.1.0",
+      "sourceSha256": "830f6109e3ab8eadac1edfabac637f4fb9cf7d9efa00c7b613251d39ce3db3e9",
+      "graySha256": "9c23942cfd72e1fc9c62b956814de69999434520fb3224039d34066cae3499f1",
+      "edgesSha256": "3aec4ad9e373f19105e23c686b4fbd5dc79d8321ca2a9f36b3ad7180a926e597",
+      "edgePixels": 340,
+      "shape": [
+        120,
+        160,
+        3
+      ]
+    },
+    "sharpLibvips": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stdout": "{\"sharp\":\"0.35.6\",\"vips\":\"8.18.8\",\"created\":{\"format\":\"png\",\"width\":600,\"height\":400,\"channels\":3,\"premultiplied\":false,\"hasAlpha\":false,\"size\":3994},\"resized\":{\"format\":\"jpeg\",\"width\":300,\"height\":200,\"channels\":3,\"premultiplied\":false,\"hasAlpha\":false,\"size\":640}}",
+      "sourceSha256": "fcae685af55a5e58fa148b807badedfd209f1a9b431d59dbf2e783008e081e1d",
+      "resizedSha256": "96b7a10c6169ae3a35e2f06ebd83a2177942bbcbcec6e40c750e19db00e9c6a1"
+    },
+    "espeakNg": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "runtime": "espeak-ng 1.0.2 WASM/JS from pinned npm artifact",
+      "wasmModule": "/tmp/arena-w13-runtime/node_modules/espeak-ng/dist/espeak-ng.js",
+      "wasmModuleSha256": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+      "stdout": "{\"wavBytes\":76882,\"riff\":\"RIFF\"}",
+      "wavSha256": "c30628587e122611bfdeddd413c0a62ce51168b540f7178978e3d7a6e993d8c5"
+    },
+    "hardwareAccelerationBoundary": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "observations": {
+        "devDri": false,
+        "nvidiaSmi": false,
+        "vulkaninfo": false,
+        "glxinfo": false,
+        "display": false,
+        "waylandDisplay": false
+      },
+      "softwareRenderingOnly": true
+    }
+  },
+  "browserGraphics": {
+    "chromium": {
+      "schemaVersion": "2026-12-13-w13-media-graphics-browser",
+      "engine": "chromium",
+      "generatedAt": "2026-12-14T10:16:44.771Z",
+      "checks": {
+        "canvas2d": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "pixel": [
+            229,
+            62,
+            62,
+            255
+          ],
+          "width": 400,
+          "height": 300
+        },
+        "svg": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "bbox": {
+            "x": 10,
+            "y": 10,
+            "width": 80,
+            "height": 40
+          },
+          "fill": "#38a169"
+        },
+        "webgl": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "available": true,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+          "webgl2": false
+        },
+        "webgpuApi": {
+          "status": "PARTIAL",
+          "apiPresent": false,
+          "adapterObjectPresent": false,
+          "adapterInfo": null,
+          "note": "WebGPU API not exposed in this headless engine build; capability itself is NOT_TESTED, not BLOCKED."
+        },
+        "threeJsWebglRendering": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "revision": "187",
+          "rendererType": "WebGLRenderer",
+          "centerPixel": [
+            39,
+            84,
+            208,
+            255
+          ],
+          "drawingBufferWidth": 400,
+          "drawingBufferHeight": 300,
+          "screenshot": "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/results/graphics/chromium-three.png",
+          "screenshotSha256": "e44795897f3d9a62c6bd35d4b3c63418bc0670c5d0d212be87fdffd7d35411dd",
+          "sharpChannels": 3
+        }
+      },
+      "limits": [
+        "Software headless rendering only; WebGL/SwiftShader/Mesa is not GPU acceleration.",
+        "navigator.gpu / WebGPU adapter presence is an API observation, not a physical GPU or device guarantee.",
+        "WebKit WebGL renderer string \"Apple GPU\" is a software Mesa surfaceless identification in this sandbox, not a physical Apple GPU.",
+        "No camera/microphone capture, real-device playback, headful display, Vulkan or CUDA claim."
+      ],
+      "launch": {
+        "engine": "chromium",
+        "version": "153.0.8010.0",
+        "executablePath": "/tmp/arena-w13-smoke/browser/tmp/chromium"
+      },
+      "summary": {
+        "total": 5,
+        "verifiedSessionSpecific": 4,
+        "partial": 1,
+        "status": "PARTIAL"
+      }
+    },
+    "webkit": {
+      "schemaVersion": "2026-12-13-w13-media-graphics-browser",
+      "engine": "webkit",
+      "generatedAt": "2026-12-14T10:16:45.825Z",
+      "checks": {
+        "canvas2d": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "pixel": [
+            229,
+            62,
+            62,
+            255
+          ],
+          "width": 400,
+          "height": 300
+        },
+        "svg": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "bbox": {
+            "x": 10,
+            "y": 10,
+            "width": 80,
+            "height": 40
+          },
+          "fill": "#38a169"
+        },
+        "webgl": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "available": true,
+          "renderer": "Apple GPU",
+          "vendor": "Apple Inc.",
+          "version": "WebGL 1.0",
+          "webgl2": false
+        },
+        "webgpuApi": {
+          "status": "PARTIAL",
+          "apiPresent": false,
+          "adapterObjectPresent": false,
+          "adapterInfo": null,
+          "note": "WebGPU API not exposed in this headless engine build; capability itself is NOT_TESTED, not BLOCKED."
+        },
+        "threeJsWebglRendering": {
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "revision": "187",
+          "rendererType": "WebGLRenderer",
+          "centerPixel": [
+            39,
+            84,
+            208,
+            255
+          ],
+          "drawingBufferWidth": 400,
+          "drawingBufferHeight": 300,
+          "screenshot": "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/results/graphics/webkit-three.png",
+          "screenshotSha256": "70674fefff32029a8bb6538d86c81f17a6be7610c618b7fffeadfc7e181f65b0",
+          "sharpChannels": 4
+        }
+      },
+      "limits": [
+        "Software headless rendering only; WebGL/SwiftShader/Mesa is not GPU acceleration.",
+        "navigator.gpu / WebGPU adapter presence is an API observation, not a physical GPU or device guarantee.",
+        "WebKit WebGL renderer string \"Apple GPU\" is a software Mesa surfaceless identification in this sandbox, not a physical Apple GPU.",
+        "No camera/microphone capture, real-device playback, headful display, Vulkan or CUDA claim."
+      ],
+      "launch": {
+        "engine": "webkit",
+        "version": "27.2",
+        "executablePath": "/home/user/arena-w13-webkit/launcher.sh"
+      },
+      "summary": {
+        "total": 5,
+        "verifiedSessionSpecific": 4,
+        "partial": 1,
+        "status": "PARTIAL"
+      }
+    }
+  },
+  "limits": [
+    "Software codecs and software headless rendering only; no GPU/device/capture/playback claim.",
+    "WebGPU adapter API presence is not physical GPU availability; API was absent in both headless engines, so WebGPU compute is NOT_TESTED.",
+    "WebKit WebGL renderer string 'Apple GPU' is a software Mesa surfaceless identification, not a physical Apple GPU.",
+    "Generated fixtures and /tmp artifacts are session-specific, not durable.",
+    "Official Playwright Firefox remains BLOCKED; browser graphics compared on Chromium and WebKit only."
+  ],
+  "summary": {
+    "localCapabilities": 7,
+    "localVerified": 7,
+    "localPartial": 0,
+    "browserGraphics": {
+      "chromium": "PARTIAL",
+      "webkit": "PARTIAL"
+    }
+  }
+}

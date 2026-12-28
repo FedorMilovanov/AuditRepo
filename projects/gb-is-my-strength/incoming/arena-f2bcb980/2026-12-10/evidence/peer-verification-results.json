@@ -1,0 +1,109 @@
+{
+  "anchorRepo": "/tmp/gb-product",
+  "publishableCounts": {
+    "persons": 154,
+    "relations": 181
+  },
+  "clustersAudit": {
+    "totalClusters": 14,
+    "rawClusterMemberships": 2119,
+    "admittedClusterMemberships": 355,
+    "distinctAdmittedInClusters": 143,
+    "outsideAllClusters": 11,
+    "nonEmptyClusters": 10,
+    "emptyClusters": [
+      "ishmaelites",
+      "return-from-exile",
+      "lords-relatives",
+      "disciples-apostles"
+    ],
+    "nationsCount": 76,
+    "nationsAdmitted": 0
+  },
+  "jacobFamilyAudit": {
+    "sonsAdmitted": 12,
+    "paternalReviewed": 1,
+    "paternalPending": 11,
+    "maternalLinked": 8,
+    "sonsMissingMother": [
+      "dan--gen-30-6",
+      "naphtali--gen-30-8",
+      "gad--gen-30-11",
+      "asher--gen-30-13"
+    ]
+  },
+  "missingRef09Check": [
+    {
+      "name": "Hagar",
+      "inPublishableCount": 0,
+      "inFullV2Count": 1,
+      "sampleFullIds": [
+        "hagar--gen-16-1"
+      ]
+    },
+    {
+      "name": "Ishmael",
+      "inPublishableCount": 0,
+      "inFullV2Count": 6,
+      "sampleFullIds": [
+        "ishmael--gen-16-11",
+        "ishmael--2ki-25-23",
+        "ishmael--1ch-8-38"
+      ]
+    },
+    {
+      "name": "Bilhah",
+      "inPublishableCount": 0,
+      "inFullV2Count": 1,
+      "sampleFullIds": [
+        "bilhah--gen-29-29"
+      ]
+    },
+    {
+      "name": "Zilpah",
+      "inPublishableCount": 0,
+      "inFullV2Count": 1,
+      "sampleFullIds": [
+        "zilpah--gen-29-24"
+      ]
+    },
+    {
+      "name": "Dinah",
+      "inPublishableCount": 0,
+      "inFullV2Count": 1,
+      "sampleFullIds": [
+        "dinah--gen-30-21"
+      ]
+    }
+  ],
+  "solomonToJesusPath": {
+    "nodeCount": 28,
+    "tail": [
+      "matthan--mat-1-15",
+      "jacob--mat-1-15",
+      "joseph--mat-1-16",
+      "jesus--isa-7-14"
+    ],
+    "legalParentEdges": [
+      {
+        "from": "joseph--mat-1-16",
+        "to": "jesus--isa-7-14"
+      }
+    ]
+  },
+  "layoutL0Audit": {
+    "nodes": 24,
+    "edges": 23,
+    "computedNodeExtent": {
+      "minX": -510,
+      "maxX": 770,
+      "minY": 0,
+      "maxY": 1308,
+      "width": 1280,
+      "height": 1308
+    },
+    "declaredBounds": null
+  },
+  "dagLongestChainEdges": 74,
+  "dagLongestChainRanks": 75
+}

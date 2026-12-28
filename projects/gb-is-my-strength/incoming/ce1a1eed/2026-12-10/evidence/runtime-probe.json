@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/rodosloviye/",
+    "ok": true,
+    "status": 200,
+    "selector": ".react-flow__node",
+    "file": "b-rodosloviye-1440x1000.png"
+  },
+  {
+    "path": "/karty/avraam/",
+    "ok": true,
+    "status": 200,
+    "selector": ".me-map",
+    "probe": {
+      "declutterCount": "0",
+      "declutterTotal": "25",
+      "hiddenAttr": 0,
+      "mirrored": 0,
+      "placeGroups": 22,
+      "placeLabels": 25,
+      "annotations": 0,
+      "theme": "dark",
+      "zoomBucket": "overview"
+    },
+    "file": "b-map-avraam-1440x1000.png"
+  },
+  {
+    "path": "/karty/yeshua/",
+    "ok": true,
+    "status": 200,
+    "selector": "TIMEOUT:.me-map",
+    "probe": {
+      "declutterCount": null,
+      "declutterTotal": null,
+      "hiddenAttr": 0,
+      "mirrored": 0,
+      "placeGroups": 0,
+      "placeLabels": 0,
+      "annotations": 0,
+      "theme": null,
+      "zoomBucket": null
+    },
+    "file": "b-map-yeshua-1440x1000.png"
+  },
+  {
+    "path": "/map/",
+    "ok": true,
+    "status": 200,
+    "file": "b-map-atlas-1440x1000.png"
+  }
+]

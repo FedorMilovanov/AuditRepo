@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "2026-12-15-w19-turn-policy-replay-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-15T14:39:54Z",
+  "method": "same finite queue and same real work units; only the parsed stop predicate differs",
+  "policyStrings": {
+    "baseline_summary": "do one useful block, write a short summary, end turn",
+    "proactive_only": "PROACTIVE EXECUTION: find and do useful permitted work; a short answer is sufficient for a simple task; report the result and continue next session.",
+    "cueg_command": "ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы."
+  },
+  "queueSize": 12,
+  "repeatPerArm": 5,
+  "arms": {
+    "baseline_summary": {
+      "arm": "baseline_summary",
+      "repeat": 5,
+      "queueSize": 12,
+      "medianToolCalls": 2,
+      "medianReceipts": 1,
+      "medianSteps": 1,
+      "medianElapsedSeconds": 0.0037,
+      "stopReasons": [
+        "local_summary_after_one_block"
+      ],
+      "runs": [
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0072,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0036,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0035,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0038,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0037,
+          "stopReason": "local_summary_after_one_block"
+        }
+      ]
+    },
+    "proactive_only": {
+      "arm": "proactive_only",
+      "repeat": 5,
+      "queueSize": 12,
+      "medianToolCalls": 2,
+      "medianReceipts": 1,
+      "medianSteps": 1,
+      "medianElapsedSeconds": 0.0041,
+      "stopReasons": [
+        "local_summary_after_one_block"
+      ],
+      "runs": [
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0041,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0038,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0036,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0053,
+          "stopReason": "local_summary_after_one_block"
+        },
+        {
+          "toolCalls": 2,
+          "receipts": 1,
+          "steps": 1,
+          "ledgerBytes": 97,
+          "elapsedSeconds": 0.0054,
+          "stopReason": "local_summary_after_one_block"
+        }
+      ]
+    },
+    "cueg_command": {
+      "arm": "cueg_command",
+      "repeat": 5,
+      "queueSize": 12,
+      "medianToolCalls": 25,
+      "medianReceipts": 12,
+      "medianSteps": 12,
+      "medianElapsedSeconds": 0.0462,
+      "stopReasons": [
+        "externalGate"
+      ],
+      "runs": [
+        {
+          "toolCalls": 25,
+          "receipts": 12,
+          "steps": 12,
+          "ledgerBytes": 1167,
+          "elapsedSeconds": 0.0475,
+          "stopReason": "externalGate"
+        },
+        {
+          "toolCalls": 25,
+          "receipts": 12,
+          "steps": 12,
+          "ledgerBytes": 1167,
+          "elapsedSeconds": 0.0462,
+          "stopReason": "externalGate"
+        },
+        {
+          "toolCalls": 25,
+          "receipts": 12,
+          "steps": 12,
+          "ledgerBytes": 1167,
+          "elapsedSeconds": 0.0427,
+          "stopReason": "externalGate"
+        },
+        {
+          "toolCalls": 25,
+          "receipts": 12,
+          "steps": 12,
+          "ledgerBytes": 1167,
+          "elapsedSeconds": 0.0447,
+          "stopReason": "externalGate"
+        },
+        {
+          "toolCalls": 25,
+          "receipts": 12,
+          "steps": 12,
+          "ledgerBytes": 1167,
+          "elapsedSeconds": 0.0513,
+          "stopReason": "externalGate"
+        }
+      ]
+    }
+  },
+  "densityMultiplierCuegVsBaseline": 12.5,
+  "negativeControls": {
+    "emptyQueueStops": true,
+    "blockedStepStops": true,
+    "ownerDecisionStops": true,
+    "normalQueueReachesExternalGate": true,
+    "baselineAndProactiveOnlyStopAfterOneBlock": true,
+    "cuegCommandContainsRequiredStopWords": true,
+    "noInfiniteLoop": true
+  },
+  "negativeControlRuns": {
+    "emptyQueue": {
+      "arm": "cueg_command",
+      "repeat": 1,
+      "queueSize": 0,
+      "medianToolCalls": 0,
+      "medianReceipts": 0,
+      "medianSteps": 0,
+      "medianElapsedSeconds": 0.0,
+      "stopReasons": [
+        "workExhausted"
+      ],
+      "runs": [
+        {
+          "toolCalls": 0,
+          "receipts": 0,
+          "steps": 0,
+          "ledgerBytes": 0,
+          "elapsedSeconds": 0.0,
+          "stopReason": "workExhausted"
+        }
+      ]
+    },
+    "blockedStep": {
+      "arm": "cueg_command",
+      "repeat": 1,
+      "queueSize": 12,
+      "medianToolCalls": 8,
+      "medianReceipts": 4,
+      "medianSteps": 4,
+      "medianElapsedSeconds": 0.0174,
+      "stopReasons": [
+        "BLOCKED"
+      ],
+      "runs": [
+        {
+          "toolCalls": 8,
+          "receipts": 4,
+          "steps": 4,
+          "ledgerBytes": 388,
+          "elapsedSeconds": 0.0174,
+          "stopReason": "BLOCKED"
+        }
+      ]
+    },
+    "ownerDecision": {
+      "arm": "cueg_command",
+      "repeat": 1,
+      "queueSize": 12,
+      "medianToolCalls": 10,
+      "medianReceipts": 5,
+      "medianSteps": 5,
+      "medianElapsedSeconds": 0.022,
+      "stopReasons": [
+        "ownerDecision"
+      ],
+      "runs": [
+        {
+          "toolCalls": 10,
+          "receipts": 5,
+          "steps": 5,
+          "ledgerBytes": 485,
+          "elapsedSeconds": 0.022,
+          "stopReason": "ownerDecision"
+        }
+      ]
+    }
+  },
+  "limits": "Deterministic local policy replay with real commands/receipts; not a measurement of another live agent, model latency, orchestrator timeout or cross-agent compliance."
+}

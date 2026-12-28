@@ -1,0 +1,155 @@
+#!/usr/bin/env node
+/**
+ * Runnable unit & integration tests for `render-core/` against live GB product data.
+ * Run: `node --experimental-strip-types render-core/render-core.test.mjs --repo /tmp/gb-product`
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+import {
+  getSceneThemeTokens,
+  normalizePublishableSceneData,
+  getClusterFanSlice,
+  getIndependentParentalEvidence,
+  buildGenealogyScene,
+  renderFullSvgDocument,
+} from './index.ts';
+
+const repoIdx = process.argv.indexOf('--repo');
+const PRODUCT_ROOT = repoIdx !== -1 ? process.argv[repoIdx + 1] : '/tmp/gb-product';
+if (!fs.existsSync(path.join(PRODUCT_ROOT, 'src/components/genealogy/publishableAdapter.mjs'))) {
+  console.error(`GB product checkout not found at ${PRODUCT_ROOT}`);
+  process.exit(1);
+}
+
+const adapterMod = await import(
+  pathToFileURL(path.join(PRODUCT_ROOT, 'src/components/genealogy/publishableAdapter.mjs')).href
+);
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(PRODUCT_ROOT, rel), 'utf8'));
+
+const pubPersons = readJson('data/genealogy/v2/publishable/persons.json');
+const pubRelations = readJson('data/genealogy/v2/publishable/relations.json');
+const textualAssertions = readJson('data/genealogy/v2/publishable/textual-assertions.json');
+const gospelSeq = readJson('data/genealogy/v2/publishable/gospel-sequences.json');
+const groupsJson = readJson('data/genealogy/v2/groups.json');
+const layoutL0 = readJson('data/genealogy/v2/build/layout-l0.json');
+const layoutTribes12 = readJson('data/genealogy/v2/build/layout-l1-tribes-12.json');
+const etymologyRaw = readJson('data/genealogy/v2/name-etymology.json');
+const v2Meta = readJson('data/genealogy/v2/meta.json');
+
+const adaptedPersons = adapterMod.adaptPublishableGenealogy({ persons: pubPersons, relations: pubRelations });
+const adaptedRelations = adapterMod.adaptPublishableRelationEvidence({
+  persons: pubPersons,
+  relations: pubRelations,
+  textualAssertions,
+});
+
+const mtOcc = (gospelSeq.sequences || []).find((s) => s.id === 'matthew')?.occurrences || [];
+const lkOcc = (gospelSeq.sequences || []).find((s) => s.id === 'luke')?.occurrences || [];
+
+const sceneData = normalizePublishableSceneData({
+  adaptedPersons,
+  adaptedRelations,
+  publishablePersons: pubPersons,
+  etymologyEntries: etymologyRaw.entries || [],
+  groupsClusters: groupsJson.clusters || [],
+  layoutL0,
+  layoutTribes12,
+  matthewOccurrences: mtOcc,
+  lukeOccurrences: lkOcc,
+  fullPersonsCount: v2Meta.counts?.persons,
+  fullEdgesCount: v2Meta.counts?.edges,
+});
+
+// 1. MAX ATLAS boundary seam checks (43fc2d9af)
+assert.equal(sceneData.publishableToV1Id.size, pubPersons.length, '154/154 unique publishable->v1Id map');
+assert.equal(sceneData.v1ToPublishableId.size, pubPersons.length, '154/154 unique v1Id->publishable map');
+assert.equal(sceneData.outsideClusterIds.length, 11, '11 outside-cluster persons dynamically discovered');
+assert.equal(sceneData.outsideClusterIds.includes('eve'), true);
+assert.equal(sceneData.outsideClusterIds.includes('rebekah'), true);
+
+// 2. Finding #1: ALL 75/181 nonempty evidence.refs preserved (not lost via r.refs!)
+assert.equal(sceneData.relations.length, 181);
+assert.equal(sceneData.stats.referencedRelations, 75, '75/181 relations carry nonempty evidence.refs');
+assert.equal(sceneData.stats.reviewedRelations, 75, '75 reviewed relations');
+assert.equal(sceneData.stats.pendingRelations, 106, '106 pending relations');
+
+// 3. Finding #2: NO 8-child cap on Jacob (12/12 sons) + parent-aware L2 grandparent paths!
+const jacobDual = buildGenealogyScene(
+  sceneData,
+  { view: 'dualtree', focusPersonId: 'jacob', mode: 'light' },
+  getSceneThemeTokens('light'),
+);
+assert.equal(jacobDual.meta.childTotalCount, 12, 'Jacob has all 12 children');
+assert.equal(jacobDual.meta.truncatedCount, 0, '0 children truncated');
+const dualChildIds = new Set(
+  jacobDual.nodes.filter((n) => n.id.startsWith('l2-ch:')).map((n) => n.personId),
+);
+for (const expectedSon of ['reuben', 'simeon', 'levi', 'judah', 'dan', 'naphtali', 'gad', 'asher', 'issachar', 'zebulun', 'joseph', 'benjamin']) {
+  assert.equal(dualChildIds.has(expectedSon), true, `Missing Jacob child in L2 Dual-Tree: ${expectedSon}`);
+}
+const gpEdges = jacobDual.edges.filter((e) => e.kind === 'grandparent-link');
+assert.ok(gpEdges.length >= 2, 'Jacob has grandparent links (Abraham -> Isaac -> Jacob, Bethuel -> Rebekah -> Jacob)');
+for (const e of gpEdges) {
+  assert.ok(e.parentId, `Grandparent edge ${e.id} must retain parentId`);
+  assert.ok(e.toId === `l2-p:${e.parentId}`, `Grandparent edge ${e.id} must terminate at its parent node`);
+}
+
+// 4. Finding #3: Progressive cluster fan reveal without false completeness (Abraham 102)
+const abrSliceDefault = getClusterFanSlice(sceneData, 'abraham-descendants', 10);
+assert.equal(abrSliceDefault.totalAdmitted, 102);
+assert.equal(abrSliceDefault.shownIds.length, 10);
+assert.equal(abrSliceDefault.hasMore, true);
+assert.equal(abrSliceDefault.remainingCount, 92);
+const abrSliceFull = getClusterFanSlice(sceneData, 'abraham-descendants', 999);
+assert.equal(abrSliceFull.shownIds.length, 102);
+assert.equal(abrSliceFull.hasMore, false);
+
+// 5. Finding #4: Father relation status independent of maternal admission on Jacob's 12 sons (1 reviewed, 11 pending vs 8 admitted mothers)
+let fatherRev = 0;
+let fatherPend = 0;
+let motherAdm = 0;
+for (const son of layoutTribes12.sons) {
+  const v1 = sceneData.publishableToV1Id.get(son.id);
+  assert.ok(v1, `Son ${son.id} resolves via boundary map`);
+  const ev = getIndependentParentalEvidence(sceneData, v1);
+  if (ev.fatherStatus === 'editorially-reviewed') fatherRev++;
+  else fatherPend++;
+  if (ev.motherAdmitted) motherAdm++;
+}
+assert.equal(fatherRev, 1, 'Exactly 1 father relation reviewed among Jacob sons (Levi)');
+assert.equal(fatherPend, 11, 'Exactly 11 father relations pending among Jacob sons');
+assert.equal(motherAdm, 8, '8 mothers admitted independently (Leah + Rachel)');
+
+// 6. Pure deterministic SVG output in light & dark modes across all 5 views + REF09 Rachel guard + L0 legal-parent final segment
+const l0Check = buildGenealogyScene(sceneData, { view: 'l0', mode: 'light' }, getSceneThemeTokens('light'));
+const l0LegalSeg = l0Check.edges.find((e) => e.kind === 'legal-parent');
+assert.ok(l0LegalSeg && l0LegalSeg.dashed && l0LegalSeg.role === 'legal', 'L0 final Solomon->Jesus segment must carry explicit legal-parent distinction');
+
+const familyCheck = buildGenealogyScene(sceneData, { view: 'family', mode: 'light' }, getSceneThemeTokens('light'));
+const motherGroupTitles = familyCheck.nodes.filter((n) => n.kind === 'group-box').map((n) => n.title);
+assert.equal(motherGroupTitles.includes('Лия') && motherGroupTitles.includes('Рахиль'), true, 'REF09 maternal boxes must resolve Leah & Rachel (never fallback to Adam)');
+
+for (const mode of ['light', 'dark']) {
+  const tokens = getSceneThemeTokens(mode);
+  for (const view of ['l0', 'tribes', 'family', 'gospels', 'dualtree']) {
+    const sc = buildGenealogyScene(
+      sceneData,
+      { view, focusPersonId: view === 'dualtree' ? 'jacob' : 'david', expandedFans: new Set(['abraham-descendants']), mode },
+      tokens,
+    );
+    const svg = renderFullSvgDocument(sc, tokens);
+    assert.ok(svg.startsWith('<svg ') && svg.includes('</svg>'), `Valid SVG output for ${view}/${mode}`);
+    assert.equal(sc.meta.truncatedCount, 0, `Zero truncation in ${view}/${mode}`);
+  }
+}
+
+console.log('RENDER_CORE_TESTS: ALL PASS', {
+  publishablePersons: sceneData.stats.publishablePersons,
+  referencedRelations: sceneData.stats.referencedRelations,
+  outsideClusters: sceneData.stats.outsideClusterCount,
+  jacobChildrenInL2: jacobDual.meta.childTotalCount,
+  jacobFatherReviewedVsPending: `${fatherRev}/${fatherPend}`,
+});

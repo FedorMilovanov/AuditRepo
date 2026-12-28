@@ -133,3 +133,87 @@ Rules: never call `extractall()` on untrusted input unchecked. Check for `tarfil
 Every "VERIFIED" above is against this dated session and its installed versions. When instances recreate, `/tmp` and caches have been wiped and the proxy CA rotated in observed cases — **this may not hold for every recreation**; treat file availability, caches and certificate identity as changeable and re-check them. Re-verify the specific recipe before relying on it. Synthetic fixtures prove the mechanism, not fitness for arbitrary user data, scale, concurrency or cross-version behavior. Where an agent cannot verify, it must say so — see the evidence states in the master prompt.
 
 *Keep this module session-accurate: append dated observations; do not overwrite earlier ones.*
+
+
+## 7. W12 routing — native builds, execution surfaces and hard limits
+
+This section does **not** repeat restore commands. Use [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) as the single canonical restore point when a profile is genuinely needed; use the existing zero-install recipes above otherwise.
+
+| Task | Execution surface | Profile need | Status / limit |
+|---|---|---|---|
+| cProfile, tracemalloc, `node --cpu-prof`, SQLite, process/memory inspection | existing Python/Node stdlib | no restore | ready recipe; no capability claim beyond this session |
+| Plain C/C++ compile and run | existing `gcc`/`g++` | no restore | `VERIFIED_SESSION_SPECIFIC` in W11+ receipt |
+| Node-API addon, WASM instantiation, Node headers | isolated `node-runtime` prefix | `node-runtime` | `VERIFIED_SESSION_SPECIFIC` in W11+ receipt |
+| Python C extension | system Python headers | no supported profile | `BLOCKED`: `Python.h` absent; do not fabricate a system install |
+| Rust / Go toolchains | none established | not cataloged | `NOT_TESTED` |
+
+### Task-specific smoke (plain C and empty WASM)
+
+Use the same owned prefix/work directory convention as the canonical restore point; no restore command is repeated here:
+
+```bash
+export PREFIX=/tmp/arena-w12-runtime
+export WORK=/tmp/arena-w12-smoke/native
+mkdir -p "$WORK"
+printf 'int main(void){return 0;}\n' > "$WORK/smoke.c"
+gcc -O2 -o "$WORK/smoke" "$WORK/smoke.c" && "$WORK/smoke"
+node -e 'const bytes=new Uint8Array([0,97,115,109,1,0,0,0]); const m=new WebAssembly.Module(bytes); const i=new WebAssembly.Instance(m); console.log(JSON.stringify({ok:true,status:"VERIFIED_SESSION_SPECIFIC",wasm:!!i}));' | tee "$WORK/native-task-smoke.json"
+```
+
+For Node-API work, restore only the `node-runtime` profile at the canonical point and compile against the exact restored headers; the W11+ `native_build_test.py` receipt is a research harness, not a substitute for a task-specific addon smoke.
+
+### Boundaries that must not be collapsed
+
+- **External isolation ≠ internal browser sandbox.** Bundled `bwrap 0.8.0` / `unshare -Urpf` provide whole-command OS namespace containment with `--share-net`, `Seccomp=0`, `CapEff=0`, `NoNewPrivs=1`; they are not WebKit's own process sandbox. See [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md) §13.
+- **Software rendering ≠ GPU.** WPE/Mesa surfaceless and `LIBGL_ALWAYS_SOFTWARE=1` prove CPU rendering. No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed; GPU offload and real-device coverage are `NOT_TESTED`.
+- **API presence ≠ physical device.** A WebGPU adapter result, `mediaDevices` object or connector schema is an interface observation, not camera/GPU/device availability.
+- **Session resets and `/tmp`.** Workspace files are the planning persistence boundary; `/tmp`, caches, credentials and processes may vanish. Recheck only the capabilities this task needs after reset/compaction; do not repeat the whole W11+ audit.
+- **No bypass.** Do not disable TLS, alter system trust stores, use `LD_PRELOAD`, install system-wide, add project dependencies for a local tool, or route around network/platform restrictions. If incomplete, record the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and minimum owner action.
+- W11+ observed 2 vCPU, cgroup `memory.max=3997061120`, 21G disk / 14G available. Recheck `nproc`, `free -h`, `df -h . /tmp` and `memory.max` per session; one heavy job at a time.
+
+
+## 8. W13 native, recovery and parallel execution — dated append 2026-12-13
+
+**Ownership:** appended after W12 §7; no open-PR owner for this file. The canonical Runtime Manager restore point is unchanged; W13 extension packages are research evidence, not a second restore system.
+
+| Direction | Exact version / source | Result | Boundary |
+|---|---|---|---|
+| C/C++, native linking | gcc/g++ 12.2.0, `-lm` | real executables `VERIFIED_SESSION_SPECIFIC` | session-specific |
+| Zig | `ziglang==0.17.1` PyPI wheel | `build-exe` + `zig cc` real executables | portable binary in isolated prefix |
+| WASM runtimes | Node 22 built-in; `wasmtime==51.0.0` PyPI wheel | module instantiate and exported `add(2,3)=5` | no browser/WASI filesystem claim |
+| Node-API | restored `node-linux-x64@22.22.3` headers | compiled `.node` addon loaded by Node | Python C extension remains `BLOCKED` (`Python.h` absent) |
+| Build systems | `cmake==4.5.1`, `ninja==1.13.2`, `meson==1.12.1` PyPI wheels | real configure/build/run | no system install |
+| Profilers | stdlib `cProfile`, `tracemalloc`, `psutil==7.2.2`, `node --cpu-prof` | real profile artifacts | no `gdb/lldb/valgrind/perf/strace`; those are `NOT_TESTED` |
+| Offline recovery | `uv==0.13.15`, 14-wheel wheelhouse, `npm ci --offline` | `pip --no-index` and `uv pip --offline` installs verified | wheelhouse/cache are reconstructible |
+| Parallel CPU | 2 vCPU, `memory.max=3997061120` | relative throughput 1.00 / 1.70 / 1.87 for 1 / 2 / 4 workers | 4 processes oversubscribe 2 CPUs; one heavy job |
+| Background process | local `python3 -m http.server` on `127.0.0.1:8765` | 24/24 local HTTP requests; process terminated with rc `-15` | no long-lived preview left |
+
+Rust, Go, JVM and .NET portable toolchains remain `NOT_TESTED`: absence from PATH is not a `BLOCKED` verdict. `apt`/sudo system installation is `UNSAFE` for the agreed isolated-prefix policy and was not attempted. Exact SHA-256 values are in [`dependency-recovery.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json); full receipts: [`native.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/native.json), [`parallel.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/parallel.json), [`hidden-capabilities.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/hidden-capabilities.json).
+
+## 9. W14 clean replay, resources and CoreCLR recovery — dated append 2026-12-13
+
+**Ownership:** appended after W13 §8; no open-PR owner for this file. The canonical Runtime Manager restore command remains only in [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md).
+
+`scripts/rebuild_clean_prefix.sh <fresh-work-dir>` and `scripts/run_all.sh <fresh-work-dir>` under [`verification/arena-w14-capability-exhaustion-2026-12-13/`](../verification/arena-w14-capability-exhaustion-2026-12-13/) reproduce 34 pinned wheels, 10 npm tarballs, DjVu fixtures and all core W14 smokes from `pypi.org`, `files.pythonhosted.org`, `registry.npmjs.org` and `gh api`/`api.github.com`. They refuse a non-empty work directory, never read an earlier `/tmp` prefix, use `--ignore-scripts`, `--no-deps`, `--no-index`, `python3 -S`, and write only compact JSON receipts. Re-run [`verify_clean_replay.py`](../verification/arena-w14-capability-exhaustion-2026-12-13/scripts/verify_clean_replay.py) after a reset; it checks 25 assertions including honest `PARTIAL`/`BLOCKED` rows.
+
+Bounded Tesseract benchmark with `OMP_THREAD_LIMIT=1`, 12 tasks and 2 logical CPUs: 1 / 2 / 4 workers gave 1.00 / 1.75 / 1.75 speedup; peak child RSS was 38.4 / 75.3 / 150.2 MiB. Four workers add memory without further speedup. A deterministic ~846 KB text payload compressed to 35.56% with `zstandard` level 3 and 37.47% with `brotli` quality 5, both with verified round trips. These are session observations; OS page-cache warm/cold state was not controlled. Do not install all wheels for a small task: W14's full Python prefix was ~1.18 GiB.
+
+`wasmtime==51.0.0` WAT→module→`add(2,3)=5`, `ziglang==0.17.1` `zig cc` native C executable and `tesseract-bin` OCR all worked in the isolated prefix. A legitimate CoreCLR recovery route also works: `dotnetcore2==3.1.23` provides `dotnet`/`hostfxr`/`libcoreclr`; with `DOTNET_ROOT="$PREFIX/dotnetcore2/bin"`, `pythonnet==3.2.1`, `clr_loader==0.3.1` and an explicit `netcoreapp3.1` `runtimeconfig.json` containing `System.Globalization.Invariant=true`, `pythonnet.load()` + `System.String` returned `w14-dotnet-ok`. Missing ICU otherwise aborts the process. This is `VERIFIED_SESSION_SPECIFIC` for basic hosting but general .NET remains `PARTIAL`: .NET 3.1 is end-of-life; no SDK/compiler, NuGet restore, culture-sensitive behavior or external download. Do **not** call `dotnetcore2.ensure_dependencies()` unless its `azuremldownloads.azureedge.net` fallback is explicitly allowed. Receipts: [`runtime-smokes.json`](../verification/arena-w14-capability-exhaustion-2026-12-13/results/runtime-smokes.json), [`resource-parallel.json`](../verification/arena-w14-capability-exhaustion-2026-12-13/results/resource-parallel.json), [`clean-rebuild.json`](../verification/arena-w14-capability-exhaustion-2026-12-13/results/clean-rebuild.json).
+
+## 10. W15 WASI, cross-target objects and clean replay — dated append 2026-12-14
+
+**Ownership:** appended after W14 §9; no open-PR owner for this file. The single canonical Runtime Manager restore command remains only in [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md).
+
+- **WASI preview1 files and stdio:** with Zig 0.17.1, compile C with `zig cc -target wasm32-wasi` (`wasm32-wasip1` is not accepted by this Zig version). In `wasmtime==51.0.0`, `WasiConfig.argv`, `env`, `stdin_file` and `stdout_file` are property **setters**, not methods: `wasi.argv=[...]`, `wasi.env=[...]`, `wasi.stdin_file=str(path)`, `wasi.stdout_file=str(path)`, then `wasi.preopen_dir(...)`, `store.set_wasi(wasi)`, `linker.define_wasi()` and `_start`. W15 read `w15-ok\n` from a preopened file/stdin and wrote `wasi-read=w15-ok\n` to redirected stdout. This is a file/argv/env/stdin/stdout surface, not sockets, subprocesses or a general native ABI. Receipt: [`native-surfaces.json`](../verification/arena-w15-capability-continuation-2026-12-14/results/native-surfaces.json).
+- **Cross-target object emission:** `zig cc -target <triple> -c` produced five distinct objects for `aarch64-linux-gnu`, `x86_64-linux-gnu`, `x86_64-windows-gnu`, `x86_64-macos-gnu` and `wasm32-wasi`; ELF, Mach-O, COFF-like and WASM headers were verified. This is compile-only: no linker/sysroot, executable or runtime compatibility claim. Receipt: [`native-surfaces.json`](../verification/arena-w15-capability-continuation-2026-12-14/results/native-surfaces.json).
+- **Clean replay:** `export W15_PREFIX=/tmp/arena-w15-clean`; [`rebuild_clean_prefix.sh`](../verification/arena-w15-capability-continuation-2026-12-14/scripts/rebuild_clean_prefix.sh) and [`run_all.sh`](../verification/arena-w15-capability-continuation-2026-12-14/scripts/run_all.sh) rebuild 6 pinned wheels and 14 npm tarballs from approved hosts, use `python3 -S`, `--ignore-scripts`, explicit prefix `sys.path` insertion, and never read an earlier W13/W14 `/tmp` prefix. [`verify_clean_replay.py`](../verification/arena-w15-capability-continuation-2026-12-14/scripts/verify_clean_replay.py) checks 25 assertions including six-language OCR, WASI, cross-target objects, portable Chromium and honest `PARTIAL`/`BLOCKED` rows. Receipts: [`clean-rebuild.json`](../verification/arena-w15-capability-continuation-2026-12-14/results/clean-rebuild.json), [`clean-replay.json`](../verification/arena-w15-capability-continuation-2026-12-14/results/clean-replay.json).
+
+Limits: session-specific approved-host versions; no cross-platform guarantee. General .NET SDK/culture readiness remains `PARTIAL`; W15 did not change W14's resource/parallel or CoreCLR findings. Portable Chromium launch is documented in [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md) §16 and is not hardware GPU or general browser readiness.
+
+## 11. W16 tooling accessibility and root-layout admission — dated append 2026-12-14
+
+**Ownership:** appended after W15 §10; no open-PR owner for this file. Additive audit, not a second restore system.
+
+The accumulated Runtime Manager code was moved from root `tools/arena-runtime-manager/` to [`scripts/arena-runtime-manager/`](../scripts/arena-runtime-manager/) so the repository fits the existing canonical root allowlist without editing `scripts/validate_audit_repo.py` (owned by open PR #747). The empty root `tools/` directory was removed. Historical W11–W15 patches, manifests and JSON receipts keep the pre-W16 path at their immutable commits; current active docs and generators use the new path. `durable-check` defaults to the new path and accepts `--remote-path tools/arena-runtime-manager/runtime-catalog.json` for a pre-W16 ref.
+
+After three ZIP sidecars and one duplicate-PNG removal, `python3 scripts/validate_audit_repo.py`, `python3 scripts/check_artifact_admission.py --changed-paths <main-base..HEAD>`, structure, workflow syntax and all regression suites PASS. A fresh tree also restored only the `ocr` profile and loaded `tesseract.js` from the isolated prefix, without replaying the full W14/W15 matrices. Receipts: [`main-integration.json`](../verification/arena-w16-tooling-accessibility-2026-12-14/results/main-integration.json), [`cold-start-restore.json`](../verification/arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json). General readiness remains `PARTIAL`; this fixes discoverability and admission, not platform guarantees.

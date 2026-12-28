@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "2026-12-15-w20e-state-1",
+  "repository": "FedorMilovanov/AuditRepo",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "upstream": "origin/arena/c13e3c10-auditrepo",
+  "head": "8e492bafcba3108041700981e1af90902f2c8029",
+  "w20dBaseHead": "8e492bafcba3108041700981e1af90902f2c8029",
+  "remoteDeliveryHeadBeforeNewCommit": "8e492bafcba3108041700981e1af90902f2c8029",
+  "mainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "expectedMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "mergeBase": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "leftRightCountMainHead": "1\t93",
+  "expectedIntegrationTree": "f39969aec3afc667992ba93ac628102f5a7a9df1",
+  "pullRequest": {
+    "headRefOid": "8e492bafcba3108041700981e1af90902f2c8029",
+    "mergeStateStatus": "BEHIND",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "",
+    "state": "OPEN",
+    "title": "Arena W16–W20D: deliver accessible accumulated tooling to MAIN"
+  },
+  "deliveryPullRequest": 762,
+  "statusPorcelain": [
+    " M README.md",
+    " M references/ARENA_AGENT_MASTER_PROMPT.md",
+    " M references/ARENA_BROWSER_READINESS.md",
+    " M verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md",
+    " M verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py",
+    " M verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md",
+    " M verification/arena-w20c-serialized-integration-2026-12-15/REPORT.md",
+    " M verification/arena-w20d-cleanup-identity-2026-12-15/REPORT.md",
+    " M verification/arena-w20d-cleanup-identity-2026-12-15/scripts/test_cleanup_identity.py",
+    "?? verification/arena-w20e-descriptor-ownership-2026-12-15/"
+  ],
+  "reattachment": "Local HEAD had reset to d2f77cb again; 5141/5141 remote W20D blobs matched local worktree bytes before git reset --mixed origin/arena/c13e3c10-auditrepo and upstream reattachment. No global clean/force-push.",
+  "historyDepthFix": "The shallow origin/main graft was removed again with git fetch --unshallow origin; no branch/ref mutation or MAIN write was performed.",
+  "writerLease": "One writer lane: current branch, PR #762. Other open PRs were fetched read-only for hunk ownership checks only. No over-project coordination role was adopted."
+}

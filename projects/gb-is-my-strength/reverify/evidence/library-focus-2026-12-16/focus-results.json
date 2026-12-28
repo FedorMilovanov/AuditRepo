@@ -1,0 +1,734 @@
+[
+  {
+    "name": "mobile",
+    "before": {
+      "open": true,
+      "aria": "false",
+      "lock": "1"
+    },
+    "records": [
+      {
+        "tag": "BUTTON",
+        "label": "Все",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Источники",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Цитаты",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Заметки",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Статьи",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "INPUT",
+        "label": "Поиск по сохранениям",
+        "id": "gb-hl-search",
+        "inside": true,
+        "rect": {
+          "top": 350.78125,
+          "bottom": 394.78125
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Фильтр по исходной статье",
+        "id": "gb-hl-source",
+        "inside": true,
+        "rect": {
+          "top": 402.78125,
+          "bottom": 446.78125
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Сортировка",
+        "id": "gb-hl-sort",
+        "inside": true,
+        "rect": {
+          "top": 402.78125,
+          "bottom": 446.78125
+        }
+      },
+      {
+        "tag": "DIV",
+        "label": "Сохранённые материалы",
+        "id": "gb-hl-list",
+        "inside": true,
+        "rect": {
+          "top": 456.78125,
+          "bottom": 775
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Читаю",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 472.78125,
+          "bottom": 508.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Новая заметка",
+        "id": "gb-hl-new-note",
+        "inside": true,
+        "rect": {
+          "top": 788,
+          "bottom": 832
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Скачать материалы библиотеки",
+        "id": "gb-hl-export",
+        "inside": true,
+        "rect": {
+          "top": 215.78125,
+          "bottom": 259.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Резервные копии и управление",
+        "id": "gb-hl-manage",
+        "inside": true,
+        "rect": {
+          "top": 215.78125,
+          "bottom": 259.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Закрыть библиотеку",
+        "id": "gb-hl-close",
+        "inside": true,
+        "rect": {
+          "top": 165.90625,
+          "bottom": 209.90625
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Все",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Источники",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Цитаты",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Заметки",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Статьи",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "INPUT",
+        "label": "Поиск по сохранениям",
+        "id": "gb-hl-search",
+        "inside": true,
+        "rect": {
+          "top": 350.78125,
+          "bottom": 394.78125
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Фильтр по исходной статье",
+        "id": "gb-hl-source",
+        "inside": true,
+        "rect": {
+          "top": 402.78125,
+          "bottom": 446.78125
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Сортировка",
+        "id": "gb-hl-sort",
+        "inside": true,
+        "rect": {
+          "top": 402.78125,
+          "bottom": 446.78125
+        }
+      },
+      {
+        "tag": "DIV",
+        "label": "Сохранённые материалы",
+        "id": "gb-hl-list",
+        "inside": true,
+        "rect": {
+          "top": 456.78125,
+          "bottom": 775
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Читаю",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 472.78125,
+          "bottom": 508.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Новая заметка",
+        "id": "gb-hl-new-note",
+        "inside": true,
+        "rect": {
+          "top": 788,
+          "bottom": 832
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Скачать материалы библиотеки",
+        "id": "gb-hl-export",
+        "inside": true,
+        "rect": {
+          "top": 215.78125,
+          "bottom": 259.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Резервные копии и управление",
+        "id": "gb-hl-manage",
+        "inside": true,
+        "rect": {
+          "top": 215.78125,
+          "bottom": 259.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Закрыть библиотеку",
+        "id": "gb-hl-close",
+        "inside": true,
+        "rect": {
+          "top": 165.90625,
+          "bottom": 209.90625
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Все",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Источники",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Цитаты",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Заметки",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Статьи",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 290.78125,
+          "bottom": 334.78125
+        }
+      },
+      {
+        "tag": "INPUT",
+        "label": "Поиск по сохранениям",
+        "id": "gb-hl-search",
+        "inside": true,
+        "rect": {
+          "top": 350.78125,
+          "bottom": 394.78125
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Фильтр по исходной статье",
+        "id": "gb-hl-source",
+        "inside": true,
+        "rect": {
+          "top": 402.78125,
+          "bottom": 446.78125
+        }
+      }
+    ],
+    "after": {
+      "open": false,
+      "aria": "true",
+      "lock": null,
+      "focus": "gb-hl-fab"
+    }
+  },
+  {
+    "name": "desktop",
+    "before": {
+      "open": true,
+      "aria": "false",
+      "lock": "1"
+    },
+    "records": [
+      {
+        "tag": "BUTTON",
+        "label": "Все",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Источники",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Цитаты",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Заметки",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Статьи",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "INPUT",
+        "label": "Поиск по сохранениям",
+        "id": "gb-hl-search",
+        "inside": true,
+        "rect": {
+          "top": 296.75,
+          "bottom": 340.75
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Фильтр по исходной статье",
+        "id": "gb-hl-source",
+        "inside": true,
+        "rect": {
+          "top": 295.75,
+          "bottom": 341.75
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Сортировка",
+        "id": "gb-hl-sort",
+        "inside": true,
+        "rect": {
+          "top": 295.75,
+          "bottom": 341.75
+        }
+      },
+      {
+        "tag": "DIV",
+        "label": "Сохранённые материалы",
+        "id": "gb-hl-list",
+        "inside": true,
+        "rect": {
+          "top": 355.75,
+          "bottom": 634
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Читаю",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 371.75,
+          "bottom": 407.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Новая заметка",
+        "id": "gb-hl-new-note",
+        "inside": true,
+        "rect": {
+          "top": 714,
+          "bottom": 758
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Скачать материалы библиотеки",
+        "id": "gb-hl-export",
+        "inside": true,
+        "rect": {
+          "top": 148.875,
+          "bottom": 192.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Резервные копии и управление",
+        "id": "gb-hl-manage",
+        "inside": true,
+        "rect": {
+          "top": 148.875,
+          "bottom": 192.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Закрыть библиотеку",
+        "id": "gb-hl-close",
+        "inside": true,
+        "rect": {
+          "top": 148.875,
+          "bottom": 192.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Все",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Источники",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Цитаты",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Заметки",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Статьи",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "INPUT",
+        "label": "Поиск по сохранениям",
+        "id": "gb-hl-search",
+        "inside": true,
+        "rect": {
+          "top": 296.75,
+          "bottom": 340.75
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Фильтр по исходной статье",
+        "id": "gb-hl-source",
+        "inside": true,
+        "rect": {
+          "top": 295.75,
+          "bottom": 341.75
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Сортировка",
+        "id": "gb-hl-sort",
+        "inside": true,
+        "rect": {
+          "top": 295.75,
+          "bottom": 341.75
+        }
+      },
+      {
+        "tag": "DIV",
+        "label": "Сохранённые материалы",
+        "id": "gb-hl-list",
+        "inside": true,
+        "rect": {
+          "top": 355.75,
+          "bottom": 634
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Читаю",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 371.75,
+          "bottom": 407.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Новая заметка",
+        "id": "gb-hl-new-note",
+        "inside": true,
+        "rect": {
+          "top": 714,
+          "bottom": 758
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Скачать материалы библиотеки",
+        "id": "gb-hl-export",
+        "inside": true,
+        "rect": {
+          "top": 148.875,
+          "bottom": 192.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Резервные копии и управление",
+        "id": "gb-hl-manage",
+        "inside": true,
+        "rect": {
+          "top": 148.875,
+          "bottom": 192.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Закрыть библиотеку",
+        "id": "gb-hl-close",
+        "inside": true,
+        "rect": {
+          "top": 148.875,
+          "bottom": 192.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Все",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Источники",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Цитаты",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Заметки",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Статьи",
+        "id": "",
+        "inside": true,
+        "rect": {
+          "top": 234.75,
+          "bottom": 278.75
+        }
+      },
+      {
+        "tag": "INPUT",
+        "label": "Поиск по сохранениям",
+        "id": "gb-hl-search",
+        "inside": true,
+        "rect": {
+          "top": 296.75,
+          "bottom": 340.75
+        }
+      },
+      {
+        "tag": "SELECT",
+        "label": "Фильтр по исходной статье",
+        "id": "gb-hl-source",
+        "inside": true,
+        "rect": {
+          "top": 295.75,
+          "bottom": 341.75
+        }
+      }
+    ],
+    "after": {
+      "open": false,
+      "aria": "true",
+      "lock": null,
+      "focus": "gb-hl-fab"
+    }
+  }
+]

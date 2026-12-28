@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T11:53:52.969Z",
+    "fixture": "F1-runtime-adapter-topology (154 nodes / 170 edges)",
+    "question": "does a deterministic genealogically meaningful input ordering improve layout quality for the SAME graph?",
+    "note": "edges are re-ordered consistently with the node ordering (sorted by rank of source, then target)"
+  },
+  "results": [
+    {
+      "ordering": "input-order",
+      "dagre": {
+        "crossings_routed": 25,
+        "crossings_center": 33,
+        "bbox": {
+          "w": 5074,
+          "h": 14912,
+          "area": 75663488
+        }
+      },
+      "elk_layered": {
+        "crossings_routed": 37,
+        "crossings_center": 37,
+        "bbox": {
+          "w": 3685,
+          "h": 14954,
+          "area": 55099738
+        }
+      }
+    },
+    {
+      "ordering": "alpha-id",
+      "dagre": {
+        "crossings_routed": 47,
+        "crossings_center": 55,
+        "bbox": {
+          "w": 4172,
+          "h": 14912,
+          "area": 62212864
+        }
+      },
+      "elk_layered": {
+        "crossings_routed": 37,
+        "crossings_center": 37,
+        "bbox": {
+          "w": 3727,
+          "h": 14954,
+          "area": 55739310
+        }
+      }
+    },
+    {
+      "ordering": "bfs-roots",
+      "dagre": {
+        "crossings_routed": 22,
+        "crossings_center": 28,
+        "bbox": {
+          "w": 5198,
+          "h": 14912,
+          "area": 77512576
+        }
+      },
+      "elk_layered": {
+        "crossings_routed": 37,
+        "crossings_center": 37,
+        "bbox": {
+          "w": 3685,
+          "h": 14954,
+          "area": 55099738
+        }
+      }
+    },
+    {
+      "ordering": "generation-then-input",
+      "dagre": {
+        "crossings_routed": 32,
+        "crossings_center": 37,
+        "bbox": {
+          "w": 6016,
+          "h": 14912,
+          "area": 89710592
+        }
+      },
+      "elk_layered": {
+        "crossings_routed": 37,
+        "crossings_center": 37,
+        "bbox": {
+          "w": 3685,
+          "h": 14954,
+          "area": 55099738
+        }
+      }
+    }
+  ]
+}

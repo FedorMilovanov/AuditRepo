@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2026-12-15-w19-link-check-1",
+  "baseHead": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+  "changedFileCount": 30,
+  "markdownFileCount": 4,
+  "brokenLinks": [],
+  "protectedFilesModified": [],
+  "coreEdited": false,
+  "operatingModelEdited": false,
+  "workflowEdited": false,
+  "newRegistryOrCommandDoc": false,
+  "docsAdditiveOnly": {
+    "README.md": true,
+    "references/ARENA_AGENT_MASTER_PROMPT.md": true,
+    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md": true
+  },
+  "readmeW19Link": true,
+  "masterW19Navigation": true,
+  "masterSection18": true,
+  "projectValueW19Routing": true,
+  "commandInReport": true,
+  "commandInMaster": true,
+  "noDriveContentCommitted": true,
+  "rootLayoutOk": true,
+  "ok": true
+}

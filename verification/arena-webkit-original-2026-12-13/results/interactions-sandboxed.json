@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-12-13T20:19:55.680Z",
+  "engine": "webkit",
+  "checks": [
+    {
+      "name": "launch and browser.version",
+      "status": "PASS",
+      "detail": {
+        "version": "27.2"
+      }
+    },
+    {
+      "name": "navigation: title and heading",
+      "status": "PASS",
+      "detail": {
+        "url": "http://127.0.0.1:45949/"
+      }
+    },
+    {
+      "name": "mouse: hover, move, click, dblclick, wheel",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          "enter",
+          "leave",
+          "enter",
+          "click:1",
+          "click:1",
+          "click:2",
+          "dblclick",
+          "wheel:1"
+        ]
+      }
+    },
+    {
+      "name": "pointer: down/move/up with pointerType",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          "move:mouse",
+          "down:mouse",
+          "move:mouse",
+          "move:mouse",
+          "move:mouse",
+          "move:mouse",
+          "up:mouse"
+        ]
+      }
+    },
+    {
+      "name": "keyboard: type, Tab focus, Enter, modifier",
+      "status": "PASS",
+      "detail": {
+        "typed": "WebKit 27.2",
+        "afterShiftHomeBackspace": "",
+        "focusedAfterTab": "btn",
+        "keyEvents": 15
+      }
+    },
+    {
+      "name": "DOM: create, mutate, remove, dataset, attributes",
+      "status": "PASS",
+      "detail": {
+        "rowsBefore": 1,
+        "rowsAfter": 3,
+        "rowsCreated": 2,
+        "dom": {
+          "before": 3,
+          "after": 3,
+          "kind": "generated",
+          "role": "listitem",
+          "cloneRemoved": true
+        }
+      }
+    },
+    {
+      "name": "CSS: custom property, computed style, class toggle, media query",
+      "status": "PASS",
+      "detail": {
+        "accent": "#c0392b",
+        "bg": "rgb(192, 57, 43)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "mq": false
+      }
+    },
+    {
+      "name": "SVG: geometry, viewBox, click hit-testing on a shape",
+      "status": "PASS",
+      "detail": {
+        "x": 10,
+        "y": 10,
+        "w": 90,
+        "h": 60,
+        "viewBox": "0 0 220 90",
+        "circles": 1
+      }
+    },
+    {
+      "name": "navigation: forward, hash, back, reload",
+      "status": "PASS",
+      "detail": {
+        "historyLength": 5
+      }
+    },
+    {
+      "name": "screenshots: viewport, element, full page, clip",
+      "status": "PASS",
+      "detail": {
+        "viewport": [
+          900,
+          700
+        ],
+        "element": [
+          220,
+          91
+        ],
+        "clip": [
+          300,
+          160
+        ],
+        "bytes": [
+          20573,
+          1730,
+          8407
+        ]
+      }
+    },
+    {
+      "name": "console/page errors: none during DOM interactions",
+      "status": "PASS",
+      "detail": {
+        "pageErrors": 0
+      }
+    },
+    {
+      "name": "touch: touchscreen.tap produces touchstart/touchend and responsive layout",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          "start:1",
+          "end"
+        ],
+        "mobileBoxWidth": 100
+      }
+    },
+    {
+      "name": "trace: Playwright trace zip written with trace entries",
+      "status": "PASS",
+      "detail": {
+        "bytes": 35760,
+        "entries": 7,
+        "hasTrace": true,
+        "hasNetwork": true
+      }
+    },
+    {
+      "name": "external bwrap OS sandbox: namespaces isolated and session trees hidden",
+      "status": "PASS",
+      "detail": {
+        "mode": "external-bwrap",
+        "parent": {
+          "user": "user:[4026531837]",
+          "pid": "pid:[4026531836]",
+          "mnt": "mnt:[4026531841]",
+          "net": "net:[4026531840]",
+          "ipc": "ipc:[4026531839]",
+          "uts": "uts:[4026531838]",
+          "cgroup": "cgroup:[4026531835]"
+        },
+        "own": {
+          "user": "user:[4026532090]",
+          "pid": "pid:[4026532088]",
+          "mnt": "mnt:[4026532085]",
+          "net": "net:[4026531840]",
+          "ipc": "ipc:[4026532087]",
+          "uts": "uts:[4026532086]",
+          "cgroup": "cgroup:[4026532089]"
+        },
+        "isolated": {
+          "user": true,
+          "pid": true,
+          "mnt": true,
+          "ipc": true,
+          "uts": true
+        },
+        "netSharedWithParent": true,
+        "seccompMode": 0,
+        "noNewPrivs": 1,
+        "hiddenSessionTreesVisible": 0
+      }
+    }
+  ],
+  "ok": true,
+  "browserVersion": "27.2"
+}

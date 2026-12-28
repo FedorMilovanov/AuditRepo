@@ -1,0 +1,383 @@
+[
+  {
+    "w": 320,
+    "status": 200,
+    "initial": {
+      "docWidth": 320,
+      "viewport": 320,
+      "search": {
+        "text": "",
+        "x": 226,
+        "y": 7,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "mobile-top-bar"
+      },
+      "save": {
+        "text": "",
+        "x": 136,
+        "y": 792,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "reader-mobile-action-cluster"
+      },
+      "analytics": {
+        "text": "Аналитика",
+        "x": 94,
+        "y": 7,
+        "width": 44,
+        "height": 44,
+        "font": "12px",
+        "visible": true,
+        "parent": "mobile-top-slot"
+      },
+      "label": {
+        "text": "Аналитика",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "12px",
+        "visible": false,
+        "parent": "reader-mobile-menu-trigger"
+      },
+      "desktop": null
+    },
+    "search": {
+      "dialogs": [
+        {
+          "id": "",
+          "text": "ВСЕ\nСТАТЬИ\nССЫЛКИ\nАВТОРЫ\n8 рез.\nРЕКОМЕНДУЕМОЕ\n5\nГосподь Бог — Сила Моя — Материалы для изучения Писания\nМатериалы для изучения Писания и переводов на русском языке. Реформатское бо"
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "Поиск по статьям и ссылкам…",
+          "type": "text"
+        }
+      ],
+      "active": "<input class=\"cp-input\" type=\"text\" placeholder=\"Поиск по статьям и ссылкам…\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" role=\"combobox\" aria-label=\"Поиск\" aria-haspo"
+    },
+    "analytics": {
+      "overlay": "<div class=\"toc-overlay is-open gbr-research-open\" id=\"partTocOverlay\" aria-hidden=\"false\" data-gbr-marginalia-bound=\"1\" data-gbat-bound=\"1\" data-overlay-owner=\"gill-part-toc\" data-overlay-open=\"1\"><div class=\"toc-sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Аналитика · исследовательские материалы\"><button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button><div class=\"toc-",
+      "visibleSearch": 0
+    },
+    "errors": []
+  },
+  {
+    "w": 360,
+    "status": 200,
+    "initial": {
+      "docWidth": 360,
+      "viewport": 360,
+      "search": {
+        "text": "",
+        "x": 264,
+        "y": 7,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "mobile-top-bar"
+      },
+      "save": {
+        "text": "",
+        "x": 167,
+        "y": 792,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "reader-mobile-action-cluster"
+      },
+      "analytics": {
+        "text": "Аналитика",
+        "x": 98,
+        "y": 7,
+        "width": 74,
+        "height": 44,
+        "font": "12px",
+        "visible": true,
+        "parent": "mobile-top-slot"
+      },
+      "label": {
+        "text": "Аналитика",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "12px",
+        "visible": false,
+        "parent": "reader-mobile-menu-trigger"
+      },
+      "desktop": null
+    },
+    "search": {
+      "dialogs": [
+        {
+          "id": "",
+          "text": "ВСЕ\nСТАТЬИ\nССЫЛКИ\nАВТОРЫ\n8 рез.\nРЕКОМЕНДУЕМОЕ\n5\nГосподь Бог — Сила Моя — Материалы для изучения Писания\nМатериалы для изучения Писания и переводов на русском языке. Реформатское бо"
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "Поиск по статьям и ссылкам…",
+          "type": "text"
+        }
+      ],
+      "active": "<input class=\"cp-input\" type=\"text\" placeholder=\"Поиск по статьям и ссылкам…\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" role=\"combobox\" aria-label=\"Поиск\" aria-haspo"
+    },
+    "analytics": {
+      "overlay": "<div class=\"toc-overlay is-open gbr-research-open\" id=\"partTocOverlay\" aria-hidden=\"false\" data-gbr-marginalia-bound=\"1\" data-gbat-bound=\"1\" data-overlay-owner=\"gill-part-toc\" data-overlay-open=\"1\"><div class=\"toc-sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Аналитика · исследовательские материалы\"><button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button><div class=\"toc-",
+      "visibleSearch": 0
+    },
+    "errors": []
+  },
+  {
+    "w": 390,
+    "status": 200,
+    "initial": {
+      "docWidth": 390,
+      "viewport": 390,
+      "search": {
+        "text": "",
+        "x": 252,
+        "y": 7,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "mobile-top-bar"
+      },
+      "save": {
+        "text": "",
+        "x": 340,
+        "y": 7,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "mobile-top-bar"
+      },
+      "analytics": {
+        "text": "Аналитика",
+        "x": 94,
+        "y": 7,
+        "width": 70,
+        "height": 44,
+        "font": "12px",
+        "visible": true,
+        "parent": "mobile-top-slot"
+      },
+      "label": {
+        "text": "Аналитика",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "12px",
+        "visible": false,
+        "parent": "reader-mobile-menu-trigger"
+      },
+      "desktop": null
+    },
+    "search": {
+      "dialogs": [
+        {
+          "id": "",
+          "text": "ВСЕ\nСТАТЬИ\nССЫЛКИ\nАВТОРЫ\n8 рез.\nРЕКОМЕНДУЕМОЕ\n5\nГосподь Бог — Сила Моя — Материалы для изучения Писания\nМатериалы для изучения Писания и переводов на русском языке. Реформатское бо"
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "Поиск по статьям и ссылкам…",
+          "type": "text"
+        }
+      ],
+      "active": "<input class=\"cp-input\" type=\"text\" placeholder=\"Поиск по статьям и ссылкам…\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" role=\"combobox\" aria-label=\"Поиск\" aria-haspo"
+    },
+    "analytics": {
+      "overlay": "<div class=\"toc-overlay is-open gbr-research-open\" id=\"partTocOverlay\" aria-hidden=\"false\" data-gbr-marginalia-bound=\"1\" data-gbat-bound=\"1\" data-overlay-owner=\"gill-part-toc\" data-overlay-open=\"1\"><div class=\"toc-sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Аналитика · исследовательские материалы\"><button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button><div class=\"toc-",
+      "visibleSearch": 0
+    },
+    "errors": []
+  },
+  {
+    "w": 768,
+    "status": 200,
+    "initial": {
+      "docWidth": 768,
+      "viewport": 768,
+      "search": {
+        "text": "",
+        "x": 623,
+        "y": 7,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "mobile-top-bar"
+      },
+      "save": {
+        "text": "",
+        "x": 715,
+        "y": 7,
+        "width": 44,
+        "height": 44,
+        "font": "13.3333px",
+        "visible": true,
+        "parent": "mobile-top-bar"
+      },
+      "analytics": {
+        "text": "Аналитика",
+        "x": 176,
+        "y": 7,
+        "width": 280,
+        "height": 44,
+        "font": "12px",
+        "visible": true,
+        "parent": "mobile-top-slot"
+      },
+      "label": {
+        "text": "Аналитика",
+        "x": 318,
+        "y": 21.796875,
+        "width": 59,
+        "height": 14.390625,
+        "font": "12px",
+        "visible": true,
+        "parent": "reader-mobile-menu-trigger"
+      },
+      "desktop": null
+    },
+    "search": null,
+    "analytics": null,
+    "errors": []
+  },
+  {
+    "w": 1188,
+    "status": 200,
+    "initial": {
+      "docWidth": 1188,
+      "viewport": 1188,
+      "search": {
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "13.3333px",
+        "visible": false,
+        "parent": "mobile-top-bar"
+      },
+      "save": {
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "13.3333px",
+        "visible": false,
+        "parent": "mobile-top-bar"
+      },
+      "analytics": {
+        "text": "Аналитика",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "12px",
+        "visible": false,
+        "parent": "mobile-top-slot"
+      },
+      "label": {
+        "text": "Аналитика",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "12px",
+        "visible": false,
+        "parent": "reader-mobile-menu-trigger"
+      },
+      "desktop": {
+        "text": "Господь БогСила мояБогословская библиотека12%Прогресс серииЧасть 1 из 4Оглавление2 главы · 18 §СЕЙЧАС ЧИТАЕТЕI. I. Становление и призваниеПоказать все главы I.I. Становление и призваниеСамообразование",
+        "x": 0,
+        "y": 30776.609375,
+        "width": 1188,
+        "height": 0,
+        "font": "18px",
+        "visible": false,
+        "parent": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hide-right np-u-w55-context-actions np-w57-ready"
+      }
+    },
+    "search": null,
+    "analytics": null,
+    "errors": []
+  },
+  {
+    "w": 1440,
+    "status": 200,
+    "initial": {
+      "docWidth": 1440,
+      "viewport": 1440,
+      "search": {
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "13.3333px",
+        "visible": false,
+        "parent": "mobile-top-bar"
+      },
+      "save": {
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "13.3333px",
+        "visible": false,
+        "parent": "mobile-top-bar"
+      },
+      "analytics": {
+        "text": "Аналитика",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "12px",
+        "visible": false,
+        "parent": "mobile-top-slot"
+      },
+      "label": {
+        "text": "Аналитика",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "12px",
+        "visible": false,
+        "parent": "reader-mobile-menu-trigger"
+      },
+      "desktop": {
+        "text": "Господь БогСила мояБогословская библиотекаОглавление2 главы · 18 §СЕЙЧАС ЧИТАЕТЕI. I. Становление и призваниеПоказать все главы I.I. Становление и призваниеСамообразование вне университетской траектор",
+        "x": 0,
+        "y": 27194.515625,
+        "width": 1440,
+        "height": 0,
+        "font": "18px",
+        "visible": false,
+        "parent": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hide-right np-u-w55-context-actions np-w57-ready"
+      }
+    },
+    "search": null,
+    "analytics": null,
+    "errors": []
+  }
+]
