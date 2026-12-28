@@ -1,0 +1,308 @@
+[
+  {
+    "name": "baptist",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 16,
+      "scrollHeight": 702
+    },
+    "analytics": {
+      "height": 22,
+      "scrollHeight": 341
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 16,
+      "scrollHeight": 702
+    },
+    "analytics": {
+      "height": 22,
+      "scrollHeight": 341
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 35.078125,
+      "scrollHeight": 702
+    },
+    "analytics": {
+      "height": 35.078125,
+      "scrollHeight": 341
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 35.078125,
+      "scrollHeight": 702
+    },
+    "analytics": {
+      "height": 35.078125,
+      "scrollHeight": 341
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 433.71875,
+      "scrollHeight": 760
+    },
+    "analytics": {
+      "height": 365.53125,
+      "scrollHeight": 366
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 433.71875,
+      "scrollHeight": 760
+    },
+    "analytics": {
+      "height": 365.53125,
+      "scrollHeight": 366
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 16,
+      "scrollHeight": 1178
+    },
+    "analytics": {
+      "height": 22,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 16,
+      "scrollHeight": 1178
+    },
+    "analytics": {
+      "height": 22,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 35.078125,
+      "scrollHeight": 1178
+    },
+    "analytics": {
+      "height": 35.078125,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 35.078125,
+      "scrollHeight": 1178
+    },
+    "analytics": {
+      "height": 35.078125,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 414.46875,
+      "scrollHeight": 1255
+    },
+    "analytics": {
+      "height": 393.765625,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 414.46875,
+      "scrollHeight": 1255
+    },
+    "analytics": {
+      "height": 393.765625,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 117,
+      "scrollHeight": 990
+    },
+    "analytics": {
+      "height": 117,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 117,
+      "scrollHeight": 990
+    },
+    "analytics": {
+      "height": 117,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 169.25,
+      "scrollHeight": 990
+    },
+    "analytics": {
+      "height": 169.25,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 169.25,
+      "scrollHeight": 990
+    },
+    "analytics": {
+      "height": 169.25,
+      "scrollHeight": 394
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "height": 471.90625,
+      "scrollHeight": 1119
+    },
+    "analytics": {
+      "height": 471.90625,
+      "scrollHeight": 472
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "height": 471.90625,
+      "scrollHeight": 1119
+    },
+    "analytics": {
+      "height": 471.90625,
+      "scrollHeight": 472
+    },
+    "focus": "mobPartTocBtn",
+    "errors": []
+  }
+]
