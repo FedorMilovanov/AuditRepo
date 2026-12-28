@@ -81,3 +81,14 @@ node --experimental-strip-types render-core/verify_max_solo_defects.mjs --repo /
   }
   ```
   Это увеличивает доступную высоту колонок на `320 px` высоте с `~15–40 px` до **`~220 px`**.
+
+---
+
+### 2.7. Дополнение Волны 3: готовность всех 11 карт `karty/` и общий баг `karty/_engine/map-engine.js` (`L1873–1882`)
+
+Помимо `avraam/atlas-w13`, проверены все **11** карт `/tmp/gb-product/karty/*/route.json` и shared-движок `karty/_engine/map-engine.js` ([`audit_all_maps_w13_readiness.mjs`](./render-core/audit_all_maps_w13_readiness.mjs) → [`evidence/all-11-maps-readiness-475e575d.json`](./evidence/all-11-maps-readiness-475e575d.json)):
+
+1. **Shared `karty/_engine/map-engine.js` (`L1873–1882`)** на `/karty/ishod/` повторяет баг отмены `flyTo`: при сдвиге высоты в `ResizeObserver` вызывается `cancelAnimationFrame(rafId)` и камера замирает на промежуточном `view.x + view.w/2`. Заменить блок `L1877–1882` на `retargetCameraAnimationOnResize` из `cartoCamera.ts`.
+2. **2-позиционный `declutterPlaceLabels()` не выдержит разблокировку 8 holding-карт:** в `route.json` у `yeshua` (`48` пар `<50px`, `min=0px`), `early-church` (`min=0px`), `melachim` (`31` пара, `min=5.1px`), `shvatim` (`26` пар), `shoftim` (`17` пар) и `maccabim` (`15` пар, `min=5.7px`) простая зеркалка (`authored`/`mirrored`) скроет большую часть подписей. `SA + Leader-Rings Hybrid` (`cartoPflp.ts`) уже размещает **`144/144` точек на всех 11 картах с `0` пересечений и `0` `unresolved`**.
+3. Все **8** карт на `KartyHoldingPage.astro` (и `nachalo`) пока лишены `mobile_viewport_init` и `coord_system` в `meta` — добавить при переводе из holding-статуса в live.
+
