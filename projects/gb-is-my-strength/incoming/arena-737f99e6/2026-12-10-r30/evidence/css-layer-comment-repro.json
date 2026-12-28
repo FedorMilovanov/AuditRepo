@@ -1,0 +1,88 @@
+{
+  "control": {
+    "exit": 0,
+    "important": "200",
+    "layered_pct": "18.0",
+    "floor_ok": true,
+    "under_floor": false,
+    "passed": true,
+    "failed": false,
+    "errors": []
+  },
+  "diluted": {
+    "exit": 1,
+    "important": "200",
+    "layered_pct": "17.5",
+    "floor_ok": false,
+    "under_floor": true,
+    "passed": false,
+    "failed": true,
+    "errors": [
+      "Layered coverage 17.5% is under the ratchet floor 18% (governed by data/css-cascade-baselines.json; raising the floor is welcome, lowering it is a reviewed baseline edit)",
+      "VALIDATION FAILED — 1 error(s)"
+    ]
+  },
+  "diluted_plus_inert_comment": {
+    "exit": 0,
+    "important": "200",
+    "layered_pct": "19.7",
+    "floor_ok": true,
+    "under_floor": false,
+    "passed": true,
+    "failed": false,
+    "errors": []
+  },
+  "comment_stripped_files_equal": true,
+  "layer_token_counts": {
+    "diluted": 15,
+    "padded": 15
+  },
+  "padding_chars": 9504,
+  "added_unlayered_rules": 120,
+  "inverse": {
+    "inert_fake_layer_comment": {
+      "run": {
+        "exit": 1,
+        "important": "200",
+        "layered_pct": "18.0",
+        "floor_ok": true,
+        "under_floor": false,
+        "passed": false,
+        "failed": true,
+        "errors": [
+          "@layer order declaration appears after the first named layer block (declaration pos 3138, first block @layer inert-fake at pos 3)",
+          "@layer inert-fake used but not declared in order (at pos 3)",
+          "VALIDATION FAILED — 2 error(s)"
+        ]
+      },
+      "comment_stripped_equal": true
+    },
+    "inert_important_comment": {
+      "run": {
+        "exit": 1,
+        "important": "201",
+        "layered_pct": "18.0",
+        "floor_ok": true,
+        "under_floor": false,
+        "passed": false,
+        "failed": true,
+        "errors": [
+          "!important count 201 exceeds ceiling 200",
+          "VALIDATION FAILED — 1 error(s)"
+        ]
+      },
+      "comment_stripped_equal": true
+    }
+  },
+  "current_contract_test": {
+    "exit": 0,
+    "stdout": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)",
+    "stderr": ""
+  },
+  "source_sha": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "command": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
+  "limitations": [
+    "Synthetic isolated source-gate experiment; not a browser, build, live or production acceptance witness.",
+    "The Product checkout was read-only; all mutations were made in temporary copies."
+  ]
+}
