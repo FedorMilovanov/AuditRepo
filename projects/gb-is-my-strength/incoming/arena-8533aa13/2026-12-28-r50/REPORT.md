@@ -33,3 +33,8 @@ r47 фиксировала «цель кампании достигнута, MAI
 ### 6. Метод и следующий шаг
 
 READ-ONLY API-first (LOCAL_EXECUTION §1.1): canonical docs @main, refs/divergence, compare ×2, paginated runs/check-runs tallies обоих head'ов, governed-пересчёт @`2c0a9bb7`, live fetch ×2, адресный Gmail. Следующий пакет — по событию: успешный деплой нового main (pointer move → provenance + governed/live reverify) либо merge #2575 (integration-проверка на его base). До тех пор — мониторинг по «ПРОДОЛЖАЙ» без дублирующих rewrites (CORE §5).
+
+
+### 7. Постскриптум волны (append-only): main двинулся ещё раз, пока собирался пакет
+
+На момент сборки (28.12 ~16:41–16:50Z) Product MAIN продвинулся третьим merge'ом: **`475e575d3`** (merge #2610, +10 коммитов/7 файлов от `2c0a9bb7`: konfessii 3D asset-revision sync, legacy-reference inventory контракты, REFERENCE_TRANSFER_POLICY; evidence `evidence/addendum-main-475e575d3.txt`). Governed/reader файлы дельтой не тронуты — пары целы по наследованию от пересчёта §2. Runs @нового head на снапшоте: 13 = 5 success / 2 skipped / **0 failure**, Deploy run 52339319830 **queued** (attempt 1) — третья попытка деплоя исходом ещё не известна. Live fetch №3 за волну: pointer по-прежнему `67426ef82`. Выводы §3–§4 неизменны: CODE intact / DEPLOY pending (после ×2 failure) / LIVE verified@67426ef82; исход третьей попытки — следующей волной.
