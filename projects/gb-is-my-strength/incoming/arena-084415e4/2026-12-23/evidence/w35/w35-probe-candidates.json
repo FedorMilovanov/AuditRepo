@@ -1,0 +1,321 @@
+{
+ "w57cands": {
+  "w1366-light": [
+   {
+    "tag": "A",
+    "cls": "heading-anchor",
+    "tid": null,
+    "aria": "Скопировать ссылку на раздел",
+    "x": 901,
+    "y": 3582,
+    "w": 28,
+    "h": 28,
+    "vis": true
+   },
+   {
+    "tag": "ABBR",
+    "cls": "gterm",
+    "tid": null,
+    "aria": "",
+    "x": 925,
+    "y": 13001,
+    "w": 54,
+    "h": 25,
+    "vis": true
+   },
+   {
+    "tag": "SPAN",
+    "cls": "fn-marker",
+    "tid": null,
+    "aria": "Показать сноску 15",
+    "x": 913,
+    "y": 16928,
+    "w": 21,
+    "h": 13,
+    "vis": true
+   },
+   {
+    "tag": "A",
+    "cls": "heading-anchor",
+    "tid": null,
+    "aria": "Скопировать ссылку на раздел",
+    "x": 935,
+    "y": 21218,
+    "w": 28,
+    "h": 28,
+    "vis": true
+   }
+  ],
+  "w1366-dark": [
+   {
+    "tag": "A",
+    "cls": "heading-anchor",
+    "tid": null,
+    "aria": "Скопировать ссылку на раздел",
+    "x": 901,
+    "y": 3582,
+    "w": 28,
+    "h": 28,
+    "vis": true
+   },
+   {
+    "tag": "ABBR",
+    "cls": "gterm",
+    "tid": null,
+    "aria": "",
+    "x": 925,
+    "y": 13001,
+    "w": 54,
+    "h": 25,
+    "vis": true
+   },
+   {
+    "tag": "SPAN",
+    "cls": "fn-marker",
+    "tid": null,
+    "aria": "Показать сноску 15",
+    "x": 913,
+    "y": 16928,
+    "w": 21,
+    "h": 13,
+    "vis": true
+   },
+   {
+    "tag": "A",
+    "cls": "heading-anchor",
+    "tid": null,
+    "aria": "Скопировать ссылку на раздел",
+    "x": 935,
+    "y": 21218,
+    "w": 28,
+    "h": 28,
+    "vis": true
+   }
+  ],
+  "w1121-light": []
+ },
+ "f4geom": [
+  {
+   "route": "kak-hranit-serdce",
+   "theme": "light",
+   "badgeCentre": 1300.7,
+   "playCentre": 1277.7,
+   "rateGroupCentre": 1219.87,
+   "deltaRateVsPlay": -57.83,
+   "font": "700 9px/15px",
+   "ratesN": 6,
+   "ratesVis": 6,
+   "badgeTxt": "1×"
+  },
+  {
+   "route": "kak-hranit-serdce",
+   "theme": "dark",
+   "badgeCentre": 1300.7,
+   "playCentre": 1277.7,
+   "rateGroupCentre": 1219.87,
+   "deltaRateVsPlay": -57.83,
+   "font": "700 9px/15px",
+   "ratesN": 6,
+   "ratesVis": 6,
+   "badgeTxt": "1×"
+  },
+  {
+   "route": "dzhon-gill",
+   "theme": "light",
+   "badgeCentre": 1300.7,
+   "playCentre": 1277.7,
+   "rateGroupCentre": 1219.87,
+   "deltaRateVsPlay": -57.83,
+   "font": "700 9px/15px",
+   "ratesN": 6,
+   "ratesVis": 6,
+   "badgeTxt": "1×"
+  },
+  {
+   "route": "dzhon-gill",
+   "theme": "dark",
+   "badgeCentre": 1300.7,
+   "playCentre": 1277.7,
+   "rateGroupCentre": 1219.87,
+   "deltaRateVsPlay": -57.83,
+   "font": "700 9px/15px",
+   "ratesN": 6,
+   "ratesVis": 6,
+   "badgeTxt": "1×"
+  }
+ ],
+ "ember": {
+  "rig": [
+   {
+    "cls": "gb-icon",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Настройки чтения",
+    "role": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   {
+    "cls": "gb-icon gb-theme-toggle",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Тема",
+    "role": null,
+    "x": 1258,
+    "y": 88,
+    "w": 40,
+    "h": 40
+   },
+   {
+    "cls": "gb-icon",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Поиск",
+    "role": null,
+    "x": 1258,
+    "y": 138,
+    "w": 40,
+    "h": 40
+   },
+   {
+    "cls": "gb-ember-playwrap",
+    "tag": "SPAN",
+    "st": null,
+    "aria": "",
+    "role": null,
+    "x": 1258,
+    "y": 188,
+    "w": 40,
+    "h": 40
+   },
+   {
+    "cls": "gb-ember",
+    "tag": "BUTTON",
+    "st": "idle",
+    "aria": "Озвучка",
+    "role": null,
+    "x": 1262,
+    "y": 192,
+    "w": 32,
+    "h": 32
+   },
+   {
+    "cls": "gb-ember-expand__btn",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Скорость 0.75×",
+    "role": "radio",
+    "x": 1215,
+    "y": 132,
+    "w": 42,
+    "h": 22
+   },
+   {
+    "cls": "gb-ember-expand__btn is-active",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Скорость 1×",
+    "role": "radio",
+    "x": 1215,
+    "y": 158,
+    "w": 42,
+    "h": 22
+   },
+   {
+    "cls": "gb-ember-expand__btn",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Скорость 1.25×",
+    "role": "radio",
+    "x": 1215,
+    "y": 184,
+    "w": 42,
+    "h": 22
+   },
+   {
+    "cls": "gb-ember-expand__btn",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Скорость 1.5×",
+    "role": "radio",
+    "x": 1215,
+    "y": 210,
+    "w": 42,
+    "h": 22
+   },
+   {
+    "cls": "gb-ember-expand__btn",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Скорость 1.75×",
+    "role": "radio",
+    "x": 1215,
+    "y": 236,
+    "w": 42,
+    "h": 22
+   },
+   {
+    "cls": "gb-ember-expand__btn",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Скорость 2×",
+    "role": "radio",
+    "x": 1215,
+    "y": 262,
+    "w": 42,
+    "h": 22
+   },
+   {
+    "cls": "gb-ember-expand__btn gb-ember-expand__stop",
+    "tag": "BUTTON",
+    "st": null,
+    "aria": "Остановить озвучку",
+    "role": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "before": {
+   "state": "idle",
+   "cls": "gb-ember",
+   "ariaPressed": null,
+   "anim": [],
+   "outerAnim": "none",
+   "opacity": "1"
+  },
+  "afterEmberClick": {
+   "state": "idle",
+   "cls": "gb-ember",
+   "ariaPressed": "false",
+   "anim": [],
+   "outerAnim": "none",
+   "opacity": "1"
+  },
+  "afterEnter": {
+   "state": "idle",
+   "cls": "gb-ember",
+   "ariaPressed": "false",
+   "anim": [],
+   "outerAnim": "none",
+   "opacity": "1"
+  },
+  "afterSpace": {
+   "state": "idle",
+   "cls": "gb-ember",
+   "ariaPressed": "false",
+   "anim": [],
+   "outerAnim": "none",
+   "opacity": "1"
+  },
+  "media": {
+   "paused": true,
+   "rate": 1,
+   "currentTime": 0
+  },
+  "bodyCls": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-pr"
+ }
+}
