@@ -1,6 +1,6 @@
 {
   "repo": "FedorMilovanov/gb-is-my-strength",
-  "head_commit": "1a9b1ecc492639e521ecacff04434e5443861110",
+  "head_commit": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b",
   "mdx_count": 71,
   "missing_mdx_og_images": [
     {
@@ -16,7 +16,7 @@
       "sha256": "90bfea57537bf0c2a68717cb97458655c46f950293cf594f950e2afe6fc0792e"
     }
   ],
-  "glossary_js_bytes": 11967,
+  "glossary_js_bytes": 11976,
   "glossary_js_under_12000_cap": true,
   "sitemap_url_count": 106,
   "llms_url_count": 103,

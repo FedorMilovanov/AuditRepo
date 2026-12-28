@@ -18,7 +18,7 @@ from typing import Any
 
 REPO_ROOT = pathlib.Path(os.environ.get("GB_REPO", "/tmp/gb-current"))
 OUT_DIR = pathlib.Path(__file__).resolve().parent
-EXPECTED_HEAD = "1a9b1ecc492639e521ecacff04434e5443861110"
+EXPECTED_HEAD = "2c0a9bb7c91ed7cb1173c8488177877aeb79373b"
 
 
 def sha256_file(path: pathlib.Path) -> str:
