@@ -1,0 +1,27 @@
+{
+  "wave": "r21",
+  "checkedAt": "2026-12-17T22:20:00Z",
+  "subject": "CI verdict on eceb7e30 explained (supersession, not defect) + delta acceptance of head 1941df6ca6f9 (landscape REF09 + typography + search ARIA)",
+  "refs": {
+    "g09PR2536": {"head": "1941df6ca6f9", "updated": "2026-12-17T21:50:14Z", "prevHead": "eceb7e30997c"},
+    "newCommit": "1941df6ca6f9 [21:50] fix(genealogy): polish G09 1024x768 zoom, tribes-12 typography, landscape REF09, and search ARIA",
+    "files": ["scripts/genealogy-spatial-contract.mjs +10/-9", "SpatialAtlasView.css +1/-0", "SpatialAtlasView.tsx +133/-45", "spatialScene.ts +234/-84"],
+    "ciNewHead": "35 total / 0 fail / 7 pending / 24 pass at check time"
+  },
+  "eceb7e30CiVerdict": {
+    "observed": "total=36 fail=1 (Candidate Merge Gate), Build and audit production-like candidate = cancelled, interactive-audit = cancelled",
+    "annotation": "Candidate Merge Gate rejected scope=success mode=full build=cancelled",
+    "rootCause": "NOT a test failure — run 50149294146 (created 20:23 for eceb7e30) was cancelled 21:50:38 because #2536 itself pushed a NEW commit 1941df6c at 21:50 (new synchronize run 50166047905, cancel-in-progress per same-PR concurrency — normal GitHub behavior)",
+    "crossCheck": "workflow run list showed the same per-PR supersession pattern for PR #2462 (RISMER) runs 50149567339→50152288764 cancelled by its own successor commits 6e7f49a9→26bea1e9; the 20:18 run c9855b9f succeeded because no successor arrived mid-flight",
+    "verdict": "eceb7e30 has NO green verdict — superseded; r20's promised green-confirmation resolves as 'cancelled by successor', acceptance target moved to 1941df6c"
+  },
+  "delta1941df6c": [
+    {"item": "contract REF09 loop extended", "detail": "genealogy-spatial-contract.mjs: from for (compact of [false,true]) to for (layoutMode of ['desktop','compact','landscape']) — buildAbrahamFamilyScene now takes layoutMode; same asserts per mode: 21 placements, compact width<=400, pairwise overlap (cards + relation badges)", "verdict": "HARDENING — adds static landscape coverage answering RISMER's landscape-REF09 handoff; not a weakening"},
+    {"item": "invariants", "detail": "sceneLevel formula intact SpatialAtlasView.tsx:247; focus/data-g09 selector families present", "verdict": "INTACT"},
+    {"item": "search ARIA", "detail": "CSS: .g09-search-list li[aria-selected=true] > button highlight added", "verdict": "PRESENT"},
+    {"item": "landscape size floors inventory", "detail": "browser contract: L0 short-landscape cards height>=42 && width>=140 (:2493), mobile REF09 cards width>=135 && height>=58 (:2414), desktop fan leaf height>=34 (:1976), theme >=36 (:1884), mobile L0 >=40 (:2300)", "verdict": "PRESENT for L0 landscape + mobile family"},
+    {"item": "RESIDUAL GAP", "detail": "browser contract has NO min-size assert for REF09 family cards at 844x390 short landscape (landscape section :2446+ covers L0 20 cards + legal spine, not l1-abraham-family); static contract now checks landscape overlap only — RISMER's minH=13.4px readability bar has overlap+layout polish but no explicit landscape family height floor", "verdict": "OPEN (recorded; owner visual pass judges readability)"}
+  ],
+  "ciProgressionWatch": "23→28→29 pass over three bounded cycles with 0 fail until supersession; long gates (production-like ~25min, Browser contract, public-surface matrix) all passed green on their runs",
+  "openItems": ["CI green on 1941df6c (7 pending at check)", "RISMER re-acceptance now on 1941df6c", "landscape REF09 family height floor absent in browser contract (residual)", "owner art pass"]
+}

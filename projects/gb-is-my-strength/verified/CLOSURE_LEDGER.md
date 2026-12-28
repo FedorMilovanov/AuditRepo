@@ -35,25 +35,6 @@ Do not copy every workflow run, later blob SHA or unrelated current HEAD into th
 
 ---
 
-## 2026-12-22 — current-main reconciliation and MAX GB Reader (#2525/#2583) audit
-
-- Scope: read-only audit of Product `main@c0200e456a509fc445cf3243c86ef641698e2123`, `PR #2525` (`7fd57bba8`), `checkpoint/max-gb-reader-2525-2583-20261222` (`5695c98b5`), `PR #2583` (`1fc27564c`), `PR #2584` (`77d323d0c`), `PR #2575` (`f373e9013`), `PR #2561` (`6685a32e7`), and `PR #2536` (`19b752f5a`).
-- Inputs: active `MASTER_BUG_MATRIX.md` rows (`GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM`, `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING`, `SYS-READING-TIME-PROGRESS-AUTHORITY`, `SYS-COMPOSED-TREE-ACCEPTANCE`) and the `MAX GB SOLO` Reader lane context.
-- Result:
-  - closed-by-fix: none (active arithmetic remains `9 + 3 + 1 + 21 = 34`);
-  - absorbed-by-system-fix: none;
-  - stale/invalid: earlier `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING` unceilinged-Home claim and earlier `SYS-READING-TIME-PROGRESS-AUTHORITY` four source drifts (Heart 6 core wrappers, Gill guide `8→15`, Diotrophes `15→35`, Tma `26→34`) are superseded on `main@c0200e456`;
-  - parked/accepted-risk: none;
-  - remaining independent:
-    - `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING` narrowed to ≥80% `@layer` migration / `!important` debt reduction (`#2574` `b17c05666` landed per-root ceilings/ratchets and 15 negative-witness groups);
-    - `SYS-READING-TIME-PROGRESS-AUTHORITY` narrowed to wiring/running `hard-texts-visual-parity-audit.js --require-dist` across built HTML + live parity;
-    - `GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM` confirmed still open on `main@c0200e456` and `#2583@1fc27564c` (repair open on `#2575@f373e9013`);
-    - `PR #2583@1fc27564c` absorbed `5695c98b5` and restored `44px` mobile speed target, with `5` hosted browser checks still `in_progress`, one stale `24px` allowance at `scripts/reader-controls-a11y-browser-contract.mjs:883`, and open cross-lane `gill-canonical-chrome-guard.js` canon reconciliation.
-- Product evidence: no Product mutation; local Node source audits (`css-layer-validator.js`, `css-layer-baselines-contract-test.js`, `gill-canonical-chrome-guard.js`, `gill-reading-time-canonical-audit.js`, `hard-texts-visual-parity-audit.js`, `series-reader-facade-regression-test.js`, `check-data-consistency.js`) and GitHub PR/check-run API readback.
-- Regression witness: exact Product source contracts above; built-HTML `--require-dist` and `#2583@1fc27564c` full cross-browser CI completion remain pending.
-- Live evidence: not claimed.
-- Detailed evidence: `../reverify/2026-12-22-max-gb-reader-2525-2583-main-c0200e45.md`.
-
 ## 2026-10-25 — teen-series letter taxonomy and core-progress admission
 
 - Scope: source/history/contracts plus all seven «Подросток за кадром» routes at Product `main@015573af602dd7b8d49feb296638b3447364a529`.
@@ -1000,3 +981,17 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Regression witness: the receipt records the harness recipe (server, Chromium fixture, speech-fixture variants, viewport profile, per-selector geometry) so the pass is reproducible from public sources only. No Product test or guard is added by this transaction.
 - Live evidence: not claimed — no network route to the live host from the sandbox; all readings are exact-SHA local-build browser witnesses.
 - Detailed evidence: `../reverify/2026-12-16-mobile-touch-target-and-speed-rail-audit.md`; receipt `../reverify/evidence/2026-12-16-mobile-touch-targets.jsonl`.
+## 2026-12-23 — G09 composition lane closed after cycle-10 delta-only A03 recheck
+
+- Scope: close `SYS-COMPOSED-TREE-ACCEPTANCE` only (no new MASTER row, no Product mutation). The 2026-12-08 W450 entry kept this lane open pending «one bounded spacing/control-clearance + mobile-first-view pass»; that pass is now delivered as a delta-only A03 recheck.
+- Witness: Product #2536 exact head `19b752f5ab0d20bc431c6d5c8462ad8c285a5a2f`, production-like build PASS (`dist/karty/avraam/index.html` 109357 B), Chromium headless-shell single-run cells, 0 page/console errors. Mobile 390×844: landing-first hero (spatial +3089 px, deliberate CTA design) + scene-when-reached 34 texts / **0 overlaps**; desktop family 32 boxes / **0 overlaps**; tribes **0 knob/card grazes** (was 4×73 px² @`eceb7e3`), notes «Бытие 35:22–26»/«48:5–6», medallions 1–12, callouts, fit 87%; L0→L2 re-confirmed (Ной → l2, 49 hits, 110 texts, 0 errors); L0 rail 218 px, fan-leaf text-only, crown title present.
+- Disposition: **CLOSED as verified-current at `19b752f5`.** Residuals routed, not lost: REF04 fit 62→64 % / rail 242→218 px / fan-leaf medallions = optional polish in [`../WORK_QUEUE.md`](../WORK_QUEUE.md) («2026-12-22 G09 REF04 polish candidates»); classic-view consistency stays open as its own narrowed row `GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION` (substance fixed @`19b752f5`, one stable-head reconfirm left; head moved to `65667499` with 4 failing checks, unverified). If the next stable #2536 head regresses any witnessed number, re-open with a fresh admission — this entry alone does not restore the row.
+- Arithmetic: systems 22→21, active 56→55, direct unchanged 30.
+- Evidence: `../incoming/ce1a1eed/2026-12-10/evidence/g09-delta-19b752f5-2026-12-23.txt`; frames `../incoming/ce1a1eed/2026-12-10/evidence/img/g10-{family,tribes,classic-jacob,classic-landing,mv-first,mv-scene}-*.jpg` (md5s in receipt); prior recheck chain `g09-reverify-3160388-2026-12-17.txt`, `g09-residuals-3160388-2026-12-17.txt`, `g09-delta-eceb7e3-2026-12-17.txt`, `matrix-intake-g09-w13-2026-12-22.md`.
+
+## Home mobile brand clipping — Product #2611, exact resulting-main reverify
+
+- Scope: retire `GBS-HOME-MOBILE-BRAND-CLIPPED` only; original [W2 evidence](../incoming/arena-3530d132/2026-12-16/REPORT.md) remains intact.
+- Product evidence: [#2611](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2611) merged as `2c0a9bb7c91ed7cb1173c8488177877aeb79373b`; authored by another agent. Its PR head and resulting main have identical tree `fdf7915c04dc05b292921b4400ee86f9382aedcf`.
+- Regression witness: exact resulting-main local production-like Chromium, 28/28 width/theme/font-loading profiles, menu Escape/focus 4/4. Product [hosted Home Chromium/WebKit job](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52281069537/job/161681226645) passed at identical-tree PR head; detailed limits and screenshots in [independent reverify](../incoming/arena-b9b667e8/2026-12-28/REPORT.md).
+- Result: **closed-by-fix, local resulting-main**. No live/physical-device/owner visual acceptance claim; Reader remains HOLD and Product read-only.

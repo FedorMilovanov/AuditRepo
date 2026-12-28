@@ -1,0 +1,34 @@
+{
+  "wave": "r15",
+  "checkedAt": "2026-12-17T18:50:00Z",
+  "subject": "Independent acceptance of refreshed #2536 head 90c1e973 (TACTILE claims) + CI legal-spine blocker localization (BASALISK second witness)",
+  "refs": {
+    "productPR2536": {"state": "OPEN", "head": "90c1e973141b3f0af9ebe491de1d0e012ef67e52", "updated": "2026-12-17T18:17:55Z", "mergeable": "MERGEABLE", "ci": "22 pass / 2 fail / 3 skipped"},
+    "mainMerged": {"base": "b17c05666f3c", "compare": "ahead_by=19, behind_by=0 → main fully contained in head"},
+    "sourcesPinned": {"SpatialAtlasView.tsx": 124459, "SpatialAtlasView.css": 12210, "spatialScene.ts": 40780, "GenealogyTree.tsx": 40585, "genealogy-g09-spatial-model-contract.mjs": 11411, "genealogy-browser-contract.mjs": 151978}
+  },
+  "tactileClaims": [
+    {"claim": "merged origin/main@b17c05666 + picks up new honesty-gate (PRESENT)", "verdict": "CONFIRMED", "evidence": "compare behind_by=0; gate script = 11411 B = #2549 version (dir scan, false-green fix)"},
+    {"claim": "sceneLevel = nav.clusterId ? 'l1' : 'l0' independent of nav.level==='l2' (L0→L2 preservation)", "verdict": "CONFIRMED", "evidence": "SpatialAtlasView.tsx:234 exactly this expression; fitKey at :374 includes sceneLevel; deps at :346/:358/:382 include sceneLevel"},
+    {"claim": "exact opener focus restoration (anchor/fan-person/tribe-son/family-person/nav-toggle) + Escape/× synced via popSpatialBack", "verdict": "CONFIRMED", "evidence": ":438/:443/:503/:529-530 anchor+nav-toggle selectors; :1204-1214 fan-person; :1314-1320 anchor; pendingFocusRef legal-spine :495"},
+    {"claim": "regression test for direct L0→L2 added", "verdict": "CONFIRMED", "evidence": "genealogy-browser-contract.mjs:2044-2054: fan person click → level l2 + [data-g09-scene=\"l0\"] visible + Back restores focus to opener"},
+    {"claim": "no shared-chrome overrides: #gbFloatingControls and .mcp-top removed from SpatialAtlasView.css; .g09-topbar keeps own padding", "verdict": "CONFIRMED", "evidence": "grep count 0 for gbFloatingControls|mcp-top; .g09-topbar block at CSS:13 with own padding; mobile-corridor rule body:has(.mobile-chrome) at :601-604"},
+    {"claim": "Stage-First art direction: slim rails 204/242, era bands, ornaments, Hebrew names, MT chronology, fan 148x66 pitch 71", "verdict": "CONFIRMED (spot-checked constants)", "evidence": "CSS:139-140 204px, :155-156 242px; SPATIAL_L0_ERA_BANDS defined spatialScene.ts:34 used tsx:920-922; EditorialOrnament tsx:33/:920/:1976; name.he tsx:1306/:1847/:2292; fan tsx:125-127 leafW=148 leafH=66 pitch=71; scriptureMother data Лия/Валла/Зелфа spatialScene.ts:478-487 (REF09 maternal groups source)"},
+    {"claim": "REF06 medallion r=104, ring rx=325/ry=232, cards 178x72; REF09 4 maternal frames + v2-draft markers", "verdict": "NOT SEPARATELY RE-RUN", "evidence": "maternal mother data confirmed in source; exact radii/frame counts not re-derived this wave — visual/eyes-on remains with owner art pass"}
+  ],
+  "ciBlocker": {
+    "claimSource": "BASALISK #2536 comment 2026-12-17T18:17:55Z",
+    "failingJobs": ["Genealogy reduced-motion release gate", "Candidate Merge Gate"],
+    "passing": ["Genealogy full browser release gate"],
+    "annotation": "Legal spine center point must belong to [data-g09-legal-spine=\"solomon-jesus\"], center {cx:701, cy:1600.516, ownsHit:false, hitTag:null}",
+    "exactAssert": "scripts/genealogy-browser-contract.mjs:2057-2071 (phase-1 desktop context, hard-coded 1440x1000 at :1910)",
+    "mechanics": "legalSpine.evaluate: first <rect> child of the group (querySelector('rect')) else group bbox → center → document.elementFromPoint(cx, cy) → ownsHit = hit===el || el.contains(hit)",
+    "sharpening": "spine group's first rect = filled label badge (SpatialAtlasView.tsx:1478 fill=palette.cardTop). hitTag:null means elementFromPoint returned null → point OUTSIDE the viewport (a filled in-viewport rect yields some tag; pointer-events tricks also yield a tag). cy=1600.516 > 1000px fold → badge measured ~600px below the fold at assertion time: a scroll/camera/fit STATE issue, not hit-rect occlusion. BASALISK's 'check hit-rect position' hint sharpened to 'check badge rect.top vs viewport at assert moment'",
+    "reduceSurfaceAnalysis": "SpatialAtlasView.css:607 @media prefers-reduced-motion kills transition/animation for .g09-spatial * — but the stylesheet DECLARES no transitions or keyframes (grep: only the reduce block itself) and camera is a JS SVG transform (tsx:892) unaffected by reduced motion → static analysis finds NO reduce-specific geometry path inside the atlas stylesheet; suspicion shifts to cross-stylesheet transitions in subtree, scroll position after preceding fan-person auto-scroll, or fit/timing — needs runtime repro",
+    "jobMatrices": "deploy-candidate-contract.yml:273 full gate = chromium,webkit,firefox × 320x760,360x800,390x844,430x932,768x1024,1024x768,1440x1000,1920x1080; :285 reduce gate = chromium,webkit × 390x844,1440x1000 + GENEALOGY_REDUCED_MOTION=1",
+    "runningAnimationsAssert": ":1751-1755 runs in runViewport matrix loop (before phase-1 assertSpatialAtlasBrowserContract); failing annotation matches :2071 message exactly → failure is the legal-spine hit assert, not the animations assert",
+    "verdict": "CONFIRMED as source-level localization; runtime reproduction NOT done here (no browser; BASALISK artifact EOF noted). Do not weaken the assert without runtime proof (BASALISK caution upheld)."
+  },
+  "r14PredictionCheck": {"prediction": "with new gate, candidate passes PRESENT path", "status": "CONFIRMED by TACTILE's report (gate reports PRESENT on 90c1e973)"},
+  "openItems": ["reduced-motion legal-spine blocker (TACTILE as writer: fix state or test harness with proof, not weakened assert)", "RISMER exact-head acceptance after CI green", "owner art pass / final visual decision", "REF06/09 exact radii + frame counts not re-derived this wave"]
+}

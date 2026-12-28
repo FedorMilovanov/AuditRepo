@@ -1,0 +1,62 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "cases": {
+    "B3_plain_link_rule_both": {
+      "url": "http://127.0.0.1:8931/page2flag.html",
+      "done": true,
+      "snaps": [
+        {
+          "tag": "sync",
+          "avt": true,
+          "anims": []
+        },
+        {
+          "tag": "raf1",
+          "avt": true,
+          "anims": [
+            "-ua-view-transition-group-anim-root@::view-transition-group(root)",
+            "-ua-view-transition-fade-in@::view-transition-new(root)",
+            "-ua-mix-blend-mode-plus-lighter@::view-transition-new(root)",
+            "-ua-view-transition-fade-out@::view-transition-old(root)",
+            "-ua-mix-blend-mode-plus-lighter@::view-transition-old(root)"
+          ]
+        },
+        {
+          "tag": "t100",
+          "avt": true,
+          "anims": [
+            "-ua-view-transition-group-anim-root@::view-transition-group(root)",
+            "-ua-view-transition-fade-in@::view-transition-new(root)",
+            "-ua-mix-blend-mode-plus-lighter@::view-transition-new(root)",
+            "-ua-view-transition-fade-out@::view-transition-old(root)",
+            "-ua-mix-blend-mode-plus-lighter@::view-transition-old(root)"
+          ]
+        }
+      ],
+      "errs": []
+    },
+    "D_dest_rule_only": {
+      "url": "http://127.0.0.1:8931/page2flag.html",
+      "done": true,
+      "snaps": [
+        {
+          "tag": "sync",
+          "avt": false,
+          "anims": []
+        },
+        {
+          "tag": "raf1",
+          "avt": false,
+          "anims": []
+        },
+        {
+          "tag": "t100",
+          "avt": false,
+          "anims": []
+        }
+      ],
+      "errs": []
+    }
+  }
+}

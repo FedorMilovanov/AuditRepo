@@ -1,0 +1,29 @@
+{
+  "wave": "r27",
+  "checkedAt": "2026-12-24T02:20:00Z",
+  "subject": "Cross-check of A07-SIFT section CM (W37 donor breaks Tab-close of nested export menu) at Product head 65667499d14",
+  "verdict": "CORROBORATED + mechanism tightened from donor diff; no dynamic epoch trace (honest residual)",
+  "integrity": {
+    "donorCarrier": {"file": "audit/arena-cohort/2026-12-05/w37/w37-donor.b64.json", "form": "a07-patch-carrier/1", "decodedBytes": 1217, "sha256": "8f7b1229f9ac4e8ecdc8af2750c0d5ea277a6dac3c4b1beb409a91defee6148d", "matchesClaim": true, "note": "diff contains a space-payload line, hence base64 carrier"},
+    "runtimeIdentity": {"original": "b0c7067e09ce6763508c863e004023f3bba0c249d3e142879d73f9d1152d4419", "patched": "e62fcbf4210f8d3ebfcf05d23eb37eddf21ee63d70dc873685dcd47fd04c86d2", "matchesClaim": true},
+    "appliesTo": {"main": "173c0762d5f22b6b626a70774e3d0120a14761b1", "pr2583": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d", "pr2525": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b"}
+  },
+  "mechanics": {
+    "contractLine": "scripts/reader-controls-residual-browser-contract.mjs:221-222 at 8c68656e4 = page.keyboard.press(key) -> waitForFunction(activeElement === target); donor Tab leaves activeElement on stray A -> 30000ms timeout -> FAIL x2 (matches section CM)",
+    "probe": "w37-real-route-probe.mjs serves /tmp/sm/dist, route /articles/kod-da-vinchi/, #hmSectionBtn -> #hmSheet [data-action=print] -> capture-phase focusin/focusout trace -> key -> 700ms -> activeElement/menuCount/OverlayRuntime; one page per key (matches section CM)",
+    "shamControl": "inert comment swap -> PASS 1568/1568 (rules out dist-swap artifact)"
+  },
+  "resultsJSON": {
+    "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "engine": "chromium 153.0.8010.0",
+    "taken": "2026-12-23T17:25Z",
+    "originalTab": "hmSheetClose (BUTTON), trace in hmSheetClose at 1409ms",
+    "donorTab": "tag A (id null), trace in A at 1494ms",
+    "shiftTabEscape": "identical across runs (hmSheetShareBtn / opener BUTTON)",
+    "pageErrors": "[] in both runs"
+  },
+  "mechanismFromDiff": "donor adds overlayRestoreInputEpoch bumped by capture-phase trusted pointerdown+keydown (modifier-only keys excluded); restoreOverlayOpener attempt aborts when inputEpoch !== overlayRestoreInputEpoch; the closing Tab keydown itself bumps the epoch -> deferred focus redirect cancelled -> default Tab navigation lands on next link A. Diff-level corroboration; no dynamic epoch instrumentation by either auditor.",
+  "noRowRationale": "donor NOT integrated into Product main (test = dist swap in disposable build); no current defect on an accepted anchor -> pre-integration gate finding of lane #2576, not a matrix row (terminal dedup rule)",
+  "statusPins": {"pr2536": {"head": "65667499d14", "ci": "44 success / 6 failure (Candidate Merge Gate, Build and audit production-like candidate, capture, production-like-contract, witness, metadata-ssot-closure) / 4 skipped", "note": "other lane, observation only"}, "pr2583": {"head": "8c68656e4ef", "ci": "21 success / 0 fail", "owner_visual_acceptance": "NOT recorded -> GBS-READER-OWNER-VISUAL-BATCH stays OPEN (3 of 4 conditions)", "rowChangeThisWave": "none"}},
+  "rules": "Product read-only, no CI trigger, no matrix rows, no arithmetic change, no other agent file edited"
+}

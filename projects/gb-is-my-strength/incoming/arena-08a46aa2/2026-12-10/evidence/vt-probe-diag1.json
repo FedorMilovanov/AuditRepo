@@ -1,0 +1,115 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "diag": {
+    "D1_computed": {
+      "svgG": "vt-svg",
+      "htmlDiv": "vt-html"
+    },
+    "D3_D4_pairs": {
+      "ready": true,
+      "anims": [
+        {
+          "name": "-ua-view-transition-group-anim-vt-html",
+          "pseudo": "::view-transition-group(vt-html)"
+        },
+        {
+          "name": "-ua-view-transition-group-anim-root",
+          "pseudo": "::view-transition-group(root)"
+        },
+        {
+          "name": "-ua-view-transition-fade-in",
+          "pseudo": "::view-transition-new(root)"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-new(root)"
+        },
+        {
+          "name": "-ua-view-transition-fade-out",
+          "pseudo": "::view-transition-old(root)"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-old(root)"
+        },
+        {
+          "name": "-ua-view-transition-fade-in",
+          "pseudo": "::view-transition-new(vt-html)"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-new(vt-html)"
+        },
+        {
+          "name": "-ua-view-transition-fade-out",
+          "pseudo": "::view-transition-old(vt-html)"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-old(vt-html)"
+        }
+      ],
+      "svgGroup": "none",
+      "htmlGroup": "matrix(1, 0, 0, 1, 143.968, 54.6112)"
+    },
+    "D5_interrupt": {
+      "t1AnimsAtStart": 10,
+      "animsAfterT2": [
+        {
+          "name": "-ua-view-transition-group-anim-vt-html",
+          "pseudo": "::view-transition-group(vt-html)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-view-transition-group-anim-root",
+          "pseudo": "::view-transition-group(root)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-view-transition-fade-in",
+          "pseudo": "::view-transition-new(root)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-new(root)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-view-transition-fade-out",
+          "pseudo": "::view-transition-old(root)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-old(root)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-view-transition-fade-in",
+          "pseudo": "::view-transition-new(vt-html)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-new(vt-html)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-view-transition-fade-out",
+          "pseudo": "::view-transition-old(vt-html)",
+          "state": "running"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-old(vt-html)",
+          "state": "running"
+        }
+      ],
+      "t1status": "finished",
+      "t2status": "finished"
+    },
+    "consoleErrors": []
+  }
+}
