@@ -65,6 +65,13 @@ the same way as the 2026-12-22 evidence). Raw JSON:
 | page errors | 0 | 0 | — |
 
 Reading:
+- **Candidate closes everything measured.** PR #2575 head `f96a12d73` **plus** the existing
+  addendum `B-PRIME-ADDENDUM-series-toc-handle.patch` (applies cleanly; 23 insertions in
+  `GillSeriesOverlay.astro`) → rebuilt, probe: settings A± 44×44, settings grabber 48×28,
+  **series grabber 48×28** (was 48×5), part 48×28, at 320/390/430, 0 page errors, guard exit 0.
+  Evidence: `evidence/2026-12-23-pr2575-f96a12d-plus-series-addendum-geometry.json`; the applied
+  diff: `repairs/2026-12-17/gill-reader-settings-touch-targets/B-PRIME-ADDENDUM-on-pr2575-f96a12d.verify.diff`.
+  Visual acceptance of the series grabber going from a 5 px pill to a 28 px track is **owner-only**.
 - Main **still has the OPEN defect** exactly as admitted on 2026-12-16 (A− 21×13, A+ 33.9×21,
   grabber 3.77). Runtime proof, not only CSS reading.
 - PR #2575 head **fixes the settings sheet** (A± 44×44, grabber 28) and its own CI
@@ -97,8 +104,8 @@ scope; owner-only per Reader policy). Sandbox has no WebKit.
 - **G2 stays needed** for the default `strangler:smoke` gate (10 stale-route issues on main).
 - **#2575 real delta is 4 files, not 36**, and must be brought up to current main.
 - **Settings-sheet defect: fix present on #2575 head, measured.** Still OPEN on main.
-- **Series TOC grabber 48×5 is the remaining sub-24 control.** Owner decision: include the
-  addendum in the same integration, or carry it as a stacked item. Either way the defect is not
+- **Series TOC grabber 48×5 is the remaining sub-24 control; the addendum closes it on the #2575 head (measured).** Owner decision: include the
+  addendum in the same integration (recommended, verified) or carry it as a stacked item. Either way the defect is not
   closed until the proof is on the integrated Product HEAD.
 - Asset revisions: `css/floating-cluster.css` `dc88e38e` (main) → `9719796a` (#2575). `sw.js`
   changes with it. Regenerate with `node scripts/cache-bust.js --write` after the final merge.
