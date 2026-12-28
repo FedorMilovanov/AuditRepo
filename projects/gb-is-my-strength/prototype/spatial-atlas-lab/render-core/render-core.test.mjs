@@ -26,6 +26,15 @@ import {
   formatPhysicalDistance,
   computeGenealogyCameraTarget,
   rankSceneNodesByEvidence,
+  beginCameraAnimation,
+  stepCameraAnimation,
+  retargetCameraAnimationOnResize,
+  isWorldPointVisible,
+  createInitialPhotoTriggerState,
+  advancePhotoTriggerState,
+  measureLegacyProfileSquash,
+  buildAdaptiveTerrainProfile,
+  renderAdaptiveTerrainProfileSvg,
 } from './index.ts';
 
 const repoIdx = process.argv.indexOf('--repo');
@@ -432,10 +441,77 @@ const pendingEval = evaluateStageFocusViewBox({ geometryPending: true, paths: []
 assert.deepEqual(pendingEval.viewBox, [0, 0, 1900, 1430], 'geometryPending stage preserves fallback overview');
 assert.equal(pendingEval.fitsBothAxes, false, 'geometryPending fallback does not imply verified geometric containment');
 
+// MAX SOLO W13/G09 engineering contracts (2026-12-28)
+// 1. Adaptive Terrain Profile (`GBS-AVRAAM-PROFILE-SHORT-VIEWPORT-AXIS-SQUASH`)
+const legacySquash = measureLegacyProfileSquash(106, 199, 12);
+assert.equal(legacySquash.squashed, true, 'Legacy W13 106/199 profile squashes typography');
+assert.ok(legacySquash.visualFontHeightPx < 7, 'Legacy visual font height drops under 7px at vh<=500');
+const shortProfile = buildAdaptiveTerrainProfile(
+  [
+    { km: 0, elevationM: 12 },
+    { km: 980, elevationM: 390 },
+    { km: 1940, elevationM: 920 },
+  ],
+  { containerWidth: 340, containerHeight: 106, fontSizePx: 12, activeKm: 0 },
+);
+assert.equal(shortProfile.axisAspectRatio, 1.0, 'Adaptive profile eliminates Y-axis squash');
+assert.equal(shortProfile.effectiveLabelHeightPx, 12, '12px axis labels stay crisp 12px');
+assert.equal(shortProfile.ticks.length, 3, 'Short viewport adapts to 3 clean ticks');
+const shortProfileSvg = renderAdaptiveTerrainProfileSvg(
+  [
+    { km: 0, elevationM: 12 },
+    { km: 1940, elevationM: 920 },
+  ],
+  { containerWidth: 340, containerHeight: 106, fontSizePx: 12 },
+);
+assert.equal(shortProfileSvg.includes('preserveAspectRatio="xMidYMid meet"'), true);
+assert.equal(shortProfileSvg.includes('vector-effect="non-scaling-stroke"'), true);
+
+// 2. Resize-safe Mobile Journey flyTo (`GBS-AVRAAM-MOBILE-JOURNEY-CAMERA-CANCELLED`)
+let mobFly = beginCameraAnimation([460, 560, 420, 630], 1710, 897, 480, { width: 320, height: 480 }, levantSpace, {
+  durationMs: 500,
+  startedAtMs: 0,
+});
+mobFly = retargetCameraAnimationOnResize(mobFly, { width: 320, height: 270 }, levantSpace, 16);
+assert.equal(mobFly.cancelled, false, 'ResizeObserver mid-flight must NOT cancel flyTo');
+const mobSettled = stepCameraAnimation(mobFly, 600);
+assert.equal(isWorldPointVisible(1710, 897, mobSettled.currentViewBox, 20), true, 'Ur remains visible after resize retarget');
+
+// 3. Keyboard-safe Photo Gallery Focus (`GBS-AVRAAM-PHOTO-KEYBOARD-FOCUS-LOSS`)
+let pState = createInitialPhotoTriggerState(0, 'Ур', 'Зиккурат');
+pState = advancePhotoTriggerState(pState, { type: 'load-start', placeName: 'Ур' });
+pState = advancePhotoTriggerState(pState, { type: 'load-success', placeName: 'Ур', photoLabel: 'Зиккурат' });
+assert.equal(pState.focusedElementId, 'me-photo-trigger-0', 'Loaded photo keeps focus on trigger button, not body');
+pState = advancePhotoTriggerState(pState, { type: 'activate' });
+assert.equal(pState.focusedElementId, 'me-photo-modal-close');
+pState = advancePhotoTriggerState(pState, { type: 'close-modal' });
+assert.equal(pState.focusedElementId, 'me-photo-trigger-0', 'Closing modal restores focus to trigger');
+
+// 4. SA + Leader Rings Hybrid on D-12 Jerusalem Cluster (`0` overlaps, `8/8` unpacked)
+const d12Places = [
+  { id: 'jerusalem', names: { ru: 'Иерусалим' }, rank: 1, placements: { levant: { x: 623, y: 800 } } },
+  { id: 'silwan', names: { ru: 'Силоам' }, rank: 2, placements: { levant: { x: 623, y: 800 } } },
+  { id: 'gethsemane', names: { ru: 'Гефсимания' }, rank: 2, placements: { levant: { x: 623, y: 800 } } },
+  { id: 'golgotha', names: { ru: 'Голгофа' }, rank: 2, placements: { levant: { x: 623, y: 800 } } },
+  { id: 'kidron', names: { ru: 'Кедрон' }, rank: 2, placements: { levant: { x: 625, y: 799 } } },
+  { id: 'olives', names: { ru: 'Елеон' }, rank: 2, placements: { levant: { x: 626, y: 800 } } },
+  { id: 'bethphage', names: { ru: 'Виффагия' }, rank: 2, placements: { levant: { x: 627, y: 801 } } },
+  { id: 'bethany', names: { ru: 'Вифания' }, rank: 2, placements: { levant: { x: 627, y: 800 } } },
+];
+const d12SaHybrid = placeAtlasLabelsSA(d12Places, [], {
+  clusterRadius: 0,
+  iterations: 8000,
+  seed: 42,
+  leaderRings: [18, 34, 52, 74, 98],
+});
+assert.equal(d12SaHybrid.labels.length, 8, 'All 8 D-12 dense Jerusalem labels unpacked cleanly');
+assert.equal(d12SaHybrid.overlaps.length, 0, 'Zero overlaps on D-12 dense Jerusalem cluster');
+
 console.log('CARTO_AND_CAMERA_TESTS: ALL PASS', {
   saCorridorPlaced: saCorridor.labels.length,
   saHidden: saCorridor.hidden.length,
   overlaps: saCorridor.overlaps.length,
+  d12Unpacked: d12SaHybrid.labels.length,
   fanCamPreservesSpine: fanCam.preservesSpine,
-  w22W23W24Assertions: 'ALL_PASS',
+  w22W23W24AndMaxSoloAssertions: 'ALL_PASS',
 });

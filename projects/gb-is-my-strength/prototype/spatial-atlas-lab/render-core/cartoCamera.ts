@@ -588,3 +588,286 @@ export function formatPhysicalDistance(units: number, space: CoordinateSpaceSpec
   const prefix = space.scaleStatus === 'approximate' ? '~' : '';
   return `${prefix}${km} км`;
 }
+
+// ---------------------------------------------------------------------------
+// Resize-safe Camera FlyTo Reconciliation (GBS-AVRAAM-MOBILE-JOURNEY-CAMERA-CANCELLED)
+// ---------------------------------------------------------------------------
+
+export interface ContainerRect {
+  width: number;
+  height: number;
+}
+
+export interface CameraAnimationState {
+  active: boolean;
+  cancelled: boolean;
+  targetCx: number;
+  targetCy: number;
+  targetW: number;
+  fromViewBox: ViewBoxTuple;
+  toViewBox: ViewBoxTuple;
+  currentViewBox: ViewBoxTuple;
+  startedAtMs: number;
+  durationMs: number;
+  resizeCount: number;
+}
+
+function easeOutCubic(t: number): number {
+  const clamped = Math.max(0, Math.min(1, t));
+  return 1 - Math.pow(1 - clamped, 3);
+}
+
+function safeAspectFromRect(rect: ContainerRect, space: CoordinateSpaceSpec): number {
+  if (
+    Number.isFinite(rect.width) &&
+    Number.isFinite(rect.height) &&
+    rect.width > 1 &&
+    rect.height > 1
+  ) {
+    return rect.width / rect.height;
+  }
+  return space.W0 / space.H0;
+}
+
+function buildTargetViewBox(
+  targetCx: number,
+  targetCy: number,
+  targetW: number,
+  aspect: number,
+  space: CoordinateSpaceSpec,
+): ViewBoxTuple {
+  const safeW = Number.isFinite(targetW) && targetW > 0 ? targetW : space.W0;
+  const h = safeW / aspect;
+  return clampCartoViewBox([targetCx - safeW / 2, targetCy - h / 2, safeW, h], space, aspect);
+}
+
+/**
+ * Start a world-anchored camera animation (`flyTo(cx, cy, w)`).
+ * Storing `(targetCx, targetCy, targetW)` in world space instead of only baking a
+ * pixel-aspect rectangle lets `retargetCameraAnimationOnResize` preserve the
+ * destination even when mobile panel open/close resizes the `<canvas>` mid-flight.
+ */
+export function beginCameraAnimation(
+  currentViewBox: ViewBoxTuple,
+  targetCx: number,
+  targetCy: number,
+  targetW: number,
+  rect: ContainerRect,
+  space: CoordinateSpaceSpec,
+  options: { durationMs?: number; startedAtMs?: number; reducedMotion?: boolean } = {},
+): CameraAnimationState {
+  const aspect = safeAspectFromRect(rect, space);
+  const fromClamped = clampCartoViewBox(currentViewBox, space, aspect);
+  const toClamped = buildTargetViewBox(targetCx, targetCy, targetW, aspect, space);
+  const durationMs = options.reducedMotion ? 0 : Math.max(0, options.durationMs ?? 500);
+  const startedAtMs = options.startedAtMs ?? 0;
+
+  if (durationMs === 0) {
+    return {
+      active: false,
+      cancelled: false,
+      targetCx,
+      targetCy,
+      targetW,
+      fromViewBox: fromClamped,
+      toViewBox: toClamped,
+      currentViewBox: toClamped,
+      startedAtMs,
+      durationMs: 0,
+      resizeCount: 0,
+    };
+  }
+
+  return {
+    active: true,
+    cancelled: false,
+    targetCx,
+    targetCy,
+    targetW,
+    fromViewBox: fromClamped,
+    toViewBox: toClamped,
+    currentViewBox: fromClamped,
+    startedAtMs,
+    durationMs,
+    resizeCount: 0,
+  };
+}
+
+export function stepCameraAnimation(
+  state: CameraAnimationState,
+  nowMs: number,
+): CameraAnimationState {
+  if (!state.active || state.cancelled) return state;
+  const elapsed = Math.max(0, nowMs - state.startedAtMs);
+  const progress = state.durationMs <= 0 ? 1 : Math.min(1, elapsed / state.durationMs);
+  const k = easeOutCubic(progress);
+  const nextVb: ViewBoxTuple = [
+    state.fromViewBox[0] + (state.toViewBox[0] - state.fromViewBox[0]) * k,
+    state.fromViewBox[1] + (state.toViewBox[1] - state.fromViewBox[1]) * k,
+    state.fromViewBox[2] + (state.toViewBox[2] - state.fromViewBox[2]) * k,
+    state.fromViewBox[3] + (state.toViewBox[3] - state.fromViewBox[3]) * k,
+  ];
+  return {
+    ...state,
+    active: progress < 1,
+    currentViewBox: progress >= 1 ? state.toViewBox : nextVb,
+  };
+}
+
+/**
+ * Reconcile an in-flight `flyTo` animation when `ResizeObserver` fires (e.g.
+ * opening the mobile journey sheet shrinks `<canvas>` height on 320/390px).
+ * Never cancels `flyTo` toward the pending place; instead re-evaluates `toViewBox`
+ * and re-anchors `fromViewBox` from the resized current center.
+ */
+export function retargetCameraAnimationOnResize(
+  state: CameraAnimationState,
+  nextRect: ContainerRect,
+  space: CoordinateSpaceSpec,
+  nowMs: number,
+): CameraAnimationState {
+  const aspect = safeAspectFromRect(nextRect, space);
+  const stepped = state.active ? stepCameraAnimation(state, nowMs) : state;
+  const resizedCurrent = resizePreservingCenter(stepped.currentViewBox, space, aspect);
+
+  if (!stepped.active) {
+    return {
+      ...stepped,
+      currentViewBox: resizedCurrent,
+      resizeCount: stepped.resizeCount + 1,
+    };
+  }
+
+  const nextTo = buildTargetViewBox(
+    stepped.targetCx,
+    stepped.targetCy,
+    stepped.targetW,
+    aspect,
+    space,
+  );
+  const elapsed = Math.max(0, nowMs - stepped.startedAtMs);
+  const remaining = Math.max(120, stepped.durationMs - elapsed);
+
+  return {
+    ...stepped,
+    cancelled: false,
+    fromViewBox: resizedCurrent,
+    toViewBox: nextTo,
+    currentViewBox: resizedCurrent,
+    startedAtMs: nowMs,
+    durationMs: remaining,
+    resizeCount: stepped.resizeCount + 1,
+  };
+}
+
+export function isWorldPointVisible(
+  px: number,
+  py: number,
+  viewBox: ViewBoxTuple,
+  marginWorld = 0,
+): boolean {
+  return (
+    px >= viewBox[0] + marginWorld &&
+    px <= viewBox[0] + viewBox[2] - marginWorld &&
+    py >= viewBox[1] + marginWorld &&
+    py <= viewBox[1] + viewBox[3] - marginWorld
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Keyboard-Safe Photo Gallery Focus Contract (GBS-AVRAAM-PHOTO-KEYBOARD-FOCUS-LOSS)
+// ---------------------------------------------------------------------------
+
+export type PhotoLoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
+
+export interface PhotoTriggerState {
+  photoIndex: number;
+  status: PhotoLoadStatus;
+  triggerTag: 'button';
+  tabIndex: 0;
+  ariaLabel: string;
+  focusedElementId: string;
+  modalOpen: boolean;
+}
+
+export type PhotoTriggerEvent =
+  | { type: 'load-start'; placeName: string; photoLabel?: string }
+  | { type: 'load-success'; placeName: string; photoLabel?: string }
+  | { type: 'load-error' }
+  | { type: 'activate' }
+  | { type: 'close-modal' };
+
+export function createInitialPhotoTriggerState(
+  photoIndex: number,
+  placeName: string,
+  photoLabel?: string,
+): PhotoTriggerState {
+  const id = `me-photo-trigger-${photoIndex}`;
+  const detail = photoLabel ? `: ${photoLabel}` : '';
+  return {
+    photoIndex,
+    status: 'idle',
+    triggerTag: 'button',
+    tabIndex: 0,
+    ariaLabel: `Загрузить фото ${photoIndex + 1} (${placeName}${detail})`,
+    focusedElementId: id,
+    modalOpen: false,
+  };
+}
+
+/**
+ * Pure state transitions proving keyboard focus NEVER falls back to `document.body`:
+ * on `load-success`, the loading `<button>` mutates in-place (or swaps to a `<button
+ * class="me-photo-trigger">` wrapping the `<img>`) keeping the exact same `focusedElementId`;
+ * on `close-modal`, focus is restored to that trigger button.
+ */
+export function advancePhotoTriggerState(
+  state: PhotoTriggerState,
+  event: PhotoTriggerEvent,
+): PhotoTriggerState {
+  const triggerId = `me-photo-trigger-${state.photoIndex}`;
+  switch (event.type) {
+    case 'load-start':
+      return {
+        ...state,
+        status: 'loading',
+        triggerTag: 'button',
+        tabIndex: 0,
+        ariaLabel: `Загрузка фото ${state.photoIndex + 1} (${event.placeName})…`,
+        focusedElementId: triggerId,
+      };
+    case 'load-success': {
+      const detail = event.photoLabel ? `: ${event.photoLabel}` : '';
+      return {
+        ...state,
+        status: 'loaded',
+        triggerTag: 'button',
+        tabIndex: 0,
+        ariaLabel: `Открыть фото ${state.photoIndex + 1} (${event.placeName}${detail}) во весь экран`,
+        focusedElementId: triggerId,
+      };
+    }
+    case 'load-error':
+      return {
+        ...state,
+        status: 'error',
+        triggerTag: 'button',
+        tabIndex: 0,
+        ariaLabel: `Повторить загрузку фото ${state.photoIndex + 1}`,
+        focusedElementId: triggerId,
+      };
+    case 'activate':
+      if (state.status !== 'loaded') return state;
+      return {
+        ...state,
+        modalOpen: true,
+        focusedElementId: 'me-photo-modal-close',
+      };
+    case 'close-modal':
+      return {
+        ...state,
+        modalOpen: false,
+        focusedElementId: triggerId,
+      };
+  }
+}

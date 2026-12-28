@@ -48,6 +48,12 @@ export {
   evaluateStageFocusViewBox,
   computeStageFocusViewBox,
   formatPhysicalDistance,
+  beginCameraAnimation,
+  stepCameraAnimation,
+  retargetCameraAnimationOnResize,
+  isWorldPointVisible,
+  createInitialPhotoTriggerState,
+  advancePhotoTriggerState,
 } from './cartoCamera.ts';
 export type {
   CoordinateSpaceSpec,
@@ -55,7 +61,24 @@ export type {
   BoundsTuple,
   SvgPathBoundsResult,
   StageFocusEvaluation,
+  ContainerRect,
+  CameraAnimationState,
+  PhotoLoadStatus,
+  PhotoTriggerState,
+  PhotoTriggerEvent,
 } from './cartoCamera.ts';
+export {
+  measureLegacyProfileSquash,
+  buildAdaptiveTerrainProfile,
+  renderAdaptiveTerrainProfileSvg,
+} from './profileSvg.ts';
+export type {
+  TerrainSample,
+  AdaptiveProfileOptions,
+  AdaptiveProfileTick,
+  AdaptiveProfilePoint,
+  AdaptiveProfileLayout,
+} from './profileSvg.ts';
 export {
   computeGenealogyCameraTarget,
   rankSceneNodesByEvidence,

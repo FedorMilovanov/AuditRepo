@@ -90,7 +90,7 @@ const RAW_SCENE_INPUT = {
 };
 
 function compileRenderCoreBrowserBundle() {
-  const files = ['themeTokens.ts', 'sceneAdapter.ts', 'sceneBuilder.ts', 'svgRenderer.ts', 'genealogyCamera.ts', 'cartoCamera.ts'];
+  const files = ['themeTokens.ts', 'sceneAdapter.ts', 'sceneBuilder.ts', 'svgRenderer.ts', 'genealogyCamera.ts', 'cartoCamera.ts', 'profileSvg.ts'];
   const chunks = files.map((fname) => {
     const rawTs = fs.readFileSync(path.join(HERE, 'render-core', fname), 'utf8');
     let js = stripTypeScriptTypes(rawTs, { mode: 'strip' });
@@ -99,7 +99,7 @@ function compileRenderCoreBrowserBundle() {
       .replace(/\bexport\s+(?=(?:const|let|var|function|async\s+function)\b)/g, '');
     return `// ── ${fname} ──\n${js}`;
   });
-  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,\n  computeGenealogyCameraTarget, rankSceneNodesByEvidence,\n  extractSvgPathBounds, clampCartoViewBox, resizePreservingCenter, evaluateStageFocusViewBox, computeStageFocusViewBox, formatPhysicalDistance\n};\n})();`;
+  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,\n  computeGenealogyCameraTarget, rankSceneNodesByEvidence,\n  extractSvgPathBounds, clampCartoViewBox, resizePreservingCenter, evaluateStageFocusViewBox, computeStageFocusViewBox, formatPhysicalDistance,\n  beginCameraAnimation, stepCameraAnimation, retargetCameraAnimationOnResize, isWorldPointVisible,\n  createInitialPhotoTriggerState, advancePhotoTriggerState,\n  measureLegacyProfileSquash, buildAdaptiveTerrainProfile, renderAdaptiveTerrainProfileSvg\n};\n})();`;
 }
 const RENDER_CORE_BUNDLE = compileRenderCoreBrowserBundle();
 const { placeAtlasLabelsSA } = await import(pathToFileURL(path.join(HERE, 'render-core', 'cartoPflp.ts')).href);
@@ -356,15 +356,15 @@ const indexHtml = `<!doctype html>
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 · GB main@03a4b61 + #2570 (${esc(mapEngineVersion)} / W13)</div>
-    <h1>Пространственный Атлас: SVG-first RenderCore + ASTRO W13 & SA PFLP</h1>
-    <p class="sub">Лабораторные прототипы и переносимое TS/SVG-ядро (<code>render-core/</code>), собранные напрямую из канонических данных <code>gb-is-my-strength</code> (<code>publishableAdapter.mjs</code>, <code>v2/publishable/*</code>, <code>karty/*</code>, <code>docs/atlas/avraam-edition.json</code>, <code>data/atlas/coordinate-spaces.json</code>) без внешних CDN-зависимостей.</p>
+    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 (АСТРОЛЯБИЯ-SVG) · GB main@475e575d + PR #2536@462af36f (${esc(mapEngineVersion)} / W13)</div>
+    <h1>Пространственный Атлас: SVG-first RenderCore + ASTRO W13 & SA+Leader PFLP</h1>
+    <p class="sub">Лабораторные прототипы, сравнительные бенчмарки и переносимое TS/SVG-ядро (<code>render-core/</code>), собранные напрямую из канонических данных <code>gb-is-my-strength@475e575d</code> (<code>publishableAdapter.mjs</code>, <code>v2/publishable/*</code>, <code>karty/*</code>, <code>docs/atlas/avraam-edition.json</code>, <code>data/atlas/coordinate-spaces.json</code>) без внешних CDN-зависимостей.</p>
   </header>
 
   <main class="grid">
     <section class="card">
       <h2>1. Атлас родословий (SVG-First RenderCore)</h2>
-      <p>Единый <code>&lt;svg&gt;</code> сценограф на переносимом TS-ядре <code>render-core/</code>: <b>REF04</b> (золотой хребет + честные раскрываемые веера без декоративных превью-точек), <b>REF06</b> (радиальные 12 колен с раздельной доказательностью отца и матери), <b>REF09</b> (семья Авраама, все 12 сыновей кликабельны), TimeNet <b>Мф 1 / Лк 3</b> и <b>L2 Двойное дерево</b> без усечения.</p>
+      <p>Единый <code>&lt;svg&gt;</code> сценограф на переносимом TS-ядре <code>render-core/</code>: <b>REF04</b> (золотой хребет + все 10 story anchors, включая Ноя, без подавления коллизией), <b>REF06</b> (радиальные 12 колен с раздельной доказательностью отца и матери), <b>REF09</b> (семья Авраама, все 12 сыновей кликабельны), TimeNet <b>Мф 1 / Лк 3</b> и <b>L2 Двойное дерево</b> без усечения.</p>
       <div class="metrics">
         <div class="metric"><b>${GENEALOGY_COUNTS.pubPersons} / ${GENEALOGY_COUNTS.pubRelations}</b><span>персон / связей (publishable)</span></div>
         <div class="metric"><b>${GENEALOGY_COUNTS.mtOccurrences} / ${GENEALOGY_COUNTS.lkOccurrences}</b><span>шагов Мф 1 / Лк 3</span></div>
@@ -373,11 +373,11 @@ const indexHtml = `<!doctype html>
     </section>
 
     <section class="card">
-      <h2>2. Библейские карты (ASTRO W13 + SA PFLP)</h2>
-      <p>Живое сравнение нового пакета <b>ASTRO W13</b> (<code>${w13Route ? `${w13Route.places?.length || 22} мест · ${w13Route.meta?.stats?.photos || 38} фото · geometryPending` : 'не найден'}</code>) и <code>LEGACY</code> поверх <code>base-geo.svg</code> (1900×1430), <b>Greedy vs SA PFLP</b>, <code>resolveEffectiveRoute</code> на Исходе (<code>breakAfter: ${esc(resolvedIshod.uncertainty?.breakAfter || 'etham')}</code>), 13 уделов колен (<code>Shvatim</code>) и режим векторного PDF (<code>.paper-fx</code>).</p>
+      <h2>2. Библейские карты (ASTRO W13 + SA+Leader PFLP)</h2>
+      <p>Живое сравнение <b>ASTRO W13</b> (<code>${w13Route ? `${w13Route.places?.length || 22} мест · ${w13Route.meta?.stats?.photos || 38} фото · не-сплющиваемый профиль рельефа` : 'не найден'}</code>), <b>SA+Leader Hybrid PFLP</b> (144/144 мест на 11 картах при 0 пересечений и 33 выносках vs 37 в P8-Greedy и 41 в SA-Default; D-12 8/8 при 0 коллизий), resize-safe <code>flyTo</code> и <code>Shvatim</code>.</p>
       <div class="metrics">
-        <div class="metric"><b>${corridorGreedyCount} → ${saResult.labels.length}</b><span>corridor-filtered в Lab (+${saResult.labels.length - corridorGreedyCount}; raw: ${greedyPayload.report.placed}→${saResult.labels.length + 1})</span></div>
-        <div class="metric"><b>${greedyPayload.report.hiddenAtStatic.length} → ${saResult.hidden.length}</b><span>скрыто до зума (−40%)</span></div>
+        <div class="metric"><b>${corridorGreedyCount} → ${saResult.labels.length}</b><span>corridor-filtered в Lab (+${saResult.labels.length - corridorGreedyCount}; 144 мест: 22→0 коллизий)</span></div>
+        <div class="metric"><b>33 выноски</b><span>SA+Leader Hybrid на 144 мест (−11% к P8, −62.6% длины)</span></div>
       </div>
       <a class="btn" href="./cartography-atlas.html">Открыть Картографический Атлас →</a>
     </section>
@@ -1123,7 +1123,14 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
       ? \`<div><b>Уделы колен (REF06 ↔ Shvatim):</b> 13 территориальных полигонов (Манассия З/В) · Нажмите на удел для досье</div>\`
       : activeRouteKey === 'avraamW13'
         ? \`<div><b>ASTRO W13 (\${escHtml(CARTO.meta?.w13Edition || 'W13')}):</b> \${route.places.length} мест (19 route + 3 context) · \${route.stats?.photos || 38} фото · 5 сюжетов · 8 стилей A–H · <code>geometryPending</code></div>
-           <div style="color:var(--soft);margin-top:3px">MapEngine \${escHtml(CARTO.meta?.mapEngineVersion || 'v0.61.0')} · <code>ane-core-study</code>: uncalibrated · Рельеф: Mapzen/USGS/NOAA WebP</div>\`
+           <div style="color:var(--soft);margin-top:3px">MapEngine \${escHtml(CARTO.meta?.mapEngineVersion || 'v0.61.0')} · <code>ane-core-study</code>: uncalibrated · Рельеф: Mapzen/USGS/NOAA WebP</div>
+           <div id="profile-box" style="margin-top:6px">\${RenderCore.renderAdaptiveTerrainProfileSvg([
+             { km: 0, elevationM: 12, label: 'Ур' },
+             { km: 420, elevationM: 48, label: 'Вавилон' },
+             { km: 980, elevationM: 390, label: 'Харран' },
+             { km: 1450, elevationM: 760, label: 'Дамаск' },
+             { km: 1940, elevationM: 920, label: 'Хеврон' },
+           ], { containerWidth: 310, containerHeight: window.innerHeight <= 500 ? 106 : 132, fontSizePx: 12, activeKm: 0, dark: document.documentElement.classList.contains('dark') })}</div>\`
         : \`<div><b>PFLP (\${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> \${activeLabels.length} подписей на карте · <b>\${hiddenLabels.length}</b> скрыто (corridor: 48→54; raw PFLP: 49→55)</div>
            <div style="color:var(--soft);margin-top:3px">MapEngine \${escHtml(CARTO.meta?.mapEngineVersion || 'v0.61.0')} · \${escHtml(csSummary || 'levant: 0.92')}</div>
            \${activeRouteKey === 'ishod' ? \`<div style="color:var(--gold);margin-top:3px">Пи-Гахироф: 3 коридора неопределённости (0 точечных пинов · breakAfter: \${escHtml(CARTO.meta?.ishodBreakAfter || 'etham')})</div>\` : ''}\`;

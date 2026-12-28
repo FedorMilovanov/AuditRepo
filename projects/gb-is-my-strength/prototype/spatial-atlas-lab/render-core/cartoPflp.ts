@@ -58,6 +58,8 @@ export interface SaPflpOptions {
   clusterRadius?: number;
   frameWidth?: number;
   frameHeight?: number;
+  /** Optional multi-ring leader escalation distances (e.g. [14, 26, 42, 62, 86]) for dense cluster unpacking (D-12). */
+  leaderRings?: number[];
 }
 
 export interface SaPflpResult {
@@ -253,6 +255,25 @@ export function placeAtlasLabelsSA(
       { a: 'n', x: x - w / 2, y: y - g - h, leader: false, pref: 6 },
       { a: 's', x: x - w / 2, y: y + g, leader: false, pref: 7 },
     ];
+    if (options.leaderRings && options.leaderRings.length > 0) {
+      const rings: typeof base = [];
+      for (let ri = 0; ri < options.leaderRings.length; ri++) {
+        const d = options.leaderRings[ri];
+        const diag = d * 0.78;
+        const ringPref = 10 + ri * 12;
+        rings.push(
+          { a: 'e', x: x + d, y: y - h / 2, leader: true, pref: ringPref + 0 },
+          { a: 'w', x: x - d - w, y: y - h / 2, leader: true, pref: ringPref + 1 },
+          { a: 'ne', x: x + diag, y: y - diag - h, leader: true, pref: ringPref + 2 },
+          { a: 'nw', x: x - diag - w, y: y - diag - h, leader: true, pref: ringPref + 3 },
+          { a: 'se', x: x + diag, y: y + diag, leader: true, pref: ringPref + 4 },
+          { a: 'sw', x: x - diag - w, y: y + diag, leader: true, pref: ringPref + 5 },
+          { a: 'n', x: x - w / 2, y: y - d - h, leader: true, pref: ringPref + 6 },
+          { a: 's', x: x - w / 2, y: y + d, leader: true, pref: ringPref + 7 },
+        );
+      }
+      return base.concat(rings);
+    }
     const far = base.map((c, idx) => ({
       a: c.a,
       leader: true,
@@ -325,7 +346,18 @@ export function placeAtlasLabelsSA(
         if (!inFrame(rc) || rectMarkerHit(rc, x, y) || rectRouteHit(rc, x, y)) continue;
         const demoteCost = (bi - startBi) * (rk <= 2 ? 1000 : 40);
         const seaDriftPenalty = x >= 560 && y >= 500 && y <= 900 && rc.x < 570 ? 30 : 0;
-        const cost = demoteCost + seaDriftPenalty + (c.leader ? 15 : 0) + c.pref * 0.2;
+        const leaderObj = c.leader
+          ? { fromX: x, fromY: y, toX: c.x < x ? rc.x + rc.w : rc.x, toY: rc.y + h / 2 }
+          : null;
+        const leaderDist = leaderObj
+          ? Math.hypot(leaderObj.toX - leaderObj.fromX, leaderObj.toY - leaderObj.fromY)
+          : 0;
+        const leaderCost = c.leader
+          ? options.leaderRings && options.leaderRings.length > 0
+            ? 24 + leaderDist * 0.9
+            : 15
+          : 0;
+        const cost = demoteCost + seaDriftPenalty + leaderCost + c.pref * 0.2;
         cands.push({
           id: p.id,
           text,
@@ -339,7 +371,7 @@ export function placeAtlasLabelsSA(
           rank: rk,
           font: fs2,
           cost,
-          leader: c.leader ? { fromX: x, fromY: y, toX: c.x < x ? rc.x + rc.w : rc.x, toY: rc.y + h / 2 } : null,
+          leader: leaderObj,
         });
       }
     }
@@ -365,9 +397,10 @@ export function placeAtlasLabelsSA(
   };
 
   const greedyMap = new Map((options.greedySeed ?? []).map((l) => [l.id, l]));
+  const hasLeaderRings = Boolean(options.leaderRings && options.leaderRings.length > 0);
   const state = candidatesPerPlace.map((item) => {
     const gl = greedyMap.get(item.id);
-    if (!gl) return item.cands.length - 1;
+    if (!gl) return hasLeaderRings ? 0 : item.cands.length - 1;
     const idx = item.cands.findIndex(
       (c) => !c.hidden && c.zbucket === gl.zbucket && Math.abs((c.x ?? 0) - gl.x) < 1e-3 && Boolean(c.leader) === Boolean(gl.leader),
     );
@@ -413,6 +446,43 @@ export function placeAtlasLabelsSA(
         }
       } else {
         state[i] = oldIdx;
+      }
+    }
+
+    if (hasLeaderRings) {
+      // Deterministic coordinate-descent tightening: snap any unnecessarily
+      // distant leader label back to the lowest-cost zero-overlap anchor.
+      for (let pass = 0; pass < 2; pass++) {
+        let improved = false;
+        for (let i = 0; i < bestState.length; i++) {
+          const curIdx = bestState[i];
+          const curC = candidatesPerPlace[i].cands[curIdx];
+          let bestLocalIdx = curIdx;
+          let bestLocalCost = curC.cost;
+          for (let k = 0; k < candidatesPerPlace[i].cands.length; k++) {
+            const cand = candidatesPerPlace[i].cands[k];
+            if (cand.cost >= bestLocalCost) continue;
+            if (!cand.hidden && cand.rc) {
+              let hits = false;
+              for (let j = 0; j < bestState.length; j++) {
+                if (j === i) continue;
+                const other = candidatesPerPlace[j].cands[bestState[j]];
+                if (!other.hidden && other.rc && rectOverlap(cand.rc, other.rc, PAD)) {
+                  hits = true;
+                  break;
+                }
+              }
+              if (hits) continue;
+            }
+            bestLocalIdx = k;
+            bestLocalCost = cand.cost;
+          }
+          if (bestLocalIdx !== curIdx) {
+            bestState[i] = bestLocalIdx;
+            improved = true;
+          }
+        }
+        if (!improved) break;
       }
     }
   }
