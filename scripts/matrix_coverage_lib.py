@@ -452,9 +452,42 @@ def row_direct_witness(row: MatrixRow, project: pathlib.Path) -> tuple[bool, lis
     paths = list(dict.fromkeys(match.group("path") for match in PATH_RE.finditer(row.line)))
     active_existing_paths = 0
     for relative in paths:
+        relative_path = pathlib.PurePosixPath(relative)
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references unsafe path {relative}"
+            )
+            continue
         candidate = project / relative
+        cursor = project
+        has_symlink_component = False
+        for component in relative_path.parts:
+            if component in ("", "."):
+                continue
+            cursor = cursor / component
+            if cursor.is_symlink():
+                has_symlink_component = True
+                break
+        if has_symlink_component:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references symbolic link {relative}"
+            )
+            continue
+        try:
+            candidate.resolve(strict=False).relative_to(project.resolve())
+        except ValueError:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references path outside project {relative}"
+            )
+            continue
         if not candidate.is_file():
-            problems.append(f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} references missing {relative}")
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references missing {relative}"
+            )
             continue
         if relative.startswith(("archive/", "legacy/")):
             continue

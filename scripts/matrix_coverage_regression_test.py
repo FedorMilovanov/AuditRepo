@@ -249,6 +249,26 @@ def main() -> int:
         assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 1
 
     with tempfile.TemporaryDirectory() as temp:
+        symlink_reference = (
+            MATRIX.replace(
+                "| `OPEN-ONE` | current defect | verification/current.md |",
+                "| `OPEN-ONE` | current defect | verification/current.md |\n"
+                "| `SYMLINK-ONE` | linked evidence is not a direct witness | verification/linked.md |",
+            )
+            .replace("## CURRENT DEFECTS — 1", "## CURRENT DEFECTS — 2")
+            .replace("| Active work units | **4** |", "| Active work units | **5** |")
+            .replace("| Direct current defects | **1** |", "| Direct current defects | **2** |")
+        )
+        project = write_project(pathlib.Path(temp), entries, matrix=symlink_reference)
+        external = pathlib.Path(temp) / "external-evidence.md"
+        external.write_text("A file outside the project corpus.\n", encoding="utf-8")
+        (project / "verification" / "linked.md").symlink_to(external)
+        report = build_report(project)
+        assert report["problemKinds"]["BROKEN-EVIDENCE-PATH"] == 1
+        assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 1
+        assert "SYMLINK-ONE" not in report["directWitnessedIds"]
+
+    with tempfile.TemporaryDirectory() as temp:
         direct_witness = (
             MATRIX.replace(
                 "| `OPEN-ONE` | current defect | verification/current.md |",
