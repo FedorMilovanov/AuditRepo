@@ -80,3 +80,9 @@ VERDICT
   systems 21 unchanged).
 - Limits: local production-like build only; no live / physical-device / owner visual acceptance claimed.
   Product READ-ONLY throughout (throwaway clone in /tmp).
+
+POST-MERGE ARITHMETIC ERRATA (2026-12-28, ШТУРМАН): while PR #871 waited in the CI queue, main advanced
+30478b3 -> 951e8c59 (HEB PR #737 added 9 direct Reader rows: direct 30->39, active 55->64). The two
+closures and all probe evidence above are unchanged; the living-SSOT arithmetic was recomputed on the
+merged tree: direct 39->37, active 64->62 (matrix blockquote + ledger entries corrected accordingly).
+Probe numbers above refer to the tree at base 30478b3.
