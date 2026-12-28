@@ -3,6 +3,7 @@
   "sourceRepository": "FedorMilovanov/gb-is-my-strength",
   "auditRepoIntake": "arena-72d45781/2026-12-10",
   "auditDate": "2026-12-10",
+  "reportSha256": "4784472f45131bf64b71506d9d354042547348a28c91c8e75a3392d562b495f9",
   "reportType": [
     "production-like-dist-audit",
     "browser-audit",
