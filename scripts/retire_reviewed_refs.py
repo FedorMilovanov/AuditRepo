@@ -367,11 +367,16 @@ def main() -> int:
                     raise RetirementError(
                         f"comparisonBase {base} is not an ancestor of current main"
                     )
+                expected_ahead = item.get("expectedAhead")
+                if type(expected_ahead) is not int or expected_ahead < 0:
+                    raise RetirementError(
+                        f"{branch} expectedAhead must be a non-negative integer"
+                    )
                 relation = client.compare(str(base), actual)
-                if relation.get("ahead_by") != item.get("expectedAhead"):
+                if relation.get("ahead_by") != expected_ahead:
                     raise RetirementError(
                         f"{branch} ahead count drifted: "
-                        f"expected {item.get('expectedAhead')}, "
+                        f"expected {expected_ahead}, "
                         f"found {relation.get('ahead_by')}"
                     )
                 actual_paths = sorted(
@@ -383,9 +388,20 @@ def main() -> int:
                         f"{branch} changed-path set drifted: "
                         f"expected {expected_paths}, found {actual_paths}"
                     )
+                replacement_numbers = item.get("replacementPullRequests", [])
+                if not isinstance(replacement_numbers, list) or any(
+                    type(number) is not int or number <= 0
+                    for number in replacement_numbers
+                ):
+                    raise RetirementError(
+                        f"{branch} replacementPullRequests must be an array of positive integers"
+                    )
+                if len(set(replacement_numbers)) != len(replacement_numbers):
+                    raise RetirementError(
+                        f"{branch} replacementPullRequests must not contain duplicates"
+                    )
                 replacements = [
-                    client.merged_pr(int(number))
-                    for number in item.get("replacementPullRequests") or []
+                    client.merged_pr(number) for number in replacement_numbers
                 ]
                 if not replacements:
                     raise RetirementError(f"{branch} has no merged replacement PR")

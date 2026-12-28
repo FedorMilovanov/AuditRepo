@@ -536,6 +536,51 @@ def main() -> int:
             raise AssertionError("superseded target without replacement PR unexpectedly passed")
         require(no_replacement_fake.delete_calls == [], "missing replacement still deleted the target")
 
+        coerced_ahead_request = write_superseded_request(root)
+        coerced_ahead_request.write_text(
+            coerced_ahead_request.read_text(encoding="utf-8").replace(
+                '"expectedAhead": 2', '"expectedAhead": true', 1,
+            ),
+            encoding="utf-8",
+        )
+        coerced_ahead_fake = SupersededFakeClient(ahead_by=1)
+        try:
+            run_engine(
+                module, coerced_ahead_fake, coerced_ahead_request,
+                root / "superseded-coerced-ahead.json", execute=True,
+            )
+        except module.RetirementError as error:
+            require("expectedAhead must be a non-negative integer" in str(error), "coerced ahead count error drifted")
+        else:
+            raise AssertionError("boolean expectedAhead passed as integer 1")
+        require(coerced_ahead_fake.delete_calls == [], "boolean expectedAhead allowed deletion")
+
+        coerced_pr_request = write_superseded_request(root, replacements=[7.0])
+        coerced_pr_fake = SupersededFakeClient()
+        try:
+            run_engine(
+                module, coerced_pr_fake, coerced_pr_request,
+                root / "superseded-coerced-pr.json", execute=True,
+            )
+        except module.RetirementError as error:
+            require("array of positive integers" in str(error), "coerced PR number error drifted")
+        else:
+            raise AssertionError("float replacement PR number was truncated to integer")
+        require(coerced_pr_fake.delete_calls == [], "float PR number allowed deletion")
+
+        duplicate_pr_request = write_superseded_request(root, replacements=[7, 7])
+        duplicate_pr_fake = SupersededFakeClient()
+        try:
+            run_engine(
+                module, duplicate_pr_fake, duplicate_pr_request,
+                root / "superseded-duplicate-pr.json", execute=True,
+            )
+        except module.RetirementError as error:
+            require("must not contain duplicates" in str(error), "duplicate PR number error drifted")
+        else:
+            raise AssertionError("duplicate replacement PR number passed")
+        require(duplicate_pr_fake.delete_calls == [], "duplicate PR numbers allowed deletion")
+
         unmerged_replacement_request = write_superseded_request(root, replacements=[8])
         unmerged_replacement_fake = SupersededFakeClient(
             replacement_merged=False, retirement_error=module.RetirementError
