@@ -3,21 +3,28 @@
   "sourceRepository": "FedorMilovanov/gb-is-my-strength",
   "auditRepoIntake": "arena-72d45781/2026-12-10",
   "auditDate": "2026-12-10",
-  "reportSha256": "4784472f45131bf64b71506d9d354042547348a28c91c8e75a3392d562b495f9",
+  "reportSha256": "7b9ba9e1b875152193c1543c11aaa194cd0fc82698cc620fc54edef76477dbc6",
   "reportType": [
     "production-like-dist-audit",
     "browser-audit",
+    "search-scripture-diagnostic",
     "reverify"
   ],
   "source": {
     "productSha": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "sourceRefAtCapture": "refs/heads/main",
+    "archiveUrl": "https://codeload.github.com/FedorMilovanov/gb-is-my-strength/tar.gz/475e575d387399f5a846abfe44b98f1610378f2d",
     "archiveSha256": "6804402043ddf129f88230fa0db9e2fc6a886f71b0800db449d4319cc67d1312",
+    "exactArchiveBuild": true,
     "temporarySnapshotHead": "62c20c9e61e6d496311fb9206e6756641f1b9ef5",
     "temporarySnapshotHeadIsProductIdentity": false,
+    "temporarySnapshotUsedAsBuildSource": false,
     "productCheckoutModified": false
   },
   "build": {
-    "distOrigin": "http://127.0.0.1:8788",
+    "sourceReceipt": "evidence/exact-build.json",
+    "buildSourceKind": "exact-codeload-commit-archive",
+    "distOrigin": "http://127.0.0.1:8790",
     "pages": 115,
     "copiedLegacyFiles": 1088,
     "astroErrors": 0,
@@ -30,8 +37,8 @@
       "pages": 106,
       "words": 29349
     },
-    "technicalBuildInstant": null,
-    "technicalBuildInstantNote": "A synthetic GB_BUILD_INSTANT was required during the isolated build, but its exact value was not retained in the earlier build receipt; it is not used as source identity."
+    "technicalBuildInstant": "2026-12-10T00:00:00.000Z",
+    "technicalBuildInstantNote": "Explicitly supplied to the supported gitless exact-archive build; it is build metadata, not source identity."
   },
   "browser": {
     "node": "v22.23.4",
@@ -51,7 +58,7 @@
     "path": "harness/reader-current-main-findings.mjs",
     "sha256": "157d11bd8e2a6fa98192dd2eca798a12b419b2cfb639c4a2a9b92895dceddc7a",
     "jsonReceipt": "evidence/forensics-repro.json",
-    "jsonReceiptSha256": "0d53c62d3d574177057e7fbe25995593bade5f590ae53f1621ff3eba00b236a0",
+    "jsonReceiptSha256": "b92195938f7b21f8f2424513e507a2fa90ce76ce4208c87f995d78e4f2da04cc",
     "exitCode": 0,
     "findings": {
       "F1": { "legsRun": 4, "reproducedIn": 4 },
@@ -61,15 +68,31 @@
       "F5": { "legsRun": 2, "reproducedIn": 2 }
     }
   },
+  "searchScriptureProbe": {
+    "path": "harness/search-scripture-current-main.mjs",
+    "sha256": "787609d586890773c416afb57a2a0ae027bff6cc6671a7372e66945eeef3cf90",
+    "jsonReceipt": "evidence/search-scripture-chromium143.json",
+    "jsonReceiptSha256": "d00532b625624b94ced7e129eee1ee36cc7056a71c6e2c9e8f19580dadbe8134",
+    "engine": "Chromium 143.0.7499.0",
+    "allScopeOptions": 5,
+    "scriptureScopeOptions": 4,
+    "consoleOrPageErrors": 0,
+    "httpResponseErrors": 0,
+    "acceptanceStatus": "EXPLORATORY_ONLY"
+  },
   "claimBoundary": {
     "currentMainDiagnostic": true,
     "acceptanceCertificate": false,
+    "readerStatus": "CHROMIUM_143_DIAGNOSTIC_ONLY",
+    "searchScriptureStatus": "CHROMIUM_143_EXPLORATORY_ONLY",
     "ownerVisualAcceptance": "NOT_CLAIMED",
     "liveIdentity": "NOT_CLAIMED",
     "print": "NOT_CLAIMED",
     "accessibility": "NOT_CLAIMED",
-    "searchScripture": "NOT_CLAIMED",
+    "searchScriptureAcceptance": "NOT_CLAIMED",
     "crossEngine": "NOT_CLAIMED",
-    "historicalEvidenceImportedIntoResult": false
+    "historicalEvidenceImportedIntoResult": false,
+    "productEditsAuthorized": false,
+    "historicalReleasePromotionAuthorized": false
   }
 }

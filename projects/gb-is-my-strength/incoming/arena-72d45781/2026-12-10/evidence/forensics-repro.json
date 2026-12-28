@@ -1,8 +1,8 @@
 {
  "generatedAt": "2026-12-10",
- "base": "http://127.0.0.1:8788",
+ "base": "http://127.0.0.1:8790",
  "sourceSha": "475e575d387399f5a846abfe44b98f1610378f2d",
- "buildInstant": null,
+ "buildInstant": "2026-12-10T00:00:00.000Z",
  "anchor": "Product current main 475e575d387399f5a846abfe44b98f1610378f2d; exact read-only strangler production-like build; Chromium-only current-main run; historical harness logic adapted and rerun",
  "method": {
   "historicalEvidenceImported": false,
@@ -563,7 +563,7 @@
       "playCenterX": 1277.7,
       "badgeVsPlayCenterDelta": 16.34,
       "rateCount": 6,
-      "rateGroupVsPlayCenterDelta": -53.92,
+      "rateGroupVsPlayCenterDelta": -54.02,
       "rates": [
        {
         "v": "0.75",
@@ -583,11 +583,11 @@
        },
        {
         "v": "1.75",
-        "cx": 1223.8616333007812
+        "cx": 1223.7733764648438
        },
        {
         "v": "2",
-        "cx": 1223.6945190429688
+        "cx": 1223.4900512695312
        }
       ]
      },
@@ -846,10 +846,10 @@
       "activeCls": "reader-mobile-speed-badge mobile-spdbadge",
       "activeIsBadge": true,
       "railOpen": true,
-      "href": "http://127.0.0.1:8788/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
+      "href": "http://127.0.0.1:8790/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
      },
      "arrowOnBadge": {
-      "href": "http://127.0.0.1:8788/articles/dzhon-gill-chast-2-uchenyi/",
+      "href": "http://127.0.0.1:8790/articles/dzhon-gill-chast-2-uchenyi/",
       "activeTag": "BODY",
       "activeCls": "gbs-world",
       "bodyFocused": true,
@@ -869,7 +869,7 @@
        "activeCls": "mobile-speed reader-mobile-speed-rate",
        "activeVal": "1",
        "activeRole": "radio",
-       "href": "http://127.0.0.1:8788/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
+       "href": "http://127.0.0.1:8790/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
       }
      ],
      "afterEndKey": {
@@ -924,10 +924,10 @@
       "activeCls": "reader-mobile-speed-badge mobile-spdbadge",
       "activeIsBadge": true,
       "railOpen": true,
-      "href": "http://127.0.0.1:8788/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
+      "href": "http://127.0.0.1:8790/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
      },
      "arrowOnBadge": {
-      "href": "http://127.0.0.1:8788/articles/dzhon-gill-chast-2-uchenyi/",
+      "href": "http://127.0.0.1:8790/articles/dzhon-gill-chast-2-uchenyi/",
       "activeTag": "BODY",
       "activeCls": "gbs-world",
       "bodyFocused": true,
@@ -947,7 +947,7 @@
        "activeCls": "mobile-speed reader-mobile-speed-rate",
        "activeVal": "1",
        "activeRole": "radio",
-       "href": "http://127.0.0.1:8788/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
+       "href": "http://127.0.0.1:8790/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1"
       }
      ],
      "afterEndKey": {
