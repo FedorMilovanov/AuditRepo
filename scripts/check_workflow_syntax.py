@@ -24,15 +24,33 @@ STRICT_HISTORY_COMMAND = "repository_history_forensic_audit.mjs --strict"
 FETCH_DEPTH = re.compile(r"(?m)^\s+fetch-depth:\s*['\"]?([^'\"\s#]+)")
 
 
+class DuplicateJSONKeyError(ValueError):
+    """A duplicate member has parser-dependent meaning and is not trustworthy."""
+
+
+def reject_duplicate_json_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateJSONKeyError(f"duplicate JSON object key {key!r}")
+        result[key] = value
+    return result
+
+
 def verify_vendor(
     vendor_root: Path = VENDOR_ROOT,
     manifest_path: Path = VENDOR_MANIFEST,
 ) -> list[str]:
     errors: list[str] = []
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        manifest = json.loads(
+            manifest_path.read_text(encoding="utf-8"),
+            object_pairs_hook=reject_duplicate_json_keys,
+        )
+    except (OSError, UnicodeError, json.JSONDecodeError, DuplicateJSONKeyError) as exc:
         return [f"{manifest_path}: cannot read vendor manifest: {exc}"]
+    if not isinstance(manifest, dict):
+        return [f"{manifest_path}: vendor manifest must be a JSON object"]
 
     if (
         manifest.get("package") != "PyYAML"
@@ -44,11 +62,14 @@ def verify_vendor(
     if not isinstance(expected, dict) or not expected:
         return errors + [f"{manifest_path}: files must be a non-empty mapping"]
 
-    actual_paths = {
-        path.relative_to(vendor_root).as_posix()
-        for path in vendor_root.rglob("*")
-        if path.is_file() and "__pycache__" not in path.parts
-    }
+    if vendor_root.is_symlink():
+        return errors + [f"{vendor_root}: pinned vendor root must not be a symbolic link"]
+    actual_paths: set[str] = set()
+    for path in vendor_root.rglob("*"):
+        if path.is_symlink():
+            errors.append(f"{path}: pinned vendor entries must not be symbolic links")
+        elif path.is_file() and "__pycache__" not in path.parts:
+            actual_paths.add(path.relative_to(vendor_root).as_posix())
     expected_paths = set(expected)
     for missing in sorted(expected_paths - actual_paths):
         errors.append(f"{vendor_root / missing}: pinned vendor file is missing")
