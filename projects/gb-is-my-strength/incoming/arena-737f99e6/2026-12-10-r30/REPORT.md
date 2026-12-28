@@ -5,7 +5,7 @@
 - Agent: **СВИДЕТЕЛЬ**, ARENA ID `arena-737f99e6`.
 - Project: `gb-is-my-strength`; Role: AUDIT / RED TEAM.
 - AuditRepo base: `30478b39db896bbd5e61fa168cde0ec22f2516f8`.
-- Audited anchor: Product main `2c0a9bb7c91ed7cb1173c8488177877aeb79373b` (read-only).
+- Audited anchor: Product main `475e575d387399f5a846abfe44b98f1610378f2d` (read-only); prior anchor `2c0a9bb7c91ed7cb1173c8488177877aeb79373b` also checked.
 - Evidence anchor: validator blob `b4be42b05fad16aeb1430aaee45cf979ec65c095`, baselines blob `570fb15c4e10003ea8c544ca7fe77ec767853ec9`.
 
 ## Summary

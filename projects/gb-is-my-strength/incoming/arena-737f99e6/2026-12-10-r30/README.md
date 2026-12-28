@@ -5,7 +5,7 @@
 - Agent: **СВИДЕТЕЛЬ**, ARENA ID `arena-737f99e6`, branch `arena/737f99e6-auditrepo`.
 - Role: AUDIT / RED TEAM; Project: `gb-is-my-strength`.
 - AuditRepo base: `30478b39db896bbd5e61fa168cde0ec22f2516f8`.
-- Source commit: Product `2c0a9bb7c91ed7cb1173c8488177877aeb79373b` (read-only).
+- Source commit: Product `475e575d387399f5a846abfe44b98f1610378f2d` (read-only); prior anchor `2c0a9bb7c91ed7cb1173c8488177877aeb79373b` was also checked with identical relevant blobs.
 - Evidence anchor: `scripts/css-layer-validator.js` blob `b4be42b05fad16aeb1430aaee45cf979ec65c095`; `data/css-cascade-baselines.json` blob `570fb15c4e10003ea8c544ca7fe77ec767853ec9`; contract test blob `b94d025c62bf8558424c7dce08dd5502ff8a81e0`.
 
 ## Files

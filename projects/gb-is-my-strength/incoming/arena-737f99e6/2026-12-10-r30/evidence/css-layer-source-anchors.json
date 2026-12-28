@@ -1,6 +1,6 @@
 {
   "product_repo": "FedorMilovanov/gb-is-my-strength",
-  "product_main": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b",
+  "product_main": "475e575d387399f5a846abfe44b98f1610378f2d",
   "auditrepo_base": "30478b39db896bbd5e61fa168cde0ec22f2516f8",
   "node": "v22.22.3",
   "source_blobs": {
@@ -51,9 +51,21 @@
   },
   "ownership_check": {
     "open_product_pr_intersections_with_validator_baselines_or_contract_test": [],
-    "open_product_pr_intersections_with_package_json": [2563, 2404, 2403],
+    "open_product_pr_intersections_with_package_json": [
+      2563,
+      2404,
+      2403
+    ],
     "product_changes_made": false,
     "auditrepo_shared_matrix_changes_made": false,
     "note": "The open dependency PRs touch package.json only as context; this package changes none of those files. AuditRepo open PRs #805 and #866 own MASTER_BUG_MATRIX.md, so this package deliberately does not edit it."
+  },
+  "previous_product_anchor": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b",
+  "anchor_refresh": {
+    "reason": "Product main advanced through merged PR #2610 during the audit.",
+    "new_product_pr": 2610,
+    "relevant_blob_ids_unchanged": true,
+    "reproducer_rerun_on_new_head": true,
+    "result": "Same control, A/B, inverse and 15-group contract-test outcomes."
   }
 }

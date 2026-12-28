@@ -79,7 +79,7 @@
     "stdout": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)",
     "stderr": ""
   },
-  "source_sha": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b",
+  "source_sha": "475e575d387399f5a846abfe44b98f1610378f2d",
   "command": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
   "limitations": [
     "Synthetic isolated source-gate experiment; not a browser, build, live or production acceptance witness.",
