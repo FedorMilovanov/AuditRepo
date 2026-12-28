@@ -1,0 +1,998 @@
+{
+ "generatedAt": "2026-12-23T16:31:41.493Z",
+ "purpose": "W27 forensics: true mobile speed-rail interaction model (clip vs intercept)",
+ "chromium": {
+  "engine": "chromium",
+  "cases": [
+   {
+    "theme": "light",
+    "closed": {
+     "scrollWidth": 0,
+     "clientWidth": 0,
+     "overflowX": "auto",
+     "overflowY": "hidden",
+     "display": "none",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "mask": "none"
+    },
+    "open": {
+     "cls": "mobile-top-bar speed-open",
+     "scrollWidth": 274,
+     "clientWidth": 126,
+     "scrollLeft": 5,
+     "overflowX": "auto",
+     "rect": {
+      "x": 88,
+      "y": 7,
+      "w": 126,
+      "h": 44
+     },
+     "chips": [
+      {
+       "v": "0.75",
+       "x": 83,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1",
+       "x": 129,
+       "y": 7,
+       "w": 44,
+       "tabindex": "0",
+       "pe": "auto"
+      },
+      {
+       "v": "1.25",
+       "x": 175,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.5",
+       "x": 221,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.75",
+       "x": 267,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "2",
+       "x": 313,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      }
+     ]
+    },
+    "visibility": [
+     {
+      "v": "0.75",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.25",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.5",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "1.75",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "2",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "reader-mobile-action gb-icon reader-mobile-ac"
+     }
+    ],
+    "afterDrag": {
+     "scrollLeft": 148,
+     "chips": [
+      {
+       "v": "0.75",
+       "centerInRailBox": false,
+       "hitIsSelf": null,
+       "hitCls": null,
+       "center": {
+        "x": -38,
+        "y": 29
+       }
+      },
+      {
+       "v": "1",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "gb-icon",
+       "center": {
+        "x": 8,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.25",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "reader-mobile-home gb-icon",
+       "center": {
+        "x": 54,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.5",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 100,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.75",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 146,
+        "y": 29
+       }
+      },
+      {
+       "v": "2",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 192,
+        "y": 29
+       }
+      }
+     ]
+    },
+    "tap2AfterDrag": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×",
+     "checked": [
+      "2"
+     ]
+    },
+    "keyboardTabSeq": [
+     {
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-icon reader-mobile-top-search",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action gb-icon reader-mobile-action-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-save mobile-top-save",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "mobile-btoc-section",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "visible gb-hl-fab--docked gb-icon",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--pdf gb-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--share g",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     }
+    ],
+    "locatorClick15": {
+     "chipText": "1.5×",
+     "checked": [
+      "1.5"
+     ]
+    }
+   },
+   {
+    "theme": "dark",
+    "closed": {
+     "scrollWidth": 0,
+     "clientWidth": 0,
+     "overflowX": "auto",
+     "overflowY": "hidden",
+     "display": "none",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "mask": "none"
+    },
+    "open": {
+     "cls": "mobile-top-bar speed-open",
+     "scrollWidth": 274,
+     "clientWidth": 126,
+     "scrollLeft": 5,
+     "overflowX": "auto",
+     "rect": {
+      "x": 88,
+      "y": 7,
+      "w": 126,
+      "h": 44
+     },
+     "chips": [
+      {
+       "v": "0.75",
+       "x": 83,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1",
+       "x": 129,
+       "y": 7,
+       "w": 44,
+       "tabindex": "0",
+       "pe": "auto"
+      },
+      {
+       "v": "1.25",
+       "x": 175,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.5",
+       "x": 221,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.75",
+       "x": 267,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "2",
+       "x": 313,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      }
+     ]
+    },
+    "visibility": [
+     {
+      "v": "0.75",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.25",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.5",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "1.75",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "2",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "reader-mobile-action gb-icon reader-mobile-ac"
+     }
+    ],
+    "afterDrag": {
+     "scrollLeft": 148,
+     "chips": [
+      {
+       "v": "0.75",
+       "centerInRailBox": false,
+       "hitIsSelf": null,
+       "hitCls": null,
+       "center": {
+        "x": -38,
+        "y": 29
+       }
+      },
+      {
+       "v": "1",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "gb-icon",
+       "center": {
+        "x": 8,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.25",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "reader-mobile-home gb-icon",
+       "center": {
+        "x": 54,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.5",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 100,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.75",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 146,
+        "y": 29
+       }
+      },
+      {
+       "v": "2",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 192,
+        "y": 29
+       }
+      }
+     ]
+    },
+    "tap2AfterDrag": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×",
+     "checked": [
+      "2"
+     ]
+    },
+    "keyboardTabSeq": [
+     {
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-icon reader-mobile-top-search",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action gb-icon reader-mobile-action-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-save mobile-top-save",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "mobile-btoc-section",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "visible gb-hl-fab--docked gb-icon",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--pdf gb-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--share g",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     }
+    ],
+    "locatorClick15": {
+     "chipText": "1.5×",
+     "checked": [
+      "1.5"
+     ]
+    }
+   }
+  ]
+ },
+ "webkit": {
+  "engine": "webkit",
+  "cases": [
+   {
+    "theme": "light",
+    "closed": {
+     "scrollWidth": 0,
+     "clientWidth": 0,
+     "overflowX": "auto",
+     "overflowY": "hidden",
+     "display": "none",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "mask": "none"
+    },
+    "open": {
+     "cls": "mobile-top-bar speed-open",
+     "scrollWidth": 274,
+     "clientWidth": 126,
+     "scrollLeft": 5,
+     "overflowX": "auto",
+     "rect": {
+      "x": 88,
+      "y": 7,
+      "w": 126,
+      "h": 44
+     },
+     "chips": [
+      {
+       "v": "0.75",
+       "x": 83,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1",
+       "x": 129,
+       "y": 7,
+       "w": 44,
+       "tabindex": "0",
+       "pe": "auto"
+      },
+      {
+       "v": "1.25",
+       "x": 175,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.5",
+       "x": 221,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.75",
+       "x": 267,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "2",
+       "x": 313,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      }
+     ]
+    },
+    "visibility": [
+     {
+      "v": "0.75",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.25",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.5",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "1.75",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "2",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "reader-mobile-action gb-icon reader-mobile-ac"
+     }
+    ],
+    "afterDrag": {
+     "scrollLeft": 148,
+     "chips": [
+      {
+       "v": "0.75",
+       "centerInRailBox": false,
+       "hitIsSelf": null,
+       "hitCls": null,
+       "center": {
+        "x": -38,
+        "y": 29
+       }
+      },
+      {
+       "v": "1",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "gb-icon",
+       "center": {
+        "x": 8,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.25",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "reader-mobile-home gb-icon",
+       "center": {
+        "x": 54,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.5",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 100,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.75",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 146,
+        "y": 29
+       }
+      },
+      {
+       "v": "2",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 192,
+        "y": 29
+       }
+      }
+     ]
+    },
+    "tap2AfterDrag": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×",
+     "checked": [
+      "2"
+     ]
+    },
+    "keyboardTabSeq": [
+     {
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-icon reader-mobile-top-search",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action gb-icon reader-mobile-action-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-save mobile-top-save",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "mobile-btoc-section",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "visible gb-hl-fab--docked gb-icon",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--pdf gb-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--share g",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     }
+    ],
+    "locatorClick15": {
+     "chipText": "1.5×",
+     "checked": [
+      "1.5"
+     ]
+    }
+   },
+   {
+    "theme": "dark",
+    "closed": {
+     "scrollWidth": 0,
+     "clientWidth": 0,
+     "overflowX": "auto",
+     "overflowY": "hidden",
+     "display": "none",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "mask": "none"
+    },
+    "open": {
+     "cls": "mobile-top-bar speed-open",
+     "scrollWidth": 274,
+     "clientWidth": 126,
+     "scrollLeft": 5,
+     "overflowX": "auto",
+     "rect": {
+      "x": 88,
+      "y": 7,
+      "w": 126,
+      "h": 44
+     },
+     "chips": [
+      {
+       "v": "0.75",
+       "x": 83,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1",
+       "x": 129,
+       "y": 7,
+       "w": 44,
+       "tabindex": "0",
+       "pe": "auto"
+      },
+      {
+       "v": "1.25",
+       "x": 175,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.5",
+       "x": 221,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "1.75",
+       "x": 267,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      },
+      {
+       "v": "2",
+       "x": 313,
+       "y": 7,
+       "w": 44,
+       "tabindex": "-1",
+       "pe": "auto"
+      }
+     ]
+    },
+    "visibility": [
+     {
+      "v": "0.75",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.25",
+      "centerInRailBox": true,
+      "hitIsSelf": true,
+      "hitCls": "mobile-speed reader-mobile-speed-rate"
+     },
+     {
+      "v": "1.5",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "1.75",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "[object SVGAnimatedString]"
+     },
+     {
+      "v": "2",
+      "centerInRailBox": false,
+      "hitIsSelf": false,
+      "hitCls": "reader-mobile-action gb-icon reader-mobile-ac"
+     }
+    ],
+    "afterDrag": {
+     "scrollLeft": 148,
+     "chips": [
+      {
+       "v": "0.75",
+       "centerInRailBox": false,
+       "hitIsSelf": null,
+       "hitCls": null,
+       "center": {
+        "x": -38,
+        "y": 29
+       }
+      },
+      {
+       "v": "1",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "gb-icon",
+       "center": {
+        "x": 8,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.25",
+       "centerInRailBox": false,
+       "hitIsSelf": false,
+       "hitCls": "reader-mobile-home gb-icon",
+       "center": {
+        "x": 54,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.5",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 100,
+        "y": 29
+       }
+      },
+      {
+       "v": "1.75",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 146,
+        "y": 29
+       }
+      },
+      {
+       "v": "2",
+       "centerInRailBox": true,
+       "hitIsSelf": true,
+       "hitCls": "mobile-speed reader-mobile-speed-rate",
+       "center": {
+        "x": 192,
+        "y": 29
+       }
+      }
+     ]
+    },
+    "tap2AfterDrag": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×",
+     "checked": [
+      "2"
+     ]
+    },
+    "keyboardTabSeq": [
+     {
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-icon reader-mobile-top-search",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action gb-icon reader-mobile-action-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "gb-save mobile-top-save",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "mobile-btoc-section",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "visible gb-hl-fab--docked gb-icon",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--pdf gb-",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     },
+     {
+      "cls": "reader-mobile-action reader-mobile-action--share g",
+      "val": null,
+      "role": null,
+      "outline": "solid 2px"
+     }
+    ],
+    "locatorClick15": {
+     "chipText": "1.5×",
+     "checked": [
+      "1.5"
+     ]
+    }
+   }
+  ]
+ }
+}
