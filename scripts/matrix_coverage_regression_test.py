@@ -325,6 +325,24 @@ def main() -> int:
         )
         expect_value_error(project, "duplicate JSON key")
 
+    for invalid_version in (True, 1.0, "1"):
+        with tempfile.TemporaryDirectory() as temp:
+            project = write_project(pathlib.Path(temp), entries)
+            registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+            data = json.loads(registry.read_text(encoding="utf-8"))
+            data["version"] = invalid_version
+            registry.write_text(json.dumps(data), encoding="utf-8")
+            expect_value_error(project, "expected integer version 1")
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+        registry.write_text(
+            '{"version":0,"version":1,"aliases":{},"ignoredTokens":[]}\n',
+            encoding="utf-8",
+        )
+        expect_value_error(project, "duplicate JSON key")
+
     # The CI coverage scope must follow the corpora that actually changed.
     # A corrupted matrix, alias registry or evidence corpus in any project
     # must resolve to that project, never silently to the default corpus.

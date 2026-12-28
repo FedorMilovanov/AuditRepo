@@ -392,8 +392,11 @@ def load_aliases(
     if not path.exists():
         return {}, set(), {}, {status: 0 for status in REGISTRY_STATUSES}
     data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_json_keys)
-    if data.get("version") != 1:
-        raise ValueError(f"{path}: expected version 1")
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: alias registry must be a JSON object")
+    version = data.get("version")
+    if type(version) is not int or version != 1:
+        raise ValueError(f"{path}: expected integer version 1")
     raw_entries = data.get("aliases", {})
     if not isinstance(raw_entries, dict):
         raise ValueError(f"{path}: aliases must be an object")
