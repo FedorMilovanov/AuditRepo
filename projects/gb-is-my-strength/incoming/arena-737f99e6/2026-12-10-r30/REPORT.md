@@ -63,5 +63,6 @@ No Product file was changed. The current open Product PR file sets do not inters
 - `evidence/css-layer-source-anchors.json` — full SHAs, blob IDs, current invocation, contract result and ownership check.
 - `evidence/css-layer-comment-repro.json` — raw machine-readable A/B and inverse results, including comment-stripped equality and the real contract-test output.
 - `evidence/reproduce_css_comment_metrics.py` — rerun with `--product-root <exact-checkout> --source-sha <full-SHA> --output <json>`; it uses only temporary copies.
+- Independent clean-clone verification: a separate blobless Git clone checked out the same exact files; the reproducer matched all packaged A/B, inverse and contract-test outcomes.
 
 This is a synthetic source-gate/test-harness experiment. It is not a browser, production-like build, live-site or visual acceptance witness, and it does not assert a reader-visible regression. Those are not needed to prove the specific validator integrity defect demonstrated here.

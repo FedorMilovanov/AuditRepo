@@ -67,5 +67,10 @@
     "relevant_blob_ids_unchanged": true,
     "reproducer_rerun_on_new_head": true,
     "result": "Same control, A/B, inverse and 15-group contract-test outcomes."
+  },
+  "independent_clone_verification": {
+    "method": "Separate blobless Git clone, then exact-SHA path checkout of the seven anchored files; no Product mutation.",
+    "source_sha": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "result": "PASS — reproducer matched all packaged control, A/B, inverse and contract-test outcomes."
   }
 }
