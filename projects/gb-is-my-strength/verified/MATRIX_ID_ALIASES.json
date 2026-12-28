@@ -414,6 +414,14 @@
     "SYS-COMPOSED-TREE-ACCEPTANCE": {
       "status": "retired",
       "reason": "2026-12-23: closed by cycle-10 delta-only A03 recheck at Product #2536 head 19b752f5ab0d20bc431c6d5c8462ad8c285a5a2f (mobile-first-view 390x844 measured clean, tribes 4x73px2 grazes gone, family 0 overlaps, L0->L2 re-confirmed, 0 errors). See verified/CLOSURE_LEDGER.md entry 2026-12-23 and incoming/ce1a1eed/2026-12-10/evidence/g09-delta-19b752f5-2026-12-23.txt. Residual REF04 polish lives in WORK_QUEUE.md; re-open requires fresh admission."
+    },
+    "GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION": {
+      "status": "retired",
+      "reason": "2026-12-28: closed by cycle-11 stable-head reconfirm at Product #2536 head 462af36f17395d738391245877bba01a5eea9e38 (same-build atlas family vs classic side-by-side; classic «Показано 154 из 154», 12/12 sons, superseded footnote absent document-wide, 0 errors). See verified/CLOSURE_LEDGER.md entry 2026-12-28 and incoming/ce1a1eed/2026-12-10/evidence/g09-reconfirm-462af36f-2026-12-28.txt. Re-open requires fresh admission."
+    },
+    "GBS-W13-ARTWORK-GLUE-UNBOUND-MAP": {
+      "status": "retired",
+      "reason": "2026-12-28: closed by cycle-11 boundary re-verify at Product #2536 head 462af36f17395d738391245877bba01a5eea9e38 on /karty/avraam/ (artwork switch H→A, afterprint dispatch and museum-close click all 0 errors; glue-scoped atlasMap?.refreshLabels() in artwork.onchange, scope-bound map.refreshLabels() in afterprint). Historical token F-W13-1 aliases this retired canonical. See verified/CLOSURE_LEDGER.md entry 2026-12-28 and incoming/ce1a1eed/2026-12-10/evidence/g09-reconfirm-462af36f-2026-12-28.txt §3. Re-open requires fresh admission."
     }
   },
   "ignoredTokens": []
