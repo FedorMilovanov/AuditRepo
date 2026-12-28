@@ -1,0 +1,506 @@
+{
+ "anchor": "Product main 475e575d387399f5a846abfe44b98f1610378f2d, strangler production-like build",
+ "engine": "Chromium 158.0.8127.0",
+ "legs": [
+  {
+   "row": "HEADER-LABEL",
+   "theme": "light",
+   "width": 375,
+   "geom": {
+    "trigger": {
+     "x": 88,
+     "right": 155,
+     "w": 67
+    },
+    "label": {
+     "x": 105,
+     "right": 155,
+     "w": 50
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 155,
+     "right": 199
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 153,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 130,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "HEADER-LABEL",
+   "theme": "light",
+   "width": 390,
+   "geom": {
+    "trigger": {
+     "x": 88,
+     "right": 170,
+     "w": 82
+    },
+    "label": {
+     "x": 111,
+     "right": 170,
+     "w": 59
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 170,
+     "right": 214
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 168,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 140.5,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "HEADER-LABEL",
+   "theme": "light",
+   "width": 401,
+   "geom": {
+    "trigger": {
+     "x": 91.5,
+     "right": 174,
+     "w": 82.5
+    },
+    "label": {
+     "x": 115.3,
+     "right": 174.3,
+     "w": 59
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 175.8,
+     "right": 219.8
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 172.3,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 144.8,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "HEADER-LABEL",
+   "theme": "light",
+   "width": 430,
+   "geom": {
+    "trigger": {
+     "x": 96,
+     "right": 194,
+     "w": 98
+    },
+    "label": {
+     "x": 135,
+     "right": 194,
+     "w": 59
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 198,
+     "right": 242
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 192,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 164.5,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "HEADER-LABEL",
+   "theme": "dark",
+   "width": 375,
+   "geom": {
+    "trigger": {
+     "x": 88,
+     "right": 155,
+     "w": 67
+    },
+    "label": {
+     "x": 105,
+     "right": 155,
+     "w": 50
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 155,
+     "right": 199
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 153,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 130,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "HEADER-LABEL",
+   "theme": "dark",
+   "width": 390,
+   "geom": {
+    "trigger": {
+     "x": 88,
+     "right": 170,
+     "w": 82
+    },
+    "label": {
+     "x": 111,
+     "right": 170,
+     "w": 59
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 170,
+     "right": 214
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 168,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 140.5,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "HEADER-LABEL",
+   "theme": "dark",
+   "width": 401,
+   "geom": {
+    "trigger": {
+     "x": 91.5,
+     "right": 174,
+     "w": 82.5
+    },
+    "label": {
+     "x": 115.3,
+     "right": 174.3,
+     "w": 59
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 175.8,
+     "right": 219.8
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 172.3,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 144.8,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "HEADER-LABEL",
+   "theme": "dark",
+   "width": 430,
+   "geom": {
+    "trigger": {
+     "x": 96,
+     "right": 194,
+     "w": 98
+    },
+    "label": {
+     "x": 135,
+     "right": 194,
+     "w": 59
+    },
+    "labelInsideTrigger": true,
+    "badge": {
+     "x": 198,
+     "right": 242
+    },
+    "overlapBadge": false,
+    "labelEndPoint": {
+     "x": 192,
+     "y": 29
+    },
+    "labelCentrePoint": {
+     "x": 164.5,
+     "y": 29
+    }
+   },
+   "hitAtLabelEnd": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "hitAtLabelCentre": {
+    "hit": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "inSpeed": false
+   },
+   "afterTapLabelEnd": {
+    "researchOpen": true,
+    "speedOpen": false,
+    "badgeText": "1×"
+   }
+  },
+  {
+   "row": "W57-PRESENCE",
+   "theme": "light",
+   "width": 1121,
+   "state": {
+    "present": true,
+    "visible": true,
+    "rect": {
+     "w": 1121,
+     "h": 0
+    },
+    "display": "block"
+   }
+  },
+  {
+   "row": "W57-PRESENCE",
+   "theme": "light",
+   "width": 1280,
+   "state": {
+    "present": true,
+    "visible": true,
+    "rect": {
+     "w": 1280,
+     "h": 0
+    },
+    "display": "block"
+   }
+  },
+  {
+   "row": "W57-PRESENCE",
+   "theme": "light",
+   "width": 1366,
+   "state": {
+    "present": true,
+    "visible": true,
+    "rect": {
+     "w": 1366,
+     "h": 0
+    },
+    "display": "block"
+   }
+  },
+  {
+   "row": "W57-PRESENCE",
+   "theme": "dark",
+   "width": 1121,
+   "state": {
+    "present": true,
+    "visible": true,
+    "rect": {
+     "w": 1121,
+     "h": 0
+    },
+    "display": "block"
+   }
+  },
+  {
+   "row": "W57-PRESENCE",
+   "theme": "dark",
+   "width": 1280,
+   "state": {
+    "present": true,
+    "visible": true,
+    "rect": {
+     "w": 1280,
+     "h": 0
+    },
+    "display": "block"
+   }
+  },
+  {
+   "row": "W57-PRESENCE",
+   "theme": "dark",
+   "width": 1366,
+   "state": {
+    "present": true,
+    "visible": true,
+    "rect": {
+     "w": 1366,
+     "h": 0
+    },
+    "display": "block"
+   }
+  },
+  {
+   "row": "BADGE-SHIFT+PULSE",
+   "theme": "light",
+   "badge": {
+    "selector": ".gbs-rail-spdbadge",
+    "centreX": 1294.05,
+    "font": "800 8px / 8px \"Source Sans 3\", system-ui, sans-serif",
+    "fontVariantNumeric": "normal",
+    "text": "1×"
+   },
+   "rateChange": {
+    "found": "1.25",
+    "tag": "BUTTON"
+   },
+   "badgeAfterRate": {
+    "selector": ".gbs-rail-spdbadge",
+    "centreX": 1294.05,
+    "text": "1×"
+   },
+   "pulse": {
+    "stateAfterClick": "idle",
+    "animations": []
+   }
+  },
+  {
+   "row": "BADGE-SHIFT+PULSE",
+   "theme": "dark",
+   "badge": {
+    "selector": ".gbs-rail-spdbadge",
+    "centreX": 1294.05,
+    "font": "800 8px / 8px \"Source Sans 3\", system-ui, sans-serif",
+    "fontVariantNumeric": "normal",
+    "text": "1×"
+   },
+   "rateChange": {
+    "found": "1.25",
+    "tag": "BUTTON"
+   },
+   "badgeAfterRate": {
+    "selector": ".gbs-rail-spdbadge",
+    "centreX": 1294.05,
+    "text": "1×"
+   },
+   "pulse": {
+    "stateAfterClick": "idle",
+    "animations": []
+   }
+  }
+ ]
+}
