@@ -1,0 +1,169 @@
+{
+ "generatedAt": "2026-12-23T17:58:06.375Z",
+ "purpose": "W28 probe18: settled focus numbers, F2 at 320/360, F1 hazard at 320, chromium mobile inline quiz",
+ "settledFocus": [
+  {
+   "theme": "light",
+   "seen": {
+    "gterm": {
+     "which": "gterm",
+     "opacity": "1",
+     "outline": "none 3px",
+     "boxShadow": "none",
+     "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.09)",
+     "color": "rgb(95, 35, 35)"
+    },
+    "anchor": {
+     "which": "anchor",
+     "opacity": "0.9",
+     "outline": "none 3px",
+     "boxShadow": "color(srgb 0.478431 0.180392 0.180392 / 0.2) 0px 0px 0px 3px",
+     "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.06)",
+     "color": "rgb(95, 35, 35)"
+    }
+   }
+  },
+  {
+   "theme": "dark",
+   "seen": {
+    "gterm": {
+     "which": "gterm",
+     "opacity": "1",
+     "outline": "none 3px",
+     "boxShadow": "none",
+     "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.12)",
+     "color": "rgb(232, 184, 120)"
+    },
+    "anchor": {
+     "which": "anchor",
+     "opacity": "0.9",
+     "outline": "none 3px",
+     "boxShadow": "color(srgb 0.831373 0.647059 0.454902 / 0.2) 0px 0px 0px 3px",
+     "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.1)",
+     "color": "rgb(232, 184, 120)"
+    }
+   }
+  }
+ ],
+ "f2small": [
+  {
+   "vp": "m320x568",
+   "scrollers": [
+    {
+     "tag": "HTML",
+     "cls": "",
+     "scrollHeight": 46651,
+     "clientHeight": 568
+    }
+   ],
+   "scrollProbe": {
+    "y": 261.9,
+    "bottom": 305.9,
+    "inView": true
+   },
+   "geometry": {
+    "scrollY": 43156,
+    "summary": {
+     "y": 521.9,
+     "bottom": 565.9
+    },
+    "bar": {
+     "y": 506,
+     "h": 62
+    },
+    "hitAtSummaryCenter": "[object SVGAnimatedString]",
+    "hitIsBtoc": false,
+    "inView": true
+   },
+   "afterTap": {
+    "scrollY": 0,
+    "quizOpen": false
+   }
+  },
+  {
+   "vp": "m360x640",
+   "scrollers": [
+    {
+     "tag": "HTML",
+     "cls": "",
+     "scrollHeight": 41297,
+     "clientHeight": 640
+    }
+   ],
+   "scrollProbe": {
+    "y": 297.9,
+    "bottom": 341.9,
+    "inView": true
+   },
+   "geometry": {
+    "scrollY": 37929,
+    "summary": {
+     "y": 593.9,
+     "bottom": 637.9
+    },
+    "bar": {
+     "y": 578,
+     "h": 62
+    },
+    "hitAtSummaryCenter": "[object SVGAnimatedString]",
+    "hitIsBtoc": false,
+    "inView": true
+   },
+   "afterTap": {
+    "scrollY": 37929,
+    "quizOpen": false
+   }
+  }
+ ],
+ "f1hazard320": {
+  "before": {
+   "cp": false,
+   "set": false,
+   "playPressed": null
+  },
+  "after": {
+   "cp": false,
+   "set": false,
+   "playPressed": null,
+   "chipText": "1×"
+  },
+  "tapPos": {
+   "x": 322,
+   "y": 29
+  }
+ },
+ "inlineQuizMobileChromium": [
+  {
+   "vp": "m390x600",
+   "afterOpen": {
+    "launchHidden": true,
+    "panelRect": {
+     "y": 148.6,
+     "bottom": 528.3,
+     "h": 379.7
+    },
+    "viewportH": 600,
+    "opensDownward": true,
+    "fullyInView": true,
+    "belowFold": false
+   },
+   "clicked": true
+  },
+  {
+   "vp": "m320x568",
+   "afterOpen": {
+    "launchHidden": true,
+    "panelRect": {
+     "y": 71.6,
+     "bottom": 499.6,
+     "h": 428
+    },
+    "viewportH": 568,
+    "opensDownward": true,
+    "fullyInView": true,
+    "belowFold": false
+   },
+   "clicked": true
+  }
+ ]
+}
