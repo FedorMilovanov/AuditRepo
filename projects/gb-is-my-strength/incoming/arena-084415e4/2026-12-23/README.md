@@ -26,6 +26,7 @@ Learn to use all provided Arena capabilities instead of stopping at the first mi
 2. `WEBKIT-27.2-RESTORE-AND-READER-AUDIT.md` — WebKit procedure report (§6 fields) + independent WebKit Reader findings.
 3. `screenshots/chromium/` (21) and `screenshots/webkit/` (7) — real browser screenshots including launch proofs.
 4. `evidence/` (14 JSON receipts) — raw measured data of every probe run.
+5. `FORENSICS-W34-SOURCE-REVALIDATION-475e575d.md` (wave-34, 2026-12-28) — source+dist witness revalidation of all nine Reader rows on Product main `475e575d` after the #2583 merge (no closures; runtime pending, recovery log inside); waves 27–33 reports sit alongside (`FORENSICS-W27…W31`, `SELF-AUDIT-W32/W33`).
 
 ## Gates
 
