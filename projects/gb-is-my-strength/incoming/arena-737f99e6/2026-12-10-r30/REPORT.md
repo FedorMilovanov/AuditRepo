@@ -56,7 +56,7 @@ Recommended Product-owner closure work (not implemented here because Product is 
 
 ## Ownership and delivery boundary
 
-No Product file was changed. The current open Product PR file sets do not intersect `scripts/css-layer-validator.js`, `scripts/css-layer-baselines-contract-test.js` or `data/css-cascade-baselines.json`; dependency PRs #2563/#2404/#2403 touch `package.json`, which this package also leaves untouched. AuditRepo open PRs #805 and #866 own `MASTER_BUG_MATRIX.md`, so this package deliberately makes no shared-matrix edit. The handoff is the exact evidence and closure criterion above.
+No Product file was changed. The current open Product PR file sets do not intersect `scripts/css-layer-validator.js`, `scripts/css-layer-baselines-contract-test.js` or `data/css-cascade-baselines.json`; dependency PRs #2563/#2404/#2403 touch `package.json`, which this package also leaves untouched. AuditRepo's shared matrix is concurrently owned by other open PRs, so this package deliberately makes no shared-matrix edit. The handoff is the exact evidence and closure criterion above.
 
 ## Evidence and limitations
 
