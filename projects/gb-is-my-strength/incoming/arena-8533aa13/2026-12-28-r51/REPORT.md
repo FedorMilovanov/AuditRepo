@@ -33,3 +33,16 @@ PR #2575 (gill-settings touch targets): open/draft, head `f96a12d73`, updated 28
 ### 7. Метод и следующий шаг
 
 READ-ONLY API-first + live fetch; sync-merge вместо rewrite истории; прямые пересчёты вместо наследования там, где якорь сдвинулся. Следующий пакет — по событию: старт/финиш deploy attempt 3 (pointer move → provenance+live reverify) или merge #2575 (integration-check). При неизменности состояния — короткий delta-screen без переписывания (CORE §5).
+
+
+### 8. Постскриптум волны (append-only): deploy attempt 3 завершился FAILURE — третьим подряд; падающий шаг локализован
+
+Пока пакет собирался, очередь расчистилась и Deploy run 52339319830 @`475e575d3` завершился **failure** (updated 17:33:48Z; evidence `evidence/deploy-attempt3-final.txt`). Финал по head'у: runs **67 = 13 success / 50 skipped / 1 failure** — единственный упавший workflow это сам Deploy; checks **75 = 15 success / 56 skipped / 1 failure**, падающий check — снова **`Promote exact readiness candidate`** (title/summary пусты). Триада по трём head'ам main:
+
+| Head | Deploy | Падающий check промоушена | Прочие падения |
+|---|---|---|---|
+| `fcf0510df` | failure 52272290174 | Promote exact readiness candidate | Source Link Audit |
+| `2c0a9bb7` | failure 52287415286 | (deploy failure; +secret/deps) | Secret scanning, Dependency Security |
+| `475e575d3` | failure 52339319830 | Promote exact readiness candidate | нет |
+
+Классификация §3 уточнена: очередь была преходящей; терминальное состояние — **систематический красный promotion-шаг деплоя на main** при зелёных build-сторонах (13 success runs на третьем head'е). Это lifecycle-witness (W5): гейт промоушена стабильно не проходит с момента consent-интеграции; корневая причина по-прежнему не установлена (логи недоступны аудитору) — но объект диагностики теперь точен: job `Promote exact readiness candidate` в Deploy to GitHub Pages, run'ы выше. Live fetch №6: pointer прежний `67426ef82` — прод по-прежнему на верифицированном релизе r47. Разнесение статусов: CODE campaigns intact / DEPLOY main red ×3 (promotion) / LIVE verified@67426ef82.
