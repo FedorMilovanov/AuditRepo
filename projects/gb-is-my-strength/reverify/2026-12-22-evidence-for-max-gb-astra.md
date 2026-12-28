@@ -1,5 +1,12 @@
 # EVIDENCE for MAX GB (ASTRA) — five requested findings, concrete proofs
 
+> **Revalidated 2026-12-23 against Product `main` `2c0a9bb7c`** — see
+> [`2026-12-23-main-revalidation-gill-touch-targets.md`](2026-12-23-main-revalidation-gill-touch-targets.md).
+> Superseded here: §2 (guard B/C — canon C is now merged, G1 is retired and must **not** be
+> applied), §5 (G1 "applicable" — no longer applies; G2 still needed for the default smoke gate),
+> and the #2575 SHA `f373e9013` (head is now `f96a12d73`, real delta 4 files). Still valid:
+> F3 series-TOC handle 48×5, F6 retraction, asset-version/sw matrix (keys re-stated in the 2026-12-23 doc).
+
 Date: 2026-12-22 (UTC). Requested by the owner via the audit agent. Scope: **local
 read-only verification**; Product `main` = `c0200e456a509fc445cf3243c86ef641698e2123`
 was never mutated — every Product-side run happened in a working tree that was restored
