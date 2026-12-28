@@ -149,7 +149,7 @@ def is_finding_id(value: str) -> bool:
 def read_markdown(paths: Iterable[pathlib.Path]) -> dict[pathlib.Path, str]:
     result: dict[pathlib.Path, str] = {}
     for path in paths:
-        if path.is_file() and path.suffix.lower() == ".md":
+        if not path.is_symlink() and path.is_file() and path.suffix.lower() == ".md":
             result[path] = path.read_text(encoding="utf-8", errors="ignore")
     return result
 
@@ -391,6 +391,8 @@ def load_aliases(
 ) -> tuple[dict[str, str | None], set[str], dict[str, RegistryEntry], dict[str, int]]:
     if not path.exists():
         return {}, set(), {}, {status: 0 for status in REGISTRY_STATUSES}
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"{path}: alias registry must be a regular file")
     data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_json_keys)
     if not isinstance(data, dict):
         raise ValueError(f"{path}: alias registry must be a JSON object")
@@ -516,8 +518,8 @@ def _occurrence_map(
 def build_report(project: pathlib.Path) -> dict[str, object]:
     matrix_path = project / "verified" / "MASTER_BUG_MATRIX.md"
     aliases_path = project / "verified" / "MATRIX_ID_ALIASES.json"
-    if not matrix_path.exists():
-        raise FileNotFoundError(matrix_path)
+    if matrix_path.is_symlink() or not matrix_path.is_file():
+        raise ValueError(f"{matrix_path}: matrix must be a regular file")
 
     matrix_text = matrix_path.read_text(encoding="utf-8")
     matrix_rows, open_ids, closed_rows = parse_matrix(matrix_text)

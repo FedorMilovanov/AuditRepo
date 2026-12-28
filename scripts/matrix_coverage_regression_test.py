@@ -269,6 +269,39 @@ def main() -> int:
         assert "SYMLINK-ONE" not in report["directWitnessedIds"]
 
     with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        current = project / "verification" / "current.md"
+        current.unlink()
+        external = pathlib.Path(temp) / "outside-witness.md"
+        external.write_text(
+            "`OPEN-ONE` `IMPROVE-ONE` `RESIDUAL-ONE` `SYS-ROOT-ONE`\n",
+            encoding="utf-8",
+        )
+        current.symlink_to(external)
+        report = build_report(project)
+        assert report["problemKinds"]["BROKEN-EVIDENCE-PATH"] == 4
+        assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 4
+        assert report["directWitnessedIds"] == []
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        matrix = project / "verified" / "MASTER_BUG_MATRIX.md"
+        target = pathlib.Path(temp) / "outside-matrix.md"
+        target.write_text(matrix.read_text(encoding="utf-8"), encoding="utf-8")
+        matrix.unlink()
+        matrix.symlink_to(target)
+        expect_value_error(project, "matrix must be a regular file")
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+        target = pathlib.Path(temp) / "outside-registry.json"
+        target.write_text(registry.read_text(encoding="utf-8"), encoding="utf-8")
+        registry.unlink()
+        registry.symlink_to(target)
+        expect_value_error(project, "alias registry must be a regular file")
+
+    with tempfile.TemporaryDirectory() as temp:
         direct_witness = (
             MATRIX.replace(
                 "| `OPEN-ONE` | current defect | verification/current.md |",
