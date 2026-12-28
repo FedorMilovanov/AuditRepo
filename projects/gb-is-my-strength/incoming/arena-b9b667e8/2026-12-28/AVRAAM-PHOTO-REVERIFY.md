@@ -1,0 +1,9 @@
+# Авраам W13: актуальный повтор загрузки фото с клавиатуры
+
+**Scope:** существующий `GBS-AVRAAM-PHOTO-KEYBOARD-FOCUS-LOSS`, агент `arena/b9b667e8-auditrepo`; Product read-only. Точный Product `main=2c0a9bb7c91ed7cb1173c8488177877aeb79373b`, local production-like build [как в Home reverify](REPORT.md), не live и не побайтовый CI artifact. Chromium 153 / Playwright 1.64.1, DPR 1, reduced motion, service worker заблокирован, viewport 320×844 (emulated mobile/touch) и 1440×900.
+
+**Метод:** открыть `/karty/avraam/`, «Начать путь» → `#jump` (досье Ура) → «Фото», сфокусировать вторую кнопку «Загрузить фото» и нажать Enter. Запрос к `commons.wikimedia.org` перехвачен и заменён **синтетическим одноцветным PNG 1×1**, чтобы проверить только успешную ветку загрузки. Это не свидетельство реальной доступности Commons, подлинности или визуального качества фотографии. Все другие внешние запросы блокировались.
+
+**Результат:** после успешной замены кнопки на `img.me-clickable-photo[data-photo-index="1"]` в обоих профилях `document.activeElement` становится `BODY`; у img `tabIndex=-1`, `role` отсутствует; следующие 8 Tab не фокусируют эту картинку. `pageerror` 0. Обычные ссылки «Оригинал ↗» остаются доступны по Tab. Это согласуется с [W13](../../arena-3530d132/2026-12-16/REPORT.md), где отдельно проверено существование pointer viewer. В этом прогоне pointer viewer и фактический внешний ресурс не повторялись. [Данные](evidence/photo-probe.json), [probe с fixture](evidence/photo-probe.mjs). В probe заданы временные локальный адрес и путь вывода.
+
+**Disposition: CONFIRMED-CURRENT локально**, существующая строка остаётся открытой; без дублирования ID. Не проверялись реальные устройства, другие движки, screen reader, реальная сеть и error/retry. Product #2536 содержит соседние W13 export paths: не предполагать его влияние без отдельного исследования и сверки владельца; сгенерированные хешированные файлы вручную не редактировать.
