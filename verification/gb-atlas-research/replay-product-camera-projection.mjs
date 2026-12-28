@@ -12,14 +12,39 @@
  * witness; it emits source-level geometry and candidate visibility only.
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
+const PRODUCT_ANCHOR = '850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5';
 const PRODUCT_ROOT = path.resolve(process.argv[2] || process.env.PRODUCT_ROOT || '');
 if (!fs.existsSync(path.join(PRODUCT_ROOT, 'data/genealogy/v2/publishable/persons.json'))) {
   throw new Error('Pass PRODUCT_ROOT pointing at the pinned Product checkout.');
+}
+function productGit(...args) {
+  return execFileSync('git', ['-C', PRODUCT_ROOT, ...args], { encoding: 'utf8' }).trim();
+}
+const actualRoot = fs.realpathSync(productGit('rev-parse', '--show-toplevel'));
+assert.equal(actualRoot, fs.realpathSync(PRODUCT_ROOT),
+  'PRODUCT_ROOT must be the root of the pinned Product Git checkout.');
+const actualProductHead = productGit('rev-parse', 'HEAD');
+assert.equal(actualProductHead, PRODUCT_ANCHOR,
+  `Wrong Product revision: expected ${PRODUCT_ANCHOR}, got ${actualProductHead}.`);
+const trackedStatus = productGit('status', '--porcelain', '--untracked-files=no');
+assert.equal(trackedStatus, '', 'Product checkout has tracked changes; refusing source-parity replay.');
+const productInputs = [
+  'data/genealogy/v2/publishable/persons.json',
+  'data/genealogy/v2/publishable/relations.json',
+  'src/components/genealogy/publishableAdapter.mjs',
+  'src/components/genealogy/theme.ts',
+  'src/components/genealogy/semanticGraph.ts',
+  'src/components/genealogy/layout.ts',
+];
+for (const rel of productInputs) {
+  assert.equal(productGit('ls-files', '--error-unmatch', '--', rel), rel,
+    `Expected pinned Product input to be tracked: ${rel}`);
 }
 const moduleRoots = [
   process.env.DAGRE_NODE_MODULES,
@@ -196,7 +221,9 @@ assert.equal(goldenPath.size, 75);
 for (const fit of fits) assert.deepEqual(fit.visibleAnchors, ['adam', 'noah', 'abram', 'david', 'jesus']);
 
 console.log(JSON.stringify({
-  productAnchor: '850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5',
+  productAnchor: PRODUCT_ANCHOR,
+  verifiedProductHead: actualProductHead,
+  trackedProductWorktreeClean: true,
   method: 'Product publishable adapter + source-port of layout.ts and semanticGraph.ts; not browser evidence.',
   layout: {
     persons: persons.length,

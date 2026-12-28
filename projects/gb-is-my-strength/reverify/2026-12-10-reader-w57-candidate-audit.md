@@ -1,5 +1,7 @@
 # GB Reader W57 candidate reverify — read-only
 
+> **Current continuation / supersession:** this is the preserved historical b9/8c investigation and its dated API snapshots. For the present PR #786 reconciliation, exact current AuditRepo/Product refs, evidence and stash classification, rerunnable integrity checks, replay hardening, and Product deployment boundary, use [WITNESS’s evidence-quality reconciliation](2026-12-10-w57-evidence-quality-reconciliation.md). Later API timestamps in this historical file are not reconciled to the controlling workspace date.
+
 - **AuditRepo record date:** 2026-12-10 (the controlling task date).
 - **Source repository:** [`FedorMilovanov/gb-is-my-strength`](https://github.com/FedorMilovanov/gb-is-my-strength).
 - **Report type:** `reverify` / production-like build + Chromium browser + CI/ownership readback.

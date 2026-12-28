@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 16226,
-      "sha256": "b98ce276b797675b8fde5873386edf7a8e4bf506764c54095c48ee3d7f13dbfb"
+      "bytes": 4116,
+      "sha256": "61a53aa94894d5c30fd8425b327ef0d5bb23c4243429a6f975c0aa7c79643831"
     },
     {
       "path": "auditrepo-pr786-live-verification.json",

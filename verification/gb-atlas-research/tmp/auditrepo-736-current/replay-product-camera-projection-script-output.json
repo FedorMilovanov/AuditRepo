@@ -1,5 +1,7 @@
 {
   "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "verifiedProductHead": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "trackedProductWorktreeClean": true,
   "method": "Product publishable adapter + source-port of layout.ts and semanticGraph.ts; not browser evidence.",
   "layout": {
     "persons": 154,
