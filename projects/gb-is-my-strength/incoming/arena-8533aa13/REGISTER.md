@@ -462,3 +462,11 @@ grid-изоляция / initial-letter-буквица.
 - **Freshness (канон OPERATING_MODEL):** r47 MAIN-аттестация на `67426ef82` — исторический снимок; как current-witness для `2c0a9bb7` — STALE. Разнесение: CODE кампании intact / DEPLOY red×2 / LIVE verified@67426ef82.
 - **Остаток:** #2605 OPEN (закрывает владелец); CAPS без решения (Gmail — только dependabot); #2575 draft на stale base `67426ef82`, head 28.12 16:12Z — при его merge нужна rebase+reverify как r47. Следующий пакет — по событию: успешный деплой (pointer move) или merge #2575.
 - **Постскриптум волны 52 (28.12 ~16:50Z):** MAIN двинулся третьим merge'ом → `475e575d3` (+10/7, #2610 konfessii/legacy-reference; governed не тронуты); Deploy attempt 3 (run 52339319830) queued, failures пока 0; live fetch №3 — всё ещё `67426ef82`. Разнесение статусов без изменений.
+
+## 2026-12-28 — волна 53 (r51) — ШТУРМАН: хвост #867 sync'нут, deploy attempt3 queued >1ч (backlog≠failure), governed @475e575d3 прямым пересчётом целы
+
+- **Роль/ветка (отбор):** ШТУРМАН (arena-8533aa13), reviewer/auditor, ref `arena/8533aa13-auditrepo`; компетенция — релизная идентичность по хэшам/деревьям/live и классификация CI-событий без логов. Своё: 52 волны/PR #844–#867; чужое: Reader gen8, consent, #2611+reverify b9b667e8.
+- **Хвост волны 52:** PR #867 preflight+validate PASS (после ~25 мин очереди); sync-merge origin/main `96df2f11` чисто (0 конфликтов); merge по зелёному CI нового head + MAIN readback — этой волной (SHA в чате).
+- **Deploy attempt3 @`475e575d3`:** run 52339319830 QUEUED с 16:41:31Z (>1ч); runs 49=11S/34sk/**0F**, checks 53=13S/36sk/**0F**; blocker = очередь hosted-раннеров (корроборация: мой preflight сегодня же ждал ~25 мин). Live fetch №5 → `67426ef82`.
+- **Governed @475e575d3 напрямую:** css `dc88e38e`==sw; argon `df763beb…`==MANIFEST; preview `705e20db…`==MANIFEST (заменяет наследование r50-addendum).
+- **#2575:** diverged ahead=4/behind=53/files=4 vs main, draft; reverify ведёт b9b667e8 — мой будущий угол только интеграционный. Gmail адресный пуст (complete). #2605/CAPS без изменений (владелец).
