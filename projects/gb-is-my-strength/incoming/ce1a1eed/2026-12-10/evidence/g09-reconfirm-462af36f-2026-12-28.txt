@@ -1,0 +1,82 @@
+G09 CYCLE-11 STABLE-HEAD RECONFIRM — Product PR #2536 head 462af36f17395d738391245877bba01a5eea9e38
+Agent: ШТУРМАН (Arena arena/ce1a1eed-auditrepo). Date: 2026-12-28. READ-ONLY on Product.
+Mode: narrowed-boundary reconfirm for GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION (narrowed at cycle 10)
++ boundary re-verify for GBS-W13-ARTWORK-GLUE-UNBOUND-MAP at the first stable green #2536 head since cycle 10;
+relay-only L0 anchor witness (that row is owned by the CONTOUR-08 auditor; no row change by ШТУРМАН).
+
+HEAD STABILITY / CI (read-only)
+- PR #2536 head 462af36f17395d738391245877bba01a5eea9e38 ("Fit spatial views before paint and return from
+  direct links without a fictitious camera", 2026-12-28T11:40+03:00), updatedAt 2026-12-28T08:56:02Z;
+  re-read before checkout and again after probes — unchanged.
+- CI rollup at head: Candidate Merge Gate SUCCESS; witness SUCCESS (x2 jobs named "witness"); Build and audit
+  production-like candidate SUCCESS; Chromium/WebKit genealogy navigation SUCCESS; check-runs API failures = 0.
+  Non-failure noise: 3 autofix SKIPPED, 1 CANCELLED (Public surfaces — webkit touch/scroll).
+- Prior red heads 65667499 / 056f3d5f / cb2250b48 deliberately not used (cycle-10 skip-red-WIP rule).
+
+BUILD
+- depth-1 checkout of exact SHA 462af36f17395d738391245877bba01a5eea9e38 into /tmp/g09.
+- npm ci + npm i --no-save puppeteer-core@26 @sparticuz/chromium; Node v22.24.0 via npm `node` package
+  (system Node 22.22.3 < required >=22.23.4); al2023 libs brotli-extracted from the bundled
+  @sparticuz/chromium bin/al2023.tar.br to /tmp/al2023-libs/lib, exported via LD_LIBRARY_PATH.
+- npm run strangler:build:production-like: PASS (dist asset/CSP/Atlas/relation/editorial/reader-projection/
+  sitemap drift 0; heading hygiene 120 files; pastor-series guards G-1..G-8 passed).
+  dist/karty/avraam/index.html = 109389 B.
+- Static server: python3 http.server 127.0.0.1:4322 serving dist/. Probes: puppeteer-core +
+  @sparticuz/chromium, primitive-only evaluate returns, dispatchEvent clicks, pageerror + console-error
+  capture per page (probe-c11.mjs / probe-c11b.mjs / probe-c11c.mjs in the /tmp rig; method inline below).
+
+1. ATLAS FAMILY SCENE (/rodosloviye/, 1440x1000, after "Семья Авраама102" scene button)
+- Leaf-text boxes (childless elements + SVG text, rect >2x2): 147; pairwise overlaps (intersection >1px on
+  both axes): 0. (Ancestor/descendant text nesting excluded by leaf-only selection.)
+- Group headers present: "Сыны Лии (6)", "Сыны Рахили (2)", "Валла (на проверке) → 2 сына",
+  "Зелфа (на проверке) → 2 сына"; all 12 sons named: Рувим, Симеон, Левий, Иуда, Иссахар, Завулон,
+  Иосиф, Вениамин, Дан, Неффалим, Гад, Асир. Title "Авраам и его семья" present.
+- Honest notes present: "Дина (Быт 34) · без карточки"; bottom note "Связи Агари и Измаила, Хеттуры, Дины,
+  Валлы и Зелфы ещё проходят проверку". 0 page/console errors.
+- Frame img/g11-family-462af36f.jpg md5 b264f037887c71dc5e594b0a4c07f1df
+
+2. CLASSIC VIEW (same build; "Классический граф" toggle from the atlas; search "Иаков" patriarch focus)
+- Opens in "Обзор" spine mode (counter "Показано 5 из 154"); after Иаков search-focus: "Показано 154 из 154",
+  react-flow node elements in DOM = 154, edge elements = 170.
+- Sons present among node labels: 12/12 (Рувим, Симеон, Левий, Иуда, Дан, Неффалим, Гад, Асир, Иссахар,
+  Завулон, Иосиф, Вениамин). Matcher: label starts with the name and the following char is not a Cyrillic
+  letter (excludes the "Дан" inside "Даниил" false hit). Jacob's side panel "СЕМЬЯ → Дети" lists his sons
+  (frame-visible).
+- Superseded footnote ABSENT from the entire document text: "пока отсутствуют в сертифицированном срезе"
+  0 hits; "здесь не отображаются" 0 hits; "Асир, Иссахар, Завулон и Дина" 0 hits.
+- No contradictory absence claim remains: classic derives from the same certified 154-person set as the
+  atlas family scene of the same build (side-by-side frames §1 vs §2). 0 page/console errors.
+- Frames img/g11-classic-jacob-462af36f.jpg md5 d6d8dec5fe99cbb63693f17ccd91a988
+  img/g11-classic-landing-462af36f.jpg md5 6180942a2181f1a2f960575f4f6f36f6
+
+3. W13 ENGINE GLUE (/karty/avraam/, same production-like dist)
+- Live: artwork select switched H·Графит → A·Рельеф (change event): body[data-art] flips H→A, 0 page/console
+  errors (0 "map is not defined"). window "afterprint" dispatch: 0 new errors. Museum/close control click:
+  0 new errors.
+- Source witness (dist/karty/avraam/atlas-w13/6f8cd126bad3ca8f-map-engine.js):
+  artwork.onchange = ()=>{art(artwork.selectedIndex); atlasMap?.refreshLabels()} with glue-scoped
+  `let atlasMap=null` assigned in abrahamAtlasEdition.attach(map){ atlasMap=map; ... }; the instance defines
+  refreshLabels:scheduleLabelDeclutter. The afterprint handler still reads map.refreshLabels() textually, but
+  `map` there is the destructured mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,
+  area,sites,artwork}) parameter of the enclosing scope in which the handler is registered — bound, not a
+  free variable (error-free live dispatch confirms).
+- Boundary met: 0 "map is not defined" on artwork-switch + afterprint + museum-close; refreshLabels invoked
+  from glue scope on both paths; body[data-art] theming flips correctly (H→A observed).
+
+4. L0 RELAY WITNESS (no row change by ШТУРМАН; row GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED owner:
+CONTOUR-08 auditor)
+- /rodosloviye/ at 320x760: the initial spine viewport shows Адам / "Допотопные патриархи" / Ной /
+  "Народы от Ноя" / Сим / Авраам anchors — Noah's anchor IS visible at this head (suppressed at cb2250b48 /
+  056f3d5feb per the 2026-12-24 matrix admission). Consistent with the green genealogy contract inside
+  "Build and audit production-like candidate" at this head. 0 page/console errors.
+- Frame img/g11-l0-320-462af36f.jpg md5 01b7dbceb36667540d35b7eababcea18
+
+VERDICT
+- GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION: CLOSED at stable head 462af36f — the cycle-10 narrowed
+  boundary (one same-head side-by-side reconfirm at the next stable #2536 head) is received.
+- GBS-W13-ARTWORK-GLUE-UNBOUND-MAP: CLOSED at the same head — boundary runs error-free; glue-scoped fix
+  present in source.
+- Matrix arithmetic after this transaction: direct 30→28, active 55→53 (improvements 3 / residual 1 /
+  systems 21 unchanged).
+- Limits: local production-like build only; no live / physical-device / owner visual acceptance claimed.
+  Product READ-ONLY throughout (throwaway clone in /tmp).
