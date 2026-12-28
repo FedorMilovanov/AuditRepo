@@ -105,6 +105,50 @@ When a runtime-capable sandbox re-runs the legs, closure candidates in order: SP
 (pulse already source-fixed; needs optical matrix + owner look decision), HEADER-LABEL (needs
 owner acceptance), then F1–F5 by their harness legs.
 
+## 7. Runtime addendum (same day, later) — Chromium legs executed after NSS source build
+
+**Resolution of the §4 blocker:** NSS 3.115 was built from codeload tarballs with the gyp
+`build.sh` path once `--with-nspr` pointed at the correct include level
+(`nspr-dist/include/nspr`, where `plarena.h` lives); earlier attempts failed on the parent
+`include/` level. NSPR 4.35 (configure `--enable-64bit`) + NSS 3.115
+(`./build.sh --gcc --opt --disable-tests`) produced `libnss3.so` et al. under
+`/tmp/nss-build/dist/Release/lib` (build stops at 818/868 on the optional signtool/zlib —
+libraries complete). With `LD_LIBRARY_PATH` set, `@sparticuz/chromium` (Chromium
+**158.0.8127.0**) launches under playwright-core 1.62.1 and loads the `475e575d` production-like
+build. Engine-version caveat: waves 26–32 ran Chromium 153; geometry/DOM legs are
+version-tolerant and the harness records the exact version per run — any future delta must
+still be read with the version difference in mind. WebKit legs remain **not run** (no WebKit
+binary obtainable in this sandbox; harness skips them honestly by design).
+
+**Canonical harness @`475e575d`** (`repro/reader-findings-repro.mjs`, Chromium legs;
+receipt `evidence/w34/w34-harness-475e575d.json`): **F1 reproduced 4/4, F2 4/4, F3 3/3, F4 6/6,
+F5 2/2 — every finding still reproduces on current main.** Screenshots: the 9 byte-unique
+frames are committed under `screenshots/w34/`; the other 11 frames are md5-identical to the
+wave-27/28/29 frames already in this package (same scenes, unchanged rendering — listed in the
+receipt copy step, verified by md5 against the package tree before copying).
+
+**Candidate-row probe** (receipt `evidence/w34/w34-probe-candidates.json`):
+
+- `HEADER-LABEL`: **8/8 legs pass** — label ink inside trigger, no badge overlap, label
+  end/centre hit-tests owned by the trigger, real tap opens research (not speed) at
+  375/390/401/430 × both themes. Mechanical boundary met; owner visual acceptance remains.
+- `W57-PRESENCE`: `#npUniversalDemo` visible 6/6 at 1121/1280/1366 × both themes.
+  ReaderState-sync matrix still pending.
+- Badge: `.gbs-rail-spdbadge` centre @1× = **1294.05** both themes — exactly the wave-33
+  anchor value; font still `800 8px`, `font-variant-numeric: normal` (paper-route legacy
+  persists). Honest partial: the probe's desktop rate-click did not apply a new rate
+  (rail needs its open state first), so the centre-shift receipt remains wave-33's
+  (`evidence/w33/w33-badge-shift.json`, same byte-identical CSS block).
+- Dark pulse: ember stayed `idle` under synthetic click (0 animations recorded) — runtime
+  pulse leg **inconclusive**; the source/dist absence (0 hits for `gbEmberBreathDark`)
+  remains the witness. Not upgraded to a runtime claim.
+
+**Updated dispositions:** F1–F5 confirmed OPEN at runtime on `475e575d` (Chromium legs);
+HEADER-LABEL mechanical part runtime-verified (owner acceptance only);
+SPEED-BADGE-DARK narrowed (pulse source-fixed, runtime inconclusive, owner look decision);
+W57 presence runtime-confirmed (sync matrix pending). Still **no closures** — WebKit legs and
+owner acceptance outstanding. Matrix rows carry a second dated wave-34 runtime bracket each.
+
 ## Raw
 
 - Receipt: `evidence/w34/w34-source-witness.json`.
