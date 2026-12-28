@@ -1,0 +1,56 @@
+[
+  {
+    "ver": "current",
+    "width": 320,
+    "cross": false,
+    "selected": "Джон Гилл",
+    "href": "/articles/dzhon-gill-chast-1-chelovek/#main-content:~:text=%D0%94%D0%B6%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BB%D0%BB",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "overlay": true,
+      "lock": "1",
+      "h1": "Джон Гилл (1697–1771). Часть I: Человек"
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "#main-content",
+      "overlay": false,
+      "aria": "true",
+      "lock": null,
+      "h1": "Джон Гилл (1697–1771). Часть I: Человек",
+      "y": 0
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/",
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+    ],
+    "errors": []
+  },
+  {
+    "ver": "current",
+    "width": 390,
+    "cross": false,
+    "selected": "Джон Гилл",
+    "href": "/articles/dzhon-gill-chast-1-chelovek/#main-content:~:text=%D0%94%D0%B6%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BB%D0%BB",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "overlay": true,
+      "lock": "1",
+      "h1": "Джон Гилл (1697–1771). Часть I: Человек"
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "#main-content",
+      "overlay": false,
+      "aria": "true",
+      "lock": null,
+      "h1": "Джон Гилл (1697–1771). Часть I: Человек",
+      "y": 0
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/",
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+    ],
+    "errors": []
+  }
+]
