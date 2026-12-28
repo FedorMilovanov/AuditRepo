@@ -1,0 +1,74 @@
+{
+  "project": "gb-is-my-strength",
+  "sourceRepository": "FedorMilovanov/gb-is-my-strength",
+  "auditRepoIntake": "arena-72d45781/2026-12-10",
+  "auditDate": "2026-12-10",
+  "reportType": [
+    "production-like-dist-audit",
+    "browser-audit",
+    "reverify"
+  ],
+  "source": {
+    "productSha": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "archiveSha256": "6804402043ddf129f88230fa0db9e2fc6a886f71b0800db449d4319cc67d1312",
+    "temporarySnapshotHead": "62c20c9e61e6d496311fb9206e6756641f1b9ef5",
+    "temporarySnapshotHeadIsProductIdentity": false,
+    "productCheckoutModified": false
+  },
+  "build": {
+    "distOrigin": "http://127.0.0.1:8788",
+    "pages": 115,
+    "copiedLegacyFiles": 1088,
+    "astroErrors": 0,
+    "astroWarnings": 0,
+    "astroHints": 7,
+    "cspVerification": "PASS",
+    "readerLinearTextChecks": "PASS",
+    "pagefind": {
+      "version": "1.5.2",
+      "pages": 106,
+      "words": 29349
+    },
+    "technicalBuildInstant": null,
+    "technicalBuildInstantNote": "A synthetic GB_BUILD_INSTANT was required during the isolated build, but its exact value was not retained in the earlier build receipt; it is not used as source identity."
+  },
+  "browser": {
+    "node": "v22.23.4",
+    "playwright": "1.62.1",
+    "chromium": "143.0.7499.0",
+    "chromiumExecutable": "/tmp/chromium",
+    "webkit": {
+      "status": "NOT_RUN",
+      "reason": "WEBKIT_LAUNCHER was unavailable"
+    },
+    "chromium153": {
+      "status": "NOT_RUN",
+      "reason": "Exact Chromium 153 runtime was unavailable"
+    }
+  },
+  "harness": {
+    "path": "harness/reader-current-main-findings.mjs",
+    "sha256": "157d11bd8e2a6fa98192dd2eca798a12b419b2cfb639c4a2a9b92895dceddc7a",
+    "jsonReceipt": "evidence/forensics-repro.json",
+    "jsonReceiptSha256": "0d53c62d3d574177057e7fbe25995593bade5f590ae53f1621ff3eba00b236a0",
+    "exitCode": 0,
+    "findings": {
+      "F1": { "legsRun": 4, "reproducedIn": 4 },
+      "F2": { "legsRun": 4, "reproducedIn": 4 },
+      "F3": { "legsRun": 3, "reproducedIn": 3 },
+      "F4": { "legsRun": 6, "reproducedIn": 6 },
+      "F5": { "legsRun": 2, "reproducedIn": 2 }
+    }
+  },
+  "claimBoundary": {
+    "currentMainDiagnostic": true,
+    "acceptanceCertificate": false,
+    "ownerVisualAcceptance": "NOT_CLAIMED",
+    "liveIdentity": "NOT_CLAIMED",
+    "print": "NOT_CLAIMED",
+    "accessibility": "NOT_CLAIMED",
+    "searchScripture": "NOT_CLAIMED",
+    "crossEngine": "NOT_CLAIMED",
+    "historicalEvidenceImportedIntoResult": false
+  }
+}
