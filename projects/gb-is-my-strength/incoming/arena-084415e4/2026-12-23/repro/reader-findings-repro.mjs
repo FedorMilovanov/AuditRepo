@@ -29,6 +29,15 @@
  *
  * Exit code: 0 = every finding reproduced as documented; 1 = at least one finding
  * did NOT reproduce (candidate fixed/changed -> re-audit the matrix row); 2 = harness error.
+ *
+ * Wave-35 verdict integrity (2026-12-28, agent arena-084415e4): legs that ERROR
+ * (selector not found, timeout) are NO LONGER excluded from the verdict — they count
+ * as not-reproduced, with legsRecorded/legsErrored/enginesRan/warnings reported per
+ * finding. (Wave-34 audit found the old filter silently dropped 4 errored F4 control
+ * legs and 1 errored F3 leg at Product 475e575d while printing allReproduced:true.)
+ * The F3 "edge toggle not found" tolerance remains but is now surfaced as a warning.
+ * A skipped/errored engine is named in verdict.coverageNote — single-engine results
+ * must never be read as both-engines PASS.
  * Every leg records engine versions so a later wave can compare like for like.
  */
 import fs from "node:fs";
@@ -364,7 +373,22 @@ async function f4(browser, engineName) {
       const { ctx, page } = await newPage(browser, theme, { width: 1366, height: 900 });
       await gotoSettled(page, BASE + url, 1500);
       const leg = { engine: engineName, theme, route: name, kind, scenario: "F4 desktop corner speed badge geometry @1366x900" };
-      const playwrap = await page.evaluate(() => { const p = document.querySelector(".gb-floater .gb-ember-playwrap, .gbs-theme-corner .gb-ember-playwrap"); if (!p) return null; const r = p.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; });
+      let playwrap = await page.evaluate(() => { const p = document.querySelector(".gb-floater .gb-ember-playwrap, .gbs-theme-corner .gb-ember-playwrap"); if (!p) return null; const r = p.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; });
+      if (!playwrap) {
+        // wave-35 discovery fallback: on gbs-world/gill-v16 routes the corner playwrap
+        // can be zero-width at rest (reveal-on-hover chrome) — hover the floater corner, then re-query.
+        await page.evaluate(() => { window.scrollTo(0, 0); });
+        await page.mouse.move(1310, 700).catch(() => {});
+        await page.waitForTimeout(500);
+        playwrap = await page.evaluate(() => { const p = document.querySelector(".gb-floater .gb-ember-playwrap, .gbs-theme-corner .gb-ember-playwrap, .gb-ember-playwrap"); if (!p) return null; const r = p.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; });
+      }
+      if (!playwrap) {
+        // wave-35: on gbs-world/gill-v16 routes the corner has NO .gb-ember-playwrap
+        // span (play wraps in .gbs-rail-ember only) — fall back to the ember button
+        // itself so the control legs measure instead of erroring.
+        const ember = await page.evaluate(() => { const e = document.querySelector(".gb-floater .gb-ember, .gbs-theme-corner .gb-ember"); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; });
+        if (ember) playwrap = ember;
+      }
       if (!playwrap) { leg.error = "corner playwrap not found"; report.findings.F4.legs.push(leg); await ctx.close(); continue; }
       await page.mouse.move(playwrap.x, playwrap.y);
       await page.waitForTimeout(450);
@@ -381,6 +405,12 @@ async function f4(browser, engineName) {
       });
       leg.reproducedLegacy = Boolean(leg.badge && parseFloat(leg.badge.fontSize) === 8 && leg.badge.fontWeight === "800" && Math.abs(leg.badge.rateGroupVsPlayCenterDelta || 0) > 1);
       leg.reproducedFixed = Boolean(leg.badge && parseFloat(leg.badge.fontSize) >= 9 && Math.abs(leg.badge.rateGroupVsPlayCenterDelta || 99) <= 1);
+      // wave-35 divergence note: on gbs-world/gill-v16 control routes the badge font is
+      // the FIXED 9px/700, yet rateGroupVsPlayCenterDelta = -57.84px (rate group sits
+      // left of the play centre) — so reproducedFixed=false there is a GEOMETRY
+      // mismatch, not a font regression. The paper-route defect (8px/800 + off-ring)
+      // is the F4 finding; controls must not be read as "fixed" while their horizontal
+      // geometry diverges by design (vertical rate list vs corner play button).
       await page.screenshot({ path: path.join(OUT, `${engineName}-F4-${name}-${theme}-hover.png`) });
       report.findings.F4.legs.push(leg);
       await ctx.close();
@@ -489,10 +519,17 @@ try {
     if (only.includes("F5")) await f5(browser, name);
     await browser.close();
   }
-  // verdict per finding: reproduced in every leg that ran?
+  // verdict per finding (wave-35 integrity): EVERY recorded leg counts; errored legs
+  // are not-reproduced (predicates are false-safe on missing fields). Coverage and
+  // degradation are reported explicitly — a skipped engine or errored leg must never
+  // present as a clean PASS.
   const verdict = {};
+  const enginesRan = engines.map(([name]) => name);
+  const coverageNote = [];
+  if (!enginesRan.includes("chromium")) coverageNote.push("Chromium NOT RUN");
+  if (!enginesRan.includes("webkit")) coverageNote.push("WebKit NOT RUN (no launcher) — results are Chromium-only");
   for (const id of only) {
-    const legs = report.findings[id].legs.filter((l) => !l.error && !String(l[Object.keys(l).find((k) => k === "scenario")] || "").includes("not found"));
+    const legs = report.findings[id].legs;
     const flags = {
       F1: (l) => l.reproducedClipped === true && l.reproducedTapHazard === true,
       F2: (l) => l.reproducedCovered === true && (l.reproducedHijack === true || l.reproducedSwallowed === true),
@@ -503,9 +540,22 @@ try {
       F5: (l) => l.reproducedNoFocusIntoGroup === true && l.reproducedClippedFocusOffscreen === true && l.visibleGtermFocusIndicator !== false && l.visibleAnchorFocusIndicator !== false,
     };
     const evaluated = legs.map(flags[id]);
-    verdict[id] = { legsRun: legs.length, reproducedIn: evaluated.filter(Boolean).length, allReproduced: legs.length > 0 && evaluated.every(Boolean) };
+    const legsErrored = legs.filter((l) => Boolean(l.error)).length;
+    const warnings = [];
+    if (legsErrored > 0) warnings.push(`${legsErrored} leg(s) errored — counted as NOT reproduced (see legs[].error)`);
+    if (id === "F3" && legs.some((l) => l.expandedState === "edge toggle not found")) warnings.push("F3 expanded-state fallback used (edge toggle not found) — upward clause unmeasured in that leg");
+    verdict[id] = {
+      legsRecorded: legs.length,
+      legsRun: legs.length,
+      legsErrored,
+      reproducedIn: evaluated.filter(Boolean).length,
+      allReproduced: legs.length > 0 && evaluated.every(Boolean),
+      enginesRan,
+      ...(warnings.length ? { warnings } : {}),
+    };
     if (!verdict[id].allReproduced) rc = 1;
   }
+  verdict.coverageNote = coverageNote.length ? coverageNote.join("; ") : "both engines ran";
   report.verdict = verdict;
   fs.writeFileSync(path.join(OUT, "forensics-repro.json"), JSON.stringify(report, null, 1));
   console.log(JSON.stringify(verdict, null, 1));
