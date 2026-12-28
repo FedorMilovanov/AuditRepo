@@ -70,7 +70,7 @@
   },
   "searchScriptureProbe": {
     "path": "harness/search-scripture-current-main.mjs",
-    "sha256": "787609d586890773c416afb57a2a0ae027bff6cc6671a7372e66945eeef3cf90",
+    "sha256": "03bf5004d3ea05ceb96820cd33a0d7749cc7d78f84d73c1511abed1cca5497c4",
     "jsonReceipt": "evidence/search-scripture-chromium143.json",
     "jsonReceiptSha256": "d00532b625624b94ced7e129eee1ee36cc7056a71c6e2c9e8f19580dadbe8134",
     "engine": "Chromium 143.0.7499.0",
