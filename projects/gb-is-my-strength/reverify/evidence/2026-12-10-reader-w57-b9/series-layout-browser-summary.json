@@ -1,0 +1,23 @@
+{
+  "product_sha": "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+  "command": "GB_LAYOUT_ENGINES=chromium GB_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium node scripts/series-layout-browser-contract.mjs",
+  "engine": "HeadlessChrome 143.0.7499.0",
+  "height_css_px": 880,
+  "widths_css_px": [320, 390, 480, 768, 1024, 1120, 1121, 1359, 1360, 1440],
+  "series_families": [
+    "pastor-series",
+    "hard-texts",
+    "dzhon-gill",
+    "apostasy-series",
+    "teen-double-life",
+    "russian-baptism",
+    "genesis-6"
+  ],
+  "landing_routes": ["/hard-texts/", "/baptisty-rossii/"],
+  "total": 98,
+  "passed": 98,
+  "failed": 0,
+  "cover_cases": 10,
+  "default_argon_cases": 28,
+  "claim_boundary": "Chromium-only source/dist contract on exact local b9 tree; no WebKit, Firefox, owner sign-off, or live-release claim."
+}
