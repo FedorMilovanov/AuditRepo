@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-28T18:52:24Z",
+  "title": "W13 terrain lock to Product asset hash bridge",
+  "anchors": {
+    "current_auditrepo_main": "fb8ca32ef308d628a992e310852f102db470c8fa",
+    "product_source_anchor_in_release_docs": "cf112e05c9540b740de8c0f9484746fd721fa773",
+    "auditrepo_pr_759_head": "32005e310b2079ff372100c889a41a1e9b750af2",
+    "product_main": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "product_pr_2536": "462af36f17395d738391245877bba01a5eea9e38"
+  },
+  "source": {
+    "current_auditrepo_main": "fb8ca32ef308d628a992e310852f102db470c8fa",
+    "terrain_pipeline_files_present_in_current_main": [],
+    "product_declared_source_anchor": "cf112e05c9540b740de8c0f9484746fd721fa773",
+    "current_audit_pr_759_head": "32005e310b2079ff372100c889a41a1e9b750af2",
+    "pipeline_files_compared": [
+      "terrain.lock.json",
+      "tile-hashes.json",
+      "dem.py",
+      "relief.py",
+      "cedar.py",
+      "pack.py",
+      "requirements.txt",
+      "integrity.py"
+    ],
+    "pipeline_files_byte_identical": true,
+    "terrain_lock_sha256": "ff2f35780806d6672a994058b2a443a9897a67e3b937b276d4cc2e555f6cae45",
+    "terrain_lock_entry_count": 20,
+    "terrain_lock_webp_count": 16,
+    "terrain_lock_png_intermediate_count": 4,
+    "tile_hash_manifest_sha256": "6f78884f37e4a93b85bd49fa52bb4dd6e9300b1c2ecfd751eb96376959e0f43b",
+    "tile_hash_entry_count": 142,
+    "tile_counts_by_zoom": {
+      "7": 72,
+      "9": 70
+    },
+    "tile_keys_exactly_match_dem_extents": true,
+    "locked_terrain_files_present_in_source_tree": {
+      "cf112e05c9540b740de8c0f9484746fd721fa773": 0,
+      "32005e310b2079ff372100c889a41a1e9b750af2": 0
+    },
+    "locked_terrain_files_absent_in_source_tree": {
+      "cf112e05c9540b740de8c0f9484746fd721fa773": [
+        "all-mask.png",
+        "all.png",
+        "all0.webp",
+        "all1.webp",
+        "all2.webp",
+        "all3.webp",
+        "all4.webp",
+        "all5.webp",
+        "all6.webp",
+        "all7.webp",
+        "local-mask.png",
+        "local.png",
+        "local0.webp",
+        "local1.webp",
+        "local2.webp",
+        "local3.webp",
+        "local4.webp",
+        "local5.webp",
+        "local6.webp",
+        "local7.webp"
+      ],
+      "32005e310b2079ff372100c889a41a1e9b750af2": [
+        "all-mask.png",
+        "all.png",
+        "all0.webp",
+        "all1.webp",
+        "all2.webp",
+        "all3.webp",
+        "all4.webp",
+        "all5.webp",
+        "all6.webp",
+        "all7.webp",
+        "local-mask.png",
+        "local.png",
+        "local0.webp",
+        "local1.webp",
+        "local2.webp",
+        "local3.webp",
+        "local4.webp",
+        "local5.webp",
+        "local6.webp",
+        "local7.webp"
+      ]
+    },
+    "terrain_lock": {
+      "all.png": "65f33239c4515522baa7b23279ccc2640ae622008858c74209f43d97107603b3",
+      "all-mask.png": "beb485888c21da30d1618183f3e1787142b2820b4a020421cd97533de2facb90",
+      "all0.webp": "d77fa0b48b9ce69da8a09a378357c79c9409b02409edbf96de2a22696b1a4d3d",
+      "all1.webp": "c8d42034135d0d0ea816c717e65d3ffb2ea33c4a89333a98dac234419ca5e34e",
+      "all2.webp": "487ce25dfa744ec4230989859cc2cb02e0851ecf02be2b5afa9d5afebc5d86bb",
+      "all3.webp": "527fadf95a24382f6ffcc47601baf7bd5cd86d414f5c82bbaffa85f95ab8322f",
+      "all4.webp": "11e44265b7b07b0f9241a762c9e1647b6aadc80bde675fedca38fd50f50cfa5a",
+      "all5.webp": "bd9ea107f673084a2856f172238848fde7603de0470d12e40ab84f201aef4aa7",
+      "all6.webp": "cc4b87cba9fe1af673de820bb81fd465b441ba1e585e3e4e196540ba658ff0b8",
+      "all7.webp": "ba4923a238a08af860174e6f0cd361ff2c029ec700a56b2bd6f6185ad4277ddb",
+      "local.png": "57530c2826d0f00e81ae022dffedd93da322b59360b0260e47109f57337ba3dd",
+      "local-mask.png": "85a954d525c14881fd582a7e3724f9006170aa633349ed9d972d37dbc8e36fab",
+      "local0.webp": "89b36072c92ae492c67ffce65eedabf710b7c6c6ad700e82305aa86d3ee84b14",
+      "local1.webp": "e5c6ec66ef0415be7c46017e7783bc8935a18501563bb17421573f7b909eda97",
+      "local2.webp": "83814b919c8327c6bddf8a3e567dba02a0505229a0051e77b1b20170acc7b272",
+      "local3.webp": "98b50975c642c09557d190e1cfe3b1cad252009e9771e3f3832cfc076a392e63",
+      "local4.webp": "c4bb65c6e469f1d079272e5ada740773d4308f7e01921c58e8041d0ac4c0b7a8",
+      "local5.webp": "e212ada2944dc034bb0e2c9cdc9cd9077624a005db61e344a3c7e27daaa9f3fd",
+      "local6.webp": "a73a5a7a6fed4a5e575e1610d1a4ad6242be74ac8ac942448e42f240884a01f4",
+      "local7.webp": "64f07d153bce68fcd43676c9dfc9b5e7180fd1c63b143390d38e9799d4b702ac"
+    }
+  },
+  "product_trees": [
+    {
+      "label": "Product main",
+      "commit": {
+        "expected_commit": "475e575d387399f5a846abfe44b98f1610378f2d",
+        "checkout_head": null,
+        "method": "codeload/extracted tree; caller supplies exact pinned tree"
+      },
+      "integrity_json_sha256": "11e6ef3d11f73b762a741f97660c64a5d514530776bbdcbe41c505204b0eebd1",
+      "github_blob_verification": {
+        "exact_commit": "475e575d387399f5a846abfe44b98f1610378f2d",
+        "endpoint": "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/public/karty/avraam/atlas-w13/?ref=475e575d387399f5a846abfe44b98f1610378f2d",
+        "api_response_sha256": "887d6a0c3c89d425a8558cc7ab6ac942507739e0cd1a715a66ca1d10a1722f05",
+        "entry_count": 34,
+        "local_files_matching_github_blob_sha1": 34,
+        "all_local_files_match": true,
+        "git_blob_sha1_by_path": {
+          "public/karty/avraam/atlas-w13/006b-99b4a8a590846a92.webp": "f78a389734ddaa21b57571ddee210d80e27ce026",
+          "public/karty/avraam/atlas-w13/007a-163879ce220fe3e7.webp": "ce151cb6cb48386ccd32d97a116b100e00bc0602",
+          "public/karty/avraam/atlas-w13/007b-999c818fde384141.webp": "01c29a8f36262e57bced8123687588a03d05c0ea",
+          "public/karty/avraam/atlas-w13/008a-291af01959caf029.webp": "d25097d506465bf53e205d8426410a5e43a87e80",
+          "public/karty/avraam/atlas-w13/009b-55e60df47ee35fd7.webp": "dc75723e2e76b0fb71731c3a788867243944433b",
+          "public/karty/avraam/atlas-w13/226600-67db2921b59049c4.webp": "98e3f34bdc5153214572919ce8c600e22aa95a78",
+          "public/karty/avraam/atlas-w13/322586-7eec100420ca50fa.webp": "3a57b62167bca670a9c0cf3311bac6c2ecb2a8b3",
+          "public/karty/avraam/atlas-w13/322903-65f73f837f9ee50e.webp": "a027daf0ef931cb54f975af006cc3b3272c20412",
+          "public/karty/avraam/atlas-w13/343136-b5cd6f3295628389.webp": "283c4cd4cb0bcfd68d0f09a8496d0bd0a9e072c8",
+          "public/karty/avraam/atlas-w13/545191-b2f74233babe3784.webp": "96d56f07356dffd15ca0a6694059d6a2a17c8c72",
+          "public/karty/avraam/atlas-w13/548344-a7c19c6004eafea0.webp": "4c229ea041ba88d41a3ec0e0afc87fc892789825",
+          "public/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js": "09b63f4371d4ea382d364c3bbc928979f6734209",
+          "public/karty/avraam/atlas-w13/733992-f25f8144785f9630.webp": "f5a7367dd7786c84949b81e4c7b21ecff0a9cfe1",
+          "public/karty/avraam/atlas-w13/all0-d77fa0b48b9ce69d.webp": "b46c972c03185f990814ffaee83bd5fbb4648ee1",
+          "public/karty/avraam/atlas-w13/all1-c8d42034135d0d0e.webp": "e91eb55d796bc0993028592049c06d4fb1dfe9a4",
+          "public/karty/avraam/atlas-w13/all2-487ce25dfa744ec4.webp": "5618529a3850c9ced4ffdea1fb773b81c824bc24",
+          "public/karty/avraam/atlas-w13/all3-527fadf95a24382f.webp": "e395add52f51a385a809004615b37c514e8dbd3e",
+          "public/karty/avraam/atlas-w13/all4-11e44265b7b07b0f.webp": "03ee96767ab45c3dc3710a2de93a1955dcc75b2d",
+          "public/karty/avraam/atlas-w13/all5-bd9ea107f673084a.webp": "e0bce04cddde868a4bba232a124fc6111b0dcc1d",
+          "public/karty/avraam/atlas-w13/all6-cc4b87cba9fe1af6.webp": "fa8613437b68669272b72289193779c7cc994afd",
+          "public/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp": "c676ba77e2e5d21d0cb1d8e3db882f391790ccea",
+          "public/karty/avraam/atlas-w13/atlas-fea1400ffb661820.css": "c79ed3ed75f30b3aed5f92de91f0d3e01e3404e1",
+          "public/karty/avraam/atlas-w13/base-b072eb98a7106298.svg": "fba3698e2d83a0c34bf2ccd8b90fd7e521d63005",
+          "public/karty/avraam/atlas-w13/integrity.json": "ce70eb3e7e9b1fd859819b57340490b90f4dadf0",
+          "public/karty/avraam/atlas-w13/local0-89b36072c92ae492.webp": "46035b377f9f6c0df819fb74a47f787bbf5ef6f9",
+          "public/karty/avraam/atlas-w13/local1-e5c6ec66ef0415be.webp": "d0ea8df97ae5a70ecdf1c25261e04a66c4f25849",
+          "public/karty/avraam/atlas-w13/local2-83814b919c8327c6.webp": "9c58d02eda47f2d23be4273d5de31735d3f46901",
+          "public/karty/avraam/atlas-w13/local3-98b50975c642c095.webp": "26f5257c1ad6ed8cb48f07f768a76bd048021ac7",
+          "public/karty/avraam/atlas-w13/local4-c4bb65c6e469f1d0.webp": "6a7b9e9b2eb57a7dde3cd834512f1a6b78db192f",
+          "public/karty/avraam/atlas-w13/local5-e212ada2944dc034.webp": "5acf020732e4421ba160b9cb8a86b4784215adf5",
+          "public/karty/avraam/atlas-w13/local6-a73a5a7a6fed4a5e.webp": "2642c46724be046766d38bea20e792b80dafc8c7",
+          "public/karty/avraam/atlas-w13/local7-64f07d153bce68fc.webp": "1b6e0b4dbb4c54ab7457664ee7657f35eb155f27",
+          "public/karty/avraam/atlas-w13/mari-a6ee249751d298e4.webp": "5b25aac969ea67d3509609aecaf32931b61ad8f3",
+          "public/karty/avraam/atlas-w13/route-1d0708dfd4909c48.json": "94ff91e9b73f72c5ff4532588baaa11eafbe4389"
+        }
+      },
+      "integrity_asset_count": 33,
+      "integrity_assets_verified": 33,
+      "integrity_all_bytes_match": true,
+      "terrain_lock_matches": 16,
+      "terrain_lock_expected": 16,
+      "terrain_product_bytes": 7875242,
+      "terrain_assets": [
+        {
+          "source_lock_name": "all0.webp",
+          "product_asset_name": "all0-d77fa0b48b9ce69d.webp",
+          "sha256": "d77fa0b48b9ce69da8a09a378357c79c9409b02409edbf96de2a22696b1a4d3d"
+        },
+        {
+          "source_lock_name": "all1.webp",
+          "product_asset_name": "all1-c8d42034135d0d0e.webp",
+          "sha256": "c8d42034135d0d0ea816c717e65d3ffb2ea33c4a89333a98dac234419ca5e34e"
+        },
+        {
+          "source_lock_name": "all2.webp",
+          "product_asset_name": "all2-487ce25dfa744ec4.webp",
+          "sha256": "487ce25dfa744ec4230989859cc2cb02e0851ecf02be2b5afa9d5afebc5d86bb"
+        },
+        {
+          "source_lock_name": "all3.webp",
+          "product_asset_name": "all3-527fadf95a24382f.webp",
+          "sha256": "527fadf95a24382f6ffcc47601baf7bd5cd86d414f5c82bbaffa85f95ab8322f"
+        },
+        {
+          "source_lock_name": "all4.webp",
+          "product_asset_name": "all4-11e44265b7b07b0f.webp",
+          "sha256": "11e44265b7b07b0f9241a762c9e1647b6aadc80bde675fedca38fd50f50cfa5a"
+        },
+        {
+          "source_lock_name": "all5.webp",
+          "product_asset_name": "all5-bd9ea107f673084a.webp",
+          "sha256": "bd9ea107f673084a2856f172238848fde7603de0470d12e40ab84f201aef4aa7"
+        },
+        {
+          "source_lock_name": "all6.webp",
+          "product_asset_name": "all6-cc4b87cba9fe1af6.webp",
+          "sha256": "cc4b87cba9fe1af673de820bb81fd465b441ba1e585e3e4e196540ba658ff0b8"
+        },
+        {
+          "source_lock_name": "all7.webp",
+          "product_asset_name": "all7-ba4923a238a08af8.webp",
+          "sha256": "ba4923a238a08af860174e6f0cd361ff2c029ec700a56b2bd6f6185ad4277ddb"
+        },
+        {
+          "source_lock_name": "local0.webp",
+          "product_asset_name": "local0-89b36072c92ae492.webp",
+          "sha256": "89b36072c92ae492c67ffce65eedabf710b7c6c6ad700e82305aa86d3ee84b14"
+        },
+        {
+          "source_lock_name": "local1.webp",
+          "product_asset_name": "local1-e5c6ec66ef0415be.webp",
+          "sha256": "e5c6ec66ef0415be7c46017e7783bc8935a18501563bb17421573f7b909eda97"
+        },
+        {
+          "source_lock_name": "local2.webp",
+          "product_asset_name": "local2-83814b919c8327c6.webp",
+          "sha256": "83814b919c8327c6bddf8a3e567dba02a0505229a0051e77b1b20170acc7b272"
+        },
+        {
+          "source_lock_name": "local3.webp",
+          "product_asset_name": "local3-98b50975c642c095.webp",
+          "sha256": "98b50975c642c09557d190e1cfe3b1cad252009e9771e3f3832cfc076a392e63"
+        },
+        {
+          "source_lock_name": "local4.webp",
+          "product_asset_name": "local4-c4bb65c6e469f1d0.webp",
+          "sha256": "c4bb65c6e469f1d079272e5ada740773d4308f7e01921c58e8041d0ac4c0b7a8"
+        },
+        {
+          "source_lock_name": "local5.webp",
+          "product_asset_name": "local5-e212ada2944dc034.webp",
+          "sha256": "e212ada2944dc034bb0e2c9cdc9cd9077624a005db61e344a3c7e27daaa9f3fd"
+        },
+        {
+          "source_lock_name": "local6.webp",
+          "product_asset_name": "local6-a73a5a7a6fed4a5e.webp",
+          "sha256": "a73a5a7a6fed4a5e575e1610d1a4ad6242be74ac8ac942448e42f240884a01f4"
+        },
+        {
+          "source_lock_name": "local7.webp",
+          "product_asset_name": "local7-64f07d153bce68fc.webp",
+          "sha256": "64f07d153bce68fcd43676c9dfc9b5e7180fd1c63b143390d38e9799d4b702ac"
+        }
+      ],
+      "all_integrity_asset_bytes": 26308011,
+      "integrity_sha256_by_path": {
+        "006b-99b4a8a590846a92.webp": "99b4a8a590846a92a8f6aacdfd3576309472fecf62b590457887922069637f8e",
+        "007a-163879ce220fe3e7.webp": "163879ce220fe3e70adbc4645c7fe5f14634acb837400c51cb55f65950ee45c8",
+        "007b-999c818fde384141.webp": "999c818fde384141c0b643765cdae53b6b86ad3f5d98675165b3b399d2905ca3",
+        "008a-291af01959caf029.webp": "291af01959caf029b2c5246edac33997cedcb2f34bdccad95dc3e6b010a83e7b",
+        "009b-55e60df47ee35fd7.webp": "55e60df47ee35fd74d00456c5155b8d0ad06bb05f82388e2a652fe462ec41465",
+        "226600-67db2921b59049c4.webp": "67db2921b59049c4c8bb6a8db4d92a4a5d8f5371eb38bf7bb6975aec2398ea58",
+        "322586-7eec100420ca50fa.webp": "7eec100420ca50fa8d5ed4dcbcf33d42f7d3fc859da2cb37a8bd0356e6a01c47",
+        "322903-65f73f837f9ee50e.webp": "65f73f837f9ee50e8f1e21ae8d823e0631daade13fb5120cee46865a33277a2b",
+        "343136-b5cd6f3295628389.webp": "b5cd6f32956283890018fe3412f65039998c05922ea5a267838e337bc13d5fbb",
+        "545191-b2f74233babe3784.webp": "b2f74233babe3784b8e3192f3c1bdc762fcdb0d487dd85c151044fe2405a083c",
+        "548344-a7c19c6004eafea0.webp": "a7c19c6004eafea0d655cac13d499fa525d835b00461cf5cb429cd8b2e357459",
+        "66c6ad36a9d15d33-map-engine.js": "66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024",
+        "733992-f25f8144785f9630.webp": "f25f8144785f9630a24b4910822e2014133e8d7407124bd4defe59af37b5fa3a",
+        "all0-d77fa0b48b9ce69d.webp": "d77fa0b48b9ce69da8a09a378357c79c9409b02409edbf96de2a22696b1a4d3d",
+        "all1-c8d42034135d0d0e.webp": "c8d42034135d0d0ea816c717e65d3ffb2ea33c4a89333a98dac234419ca5e34e",
+        "all2-487ce25dfa744ec4.webp": "487ce25dfa744ec4230989859cc2cb02e0851ecf02be2b5afa9d5afebc5d86bb",
+        "all3-527fadf95a24382f.webp": "527fadf95a24382f6ffcc47601baf7bd5cd86d414f5c82bbaffa85f95ab8322f",
+        "all4-11e44265b7b07b0f.webp": "11e44265b7b07b0f9241a762c9e1647b6aadc80bde675fedca38fd50f50cfa5a",
+        "all5-bd9ea107f673084a.webp": "bd9ea107f673084a2856f172238848fde7603de0470d12e40ab84f201aef4aa7",
+        "all6-cc4b87cba9fe1af6.webp": "cc4b87cba9fe1af673de820bb81fd465b441ba1e585e3e4e196540ba658ff0b8",
+        "all7-ba4923a238a08af8.webp": "ba4923a238a08af860174e6f0cd361ff2c029ec700a56b2bd6f6185ad4277ddb",
+        "atlas-fea1400ffb661820.css": "fea1400ffb66182070a89bf19996a7c05f7418bc08ac5ca0dad5efa6f096e8d1",
+        "base-b072eb98a7106298.svg": "b072eb98a71062987a87408f8f9c89df438ef1772552d813ff4523050e974517",
+        "local0-89b36072c92ae492.webp": "89b36072c92ae492c67ffce65eedabf710b7c6c6ad700e82305aa86d3ee84b14",
+        "local1-e5c6ec66ef0415be.webp": "e5c6ec66ef0415be7c46017e7783bc8935a18501563bb17421573f7b909eda97",
+        "local2-83814b919c8327c6.webp": "83814b919c8327c6bddf8a3e567dba02a0505229a0051e77b1b20170acc7b272",
+        "local3-98b50975c642c095.webp": "98b50975c642c09557d190e1cfe3b1cad252009e9771e3f3832cfc076a392e63",
+        "local4-c4bb65c6e469f1d0.webp": "c4bb65c6e469f1d079272e5ada740773d4308f7e01921c58e8041d0ac4c0b7a8",
+        "local5-e212ada2944dc034.webp": "e212ada2944dc034bb0e2c9cdc9cd9077624a005db61e344a3c7e27daaa9f3fd",
+        "local6-a73a5a7a6fed4a5e.webp": "a73a5a7a6fed4a5e575e1610d1a4ad6242be74ac8ac942448e42f240884a01f4",
+        "local7-64f07d153bce68fc.webp": "64f07d153bce68fcd43676c9dfc9b5e7180fd1c63b143390d38e9799d4b702ac",
+        "mari-a6ee249751d298e4.webp": "a6ee249751d298e43398fc03ca002202fa1c0135eff6096c0394608366cc38ec",
+        "route-1d0708dfd4909c48.json": "1d0708dfd4909c484d614896eaa6af0e335319ebafcc3edf3362190b6903c18e"
+      }
+    },
+    {
+      "label": "Product PR #2536",
+      "commit": {
+        "expected_commit": "462af36f17395d738391245877bba01a5eea9e38",
+        "checkout_head": null,
+        "method": "codeload/extracted tree; caller supplies exact pinned tree"
+      },
+      "integrity_json_sha256": "d2a9d6ad4dd769eae50d0c745ac0f6ee7c6978e92ba8857ace5c4847ea2f7ecd",
+      "github_blob_verification": {
+        "exact_commit": "462af36f17395d738391245877bba01a5eea9e38",
+        "endpoint": "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/public/karty/avraam/atlas-w13/?ref=462af36f17395d738391245877bba01a5eea9e38",
+        "api_response_sha256": "4f422d537f8d054a3ce94df694f5de25269c36acc0cb96f2c83ea769ade2f9e8",
+        "entry_count": 34,
+        "local_files_matching_github_blob_sha1": 34,
+        "all_local_files_match": true,
+        "git_blob_sha1_by_path": {
+          "public/karty/avraam/atlas-w13/006b-99b4a8a590846a92.webp": "f78a389734ddaa21b57571ddee210d80e27ce026",
+          "public/karty/avraam/atlas-w13/007a-163879ce220fe3e7.webp": "ce151cb6cb48386ccd32d97a116b100e00bc0602",
+          "public/karty/avraam/atlas-w13/007b-999c818fde384141.webp": "01c29a8f36262e57bced8123687588a03d05c0ea",
+          "public/karty/avraam/atlas-w13/008a-291af01959caf029.webp": "d25097d506465bf53e205d8426410a5e43a87e80",
+          "public/karty/avraam/atlas-w13/009b-55e60df47ee35fd7.webp": "dc75723e2e76b0fb71731c3a788867243944433b",
+          "public/karty/avraam/atlas-w13/226600-67db2921b59049c4.webp": "98e3f34bdc5153214572919ce8c600e22aa95a78",
+          "public/karty/avraam/atlas-w13/322586-7eec100420ca50fa.webp": "3a57b62167bca670a9c0cf3311bac6c2ecb2a8b3",
+          "public/karty/avraam/atlas-w13/322903-65f73f837f9ee50e.webp": "a027daf0ef931cb54f975af006cc3b3272c20412",
+          "public/karty/avraam/atlas-w13/343136-b5cd6f3295628389.webp": "283c4cd4cb0bcfd68d0f09a8496d0bd0a9e072c8",
+          "public/karty/avraam/atlas-w13/545191-b2f74233babe3784.webp": "96d56f07356dffd15ca0a6694059d6a2a17c8c72",
+          "public/karty/avraam/atlas-w13/548344-a7c19c6004eafea0.webp": "4c229ea041ba88d41a3ec0e0afc87fc892789825",
+          "public/karty/avraam/atlas-w13/6f8cd126bad3ca8f-map-engine.js": "60e181e5568254fbaa6f4e66dae2b540b870a745",
+          "public/karty/avraam/atlas-w13/733992-f25f8144785f9630.webp": "f5a7367dd7786c84949b81e4c7b21ecff0a9cfe1",
+          "public/karty/avraam/atlas-w13/all0-d77fa0b48b9ce69d.webp": "b46c972c03185f990814ffaee83bd5fbb4648ee1",
+          "public/karty/avraam/atlas-w13/all1-c8d42034135d0d0e.webp": "e91eb55d796bc0993028592049c06d4fb1dfe9a4",
+          "public/karty/avraam/atlas-w13/all2-487ce25dfa744ec4.webp": "5618529a3850c9ced4ffdea1fb773b81c824bc24",
+          "public/karty/avraam/atlas-w13/all3-527fadf95a24382f.webp": "e395add52f51a385a809004615b37c514e8dbd3e",
+          "public/karty/avraam/atlas-w13/all4-11e44265b7b07b0f.webp": "03ee96767ab45c3dc3710a2de93a1955dcc75b2d",
+          "public/karty/avraam/atlas-w13/all5-bd9ea107f673084a.webp": "e0bce04cddde868a4bba232a124fc6111b0dcc1d",
+          "public/karty/avraam/atlas-w13/all6-cc4b87cba9fe1af6.webp": "fa8613437b68669272b72289193779c7cc994afd",
+          "public/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp": "c676ba77e2e5d21d0cb1d8e3db882f391790ccea",
+          "public/karty/avraam/atlas-w13/atlas-5dd7b0bf4ee2df71.css": "d2082dbccc7f452764faec5022366080f40051e7",
+          "public/karty/avraam/atlas-w13/base-b072eb98a7106298.svg": "fba3698e2d83a0c34bf2ccd8b90fd7e521d63005",
+          "public/karty/avraam/atlas-w13/integrity.json": "5683ac2ac05e149b27a612aafd077f975444a539",
+          "public/karty/avraam/atlas-w13/local0-89b36072c92ae492.webp": "46035b377f9f6c0df819fb74a47f787bbf5ef6f9",
+          "public/karty/avraam/atlas-w13/local1-e5c6ec66ef0415be.webp": "d0ea8df97ae5a70ecdf1c25261e04a66c4f25849",
+          "public/karty/avraam/atlas-w13/local2-83814b919c8327c6.webp": "9c58d02eda47f2d23be4273d5de31735d3f46901",
+          "public/karty/avraam/atlas-w13/local3-98b50975c642c095.webp": "26f5257c1ad6ed8cb48f07f768a76bd048021ac7",
+          "public/karty/avraam/atlas-w13/local4-c4bb65c6e469f1d0.webp": "6a7b9e9b2eb57a7dde3cd834512f1a6b78db192f",
+          "public/karty/avraam/atlas-w13/local5-e212ada2944dc034.webp": "5acf020732e4421ba160b9cb8a86b4784215adf5",
+          "public/karty/avraam/atlas-w13/local6-a73a5a7a6fed4a5e.webp": "2642c46724be046766d38bea20e792b80dafc8c7",
+          "public/karty/avraam/atlas-w13/local7-64f07d153bce68fc.webp": "1b6e0b4dbb4c54ab7457664ee7657f35eb155f27",
+          "public/karty/avraam/atlas-w13/mari-a6ee249751d298e4.webp": "5b25aac969ea67d3509609aecaf32931b61ad8f3",
+          "public/karty/avraam/atlas-w13/route-1d0708dfd4909c48.json": "94ff91e9b73f72c5ff4532588baaa11eafbe4389"
+        }
+      },
+      "integrity_asset_count": 33,
+      "integrity_assets_verified": 33,
+      "integrity_all_bytes_match": true,
+      "terrain_lock_matches": 16,
+      "terrain_lock_expected": 16,
+      "terrain_product_bytes": 7875242,
+      "terrain_assets": [
+        {
+          "source_lock_name": "all0.webp",
+          "product_asset_name": "all0-d77fa0b48b9ce69d.webp",
+          "sha256": "d77fa0b48b9ce69da8a09a378357c79c9409b02409edbf96de2a22696b1a4d3d"
+        },
+        {
+          "source_lock_name": "all1.webp",
+          "product_asset_name": "all1-c8d42034135d0d0e.webp",
+          "sha256": "c8d42034135d0d0ea816c717e65d3ffb2ea33c4a89333a98dac234419ca5e34e"
+        },
+        {
+          "source_lock_name": "all2.webp",
+          "product_asset_name": "all2-487ce25dfa744ec4.webp",
+          "sha256": "487ce25dfa744ec4230989859cc2cb02e0851ecf02be2b5afa9d5afebc5d86bb"
+        },
+        {
+          "source_lock_name": "all3.webp",
+          "product_asset_name": "all3-527fadf95a24382f.webp",
+          "sha256": "527fadf95a24382f6ffcc47601baf7bd5cd86d414f5c82bbaffa85f95ab8322f"
+        },
+        {
+          "source_lock_name": "all4.webp",
+          "product_asset_name": "all4-11e44265b7b07b0f.webp",
+          "sha256": "11e44265b7b07b0f9241a762c9e1647b6aadc80bde675fedca38fd50f50cfa5a"
+        },
+        {
+          "source_lock_name": "all5.webp",
+          "product_asset_name": "all5-bd9ea107f673084a.webp",
+          "sha256": "bd9ea107f673084a2856f172238848fde7603de0470d12e40ab84f201aef4aa7"
+        },
+        {
+          "source_lock_name": "all6.webp",
+          "product_asset_name": "all6-cc4b87cba9fe1af6.webp",
+          "sha256": "cc4b87cba9fe1af673de820bb81fd465b441ba1e585e3e4e196540ba658ff0b8"
+        },
+        {
+          "source_lock_name": "all7.webp",
+          "product_asset_name": "all7-ba4923a238a08af8.webp",
+          "sha256": "ba4923a238a08af860174e6f0cd361ff2c029ec700a56b2bd6f6185ad4277ddb"
+        },
+        {
+          "source_lock_name": "local0.webp",
+          "product_asset_name": "local0-89b36072c92ae492.webp",
+          "sha256": "89b36072c92ae492c67ffce65eedabf710b7c6c6ad700e82305aa86d3ee84b14"
+        },
+        {
+          "source_lock_name": "local1.webp",
+          "product_asset_name": "local1-e5c6ec66ef0415be.webp",
+          "sha256": "e5c6ec66ef0415be7c46017e7783bc8935a18501563bb17421573f7b909eda97"
+        },
+        {
+          "source_lock_name": "local2.webp",
+          "product_asset_name": "local2-83814b919c8327c6.webp",
+          "sha256": "83814b919c8327c6bddf8a3e567dba02a0505229a0051e77b1b20170acc7b272"
+        },
+        {
+          "source_lock_name": "local3.webp",
+          "product_asset_name": "local3-98b50975c642c095.webp",
+          "sha256": "98b50975c642c09557d190e1cfe3b1cad252009e9771e3f3832cfc076a392e63"
+        },
+        {
+          "source_lock_name": "local4.webp",
+          "product_asset_name": "local4-c4bb65c6e469f1d0.webp",
+          "sha256": "c4bb65c6e469f1d079272e5ada740773d4308f7e01921c58e8041d0ac4c0b7a8"
+        },
+        {
+          "source_lock_name": "local5.webp",
+          "product_asset_name": "local5-e212ada2944dc034.webp",
+          "sha256": "e212ada2944dc034bb0e2c9cdc9cd9077624a005db61e344a3c7e27daaa9f3fd"
+        },
+        {
+          "source_lock_name": "local6.webp",
+          "product_asset_name": "local6-a73a5a7a6fed4a5e.webp",
+          "sha256": "a73a5a7a6fed4a5e575e1610d1a4ad6242be74ac8ac942448e42f240884a01f4"
+        },
+        {
+          "source_lock_name": "local7.webp",
+          "product_asset_name": "local7-64f07d153bce68fc.webp",
+          "sha256": "64f07d153bce68fcd43676c9dfc9b5e7180fd1c63b143390d38e9799d4b702ac"
+        }
+      ],
+      "all_integrity_asset_bytes": 26331520,
+      "integrity_sha256_by_path": {
+        "006b-99b4a8a590846a92.webp": "99b4a8a590846a92a8f6aacdfd3576309472fecf62b590457887922069637f8e",
+        "007a-163879ce220fe3e7.webp": "163879ce220fe3e70adbc4645c7fe5f14634acb837400c51cb55f65950ee45c8",
+        "007b-999c818fde384141.webp": "999c818fde384141c0b643765cdae53b6b86ad3f5d98675165b3b399d2905ca3",
+        "008a-291af01959caf029.webp": "291af01959caf029b2c5246edac33997cedcb2f34bdccad95dc3e6b010a83e7b",
+        "009b-55e60df47ee35fd7.webp": "55e60df47ee35fd74d00456c5155b8d0ad06bb05f82388e2a652fe462ec41465",
+        "226600-67db2921b59049c4.webp": "67db2921b59049c4c8bb6a8db4d92a4a5d8f5371eb38bf7bb6975aec2398ea58",
+        "322586-7eec100420ca50fa.webp": "7eec100420ca50fa8d5ed4dcbcf33d42f7d3fc859da2cb37a8bd0356e6a01c47",
+        "322903-65f73f837f9ee50e.webp": "65f73f837f9ee50e8f1e21ae8d823e0631daade13fb5120cee46865a33277a2b",
+        "343136-b5cd6f3295628389.webp": "b5cd6f32956283890018fe3412f65039998c05922ea5a267838e337bc13d5fbb",
+        "545191-b2f74233babe3784.webp": "b2f74233babe3784b8e3192f3c1bdc762fcdb0d487dd85c151044fe2405a083c",
+        "548344-a7c19c6004eafea0.webp": "a7c19c6004eafea0d655cac13d499fa525d835b00461cf5cb429cd8b2e357459",
+        "733992-f25f8144785f9630.webp": "f25f8144785f9630a24b4910822e2014133e8d7407124bd4defe59af37b5fa3a",
+        "all0-d77fa0b48b9ce69d.webp": "d77fa0b48b9ce69da8a09a378357c79c9409b02409edbf96de2a22696b1a4d3d",
+        "all1-c8d42034135d0d0e.webp": "c8d42034135d0d0ea816c717e65d3ffb2ea33c4a89333a98dac234419ca5e34e",
+        "all2-487ce25dfa744ec4.webp": "487ce25dfa744ec4230989859cc2cb02e0851ecf02be2b5afa9d5afebc5d86bb",
+        "all3-527fadf95a24382f.webp": "527fadf95a24382f6ffcc47601baf7bd5cd86d414f5c82bbaffa85f95ab8322f",
+        "all4-11e44265b7b07b0f.webp": "11e44265b7b07b0f9241a762c9e1647b6aadc80bde675fedca38fd50f50cfa5a",
+        "all5-bd9ea107f673084a.webp": "bd9ea107f673084a2856f172238848fde7603de0470d12e40ab84f201aef4aa7",
+        "all6-cc4b87cba9fe1af6.webp": "cc4b87cba9fe1af673de820bb81fd465b441ba1e585e3e4e196540ba658ff0b8",
+        "all7-ba4923a238a08af8.webp": "ba4923a238a08af860174e6f0cd361ff2c029ec700a56b2bd6f6185ad4277ddb",
+        "base-b072eb98a7106298.svg": "b072eb98a71062987a87408f8f9c89df438ef1772552d813ff4523050e974517",
+        "local0-89b36072c92ae492.webp": "89b36072c92ae492c67ffce65eedabf710b7c6c6ad700e82305aa86d3ee84b14",
+        "local1-e5c6ec66ef0415be.webp": "e5c6ec66ef0415be7c46017e7783bc8935a18501563bb17421573f7b909eda97",
+        "local2-83814b919c8327c6.webp": "83814b919c8327c6bddf8a3e567dba02a0505229a0051e77b1b20170acc7b272",
+        "local3-98b50975c642c095.webp": "98b50975c642c09557d190e1cfe3b1cad252009e9771e3f3832cfc076a392e63",
+        "local4-c4bb65c6e469f1d0.webp": "c4bb65c6e469f1d079272e5ada740773d4308f7e01921c58e8041d0ac4c0b7a8",
+        "local5-e212ada2944dc034.webp": "e212ada2944dc034bb0e2c9cdc9cd9077624a005db61e344a3c7e27daaa9f3fd",
+        "local6-a73a5a7a6fed4a5e.webp": "a73a5a7a6fed4a5e575e1610d1a4ad6242be74ac8ac942448e42f240884a01f4",
+        "local7-64f07d153bce68fc.webp": "64f07d153bce68fcd43676c9dfc9b5e7180fd1c63b143390d38e9799d4b702ac",
+        "mari-a6ee249751d298e4.webp": "a6ee249751d298e43398fc03ca002202fa1c0135eff6096c0394608366cc38ec",
+        "route-1d0708dfd4909c48.json": "1d0708dfd4909c484d614896eaa6af0e335319ebafcc3edf3362190b6903c18e",
+        "6f8cd126bad3ca8f-map-engine.js": "77759a1520519e0fd8036031079e14f389ea849106262400384a287134b11b1c",
+        "atlas-5dd7b0bf4ee2df71.css": "dd01e6e279bacdc9c6f00756b6e70ec273c6fd8aadf22b0d484a5c33d8071ee6"
+      }
+    }
+  ],
+  "product_cross_comparison": {
+    "terrain_assets_identical": 16,
+    "common_integrity_entries": 31,
+    "common_integrity_entries_with_same_digest": 31,
+    "main_only_integrity_paths": [
+      "66c6ad36a9d15d33-map-engine.js",
+      "atlas-fea1400ffb661820.css"
+    ],
+    "pr2536_only_integrity_paths": [
+      "6f8cd126bad3ca8f-map-engine.js",
+      "atlas-5dd7b0bf4ee2df71.css"
+    ]
+  },
+  "limits": [
+    "Digest equality verifies Product bytes against the W13 terrain.lock pins; it does not rerun dem.py, relief.py, or the W13 exporter.",
+    "The 142 source tile hashes are a consistent manifest, but the source tree does not contain the pinned terrain files; upstream tile bytes were not acquired or rehashed here.",
+    "No Product source/ref or deployed site was modified or certified by this check."
+  ]
+}

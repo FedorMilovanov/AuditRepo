@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-28T18:52:07Z",
+  "title": "W13 terrain archive locator search",
+  "refs": {
+    "auditrepo_main": "fb8ca32ef308d628a992e310852f102db470c8fa",
+    "auditrepo_pr759_head": "32005e310b2079ff372100c889a41a1e9b750af2",
+    "product_main": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "product_pr2536": "462af36f17395d738391245877bba01a5eea9e38"
+  },
+  "public_storage_search": {
+    "auditrepo_main_github_tree": {
+      "entries": 8002,
+      "truncated": false,
+      "atlas_avraam_paths": [],
+      "tracked_archive_files": [
+        "_OWNER_DOWNLOADS/gb-floating-cluster-LATEST-REPORTS-2026-06-27.zip",
+        "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+        "references/gill-mobile/gill-research-3-engines-package.zip",
+        "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-trace.zip",
+        "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-trace.zip",
+        "verification/arena-webkit-original-2026-12-13/results/webkit-interaction-trace.zip"
+      ],
+      "terrain_payload_paths": [],
+      "tracked_zip_payload_scan": {
+        "archives_downloaded_and_git_blob_verified": 6,
+        "total_archive_bytes": 6158566,
+        "total_zip_entries": 109,
+        "inspection_method": "Exact-ref GitHub Contents raw bytes; Git blob SHA-1 checked against the current-main Git tree; SHA-256 recorded; ZIP central-directory member names inspected (member payload bytes not searched).",
+        "archive_records": [
+          {
+            "path": "_OWNER_DOWNLOADS/gb-floating-cluster-LATEST-REPORTS-2026-06-27.zip",
+            "size_bytes": 28814,
+            "git_blob_sha1": "db929ea8b6dcfe44bf678a9f8841ab34482d7325",
+            "sha256": "2cd5eee250b8ae849e50dfc87ea34719ef6d507b099ea58f59261b11feae3f07",
+            "zip_entry_count": 6,
+            "nested_archive_count": 0,
+            "terrain_name_matches": [],
+            "coordinate_tile_filename_entries": [],
+            "raster_entry_count": 0,
+            "raster_entry_names": [],
+            "expected_github_tree_git_blob_sha1": "db929ea8b6dcfe44bf678a9f8841ab34482d7325",
+            "git_blob_sha1_matches_github_tree": true
+          },
+          {
+            "path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "size_bytes": 6041529,
+            "git_blob_sha1": "2f4dc36c9ba981130623407a50d4d0660b27bb64",
+            "sha256": "2027768f51b37f28d7725c4f938785667a7e726c12fe229b405e00ab46186b88",
+            "zip_entry_count": 71,
+            "nested_archive_count": 0,
+            "terrain_name_matches": [],
+            "coordinate_tile_filename_entries": [],
+            "raster_entry_count": 20,
+            "raster_entry_names": [
+              "projects/gb-is-my-strength/incoming/arena-quiz-library-search-navigation/2026-11-18/evidence/exact-link-1440-destination.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-library-search-navigation/2026-11-18/evidence/route-draft-390-back.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-library-search-navigation/2026-11-18/evidence/route-solo-390-selected.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-library-search-stack/2026-11-18/evidence/stacked-1440.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-note-lifecycle/2026-11-18/evidence/distinct-1440-distinct-after-reload.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-note-lifecycle/2026-11-18/evidence/updated-note-is-absent.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-resume-after-fragment/2026-11-18/evidence/pactum-1440-acted.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-resume-after-fragment/2026-11-18/evidence/pactum-1440-offered.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-resume-label/2026-11-18/evidence/home-resume-dark-color-probe.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-handoff/2026-11-18/evidence/before-search-390.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/ab-390-manual.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/ab-390-recovered.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/ba-1440-replayed.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/mixed-1440-recent.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-resume-route/2026-11-18/evidence/home-390-card.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-resume-route/2026-11-18/evidence/home-390-landing.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-resume-route/2026-11-18/evidence/other-preview-1440-palette.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-note-lifecycle/2026-11-18/evidence/replay-b/same-390-qe-key.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-handoff/2026-11-18/evidence/replay-b/before-search-390.png",
+              "projects/gb-is-my-strength/incoming/arena-quiz-search-handoff/2026-11-18/evidence/replay-b/solo-after-next-390.png"
+            ],
+            "expected_github_tree_git_blob_sha1": "2f4dc36c9ba981130623407a50d4d0660b27bb64",
+            "git_blob_sha1_matches_github_tree": true
+          },
+          {
+            "path": "references/gill-mobile/gill-research-3-engines-package.zip",
+            "size_bytes": 31646,
+            "git_blob_sha1": "cc5f349c126ebbdaf66e188ba1c0c82dd9b03852",
+            "sha256": "a37a643dbe0abbf36f7d34a89b872dd5c93c67fd8cb98b65d2a087588bf2792b",
+            "zip_entry_count": 17,
+            "nested_archive_count": 0,
+            "terrain_name_matches": [],
+            "coordinate_tile_filename_entries": [],
+            "raster_entry_count": 0,
+            "raster_entry_names": [],
+            "expected_github_tree_git_blob_sha1": "cc5f349c126ebbdaf66e188ba1c0c82dd9b03852",
+            "git_blob_sha1_matches_github_tree": true
+          },
+          {
+            "path": "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-trace.zip",
+            "size_bytes": 10336,
+            "git_blob_sha1": "4233e5cde86722ea99e4f39aa21d6d76be33d6e3",
+            "sha256": "faacd4742dc67399b204401947779752b03ae6cbafdb4b86357945d7ec98dc45",
+            "zip_entry_count": 4,
+            "nested_archive_count": 0,
+            "terrain_name_matches": [],
+            "coordinate_tile_filename_entries": [],
+            "raster_entry_count": 0,
+            "raster_entry_names": [],
+            "expected_github_tree_git_blob_sha1": "4233e5cde86722ea99e4f39aa21d6d76be33d6e3",
+            "git_blob_sha1_matches_github_tree": true
+          },
+          {
+            "path": "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-trace.zip",
+            "size_bytes": 10481,
+            "git_blob_sha1": "c86e0ba019241cd1ad6bc5710d3eb1d9b10db796",
+            "sha256": "357a439ac869c53aa69f7ff643eac3223fa05fef97338c82a77166d9a1569a2e",
+            "zip_entry_count": 4,
+            "nested_archive_count": 0,
+            "terrain_name_matches": [],
+            "coordinate_tile_filename_entries": [],
+            "raster_entry_count": 0,
+            "raster_entry_names": [],
+            "expected_github_tree_git_blob_sha1": "c86e0ba019241cd1ad6bc5710d3eb1d9b10db796",
+            "git_blob_sha1_matches_github_tree": true
+          },
+          {
+            "path": "verification/arena-webkit-original-2026-12-13/results/webkit-interaction-trace.zip",
+            "size_bytes": 35760,
+            "git_blob_sha1": "0869ebec52c7690570d0cbc2552b06bf7f19f35e",
+            "sha256": "8bb5393d0f03215d7364cc24ff17c5a1e61ae3a6cf85fcd0f42e5eb9ba8eccfd",
+            "zip_entry_count": 7,
+            "nested_archive_count": 0,
+            "terrain_name_matches": [],
+            "coordinate_tile_filename_entries": [],
+            "raster_entry_count": 0,
+            "raster_entry_names": [],
+            "expected_github_tree_git_blob_sha1": "0869ebec52c7690570d0cbc2552b06bf7f19f35e",
+            "git_blob_sha1_matches_github_tree": true
+          }
+        ],
+        "terrain_name_matches": [],
+        "coordinate_tile_filename_entries": [],
+        "nested_archives": [],
+        "raster_member_count": 20,
+        "raster_member_paths": [
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-library-search-navigation/2026-11-18/evidence/exact-link-1440-destination.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-library-search-navigation/2026-11-18/evidence/route-draft-390-back.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-library-search-navigation/2026-11-18/evidence/route-solo-390-selected.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-library-search-stack/2026-11-18/evidence/stacked-1440.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-note-lifecycle/2026-11-18/evidence/distinct-1440-distinct-after-reload.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-note-lifecycle/2026-11-18/evidence/updated-note-is-absent.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-resume-after-fragment/2026-11-18/evidence/pactum-1440-acted.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-resume-after-fragment/2026-11-18/evidence/pactum-1440-offered.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-resume-label/2026-11-18/evidence/home-resume-dark-color-probe.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-handoff/2026-11-18/evidence/before-search-390.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/ab-390-manual.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/ab-390-recovered.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/ba-1440-replayed.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/evidence/mixed-1440-recent.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-resume-route/2026-11-18/evidence/home-390-card.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-resume-route/2026-11-18/evidence/home-390-landing.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-resume-route/2026-11-18/evidence/other-preview-1440-palette.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-note-lifecycle/2026-11-18/evidence/replay-b/same-390-qe-key.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-handoff/2026-11-18/evidence/replay-b/before-search-390.png"
+          },
+          {
+            "archive_path": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip",
+            "member_path": "projects/gb-is-my-strength/incoming/arena-quiz-search-handoff/2026-11-18/evidence/replay-b/solo-after-next-390.png"
+          }
+        ],
+        "all_archive_git_blobs_match_current_main_tree": true
+      }
+    },
+    "auditrepo_pr759_github_tree": {
+      "entries": 5972,
+      "truncated": false,
+      "atlas_avraam_paths": 117,
+      "atlas_avraam_archive_paths": [],
+      "terrain_lock_input_payload_paths": [],
+      "terrain_related_pngs_are_release_screenshots": [
+        "projects/gb-is-my-strength/prototype/atlas-avraam/release/gb1024.png",
+        "projects/gb-is-my-strength/prototype/atlas-avraam/release/gb1440.png",
+        "projects/gb-is-my-strength/prototype/atlas-avraam/release/gb320.png",
+        "projects/gb-is-my-strength/prototype/atlas-avraam/release/gb390.png",
+        "projects/gb-is-my-strength/prototype/atlas-avraam/release/gb739.png",
+        "projects/gb-is-my-strength/prototype/atlas-avraam/release/gb844.png"
+      ]
+    },
+    "github_releases": {
+      "auditrepo_count": 0,
+      "product_count": 0
+    },
+    "auditrepo_pr759_actions": [
+      {
+        "run_id": 48961322228,
+        "name": "AuditRepo Workflow Preflight",
+        "head_sha": "32005e310b2079ff372100c889a41a1e9b750af2",
+        "status": "completed",
+        "conclusion": "success",
+        "artifacts": 0
+      },
+      {
+        "run_id": 48961322222,
+        "name": "AuditRepo Validate",
+        "head_sha": "32005e310b2079ff372100c889a41a1e9b750af2",
+        "status": "completed",
+        "conclusion": "success",
+        "artifacts": 0
+      }
+    ],
+    "paginated_pr759_comments": {
+      "count": 94,
+      "exact_archive_filename_comment_count": 1,
+      "matching_comment_id": 7648196330,
+      "matching_comment_url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648196330"
+    }
+  },
+  "prior_owner_reported_archive": {
+    "filename": "Abraham-W10.zip",
+    "reported_size_bytes": 94756819,
+    "source_comment_id": 7648196330,
+    "source_comment_url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648196330",
+    "zip_sha256_reported": null,
+    "public_download_locator_reported": null,
+    "terrain_lock_sha256": "ff2f35780806d6672a994058b2a443a9897a67e3b937b276d4cc2e555f6cae45",
+    "reported_verify_terrain_result": "20/20 original terrain-lock inputs accepted",
+    "reported_negative_controls": "4/4 rejected; original files restored",
+    "reported_full_rebuild": "Not certified: the owner's local run failed in hydro.py with StopIteration because basemap-data-hires rivers_f.dat was unavailable in that environment. The version is pinned in requirements.txt; this report does not establish a clean install would fail."
+  },
+  "interpretation": "The prior W16 owner comment reports a local W10 ZIP containing the terrain-lock inputs and successful verification at the same terrain.lock.json SHA-256. This read-only pass found no public durable locator or archive SHA-256 in the exact current AuditRepo main and PR #759 trees, visible #759 comments, GitHub release listings, or the two exact-head AuditRepo Actions runs. The missing item is now specifically a recoverable archive locator/integrity receipt, not evidence that the inputs never existed.",
+  "limits": [
+    "This was a bounded search of the exact current AuditRepo main and PR #759 GitHub trees, all 94 visible #759 comments, GitHub release listings, and the two exact-head AuditRepo Actions runs.",
+    "All six ZIP blobs tracked in current AuditRepo main were downloaded at the exact commit and Git-blob-verified; only ZIP member names/central-directory metadata were searched, not arbitrary member contents. No matching terrain archive/member name, coordinate-named tile, or nested ZIP was found. The 20 PNG members in browser-traces.zip are under arena-quiz evidence paths.",
+    "It does not search private Drive/mail/local operator storage, all historical external workspaces, every Product Actions artifact, or arbitrary bytes inside unrelated ZIP members; no claim of global absence is made.",
+    "The prior W16 validation is quoted from its owner comment; the 94,756,819-byte Abraham-W10.zip was not available to this pass for independent hashing or rerun."
+  ]
+}
