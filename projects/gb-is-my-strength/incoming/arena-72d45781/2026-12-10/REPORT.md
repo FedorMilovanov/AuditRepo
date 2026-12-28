@@ -75,7 +75,7 @@ The current implementation's ArrowRight result is stronger and more specific tha
 
 - [`evidence/forensics-repro.json`](./evidence/forensics-repro.json) — exact SHA, browser identity, all legs, raw geometry and verdicts.
 - [`evidence/provenance.json`](./evidence/provenance.json) — source/archive/build/harness/report hashes and explicit claim boundary.
-- `evidence/chromium-F*.png` — screenshots captured by the evaluated Chromium legs; filenames identify finding, viewport/theme or route.
+- The raw JSON receipt retains the evaluated geometry and hit-test evidence; screenshot captures were used during the local run but are intentionally not admitted as repository artifacts, so the package remains small and passes the repository's binary-evidence gate.
 
 ## Acceptance boundary and follow-up
 
