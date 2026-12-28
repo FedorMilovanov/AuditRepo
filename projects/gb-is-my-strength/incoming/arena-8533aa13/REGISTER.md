@@ -444,3 +444,12 @@ grid-изоляция / initial-letter-буквица.
 - **Живой SW-паритет (новый datum):** fetch gospod-bog.ru/sw.js → precache `/css/floating-cluster.css?v=dc88e38e` == repo css md5[:8] == repo sw.js литерал (r47). Дрейфа кэша live нет; CACHE_VERSION `gb-v264-reader-w57-candidate-20261217`.
 - **Открыто (владелец):** #2605 OPEN без активности с 25.12 22:47Z — фикс в MAIN, рекомендация закрыть как выполненный; регистр «АНАЛИТИКА» по-прежнему нет (sentence case), решения ни в комментариях, ни в Gmail (пуст, complete) нет; successor-PR'а по регистру нет. Отдельная draft-лейн #2575 (gill-settings touch targets) обновилась 19:15Z — вне кампании, не аудировалась.
 - **Ограничения:** READ-ONLY снапшот; локальной сборки нет (Node <22.23.4). Дальше по «ПРОДОЛЖАЙ» — мониторинг стабильности + фиксация решений владельца по #2605/регистру.
+
+## 2026-12-28 — волна 51 (r49) — MAIN продвинулся (`fcf0510df`, consent #2561 + кандидаты); governed целы после reconcile; деплой in-flight; owner подтвердил live-байты 67426ef82
+
+- **Продвижение:** main `67426ef82`→`fcf0510df` (28.12 10:05:49Z, merge #2594): ahead=89 коммитов/files=56 — consent-линейка #2561 (12–27.12) + merges #2592/#2598/#2609/#2594. Интеграционная точка: `6b357a4e7` 26.12 19:10Z «Merge unified Reader into consent lane and reconcile shared asset revisions».
+- **Governed @fcf0510df (наш пересчёт):** css md5 `dc88e38e` == sw литерал (sw.js +4/−3: добавлен `/js/site-consent.js?v=1e14c87f`, CACHE_VERSION прежний); argon `df763beb…`==MANIFEST; preview `705e20db…`==MANIFEST. GillBar/css/MANIFEST-пары в changed-files отсутствуют — Reader-кампания интеграцией не тронута.
+- **Hosted/live in-flight (~10:17Z):** runs @fcf0510df 19 = 3S/12 skipped/**0F**, Deploy run 52272290174 in_progress; live current.json ещё → 67426ef82. Финал деплоя — волна 52.
+- **Owner publication verification 27.12 00:04Z (id=8107020121):** live-байты 67426ef82 == accepted dist @ec9202c5d (css sha256 `e536b5ef…`, controller `1741474e…` = r47 provenance), ревизии в HTML Гилл/баптисты/герменевтика HTTP 200; скоуп «до #2561 и #2575», артефакт deployment-67426ef/live.json.
+- **Остаток без изменений:** #2605 OPEN (рекомендация закрыть владельцем); CAPS-решения нет (Gmail адресный поиск — только dependabot #2582/#2563); #2575 head `f96a12d73` draft — отдельная лейн. PR #2525: 223 комментария.
+- **Гигиена:** единственная dirty-дельта (PROJECT_REGISTRY.md отставал от origin/main #860) разобрана, reset origin/main выполнен безопасно.
