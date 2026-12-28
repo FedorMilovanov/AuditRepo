@@ -1,0 +1,3118 @@
+{
+  "head": "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+  "browser": "HeadlessChrome 143.0.7499.0",
+  "screenshots": [
+    {
+      "file": "mobile-375-light-closed.jpg",
+      "bytes": 32947,
+      "sha256": "fb9109ee617df3820c3b123636a6f7f17424fe90486e736ba06f9d435a3fca2a"
+    },
+    {
+      "file": "mobile-375-light-analytics-open.jpg",
+      "bytes": 22868,
+      "sha256": "a845b813d893b11aea4929534a38a12e309e9f905e75d70351bbec74890b851f"
+    },
+    {
+      "file": "mobile-390-light-closed.jpg",
+      "bytes": 34026,
+      "sha256": "87a8773a3497225cf07be6874860d49896eb5e2cdadaec2b867fb3243a310a78"
+    },
+    {
+      "file": "mobile-390-light-analytics-open.jpg",
+      "bytes": 23388,
+      "sha256": "996746768953c89961bb502d92136bcf85d50e125645fbbcdf7d448e5ddfbbca"
+    },
+    {
+      "file": "mobile-390-dark-closed.jpg",
+      "bytes": 32194,
+      "sha256": "90f3e6db1e7789abf4f41d05e81dd8e70447737e45255cc20cbf5cb457b3bf47"
+    },
+    {
+      "file": "mobile-390-dark-analytics-open.jpg",
+      "bytes": 20966,
+      "sha256": "88a202e9fd9e985cfab4fc2fa7b4272192e0882b36e0d5dc8b2c2cc7f8d2b4fd"
+    },
+    {
+      "file": "mobile-390-dark-article-tail.jpg",
+      "bytes": 23602,
+      "sha256": "7ba0015a6e96e2f5777e7927c8fccb6237150241dbfacec703412445d360919e"
+    },
+    {
+      "file": "mobile-414-light-closed.jpg",
+      "bytes": 38681,
+      "sha256": "6342142b15a83d5deebbb5729fe3062dd70bf7e13fcc5236906b5ae00f9220ca"
+    },
+    {
+      "file": "mobile-414-light-analytics-open.jpg",
+      "bytes": 23831,
+      "sha256": "5ae73dff9615b895f78ee2ad4d6e4bdb9f52663b65f5a113a981489568ac0c69"
+    },
+    {
+      "file": "mobile-430-light-closed.jpg",
+      "bytes": 39340,
+      "sha256": "55490c8156ec2160e399ccace1c6cf7796380038e4f805e1c6b135099ab02226"
+    },
+    {
+      "file": "mobile-430-light-analytics-open.jpg",
+      "bytes": 24257,
+      "sha256": "dfbdf5a84c42f19ac507f2848df2d24448191b5f587ec40e058fc663ad9756df"
+    },
+    {
+      "file": "desktop-1121x800-light-closed.jpg",
+      "bytes": 64042,
+      "sha256": "606d2885c62ce4a35edf2c58f9f82e031ab384293e30464dbd8ab8f94298dc2b"
+    },
+    {
+      "file": "desktop-1121x800-light-open.jpg",
+      "bytes": 80585,
+      "sha256": "29b128994996a02ccae733eb5e0d740f1da7d04ad2e61e4a167483349fc620d9"
+    },
+    {
+      "file": "desktop-1280x800-light-closed.jpg",
+      "bytes": 69773,
+      "sha256": "80c93dc6e060e7cd4157d1917a3ce45f65f6f9bfab3328787c50380f2aa6ff31"
+    },
+    {
+      "file": "desktop-1280x800-light-open.jpg",
+      "bytes": 86965,
+      "sha256": "7a9129546eda821ab98fa44ecbc32f313ad8723c6f80200f8846ce642db2ee82"
+    },
+    {
+      "file": "desktop-1280x800-dark-closed.jpg",
+      "bytes": 67784,
+      "sha256": "bd0408c97e750c2be86a71ee75d9d7d6aa1845b497a5826d75e9e84ba24fa8e0"
+    },
+    {
+      "file": "desktop-1280x800-dark-open.jpg",
+      "bytes": 84002,
+      "sha256": "8f1d8cd7719233c9d951b7f2edb3386a08288623b0ea10570d9bede56ecdf6e7"
+    },
+    {
+      "file": "desktop-1359x800-light-closed.jpg",
+      "bytes": 75765,
+      "sha256": "9e7dfad66180b0d158403f82c1831ab504af0756115f6dc34e149ffe6ee30005"
+    },
+    {
+      "file": "desktop-1359x800-light-open.jpg",
+      "bytes": 92710,
+      "sha256": "05e9f94bac9706a6c2cd352300e71bb57e535a91bb67205b57fceeb601db3f08"
+    },
+    {
+      "file": "desktop-1360x800-light-closed.jpg",
+      "bytes": 72511,
+      "sha256": "1180f5fdddb38496f0d327eaa87cf5e2e6f6a67fa256dd101ff4e260c5e50ca5"
+    },
+    {
+      "file": "desktop-1360x800-light-open.jpg",
+      "bytes": 90046,
+      "sha256": "d0645ff6990a1f4c8bb61c6ef4d3c4aa78a1db4550c430239a7a8186e084432d"
+    },
+    {
+      "file": "desktop-1366x768-light-closed.jpg",
+      "bytes": 71926,
+      "sha256": "59c27e1ff438e3af1d42d3fa54e021fe1ea3edc5da7e281e6910d39bed8503a3"
+    },
+    {
+      "file": "desktop-1366x768-light-open.jpg",
+      "bytes": 89061,
+      "sha256": "c8dbcf7112e68bc98487801c32d50025c55456f1d47a81f31c215fb556954695"
+    },
+    {
+      "file": "desktop-1366x768-dark-closed.jpg",
+      "bytes": 68578,
+      "sha256": "f92426e4a5de0509b51ed3cc672c2159c5ddc8717510c9c67754679567b4f4d7"
+    },
+    {
+      "file": "desktop-1366x768-dark-open.jpg",
+      "bytes": 84507,
+      "sha256": "9bdfbf9e39411b67845c432dbfdca88759feea7b631c2a507beea5fd40cf7f55"
+    },
+    {
+      "file": "nonseries-1280x800-light-closed.jpg",
+      "bytes": 83064,
+      "sha256": "d5eaed87805a9a0c11976a2692048bfc1edcb5b767a84661a23b8dcb0388eae1"
+    },
+    {
+      "file": "nonseries-1280x800-light-open.jpg",
+      "bytes": 104158,
+      "sha256": "74830b6ad2910375ac944859fce0adc5982f3f8710f32b85e2dd5c6c11943a12"
+    },
+    {
+      "file": "nonseries-1366x768-dark-closed.jpg",
+      "bytes": 83890,
+      "sha256": "c8d90266b7c8e22a2564820c8ee3dd96c570e2c79d7fe6a58fd96bd901fa3db1"
+    },
+    {
+      "file": "nonseries-1366x768-dark-open.jpg",
+      "bytes": 103317,
+      "sha256": "eaed3a3344d0da367f8914c406f58b22b543246320423c28d4d212434f132c50"
+    },
+    {
+      "file": "quiz-open-final-article-1440x900-light.jpg",
+      "bytes": 80499,
+      "sha256": "96b757971c26b0e89805bae03ee879dea15d3d0fc3c583fa768a670607a3beed"
+    },
+    {
+      "file": "quiz-open-final-article-1366x768-dark.jpg",
+      "bytes": 64398,
+      "sha256": "7c4c1908f37e2f9cdd3ab2bd347b09d3ec1a6e30745a4c8fc1610227b8a252ef"
+    },
+    {
+      "file": "quiz-open-final-article-1440x500-light.jpg",
+      "bytes": 42907,
+      "sha256": "8360cc7d6239ed07aefd2e0e1fa811ef17d749674f5a3fb7377c55f1f5a04b5e"
+    },
+    {
+      "file": "quiz-open-final-article-1440x400-dark.jpg",
+      "bytes": 31442,
+      "sha256": "4f12b64a79eabbac49f70182ee94c5774034518b9100b08cc65858fc1fe49714"
+    },
+    {
+      "file": "mobile-390x500-dark-final-article-after-quiz-close.jpg",
+      "bytes": 13884,
+      "sha256": "0d8882e1f3f7283a9b057f91feffff7973683f7d73af8097e9972bba6a825df7"
+    }
+  ],
+  "mobile": [],
+  "desktop": [],
+  "readerState": [
+    {
+      "id": "readerstate-anchor-1121x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 32474,
+          "progress": 65,
+          "progressRatio": 0.6475889339723253,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946158638
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1121x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 4149,
+          "progress": 7,
+          "progressRatio": 0.06631401543354169,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946158740
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1121x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 32345,
+          "progress": 64,
+          "progressRatio": 0.6449430924549204,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946158875
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "readerstate-anchor-1280x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 25965,
+          "progress": 65,
+          "progressRatio": 0.6487127927861008,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946162393
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1280x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 3284,
+          "progress": 6,
+          "progressRatio": 0.06271307618120654,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946162469
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1280x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39561,
+          "readingLine": 312,
+          "scrollY": 25835,
+          "progress": 65,
+          "progressRatio": 0.6453566412619288,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946162543
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "readerstate-anchor-1359x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36992,
+          "readingLine": 312,
+          "scrollY": 24311,
+          "progress": 65,
+          "progressRatio": 0.6490190727563746,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946170503
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1359x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36992,
+          "readingLine": 312,
+          "scrollY": 3146,
+          "progress": 6,
+          "progressRatio": 0.06320031865052712,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946170602
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1359x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36991,
+          "readingLine": 312,
+          "scrollY": 24182,
+          "progress": 65,
+          "progressRatio": 0.6454515967200637,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946170679
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "readerstate-anchor-1360x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 24299,
+          "progress": 65,
+          "progressRatio": 0.6478084364782182,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946174387
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1360x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 3130,
+          "progress": 6,
+          "progressRatio": 0.06301049973561816,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946174535
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1360x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 24170,
+          "progress": 64,
+          "progressRatio": 0.6442478441447671,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946174621
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "readerstate-anchor-1366x768-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 24276,
+          "progress": 65,
+          "progressRatio": 0.647505153641799,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946178153
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 302.4
+      }
+    },
+    {
+      "id": "readerstate-anchor-1366x768-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 3132,
+          "progress": 6,
+          "progressRatio": 0.06305172472620806,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946178318
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 302.4
+      }
+    },
+    {
+      "id": "readerstate-scroll-1366x768-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 24156,
+          "progress": 64,
+          "progressRatio": 0.6441915035409471,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946178466
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    }
+  ],
+  "quizDrawer": [],
+  "nonSeries": [],
+  "errors": [],
+  "checks": [
+    {
+      "id": "mobile-375-analytics-label",
+      "pass": true,
+      "detail": {
+        "viewport": 375,
+        "headerHeight": 59,
+        "analyticsLabel": "Аналитика",
+        "labelVisible": true,
+        "labelFull": true,
+        "analyticsButton": {
+          "x": 88,
+          "y": 7,
+          "width": 83,
+          "height": 44,
+          "top": 7,
+          "right": 171,
+          "bottom": 51,
+          "left": 88
+        },
+        "labelRect": {
+          "x": 121,
+          "y": 22.703125,
+          "width": 50,
+          "height": 12.59375,
+          "top": 22.703125,
+          "right": 171,
+          "bottom": 35.296875,
+          "left": 121
+        },
+        "iconRect": {
+          "x": 104,
+          "y": 20.5,
+          "width": 16,
+          "height": 17,
+          "top": 20.5,
+          "right": 120,
+          "bottom": 37.5,
+          "left": 104
+        },
+        "rateRect": {
+          "x": 171,
+          "y": 7,
+          "width": 28,
+          "height": 44,
+          "top": 7,
+          "right": 199,
+          "bottom": 51,
+          "left": 171
+        },
+        "playRect": {
+          "x": 199,
+          "y": 7,
+          "width": 44,
+          "height": 44,
+          "top": 7,
+          "right": 243,
+          "bottom": 51,
+          "left": 199
+        },
+        "rateExpanded": "false",
+        "lastInkHit": true,
+        "overflow": 0
+      }
+    },
+    {
+      "id": "mobile-375-real-tap-last-letter-opens-analytics",
+      "pass": true,
+      "detail": {
+        "open": true,
+        "analyticsSelected": true,
+        "quizInAnalytics": true,
+        "speedExpanded": "false",
+        "sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "width": 375,
+          "height": 717.390625,
+          "top": 126.609375,
+          "right": 375,
+          "bottom": 844,
+          "left": 0
+        },
+        "overflow": 0
+      }
+    },
+    {
+      "id": "mobile-390-analytics-label",
+      "pass": true,
+      "detail": {
+        "viewport": 390,
+        "headerHeight": 59,
+        "analyticsLabel": "Аналитика",
+        "labelVisible": true,
+        "labelFull": true,
+        "analyticsButton": {
+          "x": 88,
+          "y": 7,
+          "width": 98,
+          "height": 44,
+          "top": 7,
+          "right": 186,
+          "bottom": 51,
+          "left": 88
+        },
+        "labelRect": {
+          "x": 127,
+          "y": 21.796875,
+          "width": 59,
+          "height": 14.390625,
+          "top": 21.796875,
+          "right": 186,
+          "bottom": 36.1875,
+          "left": 127
+        },
+        "iconRect": {
+          "x": 104,
+          "y": 20.5,
+          "width": 19,
+          "height": 17,
+          "top": 20.5,
+          "right": 123,
+          "bottom": 37.5,
+          "left": 104
+        },
+        "rateRect": {
+          "x": 186,
+          "y": 7,
+          "width": 28,
+          "height": 44,
+          "top": 7,
+          "right": 214,
+          "bottom": 51,
+          "left": 186
+        },
+        "playRect": {
+          "x": 214,
+          "y": 7,
+          "width": 44,
+          "height": 44,
+          "top": 7,
+          "right": 258,
+          "bottom": 51,
+          "left": 214
+        },
+        "rateExpanded": "false",
+        "lastInkHit": true,
+        "overflow": 0
+      }
+    },
+    {
+      "id": "mobile-390-real-tap-last-letter-opens-analytics",
+      "pass": true,
+      "detail": {
+        "open": true,
+        "analyticsSelected": true,
+        "quizInAnalytics": true,
+        "speedExpanded": "false",
+        "sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "width": 390,
+          "height": 717.390625,
+          "top": 126.609375,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "overflow": 0
+      }
+    },
+    {
+      "id": "mobile-390-dark-after-quiz-close-final-article-content-reachable",
+      "pass": true,
+      "detail": {
+        "text": "Порядок чтения, а не хронология событий.",
+        "rect": {
+          "x": 54.1875,
+          "y": 534.78125,
+          "width": 274.6875,
+          "height": 14,
+          "top": 534.78125,
+          "right": 328.875,
+          "bottom": 548.78125,
+          "left": 54.1875
+        },
+        "scrollY": 53696,
+        "scrollMax": 53696,
+        "visible": true,
+        "hitInFinalParagraph": true,
+        "lock": false
+      }
+    },
+    {
+      "id": "mobile-414-analytics-label",
+      "pass": true,
+      "detail": {
+        "viewport": 414,
+        "headerHeight": 59,
+        "analyticsLabel": "Аналитика",
+        "labelVisible": true,
+        "labelFull": true,
+        "analyticsButton": {
+          "x": 95.65625,
+          "y": 7,
+          "width": 99.03125,
+          "height": 44,
+          "top": 7,
+          "right": 194.6875,
+          "bottom": 51,
+          "left": 95.65625
+        },
+        "labelRect": {
+          "x": 135.69187927246094,
+          "y": 21.796875,
+          "width": 59,
+          "height": 14.390625,
+          "top": 21.796875,
+          "right": 194.69187927246094,
+          "bottom": 36.1875,
+          "left": 135.69187927246094
+        },
+        "iconRect": {
+          "x": 111.69187927246094,
+          "y": 20.5,
+          "width": 19,
+          "height": 17,
+          "top": 20.5,
+          "right": 130.69187927246094,
+          "bottom": 37.5,
+          "left": 111.69187927246094
+        },
+        "rateRect": {
+          "x": 198.515625,
+          "y": 7,
+          "width": 28,
+          "height": 44,
+          "top": 7,
+          "right": 226.515625,
+          "bottom": 51,
+          "left": 198.515625
+        },
+        "playRect": {
+          "x": 226.515625,
+          "y": 7,
+          "width": 44,
+          "height": 44,
+          "top": 7,
+          "right": 270.515625,
+          "bottom": 51,
+          "left": 226.515625
+        },
+        "rateExpanded": "false",
+        "lastInkHit": true,
+        "overflow": 0
+      }
+    },
+    {
+      "id": "mobile-414-real-tap-last-letter-opens-analytics",
+      "pass": true,
+      "detail": {
+        "open": true,
+        "analyticsSelected": true,
+        "quizInAnalytics": true,
+        "speedExpanded": "false",
+        "sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "width": 414,
+          "height": 717.390625,
+          "top": 126.609375,
+          "right": 414,
+          "bottom": 844,
+          "left": 0
+        },
+        "overflow": 0
+      }
+    },
+    {
+      "id": "mobile-430-analytics-label",
+      "pass": true,
+      "detail": {
+        "viewport": 430,
+        "headerHeight": 59,
+        "analyticsLabel": "Аналитика",
+        "labelVisible": true,
+        "labelFull": true,
+        "analyticsButton": {
+          "x": 96,
+          "y": 7,
+          "width": 114,
+          "height": 44,
+          "top": 7,
+          "right": 210,
+          "bottom": 51,
+          "left": 96
+        },
+        "labelRect": {
+          "x": 147.3000030517578,
+          "y": 21.796875,
+          "width": 59,
+          "height": 14.390625,
+          "top": 21.796875,
+          "right": 206.3000030517578,
+          "bottom": 36.1875,
+          "left": 147.3000030517578
+        },
+        "iconRect": {
+          "x": 123.30000305175781,
+          "y": 20.5,
+          "width": 19,
+          "height": 17,
+          "top": 20.5,
+          "right": 142.3000030517578,
+          "bottom": 37.5,
+          "left": 123.30000305175781
+        },
+        "rateRect": {
+          "x": 214,
+          "y": 7,
+          "width": 28,
+          "height": 44,
+          "top": 7,
+          "right": 242,
+          "bottom": 51,
+          "left": 214
+        },
+        "playRect": {
+          "x": 242,
+          "y": 7,
+          "width": 44,
+          "height": 44,
+          "top": 7,
+          "right": 286,
+          "bottom": 51,
+          "left": 242
+        },
+        "rateExpanded": "false",
+        "lastInkHit": true,
+        "overflow": 0
+      }
+    },
+    {
+      "id": "mobile-430-real-tap-last-letter-opens-analytics",
+      "pass": true,
+      "detail": {
+        "open": true,
+        "analyticsSelected": true,
+        "quizInAnalytics": true,
+        "speedExpanded": "false",
+        "sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "width": 430,
+          "height": 717.390625,
+          "top": 126.609375,
+          "right": 430,
+          "bottom": 844,
+          "left": 0
+        },
+        "overflow": 0
+      }
+    },
+    {
+      "id": "desktop-1121x800-light-closed",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1121,
+          "height": 800
+        },
+        "ready": true,
+        "folded": true,
+        "researchVisible": false,
+        "research": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 292,
+          "bottom": 800,
+          "width": 292,
+          "height": 800
+        },
+        "main": {
+          "x": 316,
+          "y": 149.22,
+          "right": 805,
+          "bottom": 50587.17,
+          "width": 489,
+          "height": 50437.95
+        },
+        "article": {
+          "x": 316,
+          "y": 989.58,
+          "right": 805,
+          "bottom": 50446.67,
+          "width": 489,
+          "height": 49457.09
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946156863
+        },
+        "dark": false,
+        "play": {
+          "x": 1028.95,
+          "y": 192,
+          "right": 1060.95,
+          "bottom": 224,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1057.05,
+          "y": 214,
+          "right": 1078.86,
+          "bottom": 229,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1121x800-light-open",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1121,
+          "height": 800
+        },
+        "ready": true,
+        "folded": false,
+        "researchVisible": true,
+        "research": {
+          "x": 851,
+          "y": 0,
+          "right": 1121,
+          "bottom": 800,
+          "width": 270,
+          "height": 800
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 292,
+          "bottom": 800,
+          "width": 292,
+          "height": 800
+        },
+        "main": {
+          "x": 316,
+          "y": 149.22,
+          "right": 805,
+          "bottom": 50587.17,
+          "width": 489,
+          "height": 50437.95
+        },
+        "article": {
+          "x": 316,
+          "y": 989.58,
+          "right": 805,
+          "bottom": 50446.67,
+          "width": 489,
+          "height": 49457.09
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946158431
+        },
+        "dark": false,
+        "play": {
+          "x": 865,
+          "y": 30,
+          "right": 897,
+          "bottom": 62,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 891.09,
+          "y": 51,
+          "right": 912.91,
+          "bottom": 66,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "readerstate-anchor-1121x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 32474,
+          "progress": 65,
+          "progressRatio": 0.6475889339723253,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946158638
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1121x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 4149,
+          "progress": 7,
+          "progressRatio": 0.06631401543354169,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946158740
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1121x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 918,
+          "rangeEnd": 49647,
+          "readingLine": 312,
+          "scrollY": 32345,
+          "progress": 64,
+          "progressRatio": 0.6449430924549204,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946158875
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "desktop-1280x800-light-closed",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "ready": true,
+        "folded": true,
+        "researchVisible": false,
+        "research": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 292,
+          "bottom": 800,
+          "width": 292,
+          "height": 800
+        },
+        "main": {
+          "x": 316,
+          "y": 160.34,
+          "right": 964,
+          "bottom": 40502,
+          "width": 648,
+          "height": 40341.66
+        },
+        "article": {
+          "x": 316,
+          "y": 928.7,
+          "right": 964,
+          "bottom": 40361.5,
+          "width": 648,
+          "height": 39432.8
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946160435
+        },
+        "dark": false,
+        "play": {
+          "x": 1180,
+          "y": 192,
+          "right": 1212,
+          "bottom": 224,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1208.09,
+          "y": 214,
+          "right": 1229.91,
+          "bottom": 229,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1280x800-light-open",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "ready": true,
+        "folded": false,
+        "researchVisible": true,
+        "research": {
+          "x": 998.41,
+          "y": 0,
+          "right": 1280,
+          "bottom": 800,
+          "width": 281.59,
+          "height": 800
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 292,
+          "bottom": 800,
+          "width": 292,
+          "height": 800
+        },
+        "main": {
+          "x": 316,
+          "y": 160.34,
+          "right": 964,
+          "bottom": 40502,
+          "width": 648,
+          "height": 40341.66
+        },
+        "article": {
+          "x": 316,
+          "y": 928.7,
+          "right": 964,
+          "bottom": 40361.5,
+          "width": 648,
+          "height": 39432.8
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946162079
+        },
+        "dark": false,
+        "play": {
+          "x": 1012.39,
+          "y": 30,
+          "right": 1044.39,
+          "bottom": 62,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1038.48,
+          "y": 51,
+          "right": 1060.3,
+          "bottom": 66,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "readerstate-anchor-1280x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 25965,
+          "progress": 65,
+          "progressRatio": 0.6487127927861008,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946162393
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1280x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 3284,
+          "progress": 6,
+          "progressRatio": 0.06271307618120654,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946162469
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1280x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39561,
+          "readingLine": 312,
+          "scrollY": 25835,
+          "progress": 65,
+          "progressRatio": 0.6453566412619288,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946162543
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "desktop-1280x800-dark-closed",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "ready": true,
+        "folded": true,
+        "researchVisible": false,
+        "research": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 292,
+          "bottom": 800,
+          "width": 292,
+          "height": 800
+        },
+        "main": {
+          "x": 316,
+          "y": 160.34,
+          "right": 964,
+          "bottom": 40502,
+          "width": 648,
+          "height": 40341.66
+        },
+        "article": {
+          "x": 316,
+          "y": 928.7,
+          "right": 964,
+          "bottom": 40361.5,
+          "width": 648,
+          "height": 39432.8
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946164553
+        },
+        "dark": true,
+        "play": {
+          "x": 1180,
+          "y": 192,
+          "right": 1212,
+          "bottom": 224,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1208.09,
+          "y": 214,
+          "right": 1229.91,
+          "bottom": 229,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1280x800-dark-open",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "ready": true,
+        "folded": false,
+        "researchVisible": true,
+        "research": {
+          "x": 998.41,
+          "y": 0,
+          "right": 1280,
+          "bottom": 800,
+          "width": 281.59,
+          "height": 800
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 292,
+          "bottom": 800,
+          "width": 292,
+          "height": 800
+        },
+        "main": {
+          "x": 316,
+          "y": 160.34,
+          "right": 964,
+          "bottom": 40502,
+          "width": 648,
+          "height": 40341.66
+        },
+        "article": {
+          "x": 316,
+          "y": 928.7,
+          "right": 964,
+          "bottom": 40361.5,
+          "width": 648,
+          "height": 39432.8
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 857,
+          "rangeEnd": 39562,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946167021
+        },
+        "dark": true,
+        "play": {
+          "x": 1012.39,
+          "y": 30,
+          "right": 1044.39,
+          "bottom": 62,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1038.48,
+          "y": 51,
+          "right": 1060.3,
+          "bottom": 66,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1359x800-light-closed",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1359,
+          "height": 800
+        },
+        "ready": true,
+        "folded": true,
+        "researchVisible": false,
+        "research": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 298.97,
+          "bottom": 800,
+          "width": 298.97,
+          "height": 800
+        },
+        "main": {
+          "x": 322.97,
+          "y": 165.88,
+          "right": 1036,
+          "bottom": 37932.06,
+          "width": 713.03,
+          "height": 37766.19
+        },
+        "article": {
+          "x": 322.97,
+          "y": 934.64,
+          "right": 1036,
+          "bottom": 37791.56,
+          "width": 713.03,
+          "height": 36856.92
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36992,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946168668
+        },
+        "dark": false,
+        "play": {
+          "x": 1255.06,
+          "y": 192,
+          "right": 1287.06,
+          "bottom": 224,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1283.16,
+          "y": 214,
+          "right": 1304.97,
+          "bottom": 229,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1359x800-light-open",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1359,
+          "height": 800
+        },
+        "ready": true,
+        "folded": false,
+        "researchVisible": true,
+        "research": {
+          "x": 1060.03,
+          "y": 0,
+          "right": 1359,
+          "bottom": 800,
+          "width": 298.97,
+          "height": 800
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 298.97,
+          "bottom": 800,
+          "width": 298.97,
+          "height": 800
+        },
+        "main": {
+          "x": 322.97,
+          "y": 165.88,
+          "right": 1036,
+          "bottom": 37932.06,
+          "width": 713.03,
+          "height": 37766.19
+        },
+        "article": {
+          "x": 322.97,
+          "y": 934.64,
+          "right": 1036,
+          "bottom": 37791.56,
+          "width": 713.03,
+          "height": 36856.92
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36992,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946170221
+        },
+        "dark": false,
+        "play": {
+          "x": 1074,
+          "y": 30,
+          "right": 1106,
+          "bottom": 62,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1100.09,
+          "y": 51,
+          "right": 1121.91,
+          "bottom": 66,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "readerstate-anchor-1359x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36992,
+          "readingLine": 312,
+          "scrollY": 24311,
+          "progress": 65,
+          "progressRatio": 0.6490190727563746,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946170503
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1359x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36992,
+          "readingLine": 312,
+          "scrollY": 3146,
+          "progress": 6,
+          "progressRatio": 0.06320031865052712,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946170602
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1359x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 863,
+          "rangeEnd": 36991,
+          "readingLine": 312,
+          "scrollY": 24182,
+          "progress": 65,
+          "progressRatio": 0.6454515967200637,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946170679
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "desktop-1360x800-light-closed",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1360,
+          "height": 800
+        },
+        "ready": true,
+        "folded": true,
+        "researchVisible": false,
+        "research": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 299.19,
+          "bottom": 800,
+          "width": 299.19,
+          "height": 800
+        },
+        "main": {
+          "x": 323.19,
+          "y": 165.94,
+          "right": 1036.78,
+          "bottom": 37988.42,
+          "width": 713.59,
+          "height": 37822.48
+        },
+        "article": {
+          "x": 323.19,
+          "y": 921.09,
+          "right": 1036.78,
+          "bottom": 37847.92,
+          "width": 713.59,
+          "height": 36926.83
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946172344
+        },
+        "dark": false,
+        "play": {
+          "x": 1256,
+          "y": 192,
+          "right": 1288,
+          "bottom": 224,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1284.09,
+          "y": 214,
+          "right": 1305.91,
+          "bottom": 229,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1360x800-light-open",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1360,
+          "height": 800
+        },
+        "ready": true,
+        "folded": false,
+        "researchVisible": true,
+        "research": {
+          "x": 1060.81,
+          "y": 0,
+          "right": 1360,
+          "bottom": 800,
+          "width": 299.19,
+          "height": 800
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 299.19,
+          "bottom": 800,
+          "width": 299.19,
+          "height": 800
+        },
+        "main": {
+          "x": 323.19,
+          "y": 165.94,
+          "right": 1036.78,
+          "bottom": 37988.42,
+          "width": 713.59,
+          "height": 37822.48
+        },
+        "article": {
+          "x": 323.19,
+          "y": 921.09,
+          "right": 1036.78,
+          "bottom": 37847.92,
+          "width": 713.59,
+          "height": 36926.83
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946174164
+        },
+        "dark": false,
+        "play": {
+          "x": 1074.8,
+          "y": 30,
+          "right": 1106.8,
+          "bottom": 62,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1100.89,
+          "y": 51,
+          "right": 1122.7,
+          "bottom": 66,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "readerstate-anchor-1360x800-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 24299,
+          "progress": 65,
+          "progressRatio": 0.6478084364782182,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946174387
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-anchor-1360x800-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 3130,
+          "progress": 6,
+          "progressRatio": 0.06301049973561816,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946174535
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 312
+      }
+    },
+    {
+      "id": "readerstate-scroll-1360x800-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 849,
+          "rangeEnd": 37048,
+          "readingLine": 312,
+          "scrollY": 24170,
+          "progress": 64,
+          "progressRatio": 0.6442478441447671,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946174621
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "desktop-1366x768-light-closed",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "ready": true,
+        "folded": true,
+        "researchVisible": false,
+        "research": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 300.52,
+          "bottom": 768,
+          "width": 300.52,
+          "height": 768
+        },
+        "main": {
+          "x": 324.52,
+          "y": 166.36,
+          "right": 1041.47,
+          "bottom": 37936.84,
+          "width": 716.95,
+          "height": 37770.48
+        },
+        "article": {
+          "x": 324.52,
+          "y": 922.95,
+          "right": 1041.47,
+          "bottom": 37796.34,
+          "width": 716.95,
+          "height": 36873.39
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946176112
+        },
+        "dark": false,
+        "play": {
+          "x": 1261.7,
+          "y": 192,
+          "right": 1293.7,
+          "bottom": 224,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1289.8,
+          "y": 214,
+          "right": 1311.61,
+          "bottom": 229,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1366x768-light-open",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "ready": true,
+        "folded": false,
+        "researchVisible": true,
+        "research": {
+          "x": 1065.48,
+          "y": 0,
+          "right": 1366,
+          "bottom": 768,
+          "width": 300.52,
+          "height": 768
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 300.52,
+          "bottom": 768,
+          "width": 300.52,
+          "height": 768
+        },
+        "main": {
+          "x": 324.52,
+          "y": 166.36,
+          "right": 1041.47,
+          "bottom": 37936.84,
+          "width": 716.95,
+          "height": 37770.48
+        },
+        "article": {
+          "x": 324.52,
+          "y": 922.95,
+          "right": 1041.47,
+          "bottom": 37796.34,
+          "width": 716.95,
+          "height": 36873.39
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946177852
+        },
+        "dark": false,
+        "play": {
+          "x": 1079.5,
+          "y": 30,
+          "right": 1111.5,
+          "bottom": 62,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1105.59,
+          "y": 51,
+          "right": 1127.41,
+          "bottom": 66,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "readerstate-anchor-1366x768-light-systematics",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 24276,
+          "progress": 65,
+          "progressRatio": 0.647505153641799,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946178153
+        },
+        "hash": "#sec-systematics",
+        "current": [
+          "#sec-systematics"
+        ],
+        "target": "H3",
+        "readingLine": 302.4
+      }
+    },
+    {
+      "id": "readerstate-anchor-1366x768-light-hebrew",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 3132,
+          "progress": 6,
+          "progressRatio": 0.06305172472620806,
+          "phase": "active-section",
+          "sectionId": "sec-hebrew",
+          "sectionTitle": "Раввинист — христианин с Мишной в руках",
+          "sectionIndex": 2,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 52,
+          "updatedAt": 1797946178318
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-hebrew"
+        ],
+        "target": "H3",
+        "readingLine": 302.4
+      }
+    },
+    {
+      "id": "readerstate-scroll-1366x768-light-reverse",
+      "pass": true,
+      "detail": {
+        "state": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 24156,
+          "progress": 64,
+          "progressRatio": 0.6441915035409471,
+          "phase": "active-section",
+          "sectionId": "sec-systematics",
+          "sectionTitle": "«Полный свод богословия» — зрелая баптистская систематика",
+          "sectionIndex": 20,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 20,
+          "updatedAt": 1797946178466
+        },
+        "hash": "#sec-hebrew",
+        "current": [
+          "#sec-systematics"
+        ]
+      }
+    },
+    {
+      "id": "desktop-1366x768-dark-closed",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "ready": true,
+        "folded": true,
+        "researchVisible": false,
+        "research": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 300.52,
+          "bottom": 768,
+          "width": 300.52,
+          "height": 768
+        },
+        "main": {
+          "x": 324.52,
+          "y": 166.36,
+          "right": 1041.47,
+          "bottom": 37936.84,
+          "width": 716.95,
+          "height": 37770.48
+        },
+        "article": {
+          "x": 324.52,
+          "y": 922.95,
+          "right": 1041.47,
+          "bottom": 37796.34,
+          "width": 716.95,
+          "height": 36873.39
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946181441
+        },
+        "dark": true,
+        "play": {
+          "x": 1261.7,
+          "y": 192,
+          "right": 1293.7,
+          "bottom": 224,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1289.8,
+          "y": 214,
+          "right": 1311.61,
+          "bottom": 229,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "desktop-1366x768-dark-open",
+      "pass": true,
+      "detail": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "ready": true,
+        "folded": false,
+        "researchVisible": true,
+        "research": {
+          "x": 1065.48,
+          "y": 0,
+          "right": 1366,
+          "bottom": 768,
+          "width": 300.52,
+          "height": 768
+        },
+        "rails": 1,
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "right": 300.52,
+          "bottom": 768,
+          "width": 300.52,
+          "height": 768
+        },
+        "main": {
+          "x": 324.52,
+          "y": 166.36,
+          "right": 1041.47,
+          "bottom": 37936.84,
+          "width": 716.95,
+          "height": 37770.48
+        },
+        "article": {
+          "x": 324.52,
+          "y": 922.95,
+          "right": 1041.47,
+          "bottom": 37796.34,
+          "width": 716.95,
+          "height": 36873.39
+        },
+        "outline": false,
+        "nativeTop": false,
+        "nativeBottom": false,
+        "overflow": 0,
+        "readerState": {
+          "version": 1,
+          "routePath": "/articles/dzhon-gill-chast-2-uchenyi",
+          "surface": "series",
+          "seriesId": "dzhon-gill",
+          "pageId": "part2",
+          "rangeStart": 851,
+          "rangeEnd": 37028,
+          "readingLine": 302,
+          "scrollY": 0,
+          "progress": 0,
+          "progressRatio": 0,
+          "phase": "before-content",
+          "sectionId": "",
+          "sectionTitle": "Введение",
+          "sectionIndex": -1,
+          "sectionCount": 31,
+          "completed": false,
+          "totalMinutes": 56,
+          "remainingMinutes": 56,
+          "updatedAt": 1797946184546
+        },
+        "dark": true,
+        "play": {
+          "x": 1079.5,
+          "y": 30,
+          "right": 1111.5,
+          "bottom": 62,
+          "width": 32,
+          "height": 32
+        },
+        "speed": {
+          "x": 1105.59,
+          "y": 51,
+          "right": 1127.41,
+          "bottom": 66,
+          "width": 21.81,
+          "height": 15
+        },
+        "playStyle": {
+          "shadow": "none",
+          "filter": "none",
+          "animation": "none"
+        }
+      }
+    },
+    {
+      "id": "nonseries-1280x800-light-closed",
+      "pass": true,
+      "detail": {
+        "title": "«Код да Винчи»: блестящий триллер или историческая подмена?",
+        "ready": true,
+        "overflow": 0,
+        "panelOpen": false,
+        "research": false,
+        "state": null
+      }
+    },
+    {
+      "id": "nonseries-1280x800-light-open",
+      "pass": true,
+      "detail": {
+        "title": "«Код да Винчи»: блестящий триллер или историческая подмена?",
+        "ready": true,
+        "overflow": 0,
+        "panelOpen": true,
+        "research": true,
+        "state": null
+      }
+    },
+    {
+      "id": "nonseries-1366x768-dark-closed",
+      "pass": true,
+      "detail": {
+        "title": "«Код да Винчи»: блестящий триллер или историческая подмена?",
+        "ready": true,
+        "overflow": 0,
+        "panelOpen": false,
+        "research": false,
+        "state": null
+      }
+    },
+    {
+      "id": "nonseries-1366x768-dark-open",
+      "pass": true,
+      "detail": {
+        "title": "«Код да Винчи»: блестящий триллер или историческая подмена?",
+        "ready": true,
+        "overflow": 0,
+        "panelOpen": true,
+        "research": true,
+        "state": null
+      }
+    },
+    {
+      "id": "quiz-open-final-article-1440x900-light",
+      "pass": true,
+      "detail": {
+        "lastText": "Порядок чтения, а не хронология событий.",
+        "rect": {
+          "x": 400.265625,
+          "y": 571.375,
+          "width": 384.8125,
+          "height": 23,
+          "top": 571.375,
+          "right": 785.078125,
+          "bottom": 594.375,
+          "left": 400.265625
+        },
+        "scrollY": 35484,
+        "scrollMax": 35484,
+        "visible": true,
+        "hitInFinalArticle": true,
+        "overlapsQuizDrawer": false,
+        "quizOpen": true,
+        "research": {
+          "x": 1123.203125,
+          "y": 0,
+          "width": 316.796875,
+          "height": 900,
+          "top": 0,
+          "right": 1440,
+          "bottom": 900,
+          "left": 1123.203125
+        },
+        "drawer": {
+          "x": 1135.203125,
+          "y": 514,
+          "width": 292.796875,
+          "height": 320,
+          "top": 514,
+          "right": 1428,
+          "bottom": 834,
+          "left": 1135.203125
+        }
+      }
+    },
+    {
+      "id": "quiz-open-final-article-1366x768-dark",
+      "pass": true,
+      "detail": {
+        "lastText": "Порядок чтения, а не хронология событий.",
+        "rect": {
+          "x": 381.671875,
+          "y": 444.265625,
+          "width": 384.8125,
+          "height": 23,
+          "top": 444.265625,
+          "right": 766.484375,
+          "bottom": 467.265625,
+          "left": 381.671875
+        },
+        "scrollY": 37305,
+        "scrollMax": 37305,
+        "visible": true,
+        "hitInFinalArticle": true,
+        "overlapsQuizDrawer": false,
+        "quizOpen": true,
+        "research": {
+          "x": 1065.484375,
+          "y": 0,
+          "width": 300.515625,
+          "height": 768,
+          "top": 0,
+          "right": 1366,
+          "bottom": 768,
+          "left": 1065.484375
+        },
+        "drawer": {
+          "x": 1077.484375,
+          "y": 410.171875,
+          "width": 276.515625,
+          "height": 291.828125,
+          "top": 410.171875,
+          "right": 1354,
+          "bottom": 702,
+          "left": 1077.484375
+        }
+      }
+    },
+    {
+      "id": "quiz-open-final-article-1440x500-light",
+      "pass": true,
+      "detail": {
+        "lastText": "Порядок чтения, а не хронология событий.",
+        "rect": {
+          "x": 400.265625,
+          "y": 171.09375,
+          "width": 384.8125,
+          "height": 23,
+          "top": 171.09375,
+          "right": 785.078125,
+          "bottom": 194.09375,
+          "left": 400.265625
+        },
+        "scrollY": 35774,
+        "scrollMax": 35774,
+        "visible": true,
+        "hitInFinalArticle": true,
+        "overlapsQuizDrawer": false,
+        "quizOpen": true,
+        "research": {
+          "x": 1123.203125,
+          "y": 0,
+          "width": 316.796875,
+          "height": 500,
+          "top": 0,
+          "right": 1440,
+          "bottom": 500,
+          "left": 1123.203125
+        },
+        "drawer": {
+          "x": 1135.203125,
+          "y": 244,
+          "width": 292.796875,
+          "height": 190,
+          "top": 244,
+          "right": 1428,
+          "bottom": 434,
+          "left": 1135.203125
+        }
+      }
+    },
+    {
+      "id": "quiz-open-final-article-1440x400-dark",
+      "pass": true,
+      "detail": {
+        "lastText": "Порядок чтения, а не хронология событий.",
+        "rect": {
+          "x": 400.265625,
+          "y": 71.375,
+          "width": 384.8125,
+          "height": 23,
+          "top": 71.375,
+          "right": 785.078125,
+          "bottom": 94.375,
+          "left": 400.265625
+        },
+        "scrollY": 35731,
+        "scrollMax": 35731,
+        "visible": true,
+        "hitInFinalArticle": true,
+        "overlapsQuizDrawer": false,
+        "quizOpen": true,
+        "research": {
+          "x": 1123.203125,
+          "y": 0,
+          "width": 316.796875,
+          "height": 400,
+          "top": 0,
+          "right": 1440,
+          "bottom": 400,
+          "left": 1123.203125
+        },
+        "drawer": {
+          "x": 1135.203125,
+          "y": 182,
+          "width": 292.796875,
+          "height": 152,
+          "top": 182,
+          "right": 1428,
+          "bottom": 334,
+          "left": 1135.203125
+        }
+      }
+    },
+    {
+      "id": "native-mobile-quiz-modal-escape-then-final-article-reachable",
+      "pass": true,
+      "detail": {
+        "modalOpen": {
+          "open": true,
+          "overflow": 0,
+          "bodyOverflow": "hidden"
+        },
+        "tail": {
+          "text": "Порядок чтения, а не хронология событий.",
+          "rect": {
+            "x": 54.1875,
+            "y": 190.734375,
+            "width": 274.6875,
+            "height": 14,
+            "top": 190.734375,
+            "right": 328.875,
+            "bottom": 204.734375,
+            "left": 54.1875
+          },
+          "scrollY": 54629,
+          "scrollMax": 54629,
+          "visible": true,
+          "hitInFinalArticle": true,
+          "modalClosed": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "checks": 47,
+    "failures": 0,
+    "screenshotCount": 34
+  },
+  "failed": []
+}
