@@ -1,0 +1,13 @@
+
+=== fcf0510df8879084c94413bb751f53517d509964 (deploy FAILED) ===
+total=62 by_conclusion={'skipped': 51, 'failure': 2, 'success': 9} by_status={'completed': 62}
+FAIL/KEY 2026-12-28T10:05:53Z Deploy to GitHub Pages completed/failure attempt1 id52272290174
+FAIL/KEY 2026-12-28T10:58:11Z Source Link Audit completed/failure attempt1 id52280591999
+
+=== 2c0a9bb7c91ed7cb1173c8488177877aeb79373b (deploy FAILED) ===
+total=99 by_conclusion={'skipped': 65, None: 1, 'success': 29, 'failure': 3, 'cancelled': 1} by_status={'completed': 98, 'queued': 1}
+FAIL/KEY 2026-12-28T11:40:41Z Deploy to GitHub Pages completed/failure attempt1 id52287415286
+FAIL/KEY 2026-12-28T12:44:54Z Secret scanning completed/failure attempt1 id52297692706
+FAIL/KEY 2026-12-28T13:40:31Z Dependency Security completed/failure attempt1 id52306975619
+
+failing check-runs @fcf0510df (from /tmp/checks-fcf.json recount): source-links (failure, empty title/summary), Promote exact readiness candidate (failure, empty title/summary); totals 69 = 10 success / 57 skipped / 2 failure
