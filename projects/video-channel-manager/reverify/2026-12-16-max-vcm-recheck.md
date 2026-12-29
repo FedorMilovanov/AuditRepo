@@ -242,3 +242,16 @@ PR #1475 adds a separate six-ID owner-supplied collection and shared editorial r
 After this addendum, the existing AuditRepo PR #768 branch is `agent/vcm-max-reverify-20261216`, HEAD `be061fdd59a4dec8813aca3b7d511f72320c609b`. Fresh AuditRepo MAIN is `3eba67767afb1d76416dd2fd9bebc0b65a7232d3`.
 
 The exact compare is **diverged: 20 ahead / 727 behind**, and the changed-file set includes both this reverify document and `projects/video-channel-manager/verified/CLOSURE_LEDGER.md`. PR #768 reports `mergeable=false`. The branch therefore must not be merged as-is, force-updated, or treated as integrated. The old 16 Dec closure-ledger append overlaps subsequent AuditRepo history. Preserve this branch as evidence and reconcile against current AuditRepo MAIN in a narrow fresh-base documentation transaction before integration. No merge or ref rewrite was attempted.
+
+
+### 8.9 Exact-head CI refresh — 29 Dec 2026
+
+A later exact-head refresh supersedes the earlier CI counts in §8.2:
+
+| PR | Latest exact-head checks | Remaining |
+|---|---|---|
+| #1476 / `20eade8c` | 4/5 success: observe, milovi-gap-read, gitleaks, permanent-feed-contract | Early lint and scope queued |
+| #1474 / `cb2a6176` | 10/11 success, including Windows PowerShell 5.1/7, Linux PowerShell 7, Python 3.11/3.12, lint, dependency and artifact checks | Python 3.13 quality in progress; tests/coverage still running in that job |
+| #1475 / `bee8c2cc` | 7/10 success, including Windows PowerShell 5.1/7, Linux PowerShell 7, lint, secret and feed checks | Python 3.13 quality in progress; Python 3.11/3.12 queued |
+
+These remain non-terminal snapshots. No PR was marked ready, merged, or dispatched as part of this reverify. PR #1474's protected-ledger migration blocker is independent of CI and remains unresolved; a green CI result alone cannot make its current state workflow operational.
