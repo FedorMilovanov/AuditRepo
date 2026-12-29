@@ -255,3 +255,8 @@ A later exact-head refresh supersedes the earlier CI counts in §8.2:
 | #1475 / `bee8c2cc` | 7/10 success, including Windows PowerShell 5.1/7, Linux PowerShell 7, lint, secret and feed checks | Python 3.13 quality in progress; Python 3.11/3.12 queued |
 
 These remain non-terminal snapshots. No PR was marked ready, merged, or dispatched as part of this reverify. PR #1474's protected-ledger migration blocker is independent of CI and remains unresolved; a green CI result alone cannot make its current state workflow operational.
+
+
+### 8.10 AuditRepo PR mergeability readback correction — 29 Dec
+
+A fresh PR-info read at 02:03:35Z now reports PR #768 `mergeable=true` (the preceding read had returned false while GitHub recalculated). The compare against AuditRepo MAIN still reports 20 ahead / 727 behind and includes `verified/CLOSURE_LEDGER.md` in the changed-file set. Therefore do not state that GitHub currently marks the PR unmergeable. The branch is still substantially behind current MAIN and the author must not merge their own reverify PR; a reviewer should inspect the exact diff and ensure the historical closure-ledger append is reconciled with current history before integration. No merge was attempted.
