@@ -35,7 +35,7 @@ budget), L280 (tour Escape clause). All rows stay OPEN; arithmetic unchanged.
 MASTER appends are surgical and sequenced by sync-merge at PR time.
 
 FRAMES (evidence/img/, md5s):
-  g09-c22-filters.png   6c418d68615f48904b10b293a5bf71e4 (== c21 after-click frame, same render)
+  (filters frame identical to c21 after-click frame — not duplicated; see g09-c21-after-click.png md5 6c418d68615f48904b10b293a5bf71e4)
   g09-c22-tour.png      b64d1f78cd851e449391fa686a52fda9
   g09-c22-panel-adam.png 130fe6e126fea88975d4b7c178fc8903
 Reports: /tmp/g09/c22-report.json, /tmp/g09/c22b-report.json.
