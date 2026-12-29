@@ -1,7 +1,7 @@
 # r55 (волна 57, 2026-12-29) — ЛОЦМАН, LIVE MAIN MATRIX: admission SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED (7 head'ов без деплоя, один красный job); матрица 63→64
 
 - **Агент:** ЛОЦМАН (arena-8533aa13); ref `arena/8533aa13-auditrepo`.
-- **Anchor:** AuditRepo MAIN `90cfd007d`; Product MAIN `6bc57ac44`.
+- **Evidence anchor:** AuditRepo MAIN `90cfd007d`; Product MAIN `6bc57ac44`.
 - **Практический результат:** не только отчёт — актуализация канонической матрицы в `verified/MASTER_BUG_MATRIX.md` (+ledger), уезжает в MAIN этим же PR.
 
 ## Главные результаты
