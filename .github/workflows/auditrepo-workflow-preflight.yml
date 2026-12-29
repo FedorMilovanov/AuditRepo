@@ -44,4 +44,4 @@ jobs:
           python3 scripts/check_workflow_syntax.py
 
       - name: Verify clean tracked tree
-        run: git diff --exit-code
+        run: git diff HEAD --exit-code

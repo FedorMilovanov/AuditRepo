@@ -22,6 +22,9 @@ ACTION_PATH = re.compile(
 DOCKER_DIGEST = re.compile(r"^docker://[^@\s]+@sha256:[0-9a-fA-F]{64}$")
 STRICT_HISTORY_COMMAND = "repository_history_forensic_audit.mjs --strict"
 FETCH_DEPTH = re.compile(r"(?m)^\s+fetch-depth:\s*['\"]?([^'\"\s#]+)")
+CLEAN_TREE_STEP = re.compile(
+    r"(?i)^verify (?:clean tracked tree|tracked tree(?: is)? unchanged)$"
+)
 
 
 class DuplicateJSONKeyError(ValueError):
@@ -144,6 +147,47 @@ def strict_history_checkout_error(text: str) -> str | None:
     )
 
 
+def clean_tree_step_errors(path: Path, root: MappingNode) -> list[str]:
+    """Ensure named tracked-tree guards detect staged as well as unstaged changes."""
+    errors: list[str] = []
+    jobs = [
+        value for key, value in root.value
+        if isinstance(key, ScalarNode) and key.value == "jobs"
+    ]
+    for jobs_node in jobs:
+        if not isinstance(jobs_node, MappingNode):
+            continue
+        for _job_name, job_node in jobs_node.value:
+            if not isinstance(job_node, MappingNode):
+                continue
+            for key, steps_node in job_node.value:
+                if not isinstance(key, ScalarNode) or key.value != "steps":
+                    continue
+                for step_node in getattr(steps_node, "value", []):
+                    if not isinstance(step_node, MappingNode):
+                        continue
+                    step_fields = {
+                        name.value: value
+                        for name, value in step_node.value
+                        if isinstance(name, ScalarNode)
+                    }
+                    name_node = step_fields.get("name")
+                    if (
+                        not isinstance(name_node, ScalarNode)
+                        or not CLEAN_TREE_STEP.fullmatch(name_node.value.strip())
+                    ):
+                        continue
+                    run_node = step_fields.get("run")
+                    if not isinstance(run_node, ScalarNode) or not re.search(
+                        r"(?m)^\s*git diff HEAD --exit-code\s*$", run_node.value,
+                    ):
+                        errors.append(
+                            f"{location(path, step_node)}: tracked-tree guard must run "
+                            "`git diff HEAD --exit-code` so staged tracked changes fail too"
+                        )
+    return errors
+
+
 def inspect_node(path: Path, node: object, errors: list[str]) -> None:
     if isinstance(node, MappingNode):
         seen: dict[str, object] = {}
@@ -204,6 +248,7 @@ def check_workflow_file(path: Path) -> list[str]:
         errors.append(f"{location(path, jobs_values[0])}: jobs must be a non-empty mapping")
 
     inspect_node(path, root, errors)
+    errors.extend(clean_tree_step_errors(path, root))
     history_problem = strict_history_checkout_error(text)
     if history_problem:
         errors.append(f"{path}: {history_problem}")
