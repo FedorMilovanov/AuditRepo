@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "projects/gb-is-my-strength/incoming/arena-737f99e6",
+  "auditrepo_readback_before_cleanup_pr": {
+    "branch": "arena/737f99e6-auditrepo",
+    "pr": 870,
+    "pr_state": "MERGED",
+    "merged_at": "2026-12-28T17:25:58Z",
+    "merge_commit": "951e8c590e468d401fd2b0b128e3b997e92968ba",
+    "checks": [
+      {
+        "name": "validate",
+        "status": "SUCCESS"
+      },
+      {
+        "name": "preflight",
+        "status": "SUCCESS"
+      }
+    ],
+    "r30_tracked_files_present_on_main": 5,
+    "subsequent_main_commits_at_readback": 0
+  },
+  "product_readback": {
+    "repository": "FedorMilovanov/gb-is-my-strength",
+    "remote_main": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "prior_anchor": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b",
+    "anchor_correction": "2c0a9bb7... is a prior anchor, not the current Product main; the current remote-main readback remains 475e575d...."
+  },
+  "independent_clone_rerun": {
+    "method": "Separate blobless Git clone with only the anchored paths checked out; all mutations were made in temporary copies by the packaged reproducer.",
+    "source_sha": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "selected_anchor_paths_unchanged": true,
+    "compared_result_groups": 11,
+    "matches_packaged_evidence": true,
+    "packaged_output_sha256": "2be2161c98c8b66eeafdd4de77fb1f2376760992169011e461f23f22ffcd78d2",
+    "fresh_output_sha256": "2be2161c98c8b66eeafdd4de77fb1f2376760992169011e461f23f22ffcd78d2",
+    "fresh_output_byte_identical_to_packaged": true,
+    "validator_command": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
+    "contract_test_command": "node scripts/css-layer-baselines-contract-test.js",
+    "exit_codes": {
+      "control": 0,
+      "diluted": 1,
+      "diluted_plus_inert_comment": 0,
+      "inert_fake_layer_comment": 1,
+      "inert_important_comment": 1,
+      "contract_test": 0
+    },
+    "contract_test_groups": 15,
+    "full_clone_status_note": "The blobless no-checkout clone has expected missing paths outside the selected anchor set; only the selected anchored paths were used for the unchanged check."
+  },
+  "own_corpus_scan": {
+    "packages": 30,
+    "json_files": 41,
+    "invalid_json_files": 0,
+    "exact_duplicate_file_groups": 0,
+    "exact_duplicate_package_signature_groups": 0,
+    "symlinks": 0,
+    "generated_artifacts_removed": [
+      "2026-12-10-r30/evidence/__pycache__/reproduce_css_comment_metrics.cpython-311.pyc"
+    ],
+    "generated_artifacts_remaining": 0,
+    "historical_packages_retained": true,
+    "foreign_packages_modified": false
+  },
+  "global_read_only_duplicate_scan": {
+    "incoming_files": 2722,
+    "exact_duplicate_file_groups": 33,
+    "groups_involving_arena_737f99e6": 0,
+    "exact_duplicate_package_signature_groups": 0,
+    "action": "Read-only inventory; foreign duplicate groups were not modified or deleted."
+  },
+  "explicit_supersessions": [
+    {
+      "path": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r30/REPORT.md",
+      "stale_claim": "Exact Product main: 2c0a9bb7c91ed7cb1173c8488177877aeb79373b",
+      "correction": "That SHA is the prior anchor. The current remote-main readback is 475e575d387399f5a846abfe44b98f1610378f2d."
+    },
+    {
+      "path": "projects/gb-is-my-strength/incoming/arena-737f99e6/IDENTIFICATION.md",
+      "stale_claim": "The historical checkpoint lists remote HEAD 24b30c6008a9f6ce7b58e4cbcf4cc638a788e956, says no own PR was opened, and lists only r1-r4.",
+      "correction": "The checkpoint is retained as history; PR #870 is merged and r30 is present on main. Current delivery uses a new normal own-branch PR."
+    }
+  ],
+  "limitations": [
+    "The CSS experiment is synthetic source-gate evidence, not a browser, build, live-site, visual, or production acceptance witness.",
+    "The clean-clone rerun is same-agent reproducibility, not an independent-reviewer acceptance witness.",
+    "Historical packages remain evidence at their anchors; their old status statements are not current implementation or ownership proof.",
+    "No Product file or shared MASTER matrix was edited by this cleanup."
+  ]
+}
