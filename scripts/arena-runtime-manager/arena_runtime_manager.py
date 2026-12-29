@@ -75,13 +75,25 @@ def _signal_process_tree(process: subprocess.Popen[str], sig: int) -> None:
             pass
 
 
+def _force_kill_process_tree(process: subprocess.Popen[str]) -> None:
+    """Escalate to SIGKILL on POSIX, or kill the direct child elsewhere."""
+    if os.name == "posix":
+        _signal_process_tree(process, signal.SIGKILL)
+        return
+    try:
+        process.kill()
+    except (ProcessLookupError, OSError):
+        pass
+
+
 def run(cmd: list[str], cwd: pathlib.Path | None = None, env: dict[str, str] | None = None, timeout: int = 900, max_chars: int = 4000) -> dict[str, Any]:
     """Run a child in its own process group and reap it on timeout.
 
     ``subprocess.run(timeout=...)`` kills only the immediate child. Browser,
     npm and shell commands can leave descendants holding pipes or running after
     the manager returns. On POSIX, terminate the whole new session, escalate to
-    SIGKILL, and bound the final pipe-drain wait as well.
+    SIGKILL, and bound the final pipe-drain wait as well. Other platforms get a
+    best-effort terminate/kill of the direct child without assuming POSIX signals.
     """
     started = time.monotonic()
     try:
@@ -108,7 +120,7 @@ def run(cmd: list[str], cwd: pathlib.Path | None = None, env: dict[str, str] | N
             except subprocess.TimeoutExpired as term_timeout:
                 stdout = _captured_text(term_timeout.output) or stdout
                 stderr = _captured_text(term_timeout.stderr) or stderr
-                _signal_process_tree(process, signal.SIGKILL)
+                _force_kill_process_tree(process)
                 try:
                     stdout, stderr = process.communicate(timeout=1.0)
                 except subprocess.TimeoutExpired as kill_timeout:
@@ -133,7 +145,7 @@ def run(cmd: list[str], cwd: pathlib.Path | None = None, env: dict[str, str] | N
                             pass
             exit_code = 124
             timed_out = True
-            error = f"command exceeded {timeout}s timeout; termination sent to its process group"
+            error = f"command exceeded {timeout}s timeout; termination was attempted for the process group or direct child"
     return {
         "command": cmd,
         "exitCode": exit_code,

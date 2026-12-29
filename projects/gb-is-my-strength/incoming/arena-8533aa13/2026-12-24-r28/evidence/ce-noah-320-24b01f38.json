@@ -1,0 +1,714 @@
+{
+ "tool": "ce-noah-320.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "steps": {
+  "chromium153 320x760 light": {
+   "m": {
+    "level": "0",
+    "dark": false,
+    "scale": 0.0252924,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "noah": {
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "abram": {
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "david": {
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "chromium153 320x760 dark": {
+   "m": {
+    "level": "0",
+    "dark": true,
+    "scale": 0.0252924,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "noah": {
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "abram": {
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "david": {
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "chromium153 390x844 light": {
+   "m": {
+    "level": "0",
+    "dark": false,
+    "scale": 0.0309681,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 207,
+      "y": 3316,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "noah": {
+      "x": 196,
+      "y": 3372,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "abram": {
+      "x": 152,
+      "y": 3434,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "david": {
+      "x": 225,
+      "y": 3515,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 233,
+      "y": 3775,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "chromium153 390x844 dark": {
+   "m": {
+    "level": "0",
+    "dark": true,
+    "scale": 0.0309681,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 207,
+      "y": 3316,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "noah": {
+      "x": 196,
+      "y": 3372,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "abram": {
+      "x": 152,
+      "y": 3434,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "david": {
+      "x": 225,
+      "y": 3515,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 233,
+      "y": 3775,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "chromium153 1440x1000 light": {
+   "m": {
+    "level": "0",
+    "dark": false,
+    "scale": 0.0426351,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 737,
+      "y": 2010,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "noah": {
+      "x": 721,
+      "y": 2086,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "abram": {
+      "x": 661,
+      "y": 2172,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "david": {
+      "x": 762,
+      "y": 2283,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 772,
+      "y": 2641,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "chromium153 1440x1000 dark": {
+   "m": {
+    "level": "0",
+    "dark": true,
+    "scale": 0.0426351,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 737,
+      "y": 2010,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "noah": {
+      "x": 721,
+      "y": 2086,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "abram": {
+      "x": 661,
+      "y": 2172,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "david": {
+      "x": 762,
+      "y": 2283,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 772,
+      "y": 2641,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "webkit272 320x760 light": {
+   "m": {
+    "level": "0",
+    "dark": false,
+    "scale": 0.025292,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "noah": {
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "abram": {
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "david": {
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "webkit272 320x760 dark": {
+   "m": {
+    "level": "0",
+    "dark": true,
+    "scale": 0.025292,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 170,
+      "y": 3570,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "noah": {
+      "x": 161,
+      "y": 3616,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "abram": {
+      "x": 125,
+      "y": 3666,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "david": {
+      "x": 185,
+      "y": 3732,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 191,
+      "y": 3944,
+      "w": 4,
+      "h": 3,
+      "area": 12,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "webkit272 390x844 light": {
+   "m": {
+    "level": "0",
+    "dark": false,
+    "scale": 0.030968,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 207,
+      "y": 3339,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "noah": {
+      "x": 196,
+      "y": 3395,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "abram": {
+      "x": 152,
+      "y": 3456,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "david": {
+      "x": 225,
+      "y": 3537,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 233,
+      "y": 3797,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "webkit272 390x844 dark": {
+   "m": {
+    "level": "0",
+    "dark": true,
+    "scale": 0.030968,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 207,
+      "y": 3339,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "noah": {
+      "x": 196,
+      "y": 3395,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "abram": {
+      "x": 152,
+      "y": 3456,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "david": {
+      "x": 225,
+      "y": 3537,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 233,
+      "y": 3797,
+      "w": 5,
+      "h": 3,
+      "area": 18,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "webkit272 1440x1000 light": {
+   "m": {
+    "level": "0",
+    "dark": false,
+    "scale": 0.042635,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 737,
+      "y": 2010,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "noah": {
+      "x": 721,
+      "y": 2086,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "abram": {
+      "x": 661,
+      "y": 2172,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "david": {
+      "x": 762,
+      "y": 2282,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 772,
+      "y": 2641,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     }
+    }
+   }
+  },
+  "webkit272 1440x1000 dark": {
+   "m": {
+    "level": "0",
+    "dark": true,
+    "scale": 0.042635,
+    "totalNodes": 154,
+    "visibleCount": 5,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "boxes": {
+     "adam": {
+      "x": 737,
+      "y": 2010,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "noah": {
+      "x": 721,
+      "y": 2086,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "abram": {
+      "x": 661,
+      "y": 2172,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "david": {
+      "x": 762,
+      "y": 2282,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     },
+     "jesus": {
+      "x": 772,
+      "y": 2641,
+      "w": 7,
+      "h": 5,
+      "area": 35,
+      "inDom": true
+     }
+    }
+   }
+  }
+ }
+}

@@ -180,6 +180,49 @@ class RuntimeManagerTransportTests(unittest.TestCase):
         self.assertFalse(missing["timedOut"])
         self.assertIn("FileNotFoundError", missing["error"])
 
+    def test_run_timeout_escalates_without_posix_signal_constants_on_other_platforms(self):
+        class TimeoutProcess:
+            pid = 12345
+            returncode = None
+            stdout = None
+            stderr = None
+            calls = 0
+            terminated = False
+            killed = False
+
+            def communicate(self, timeout=None):
+                self.calls += 1
+                if self.calls <= 2:
+                    raise subprocess.TimeoutExpired(
+                        ["fake-command"], timeout, output=b"partial stdout", stderr=b"partial stderr"
+                    )
+                self.returncode = -9
+                return "partial stdout", "partial stderr"
+
+            def terminate(self):
+                self.terminated = True
+
+            def kill(self):
+                self.killed = True
+                self.returncode = -9
+
+            def wait(self, timeout=None):
+                return self.returncode
+
+        class NonPosixSignals:
+            SIGTERM = manager.signal.SIGTERM
+
+        process = TimeoutProcess()
+        with mock.patch.object(manager.os, "name", "nt"):
+            with mock.patch.object(manager, "signal", NonPosixSignals):
+                with mock.patch.object(manager.subprocess, "Popen", return_value=process) as popen:
+                    result = manager.run(["fake-command"], timeout=1)
+        self.assertFalse(popen.call_args.kwargs["start_new_session"])
+        self.assertTrue(process.terminated)
+        self.assertTrue(process.killed)
+        self.assertEqual(result["exitCode"], 124)
+        self.assertTrue(result["timedOut"])
+
     @unittest.skipUnless(sys.platform.startswith("linux"), "process-group timeout test needs Linux")
     def test_run_timeout_kills_process_group_descendants(self):
         with tempfile.TemporaryDirectory(prefix="arena-run-process-group-") as td:

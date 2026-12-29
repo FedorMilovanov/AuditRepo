@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "2026-12-10",
+  "project": "gb-is-my-strength",
+  "sourceRepository": "FedorMilovanov/gb-is-my-strength",
+  "source": {
+    "sha": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
+    "ref": "refs/heads/main",
+    "archiveUrl": "https://codeload.github.com/FedorMilovanov/gb-is-my-strength/tar.gz/4c46b1693e19cc81ee27bc84f00524d5fe154745",
+    "archiveRoot": "gb-is-my-strength-4c46b1693e19cc81ee27bc84f00524d5fe154745/",
+    "archiveSha256": "bf82eb2acaf2e744d55beba2b7266ae557a512a1d42c4858cf4bc3fe13ce3020",
+    "headReadback": "evidence/product-main-head.txt",
+    "exactArchiveBuild": true,
+    "syntheticSnapshotUsedAsBuildSource": false,
+    "productCheckoutModified": false
+  },
+  "buildSource": {
+    "kind": "exact-codeload-commit-archive",
+    "extraction": "fresh disposable extraction",
+    "buildRoot": "/tmp/product-current-4c46e169",
+    "distCommittedToProduct": false,
+    "auditRepoContainsDist": false
+  },
+  "toolchain": {
+    "node": "v22.23.4",
+    "npm": "10.9.8",
+    "astro": "7.4.12",
+    "pagefind": "1.5.2",
+    "buildInstant": "2026-12-10T00:00:00.000Z",
+    "runtimePackage": {
+      "name": "node-linux-x64",
+      "version": "22.23.4",
+      "registryUrl": "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-22.23.4.tgz",
+      "sha256": "863007afa4c3b4dbfb01f599d74a21830d71ee1ac5a913b5e15e8906a9882340"
+    }
+  },
+  "commands": {
+    "install": "npm ci --ignore-scripts",
+    "productionLikeBuild": "GB_BUILD_INSTANT=2026-12-10T00:00:00.000Z npm run strangler:build:production-like",
+    "pagefind": "npm run pagefind:build:dist"
+  },
+  "results": {
+    "install": {
+      "status": "PASS",
+      "packagesAdded": 378,
+      "packagesAudited": 379,
+      "npmAuditVulnerabilitiesReported": "8 (5 moderate, 3 high); not used as a product acceptance claim"
+    },
+    "astroCheck": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "hints": 7
+    },
+    "productionLikeBuild": {
+      "status": "PASS",
+      "pages": 115,
+      "copiedLegacyFiles": 1088,
+      "distFiles": 1561,
+      "htmlFiles": 120,
+      "readerLinearTextProjection": "PASS",
+      "cspWasmVerification": "PASS",
+      "pastorSeriesGuards": "PASS"
+    },
+    "pagefind": {
+      "status": "PASS",
+      "indexedPages": 106,
+      "indexedWords": 29396,
+      "languages": ["ru"],
+      "filters": 0,
+      "sorts": 0
+    }
+  },
+  "logs": {
+    "npmCiSha256": "620ae3ac4a14d610761ed94c842e12cb0a62c4792ee4db1fe6bdf26d3d952fe4",
+    "productionLikeBuildSha256": "629eb986d8f98a362f138cff71f8a988db4ba8c4cce4e08d1790cc069b463444",
+    "pagefindSha256": "8a931c83cad19eb0656245a9a7408299156761fd6519281ee866f76b31de6938"
+  },
+  "runtimeCoverage": {
+    "browserStatus": "NOT_RUN",
+    "reason": "No launchable Chromium or WebKit executable was present in the sandbox; no fallback or synthetic browser evidence was used.",
+    "chromium": "NOT_RUN",
+    "webkit": "NOT_RUN",
+    "searchScripture": "NOT_RUN",
+    "readerFindings": "NOT_RUN"
+  },
+  "readOnlyBoundary": {
+    "productRepositoryModified": false,
+    "productSourceFilesModified": false,
+    "productPrModified": false,
+    "productReleasePromoted": false,
+    "historical475e575dEvidencePromoted": false
+  }
+}
