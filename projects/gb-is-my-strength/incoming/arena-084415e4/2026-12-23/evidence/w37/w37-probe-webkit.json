@@ -1,0 +1,484 @@
+{
+ "meta": {
+  "engine": "webkit",
+  "base": "http://127.0.0.1:8788",
+  "note": "wave-37 probes: HEADER-LABEL tap matrix (both engines), F3 route census, W57 presence (WebKit new)"
+ },
+ "engineVersion": "27.2",
+ "headerLabel": [
+  {
+   "theme": "light",
+   "width": 375,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 155,
+    "w": 67
+   },
+   "ink": {
+    "x": 104,
+    "right": 155,
+    "w": 50.9
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 155,
+    "right": 199
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 153,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 375,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 155,
+    "w": 67
+   },
+   "ink": {
+    "x": 104,
+    "right": 155,
+    "w": 50.9
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 155,
+    "right": 199
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 153,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "light",
+   "width": 390,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 170,
+    "w": 82
+   },
+   "ink": {
+    "x": 111.8,
+    "right": 170,
+    "w": 58.2
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 170,
+    "right": 214
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 168,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 390,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 170,
+    "w": 82
+   },
+   "ink": {
+    "x": 111.8,
+    "right": 170,
+    "w": 58.2
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 170,
+    "right": 214
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 168,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "light",
+   "width": 401,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 91.5,
+    "right": 174,
+    "w": 82.5
+   },
+   "ink": {
+    "x": 115.7,
+    "right": 173.9,
+    "w": 58.2
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 175.8,
+    "right": 219.8
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 171.9,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 401,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 91.5,
+    "right": 174,
+    "w": 82.5
+   },
+   "ink": {
+    "x": 115.7,
+    "right": 173.9,
+    "w": 58.2
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 175.8,
+    "right": 219.8
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 171.9,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "light",
+   "width": 430,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 96,
+    "right": 194,
+    "w": 98
+   },
+   "ink": {
+    "x": 135.8,
+    "right": 194,
+    "w": 58.2
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 198,
+    "right": 242
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 192,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 430,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 96,
+    "right": 194,
+    "w": 98
+   },
+   "ink": {
+    "x": 135.8,
+    "right": 194,
+    "w": 58.2
+   },
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 198,
+    "right": 242
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 192,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": true,
+    "openThings": [
+     "reader-rail-fold-toggle",
+     "gbsTocToggle",
+     "reader-mobile-menu-trigger",
+     "mobPartTocBtn",
+     "gbat-hd"
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  }
+ ],
+ "f3census": [
+  {
+   "route": "kod-da-vinchi",
+   "studyHost": false,
+   "quizLaunch": true,
+   "quizPlaceholder": true,
+   "summaries": [
+    "Полное оглавление6 разделов · ",
+    "",
+    "",
+    ""
+   ],
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+  },
+  {
+   "route": "kak-hranit-serdce",
+   "studyHost": true,
+   "quizLaunch": false,
+   "quizPlaceholder": false,
+   "summaries": [
+    "Проверь себя"
+   ],
+   "bodyClass": "gbs-world"
+  },
+  {
+   "route": "lot-i-sodom",
+   "studyHost": false,
+   "quizLaunch": true,
+   "quizPlaceholder": true,
+   "summaries": [
+    "Полное оглавление6 разделов · ",
+    "",
+    "",
+    ""
+   ],
+   "bodyClass": "gbs-paper lot-page gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview n"
+  },
+  {
+   "route": "hermenevtika",
+   "studyHost": false,
+   "quizLaunch": true,
+   "quizPlaceholder": true,
+   "summaries": [
+    "Сноски и связь с редакцией",
+    "Полное оглавление6 разделов · ",
+    "",
+    ""
+   ],
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+  },
+  {
+   "route": "dzhon-gill",
+   "studyHost": true,
+   "quizLaunch": false,
+   "quizPlaceholder": true,
+   "summaries": [
+    "Коротко6 фрагментов ›",
+    "Полное оглавление2 раздела · 1",
+    "Все части серии4 части›",
+    "Английский текст у Риппона"
+   ],
+   "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shel"
+  }
+ ],
+ "w57presence": [
+  {
+   "width": 1121,
+   "theme": "light",
+   "found": true,
+   "visible": false,
+   "w": 1121,
+   "h": 0
+  },
+  {
+   "width": 1121,
+   "theme": "dark",
+   "found": true,
+   "visible": false,
+   "w": 1121,
+   "h": 0
+  },
+  {
+   "width": 1366,
+   "theme": "light",
+   "found": true,
+   "visible": false,
+   "w": 1366,
+   "h": 0
+  },
+  {
+   "width": 1366,
+   "theme": "dark",
+   "found": true,
+   "visible": false,
+   "w": 1366,
+   "h": 0
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+G09 cycle-15 — Product-main anchor verification at 077097203acb57556fc18fbc50c70e0763cafb4c
+(2026-12-29, ШТУРМАН independent audit lane; Product READ-ONLY; local built dist of main;
+probes c15/c15b/c15c, in-page errors [] after dedupe)
+========================================================================
+
+Anchor context
+--------------
+Product main `077097203acb` = Merge PR #2621 (2026-12-29T04:44:26Z). MAX's
+same-day reliability package #2623 (map-atlas placement guards/contracts,
+Levant placements) touches no genealogy files (file list checked via API).
+Product #2536 remains OPEN at `462af36f17395d738391245877bba01a5eea9e38`
+unchanged (behind; its base is 191 commits behind main). Cycles 11-14
+witnesses stay exact-head on the branch; this cycle adds the first
+main-anchor witness so the eventual resulting-main delta reverify has a
+baseline, and to pin the scope of the HISTORY-BACK row.
+
+Information architecture difference (observed, not judged)
+----------------------------------------------------------
+On main, /rodosloviye/ is a landing page («От Адама до Христа», three-entry
+research section) with the classic genealogy app EMBEDDED below the fold;
+the app lazy-mounts on scroll into view. Chrome: «Мф / Лк», «Тур», line
+filters (Все/Мессианская/Каинова/Прочие), «✦ Нить», zoom +/−/⌖/⊞; canvas
+is react-flow. There are NO spatial scenes, era rail, minimap rail,
+«Навигатор» drawer, or «Классический граф» toggle on main (desktop and
+mobile inventories identical). The branch restructures this into a
+full-route spatial app — context for the owner rebase, not a finding.
+
+Behaviour witnessed on main (real clicks/typing)
+-------------------------------------------------
+- Boot state: «Показано 5 из 154» (overview thread), filters present.
+- Classic search: typing «Иаков» -> «Показано 154 из 154».
+- Line filter «Мессианская»: -> «Показано 5 из 112».
+- Zoom +/-/reset controls respond without errors.
+- «Мф / Лк» opens the comparison overlay «Две родословные Христа»:
+  from-David lists with per-entry references (Мф 1:6... / Лк 3:31...),
+  honest divergence (через Соломона 29 записей vs через Нафана 43 записи),
+  shared-person marker explained in the footnote. Legible; no defect seen.
+Frames: img/g15-main-landing-07709720.jpg, img/g15-main-mflk-07709720.jpg.
+
+HISTORY-BACK row scope (key outcome)
+------------------------------------
+The replaceState spatial<->classic toggle mechanism behind
+`GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE` does not exist on main:
+there is no mode toggle to replace state with (overlays are in-place;
+history.length stayed 2->2 and the URL never changed in c15c; Back from a
+fresh single-entry load exits the app, which is baseline browser
+behaviour, not a broken mode-return). Conclusion: the defect is
+INTRODUCED by the #2536 branch, not inherited from main. Row text and
+arithmetic unchanged; this receipt is the scope witness.
+
+Harness discards (recorded honestly)
+------------------------------------
+probe-c15's first segments ran before the below-fold app mounted (clicks
+null); its goBack reading, and the same reading in c15b, are invalid as
+toggle tests because main has no toggle. Corrected sequence (scroll into
+view, wait for mount) ran in c15b/c15c. No in-page errors in any run.
+
+Verdict
+-------
+Main-anchor witness delivered. No new defects on main within this pass;
+no rows added/removed; arithmetic unchanged (direct 38 / active 63).
+The branch rows keep their exact-head witnesses; when #2536 merges, the
+resulting-main delta reverify now has both anchors (462af36f and
+07709720) to diff against. No Product PASS claimed.
+
+Frames (md5):
+- img/g15-main-landing-07709720.jpg md5 edc116a37f545269e2791cc51a6c83f9
+- img/g15-main-mflk-07709720.jpg md5 8cbd7a0f664d5e6f5d93686c7302828f
