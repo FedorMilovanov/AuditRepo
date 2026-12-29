@@ -1013,6 +1013,17 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Evidence: `../incoming/ce1a1eed/2026-12-10/evidence/g09-reconfirm-462af36f-2026-12-28.txt` §3 (live runs + source segments); no frame claimed for this console-level boundary.
 
 
+
+
+## Current-main Atlas gate recheck — Product `6bc57ac44278699898bb8bca739a5b6462beefb1`
+
+- **Scope:** update the existing `GBS-ATLAS-LABEL-MARKER-COLLISIONS-AND-GATE-UNWIRED` row only. No Product mutation, no new ID, no retirement, and no arithmetic change.
+- **Executable result:** on the exact Product `main@6bc57ac44278699898bb8bca739a5b6462beefb1`, `node scripts/atlas-gate.js <slug>` across all 11 routes gives **5/11 PASS and 6/11 G2 FAIL**. The red maps retain **43 marker pairs**, split by the current model into **27 `dot-overlap` and 16 `decoration-clash`**.
+- **Classification boundary:** `node scripts/atlas-marker-pile-audit.mjs --check` independently passes **43 intentional / 0 unintentional piles**, while the same structural geometry reports 0 label↔label, label↔marker, clipped-label, and safe-area findings. The current evidence therefore proves a reproducible G2 policy/allowlist gap and unresolved CI wiring, not 43 proven user-visible label defects. Four close pairs lack explicit anchor/leader metadata and remain a required Product decision boundary: `melachim` (`shechem_kings × samaria`, `megiddo_kings × jezreel`), `shoftim` (`timnah × sorek`), and `yeshua` (`nazareth × nain`).
+- **CI scope:** `.github/workflows/map-archaeology-source-registry.yml` contains only the `atlas-gate.js` syntax check plus `atlas-gate-enrich-contract-test.js`; no live per-map gate invocation is wired. The placement browser contract dynamically inventories route fixtures but mounts them on `/karty/ishod/`, so it is not native live-route acceptance.
+- **Disposition:** keep the row **OPEN**. Product should make intentional-pile metadata/allowlisting explicit, keep unannotated pairs red until annotated or repaired, wire the 11-map gate into CI, and separately verify native routes. No browser or owner acceptance is claimed because no browser executable is available in this environment.
+- **Evidence:** `projects/gb-is-my-strength/verification/current-main-atlas-gate-recheck/REPORT.md` and `evidence/atlas-current-main.json`; AuditRepo main at audit `c2da9a3d9beaba4fd66b5fb5614fab75013b5b19`.
+
 ## 2026-12-29 — Reader header-label current-main carry-forward
 
 - **Scope:** update the existing `GBS-READER-MOBILE-HEADER-LABEL-HIT-ZONE-OVERFLOW` row only; no new finding, no Product mutation, and no resurrection of the retired `SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE` lane.
