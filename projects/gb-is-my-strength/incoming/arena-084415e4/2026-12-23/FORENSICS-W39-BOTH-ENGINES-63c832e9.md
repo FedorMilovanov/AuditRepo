@@ -7,9 +7,10 @@ AuditRepo lane `arena/084415e4-auditrepo`. **Date:** 2026-12-29.
 work integrated and mutually verified. W2 source witness + W4 full harness
 (both engines) + HEADER-LABEL probe + kak diagnostic. **No Product writes.**
 
-**Headline: no matrix row is closed and no row is upgraded; arithmetic is now
-64** (коллега ЛОЦМАН admitted `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` in
-#899 — accepted as-is; this wave changes no counts). MAX's arena-recovery wave
+**Headline: no matrix row is closed and no row is upgraded; arithmetic is
+63 at sync** (коллега ЛОЦМАН admitted `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED`
+in #899 →64, then closed it in #914 — live pointer == main `63c832e9` — →63;
+both accepted as-is; this wave changes no counts). MAX's arena-recovery wave
 landed on Product main (`6bc57ac4 → 63c832e9`, 12 commits / 58 files) and
 **did change two mechanism-adjacent files** (`css/floating-cluster.css`,
 `css/site.css`) plus both article layouts — the first delta in four waves
@@ -30,7 +31,7 @@ blocks identical either way).
 
 | Object | SHA / state |
 |---|---|
-| AuditRepo main (lane base) | `9dc6638b0909` (PR #907); matrix **64 units** (#899 admission) |
+| AuditRepo main (lane base) | `9dc6638b0909` (PR #907), synced to `396fb801` (#914) at delivery; matrix **63 units** (#899 admission → #914 closure) |
 | Product main (anchor) | `63c832e926de6eacf8ea929f5be7c4dacd225cb5` |
 | Delta `6bc57ac4 → 63c832e9` | 12 commits / 58 files — MAX arena-recovery: contract hardening, deploy workflow, settings-overlay CSS, layouts, sw, content; **floating-cluster.css + site.css changed**, 4 JS/astro mechanisms blob-identical |
 | Product PR #2622 (MAX SOLO) | OPEN draft, head `9377cbd9` unchanged; hosted 43S/3sk/0F (dual-lane recount agreement); BEHIND |
@@ -112,7 +113,7 @@ independently recorded `studyHostPresent=false` on both engines).
 
 ## 5. Row status after wave-39
 
-**No row closed, no row upgraded; 64 units (colleague's +1 stands).** All
+**No row closed, no row upgraded; 63 units at sync (colleague +1 then −1, §4).** All
 five findings reproduce at the current anchor on both engines (fourth
 consecutive anchor for the shape). HEADER-LABEL: mechanical boundary ×4
 anchors, owner acceptance pending. F3: kak premise re-proven with committed

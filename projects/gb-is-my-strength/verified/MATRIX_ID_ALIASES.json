@@ -506,6 +506,10 @@
     "GENEALOGY-DATA-INTEGRITY": {
       "status": "informational",
       "reason": "Grouping label for the genealogy integrity package (space-id, lineage trace, dangling children, missing ErrorBoundary share one data/logic root per wave3 root-cause note), not a standalone finding. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED": {
+      "status": "retired",
+      "reason": "2026-12-29: closed as verified-current at Product main 63c832e92 after waves 57-59 (admission r55, narrowing r56, closure r57): two successful Deploy runs (52553050977/52558041663), live current.json pointer == promoted release == current main (digest sha256:a12558dc...), governed pairs intact by direct recount. See verified/CLOSURE_LEDGER.md and incoming/arena-8533aa13/2026-12-29-r57/REPORT.md."
     }
   },
   "ignoredTokens": []
