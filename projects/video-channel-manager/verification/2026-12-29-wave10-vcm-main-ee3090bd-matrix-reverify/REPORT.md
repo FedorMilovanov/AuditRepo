@@ -9,7 +9,7 @@
   - `Quote schedule / 0 12 * * *` (`52596608595`), `Quote schedule / 0 10 * * *` (`52578308278`) — `success`
   - `Charnock schedule / 11 10 * * 2,5` (`52579598397`), `Charnock schedule / 37 9 * * 2,5` (`52575275734`) — `success`
   - `Milovi Telegram feed quality` (`52572314458`) — `success`
-  - `HymnsForGod scheduled hymn-study poster`: `52573839567` (`success`), followed by `52579788451` (`failure` in `scheduled-publish` step `Prepare strict-next scheduled dispatch with fresh target proof`).
+  - `HymnsForGod scheduled hymn-study poster`: `52573839567` (`success`, `manual-control`), followed by `52579788451` (`failure` in `scheduled-publish` step `Prepare strict-next scheduled dispatch with fresh target proof` because `state/lordchrist-telegram` `content/telegram/hymnsforgod/cycle-2027-01-redated-v3/ledger.json` holds `hymnsforgod-adeste-fideles` in `state: "unknown"`, `provider_effect: "may_exist"` from pre-`#1492` run `52565198720` with `last_error: "Telegram returned rich text that differs from the exact provider payload"`).
 
 ## Verified changes against `MASTER_BUG_MATRIX.md`
 
