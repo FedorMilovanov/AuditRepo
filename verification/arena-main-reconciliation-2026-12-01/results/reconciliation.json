@@ -106,18 +106,18 @@
     ],
     "mainChecks": {
       "checkRuns": 2,
-      "success": 1,
+      "success": 2,
       "failure": 0,
-      "nonterminal": 1,
-      "queued": 1,
+      "nonterminal": 0,
+      "queued": 0,
       "inProgress": 0,
       "combinedStatus": "pending",
       "combinedStatusContexts": 0,
       "observedRuns": [
         {
           "name": "preflight",
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "validate",
@@ -176,7 +176,7 @@
       "forcePush": false,
       "assignedBranchPr": "not found",
       "intendedTarget": "origin/arena/644d5a58-auditrepo",
-      "snapshotScope": "Post-rebase state after the initial report addendum; Product-main checks captured at 131 runs before this final status-refresh commit and before the non-force push.",
+      "snapshotScope": "Post-rebase state after the initial report addendum; latest AuditRepo-main check snapshot has both runs succeeded and Product-main snapshot has 131 runs; captured before this final status-refresh commit and before the non-force push.",
       "reconciliationCommitCreated": true
     },
     "postSyncReconciliationCommit": "bb0824e699d8694620426f66e364c173731b9015",
