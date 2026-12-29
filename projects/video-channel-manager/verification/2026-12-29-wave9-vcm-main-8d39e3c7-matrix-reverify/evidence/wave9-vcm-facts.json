@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-29T12:22:59.878444+00:00",
+  "vcmMain": {
+    "head": "8d39e3c744e4478ed5a2fa6be557149cc03f19ca",
+    "subject": "Merge pull request #1488 from FedorMilovanov/arena/a0915097-video-channel-manager"
+  },
+  "vcmOutcome": {
+    "transportConsistentSuccessAndRejection": true,
+    "cliTracksProviderInvokedBeforeAdapter": true,
+    "cliAtomicOutcomeWrite": true,
+    "charnockChecksOkIsTrueAndNoErrorCode": true
+  },
+  "vcmRetry": {
+    "outcomeSerializesRetryAfterWithTimestamp": true,
+    "retryPolicyValidRetryAfterAndPlanRetry": true,
+    "quoteV6ReadsCommittedRetryHistory": true,
+    "backlogClassifiesConfirmedAbsent": true
+  },
+  "vcmQuoteAdmission": {
+    "admissionJobIsolatedConcurrency": true,
+    "writerJobQueueMax": true
+  },
+  "vcmSlotDeadman": {
+    "backlogBoundSchedule": true,
+    "queueLifecycleTracksPendingWindowStatus": true
+  }
+}
