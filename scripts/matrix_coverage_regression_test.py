@@ -11,6 +11,7 @@ import matrix_coverage_contexts
 from matrix_coverage_lib import (
     build_report,
     coverage_projects_for_changed_paths,
+    matrix_coverage_triggered,
 )
 
 MATRIX = """# MASTER
@@ -98,7 +99,20 @@ def expect_value_error(project: pathlib.Path, needle: str) -> None:
         raise AssertionError(f"expected ValueError containing {needle!r}")
 
 
+def assert_validate_workflow_uses_shared_coverage_trigger() -> None:
+    workflow = (
+        pathlib.Path(__file__).resolve().parent.parent
+        / ".github" / "workflows" / "auditrepo-validate.yml"
+    )
+    text = workflow.read_text(encoding="utf-8")
+    if "matrix_coverage_triggered(changed)" not in text:
+        raise AssertionError(
+            "AuditRepo Validate must use the canonical matrix coverage trigger"
+        )
+
+
 def main() -> int:
+    assert_validate_workflow_uses_shared_coverage_trigger()
     entries = {
         "ALIAS-ONE": {
             "status": "alias",
@@ -441,6 +455,10 @@ def main() -> int:
         assert resolve("scripts/matrix_coverage_lib.py") == ["gb-is-my-strength"]
         assert resolve("scripts/matrix_coverage_regression_test.py") == ["gb-is-my-strength"]
         assert resolve(".github/workflows/auditrepo-deep-audit.yml") == ["gb-is-my-strength"]
+        validate_workflow = ".github/workflows/auditrepo-validate.yml"
+        assert matrix_coverage_triggered([validate_workflow])
+        assert resolve(validate_workflow) == ["gb-is-my-strength"]
+        assert not matrix_coverage_triggered(["scripts/validate_audit_repo.py"])
         assert resolve(
             "scripts/matrix_coverage_contexts.py",
             "projects/project/reverify/current.md",
