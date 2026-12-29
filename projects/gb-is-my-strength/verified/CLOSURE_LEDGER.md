@@ -1048,3 +1048,10 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **ADMITTED as a fresh systems row** for the current pipeline regression; the historical closure of `SYS-STRICT-NATIVE-PUBLICATION-COMPLETION` (12 successful deploys in an earlier era) is not reopened and its evidence stands.
 - Arithmetic: systems 20→21, active 63→64 (direct 39, improvements 3, residual 1 unchanged); `MASTER_BUG_MATRIX.md` summary table + section header updated in the same commit.
 - Evidence: `../incoming/arena-8533aa13/2026-12-29-r55/REPORT.md` and `evidence/deploy-chain.txt`; lane context waves r49–r54.
+
+## 2026-12-29 — promotion pipeline stall narrowed: deploys succeed again at `63c832e92` (ЛОЦМАН, wave 58)
+
+- Scope: narrow `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` only; no closure, arithmetic unchanged (systems 21, active 64).
+- Product evidence: `Deploy to GitHub Pages` runs 52553050977 and 52558041663 @`63c832e926de6eacf8ea929f5be7c4dacd225cb5` completed/success (attempt 1, 2 jobs, 0 failures each); deployments API `github-pages` record 8935275636 sha=`63c832e92` created 2026-12-29T15:56:37Z. Governed pairs direct-recount intact at the promoted head (css 245545B md5 `9719796a` == sw literal `?v=9719796a`; argon `df763beb…` 155948B and preview `705e20db…` 156584B == MANIFEST).
+- Disposition: **NARROWED** — promotion step demonstrably succeeds again; row stays open because the closure boundary (live `current.json` pointer == promoted release) could not be read back (observer egress to gospod-bog.ru unavailable, HTTP 000) and sustained success across subsequent heads is not yet witnessed.
+- Evidence: `../incoming/arena-8533aa13/2026-12-29-r56/REPORT.md` and `evidence/deploy-recovery.txt`; admission evidence in r55.
