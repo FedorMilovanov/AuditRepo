@@ -571,3 +571,23 @@ Closed history does not remain in the active engineering matrix. Detailed histor
 - External-property reverify: GSC Wizard and Windsor still expose only GA4 properties `537251354` and `547331637`; an Admin/API-backed `measurement_id + stream_id + stream_name + hostname` query returns only Milovi Cake `G-94ZZ5B8YNY` / stream `14860814056` / `milovicake.ru`, while TLP property `547331637` returns no stream row. Production `G-6NT4248RKK` remains unmapped and was not guessed or rotated.
 - Matrix disposition: P1 stays 1, P2 `4 → 3`, P3 stays 0, total active `5 → 4`.
 - Detailed evidence: `../reverify/REVERIFY_3963f2f_2026-09-12_analytics-consent-closure.md`.
+
+
+## 2026-09-13 — live community abuse authority closed
+
+- Scope: `TLP-COMM-ABUSE-001`; production Worker/D1/Turnstile authority only.
+- Result:
+  - closed-by-live-readiness: `/health` returned HTTP 200 with ready D1, target authority and writes authority;
+  - closed-by-target-authority: authenticated non-canonical mutation returned HTTP 404 `unknown_target`;
+  - closed-by-concurrency: two identical concurrent comment writes converged to one public row with two HTTP 200 responses;
+  - closed-by-idempotency: stable replay returned HTTP 200 with `idempotent=true`;
+  - closed-by-immutable-id: changed payload and rotated-actor reuse both returned HTTP 409 `comment_id_conflict`;
+  - closed-by-cooldown: concurrent distinct IDs for one actor produced one HTTP 200 and one HTTP 429 `comment_cooldown`, with exactly one persisted candidate;
+  - closed-by-identity-boundary: two distinct real Managed Turnstile-backed anonymous sessions exercised the live Worker without registration, test keys or secret reads;
+  - closed-by-cleanup: accumulated synthetic proof comments and ratings were enumerated in production D1 and removed exactly; helpful votes were zero and shared rate buckets were intentionally preserved;
+  - terminal public post-condition: Pushkin summary returned `ratingCount=0`, `commentCount=0`, public proof IDs were absent and `/health` remained fully green.
+- Product current evidence: `main@e5d34db4106533cad17f80ce6c52782330803dff`; exact Pages run `34722831954` completed success.
+- Product #505 adds the reusable operator live certifier; this closure is based on the directly observed production outcomes and does not claim its hidden-TTY prompt flow was executed in this transaction.
+- Preserved boundaries: `TLP-DISCOVERY-001`, `TLP-AUDIT-004` and `TLP-ANALYTICS-PROPERTY-001` are unchanged.
+- Matrix disposition: P1 `1 → 0`, P2 stays `3`, P3 stays `0`, total active `4 → 3`.
+- Detailed evidence: `../reverify/REVERIFY_e5d34db_2026-09-13_community-live-terminal-closure.md`.
