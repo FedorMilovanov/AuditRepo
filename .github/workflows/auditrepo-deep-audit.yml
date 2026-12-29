@@ -119,7 +119,7 @@ jobs:
         run: node scripts/repository_history_forensic_audit.mjs --strict
 
       - name: Verify tracked tree is unchanged
-        run: git diff --exit-code
+        run: git diff HEAD --exit-code
 
       - name: Upload forensic inventory
         if: always()
