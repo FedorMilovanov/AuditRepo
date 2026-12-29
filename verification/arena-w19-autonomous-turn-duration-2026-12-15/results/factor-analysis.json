@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "2026-12-15-w19-factor-analysis-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "rootCause": [
+    "completionCriterion",
+    "planningStrategy"
+  ],
+  "rootCauseStatement": "The difference is not the presence of PROACTIVE EXECUTION: the same canonical Operating Model already says that a personal package, CI wait, review wait or absence of a new personal assignment does not end an active mission, and defines a justified stop. The observed difference is the local turn-end predicate. Линза-13 stops only at a real external gate or exhaustion of known authorized work and keeps a self-generated evidence queue; MAX GB treats one useful block, a short owner question, ACK, NEEDS REVIEW or HOLD as the end of a turn despite available work.",
+  "ranking": [
+    {
+      "factor": "completionCriterion",
+      "rank": 1,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": [
+        "AUDITREPO_OPERATING_MODEL.md §16–24: PROACTIVE EXECUTION and explicit justified-stop rule",
+        "ARENA_CORE_PROMPT.md §5: perform all useful permitted actions and verify the result",
+        "results/drive-surface.json: short-turn stop predicates such as one short owner question, waiting for an answer, NEEDS REVIEW and HOLD",
+        "results/turn-policy-replay.json: changing only the stop predicate changes tool-call density by an order of magnitude"
+      ],
+      "limits": "Cross-agent compliance remains PARTIAL/PENDING; this is a policy replay plus dated event correlation, not access to another agent's internal state."
+    },
+    {
+      "factor": "planningStrategy",
+      "rank": 2,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": [
+        "W16–W18 receipts show a self-generated queue: read comments → map findings → patch → negative controls → receipts → patch/manifest → commit/push/readback → exact-head CI → PR update → final answer",
+        "Each step emits a receipt that names the next verifiable step; a summary is not a queue item"
+      ],
+      "limits": "The strategy is portable as a command, not as a new registry or workflow."
+    },
+    {
+      "factor": "taskScale",
+      "rank": 3,
+      "status": "PARTIAL",
+      "evidence": [
+        "Active AuditRepo mission has 88 commits from MAIN, one delivery PR #762, external CI/review/merge gates and accumulated audit findings",
+        "Drive visual-production documents describe narrow owner-selected frames, BATTLE votes and HOLD/NEEDS REVIEW states"
+      ],
+      "limits": "A broad mission supplies runway, but the user reports substantial work remained in short MAX GB turns; scale alone does not explain the stop."
+    },
+    {
+      "factor": "context",
+      "rank": 4,
+      "status": "PARTIAL",
+      "evidence": [
+        "Cumulative W11–W18 session memory, exact evidence rules and one active ref/PR provide a dense next-step backlog",
+        "W19 read 2321 issue/PR comments and the connected Drive surface before deciding"
+      ],
+      "limits": "More context can increase available work; it does not force an agent to continue. A short-turn agent can still summarize and stop with the same context."
+    },
+    {
+      "factor": "sessionConfiguration",
+      "rank": 5,
+      "status": "NOT_TESTED",
+      "evidence": [
+        "Same Arena Agent Mode repository/tool surface is visible; W16–W18 had Drive off and W19 has Drive on while still producing a dense turn",
+        "No hard 40–100 second timeout is visible in the host tool contract; W18 waited for exact-head CI inside one turn"
+      ],
+      "limits": "Internal session limits, routing and quotas are not exposed to this session."
+    },
+    {
+      "factor": "orchestrator",
+      "rank": 6,
+      "status": "NOT_TESTED",
+      "evidence": [
+        "The platform accepted many sequential and parallel tool calls inside one response; no orchestrator refusal ended W16–W18 turns at 40–100 seconds",
+        "GitHub Actions and connector pauses are external waits, not evidence of a per-turn cap"
+      ],
+      "limits": "No server-side orchestrator telemetry was available."
+    },
+    {
+      "factor": "model",
+      "rank": 7,
+      "status": "NOT_TESTED",
+      "evidence": [
+        "Arena.ai Agent Mode uses different models; this session does not disclose, confirm or infer a model family, version or provider",
+        "Drive W86 empirical findings explicitly excluded model ranking and guessing at the underlying model",
+        "No A/B comparison of named models was performed and none is claimed"
+      ],
+      "limits": "Model attribution cannot be measured from inside this session. It is neither confirmed nor excluded as a contributing variable."
+    }
+  ],
+  "directivePresence": {
+    "ownerDirective688": "2026-12-08 collaborative peer acceptance and repair; CORE already owned by open PR #673, ACD by #608",
+    "proactiveExecution": "AUDITREPO_OPERATING_MODEL.md §16–24",
+    "specialDirectives": "PR #734 comment 7604001419: MAX ATLAS engineering bureau, portable TS/SVG modules, no new registry/CI gate, QUALITY FIRST / PROACTIVE EXECUTION",
+    "driveExactPhraseSearch": "fullText contains 'PROACTIVE EXECUTION' returned 0 files"
+  },
+  "selectedIntervention": "short universal command",
+  "coreClarificationSelected": false,
+  "newRegulationCreated": false,
+  "crossAgentTransfer": "PARTIAL",
+  "externalGate": "PENDING independent replay by another agent in its own writer lane"
+}

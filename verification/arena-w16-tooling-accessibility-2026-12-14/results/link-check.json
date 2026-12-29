@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2026-12-14-w16-link-check-1",
+  "baseHead": "95b5c1275c838ea066e8277760f9db75f11e1bd3",
+  "changedFileCount": 69,
+  "markdownFileCount": 16,
+  "brokenLinks": [],
+  "protectedFilesModified": [],
+  "extraRestoreCommandMarkdown": [],
+  "canonicalRestoreFile": "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
+  "canonicalRestoreCommandPresent": true,
+  "statusReconciliationPresent": true,
+  "noNormativeWorkflowEnumInGuide": true,
+  "w16MasterNavigationPresent": true,
+  "readmeWaveLinksPresent": true,
+  "readmeAdditiveOnly": true,
+  "hunkOwnershipOk": true,
+  "historicalW14W15PackagesUntouched": true,
+  "historicalJsonReceiptsUntouched": true,
+  "immutableManifestsAndPatchesUntouched": true,
+  "rootLayoutOk": true,
+  "agentNameInReport": true,
+  "ok": true
+}

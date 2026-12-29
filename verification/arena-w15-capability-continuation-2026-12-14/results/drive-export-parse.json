@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "2026-12-14-w15-drive-export-parse-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "pdf": {
+    "bytes": 135228,
+    "sha256": "0d6baaac2b8262ec3aa138cb5dbd220d59030491976cd24934378d6dd845bf15",
+    "pages": 7,
+    "textChars": 18582,
+    "termsFound": [
+      "ARENA TEAM HUB",
+      "OWNER OVERRIDE",
+      "ЁЛКА БУДЕТ"
+    ]
+  },
+  "docx": {
+    "bytes": 19182,
+    "sha256": "23acc5eb8e62416f09b5bf0fa06ba6e6722b06736abc953b0368e7932a0c887d",
+    "magic": "504b0304",
+    "zipEntries": 9,
+    "documentXmlBytes": 130853,
+    "textChars": 18242,
+    "termsFound": [
+      "ARENA TEAM HUB",
+      "OWNER OVERRIDE",
+      "ЁЛКА БУДЕТ"
+    ],
+    "parser": "stdlib zipfile + xml.etree.ElementTree"
+  },
+  "limits": "Two temporary exports of one native Google Doc; connector text extraction, exact raw source bytes, permissions, images and embedded objects were not inferred. Delete the temporary copies after parsing."
+}

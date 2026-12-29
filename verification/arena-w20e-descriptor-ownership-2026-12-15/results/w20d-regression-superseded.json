@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "2026-12-15-w20e-w20d-regression-superseded-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "w20dTestPath": "verification/arena-w20d-cleanup-identity-2026-12-15/scripts/test_cleanup_identity.py",
+  "w20dTestSha256AtBase": "38ae9a3689edae5c5eb1f1f0f01cdfe8a6a45acb59cc7e35e51eb8cfbda0893e",
+  "w20eCorrectedTestSha256": "081a5d451c6742834cad75617dd2d79fbd0b9a8cf53ddbf6dd6327136151842f",
+  "oldSourceExpectedPathnameIdentityCleanup": true,
+  "newSourceHasNoPathnameCleanup": true,
+  "newSourceUsesSingleDescriptorOwner": true,
+  "w20eRegressionRc": 0,
+  "w20eRegressionOutputTail": "test_empty_replacement_is_not_deleted (test_cleanup_identity.CleanupIdentityRegression.test_empty_replacement_is_not_deleted) ... ok\ntest_ordinary_reservation_creates_no_pathname_artifact (test_cleanup_identity.CleanupIdentityRegression.test_ordinary_reservation_creates_no_pathname_artifact) ... ok\ntest_source_uses_single_descriptor_owner (test_cleanup_identity.CleanupIdentityRegression.test_source_uses_single_descriptor_owner) ... ok\ntest_successful_receipt_is_preserved (test_cleanup_identity.CleanupIdentityRegression.test_successful_receipt_is_preserved) ... ok\ntest_symlink_replacement_is_not_deleted (test_cleanup_identity.CleanupIdentityRegression.test_symlink_replacement_is_not_deleted) ... ok\ntest_write_refuses_replacement_without_deleting_it (test_cleanup_identity.CleanupIdentityRegression.test_write_refuses_replacement_without_deleting_it) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.246s\n\nOK\n",
+  "historicalArtifacts": "W20D manifest, W20D_CHANGES.patch and W20D JSON receipts remain byte-identical; only the active W20D regression script and active report received additive W20E corrections.",
+  "limits": "The W20D run_all.py is historical and is not rerun; W20E run_all.py is the active reproduction entrypoint."
+}

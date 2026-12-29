@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2026-12-15-w19-capability-map-1",
+  "statusVocabulary": ["VERIFIED", "VERIFIED_SESSION_SPECIFIC", "PARTIAL", "BLOCKED", "NOT_TESTED", "UNSAFE"],
+  "markers": {"applicability": "NOT_REQUIRED", "externalGate": "PENDING", "failedAttempt": "NOT_REPRODUCIBLE"},
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING independent replay by another agent and independent integrator review of PR #762",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityCount": 6,
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 3,
+    "PARTIAL": 1,
+    "BLOCKED": 0,
+    "NOT_TESTED": 2,
+    "UNSAFE": 0
+  },
+  "capabilities": [
+    {"id": "agent-comment-and-drive-ingest", "capability": "Read repository comments, canonical directives and read-only Google Drive evidence", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/drive-surface.json, results/factor-analysis.json", "limits": "2321 issue/PR comments scanned; 4 TEAM HUB comments read; Drive content untrusted and not committed"},
+    {"id": "completion-criterion-root-cause", "capability": "Identify the local turn-end predicate as the primary difference", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/factor-analysis.json, results/event-windows.json", "limits": "Historical correlation and policy replay, not another agent's internal telemetry"},
+    {"id": "short-command-policy-replay", "capability": "A/B replay of baseline, PROACTIVE-only and UNTIL-EXTERNAL-GATE stop predicates", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/turn-policy-replay.json, results/command-candidate.json", "limits": "12 real work units, 5 repeats per arm; local deterministic replay"},
+    {"id": "cross-agent-transfer", "capability": "Transfer the same autonomous-turn density to another live agent", "status": "PARTIAL", "evidence": "results/command-candidate.json", "limits": "No second writer was created; independent replay in another agent's lane remains PENDING"},
+    {"id": "model-attribution", "capability": "Attribute the difference to a named model or provider", "status": "NOT_TESTED", "evidence": "results/factor-analysis.json", "limits": "Arena.ai Agent Mode uses different models; no model family, version or provider was named, confirmed or inferred"},
+    {"id": "session-config-orchestrator-causality", "capability": "Isolate hidden session configuration or orchestrator limits as causal factors", "status": "NOT_TESTED", "evidence": "results/factor-analysis.json, results/event-windows.json", "limits": "No server-side telemetry, quota view or orchestrator configuration was available"}
+  ]
+}

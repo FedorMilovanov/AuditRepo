@@ -1,0 +1,45 @@
+arena-8533aa13 functional-citation spot-check — js/reader-state.js @7f42656f4
+grep userInteracted:
+32:  var userInteracted = false;
+451:    if (!userInteracted && !options.allowPassive && !options.force) return false;
+576:  function onUserInput() { userInteracted = true; }
+
+lines 440-460:
+      scrollY: state.scrollY,
+      completed: state.completed,
+      savedAt: Date.now(),
+      dismissedAt: Number((loadSaved() || {}).dismissedAt || 0) || 0,
+      source: 'reader-state-v1'
+    };
+  }
+
+  function shouldPersist(snapshot, options) {
+    if (!snapshot) return false;
+    options = options || {};
+    if (!userInteracted && !options.allowPassive && !options.force) return false;
+    if (snapshot.progress < Number(config.minProgressToSave || 4) && !snapshot.completed) return false;
+    if (snapshot.progress > Number(config.maxProgressToSave || 99) && !snapshot.completed) return false;
+    return true;
+  }
+
+  function saveSnapshot(options) {
+    if (typeof options === 'boolean') options = { force: options };
+    options = options || {};
+    var snapshot = makeSnapshot();
+
+lines 608-622:
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('orientationchange', onResize, { passive: true });
+    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('beforeunload', onPageHide);
+    document.addEventListener('visibilitychange', onVisibility);
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (eventName) {
+      window.addEventListener(eventName, onUserInput, { passive: true });
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scheduleMeasure(true); }).catch(function () {});
+    measure(true);
+    return api;
+  }
+
+  function destroy() {

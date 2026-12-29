@@ -1,0 +1,20 @@
+arena-8533aa13 hosted+governed verification — wave48/r46 — 2026-12-26T18:51Z snapshot
+lane head=ec9202c5d135af91f5be4508de53130d78e6c2b9 main=0c89d3e27
+
+runs@3563d070c (old head, final): total=45 success=38 failure=7 [Route Registry Validators, Print Paper Contract, Gill pre-v16 submenu contract, Reader W57 pilot browser visual QA, Grok Hermeneutics Product Pilot, Deploy Candidate Contract, Reader Controls Accessibility]
+runs@ec9202c5d (new head): total=48 success=48 failure=0 (full-sha head_sha filter)
+check-runs@ec9202c5d: success=70 skipped=4 failure=0 in_progress=0
+runs created >=2026-12-26T18:00Z on lane branch: 0 (ASTRO MAX current run not hosted/pushed at snapshot)
+
+governed pairs @ec9202c5d (contents-API raw, correct Accept header):
+ css bytes 244578 md5[:8]= dc88e38e
+ sw literal: css/floating-cluster.css?v=dc88e38e
+ argon sha256=df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816
+ preview sha256=705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df
+ manifest: reader_argon_first.css df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816 155948
+ manifest: reader_universal_preview.js 705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df 156584
+
+gen8 fix commits:
+b730a9c3c 2026-12-26T08:58:51Z fix(reader): align integrated series jumps with the shared reading line FILES: research/reader-w57-pilot/MANIFEST.json (+2/-2), research/reader-w57-pilot/assets/reader_argon_first.css (+6/-0), scripts/gill-pre-v16-submenu-regression-audit.js (+11/-14), scripts/reader-w57-browser-visual-qa.mjs (+2/-0), scripts/series-layout-browser-contract.mjs (+5/-1)
+3979cd2d6 2026-12-26T09:13:02Z fix(reader): keep the final parenthesized citation intact and seed speed once FILES: scripts/reader-speed-persistence-browser-contract.mjs (+9/-5), src/content/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx (+1/-1)
+ec9202c5d 2026-12-26T09:24:52Z fix(reader): regenerate two search excerpts after atomic citation markup FILES: data/scripture-search-index.json (+2/-2)

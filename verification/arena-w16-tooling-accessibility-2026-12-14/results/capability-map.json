@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2026-12-14-w16-capability-map-1",
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "markers": {
+    "applicability": "NOT_REQUIRED",
+    "externalGate": "PENDING",
+    "failedAttempt": "NOT_REPRODUCIBLE"
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING for independent WebKit point 08",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityCount": 6,
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 4,
+    "PARTIAL": 2,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "UNSAFE": 0
+  },
+  "capabilities": [
+    {
+      "id": "root-layout-admission",
+      "capability": "Accumulated tooling fits canonical root layout and artifact admission",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": "results/main-integration.json",
+      "limits": "Canonical root allowlist unchanged; historical patches keep pre-W16 tools/ path"
+    },
+    {
+      "id": "cold-start-restore",
+      "capability": "No-history agent discovers, restores and smoke-tests one narrow profile",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": "results/cold-start-restore.json",
+      "limits": "One ocr profile and one module load; not full W11+ matrix or general readiness"
+    },
+    {
+      "id": "git-dangling-blob-recovery",
+      "capability": "Staged-but-uncommitted blob recovery after local reset",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": "results/git-recovery.json",
+      "limits": "Unstaged untracked files not recoverable; GC can remove blobs"
+    },
+    {
+      "id": "connector-pagination",
+      "capability": "Small-page recovery from a transport-truncated connector result",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": "results/connector-surfaces.json",
+      "limits": "One Doc/connector; no comment content committed; read-only"
+    },
+    {
+      "id": "shared-drive-boundary",
+      "capability": "Shared-drive discovery and corpora=drive boundary",
+      "status": "PARTIAL",
+      "evidence": "results/connector-surfaces.json",
+      "limits": "0 visible shared drives; no drive ID available; account/session-specific"
+    },
+    {
+      "id": "main-integration-readiness",
+      "capability": "Cumulative branch is admissible toward MAIN through a normal PR",
+      "status": "PARTIAL",
+      "evidence": "results/main-integration.json, results/pr-intersections.json",
+      "limits": "Exact-head CI, independent integrator review and merge remain external gates"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "blockedArtifacts": [
+    {
+      "curl": null,
+      "id": "firefox-1572-official",
+      "reason": "host cdn.playwright.dev outside approved egress",
+      "status": "BLOCKED",
+      "url": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip"
+    }
+  ],
+  "catalogSha256": "9913925ac35a1a6de9297344bd73c2286c2966e5811ba4bfde820eee672a7dcd",
+  "catalogVersion": "2026-12-16-w21-2",
+  "generatedAt": "2026-12-16T20:28:27Z",
+  "installCommands": [],
+  "limits": "No installer was invoked and no install-prefix mutation beyond verification was performed.",
+  "prefix": "/tmp/w21-manager-firefox-10140",
+  "profiles": [
+    "firefox"
+  ],
+  "reason": "integrity failure or required artifact has no verified direct restore route",
+  "requestedArtifactIds": [
+    "firefox-1572-official"
+  ],
+  "status": "BLOCKED",
+  "unknownArtifactIds": [],
+  "unresolvedRequiredArtifacts": [],
+  "unsupportedEcosystemArtifacts": [
+    "firefox-1572-official"
+  ],
+  "verifiedArtifacts": [
+    {
+      "curl": null,
+      "id": "firefox-1572-official",
+      "reason": "host cdn.playwright.dev outside approved egress",
+      "status": "BLOCKED",
+      "url": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "book-structure",
+    "before": {
+      "hash": "#book-structure",
+      "open": true,
+      "aria": "false",
+      "targetTop": 88.03125,
+      "lock": null
+    },
+    "after": {
+      "hash": "#book-structure",
+      "open": false,
+      "top": 1494.03125
+    }
+  },
+  {
+    "id": "chapter-i",
+    "before": {
+      "hash": "#chapter-i",
+      "open": true,
+      "aria": "false",
+      "targetTop": 88.03125,
+      "lock": null
+    },
+    "after": {
+      "hash": "#chapter-i",
+      "open": false,
+      "top": 1938.03125
+    }
+  },
+  {
+    "id": "chapter-ii",
+    "before": {
+      "hash": "#chapter-ii",
+      "open": true,
+      "aria": "false",
+      "targetTop": 87.78125,
+      "lock": null
+    },
+    "after": {
+      "hash": "#chapter-ii",
+      "open": false,
+      "top": 2622.78125
+    }
+  },
+  {
+    "id": "chapter-iii",
+    "before": {
+      "hash": "#chapter-iii",
+      "open": true,
+      "aria": "false",
+      "targetTop": 88.03125,
+      "lock": null
+    },
+    "after": {
+      "hash": "#chapter-iii",
+      "open": false,
+      "top": 3238.03125
+    }
+  },
+  {
+    "id": "chapter-iv",
+    "before": {
+      "hash": "#chapter-iv",
+      "open": true,
+      "aria": "false",
+      "targetTop": 88.03125,
+      "lock": null
+    },
+    "after": {
+      "hash": "#chapter-iv",
+      "open": false,
+      "top": 3817.03125
+    }
+  },
+  {
+    "id": "reference",
+    "before": {
+      "hash": "#reference",
+      "open": true,
+      "aria": "false",
+      "targetTop": 88.28125,
+      "lock": null
+    },
+    "after": {
+      "hash": "#reference",
+      "open": false,
+      "top": 4432.28125
+    }
+  },
+  {
+    "id": "editorial-roadmap",
+    "before": {
+      "hash": "#editorial-roadmap",
+      "open": true,
+      "aria": "false",
+      "targetTop": 88.28125,
+      "lock": null
+    },
+    "after": {
+      "hash": "#editorial-roadmap",
+      "open": false,
+      "top": 4864.28125
+    }
+  },
+  {
+    "id": "research-base",
+    "before": {
+      "hash": "#research-base",
+      "open": true,
+      "aria": "false",
+      "targetTop": 87.5625,
+      "lock": null
+    },
+    "after": {
+      "hash": "#research-base",
+      "open": false,
+      "top": 6612.5625
+    }
+  }
+]

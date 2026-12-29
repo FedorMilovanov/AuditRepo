@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2026-12-15-w20e-main-integration-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "cleanMergeTree": true,
+  "baseHead": "8e492bafcba3108041700981e1af90902f2c8029",
+  "headAtReceipt": "8e492bafcba3108041700981e1af90902f2c8029",
+  "currentMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "expectedMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "mainMatchesExpected": true,
+  "mergeBase": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "stagedTree": "be272906099a8f4990a6381a0624f87efcd09669",
+  "temporaryTreeCommit": "c007b82b5abf7a55a4d579798ca86d0ae7014d3f",
+  "leftRightCount": "94\t1",
+  "mergedTree": "ace948526f18e8425d79cf0579cc856d03f64697",
+  "mergeTreeReturnCode": 0,
+  "mergeTreeOutputTail": "ace948526f18e8425d79cf0579cc856d03f64697\n\n",
+  "mergeTreeErrorTail": "",
+  "method": "Create a temporary commit object for the staged W20E tree with parent HEAD; run native git merge-tree --write-tree --messages against origin/main. No merge, rebase, force-push or direct MAIN write is performed. The final W20E commit additionally contains self-excluded W20E-only receipts/manifest that do not exist in MAIN; exact-HEAD merge-tree recheck is performed after the real commit and reported externally, not written into a self-referential receipt.",
+  "limits": "A clean merge-tree is not hosted integration CI, independent certification, review or merge approval. Final-tree integration recheck is an external exact-HEAD step."
+}

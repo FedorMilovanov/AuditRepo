@@ -1,0 +1,159 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "acd2b81f8149c97918ead0e2c73cd4f19e5883b76cf5bcb787fc279133f45822",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [
+    {
+      "bytes": 4345762,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "@esbuild/linux-x64",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "0.25.0"
+      },
+      "path": "node_modules/@esbuild/linux-x64",
+      "sha256": "822e9d5ff45b588f5af388f3ae17a4cd4d0d1b93d04220ee92956e941e7b8d9d",
+      "url": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.25.0.tgz"
+    },
+    {
+      "bytes": 30616,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "esbuild",
+        "optional": {
+          "@esbuild/aix-ppc64": "0.25.0",
+          "@esbuild/android-arm": "0.25.0",
+          "@esbuild/android-arm64": "0.25.0",
+          "@esbuild/android-x64": "0.25.0",
+          "@esbuild/darwin-arm64": "0.25.0",
+          "@esbuild/darwin-x64": "0.25.0",
+          "@esbuild/freebsd-arm64": "0.25.0",
+          "@esbuild/freebsd-x64": "0.25.0",
+          "@esbuild/linux-arm": "0.25.0",
+          "@esbuild/linux-arm64": "0.25.0",
+          "@esbuild/linux-ia32": "0.25.0",
+          "@esbuild/linux-loong64": "0.25.0",
+          "@esbuild/linux-mips64el": "0.25.0",
+          "@esbuild/linux-ppc64": "0.25.0",
+          "@esbuild/linux-riscv64": "0.25.0",
+          "@esbuild/linux-s390x": "0.25.0",
+          "@esbuild/linux-x64": "0.25.0",
+          "@esbuild/netbsd-arm64": "0.25.0",
+          "@esbuild/netbsd-x64": "0.25.0",
+          "@esbuild/openbsd-arm64": "0.25.0",
+          "@esbuild/openbsd-x64": "0.25.0",
+          "@esbuild/sunos-x64": "0.25.0",
+          "@esbuild/win32-arm64": "0.25.0",
+          "@esbuild/win32-ia32": "0.25.0",
+          "@esbuild/win32-x64": "0.25.0"
+        },
+        "peers": {},
+        "requires": {},
+        "version": "0.25.0"
+      },
+      "path": "node_modules/esbuild",
+      "sha256": "b8f1eda6f66657b929c96660340bd4307b3d1718a8505d5e8e12ad8ea9ae8a10",
+      "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.0.tgz"
+    }
+  ],
+  "dependencyClosure": "VERIFIED_SESSION_SPECIFIC",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [],
+  "generatedAt": "2026-12-17T17:58:47Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/w21-live-esbuild/prefix/npm-cache",
+        "--userconfig",
+        "/tmp/w21-live-esbuild/prefix/npm-user.npmrc",
+        "--globalconfig",
+        "/tmp/w21-live-esbuild/prefix/npm-global.npmrc"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 2 packages in 696ms",
+      "stdoutSha256": "788861651aff269e978bc8232357f2bf4191322fabd281c1772b6f5c0ff26d64"
+    }
+  ],
+  "installSourceBinding": "all selected npm/PyPI archives verified by SHA-256/size and package identity before local-only install",
+  "installedClosureComparison": {
+    "match": true,
+    "npm": {
+      "expected": 2,
+      "observed": {
+        "node_modules/@esbuild/linux-x64": {
+          "name": "@esbuild/linux-x64",
+          "version": "0.25.0"
+        },
+        "node_modules/esbuild": {
+          "name": "esbuild",
+          "version": "0.25.0"
+        }
+      }
+    },
+    "pypi": {
+      "expected": {},
+      "observed": {}
+    }
+  },
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/w21-live-esbuild/prefix/package-lock.json",
+    "sha256": "cecea3af295afde391330f0c1eb111cf161f8dabf0f0fa94eebdcff343ef2128"
+  },
+  "pipListJson": [],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/w21-live-esbuild/prefix",
+  "profiles": [
+    "w21-esbuild-optional-live"
+  ],
+  "requestedArtifactIds": [
+    "w21-esbuild-optional-live"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 30616,
+      "actualSha256": "b8f1eda6f66657b929c96660340bd4307b3d1718a8505d5e8e12ad8ea9ae8a10",
+      "expectedBytes": 30616,
+      "expectedSha256": "b8f1eda6f66657b929c96660340bd4307b3d1718a8505d5e8e12ad8ea9ae8a10",
+      "hashMatch": true,
+      "id": "w21-esbuild-optional-live",
+      "localVerifiedPath": "/tmp/w21-live-esbuild/prefix/verified-artifacts/w21-esbuild-optional-live.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.0.tgz"
+    }
+  ]
+}

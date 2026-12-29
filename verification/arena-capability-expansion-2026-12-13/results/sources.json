@@ -1,0 +1,2361 @@
+{
+  "allowedHosts": [
+    "api.github.com",
+    "codeload.github.com",
+    "files.pythonhosted.org",
+    "github.com",
+    "pypi.org",
+    "registry.npmjs.org"
+  ],
+  "catalogSha256": "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a",
+  "catalogVersion": "2026-12-13-w11-1",
+  "curlVersion": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.20 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13",
+  "environmentLimits": [
+    "Outbound shell egress is restricted to the approved hosts; all other hosts fail fast.",
+    "No GitHub Actions bridge, no workflow run, no artifact ZIP route, and no credentials were used.",
+    "Redirects outside the allowlist were recorded but not followed."
+  ],
+  "generatedAt": "2026-12-13T22:03:12Z",
+  "probes": [
+    {
+      "artifactKind": null,
+      "bytes": 2387,
+      "contentLengths": [
+        "2387",
+        "2387"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null,
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "full GET",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "npm-registry-metadata",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "npm registry exact-version metadata",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.11.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "641b84d1fdac67f0574e94534f7903b1f0c1eda08a1ce9c697a2e081faf9795e",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.061776",
+        "0.067779"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/playwright-core/1.65.2"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 3232971,
+      "contentLengths": [
+        "3232971",
+        "3232971"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"97ec0a8b7130c2c813a244946dc31955\"",
+        "\"97ec0a8b7130c2c813a244946dc31955\""
+      ],
+      "expectedBytes": 3232971,
+      "expectedSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "hashOk": true,
+      "hashVerification": "full GET",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "npm-tarball-playwright-core",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "npm immutable package tarball",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.3.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.128219",
+        "0.109527"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 83645,
+      "contentLengths": [
+        "83645",
+        "83645"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"7UqjIMTlJ+0ClvYyrzpF7w\"",
+        "\"7UqjIMTlJ+0ClvYyrzpF7w\""
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "full GET",
+      "host": "pypi.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "pypi-json-metadata",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "PyPI exact-version JSON metadata",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.64.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "7b10feab060d28159a92afbff8066153e8fa4cf65dc1f6d47d274b95f847454c",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.076110",
+        "0.079766"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R3 DV TLS CA 2025 Q4",
+        "subject": "CN=pypi.org"
+      },
+      "url": "https://pypi.org/pypi/pypdf/6.1.3/json"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 323863,
+      "contentLengths": [
+        "323863",
+        "323863"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"8c308ee619f7919ebbf92bee259dec76\"",
+        "\"8c308ee619f7919ebbf92bee259dec76\""
+      ],
+      "expectedBytes": 323863,
+      "expectedSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "hashOk": true,
+      "hashVerification": "full GET",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "pypi-wheel-pypdf",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "PyPI immutable wheel",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.0.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.092029",
+        "0.076961"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 7391,
+      "contentLengths": [
+        "7391",
+        "7391"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"33d64d97d8b2c65860f7f608d4b27aa1d9edf27d\"",
+        "\"33d64d97d8b2c65860f7f608d4b27aa1d9edf27d\""
+      ],
+      "expectedBytes": 7391,
+      "expectedSha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd",
+      "hashOk": true,
+      "hashVerification": "full GET",
+      "host": "api.github.com",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "github-api-readme-blob",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "Immutable Git-history blob through the approved raw Contents API",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "20.29.134.17",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.275399",
+        "0.249517"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "O=E2B; CN=E2B Proxy CA",
+        "subject": "O=E2B; CN=api.github.com"
+      },
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/README.md?ref=d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 7391,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "W/\"8ece190fced68360af92d039bef6f2ca052bdc9e157dc91297f070728a5bb8a2\"",
+        "W/\"8ece190fced68360af92d039bef6f2ca052bdc9e157dc91297f070728a5bb8a2\""
+      ],
+      "expectedBytes": 7391,
+      "expectedSha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd",
+      "hashOk": true,
+      "hashVerification": "decoded Git blob",
+      "host": "api.github.com",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "github-api-git-blob",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "Immutable Git blob object through the GitHub Git Data API (base64)",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "20.29.134.17",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.394071",
+        "0.363188"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "O=E2B; CN=E2B Proxy CA",
+        "subject": "O=E2B; CN=api.github.com"
+      },
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/git/blobs/33d64d97d8b2c65860f7f608d4b27aa1d9edf27d"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 40881829,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"daf4ff2726f7d283fd421098a8360f7dd9b3ebd92fdcea40c62058e0d9779e7c\"",
+        "\"daf4ff2726f7d283fd421098a8360f7dd9b3ebd92fdcea40c62058e0d9779e7c\""
+      ],
+      "expectedBytes": 40881829,
+      "expectedSha256": "c7436416781063fdb0ca969076f5eb522de697c5a5af7601f0cac8e2f657ed51",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "codeload.github.com",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "codeload-playwright-tag",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "Immutable source archive from codeload.github.com",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "20.29.134.24",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "c7436416781063fdb0ca969076f5eb522de697c5a5af7601f0cac8e2f657ed51",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.265475",
+        "0.249221"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "O=E2B; CN=E2B Proxy CA",
+        "subject": "O=E2B; CN=codeload.github.com"
+      },
+      "url": "https://codeload.github.com/microsoft/playwright/tar.gz/refs/tags/v1.65.2"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 992,
+      "contentLengths": [
+        "992",
+        "992"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"3131ad77165bdc33b4ffb7302ae1256b33926129\"",
+        "\"3131ad77165bdc33b4ffb7302ae1256b33926129\""
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "full GET",
+      "host": "api.github.com",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "github-api-webkit-zip-manifest",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "Pinned historical WebKit ZIP manifest (approved primary install material source)",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "20.29.134.17",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "7fe792ead7ab14afd605341ab4b2406f374859cb59f49f720c62de4ce6c5a0f7",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.205764",
+        "0.231171"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "O=E2B; CN=E2B Proxy CA",
+        "subject": "O=E2B; CN=api.github.com"
+      },
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/.webkit-mirror-tmp/MANIFEST.txt?ref=2225d7b45ccb006285d330de9dd377c7106f02a0"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 1291,
+      "contentLengths": [
+        "1291",
+        "1291"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"5c6e4e78cbdf5a2b0e99ad9cf350b58a9ec71507\"",
+        "\"5c6e4e78cbdf5a2b0e99ad9cf350b58a9ec71507\""
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "full GET",
+      "host": "api.github.com",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "github-api-webkit-libs-manifest",
+      "metadataUrl": null,
+      "method": "GET",
+      "provenance": "Pinned historical WebKit Debian 12 libraries manifest",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "20.29.134.17",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "a7dbeaa011aba072b639fa3fa9aaac1613382e80ce0a48fda14113efc1d1d4f1",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.259533",
+        "0.234836"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "O=E2B; CN=E2B Proxy CA",
+        "subject": "O=E2B; CN=api.github.com"
+      },
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/.webkit-libs-tmp/MANIFEST.txt?ref=5bb1f0d27294e9c253a4c0d012d82d45f45d8e51"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 69995309,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"26a25f3aae4477feb51f68b3c59052db\"",
+        "\"26a25f3aae4477feb51f68b3c59052db\""
+      ],
+      "expectedBytes": 69995309,
+      "expectedSha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-chromium-sparticuz",
+      "metadataUrl": "https://registry.npmjs.org/@sparticuz/chromium/153.0.0",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact @sparticuz/chromium 153.0.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.2.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "1.077171",
+        "0.069031"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-153.0.0.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 9189030,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"6406bdc0de1cf3bbb34c93356eb51bdb\"",
+        "\"6406bdc0de1cf3bbb34c93356eb51bdb\""
+      ],
+      "expectedBytes": 9189030,
+      "expectedSha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-espeak-ng",
+      "metadataUrl": "https://registry.npmjs.org/espeak-ng/1.0.2",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact espeak-ng 1.0.2",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.4.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.063846",
+        "0.063687"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 23070854,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"0e6eefa0c3fea46c947f8f8af5099959\"",
+        "\"0e6eefa0c3fea46c947f8f8af5099959\""
+      ],
+      "expectedBytes": 23070854,
+      "expectedSha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-ffmpeg-npm",
+      "metadataUrl": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/4.1.0",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact @ffmpeg-installer/linux-x64 4.1.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.1.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.080735",
+        "0.087104"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 28996468,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"ca98f37c65242781b59693a89a89a982\"",
+        "\"ca98f37c65242781b59693a89a89a982\""
+      ],
+      "expectedBytes": 28996468,
+      "expectedSha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-ffprobe-npm",
+      "metadataUrl": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/5.2.0",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact @ffprobe-installer/linux-x64 5.2.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.2.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.072554",
+        "0.071296"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/-/linux-x64-5.2.0.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 58366720,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"00b179f48b41045c4b2bd6a76a3c311a\"",
+        "\"00b179f48b41045c4b2bd6a76a3c311a\""
+      ],
+      "expectedBytes": 58366720,
+      "expectedSha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-firefox-binary",
+      "metadataUrl": "https://registry.npmjs.org/firefox-binary/60.7.0",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact firefox-binary 60.7.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.0.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.066290",
+        "0.071780"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/firefox-binary/-/firefox-binary-60.7.0.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 51563416,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"91b0be81f005c49e88c778151f5d7288\"",
+        "\"91b0be81f005c49e88c778151f5d7288\""
+      ],
+      "expectedBytes": 51563416,
+      "expectedSha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-node-linux-x64",
+      "metadataUrl": "https://registry.npmjs.org/node-linux-x64/22.22.3",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact node-linux-x64 22.22.3",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.5.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.062359",
+        "0.065590"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-22.22.3.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 17115966,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"77c8ac28dc8b3572239c2778c5fa921f\"",
+        "\"77c8ac28dc8b3572239c2778c5fa921f\""
+      ],
+      "expectedBytes": 17115966,
+      "expectedSha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-pandoc-wasm",
+      "metadataUrl": "https://registry.npmjs.org/pandoc-wasm/1.2.0",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact pandoc-wasm 1.2.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.9.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.067835",
+        "0.059020"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 905535,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"29037a4da605902a1ee061ded8f00800\"",
+        "\"29037a4da605902a1ee061ded8f00800\""
+      ],
+      "expectedBytes": 905535,
+      "expectedSha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-playwright-1641",
+      "metadataUrl": "https://registry.npmjs.org/playwright/1.64.1",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact playwright 1.64.1",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.7.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.060491",
+        "0.063646"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/playwright/-/playwright-1.64.1.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 3232971,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"97ec0a8b7130c2c813a244946dc31955\"",
+        "\"97ec0a8b7130c2c813a244946dc31955\""
+      ],
+      "expectedBytes": 3232971,
+      "expectedSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-playwright-core-1652",
+      "metadataUrl": "https://registry.npmjs.org/playwright-core/1.65.2",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact playwright-core 1.65.2",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.9.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.056329",
+        "0.063074"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 13839644,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"803642e4a6b0efc0d70238ba6adb3634\"",
+        "\"803642e4a6b0efc0d70238ba6adb3634\""
+      ],
+      "expectedBytes": 13839644,
+      "expectedSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-tesseract-data-eng",
+      "metadataUrl": "https://registry.npmjs.org/@tesseract.js-data/eng/1.0.0",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact @tesseract.js-data/eng 1.0.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.4.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.068513",
+        "0.067533"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz"
+    },
+    {
+      "artifactKind": "npm-tarball",
+      "bytes": 629862,
+      "contentLengths": [
+        null,
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"8a5306c624b4761851f036eb87ddb38f\"",
+        "\"8a5306c624b4761851f036eb87ddb38f\""
+      ],
+      "expectedBytes": 629862,
+      "expectedSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "registry.npmjs.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-tesseract-js",
+      "metadataUrl": "https://registry.npmjs.org/tesseract.js/5.1.1",
+      "method": "HEAD",
+      "provenance": "npm catalog artifact tesseract.js 5.1.1",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "104.16.11.34",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.063293",
+        "0.064042"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_256_GCM_SHA384",
+        "issuer": "C=US; O=Google Trust Services; CN=WE1",
+        "subject": "CN=npmjs.org"
+      },
+      "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 53175,
+      "contentLengths": [
+        "53175",
+        "53175"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"4a43811bb5747201dc3694e76763e446\"",
+        "\"4a43811bb5747201dc3694e76763e446\""
+      ],
+      "expectedBytes": 53175,
+      "expectedSha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-charset-normalizer",
+      "metadataUrl": "https://pypi.org/pypi/charset-normalizer/3.4.3/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact charset-normalizer 3.4.3",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.64.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.061206",
+        "0.059004"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/8a/1f/f041989e93b001bc4e44bb1669ccdcf54d3f00e628229a85b08d330615c5/charset_normalizer-3.4.3-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 18059,
+      "contentLengths": [
+        "18059",
+        "18059"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"2a0e42a250b2d8a56497969eb14a979d\"",
+        "\"2a0e42a250b2d8a56497969eb14a979d\""
+      ],
+      "expectedBytes": 18059,
+      "expectedSha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-et-xmlfile",
+      "metadataUrl": "https://pypi.org/pypi/et_xmlfile/2.0.0/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact et_xmlfile 2.0.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.128.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.067786",
+        "0.052481"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 301627,
+      "contentLengths": [
+        "301627",
+        "301627"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"2f25cae77d8ace34569048f39e75eb8a\"",
+        "\"2f25cae77d8ace34569048f39e75eb8a\""
+      ],
+      "expectedBytes": 301627,
+      "expectedSha256": "2356b94e2a5fcbd1fe53ac5cbb83494e9003308860ab180050255ba50961d913",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-fpdf2",
+      "metadataUrl": "https://pypi.org/pypi/fpdf2/2.8.5/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact fpdf2 2.8.5",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.64.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "2356b94e2a5fcbd1fe53ac5cbb83494e9003308860ab180050255ba50961d913",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.263293",
+        "0.048490"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/35/a7/8532d8fffe6d1c388ad4941d678dd0da4d8da80434f2dbf4f35de0fa8029/fpdf2-2.8.5-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 29498237,
+      "contentLengths": [
+        "29498237",
+        "29498237"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"eae7521ec21afc38a16f8d445278e40d\"",
+        "\"eae7521ec21afc38a16f8d445278e40d\""
+      ],
+      "expectedBytes": 29498237,
+      "expectedSha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-imageio-ffmpeg",
+      "metadataUrl": "https://pypi.org/pypi/imageio-ffmpeg/0.6.0/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact imageio-ffmpeg 0.6.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.0.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.057925",
+        "0.047599"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/a0/2d/43c8522a2038e9d0e7dbdf3a61195ecc31ca576fb1527a528c877e87d973/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 5083152,
+      "contentLengths": [
+        "5083152",
+        "5083152"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"653d2a9a2b24cc9ed398f587863be2c6\"",
+        "\"653d2a9a2b24cc9ed398f587863be2c6\""
+      ],
+      "expectedBytes": 5083152,
+      "expectedSha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-lxml",
+      "metadataUrl": "https://pypi.org/pypi/lxml/6.0.2/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact lxml 6.0.2",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.128.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.069382",
+        "0.062539"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/ac/bd/f207f16abf9749d2037453d56b643a7471d8fde855a231a12d1e095c4f01/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 250910,
+      "contentLengths": [
+        "250910",
+        "250910"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"05a1b34e9893bab14dd70c7645c4ddcb\"",
+        "\"05a1b34e9893bab14dd70c7645c4ddcb\""
+      ],
+      "expectedBytes": 250910,
+      "expectedSha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-openpyxl",
+      "metadataUrl": "https://pypi.org/pypi/openpyxl/3.1.5/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact openpyxl 3.1.5",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.128.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.054230",
+        "0.058367"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 7641168,
+      "contentLengths": [
+        "7641168",
+        "7641168"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"030d3b05d3409eaea57656fd20da696d\"",
+        "\"030d3b05d3409eaea57656fd20da696d\""
+      ],
+      "expectedBytes": 7641168,
+      "expectedSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-pillow",
+      "metadataUrl": "https://pypi.org/pypi/Pillow/11.3.0/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact Pillow 11.3.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.0.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.062514",
+        "0.050764"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 323863,
+      "contentLengths": [
+        "323863",
+        "323863"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"8c308ee619f7919ebbf92bee259dec76\"",
+        "\"8c308ee619f7919ebbf92bee259dec76\""
+      ],
+      "expectedBytes": 323863,
+      "expectedSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-pypdf",
+      "metadataUrl": "https://pypi.org/pypi/pypdf/6.1.3/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact pypdf 6.1.3",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.64.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.060443",
+        "0.176521"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 2990851,
+      "contentLengths": [
+        "2990851",
+        "2990851"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"d0042a31a45c1e9c7b0350b34c3ecef5\"",
+        "\"d0042a31a45c1e9c7b0350b34c3ecef5\""
+      ],
+      "expectedBytes": 2990851,
+      "expectedSha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-pypdfium2",
+      "metadataUrl": "https://pypi.org/pypi/pypdfium2/5.0.0/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact pypdfium2 5.0.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.192.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.061974",
+        "0.058498"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/01/ed/e0cbbf7430d908108e135bd9fff8195876b3ed7402fbe2893b09e9f53b88/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 252987,
+      "contentLengths": [
+        "252987",
+        "252987"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"f0e72a7afdf7947db39802e23b22dc13\"",
+        "\"f0e72a7afdf7947db39802e23b22dc13\""
+      ],
+      "expectedBytes": 252987,
+      "expectedSha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-python-docx",
+      "metadataUrl": "https://pypi.org/pypi/python-docx/1.2.0/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact python-docx 1.2.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.128.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.052011",
+        "0.065836"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 472788,
+      "contentLengths": [
+        "472788",
+        "472788"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"1975501e12b4ab0aefbd0d2d59973d7c\"",
+        "\"1975501e12b4ab0aefbd0d2d59973d7c\""
+      ],
+      "expectedBytes": 472788,
+      "expectedSha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-python-pptx",
+      "metadataUrl": "https://pypi.org/pypi/python-pptx/1.0.2/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact python-pptx 1.0.2",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.64.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.048631",
+        "0.046204"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 1954981,
+      "contentLengths": [
+        "1954981",
+        "1954981"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"9fe4b8325698368bc30c73b9eee2fb60\"",
+        "\"9fe4b8325698368bc30c73b9eee2fb60\""
+      ],
+      "expectedBytes": 1954981,
+      "expectedSha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-reportlab",
+      "metadataUrl": "https://pypi.org/pypi/reportlab/4.4.4/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact reportlab 4.4.4",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.192.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.063261",
+        "0.062517"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/57/66/e040586fe6f9ae7f3a6986186653791fb865947f0b745290ee4ab026b834/reportlab-4.4.4-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 44614,
+      "contentLengths": [
+        "44614",
+        "44614"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"1394f56d85d87540f7907680572797e1\"",
+        "\"1394f56d85d87540f7907680572797e1\""
+      ],
+      "expectedBytes": 44614,
+      "expectedSha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-typing-extensions",
+      "metadataUrl": "https://pypi.org/pypi/typing_extensions/4.15.0/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact typing_extensions 4.15.0",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.192.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.068370",
+        "0.047035"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "python-wheel",
+      "bytes": 175315,
+      "contentLengths": [
+        "175315",
+        "175315"
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        "\"8efd73a384038b67b58437f06cf26bf5\"",
+        "\"8efd73a384038b67b58437f06cf26bf5\""
+      ],
+      "expectedBytes": 175315,
+      "expectedSha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "hashOk": true,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "files.pythonhosted.org",
+      "httpCodes": [
+        "200",
+        "200"
+      ],
+      "httpVersion": "2",
+      "id": "artifact-xlsxwriter",
+      "metadataUrl": "https://pypi.org/pypi/XlsxWriter/3.2.9/json",
+      "method": "HEAD",
+      "provenance": "pypi catalog artifact XlsxWriter 3.2.9",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.0.223",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": true,
+        "observations": 2
+      },
+      "sha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "sslVerifyResult": "0",
+      "stability": "two identical observations",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "timeTotalSeconds": [
+        "0.052405",
+        "0.055783"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "C=BE; O=GlobalSign nv-sa; CN=GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+        "subject": "CN=*.pythonhosted.org"
+      },
+      "url": "https://files.pythonhosted.org/packages/3a/0c/3662f4a66880196a590b202f0db82d919dd2f89e99a27fadef91c4a33d41/xlsxwriter-3.2.9-py3-none-any.whl"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to cdn.playwright.dev:443",
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "cdn.playwright.dev",
+      "httpCodes": [
+        "000"
+      ],
+      "httpVersion": "0",
+      "id": "playwright-cdn-webkit-2388",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "Official Playwright WebKit 2388 Debian 12 browser ZIP",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "150.171.110.148",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "1",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.044685"
+      ],
+      "tls": {
+        "caFile": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      "url": "https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to cdn.playwright.dev:443",
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "cdn.playwright.dev",
+      "httpCodes": [
+        "000"
+      ],
+      "httpVersion": "0",
+      "id": "playwright-cdn-firefox-1572",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "Official Playwright Firefox 1572 Debian 12 browser ZIP",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "150.171.110.148",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "1",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.043738"
+      ],
+      "tls": {
+        "caFile": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      "url": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to raw.githubusercontent.com:443",
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "raw.githubusercontent.com",
+      "httpCodes": [
+        "000"
+      ],
+      "httpVersion": "0",
+      "id": "raw-githubusercontent-readme",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "Raw GitHub blob host (not an approved shell egress host)",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "185.199.111.133",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "1",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.031088"
+      ],
+      "tls": {
+        "caFile": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      "url": "https://raw.githubusercontent.com/FedorMilovanov/AuditRepo/main/README.md"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": null,
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "github.com",
+      "httpCodes": [
+        "302"
+      ],
+      "httpVersion": "2",
+      "id": "github-release-asset",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "GitHub release asset route; expected redirect to a blocked asset host",
+      "redirectHost": "objects.githubusercontent.com",
+      "redirectLocationRedacted": "https://objects.githubusercontent.com/github-production-release-asset-2e65be/212613049/c118f0ed-846f-4f2e-936b-83681f00d2bb",
+      "redirectTargetAllowed": false,
+      "remoteIp": "172.139.64.112",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "0",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.215233"
+      ],
+      "tls": {
+        "alpn": "h2",
+        "caFile": "/etc/ssl/certs/ca-certificates.crt",
+        "connection": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+        "issuer": "O=E2B; CN=E2B Proxy CA",
+        "subject": "O=E2B; CN=github.com"
+      },
+      "url": "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_checksums.txt"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to ghcr.io:443",
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "ghcr.io",
+      "httpCodes": [
+        "000"
+      ],
+      "httpVersion": "0",
+      "id": "oci-ghcr",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "GitHub Container Registry OCI v2 API",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "4.149.173.82",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "1",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.066875"
+      ],
+      "tls": {
+        "caFile": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      "url": "https://ghcr.io/v2/"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to mcr.microsoft.com:443",
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "mcr.microsoft.com",
+      "httpCodes": [
+        "000"
+      ],
+      "httpVersion": "0",
+      "id": "oci-mcr",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "Microsoft Container Registry OCI v2 API",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "150.171.69.10",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "1",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.047734"
+      ],
+      "tls": {
+        "caFile": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      "url": "https://mcr.microsoft.com/v2/"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to deb.debian.org:443",
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "deb.debian.org",
+      "httpCodes": [
+        "000"
+      ],
+      "httpVersion": "0",
+      "id": "apt-debian",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "Debian apt mirror",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.194.132",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "1",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.031159"
+      ],
+      "tls": {
+        "caFile": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      "url": "https://deb.debian.org/debian/dists/bookworm/Release"
+    },
+    {
+      "artifactKind": null,
+      "bytes": 0,
+      "contentLengths": [
+        null
+      ],
+      "curlError": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to archive.mozilla.org:443",
+      "environmentLimits": [
+        "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
+        "no redirect followed outside the approved host set",
+        "blocked hosts are HEAD-probed once and never used as install material"
+      ],
+      "etags": [
+        null
+      ],
+      "expectedBytes": null,
+      "expectedSha256": null,
+      "hashOk": null,
+      "hashVerification": "catalog build; HEAD availability only",
+      "host": "archive.mozilla.org",
+      "httpCodes": [
+        "000"
+      ],
+      "httpVersion": "0",
+      "id": "mozilla-archive",
+      "metadataUrl": null,
+      "method": "HEAD",
+      "provenance": "Mozilla official Firefox release archive",
+      "redirectHost": null,
+      "redirectLocationRedacted": null,
+      "redirectTargetAllowed": null,
+      "remoteIp": "151.101.3.19",
+      "repeatability": {
+        "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+        "identical": false,
+        "observations": 1
+      },
+      "sha256": null,
+      "sslVerifyResult": "1",
+      "stability": "one observation",
+      "status": "BLOCKED",
+      "timeTotalSeconds": [
+        "0.040853"
+      ],
+      "tls": {
+        "caFile": "/etc/ssl/certs/ca-certificates.crt"
+      },
+      "url": "https://archive.mozilla.org/pub/firefox/releases/"
+    }
+  ],
+  "summary": {
+    "blocked": 8,
+    "partial": 0,
+    "total": 42,
+    "verifiedSessionSpecific": 34
+  }
+}

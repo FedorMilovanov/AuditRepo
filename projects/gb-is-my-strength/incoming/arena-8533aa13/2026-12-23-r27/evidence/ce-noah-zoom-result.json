@@ -1,0 +1,150 @@
+{
+ "tool": "ce-noah-zoom.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "steps": {
+  "chromium153 1920x1080": {
+   "m": {
+    "scale": 0.0480405,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 8,
+     "h": 5
+    }
+   }
+  },
+  "chromium153 1280x800": {
+   "m": {
+    "scale": 0.0291216,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 5,
+     "h": 3
+    }
+   }
+  },
+  "chromium153 1440x1000": {
+   "m": {
+    "scale": 0.0426351,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 7,
+     "h": 5
+    }
+   }
+  },
+  "chromium153 390x844": {
+   "m": {
+    "scale": 0.0309681,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 5,
+     "h": 3
+    }
+   }
+  },
+  "webkit272 1920x1080": {
+   "m": {
+    "scale": 0.048041,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 8,
+     "h": 5
+    }
+   }
+  },
+  "webkit272 1280x800": {
+   "m": {
+    "scale": 0.029122,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 5,
+     "h": 3
+    }
+   }
+  },
+  "webkit272 1440x1000": {
+   "m": {
+    "scale": 0.042635,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 7,
+     "h": 5
+    }
+   }
+  },
+  "webkit272 390x844": {
+   "m": {
+    "scale": 0.030968,
+    "visibleCount": 154,
+    "anchorsVisible": [
+     "adam",
+     "noah",
+     "abram",
+     "david",
+     "jesus"
+    ],
+    "anchorsMissing": [],
+    "noahBox": {
+     "w": 5,
+     "h": 3
+    }
+   }
+  }
+ }
+}

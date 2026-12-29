@@ -1,0 +1,56 @@
+RECEIPT — Product / AuditRepo state readback, 2026-12-10 (session ce1a1eed)
+Method: gh api / gh pr / gh issue (read-only). No Product mutation.
+
+Product FedorMilovanov/gb-is-my-strength
+  main: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5 (2026-12-10T10:45:05Z)
+  (re-read again after the experiment: unchanged)
+
+Blob SHAs of every fixture/source used by this package (ref=main at fetch time):
+  data/genealogy/v2/publishable/persons.json      18a746e0cec96f8f0d0f5468fc6fd23532900a65
+  data/genealogy/v2/publishable/relations.json    a7a9ba0b9790b679508275c541bc1c95c7fb0fb9
+  data/genealogy/v2/edges.json                    0bec7ae784b034cb8a5734b4b9bf9f7c409ceced
+  data/genealogy/v2/persons.json                  36625f0129c2d019641d954296d4ada5adaaf8a7
+  src/components/genealogy/publishableAdapter.mjs 8c526e86892d7b946b3480aecca01f2d4b75ca9c
+  src/components/genealogy/layout.ts              0e268f6b7475adb5fa0863dfdb8e00295b035052
+  src/components/genealogy/theme.ts               d7c7fc4c52612a28f5baca6bdf9f065ee4b50d68
+  karty/_engine/map-engine.js                    213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19
+
+G09 writer-branch / archival-blocker facts (issue #2520 comment 7581812468 context):
+  branch arena/a380967a-gb-is-my-strength        HTTP 404 (deleted)
+  PR #2519 state=MERGED mergedAt=2026-12-10T08:57:15Z mergedBy=FedorMilovanov
+       title "[#2479] Genealogy: close residual acceptance (Luke refs, pair-set
+       equality, spouse evidence, single-gesture witness)"
+       mergeCommit (squash) 87d00bc91a6a06e649b95b2e4ac3500c2779c48d
+       +309/-48, 9 files
+  head 716560175be9f51f120527c79ac2acc2f22e2eb9 still resolvable by SHA
+       message "Merge remote-tracking branch 'origin/main' into
+       arena/a380967a-gb-is-my-strength", 2026-12-10T07:34:00Z
+       compare(main...716560175) => status=diverged ahead=54 behind=2
+  W45 commit 51476ba113334aace87885ecb4151bde58c2bd3f still resolvable by SHA
+       message "test(genealogy): require one verified gesture to open a relation
+       inspector", 2026-12-09T17:27:57Z, parent 3e3cae8dfdcc4c5f31d9dc8ebc0918dfcaccdcfb
+       compare(716560175...51476ba1) => status=behind ahead=0 behind=249
+       => 51476ba1 IS an ancestor of the former branch head 716560175
+       compare(main...51476ba1) => status=diverged ahead=46 behind=243
+       => head commits are NOT ancestors of main (squash merge), but the objects
+       remain fetchable by exact SHA.
+  PR #2519 headRefOid = 716560175 (matches the deleted branch head).
+
+Open PR lanes touching genealogy/atlas at readback (no collision with this
+research-only package):
+  2443 lane/genealogy-nations-portability-20261205
+  2444 lane/genealogy-etymology-identity-20261205
+  2452 lane/genealogy-etymology-dedup-20261205
+  2461 arena/cd6eba69-gb-is-my-strength [A04 MERIDIAN-04 genealogy identity]
+  2445 lane/maps-avraam-chronology-20261205
+  2446 lane/system-atlas-development-20261205 (MAPS living plan, OPEN, MERGEABLE)
+  2448 lane/system-atlas-coordinate-authority-20261205
+  2454 lane/system-atlas-nonpoint-runtime-20261205
+  2462 arena/9f03e404-gb-is-my-strength [A03 RISMER]
+  2404 dependabot @xyflow/react 13.0.3 (open)
+
+AuditRepo:
+  branch arena/ce1a1eed-auditrepo did not exist on origin before this package's
+  first push (expected for a fresh Arena session branch); local HEAD = cfb7ff60
+  (= origin/main at session start). Open PR #734 (G09 COORDINATOR strategy intake,
+  head docs/gb-spatial-atlas-quality-first-20261210) was read, not modified.

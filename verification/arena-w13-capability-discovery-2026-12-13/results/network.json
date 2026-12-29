@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "2026-12-13-w13-network",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "allowedHosts": [
+    "api.github.com",
+    "codeload.github.com",
+    "github.com",
+    "registry.npmjs.org",
+    "pypi.org",
+    "files.pythonhosted.org"
+  ],
+  "checks": {
+    "dns": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "resolutions": {
+        "api.github.com": [
+          "20.29.134.17"
+        ],
+        "codeload.github.com": [
+          "20.29.134.24"
+        ],
+        "github.com": [
+          "172.139.64.112"
+        ],
+        "registry.npmjs.org": [
+          "104.16.0.34",
+          "104.16.1.34",
+          "104.16.10.34",
+          "104.16.11.34"
+        ],
+        "pypi.org": [
+          "151.101.0.223",
+          "151.101.128.223",
+          "151.101.192.223",
+          "151.101.64.223"
+        ],
+        "files.pythonhosted.org": [
+          "151.101.0.223",
+          "151.101.128.223",
+          "151.101.192.223",
+          "151.101.64.223"
+        ]
+      },
+      "resolver": "socket.getaddrinfo"
+    },
+    "tlsCertificates": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tls": {
+        "api.github.com": {
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "peerSubject": "((('organizationName', 'E2B'),), (('commonName', 'api.github.com'),))",
+          "peerIssuer": "((('organizationName', 'E2B'),), (('commonName', 'E2B Proxy CA'),))"
+        },
+        "codeload.github.com": {
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "peerSubject": "((('organizationName', 'E2B'),), (('commonName', 'codeload.github.com'),))",
+          "peerIssuer": "((('organizationName', 'E2B'),), (('commonName', 'E2B Proxy CA'),))"
+        },
+        "github.com": {
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "peerSubject": "((('organizationName', 'E2B'),), (('commonName', 'github.com'),))",
+          "peerIssuer": "((('organizationName', 'E2B'),), (('commonName', 'E2B Proxy CA'),))"
+        },
+        "registry.npmjs.org": {
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "peerSubject": "((('commonName', 'npmjs.org'),),)",
+          "peerIssuer": "((('countryName', 'US'),), (('organizationName', 'Google Trust Services'),), (('commonName', 'WE1'),))"
+        },
+        "pypi.org": {
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "peerSubject": "((('commonName', 'pypi.org'),),)",
+          "peerIssuer": "((('countryName', 'BE'),), (('organizationName', 'GlobalSign nv-sa'),), (('commonName', 'GlobalSign Atlas R3 DV TLS CA 2"
+        },
+        "files.pythonhosted.org": {
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "peerSubject": "((('commonName', '*.pythonhosted.org'),),)",
+          "peerIssuer": "((('countryName', 'BE'),), (('organizationName', 'GlobalSign nv-sa'),), (('commonName', 'GlobalSign Atlas R46 DV TLS CA "
+        }
+      },
+      "openssl": "OpenSSL 3.0.20 7 Apr 2026 (Library: OpenSSL 3.0.20 7 Apr 2026)"
+    },
+    "httpsAllowedHosts": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "probes": {
+        "api.github.com": {
+          "host": "api.github.com",
+          "path": "/rate_limit",
+          "method": "GET",
+          "status": 200,
+          "reason": "OK",
+          "bytes": 1232,
+          "headers": {
+            "content-length": "1232",
+            "content-type": "application/json; charset=utf-8",
+            "server": "github.com",
+            "x-ratelimit-limit": "5000",
+            "x-ratelimit-remaining": "4993"
+          },
+          "tlsVersion": "TLSv1.3",
+          "sha256": "7fa83a86eaedf1a3e1a542b3881a19e82cf6d371b432ec61149622d5d9c9784b"
+        },
+        "registry.npmjs.org": {
+          "host": "registry.npmjs.org",
+          "path": "/playwright",
+          "method": "GET",
+          "status": 200,
+          "reason": "OK",
+          "bytes": 17141968,
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "17141968",
+            "server": "cloudflare"
+          },
+          "tlsVersion": "TLSv1.3",
+          "sha256": "9aa3d0c70a110acff8c67325a085a24f03f45b93e5c9ca812e8ead97d294f467"
+        },
+        "pypi.org": {
+          "host": "pypi.org",
+          "path": "/pypi/pip/json",
+          "method": "GET",
+          "status": 200,
+          "reason": "OK",
+          "bytes": 233074,
+          "headers": {
+            "content-length": "233074",
+            "content-type": "application/json",
+            "server": "gunicorn"
+          },
+          "tlsVersion": "TLSv1.3",
+          "sha256": "f8f1b8c5cd50e5d3b920014901c33e41c045acc036da20d19363b6e482ca3833"
+        },
+        "github.com": {
+          "host": "github.com",
+          "path": "/FedorMilovanov/AuditRepo",
+          "method": "GET",
+          "status": 200,
+          "reason": "OK",
+          "bytes": 284666,
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "server": "github.com"
+          },
+          "tlsVersion": "TLSv1.3",
+          "sha256": "87c9b7a440b5f57291ab565ac2799501255fbd34adc8cc932e9d05de237c62e2"
+        },
+        "codeload.github.com": {
+          "host": "codeload.github.com",
+          "path": "/FedorMilovanov/AuditRepo/tar.gz/refs/heads/main",
+          "method": "HEAD",
+          "status": 200,
+          "reason": "OK",
+          "bytes": 0,
+          "headers": {
+            "content-type": "application/x-gzip"
+          },
+          "tlsVersion": "TLSv1.3",
+          "sha256": null
+        }
+      }
+    },
+    "pypiWheelDownload": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "urlHost": "files.pythonhosted.org",
+      "filename": "defusedxml-0.7.1-py2.py3-none-any.whl",
+      "expectedSha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+      "actualSha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+      "bytes": 25604,
+      "seconds": 0.085,
+      "megabytesPerSecond": 0.29
+    },
+    "parallelHttpThroughput": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "parallelHttp": {
+        "1": {
+          "requests": 16,
+          "workers": 1,
+          "successes": 16,
+          "wallSeconds": 3.509,
+          "requestsPerSecond": 4.56,
+          "meanLatencySeconds": 0.219
+        },
+        "2": {
+          "requests": 16,
+          "workers": 2,
+          "successes": 16,
+          "wallSeconds": 0.894,
+          "requestsPerSecond": 17.9,
+          "meanLatencySeconds": 0.111
+        },
+        "4": {
+          "requests": 16,
+          "workers": 4,
+          "successes": 16,
+          "wallSeconds": 0.95,
+          "requestsPerSecond": 16.85,
+          "meanLatencySeconds": 0.233
+        },
+        "8": {
+          "requests": 16,
+          "workers": 8,
+          "successes": 16,
+          "wallSeconds": 0.833,
+          "requestsPerSecond": 19.21,
+          "meanLatencySeconds": 0.376
+        }
+      }
+    },
+    "githubRateLimits": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "authenticatedCore": {
+        "limit": 5000,
+        "remaining": 4993,
+        "reset": 1797247142
+      },
+      "unauthenticatedProbeStatus": 200,
+      "rawPythonRateLimitHeader": "5000",
+      "note": "The raw Python probe carries no explicit Authorization header; the observed header is recorded without claiming unauthenticated status."
+    },
+    "proxyAndEgressPolicy": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "proxyVariableNames": [],
+      "proxyValuesPublished": false,
+      "curlVersion": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.20 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13",
+      "blockedHostsFromW11Plus": [
+        "cdn.playwright.dev",
+        "raw.githubusercontent.com",
+        "objects.githubusercontent.com",
+        "release-assets.githubusercontent.com",
+        "ghcr.io",
+        "mcr.microsoft.com",
+        "deb.debian.org",
+        "nodejs.org"
+      ],
+      "blockedHostsRetried": false
+    }
+  },
+  "limits": [
+    "Only approved shell egress hosts were probed; blocked hosts are inherited from dated W11+ evidence and were not retried.",
+    "No authentication token, proxy value or secret is published; only proxy variable names are listed.",
+    "Parallel GET throughput is a session-specific observation, not a platform bandwidth guarantee.",
+    "Host tools / gh API are not the same as arbitrary sandbox egress; GitHub Actions metadata is read-only here.",
+    "TLS peer certificates for GitHub hosts in this sandbox are issued by the E2B proxy CA; validation used the system trust store and was not disabled."
+  ],
+  "summary": {
+    "total": 7,
+    "verifiedSessionSpecific": 7,
+    "partial": 0
+  }
+}

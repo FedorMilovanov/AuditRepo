@@ -1,0 +1,24 @@
+wave52 addendum snapshot — main advanced again while package assembled (28.12 ~16:50Z)
+compare 2c0a9bb7...475e575d387399f5a846abfe44b98f1610378f2d: status=ahead ahead=10 commits=10 files=7
+COMMIT 869ff4739 2026-12-27T23:23:57Z fix(konfessii): synchronize 3D Reader asset revisions
+COMMIT 0dcd5abaf 2026-12-27T23:47:07Z fix(system): separate legacy snapshots from current app parity
+COMMIT 581ea71e1 2026-12-27T23:47:09Z Merge remote-tracking branch 'origin/main' into arena/df1fa29c-gb-is-my-strength
+COMMIT 3ff2d4ab4 2026-12-27T23:54:19Z fix(system): keep contract tests within existing guard hook
+COMMIT 4efa485b5 2026-12-28T00:28:56Z fix(system): retrieve exact historical Git evidence
+COMMIT 192965ed7 2026-12-28T01:51:41Z Merge remote-tracking branch 'origin/main' into arena/df1fa29c-gb-is-my-strength
+COMMIT 2e4ca9372 2026-12-28T09:30:29Z Merge remote-tracking branch 'origin/main' into arena/df1fa29c-gb-is-my-strength
+COMMIT 1d6c9f78d 2026-12-28T10:11:23Z Merge remote-tracking branch 'origin/main' into arena/df1fa29c-gb-is-my-strength
+COMMIT 5d28a45a6 2026-12-28T16:03:57Z Merge remote-tracking branch 'origin/main' into arena/df1fa29c-gb-is-my-strength
+COMMIT 475e575d3 2026-12-28T16:41:27Z Merge pull request #2610 from FedorMilovanov/arena/df1fa29c-gb-is-my-strength
+FILE modified _build-tools/konfessii-baptizm/reconciled-app/index.html +3/-3
+FILE modified docs/REFERENCE_TRANSFER_POLICY.md +10/-0
+FILE modified konfessii/russkij-baptizm/_app/index.html +3/-3
+FILE modified scripts/konfessii-3d-source-repro-contract.cjs +2/-31
+FILE added scripts/legacy-reference-inventory-audit-contract-test.mjs +111/-0
+FILE modified scripts/legacy-reference-inventory-audit.mjs +229/-70
+FILE added scripts/lib/konfessii-byte-parity.cjs +42/-0
+
+runs @475e575d3 snapshot: total=13 by_conclusion={'skipped': 2, None: 6, 'success': 5} by_status={'completed': 7, 'queued': 3, 'in_progress': 3}
+DEPLOY 2026-12-28T16:41:31Z queued/None attempt1 id52339319830
+governed files in changed list: NONE (css/sw/MANIFEST/argon/preview/GillBar absent) => pairs carry over from 2c0a9bb7 recount
+live current.json fetch #3 in wave52: still releaseSha=67426ef82 runId=51993192221-1

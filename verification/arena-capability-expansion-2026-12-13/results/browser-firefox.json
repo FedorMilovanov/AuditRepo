@@ -1,0 +1,27 @@
+{
+  "name": "firefox",
+  "status": "BLOCKED",
+  "expectedVersion": "159.0",
+  "revision": "1572",
+  "officialUrl": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip",
+  "reason": "Official Playwright Firefox CDN is outside approved shell egress; no permitted immutable archive/SHA with Juggler was found.",
+  "vanillaBinary": {
+    "package": "firefox-binary@60.7.0",
+    "path": "/tmp/arena-w11-browser-runtime/node_modules/firefox-binary/firefox/firefox",
+    "status": "BLOCKED",
+    "reason": "Vanilla Firefox 60.7 ESR lacks Juggler and fails with missing GTK3/libdbus-glib-1.so.2/libXt.so.6; not an original Playwright Firefox substitute.",
+    "exists": true,
+    "lddExitCode": 0,
+    "lddMissing": [],
+    "jugglerFiles": [],
+    "conclusion": "Vanilla Firefox 60.7 ESR is not an original Playwright Firefox runtime; no Juggler and missing host libraries."
+  },
+  "limits": [
+    "No launch attempted as original Playwright Firefox; official r1572/159.0 ZIP is on a blocked CDN.",
+    "Vanilla binary is retained only as a negative-control diagnostic, not a substitute."
+  ],
+  "evidence": [
+    "results/sources.json",
+    "results/browser-restore.json"
+  ]
+}

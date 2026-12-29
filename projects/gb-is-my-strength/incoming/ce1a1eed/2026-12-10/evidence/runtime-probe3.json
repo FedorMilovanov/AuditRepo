@@ -1,0 +1,26 @@
+{
+  "ishod": {
+    "totalHidden": 34,
+    "inBaseGeo": 33,
+    "inPlaces": 0,
+    "inWaypoints": 0,
+    "isAnnotationEl": 34,
+    "hiddenPlaceNames": [],
+    "mirrored": 3,
+    "declutterCount": "34",
+    "declutterTotal": "83",
+    "zoomBucket": "region"
+  },
+  "avraam": {
+    "totalHidden": 0,
+    "inBaseGeo": 0,
+    "inPlaces": 0,
+    "inWaypoints": 0,
+    "isAnnotationEl": 0,
+    "hiddenPlaceNames": [],
+    "mirrored": 0,
+    "declutterCount": "0",
+    "declutterTotal": "78",
+    "zoomBucket": "overview"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "2026-12-13-w14-ocr-pipeline-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "agent": "Линза-13",
+  "prefix": "/tmp/arena-w14-replay/py",
+  "python": "3.11.2",
+  "isolatedPythonInvocation": "python3 -S; sys.path.insert(0, prefix)",
+  "sourcePdf": "/tmp/arena-w14-replay/fixtures/scanned.pdf",
+  "sourcePdfSha256": "a3b9d8d3630968bbb952872a8ee0c45dbcec6fb9ec010d1c39e7e2a4ff6dc5f5",
+  "sourcePdfTextChars": 0,
+  "tesseractBinary": "/tmp/arena-w14-replay/py/tesseract_bin/data/bin/tesseract",
+  "tessdata": "/tmp/arena-w14-replay/py/tesseract_bin/data/share/tessdata",
+  "tesseractVersion": "tesseract 5.5.2-23-g397887",
+  "rapidocr": "rapidocr-onnxruntime 1.4.4 bundled PP-OCRv4 models + onnxruntime 1.32.0",
+  "searchablePdf": "/tmp/arena-w14-replay/searchable.pdf",
+  "searchablePdfSha256": "67447d9402c68c73a260ded342853ac9bf50c4b694a4fc0121c2d23a6fdf7c57",
+  "searchablePdfBytes": 139980,
+  "searchablePdfPages": 4,
+  "mergedExtractedText": "ARENA W14 OCR 2026 SYNTHETIC IMAGE ONLY PAGE 01 CLEAN PREFIX REPLAY 42 SYNTHETIC IMAGE ONLY PAGE 02 SCANNED PAGE THREE SYNTHETIC IMAGE ONLY PAGE 03 LOCAL DJVU OCR ROUTE SYNTHETIC IMAGE ONLY PAGE 04",
+  "allExpectedPhrasesInMergedPdf": true,
+  "routeHits": {
+    "pytesseract": 4,
+    "tesserocr": 4,
+    "rapidocr": 1,
+    "searchablePdf": 4
+  },
+  "compactRouteHits": {
+    "pytesseract": 4,
+    "tesserocr": 4,
+    "rapidocr": 4,
+    "searchablePdf": 4
+  },
+  "routeStatus": {
+    "pytesseract": "VERIFIED_SESSION_SPECIFIC",
+    "tesserocr": "VERIFIED_SESSION_SPECIFIC",
+    "rapidocr": "PARTIAL",
+    "searchablePdf": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "routeSeconds": {
+    "pytesseract": 0.651,
+    "tesserocr": 0.644,
+    "rapidocr": 2.909,
+    "tesseractCliPdf": 0.589
+  },
+  "pages": [
+    {
+      "page": 1,
+      "expected": "ARENA W14 OCR 2026",
+      "renderedPng": "/tmp/arena-w14-replay/rendered/page-01.png",
+      "renderedSha256": "99fa5633688dfb6439dc1b0610fd323fc96ee1082aacd591d5f78ad334912395",
+      "pytesseract": "ARENA W14 OCR 2026 SYNTHETIC IMAGE ONLY PAGE 01",
+      "tesserocr": "ARENA W14 OCR 2026 SYNTHETIC IMAGE ONLY PAGE 01",
+      "rapidocr": "ARENAW14OCR 2026 SYNTHETIC IMAGE ONLY PAGE O1",
+      "rapidocrLines": [
+        "ARENAW14OCR 2026",
+        "SYNTHETIC IMAGE ONLY PAGE O1"
+      ],
+      "rapidocrElapse": [
+        0.6092712700001357,
+        0.003420114517211914,
+        0.23726415634155273
+      ],
+      "searchablePdfText": "ARENA W14 OCR 2026 SYNTHETIC IMAGE ONLY PAGE 01",
+      "searchablePdfBytes": 36779,
+      "tesseractCliReturnCode": 0,
+      "tesseractCliStderr": "",
+      "hits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": false,
+        "searchablePdf": true
+      },
+      "compactHits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": true,
+        "searchablePdf": true
+      }
+    },
+    {
+      "page": 2,
+      "expected": "CLEAN PREFIX REPLAY 42",
+      "renderedPng": "/tmp/arena-w14-replay/rendered/page-02.png",
+      "renderedSha256": "3b6261dc2cb36cd316ac2145c00ff357d60e48ea5467221d163f3f1cbadb6c07",
+      "pytesseract": "CLEAN PREFIX REPLAY 42 SYNTHETIC IMAGE ONLY PAGE 02",
+      "tesserocr": "CLEAN PREFIX REPLAY 42 SYNTHETIC IMAGE ONLY PAGE 02",
+      "rapidocr": "CLEANPREFIXREPLAY 42 SYNTHETIC IMAGE ONLY PAGE O2",
+      "rapidocrLines": [
+        "CLEANPREFIXREPLAY 42",
+        "SYNTHETIC IMAGE ONLY PAGE O2"
+      ],
+      "rapidocrElapse": [
+        0.4196697879997373,
+        0.003357410430908203,
+        0.20493054389953613
+      ],
+      "searchablePdfText": "CLEAN PREFIX REPLAY 42 SYNTHETIC IMAGE ONLY PAGE 02",
+      "searchablePdfBytes": 34900,
+      "tesseractCliReturnCode": 0,
+      "tesseractCliStderr": "",
+      "hits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": false,
+        "searchablePdf": true
+      },
+      "compactHits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": true,
+        "searchablePdf": true
+      }
+    },
+    {
+      "page": 3,
+      "expected": "SCANNED PAGE THREE",
+      "renderedPng": "/tmp/arena-w14-replay/rendered/page-03.png",
+      "renderedSha256": "3d4120e62724435a64d0b042ace6f6885c45c82f97f0ad0eed8f126816ebf2a4",
+      "pytesseract": "SCANNED PAGE THREE SYNTHETIC IMAGE ONLY PAGE 03",
+      "tesserocr": "SCANNED PAGE THREE SYNTHETIC IMAGE ONLY PAGE 03",
+      "rapidocr": "SCANNED PAGETHREE SYNTHETIC IMAGE ONLY PAGE O3",
+      "rapidocrLines": [
+        "SCANNED PAGETHREE",
+        "SYNTHETIC IMAGE ONLY PAGE O3"
+      ],
+      "rapidocrElapse": [
+        0.4523148610005592,
+        0.0029573440551757812,
+        0.21801996231079102
+      ],
+      "searchablePdfText": "SCANNED PAGE THREE SYNTHETIC IMAGE ONLY PAGE 03",
+      "searchablePdfBytes": 34171,
+      "tesseractCliReturnCode": 0,
+      "tesseractCliStderr": "",
+      "hits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": false,
+        "searchablePdf": true
+      },
+      "compactHits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": true,
+        "searchablePdf": true
+      }
+    },
+    {
+      "page": 4,
+      "expected": "LOCAL DJVU OCR ROUTE",
+      "renderedPng": "/tmp/arena-w14-replay/rendered/page-04.png",
+      "renderedSha256": "2c09bd5ea535a33d1629557bfc040858cbd7e24ab1747fb87b861e8634a6acdb",
+      "pytesseract": "LOCAL DJVU OCR ROUTE SYNTHETIC IMAGE ONLY PAGE 04",
+      "tesserocr": "LOCAL DJVU OCR ROUTE SYNTHETIC IMAGE ONLY PAGE 04",
+      "rapidocr": "LOCAL DJVU OCR ROUTE SYNTHETIC IMAGE ONLY PAGE O4",
+      "rapidocrLines": [
+        "LOCAL DJVU OCR ROUTE",
+        "SYNTHETIC IMAGE ONLY PAGE O4"
+      ],
+      "rapidocrElapse": [
+        0.48733259000073303,
+        0.0028328895568847656,
+        0.21656322479248047
+      ],
+      "searchablePdfText": "LOCAL DJVU OCR ROUTE SYNTHETIC IMAGE ONLY PAGE 04",
+      "searchablePdfBytes": 35883,
+      "tesseractCliReturnCode": 0,
+      "tesseractCliStderr": "",
+      "hits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": true,
+        "searchablePdf": true
+      },
+      "compactHits": {
+        "pytesseract": true,
+        "tesserocr": true,
+        "rapidocr": true,
+        "searchablePdf": true
+      }
+    }
+  ],
+  "limits": "Deterministic synthetic clean image-only pages; English and German traineddata only for tesseract-bin, bundled Chinese/English PP-OCRv4 for RapidOCR; RapidOCR omitted inter-word spaces in 3/4 first lines and is PARTIAL with alphanumeric-only comparison, not an exact-spacing OCR route; no noisy real-scan accuracy claim, no DjVu encoding, no OCR redaction guarantee, no system install or CDN."
+}
