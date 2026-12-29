@@ -143,3 +143,95 @@ The site handoff was separately integrated through [PR #879](https://github.com/
 7. Полная классификация локальных worktrees и проверка live availability старых Arena-сессий остаются незавершёнными. Не удалять и не переключать dirty worktrees; не объявлять VCM PRODUCT ZERO.
 
 **Итог:** W10 matrix не является текущим инвентарём. Несколько старых строк уже absorbed/implemented, но presentation evidence, slot reliability, CI/acceptance design и schedule delivery остаются отдельными residuals/holds. Provider effects этой волной — ноль. **PRODUCT ZERO не достигнут и не заявляется.**
+
+
+## 8. MAX VCM — current re-verification addendum · 29 Dec 2026
+
+This addendum supersedes volatile Product HEAD / PR / CI snapshots above. It does **not** rewrite the historical 16 Dec conclusions, update the MASTER matrix, certify the full platform, or grant provider-write authority.
+
+### 8.1 Exact current source and governance anchors
+
+| Surface | Fresh read |
+|---|---|
+| Product MAIN | `cf12396ef575e17168faa09652c3ab0d63a30e71` (commit 29 Dec 01:39:26Z) |
+| Product `AGENTS.md` | blob `af506c3b500dd3519f7e18b93d828346bbcad55e` |
+| Product `docs/operations/current-state.md` | blob `912590324210b2b0fb9b530a365399117b2528e5`; document says Updated 27 Dec |
+| Product identity registry | blob `be6ddc974ff97bf81a432da5af9f5cde99251516` |
+| AuditRepo MAIN | `3eba67767afb1d76416dd2fd9bebc0b65a7232d3` |
+| AuditRepo MASTER | `projects/video-channel-manager/verified/MASTER_BUG_MATRIX.md`, blob `2c54342822ad684f7f6c4e98e33d59afd361d683`, still anchored to W10 Product snapshot `f07fbff8` |
+| AuditRepo 16 Dec reverify PR | [#768](https://github.com/FedorMilovanov/AuditRepo/pull/768), open, no reviews/comments; head `b876f64066d6b39726f3b2af22ed275a0aa430cf` |
+| AuditRepo 23 Dec diagnostic PR | [#797](https://github.com/FedorMilovanov/AuditRepo/pull/797), separate report/ownership; not modified by this addendum |
+
+Product root has no `WORK_QUEUE.md`; AuditRepo `projects/video-channel-manager/WORK_QUEUE.md` exists but is an empty optional owner-controlled queue. Do not invent a Product queue or treat the empty optional queue as a blocker.
+
+The MASTER matrix remains a historical compact work registry pending a deliberate full nine-row reconciliation. Its old counts and W10 snapshot must not be presented as current. This addendum is a reverify evidence update only; no MASTER row was silently removed or reclassified.
+
+### 8.2 New exact-head Product PR state
+
+| PR | Exact HEAD | Fresh CI snapshot | Disposition |
+|---|---|---|---|
+| [#1476](https://github.com/FedorMilovanov/video-channel-manager/pull/1476) | `20eade8ce9e4c1b1d67706bc5ba222b63d24efc8` | 3 success / 2 queued | Draft; exact-head CI incomplete |
+| [#1474](https://github.com/FedorMilovanov/video-channel-manager/pull/1474) | `cb2a61764372a4fabc718ff93b0b61b6ea46f14b` | 10 success / 1 queued (Python 3.13) | Open; CI not complete; protected-ledger migration blocker below |
+| [#1475](https://github.com/FedorMilovanov/video-channel-manager/pull/1475) | `bee8c2cc11ee880a1e22ac997f68cc06ca08951c` | 6 success / 4 queued | Open; sender/render proof deliberately absent |
+| [#1394](https://github.com/FedorMilovanov/video-channel-manager/pull/1394) | `9b905d223bdcfb61eb74052f00b94dc8ea7f5cc7` | Draft; base stale | Diverged from current Product MAIN: 12 ahead / 8 behind, 19 changed files in compare. Do not merge/cherry-pick wholesale or rewrite another agent's branch. |
+
+Counts are exact-head observations, not final certification. PR #1476 has three successful auxiliary checks (gitleaks, permanent-feed-contract, milovi-gap-read); `observe` and `Early lint and scope` were queued at the last read. No local Windows/Pester result is claimed.
+
+### 8.3 Quality-gate reliability defect — implementation prepared, CI pending
+
+The latest Product MAIN quality-gate source had two confirmed contract gaps:
+
+1. Missing GitHub Actions `total_count` silently defaulted to `len(workflow_runs)`, allowing an incomplete response to masquerade as a complete inventory.
+2. Python `float` accepts `inf` and `nan`; the bounded-wait checks did not reject them, so the poll loop could fail to terminate within its declared deadline.
+
+PR #1476 changes only `src/video_channel_manager/telegram_github_quality_gate.py` and its focused tests:
+- requires explicit exact-integer `total_count` equal to returned run count;
+- rejects non-finite `wait_seconds` and `poll_seconds` before API reads/sleeps;
+- adds negative fixtures for missing/invalid counts and `inf`/`nan`.
+
+The discovery was already documented in Product issue #997 by an earlier VCM reliability finding. A comment on #997 links that finding to PR #1476; it does not close #997. The patch is not certified until all exact-head checks pass and a proportionate independent review completes. The fail-closed count check intentionally rejects inventories larger than the requested first page rather than accepting a partial list; any future pagination support must preserve ordering/completeness guarantees and add adversarial pagination tests.
+
+### 8.4 Svodka New Year — protected state and release digest mismatch
+
+PR #1474 reseals release `svodka-new-year-2027` to digest:
+
+`sha256:ca40872438b39284768b476580e7fddca70ef1fdf7c1f76b8f2af9121090f3e6`
+
+Fresh protected state read:
+
+- `state/svodka-telegram` HEAD: `08f6732f8a213f00e1d10fe34481cf93641e4bca`.
+- Existing `content/telegram/svodka/rich-new-year-ledger.json` blob: `608467611e9c616f722cc489eeb22b23af9bc3af`.
+- Existing ledger digest remains `sha256:b4c5c9a934fe246f0cca762502fc7f8e8b3c39b9b1ff84acf5908ea0b1ba6fe8`.
+- Ledger has 12/12 `pending/impossible`; no run, intent, document digest or message ID is recorded.
+- Release and ledger match on release_id, project_key, channel, all 12 publication IDs and all 12 `scheduled_at` values.
+
+**Hard implementation blocker:** PR #1474 workflow exposes `validate`, `initialize-state`, and `publish`. `initialize-state` asserts the ledger path does not exist, but it already exists on the protected branch. `publish` loads the existing ledger and rejects its old release digest. Thus the new release may pass provider-free validation but cannot initialize or publish through the current workflow against the actual protected state.
+
+A comment was added to PR #1474 with the exact state proof and required migration design. Before any publish operation, the code needs a dedicated fail-closed migration/rebind path that verifies exact old/new digest, release/project/channel identity, publication-ID set and schedules; preserves every per-entry state/effect/intent/receipt; checks protected branch HEAD before commit and push; and emits a durable migration receipt. Never delete or reinitialize this ledger. No state branch mutation, workflow dispatch or Telegram call was made.
+
+### 8.5 Telegram Custom Emoji registry — editorial data, not render authority
+
+PR #1475 adds a separate six-ID owner-supplied collection and shared editorial rules. The registry preserves IDs as decimal strings and uses the owner-supplied fallback glyph `🌟`. All six entries remain `render_verified=false` and `sender_eligibility_verified=false`; no third-party packs were admitted. The existing Svodka 67-ID catalog remains separate. The documented Svodka bot/channel path cannot emit `custom_emoji` entities; use existing verified Unicode fallbacks there. No canary, message edit or provider write occurred.
+
+### 8.6 Continuing operational holds
+
+- **VK #662 / #774:** persistent provider code 9 remains the controlling restriction. The latest exact issue evidence still prohibits new probes until an explicit operator decision / authoritative provider guidance. Last owner-verified #774 tally is historical (160/164 as of 2 Dec); no current exhaustive recensus is claimed. No VK API probe, browser login, upload, reschedule, deletion or replay was performed.
+- **Quiz #1009:** remains open. The 16 Dec S04 ledger snapshot was terminal (5 published/verified, 3 skipped/impossible, 0 pending, 0 unresolved intents); expired entries are not to be replayed. The original Sardis incident and the separate review of eight later polls remain unresolved; no new Quiz publication was initiated.
+- **HymnsForGod #1454:** open source/editorial factcheck. One claim was contradicted by a 1753 print, two dates remain unconfirmed, and the 1995/1863 autograph-discovery conflict must not be silently resolved. This is editorial HOLD, not a VCM runtime defect.
+- **Desktop Commander:** the authorized `Milovi` account lists `DESKTOP-O3FDOA4` Offline, last seen 1213 hours ago. The 32-command PowerShell audit package was prepared for the owner but **not executed**. No local Windows/Pester/task-scheduler/worktree result is claimed.
+
+### 8.7 Boundaries and next work
+
+- Provider effects in this reverify wave: **0**.
+- Protected state mutations: **0**.
+- Workflow dispatches: **0**.
+- Owner interactive browser opened: **no**.
+- Product branches belonging to other writers were not changed.
+- PR #1476: finish exact-head CI and independent review.
+- PR #1474: require the protected-ledger migration design and independent tests before considering operational readiness.
+- PR #1475: finish exact-head CI; keep sender/render states unverified.
+- #774: remain HOLD until the VK read boundary is explicitly cleared and fresh exact owner evidence is available.
+- #1009: continue source-level audit of the eight later polls without sending or replaying.
+- Reconcile the MASTER matrix only after a full current-source recheck of all nine historical rows; do not mechanically carry forward W10 counts.
+
+**No full-platform certification, provider delivery claim, or PRODUCT ZERO claim is made.**
