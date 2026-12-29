@@ -1,0 +1,26 @@
+--- a/src/components/genealogy/SplitView.css
++++ b/src/components/genealogy/SplitView.css
+@@ -165,6 +165,19 @@
+ .genealogy-split-footer {
++  margin: 0;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 12px 20px;
+   border-top: 1px solid var(--border, #2a3140);
+ }
++
++@media (max-height: 500px) {
++  .genealogy-split-dialog {
++    overflow-y: auto;
++  }
++  .genealogy-split-header {
++    padding: 10px 14px;
++  }
++  .genealogy-split-header p {
++    display: none;
++  }
++  .genealogy-split-footer {
++    padding: 6px 14px;
++  }
++}
