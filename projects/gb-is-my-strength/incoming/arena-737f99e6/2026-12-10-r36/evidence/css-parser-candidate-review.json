@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "review": {
+    "agent": "arena-737f99e6",
+    "date": "2026-12-10",
+    "method": "isolated original-vs-candidate source-gate reproduction",
+    "original_root": "/tmp/gb-product-r36-readonly",
+    "candidate_root": "/tmp/r36-css-apply-clean",
+    "original_product_head": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+    "candidate_checkout_head": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+    "expected_source_sha": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+    "source_sha_matches": true,
+    "original_product_status": "",
+    "product_modified_by_reproducer": false,
+    "source_files": {
+      "scripts/css-layer-validator.js": {
+        "original_sha256": "a134d0d8006208b63613da22467d462f26ef51e85b5c3f46c304968d875e7d46",
+        "candidate_sha256": "22ca5c2d5efcc4dd6c36e6f8e70be7af82dc11518faf352741ab4f000a6d2d22",
+        "unchanged": false
+      },
+      "scripts/css-layer-baselines-contract-test.js": {
+        "original_sha256": "8511820bff7f90d9345468c84dd6f7bdc19fc7d1eadd00dc00363dc053d49161",
+        "candidate_sha256": "c3d5a7af6409cfa624841e1de8fc378465d89e9a627c164524c3a62cfd804fca",
+        "unchanged": false
+      },
+      "data/css-cascade-baselines.json": {
+        "original_sha256": "ee7f097502e80467d34a955d73e474d3a9c964b1873cb8f0b205868181c56d11",
+        "candidate_sha256": "ee7f097502e80467d34a955d73e474d3a9c964b1873cb8f0b205868181c56d11",
+        "unchanged": true
+      },
+      "css/site.css": {
+        "original_sha256": "db50355629f0c3f886832bbcb9e40e5c0396f89619f2c85d9f8b5500a72442df",
+        "candidate_sha256": "db50355629f0c3f886832bbcb9e40e5c0396f89619f2c85d9f8b5500a72442df",
+        "unchanged": true
+      },
+      "css/home.css": {
+        "original_sha256": "8fe022b3bf3e4333a066cf3d178a5124307f70fc280cafcca9781e92871097b3",
+        "candidate_sha256": "8fe022b3bf3e4333a066cf3d178a5124307f70fc280cafcca9781e92871097b3",
+        "unchanged": true
+      },
+      "css/floating-cluster.css": {
+        "original_sha256": "e536b5ef821764662e38cc57c166cc81825c78a1fb1a9efc19bc329715beb4bf",
+        "candidate_sha256": "e536b5ef821764662e38cc57c166cc81825c78a1fb1a9efc19bc329715beb4bf",
+        "unchanged": true
+      },
+      "package.json": {
+        "original_sha256": "024834144db9719462fd1d58805ab7b6b34af50ca80515c2b2229d9f01411b40",
+        "candidate_sha256": "93c18c9fbbcd72d89213c919d2401e291953e1adf2714a4a52534174f8d1989a",
+        "unchanged": false
+      },
+      "package-lock.json": {
+        "original_sha256": "5fa7defa3c535c0d9a9f9d8d6f86575298dfa2a83fddd03a162550e121964cf8",
+        "candidate_sha256": "8456b9b41c2d58ad44c29c93428a8ab2d55f5c00bcdece27f2911daf52666d57",
+        "unchanged": false
+      }
+    },
+    "contracts": {
+      "original": {
+        "command": "node scripts/css-layer-baselines-contract-test.js",
+        "cwd": "/tmp/gb-product-r36-readonly",
+        "exit": 0,
+        "signal": null,
+        "stdout": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)\n",
+        "stderr": "",
+        "spawnError": null
+      },
+      "candidate": {
+        "command": "node scripts/css-layer-baselines-contract-test.js",
+        "cwd": "/tmp/r36-css-apply-clean",
+        "exit": 0,
+        "signal": null,
+        "stdout": "PASS css layer baselines contract test (26 groups, incl. priority, syntax, string, nested-range, and discovery negative witnesses)\n",
+        "stderr": "",
+        "spawnError": null
+      }
+    },
+    "real_roots": {
+      "original": {
+        "css/site.css": {
+          "command": "node scripts/css-layer-validator.js css/site.css --single",
+          "cwd": "/tmp/gb-product-r36-readonly",
+          "exit": 0,
+          "signal": null,
+          "stdout": "\n═══ CSS @layer Validator: css/site.css ═══\n\n── WARNINGS ──\n⚠️  Only 18.0% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 11\nℹ️    @layer components: 8 blocks (legal reopen)\nℹ️  !important count: 200\nℹ️  !important ceiling 200: OK (using 200)\nℹ️  Layered: 61616 chars (18.0%)\nℹ️  Unlayered: 281128 chars (82.0%)\nℹ️  Layered ratchet floor 18%: OK (measured 18.0%)\nℹ️  @media queries: 206\nℹ️  Duplicate selector heuristic skipped for large CSS file (non-blocking)\n\n✅ VALIDATION PASSED\n",
+          "stderr": "",
+          "spawnError": null,
+          "layered_pct": "18.0",
+          "important": "200"
+        },
+        "css/home.css": {
+          "command": "node scripts/css-layer-validator.js css/home.css --single",
+          "cwd": "/tmp/gb-product-r36-readonly",
+          "exit": 0,
+          "signal": null,
+          "stdout": "\n═══ CSS @layer Validator: css/home.css ═══\n\n── WARNINGS ──\n⚠️  Only 35.3% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 2\nℹ️  !important count: 52\nℹ️  !important ceiling 52: OK (using 52)\nℹ️  Layered: 40820 chars (35.3%)\nℹ️  Unlayered: 74836 chars (64.7%)\nℹ️  Layered ratchet floor 35.3%: OK (measured 35.3%)\nℹ️  @media queries: 118\nℹ️  Selectors defined >2 times: 13\nℹ️    @media (max-width:760px): 14x\nℹ️    @media (min-width:761px): 10x\nℹ️    body.home-page .h-home-route: 4x\nℹ️    .h-hero-title:hover .h-title-dash: 3x\nℹ️    .h-hero-title:hover .h-title-accent: 3x\n\n✅ VALIDATION PASSED\n",
+          "stderr": "",
+          "spawnError": null,
+          "layered_pct": "35.3",
+          "important": "52"
+        },
+        "css/floating-cluster.css": {
+          "command": "node scripts/css-layer-validator.js css/floating-cluster.css --single",
+          "cwd": "/tmp/gb-product-r36-readonly",
+          "exit": 0,
+          "signal": null,
+          "stdout": "\n═══ CSS @layer Validator: css/floating-cluster.css ═══\n\n── WARNINGS ──\n⚠️  Only 10.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Implicit single-layer order: components (no precedence ambiguity)\nℹ️  Layer blocks found: 2\nℹ️  !important count: 523\nℹ️  !important ceiling 524: OK (using 523)\nℹ️  Layered: 23931 chars (10.2%)\nℹ️  Unlayered: 210801 chars (89.8%)\nℹ️  Layered ratchet floor 10.1%: OK (measured 10.2%)\nℹ️  @media queries: 92\nℹ️  Selectors defined >2 times: 11\nℹ️    @media (hover: hover) and (pointer: fine): 21x\nℹ️    @media (prefers-reduced-motion: reduce): 9x\nℹ️    100%: 4x\nℹ️    [data-gill-v16] .toc-sheet: 4x\nℹ️    50%: 3x\n\n✅ VALIDATION PASSED\n",
+          "stderr": "",
+          "spawnError": null,
+          "layered_pct": "10.2",
+          "important": "523"
+        }
+      },
+      "candidate": {
+        "css/site.css": {
+          "command": "node scripts/css-layer-validator.js css/site.css --single",
+          "cwd": "/tmp/r36-css-apply-clean",
+          "exit": 0,
+          "signal": null,
+          "stdout": "\n═══ CSS @layer Validator: css/site.css ═══\n\n── WARNINGS ──\n⚠️  Only 19.0% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 11\nℹ️    @layer components: 8 blocks (legal reopen)\nℹ️  !important count: 197\nℹ️  !important ceiling 200: OK (using 197)\nℹ️  Layered: 61550 chars (19.0%)\nℹ️  Unlayered: 262288 chars (81.0%)\nℹ️  Layered ratchet floor 18%: OK (measured 19.0%)\nℹ️  @media queries: 206\nℹ️  Duplicate selector heuristic skipped for large CSS file (non-blocking)\n\n✅ VALIDATION PASSED\n",
+          "stderr": "",
+          "spawnError": null,
+          "layered_pct": "19.0",
+          "important": "197"
+        },
+        "css/home.css": {
+          "command": "node scripts/css-layer-validator.js css/home.css --single",
+          "cwd": "/tmp/r36-css-apply-clean",
+          "exit": 0,
+          "signal": null,
+          "stdout": "\n═══ CSS @layer Validator: css/home.css ═══\n\n── WARNINGS ──\n⚠️  Only 36.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 2\nℹ️  !important count: 52\nℹ️  !important ceiling 52: OK (using 52)\nℹ️  Layered: 40820 chars (36.2%)\nℹ️  Unlayered: 71960 chars (63.8%)\nℹ️  Layered ratchet floor 35.3%: OK (measured 36.2%)\nℹ️  @media queries: 118\nℹ️  Selectors defined >2 times: 23\nℹ️    body.home-page .h-nav-logo: 5x\nℹ️    .h-hero-title: 4x\nℹ️    body.articles-index-page .home-content: 4x\nℹ️    body.home-page .h-home-routes: 4x\nℹ️    body.home-page .h-home-route: 4x\n\n✅ VALIDATION PASSED\n",
+          "stderr": "",
+          "spawnError": null,
+          "layered_pct": "36.2",
+          "important": "52"
+        },
+        "css/floating-cluster.css": {
+          "command": "node scripts/css-layer-validator.js css/floating-cluster.css --single",
+          "cwd": "/tmp/r36-css-apply-clean",
+          "exit": 0,
+          "signal": null,
+          "stdout": "\n═══ CSS @layer Validator: css/floating-cluster.css ═══\n\n── WARNINGS ──\n⚠️  Only 10.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Implicit single-layer order: components (no precedence ambiguity)\nℹ️  Layer blocks found: 2\nℹ️  !important count: 518\nℹ️  !important ceiling 524: OK (using 518)\nℹ️  Layered: 16932 chars (10.1%)\nℹ️  Unlayered: 151355 chars (89.9%)\nℹ️  Layered ratchet floor 10.1%: OK (measured 10.1%)\nℹ️  @media queries: 91\nℹ️  Selectors defined >2 times: 19\nℹ️    [data-gill-v16] .mobile-bottom-bar: 7x\nℹ️    [data-gill-v16] .mobile-top-bar: 6x\nℹ️    :root: 5x\nℹ️    [data-gill-v16] .toc-sheet: 5x\nℹ️    [data-gill-v16] .toc-part-item: 5x\n\n✅ VALIDATION PASSED\n",
+          "stderr": "",
+          "spawnError": null,
+          "layered_pct": "10.1",
+          "important": "518"
+        }
+      }
+    },
+    "project_fanout": {
+      "original": {
+        "command": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
+        "cwd": "/tmp/gb-product-r36-readonly",
+        "exit": 0,
+        "signal": null,
+        "stdout": "CSS @layer project coverage: 3 file(s) — css/site.css, css/home.css, css/floating-cluster.css\n\n═══ CSS @layer Validator: css/home.css ═══\n\n── WARNINGS ──\n⚠️  Only 35.3% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 2\nℹ️  !important count: 52\nℹ️  !important ceiling 52: OK (using 52)\nℹ️  Layered: 40820 chars (35.3%)\nℹ️  Unlayered: 74836 chars (64.7%)\nℹ️  Layered ratchet floor 35.3%: OK (measured 35.3%)\nℹ️  @media queries: 118\nℹ️  Selectors defined >2 times: 13\nℹ️    @media (max-width:760px): 14x\nℹ️    @media (min-width:761px): 10x\nℹ️    body.home-page .h-home-route: 4x\nℹ️    .h-hero-title:hover .h-title-dash: 3x\nℹ️    .h-hero-title:hover .h-title-accent: 3x\n\n✅ VALIDATION PASSED\n\n═══ CSS @layer Validator: css/floating-cluster.css ═══\n\n── WARNINGS ──\n⚠️  Only 10.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Implicit single-layer order: components (no precedence ambiguity)\nℹ️  Layer blocks found: 2\nℹ️  !important count: 523\nℹ️  !important ceiling 524: OK (using 523)\nℹ️  Layered: 23931 chars (10.2%)\nℹ️  Unlayered: 210801 chars (89.8%)\nℹ️  Layered ratchet floor 10.1%: OK (measured 10.2%)\nℹ️  @media queries: 92\nℹ️  Selectors defined >2 times: 11\nℹ️    @media (hover: hover) and (pointer: fine): 21x\nℹ️    @media (prefers-reduced-motion: reduce): 9x\nℹ️    100%: 4x\nℹ️    [data-gill-v16] .toc-sheet: 4x\nℹ️    50%: 3x\n\n✅ VALIDATION PASSED\n\n═══ CSS @layer Validator: css/site.css ═══\n\n── WARNINGS ──\n⚠️  Only 18.0% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 11\nℹ️    @layer components: 8 blocks (legal reopen)\nℹ️  !important count: 200\nℹ️  !important ceiling 200: OK (using 200)\nℹ️  Layered: 61616 chars (18.0%)\nℹ️  Unlayered: 281128 chars (82.0%)\nℹ️  Layered ratchet floor 18%: OK (measured 18.0%)\nℹ️  @media queries: 206\nℹ️  Duplicate selector heuristic skipped for large CSS file (non-blocking)\n\n✅ VALIDATION PASSED\n",
+        "stderr": "",
+        "spawnError": null
+      },
+      "candidate": {
+        "command": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
+        "cwd": "/tmp/r36-css-apply-clean",
+        "exit": 0,
+        "signal": null,
+        "stdout": "CSS @layer project coverage: 3 file(s) — css/site.css, css/home.css, css/floating-cluster.css\n\n═══ CSS @layer Validator: css/home.css ═══\n\n── WARNINGS ──\n⚠️  Only 36.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 2\nℹ️  !important count: 52\nℹ️  !important ceiling 52: OK (using 52)\nℹ️  Layered: 40820 chars (36.2%)\nℹ️  Unlayered: 71960 chars (63.8%)\nℹ️  Layered ratchet floor 35.3%: OK (measured 36.2%)\nℹ️  @media queries: 118\nℹ️  Selectors defined >2 times: 23\nℹ️    body.home-page .h-nav-logo: 5x\nℹ️    .h-hero-title: 4x\nℹ️    body.articles-index-page .home-content: 4x\nℹ️    body.home-page .h-home-routes: 4x\nℹ️    body.home-page .h-home-route: 4x\n\n✅ VALIDATION PASSED\n\n═══ CSS @layer Validator: css/floating-cluster.css ═══\n\n── WARNINGS ──\n⚠️  Only 10.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Implicit single-layer order: components (no precedence ambiguity)\nℹ️  Layer blocks found: 2\nℹ️  !important count: 518\nℹ️  !important ceiling 524: OK (using 518)\nℹ️  Layered: 16932 chars (10.1%)\nℹ️  Unlayered: 151355 chars (89.9%)\nℹ️  Layered ratchet floor 10.1%: OK (measured 10.1%)\nℹ️  @media queries: 91\nℹ️  Selectors defined >2 times: 19\nℹ️    [data-gill-v16] .mobile-bottom-bar: 7x\nℹ️    [data-gill-v16] .mobile-top-bar: 6x\nℹ️    :root: 5x\nℹ️    [data-gill-v16] .toc-sheet: 5x\nℹ️    [data-gill-v16] .toc-part-item: 5x\n\n✅ VALIDATION PASSED\n\n═══ CSS @layer Validator: css/site.css ═══\n\n── WARNINGS ──\n⚠️  Only 19.0% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base → components → utilities\nℹ️  Layer blocks found: 11\nℹ️    @layer components: 8 blocks (legal reopen)\nℹ️  !important count: 197\nℹ️  !important ceiling 200: OK (using 197)\nℹ️  Layered: 61550 chars (19.0%)\nℹ️  Unlayered: 262288 chars (81.0%)\nℹ️  Layered ratchet floor 18%: OK (measured 19.0%)\nℹ️  @media queries: 206\nℹ️  Duplicate selector heuristic skipped for large CSS file (non-blocking)\n\n✅ VALIDATION PASSED\n",
+        "stderr": "",
+        "spawnError": null
+      }
+    },
+    "parser_probes": [
+      {
+        "name": "comment_braces",
+        "fixture_sha256": "70653f77e8a07bdc31dce60bb2d72a7c1d72aeccc40b30bec8e5d6efb3129ccb",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n/* } { @layer fake{} !important */\n.b { color: blue; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/comment_braces.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/comment_braces.css ═══\n\n── ERRORS ──\n❌ Unbalanced brace at position 59: closing brace without opening\n❌ @layer fake used but not declared in order (at pos 63)\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 41.4% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 2\nℹ️  !important count: 1\nℹ️  Layered: 46 chars (41.4%)\nℹ️  Unlayered: 65 chars (58.6%)\nℹ️  Layered ratchet floor 0%: OK (measured 41.4%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 3 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/comment_braces.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/comment_braces.css ═══\n\n── WARNINGS ──\n⚠️  Only 43.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (43.6%)\nℹ️  Unlayered: 44 chars (56.4%)\nℹ️  Layered ratchet floor 0%: OK (measured 43.6%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "comment_important",
+        "fixture_sha256": "adec9641b20e988c2d2ab6d1f9435dbd94cc14a90c1568172e70ee301815bdd0",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n/* !important */\n.b { color: blue; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/comment_important.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/comment_important.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 36.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (36.6%)\nℹ️  Unlayered: 59 chars (63.4%)\nℹ️  Layered ratchet floor 0%: OK (measured 36.6%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/comment_important.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/comment_important.css ═══\n\n── WARNINGS ──\n⚠️  Only 43.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (43.6%)\nℹ️  Unlayered: 44 chars (56.4%)\nℹ️  Layered ratchet floor 0%: OK (measured 43.6%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "actual_important",
+        "fixture_sha256": "7a755c0d3a7d3690bf77a546dc718689be3b6fbaa016c37440f8cbd6c12ca008",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { color: blue !important; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/actual_important.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/actual_important.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 39.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (39.1%)\nℹ️  Unlayered: 53 chars (60.9%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.1%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/actual_important.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/actual_important.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 39.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (39.1%)\nℹ️  Unlayered: 53 chars (60.9%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.1%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "brace_in_string",
+        "fixture_sha256": "ec85076915cca7a165c9ab169e252671752cd52356b5b95a1c7ccc79807b6767",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"}\"; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/brace_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/brace_in_string.css ═══\n\n── ERRORS ──\n❌ Unbalanced brace at position 75: closing brace without opening\n── WARNINGS ──\n⚠️  Only 44.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (44.2%)\nℹ️  Unlayered: 43 chars (55.8%)\nℹ️  Layered ratchet floor 0%: OK (measured 44.2%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/brace_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/brace_in_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 44.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (44.2%)\nℹ️  Unlayered: 43 chars (55.8%)\nℹ️  Layered ratchet floor 0%: OK (measured 44.2%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "fake_layer_in_string",
+        "fixture_sha256": "2124afa7e55a93e99efe1615bba1d828de9168031fab686bacc759e632994787",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"@layer fake{}\"; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/fake_layer_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/fake_layer_in_string.css ═══\n\n── ERRORS ──\n❌ @layer fake used but not declared in order (at pos 71)\n── WARNINGS ──\n⚠️  Only 51.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 2\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 46 chars (51.7%)\nℹ️  Unlayered: 43 chars (48.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 51.7%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/fake_layer_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/fake_layer_in_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 38.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (38.2%)\nℹ️  Unlayered: 55 chars (61.8%)\nℹ️  Layered ratchet floor 0%: OK (measured 38.2%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "important_in_string",
+        "fixture_sha256": "7fef8e2b2da0e09d3550e311878df27d5d6d4f68c0884a51280f193e5348dc27",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"!important\"; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/important_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/important_in_string.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 39.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (39.5%)\nℹ️  Unlayered: 52 chars (60.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.5%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/important_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/important_in_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 39.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (39.5%)\nℹ️  Unlayered: 52 chars (60.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.5%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "fake_media_in_string",
+        "fixture_sha256": "60ef45feb9e34a09eb78b03fce7625cb2c02bc5b879fc1fb92598f46e3b2a447",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"@media\"; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/fake_media_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/fake_media_in_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 41.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (41.5%)\nℹ️  Unlayered: 48 chars (58.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 41.5%)\nℹ️  @media queries: 1\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/fake_media_in_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/fake_media_in_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 41.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (41.5%)\nℹ️  Unlayered: 48 chars (58.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 41.5%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "string_comment",
+        "fixture_sha256": "09e8ba9ff388129c61e16d3a4138319551ed83606a9082cdfa4d529d1728e669",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"/*\" + \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" + \"*/\"; }\n",
+        "args": [
+          "--single",
+          "--floor=40",
+          "--ceiling=1000"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/string_comment.css --single --floor=40 --ceiling=1000",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/string_comment.css ═══\n\n── ERRORS ──\n❌ Layered coverage 2.6% is under the ratchet floor 40% (governed by data/css-cascade-baselines.json; raising the floor is welcome, lowering it is a reviewed baseline edit)\n── WARNINGS ──\n⚠️  Only 2.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (2.6%)\nℹ️  Unlayered: 1256 chars (97.4%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/string_comment.css --single --floor=40 --ceiling=1000",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/string_comment.css ═══\n\n── ERRORS ──\n❌ Layered coverage 2.6% is under the ratchet floor 40% (governed by data/css-cascade-baselines.json; raising the floor is welcome, lowering it is a reviewed baseline edit)\n── WARNINGS ──\n⚠️  Only 2.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (2.6%)\nℹ️  Unlayered: 1256 chars (97.4%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "unclosed_comment",
+        "fixture_sha256": "c0e62e3dbbc70c060815f0f483afe7689a6d481573ec58c7a5db8fbea922012f",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n/* unclosed comment\n.b { color: blue; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=1000"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/unclosed_comment.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/unclosed_comment.css ═══\n\n── WARNINGS ──\n⚠️  Only 35.4% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (35.4%)\nℹ️  Unlayered: 62 chars (64.6%)\nℹ️  Layered ratchet floor 0%: OK (measured 35.4%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/unclosed_comment.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "CSS syntax error in /tmp/r36-css-repro-ESMfro/unclosed_comment.css: /tmp/r36-css-repro-ESMfro/unclosed_comment.css:3:1: Unclosed comment\n❌ VALIDATION FAILED — invalid CSS syntax\n",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "unclosed_string",
+        "fixture_sha256": "da2733ab026468f3b4d2b21fa80fffd5132f60c32be10b6673b32855a4546c13",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"unterminated; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=1000"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/unclosed_string.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/unclosed_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 39.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (39.1%)\nℹ️  Unlayered: 53 chars (60.9%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.1%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/unclosed_string.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "CSS syntax error in /tmp/r36-css-repro-ESMfro/unclosed_string.css: /tmp/r36-css-repro-ESMfro/unclosed_string.css:3:15: Unclosed string\n❌ VALIDATION FAILED — invalid CSS syntax\n",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "unclosed_block",
+        "fixture_sha256": "f21c8bdf7c7e6e59bd7c03a4406583ad1ba2436ece1b815ca6a92cdbbe26a23b",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { color: blue;\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=1000"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/unclosed_block.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/unclosed_block.css ═══\n\n── ERRORS ──\n❌ Unbalanced braces: 1 unclosed\n── WARNINGS ──\n⚠️  Only 45.9% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (45.9%)\nℹ️  Unlayered: 40 chars (54.1%)\nℹ️  Layered ratchet floor 0%: OK (measured 45.9%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/unclosed_block.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "CSS syntax error in /tmp/r36-css-repro-ESMfro/unclosed_block.css: /tmp/r36-css-repro-ESMfro/unclosed_block.css:3:1: Unclosed block\n❌ VALIDATION FAILED — invalid CSS syntax\n",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "extra_close",
+        "fixture_sha256": "586010577b2dc579298375190c38c66d849485bf2c549c8c0214b8b74fd82c16",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { color: blue; } }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=1000"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/extra_close.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/extra_close.css ═══\n\n── ERRORS ──\n❌ Unbalanced brace at position 76: closing brace without opening\n── WARNINGS ──\n⚠️  Only 43.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (43.6%)\nℹ️  Unlayered: 44 chars (56.4%)\nℹ️  Layered ratchet floor 0%: OK (measured 43.6%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/extra_close.css --single --floor=0 --ceiling=1000",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "CSS syntax error in /tmp/r36-css-repro-ESMfro/extra_close.css: /tmp/r36-css-repro-ESMfro/extra_close.css:3:21: Unexpected }\n❌ VALIDATION FAILED — invalid CSS syntax\n",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "comment_in_atrule",
+        "fixture_sha256": "d5632c5df3ff7ee8ad2d6cf39b480715b7ae839a67d8007df29efcc9687842e9",
+        "fixture": "@layer/* inert */ reset, base;\n@layer reset { .a { color: red; } }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/comment_in_atrule.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/comment_in_atrule.css ═══\n\n── WARNINGS ──\n⚠️  Only 50.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Implicit single-layer order: reset (no precedence ambiguity)\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (50.7%)\nℹ️  Unlayered: 33 chars (49.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 50.7%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/comment_in_atrule.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/comment_in_atrule.css ═══\n\n── WARNINGS ──\n⚠️  Only 50.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (50.7%)\nℹ️  Unlayered: 33 chars (49.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 50.7%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "split_layer_name",
+        "fixture_sha256": "edbba590d56050e5133e6a93af45e42723ac42c03e216b3e8bcf09de4f11b9d8",
+        "fixture": "@layer re/* inert */set, base;\n@layer reset { .a { color: red; } }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/split_layer_name.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/split_layer_name.css ═══\n\n── WARNINGS ──\n⚠️  Only 50.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Implicit single-layer order: reset (no precedence ambiguity)\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (50.7%)\nℹ️  Unlayered: 33 chars (49.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 50.7%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/split_layer_name.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/split_layer_name.css ═══\n\n── ERRORS ──\n❌ Invalid @layer order declaration\n❌ @layer reset used but not declared in order (at pos 31)\n── WARNINGS ──\n⚠️  Only 50.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: invalid\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (50.7%)\nℹ️  Unlayered: 33 chars (49.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 50.7%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 2 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "split_at_keyword",
+        "fixture_sha256": "23fc01a36f5e0b9ac00dbe4d89a37f79ebb840e09acb5c91e17e525339dac292",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n@lay/* inert */er foo;\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/split_at_keyword.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/split_at_keyword.css ═══\n\n── WARNINGS ──\n⚠️  Only 43.0% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (43.0%)\nℹ️  Unlayered: 45 chars (57.0%)\nℹ️  Layered ratchet floor 0%: OK (measured 43.0%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/split_at_keyword.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/split_at_keyword.css ═══\n\n── WARNINGS ──\n⚠️  Only 43.0% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (43.0%)\nℹ️  Unlayered: 45 chars (57.0%)\nℹ️  Layered ratchet floor 0%: OK (measured 43.0%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "invalid_layer_block",
+        "fixture_sha256": "ba9c9ec1755178cd4228e45f9c7e1b7d70a7c0048abcf8629e0f92b1cdb86e2f",
+        "fixture": "@layer reset, base;\n@layer reset, base { .a { color: red; } }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/invalid_layer_block.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/invalid_layer_block.css ═══\n\n── WARNINGS ──\n⚠️  Only 0.0% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 0\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 0 chars (0.0%)\nℹ️  Unlayered: 62 chars (100.0%)\nℹ️  Layered ratchet floor 0%: OK (measured 0.0%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/invalid_layer_block.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/invalid_layer_block.css ═══\n\n── ERRORS ──\n❌ Invalid @layer block name (at pos 20)\n── WARNINGS ──\n⚠️  Only 64.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 40 chars (64.5%)\nℹ️  Unlayered: 22 chars (35.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 64.5%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      },
+      {
+        "name": "escaped_string",
+        "fixture_sha256": "4383b2b76af6b3337266241c1f90f208975342b1c46769772b12c62ffb2235e3",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"\\\" } /* !important @media\"; }\n",
+        "args": [
+          "--single",
+          "--floor=0",
+          "--ceiling=0"
+        ],
+        "runs": {
+          "original": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/escaped_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/gb-product-r36-readonly",
+            "exit": 1,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/escaped_string.css ═══\n\n── ERRORS ──\n❌ Unbalanced brace at position 99: closing brace without opening\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 33.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (33.7%)\nℹ️  Unlayered: 67 chars (66.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 33.7%)\nℹ️  @media queries: 1\n\n❌ VALIDATION FAILED — 2 error(s)\n",
+            "stderr": "",
+            "spawnError": null
+          },
+          "candidate": {
+            "command": "node scripts/css-layer-validator.js /tmp/r36-css-repro-ESMfro/escaped_string.css --single --floor=0 --ceiling=0",
+            "cwd": "/tmp/r36-css-apply-clean",
+            "exit": 0,
+            "signal": null,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r36-css-repro-ESMfro/escaped_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 33.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (33.7%)\nℹ️  Unlayered: 67 chars (66.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 33.7%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": "",
+            "spawnError": null
+          }
+        },
+        "candidate_exit_matches_expectation": true
+      }
+    ],
+    "normalization": {
+      "css/site.css": {
+        "original_length": 342744,
+        "candidate_normalized_length": 323838,
+        "recorded_v4_length": 323838,
+        "candidate_equals_recorded_v4": true,
+        "layered_chars": 61550,
+        "layered_pct": "19.0",
+        "important": 197,
+        "media": 206,
+        "priority_tokens": {
+          "raw": 200,
+          "comment": 3,
+          "declaration": 197,
+          "other": 0
+        }
+      },
+      "css/home.css": {
+        "original_length": 115656,
+        "candidate_normalized_length": 112780,
+        "recorded_v4_length": 112780,
+        "candidate_equals_recorded_v4": true,
+        "layered_chars": 40820,
+        "layered_pct": "36.2",
+        "important": 52,
+        "media": 118,
+        "priority_tokens": {
+          "raw": 52,
+          "comment": 0,
+          "declaration": 52,
+          "other": 0
+        }
+      },
+      "css/floating-cluster.css": {
+        "original_length": 234732,
+        "candidate_normalized_length": 168287,
+        "recorded_v4_length": 168287,
+        "candidate_equals_recorded_v4": true,
+        "layered_chars": 16932,
+        "layered_pct": "10.1",
+        "important": 518,
+        "media": 91,
+        "priority_tokens": {
+          "raw": 523,
+          "comment": 5,
+          "declaration": 518,
+          "other": 0
+        }
+      }
+    },
+    "metric_policy": {
+      "comment_bytes_excluded_from_normalized_denominator": true,
+      "raw_and_normalized_layered_percentages_directly_comparable": false,
+      "baseline_migration_authorized": false,
+      "owner_review_required_before_baseline_acceptance": true
+    },
+    "checks": {
+      "original_contract_pass": true,
+      "candidate_contract_pass": true,
+      "original_real_roots_pass": true,
+      "candidate_real_roots_pass": true,
+      "original_project_fanout_pass": true,
+      "candidate_project_fanout_pass": true,
+      "all_candidate_probe_expectations": true,
+      "normalization_matches_recorded_v4": true,
+      "baselines_unchanged": true,
+      "css_content_unchanged": true,
+      "original_product_clean": true
+    },
+    "limitations": [
+      "Same-agent isolated source-gate evidence; not independent-reviewer acceptance.",
+      "No browser, build, live-site, visual, or production acceptance is claimed.",
+      "The candidate adds a direct PostCSS devDependency; install it in the isolated candidate before rerunning.",
+      "No baseline or CSS content migration is applied; the 80% target remains owner-paced.",
+      "Comment normalization changes the denominator; raw and normalized layered percentages require an owner-reviewed metric policy.",
+      "Full Product CI and independent acceptance on a final Product PR head remain open."
+    ],
+    "all_checks_passed": true
+  }
+}
