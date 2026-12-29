@@ -45,6 +45,10 @@ def verify_vendor(
     manifest_path: Path = VENDOR_MANIFEST,
 ) -> list[str]:
     errors: list[str] = []
+    if manifest_path.is_symlink():
+        return [f"{manifest_path}: pinned vendor manifest must not be a symbolic link"]
+    if not manifest_path.is_file():
+        return [f"{manifest_path}: pinned vendor manifest must be a regular file"]
     try:
         manifest = json.loads(
             manifest_path.read_text(encoding="utf-8"),
