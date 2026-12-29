@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "recordType": "product-reader-max-acceptance-status",
+  "sessionDate": "2026-12-01",
+  "timezone": "UTC",
+  "temporalInterpretation": "The sessionDate field identifies the original status capture as 2026-12-01 UTC. This artifact also preserves GitHub API/source timestamps through 2026-12-29, including later reconciliation records. These timestamps are not local QA execution times and do not establish event ordering.",
+  "scope": "Read-only GitHub state reconciliation. No Product source, build, browser, live, or owner-acceptance execution in this reverify.",
+  "auditRepo": {
+    "assignedBranch": "arena/644d5a58-auditrepo",
+    "assignedHead": "348b749ad5ca2fe0cd00f88374b83f7105a5411c",
+    "mainHead": "689cf9e5a9d16b844e1cb0379a54813c6b965460",
+    "compareStatus": "diverged",
+    "branchAheadBy": 8,
+    "mainAheadBy": 546,
+    "latestRelevantPullRequest": 889,
+    "pr889MergedAt": "2026-12-29T10:40:12Z",
+    "scope": "Path-scoped verified-layer and referenced G09 evidence refresh; no full main merge."
+  },
+  "product": {
+    "pr2583": {
+      "number": 2583,
+      "state": "closed",
+      "merged": true,
+      "mergeCommit": "5291caf9b76a8ff94021127a8ea02ed3c3e5388e",
+      "mergedAt": "2026-12-25T01:01:02Z",
+      "claimBoundary": "Integration only; not owner visual sign-off or resulting-main acceptance."
+    },
+    "main": {
+      "sha": "077097203acb57556fc18fbc50c70e0763cafb4c",
+      "checkRuns": {
+        "total": 65,
+        "completed": 65,
+        "success": 25,
+        "skipped": 39,
+        "failure": 1,
+        "queued": 0,
+        "inProgress": 0,
+        "failedNames": [
+          "Promote exact readiness candidate"
+        ],
+        "failedCompletedAt": "2026-12-29T05:07:32Z"
+      },
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0,
+      "genericBrowserContractCheck": "success",
+      "genericBrowserContractCompletedAt": "2026-12-29T04:45:20Z",
+      "claimBoundary": "The API snapshot does not establish a targeted rerun of the #2583 five-symptom/owner-visual cohort; this reverify did not run a Product-main browser test. The single failure is not attributed to the Reader lane."
+    },
+    "pr2622": {
+      "number": 2622,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+      "base": "077097203acb57556fc18fbc50c70e0763cafb4c",
+      "compareStatus": "ahead",
+      "aheadBy": 6,
+      "behindBy": 0,
+      "updatedAt": "2026-12-29T09:43:53Z",
+      "changedFileCount": 25,
+      "sourceReviewOfCurrentHead": "NOT_PERFORMED in this metadata-only status refresh; the later AuditRepo origin/main wave-37 package contains a limited block witness at 9377cbd9 against base 07709720 (see postSnapshotReconciliation). No complete source audit or independent local PR-head runtime is established; hosted PR-head checks are separately recorded, and owner visual acceptance remains unestablished.",
+      "mergeable": true,
+      "mergeableState": "clean",
+      "checkRuns": {
+        "total": 46,
+        "success": 43,
+        "skipped": 3,
+        "failure": 0,
+        "queued": 0,
+        "inProgress": 0,
+        "completedReaderControlsContract": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+        "completedReaderControlsContractConclusion": "success",
+        "completedReaderControlsContractAt": "2026-12-29T10:47:21Z"
+      },
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0,
+      "reviews": 0,
+      "reviewComments": 0,
+      "issueComments": 1,
+      "soleIssueComment": {
+        "id": 8171701018,
+        "author": "FedorMilovanov",
+        "authorAssociation": "OWNER",
+        "createdAt": "2026-12-29T02:26:30Z",
+        "assessedHead": "f8daa4e08bc3558ec3a19b828666c795e41150b1",
+        "assessedBase": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
+        "meaning": "Older-head owner read-only assessment says donor-specific fixes/review and remaining WebKit/physical-PDF acceptance are still needed; it is not current-head reproduction or sign-off for 9377cbd9."
+      },
+      "ownerVisualAcceptance": "NOT_ESTABLISHED_FOR_CURRENT_HEAD",
+      "claimBoundary": "PR #2622 check runs are separate from Product-main runs and PR #2583 merge. The saved API response had terminal PR-head check runs; subsequent wave-37 evidence and a later direct API read are recorded in postSnapshotReconciliation. No independent local PR-head runtime or owner visual sign-off is established; hosted checks remain separate; no full acceptance is claimed."
+    }
+  },
+  "matrix": {
+    "directCurrentDefects": 38,
+    "verifiedNecessaryImprovements": 3,
+    "narrowedResiduals": 1,
+    "systemVerificationLanes": 21,
+    "ownerDecisions": 0,
+    "activeWorkUnits": 63,
+    "newRows": 0,
+    "closedRows": 0
+  },
+  "postSnapshotReconciliation": {
+    "auditRepoOriginMain": {
+      "previousCapturedMain": "689cf9e5a9d16b844e1cb0379a54813c6b965460",
+      "fetchedMain": "bc6e6d241ef6134b0da85ca316e57468e5499f95",
+      "branchHead": "348b749ad5ca2fe0cd00f88374b83f7105a5411c",
+      "scope": "Fetched-ref/file review; the local arena-8533aa13 REGISTER was synchronized byte-for-byte with fetched origin/main and the local W34/W35 note received the existing wave-36 addendum from origin/main. No merge, rebase, commit, or push was performed."
+    },
+    "g09Cycle16AliasAudit": {
+      "auditReport": "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-matrix-audit-2026-12-29.txt",
+      "retiredEvidenceIds": [
+        "GBS-GENEALOGY-OVERVIEW-SEMANTICS",
+        "GBS-GENEALOGY-POINTER-PANEL-STATE-DESYNC",
+        "GBS-GENEALOGY-RELATION-LABEL-DIRECTION"
+      ],
+      "supportingDisposition": "reverify/2026-10-28-genealogy-atlas-resulting-main.md sections 3-5 and 8",
+      "productBehaviorRetested": false,
+      "activeRowsOrArithmeticChanged": false,
+      "localAliasRegistryEntries": 107,
+      "localAliasRegistryMatchesFetchedOriginMain": true
+    },
+    "productMain": {
+      "sha": "077097203acb57556fc18fbc50c70e0763cafb4c",
+      "checkRuns": {
+        "total": 70,
+        "completed": 70,
+        "success": 25,
+        "skipped": 44,
+        "failure": 1,
+        "queued": 0,
+        "inProgress": 0,
+        "failedName": "Promote exact readiness candidate",
+        "failedCompletedAt": "2026-12-29T05:07:32Z"
+      },
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0,
+      "failureAttribution": "Not attributed to the Reader lane."
+    },
+    "pr2622": {
+      "number": 2622,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+      "base": "077097203acb57556fc18fbc50c70e0763cafb4c",
+      "updatedAt": "2026-12-29T10:56:13Z",
+      "mergeable": true,
+      "mergeableState": "clean",
+      "changedFiles": 25,
+      "additions": 586,
+      "deletions": 243,
+      "checkRuns": {
+        "total": 46,
+        "completed": 46,
+        "success": 43,
+        "skipped": 3,
+        "failure": 0,
+        "queued": 0,
+        "inProgress": 0
+      },
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0,
+      "reviews": 0,
+      "reviewComments": 0,
+      "ownerVisualAcceptance": "NOT_ESTABLISHED"
+    },
+    "pr2583": {
+      "number": 2583,
+      "state": "closed",
+      "merged": true,
+      "mergeCommit": "5291caf9b76a8ff94021127a8ea02ed3c3e5388e",
+      "mergedAt": "2026-12-25T01:01:02Z",
+      "claimBoundary": "Merged integration only; separate from #2622 and not owner visual sign-off."
+    },
+    "priorPackagedSnapshots": {
+      "r53Pr2622Runs": "32 total: 31 success, 1 in progress, 0 failure",
+      "r53Pr2622CheckRuns": "46 total: 42 success, 3 skipped, 1 pending, 0 failure",
+      "r53MainRuns": "47 total: 18 success, 28 skipped, 1 failure",
+      "r53MainCheckRuns": "61 total: 24 success, 36 skipped, 1 failure",
+      "w37Pr2622Hosted": "41 pass, 1 pending, 3 skipping, 0 fail",
+      "interpretation": "Packaged snapshots differ from the later direct API read; keep each count source- and snapshot-scoped. The later PR check-run response is terminal, but both PR and main combined statuses remain pending with zero contexts."
+    },
+    "matrixEvidenceReview": {
+      "wave37HeaderLabel": {
+        "anchor": "077097203acb57556fc18fbc50c70e0763cafb4c",
+        "environment": "Local production-like build, not hosted/live Product.",
+        "chromium": "8/8 at 375/390/401/430 in Light/Dark",
+        "webkit": "8/8 at 375/390/401/430 in Light/Dark",
+        "fullReaderHarnessRerun": false,
+        "ownerVisualAcceptance": "NOT_ESTABLISHED"
+      },
+      "wave37F3": {
+        "rawWebkitKakStudyHost": true,
+        "reportDiagnosis": "2-second pre-cleanup transient; report describes a 0-8 second time series.",
+        "timeSeriesIncludedInCommittedW37Receipts": false,
+        "adjudication": "Do not promote settled host absence at 07709720; retain the counted-error/no-denominator-change result at the W36 anchor 4c46b169 pending a reproducible current-anchor receipt."
+      },
+      "pr2622SourceWitness": {
+        "anchor": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+        "base": "077097203acb57556fc18fbc50c70e0763cafb4c",
+        "scope": "Limited source witness; no independent local browser runtime on the PR head; hosted PR-head checks are separately recorded.",
+        "readerDesktopDefinitionIdentical": true,
+        "canFoldArticleBranchChanged": true,
+        "argonBadgeRulesIdentical": 5,
+        "floatingClusterCssChangedInCompare": false,
+        "additionalReaderIntegratedRailToggleDiff": [
+          "article/nativeFold props",
+          "toggle class/id/hidden handling and article fold classes",
+          "article np-u-compact state handling",
+          "gb:reader-frame-mounted initialization listener"
+        ],
+        "fullSourceAudit": false,
+        "ownerVisualAcceptance": "NOT_ESTABLISHED"
+      }
+    },
+    "temporalInterpretation": "The sessionDate field retains the original 2026-12-01 capture date; this appended reconciliation preserves later API/source timestamps through 2026-12-29. These timestamps do not establish local QA execution time or event ordering."
+  },
+  "sources": [
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/689cf9e5a9d16b844e1cb0379a54813c6b965460...348b749ad5ca2fe0cd00f88374b83f7105a5411c",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/889",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2583",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/branches/main",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/077097203acb57556fc18fbc50c70e0763cafb4c/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/077097203acb57556fc18fbc50c70e0763cafb4c/status",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622/files?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/077097203acb57556fc18fbc50c70e0763cafb4c...9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/9377cbd9afe1412288bc29c718e75bfa10a47fe1/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/9377cbd9afe1412288bc29c718e75bfa10a47fe1/status",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622/reviews",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622/comments",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/issues/2622/comments",
+    "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622#issuecomment-8171701018",
+    "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-main-anchor-07709720-2026-12-29.txt",
+    "https://github.com/FedorMilovanov/AuditRepo/commit/bc6e6d241ef6134b0da85ca316e57468e5499f95",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/4c46b1693e19cc81ee27bc84f00524d5fe154745...077097203acb57556fc18fbc50c70e0763cafb4c",
+    "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W37-HEADERLABEL-WEBKIT-AND-2622-REFRESH.md",
+    "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w37/w37-probe-chromium.json",
+    "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w37/w37-probe-webkit.json",
+    "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w37/w37-source-and-probe-witness.json",
+    "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w37/chromium-headerlabel-390-light.png",
+    "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w37/chromium-kak-1366-nostudyhost.png",
+    "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w37/webkit-headerlabel-390-light.png",
+    "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-29-r53/REPORT.md",
+    "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-29-r53/evidence/hosted-2622fix-and-main.txt",
+    "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-matrix-audit-2026-12-29.txt"
+  ],
+  "claimBoundary": "Metadata/status only. No Product issue admission, closure, source change, local browser run, live release acceptance, or owner visual sign-off is claimed."
+}
