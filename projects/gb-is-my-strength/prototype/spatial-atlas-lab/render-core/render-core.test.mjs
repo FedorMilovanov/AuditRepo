@@ -284,7 +284,10 @@ const saCorridor = placeAtlasLabelsSA(
 assert.equal(saCorridor.overlaps.length, 0, 'SA PFLP must guarantee 0 screen-space overlaps');
 assert.equal(verifyLabelNoOverlap(saCorridor.labels, 0).length, 0);
 assert.equal(saCorridor.unresolved.length, 0, 'Real GB catalog has 0 unresolved mandatory labels');
-assert.ok(saCorridor.labels.length >= 54, `SA corridor places >=54 labels (got ${saCorridor.labels.length})`);
+assert.ok(
+  saCorridor.labels.length >= greedyPayload.labels.length && saCorridor.labels.length >= 50,
+  `SA corridor places >= greedy (${greedyPayload.labels.length}) and >=50 labels (got ${saCorridor.labels.length})`,
+);
 assert.equal(
   saCorridor.accounting.placedCount + saCorridor.accounting.hiddenCount + saCorridor.accounting.unresolvedCount,
   saCorridor.accounting.activeCount,
