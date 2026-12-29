@@ -1,6 +1,17 @@
 # Identification checkpoint — arena-737f99e6 (MAX ATLAS revision, 2026-12-10)
 
-## Current superseding checkpoint (post-#874 readback)
+## Current superseding checkpoint (post-#884 / r32 parser review)
+
+The post-#874 checkpoint below is retained as historical context. Its delivery and corpus counts are not current.
+
+- **Agent / specialization:** `arena-737f99e6` (СВИДЕТЕЛЬ); AuditRepo evidence review and exact-anchor reproduction.
+- **Branch:** `arena/737f99e6-auditrepo`.
+- **Evidence anchor:** AuditRepo main `13da592e8ec17838eef0bc4c0beb00f7721c1fd6`; Product read-only commit `475e575d387399f5a846abfe44b98f1610378f2d`.
+- **Delivery readback:** PR #884 is `MERGED` at `2026-12-29T02:47:08Z`, merge commit `161892380a1ad7e3aecefcf38e0a5d75750a3fbe`; its four paths are present on `main`, and `validate`/`preflight` passed on head `6d602a52a4dd30a501c4656321e3e7504fe083cb`. PR #883 merge `13da592e8ec17838eef0bc4c0beb00f7721c1fd6` has no owned-path intersection.
+- **Current review:** `2026-12-10-r32/` records exact v4 validator parser review and negative witnesses; v4 remains experimental, with owner and independent reviews open.
+- **Delivery rule:** subsequent changes use a normal own-branch PR, never a direct push to `main`.
+
+## Prior superseding checkpoint (post-#874 readback; historical)
 
 The post-#870 checkpoint below is retained as historical context. Its delivery and corpus counts are not current.
 
