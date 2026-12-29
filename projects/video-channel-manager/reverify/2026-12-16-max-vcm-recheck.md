@@ -260,3 +260,32 @@ These remain non-terminal snapshots. No PR was marked ready, merged, or dispatch
 ### 8.10 AuditRepo PR mergeability readback correction — 29 Dec
 
 A fresh PR-info read at 02:03:35Z now reports PR #768 `mergeable=true` (the preceding read had returned false while GitHub recalculated). The compare against AuditRepo MAIN still reports 20 ahead / 727 behind and includes `verified/CLOSURE_LEDGER.md` in the changed-file set. Therefore do not state that GitHub currently marks the PR unmergeable. The branch is still substantially behind current MAIN and the author must not merge their own reverify PR; a reviewer should inspect the exact diff and ensure the historical closure-ledger append is reconciled with current history before integration. No merge was attempted.
+
+
+### 8.11 Post-merge Svodka state deletion — critical follow-up · 29 Dec 2026
+
+PR #1474 was merged at `776cdd6c2de6dd44a5b8effb52a37b7f6f184607` (02:08:13Z), with 11/11 exact-head checks successful. The merge does not itself solve the protected-ledger mismatch.
+
+Fresh protected branch HEAD is now `ca1c73e9a43052ec3fcac6d7efea8e4185399a6a`, one commit after the previously inspected `08f6732f8a213f00e1d10fe34481cf93641e4bca`. Commit `ca1c73e9` is authored by `github-actions[bot]`, message `Remove pre-publication Svodka NY ledger before reseal [skip ci]`; its sole change deletes the complete 178-line `content/telegram/svodka/rich-new-year-ledger.json`. The current protected tree has no New Year ledger under another path.
+
+I inspected the two manual workflow runs preceding deletion:
+- `52423862514`: `operation=validate`, predecessor digest `b4c5c9...`, success; provider-free preview of 12 items.
+- `52424178140`: `operation=initialize-state`, same predecessor digest `b4c5c9...`, success; created the old-digest ledger at state commit `08f6732f`.
+- No subsequent Svodka `workflow_dispatch` was present in the current 100-run inventory after the deletion commit. No Svodka `publish` operation was observed. This is bounded evidence, not proof against an out-of-band Telegram send.
+
+The deletion contradicts the explicit no-delete/reinitialize condition in the PR body and review comment. The old ledger had 12 pending/impossible entries with no intents or receipts, so no known publication receipt was lost; however state continuity was removed and no migration receipt was created. Do not call this a completed migration.
+
+A post-merge audit comment was added to closed PR #1474 requesting the reason for deletion and a durable recovery/replacement path. Required closure: preserve the old ledger blob/commit as predecessor evidence; explicitly record the exact 12 IDs/schedules and zero prior intents/effects; create an owner-authorized reset/migration receipt with old/new digest and state-HEAD compare-and-swap; then initialize/read back the new ledger through a reviewed guarded operation. No protected branch repair, workflow dispatch or Telegram call was performed by this audit.
+
+### 8.12 PR #1475 exact Python 3.13 failure and repair
+
+On predecessor HEAD `bee8c2cc...`, Python 3.13 CI failed one exact test: `tests/test_agent_instruction_contract.py::test_root_agent_contract_stays_concise_and_nonvolatile`. Result: **8,473 passed, 6 skipped, 27 subtests passed, 1 failed**. The test enforces `len(AGENTS.md.splitlines()) <= 180`; the PR had expanded the root `AGENTS.md` from 180 to 184 lines by adding a four-line routing section. This was not a Python runtime incompatibility.
+
+A review comment documented the precise failure and instructed retaining the full editorial registry/runbook while compressing the root routing pointer, not weakening the 180-line test. Latest PR #1475 HEAD `d3d342d801d12026e6dfd4ef281ef49399e6575b` now has root `AGENTS.md` at exactly 180 lines. This addresses the deterministic line-count failure, but the new exact-head CI remains pending (Early lint, gitleaks and milovi-gap-read queued; permanent-feed-contract in progress at last read). No results from `bee8c2cc` transfer to `d3d342d8`.
+
+### 8.13 Updated dispositions
+
+- #1474: merged, 11/11 CI PASS, but protected-state continuity is **not** migrated; state ledger deleted after merge; operational publication remains HOLD.
+- #1475: root-contract regression repaired on latest HEAD; exact-head CI pending.
+- #1476: unchanged HEAD `20eade8c`, 4/5 checks PASS, Early lint queued.
+- Provider mutation by this reverify: 0. No protected state repair or workflow dispatch by this reverify.
