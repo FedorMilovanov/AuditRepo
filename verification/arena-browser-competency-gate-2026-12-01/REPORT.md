@@ -3,7 +3,7 @@
 ## Meta and scope
 
 - Product repository: [`FedorMilovanov/gb-is-my-strength`](https://github.com/FedorMilovanov/gb-is-my-strength)
-- Pull request: [#2583](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2583); the original snapshot is pinned to the head below. A historical API snapshot later in this report recorded the PR open/draft at `4a28a196f220643f69d4acf8fb3b4bdb70fcde9a`; a separate read-only ref check on `2026-12-29` records that PR as closed/merged (see §9).
+- Pull request: [#2583](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2583); the original snapshot is pinned to the head below. A historical API snapshot later in this report recorded the PR open/draft at `4a28a196f220643f69d4acf8fb3b4bdb70fcde9a`; a separate latest read-only ref check records that PR as closed/merged (see §9).
 - Original audited Product head: [`8c68656e4efcbb16e6cd952d4260f930e7a84f3d`](https://github.com/FedorMilovanov/gb-is-my-strength/commit/8c68656e4efcbb16e6cd952d4260f930e7a84f3d)
 - PR base observed: `lane/system-reader-selection-safety-20261210` at `7fd57bba81f1bdf2329fd9a54ba673fdead7a05b` (unchanged in the current-head recheck)
 - Relevant workflow: [`Site Sections Menu Contract`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/8c68656e4efcbb16e6cd952d4260f930e7a84f3d/.github/workflows/site-sections-menu.yml)
@@ -19,7 +19,7 @@
 4. For the original `8c68656e4…` head, the same hosted run, attempt 2, used the same Product SHA and passed the build, behavior, visual-geometry, desktop-filter, and proof-upload steps according to the preserved job-step metadata. Its saved exact-head check-run API snapshot is **21 success, 2 skipped, 0 failure**; that is historical state, not the later head's status.
 5. Therefore, the behavior check passed on the saved same-head hosted retry, but the **cause of attempt 1 remains unknown**. A passing retry shows non-reproduction on attempt 2; it does not establish that attempt 1 was a flake, identify a product defect, or explain an environment failure. The CI job log and artifact payload were not accessible for either attempt. Attempt 2 was already running when the prior capture read the GitHub state; this follow-up audit only inspected saved artifacts and did not dispatch or rerun the workflow.
 
-No new Product defect is established by this bounded AuditRepo evidence recheck, and no tracking-row change is proposed here. The saved `4a28…` snapshot was nonterminal and recorded no owner visual acceptance. A later read-only recheck on `2026-12-29` found PR #2583 closed/merged at `5291caf9…`; that lifecycle state does not retroactively turn this old-head package into Product-main browser acceptance, release approval, or owner visual sign-off. Current Product-main checks and manifest verification are recorded separately in §9 and the reconciliation report.
+No new Product defect is established by this bounded AuditRepo evidence recheck, and no tracking-row change is proposed here. The saved `4a28…` snapshot was nonterminal and recorded no owner visual acceptance. A later read-only recheck found PR #2583 closed/merged at `5291caf9…`; that lifecycle state does not retroactively turn this old-head package into Product-main browser acceptance, release approval, or owner visual sign-off. Current Product-main checks and manifest verification are recorded separately in §9 and the reconciliation report.
 
 ## 1. Source identity and immutable inputs
 
@@ -98,7 +98,7 @@ The first hosted failure is **not reproduced** by the same-SHA hosted retry, whi
 
 The next useful evidence, if the failure recurs, is the exact failed step's hosted stdout/stderr plus the uploaded `site-sections-menu-*` report artifact, preserving the runner's Playwright/browser version output. No further local browser substitution can establish parity with `ubuntu-latest` while the original hosted runtime details remain unavailable.
 
-The original saved PR API snapshot labels #2583 open/draft at `8c68656e4…`. Section 8 records a later historical observation that found the PR open/draft at `4a28a196…` with a nonterminal browser job; §9 separately records the current `2026-12-29` merged-PR/current-main ref check. This evidence audit makes no Product source change, merge operation, release, or owner-acceptance decision.
+The original saved PR API snapshot labels #2583 open/draft at `8c68656e4…`. Section 8 records a later historical observation that found the PR open/draft at `4a28a196…` with a nonterminal browser job; §9 separately records the latest merged-PR/current-main ref check. This evidence audit makes no Product source change, merge operation, release, or owner-acceptance decision.
 
 ## 6. Evidence-package self-audit
 
@@ -108,7 +108,7 @@ Run `python3 verification/arena-browser-competency-gate-2026-12-01/verify_integr
 
 ## 7. Timestamp provenance
 
-The saved Product GitHub API snapshots contain `2026-12-23`/`2026-12-24` source timestamps, which are later than the historical cutoff `2026-12-01` but earlier than the current reconciliation dated `2026-12-29`. They are preserved as source metadata; no local fetch or QA execution time is inferred from them. The local QA execution date remains **UNVERIFIED**.
+The saved Product GitHub API snapshots contain `2026-12-23`/`2026-12-24` source timestamps. They are preserved as source metadata; no local fetch or QA execution time is inferred from them. The local QA execution date remains **UNVERIFIED**.
 
 ## 8. Historical read-only API snapshot (exact head `4a28a196…`)
 
@@ -131,13 +131,14 @@ A PR comment on the earlier head raised a possible mismatch: the original Share/
 
 ### Acceptance boundary and stale-history correction
 
-The saved review/comment snapshot returned no formal review and no affirmative owner visual acceptance. It recorded the PR as draft at that time. A newer Product ref read is recorded in §9; do not read the saved draft status as current. The older attempt-1 failure on `8c68656e4…` remains **UNRESOLVED**: later-head checks do not identify its cause. Do not convert later-head checks into evidence for that old failure or promote this historical snapshot to owner visual, device/Safari, or release acceptance. Its source timestamps postdate the historical cutoff `2026-12-01` but predate the current reconciliation `2026-12-29`; neither timestamp establishes local QA execution time.
+The saved review/comment snapshot returned no formal review and no affirmative owner visual acceptance. It recorded the PR as draft at that time. A newer Product ref read is recorded in §9; do not read the saved draft status as current. The older attempt-1 failure on `8c68656e4…` remains **UNRESOLVED**: later-head checks do not identify its cause. Do not convert later-head checks into evidence for that old failure or promote this historical snapshot to owner visual, device/Safari, or release acceptance. Its source timestamps are preserved as metadata only; neither a source timestamp nor this latest ref refresh establishes local QA execution time.
 
-## 9. Current read-only Product ref revalidation — 2026-12-29
+## 9. Current read-only Product ref revalidation — latest API refresh
 
-This separate read-only check supersedes the saved `4a28…` PR lifecycle/check-state snapshot without rewriting historical run evidence.
+This separate read-only check supersedes the saved `4a28…` PR lifecycle/check-state snapshot without rewriting historical run evidence. Product `main` is now `077097203acb57556fc18fbc50c70e0763cafb4c`, 285 commits beyond the #2583 merge `5291caf9b76a8ff94021127a8ea02ed3c3e5388e`. The current-main check-runs endpoint returned 61 completed runs: 24 success, 36 skipped, 1 failure, 0 queued, and 0 in progress. The failing run is `Promote exact readiness candidate`; this read does not establish its cause. Combined status is `pending` with 0 contexts, so this is not a fully green acceptance result.
 
-- GitHub now returns PR #2583 as **closed/merged**, merge commit `5291caf9b76a8ff94021127a8ea02ed3c3e5388e`, merged `2026-12-25T01:01:02Z`. Its merged head and merge SHA are the same. Product `main` is `4c46b1693e19cc81ee27bc84f00524d5fe154745`, 272 commits beyond the merge.
-- The Product-main check API returned 131 runs: 25 success, 102 skipped, 3 queued, 1 cancelled, 0 failures. The combined status is `pending` with 0 status contexts. This is not a terminal all-green state.
-- All 12 asset hashes and byte lengths declared in the current W57 manifest match the corresponding Product-main blobs. This is source identity verification only; it is not a browser run on current Product `main`.
-- No current-main browser rerun, affirmative owner visual acceptance, or release approval was established by this read-only check. W21 independent acceptance and W16-IA-001 remain **OPEN**, and the saved older-head browser results do not close them. Detailed reconciliation and source endpoints are in [`verification/arena-main-reconciliation-2026-12-01/REPORT.md`](../arena-main-reconciliation-2026-12-01/REPORT.md) and its normalized JSON.
+The W57 manifest at this current Product-main SHA lists 12 assets; each exact source blob was fetched and its SHA-256 and byte length checked, with 12/12 matches. This establishes source identity only.
+
+Separate from #2583, Product PR #2622 is open and draft at head `9377cbd9afe1412288bc29c718e75bfa10a47fe1`, based on current Product `main`. It is mergeable by the API but has `mergeable_state=unstable`; the latest head check-runs snapshot is 46 runs (42 success, 3 skipped, 1 in progress, 0 failures), with combined status `pending` and 0 contexts. The remaining in-progress run is `Chromium + Firefox + WebKit Reader controls and real-asset contracts`; the earlier `a4-paper`, full-site menu, and public-surface browser-matrix checks are successful on this newer head. No review or comment/owner visual sign-off was found. This PR-head activity is not a Product-main browser rerun for #2583, and the draft status is not promoted to acceptance.
+
+W21 independent acceptance and W16-IA-001 remain **OPEN**. The saved older-head browser results do not close them. Detailed reconciliation and source endpoints are in [`verification/arena-main-reconciliation-2026-12-01/REPORT.md`](../arena-main-reconciliation-2026-12-01/REPORT.md) and its normalized JSON.

@@ -12,7 +12,7 @@ The original package is a bounded exact-head investigation of Product PR [#2583]
 
 ## Historical API snapshot — later PR head `4a28a196…`
 
-The following read-only observation was captured in a prior reconciliation whose historical evidence cutoff was `2026-12-01`. The saved GitHub payloads report event timestamps on `2026-12-24`; those dates are later than that historical cutoff but earlier than the current reconciliation dated `2026-12-29`. The normalized snapshot is preserved in `results/ci/pr-2583-head-recheck-4a28a196.json` and is not the current PR state.
+The following read-only observation was captured in a prior reconciliation whose historical evidence cutoff was `2026-12-01`. The saved GitHub payloads report event timestamps on `2026-12-24`; preserve those timestamps literally as source metadata only. They do not establish local QA execution time or current PR state. The normalized snapshot is preserved in `results/ci/pr-2583-head-recheck-4a28a196.json` and is not the current PR state.
 
 - At that snapshot, PR #2583 was **open/draft** at head `4a28a196f220643f69d4acf8fb3b4bdb70fcde9a`, based on `7fd57bba81f1bdf2329fd9a54ba673fdead7a05b`. The PR was four commits ahead of the previously packaged `8c68656e4…` head; the exact commit list and nine changed paths are in the JSON snapshot.
 - That snapshot recorded **20 success, 2 skipped, 1 in progress, 0 failures**; combined status was `pending` with no status entries. `Chromium + WebKit full-site menu contract` was success on the new head, while the Reader-controls job remained nonterminal. This is historical state, not terminal exact-head CI.
@@ -20,10 +20,11 @@ The following read-only observation was captured in a prior reconciliation whose
 - The same snapshot recorded the W38 popup warm pane/rule tokens and CSS SHA-256 `b2b6217f…` / 155,288 bytes matching that head's manifest. The hosted W38 step was success while its parent job remained in progress.
 - The saved review/comment read had no formal review or affirmative owner visual acceptance. The old attempt-1 cause on head `8c68656e4…` remains **UNRESOLVED**; a later new-head success does not explain it.
 
-## Current Product ref revalidation — 2026-12-29
+## Current Product ref revalidation — latest API refresh
 
-- Product PR #2583 is now **closed and merged** at `5291caf9b76a8ff94021127a8ea02ed3c3e5388e` (merged `2026-12-25T01:01:02Z`). Product `main` is `4c46b1693e19cc81ee27bc84f00524d5fe154745`, 272 commits beyond the merge.
-- The current Product-main check endpoint returned 131 runs: 25 success, 102 skipped, 3 queued, 1 cancelled, no failures; combined status remains `pending` with 0 status contexts. This does not establish an all-terminal green check set.
+- Product PR #2583 remains **closed and merged** at `5291caf9b76a8ff94021127a8ea02ed3c3e5388e`. Current Product `main` is `077097203acb57556fc18fbc50c70e0763cafb4c`, 285 commits beyond the merge.
+- The latest paginated Product-main check-runs read at `077097203acb57556fc18fbc50c70e0763cafb4c` returned 61 completed runs: 24 success, 36 skipped, 1 failure, 0 queued, and 0 in progress. The failing run is `Promote exact readiness candidate`; its cause was not established in this read. Combined status remains `pending` with 0 contexts. This is not a fully green acceptance result, Product-main browser rerun, or owner visual sign-off.
+- Separate open/draft Product PR #2622 is at head `9377cbd9afe1412288bc29c718e75bfa10a47fe1`; its latest check snapshot has 42 success, 3 skipped, and 1 in-progress run, with 0 failures. This PR-head activity does not replace a browser rerun on Product `main` or establish owner visual sign-off.
 - The current W57 manifest's 12 asset hashes and byte lengths match the corresponding blobs at Product `main` (12/12). No Product-main browser rerun or owner visual acceptance was established by this read-only ref check; see the current reconciliation report at [`verification/arena-main-reconciliation-2026-12-01/REPORT.md`](../arena-main-reconciliation-2026-12-01/REPORT.md).
 
 
@@ -42,4 +43,4 @@ The following read-only observation was captured in a prior reconciliation whose
 
 ## Date/provenance caution
 
-The directory date `2026-12-01` is a path label and historical evidence cutoff, not a verified QA execution date or the current session date. The saved Product API snapshots contain GitHub-reported timestamps on `2026-12-23`/`2026-12-24`: these postdate that historical cutoff and predate the current reconciliation on `2026-12-29`. Preserve them as source metadata only. Neither those timestamps nor a later PR merge establishes the local QA execution date, which remains **UNVERIFIED**. Historical exact-head results, the nonterminal `4a28…` snapshot, and the current merged-PR/current-main read are separate states.
+The directory date `2026-12-01` is a path label and historical evidence cutoff, not a verified QA execution date. Saved Product API payloads report GitHub timestamps on `2026-12-23`/`2026-12-24`; preserve them as source metadata only, without inferring local execution time or the session date from them. Neither those timestamps nor a later PR merge establishes the local QA execution date, which remains **UNVERIFIED**. Historical exact-head results, the nonterminal `4a28…` snapshot, and the latest merged-PR/current-main read are separate states.

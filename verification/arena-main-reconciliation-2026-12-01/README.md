@@ -1,6 +1,6 @@
 # AuditRepo / Product reconciliation
 
-This dated evidence package lives under a `2026-12-01` path because that is the historical cutoff it revisits. The reconciliation itself was refreshed on **2026-12-29 UTC** against the active assigned branch, fetched AuditRepo refs, Product PR #2583, and Product W57 source identity.
+This dated evidence package lives under a `2026-12-01` path because that is the historical cutoff it revisits. It was refreshed in the current session (workspace date **2026-12-01 UTC**) against the active assigned branch, fetched AuditRepo refs, Product PRs #2583 and #2622, Product `main`, and the W57 source manifest. GitHub returned source timestamps through `2026-12-29`; these are retained literally and are not used to infer the session date or local QA execution time.
 
 - [`REPORT.md`](REPORT.md) — remote-commit reconciliation, local changes, screenshot disposition, Product state, gates, and bounded claims.
 - [`results/reconciliation.json`](results/reconciliation.json) — normalized refs, compares, check-run summaries, local test results, and source endpoints.
