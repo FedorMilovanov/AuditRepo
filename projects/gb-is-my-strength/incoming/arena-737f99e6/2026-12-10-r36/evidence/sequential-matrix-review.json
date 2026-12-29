@@ -4,14 +4,15 @@
     "agent": "arena-737f99e6",
     "date": "2026-12-10",
     "product_main": "6bc57ac44278699898bb8bca739a5b6462beefb1",
-    "auditrepo_review_base": "c2da9a3d9beaba4fd66b5fb5614fab75013b5b19",
-    "auditrepo_base_policy": "review anchor only; rebase onto latest origin/main before push and merge",
+    "auditrepo_review_base": "f3b2c990e9ee7c46f1ff69188343c56b6044dd6b",
+    "auditrepo_base_policy": "review anchor only; synchronize with latest origin/main before push and merge",
     "closures": 0,
     "matrix_edit_applied": false,
     "foreign_owner": {
       "pr": 901,
-      "state": "open",
-      "head": "26d5c1649499341a41fabcb5342fd47da3c17db9",
+      "state": "merged",
+      "head": "57c52cf06073fd5953a6882a1739a3c859fd5464",
+      "merge_commit": "f3b2c990e9ee7c46f1ff69188343c56b6044dd6b",
       "branch": "arena/f2bcb980-auditrepo",
       "touches": [
         "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
@@ -22,14 +23,14 @@
     "rows": [
       {
         "id": "SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING",
-        "disposition": "candidate handoff only; existing row not edited because PR #901 owns it",
+        "disposition": "candidate handoff only; shared matrix row left unchanged after PR #901 merged; proposed row not applied",
         "proposed_row": "evidence/css-row-proposed.md",
         "candidate_patch": "evidence/css-parser-candidate.patch",
         "metric_compatibility_gate": "PostCSS comment normalization changes the denominator; raw-source and normalized layered percentages require an owner-reviewed policy before baseline acceptance."
       },
       {
         "id": "SYS-DEPENDENCY-ADVISORY-LIFECYCLE",
-        "disposition": "stale no-scheduled-run statement; scheduled runs exist and recent runs fail; row not edited because PR #901 owns it",
+        "disposition": "scheduled run failure verified; merged PR #901 records it on main; no closure or fresh npm audit claimed",
         "scheduled_runs": [
           {"id": 52306975619, "conclusion": "failure", "head": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b", "failed_step": "Enforce dependency security contract"},
           {"id": 50799117420, "conclusion": "failure", "head": "c0200e456a509fc445cf3243c86ef641698e2123", "failed_step": "Enforce dependency security contract"},

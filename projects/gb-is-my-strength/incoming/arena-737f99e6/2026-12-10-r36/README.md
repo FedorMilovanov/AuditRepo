@@ -7,8 +7,8 @@
 - Project: `gb-is-my-strength`; Role: AUDIT / RED TEAM + isolated engineering handoff.
 - Date: 2026-12-10.
 - Evidence anchor: `6bc57ac44278699898bb8bca739a5b6462beefb1` (Product `main`, read-only).
-- AuditRepo review base: `c2da9a3d9beaba4fd66b5fb5614fab75013b5b19`; the branch is rebased onto latest `origin/main` before push/merge.
-- Status: **CANDIDATE / NOT APPLIED; MATRIX EDIT BLOCKED BY OPEN PR #901**. Product remains READ-ONLY.
+- AuditRepo review base: `f3b2c990e9ee7c46f1ff69188343c56b6044dd6b`; the branch is synchronized with latest `origin/main` before push/merge.
+- Status: **CANDIDATE / NOT APPLIED; MATRIX UNCHANGED IN THIS DELIVERY**. AuditRepo PR `#901` is merged; Product remains READ-ONLY.
 
 ## Deliverables
 
@@ -18,13 +18,15 @@
 | `evidence/reproduce_css_parser_candidate.js` | Portable original-vs-candidate runner with deterministic fixtures and assertions. |
 | `evidence/css-parser-candidate-review.json` | Raw commands, exits, stdout/stderr, source hashes, metrics, normalization comparisons, two metric-compatibility controls, and limitations. |
 | `REPORT.md` | Engineering decision, current-main evidence, ownership boundaries, and closure criteria. |
-| `evidence/css-row-proposed.md` | Proposed in-place CSS row text, preserved but **not applied** while AuditRepo PR `#901` owns that row. |
-| `evidence/sequential-matrix-review.json` | Raw dependency/typography review metadata and the PR `#901` ownership collision; no rows closed. |
+| `evidence/css-row-proposed.md` | Historical proposed in-place CSS row text, preserved for owner review and **not applied**; merged PR `#901`'s matrix row remains authoritative. |
+| `evidence/sequential-matrix-review.json` | Raw dependency/typography review metadata and the resolved PR `#901` ownership handoff; no rows closed. |
 
 The existing active row `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING` in
 `projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` remains untouched in
-this delivery because open PR `#901` already edits it. No duplicate ID, parallel
-matrix, new alias registry, or Product edit is made.
+this delivery. AuditRepo PR `#901` merged its verified CSS/dependency matrix
+updates at `f3b2c990e9ee7c46f1ff69188343c56b6044dd6b`; r36 does not overwrite
+that shared row. No duplicate ID, parallel matrix, new alias registry, or Product
+edit is made.
 
 ## Reproduce
 
