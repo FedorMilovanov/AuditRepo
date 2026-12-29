@@ -105,6 +105,16 @@ python3 scripts/validate_audit_repo.py
 
 ---
 
+## Artifact sidecar integrity
+
+Changed binary evidence is checked by the regular admission gate. To audit every tracked `*.artifact.json` against its tracked artifact bytes (including unchanged historical evidence), run:
+
+```bash
+python3 scripts/check_artifact_admission.py --audit-tracked-sidecars
+```
+
+The read-only full-tree check validates tracked regular-file modes, sidecar schema/path, SHA-256 and byte size. It runs in the scheduled/manual deep audit; ordinary PR validation remains scoped to changed artifact paths.
+
 ## scaffold_reverify.py
 
 Создаёт новый reverify-файл под конкретный HEAD SHA:
@@ -148,4 +158,4 @@ Proposal lifecycle (папка `proposals/` в intake):
 
 ## Machine contract
 
-Валидаторы из `scripts/` выполняются CI на каждый PR (workflow `.github/workflows/auditrepo-validate.yml`): структура репозитория, правила intake и regression-тесты скриптов. Документация должна соответствовать фактическим правилам валидаторов, а не наоборот; правки документации не должны ломать CI.
+Валидаторы из `scripts/` выполняются CI на каждый PR (workflow `.github/workflows/auditrepo-validate.yml`): структура репозитория, правила intake и regression-тесты скриптов. Документация должна соответствовать фактическим правилам валидаторов, а не наоборот; правки документации не должны ломать CI. Версионируемые JSON-контракты проверяют точные типы и отвергают повторяющиеся ключи; наличие пути-ссылки не считается самостоятельным байтовым evidence witness. Разрушающие операции принимают только однозначные regular-file request/manifest inputs.
