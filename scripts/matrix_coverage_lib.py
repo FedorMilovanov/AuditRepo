@@ -74,10 +74,19 @@ PROJECT_COVERAGE_TRIGGER_RE = re.compile(
 # Coverage-engine changes are regression-tested against the canonical corpus.
 COVERAGE_ENGINE_TRIGGER_RE = re.compile(
     r"^scripts/(?:check_matrix_coverage|matrix_coverage_)"
-    r"|^\.github/workflows/auditrepo-deep-audit\.yml$"
+    r"|^\.github/workflows/auditrepo-(?:deep-audit|validate)\.yml$"
 )
 DEFAULT_COVERAGE_PROJECT = "gb-is-my-strength"
 SAFE_PROJECT_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+
+def matrix_coverage_triggered(changed_paths: Iterable[str]) -> bool:
+    """Return whether a change affects a governed matrix corpus or its gate."""
+    for raw in changed_paths:
+        path = str(raw).strip().replace("\\", "/")
+        if PROJECT_COVERAGE_TRIGGER_RE.match(path) or COVERAGE_ENGINE_TRIGGER_RE.match(path):
+            return True
+    return False
 
 
 def coverage_projects_for_changed_paths(
