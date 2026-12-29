@@ -979,3 +979,11 @@ Closed history does not remain in the active engineering matrix. Detailed histor
 - Later #653 exact head `6a00281a` passed 22/22 fresh iPhone Safari reader-journeys cases, all 29 isolated Safari contours, 655 Chromium/Android cases and the final 2 text-spacing cases. This candidate remains based on pre-#661 main. Current-main #654 exact-head Safari QA is still running; #654 has not merged.
 - The 15-second entrance-readiness precondition has no support in the completed measurements (slowest WebKit readiness 2.805s); restore the original 5s bound on reconciliation. Keep the independent 5s post-Escape close gate and zero-flake policy unchanged.
 - No production repair, #654 merge/deploy, integrated-#653 resulting-main witness or issue closure is claimed. See `../reverify/REVERIFY_b40561f_2026-12-02_dialog-lifetime-reopen.md`. No Product ZERO.
+
+
+## 2026-12-02 — current-main #654 full Browser QA passed; merge certification pending
+
+- Product #654 exact head `2af2a8a06bf50d46a1a256afee147d80a5f475db`, based on current main `b40561f9`, completed full Manual Browser QA run 46892987195: 656/656, 22/22 fresh-process iPhone Safari reader-journeys, all 29 fresh-process Safari contours, both immersive exit scenarios, no flaky. Other required Browser QA jobs and Site Route Integrity are also green.
+- Current-main immersive entrance readiness measured 3.214 s and 2.492 s, both within the original 5 s bound; the independent five-second post-Escape close gate remains unchanged.
+- Merge Certification job 143568899709 was queued at readback. #654 remains open/unmerged; no main deployment or post-deploy source-marker smoke is claimed.
+- #653 remains Draft on pre-#661 base. Next: finish #654 certification and merge/deploy, then reconcile #653, restore its 5 s entrance-readiness precondition, add exact Fet native playback proof, and run resulting-main zero-flake certification before closing #343.
