@@ -1,63 +1,62 @@
-# Product current-main reconciliation — `63c832e9`
+# Product current-main reconciliation — follow-up at `226411435`
 
 - **Project:** `gb-is-my-strength` / `FedorMilovanov/gb-is-my-strength`
-- **Audit transaction:** 2026-12-10 (`arena/72d45781-auditrepo`)
-- **Product main:** `63c832e926de6eacf8ea929f5be7c4dacd225cb5`
-- **Merged change at this head:** Product PR #2616, merge parent `6bc57ac44278699898bb8bca739a5b6462beefb1`, PR head `cb366391df376472824548186a7d65146b225166`
-- **Evidence class:** current-main source/build/CI reconciliation; not a live or owner-visual acceptance certificate
+- **Audit package:** follow-up current-head recheck after AuditRepo wave 60 and Product PR #2626
+- **Previous Product anchor:** `63c832e926de6eacf8ea929f5be7c4dacd225cb5`
+- **Current Product main:** `226411435dc5343749f000c1eb2e98833df13a8f`
+- **Relevant merge:** Product PR #2626, merge `226411435`, head `8a788e08ce525f3e3ffe1dd2f378be0f493ab78e`
+- **Evidence class:** current-main source/deployment/candidate reconciliation; not an owner-visual acceptance certificate
 
 ## Decision boundary
 
-This package reconciles the incoming candidate closures and the current Product branches. Product was read-only. Evidence from open PR #2536 (`462af36f…`) and open PR #2622 (`9377cbd9…`) is retained as branch evidence and is not promoted to Product-main acceptance.
+This follow-up refreshes the earlier reconciliation after MAX/Product advanced the Product main. Product remained read-only. Evidence from open or candidate branches is retained as branch evidence and is not promoted to Product-main acceptance.
 
-The current Product main source still contains the W13 `map.refreshLabels()` free-reference defect. The W13 candidate closure observed on PR #2536 therefore cannot retire the current-main row. Conversely, the G09 classic-history finding was observed only on the open #2536 candidate and is not admitted as a current-main defect: the current `63c832e9` tree uses the native `GenealogyTree` route and has no candidate `?atlas=classic` implementation. The canonical arithmetic is **42 direct + 3 improvements + 1 residual + 20 systems = 66** at current main: the three wave-11 direct admissions remain, the candidate-only G09 rows are removed from active arithmetic, and the exact current-main W13 row is admitted.
+The W13 source defect persists unchanged at the latest Product head. Product PR #2626 did land a bounded skip-link repair, but its resulting-head report still attributes 63 route instances to other open owner lanes; the skip-link row is narrowed, not closed. The #2536/#2614 SpatialAtlas/classic and history/back witnesses remain candidate-only because the current Product tree still has no candidate `?atlas=classic` implementation. Active arithmetic remains **42 direct + 3 improvements + 1 residual + 20 systems = 66**.
 
-## Branch and head reconciliation
+## Current-head reconciliation
 
-| Branch/evidence | State | Disposition |
-|---|---|---|
-| Product `main` `63c832e9` | Current exact head; PR #2616 merged | Governing source identity |
-| Product PR #2536 `462af36f` | Open candidate; not an ancestor of current main | G09/W13 candidate evidence only; no current-main closure |
-| Product PR #2622 `9377cbd9` | Open Reader candidate; diverged from current main (`main` is ahead 6 and candidate is ahead 14 in the API comparison) | Reader evidence remains candidate/hold, not current-main acceptance |
-| Product PR #2616 `cb366391` | Merged into `63c832e9` | Release/SW and retained Reader-contract changes are current source, but do not close the visual/owner rows |
-
-## Current-main build and workflow boundary
-
-The exact Product `63c832e9` archive was built in the disposable `/tmp/product-head-63c832e9-audit` root with Node `22.23.4`, `GB_BUILD_INSTANT`, and the production-like pipeline. The build completed with exit `0`: 699 files checked, 115 pages built, 1,088 legacy files copied, and the post-build guards passed. This is a source/build witness only.
-
-Exact-head workflow readback recorded in the audit transaction:
-
-- Reader Controls `52553050743`: **success**
-- Reader Linear `52553050938`: **success**
-- Runtime Interactive `52553050890`: **success**
-- Source Link Audit `52553050843`: **failure** — five HTTP 404s and two Penelope TLS leaf-certificate failures, plus the exit annotation
-- Grok `52553051114`: **cancelled**
-- Atlas interaction browser acceptance: **blocked** — no launchable Playwright Chromium/WebKit executable in this sandbox; no browser pass is inferred
-
-The Atlas source gate was still run over all 11 maps: **5 pass / 6 G2 fail**. The independent marker-pile audit classified **43 intentional / 0 unintentional** piles. The six G2 reds remain a structural policy/allowlist and CI-wiring boundary, not 43 automatically user-visible defects.
-
-Promotion run `52553050977` / job `162617063538` and deployment `8935275636` for `63c832e9` completed successfully. The independent wave-59 live `current.json` equality witness is retained in the canonical ledger and closes `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED`; this reconciliation does not use that system closure to close W13 or either candidate-only G09 row.
+| Boundary | Current evidence | Disposition |
+| --- | --- | --- |
+| Product `main` `226411435` | 21 commits ahead of the prior `63c832e9` anchor; PR #2626 is merged | Governing source identity |
+| W13 map glue | Same component blob `ea5a26dcbac574aaaefa1d5ae825c259c59e6ff6`; same engine blob `09b63f4371d4ea382d364c3bbc928979f6734209`; same SHA-256 `66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024`; two free `map.refreshLabels()` calls remain | `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP` remains **OPEN-CURRENT** |
+| Skip-link repair | PR #2626 resulting-head hosted contract: 116 routes × 1440/390, 738/738 checks; form A `17 → 0`, form B `73 → 63`; remaining 63 are attributed to lanes #2616/#2508/#2507/#2509/#2536/#2622 | `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED` remains **OPEN-CURRENT**, narrowed |
+| G09 candidate | MAX child #2614 at `43fa248f67549b8226029ee78add5715deccb8a5` reports candidate classic Back/Forward and bounded keyboard/Noah evidence | Candidate-only informational provenance; no current-main closure or current-main classic-history row |
+| Promotion/live | Three consecutive promoted heads through `226411435`; wave-60 platform fetch reads live `current.json` with release/control SHA equality | `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` remains a verified retired closure |
 
 ## W13 current-main source witness
 
-`AvraamMap.astro` at the exact current main loads the W13 engine `66c6ad36a9d15d33-map-engine.js`. In that exact blob:
+At Product `main@226411435`, `src/components/karty/avraam/AvraamMap.astro` still loads `/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js`. The engine remains byte-identical to the previously audited W13 blob and still contains:
 
-- `artwork.onchange` calls `map.refreshLabels()` at generated source line 4208;
-- the `afterprint` handler calls `map.refreshLabels()` at generated source line 5347;
-- there is no current-main binding for that `map` at those call sites; the similarly named `map` values elsewhere are local data objects or function parameters.
+- `artwork.onchange` → `map.refreshLabels()` at generated source line 4208;
+- `afterprint` → `map.refreshLabels()` at generated source line 5347;
+- no current-main binding for that `map` at those call sites.
 
-This is a current-main source defect. The candidate #2536 fix (`atlasMap?.refreshLabels()` / scope-bound `map`) is not merged into `63c832e9`. The canonical W13 row is therefore **OPEN-CURRENT**, with closure requiring a resulting-main witness for artwork switching, `afterprint`, and museum-close plus zero `map is not defined` errors.
+The 21-commit comparison from `63c832e9` to `226411435` contains no W13 engine/component path change. Open PR #2536 remains divergent and is not a current-main repair. The W13 row therefore remains **OPEN-CURRENT**. Closure still requires a resulting-main witness for artwork switching, `afterprint`, and museum-close with zero `map is not defined` errors, observable label refresh, and unchanged `body[data-art]` theming.
 
-Source identities and excerpts are in [`evidence/current-main-facts.json`](./evidence/current-main-facts.json).
+## Skip-link resulting-head boundary
 
-## Search/source-link and live limits
+Product PR #2626 merged at the current head after a hosted production-like Chromium sweep. Its report records 738/738 checks, eliminates the two directly measured forms of the original defect, and makes the remaining 63 route instances explicit and owner-attributed. That is useful narrowing evidence, not a zero-gap closure: the six owner lines still require their own resulting-main changes and a contract run with no remaining landmark gaps. This AuditRepo environment does not have a launchable browser executable, so no local browser acceptance or owner visual acceptance is claimed here.
 
-The Source Link Audit failure is retained as a failed network audit, not converted into a static-contract failure: static source-link, evidence, and trigger contracts passed, while the listed external links were unavailable or certificate-invalid from the exact-head job. The successful promotion/deployment workflow is retained separately from live pointer identity. No owner visual approval, live release identity, Print acceptance, accessibility acceptance, or cross-engine browser acceptance is claimed by this reconciliation.
+## G09 candidate-only boundary
 
-## Canonical changes
+AuditRepo #919 added MAX's child-candidate report for Product #2614 at `43fa248f67549b8226029ee78add5715deccb8a5`, including candidate classic Back/Forward behavior, a bounded keyboard relation interaction, and the Noah/L0 probe. The candidate report itself says it does not establish production closure. The latest Product main tree still uses the native `GenealogyTree` surface and has no candidate SpatialAtlas/classic implementation or `?atlas=classic` toggle. The composition and classic-history/back IDs therefore remain informational aliases; neither is silently promoted to a current-main defect or closure.
 
-- `MASTER_BUG_MATRIX.md`: removed the candidate-only G09 classic-history row from active current defects; admitted the current-main W13 row; retained the independently verified wave-59 promotion-stall closure; updated active arithmetic to 66 units.
-- `CLOSURE_LEDGER.md`: appended a correction that the #2536 G09 composition/classic/W13 closures are candidate-only and not current-main closures; recorded the current-main W13 source witness and kept the independently verified wave-59 live-pointer closure separate.
-- `MATRIX_ID_ALIASES.json`: reclassified candidate-only composition/classic tokens as informational, removed the retired canonical W13 registry entry because W13 is active again, and retained `F-W13-1` as an alias to the active W13 canonical row.
+## Promotion/live and workflow boundary
 
-No Product source or workflow was changed.
+Wave 60 records three consecutive promoted Product heads: `63c832e92` (deployment `8935275636`), `1ff91e946` (deployment `8942602774`), and `226411435` (deployment `8945392464`). The current-head deploy run `52635047473` succeeded, the Deployment Witness Ledger run `52639944351` succeeded, and the platform live readback records:
+
+- `releaseSha == controlPlaneSha == 226411435dc5343749f000c1eb2e98833df13a8f`;
+- run `52635047473-1`;
+- immutable path `/deployments/226411435dc5343749f000c1eb2e98833df13a8f/52635047473-1.json`;
+- candidate digest `sha256:527419e9672de26746598eb9be81d62c2e844aee816497835c4e281cf11d1aff`.
+
+This is independent live-pointer evidence, not merely a successful deployment status, and it sustains the existing promotion-stall closure. The sandbox's direct curl route remains HTTP 000; the platform fetch and committed wave-60 receipt are the evidence boundary. The separate `Source Link Audit` run `52635047477` failed and remains a network-audit result, not a static-contract or promotion conclusion.
+
+## Canonical consequences
+
+- `MASTER_BUG_MATRIX.md`: moved the current-head identity to `226411435`; narrowed the skip-link row after #2626 without closing it; kept W13 open-current; retained candidate-only G09 provenance and the wave-60 promotion closure; arithmetic remains 66.
+- `CLOSURE_LEDGER.md`: recorded the follow-up current-head recheck, the W13/skip-link/G09 boundaries, and the wave-60 live-pointer witness.
+- `MATRIX_ID_ALIASES.json`: kept G09 composition/history as informational and refreshed their reasons to the latest current head; retained the independently verified promotion closure.
+- `evidence/current-main-facts.json`: records the latest Product head, exact W13 identities, skip-link narrowing, candidate relations, workflow/deployment identifiers, live pointer identity, and arithmetic.
+
+No Product source or workflow was changed. Historical 63c832e9 evidence remains preserved and is not overwritten as if it were a 226411435 witness.
