@@ -26,6 +26,7 @@ import {
   formatPhysicalDistance,
   computeGenealogyCameraTarget,
   rankSceneNodesByEvidence,
+  findRelativeStopIndex,
   beginCameraAnimation,
   stepCameraAnimation,
   retargetCameraAnimationOnResize,
@@ -237,6 +238,27 @@ for (const nonReviewedId of ['mix', 'undef', 'future']) {
   assert.ok(synthRanked[nonReviewedId].rankScore < synthRanked.pend.rankScore, `${nonReviewedId} must not outrank explicit pending`);
 }
 assert.equal(synthRanked.dis, undefined, 'Disabled node excluded');
+
+// 8. Transitive legal-parent + L0 keyboard kinship navigation (Wave 6 regression guard)
+const synthKinRelations = [
+  { from: 'adam', to: 'seth', kind: 'parent' },
+  { from: 'seth', to: 'abram', kind: 'parent' },
+  { from: 'abram', to: 'isaac', kind: 'parent' },
+  { from: 'isaac', to: 'jacob', kind: 'parent' },
+  { from: 'jacob', to: 'judah', kind: 'parent' },
+  { from: 'jacob', to: 'levi', kind: 'parent' },
+  { from: 'judah', to: 'david', kind: 'parent' },
+  { from: 'david', to: 'joseph_nt', kind: 'parent' },
+  { from: 'joseph_nt', to: 'jesus', kind: 'legal-parent' },
+  { from: 'mary', to: 'jesus', kind: 'parent' },
+  { from: 'joseph_nt', to: 'mary', kind: 'spouse' },
+];
+const l0Stops = ['adam', 'abram', 'david', 'jesus'];
+assert.equal(findRelativeStopIndex(l0Stops, synthKinRelations, 'adam', 'ArrowDown'), 1, 'L0 adam -> abram across skipped Seth');
+assert.equal(findRelativeStopIndex(l0Stops, synthKinRelations, 'jesus', 'ArrowUp'), 2, 'L0 jesus -> david across legal-parent Joseph_NT');
+assert.equal(findRelativeStopIndex(['joseph_nt', 'jesus'], synthKinRelations, 'joseph_nt', 'ArrowDown'), 1, 'Direct legal-parent downward navigation works');
+assert.equal(findRelativeStopIndex(['judah', 'levi'], synthKinRelations, 'judah', 'ArrowRight'), 1, 'Sibling horizontal navigation works');
+assert.equal(findRelativeStopIndex(['joseph_nt', 'mary'], synthKinRelations, 'joseph_nt', 'ArrowRight'), -1, 'Spouse edge never treated as sibling');
 assert.equal(synthRanked.noact, undefined, 'Actionless node excluded');
 
 const failClosedSvg = renderFullSvgDocument(synthGeneScene, getSceneThemeTokens('light'));

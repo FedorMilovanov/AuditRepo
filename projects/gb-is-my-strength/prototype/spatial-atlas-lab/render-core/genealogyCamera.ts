@@ -208,3 +208,75 @@ export function rankSceneNodesByEvidence(scene: SvgScene): RankedSceneNode[] {
     })
     .sort((a, b) => b.rankScore - a.rankScore || a.nodeId.localeCompare(b.nodeId));
 }
+
+export interface KinshipRelationLite {
+  from: string;
+  to: string;
+  kind: string;
+}
+
+/**
+ * Arrow-key kinship stop navigator for multi-level genealogy views:
+ * - Includes both biological `'parent'` and explicit `'legal-parent'` edges (excluding `'spouse'`).
+ * - Traverses transitively along the kinship DAG until reaching the nearest visible ancestor/descendant
+ *   in `stops` so sparse overview levels (e.g. L0) remain 100% keyboard-navigable without flattening kinship rules.
+ */
+export function findRelativeStopIndex(
+  stopPersonIds: readonly string[],
+  relations: readonly KinshipRelationLite[],
+  id: string,
+  key: 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | string,
+): number {
+  const stopIndexById = new Map<string, number>();
+  stopPersonIds.forEach((pid, idx) => {
+    if (!stopIndexById.has(pid)) stopIndexById.set(pid, idx);
+  });
+
+  const edges = relations.filter((r) => r.kind === 'parent' || r.kind === 'legal-parent');
+  const parentsOf = new Map<string, string[]>();
+  const childrenOf = new Map<string, string[]>();
+  for (const e of edges) {
+    if (!parentsOf.has(e.to)) parentsOf.set(e.to, []);
+    parentsOf.get(e.to)!.push(e.from);
+    if (!childrenOf.has(e.from)) childrenOf.set(e.from, []);
+    childrenOf.get(e.from)!.push(e.to);
+  }
+
+  const nearestVisible = (adj: Map<string, string[]>): number => {
+    const visited = new Set<string>([id]);
+    let frontier = adj.get(id) ?? [];
+    while (frontier.length > 0) {
+      let bestIdx = -1;
+      const nextFrontier: string[] = [];
+      for (const cand of frontier) {
+        if (visited.has(cand)) continue;
+        visited.add(cand);
+        const idx = stopIndexById.get(cand);
+        if (idx !== undefined && (bestIdx < 0 || idx < bestIdx)) bestIdx = idx;
+        for (const step of adj.get(cand) ?? []) {
+          if (!visited.has(step)) nextFrontier.push(step);
+        }
+      }
+      if (bestIdx >= 0) return bestIdx;
+      frontier = nextFrontier;
+    }
+    return -1;
+  };
+
+  if (key === 'ArrowUp') return nearestVisible(parentsOf);
+  if (key === 'ArrowDown') return nearestVisible(childrenOf);
+  if (key !== 'ArrowLeft' && key !== 'ArrowRight') return -1;
+
+  const parents = new Set(parentsOf.get(id) ?? []);
+  const siblings = new Set<string>();
+  for (const p of parents) {
+    for (const c of childrenOf.get(p) ?? []) siblings.add(c);
+  }
+  const start = stopPersonIds.indexOf(id);
+  if (start < 0) return -1;
+  const step = key === 'ArrowLeft' ? -1 : 1;
+  for (let i = start + step; i >= 0 && i < stopPersonIds.length; i += step) {
+    if (siblings.has(stopPersonIds[i])) return i;
+  }
+  return -1;
+}

@@ -82,5 +82,12 @@ export type {
 export {
   computeGenealogyCameraTarget,
   rankSceneNodesByEvidence,
+  findRelativeStopIndex,
 } from './genealogyCamera.ts';
-export type { CameraTargetMode, CameraTargetResult, RankedSceneNode, SceneRankTier } from './genealogyCamera.ts';
+export type {
+  CameraTargetMode,
+  CameraTargetResult,
+  RankedSceneNode,
+  SceneRankTier,
+  KinshipRelationLite,
+} from './genealogyCamera.ts';

@@ -1,0 +1,54 @@
+diff --git a/scripts/lib/note-registry.mjs b/scripts/lib/note-registry.mjs
+index c5ba580e8..1f7e76f14 100644
+--- a/scripts/lib/note-registry.mjs
++++ b/scripts/lib/note-registry.mjs
+@@ -257,7 +257,7 @@ function buildEndnotes(route, notes) {
+     `    <li id="${note.endnoteId}" data-note-id="${note.id}" data-note-ordinal="${note.ordinal}">`
+       + `<span class="gb-note-endnotes__ordinal">${note.visibleOrdinal === null ? 'Пояснение.' : `${note.visibleOrdinal}.`}</span> `
+       + `<span class="gb-note-endnotes__content">${note.html}</span> `
+-      + `<a class="gb-note-endnotes__back" href="#${note.refId}" aria-label="${note.visibleOrdinal === null ? 'Вернуться к пояснению' : `Вернуться к отметке ${note.visibleOrdinal}`}">↩</a>`
++      + `<a class="gb-note-endnotes__back" href="#${note.refId}" aria-label="${note.visibleOrdinal === null ? `Вернуться к пояснению ${note.explanationOrdinal ?? note.ordinal}` : `Вернуться к отметке ${note.visibleOrdinal}`}">↩</a>`
+       + '</li>'
+   )).join('\n');
+   return `${GENERATED_START}\n<section class="gb-note-endnotes" data-note-registry-endnotes data-speakable data-pagefind-body data-print-policy="include" aria-labelledby="${headingId}">\n  <h2 id="${headingId}" aria-label="Примечания">Примечания</h2>\n  <ol role="list">\n${items}\n  </ol>\n</section>\n${GENERATED_END}`;
+@@ -286,6 +286,7 @@ export function collectAndProjectHtml(inputHtml, route, options = {}) {
+   // Registry order includes translator explanations. Only references take
+   // a printed number. Neither counter participates in the stable note ID.
+   let referenceNumber = 0;
++  let explanationNumber = 0;
+   markers.forEach((marker, index) => {
+     const ordinal = index + 1;
+     const tips = directTooltipChildren(marker);
+@@ -324,9 +325,10 @@ export function collectAndProjectHtml(inputHtml, route, options = {}) {
+     const tipId = tip.attrs.id || `note-tip-${id}`;
+     const endnoteId = `note-end-${id}`;
+     const explanation = classSet(marker).has('fn-marker--dove');
++    const explanationOrdinal = explanation ? ++explanationNumber : null;
+     const visibleOrdinal = explanation ? null : ++referenceNumber;
+     const markerLabel = explanation
+-      ? (classSet(marker).has('fn-trans') ? 'Пояснение переводчика' : 'Пояснение к тексту')
++      ? `${classSet(marker).has('fn-trans') ? 'Пояснение переводчика' : 'Пояснение к тексту'} ${explanationOrdinal}`
+       : accessibleMarkerLabel(marker, visibleOrdinal);
+     // WCAG 2.5.3 (Label in Name): the printed ordinal *is* the marker's visible
+     // label, so it has to agree with the accessible name and with the generated
+@@ -354,6 +356,7 @@ export function collectAndProjectHtml(inputHtml, route, options = {}) {
+       id,
+       route: normalizeRoute(route),
+       ordinal,
++      explanationOrdinal,
+       visibleOrdinal,
+       authoredVisibleOrdinal: numericLabel(markerText),
+       renumberedFrom,
+diff --git a/scripts/reader-controls-residual-browser-contract.mjs b/scripts/reader-controls-residual-browser-contract.mjs
+index a0c68006c..afbee12c1 100644
+--- a/scripts/reader-controls-residual-browser-contract.mjs
++++ b/scripts/reader-controls-residual-browser-contract.mjs
+@@ -468,7 +468,7 @@ async function auditEditorNotes(page) {
+     };
+   });
+   assert.ok(notes.lifted);
+-  assert.deepEqual(notes.descriptions, ['Пояснение переводчика', 'Пояснение переводчика']);
++  assert.deepEqual(notes.descriptions, ['Пояснение переводчика 1', 'Пояснение переводчика 2']);
+   assert.ok(notes.numbers.length > 100);
+   assert.deepEqual(notes.numbers, notes.numbers.map((_, i) => i + 1));
+   await page.evaluate(() => {
