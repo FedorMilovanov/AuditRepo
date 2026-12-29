@@ -106,11 +106,11 @@
     ],
     "mainChecks": {
       "checkRuns": 2,
-      "success": 0,
+      "success": 1,
       "failure": 0,
-      "nonterminal": 2,
+      "nonterminal": 1,
       "queued": 1,
-      "inProgress": 1,
+      "inProgress": 0,
       "combinedStatus": "pending",
       "combinedStatusContexts": 0,
       "observedRuns": [
@@ -121,8 +121,8 @@
         },
         {
           "name": "validate",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         }
       ]
     },
@@ -176,9 +176,8 @@
       "forcePush": false,
       "assignedBranchPr": "not found",
       "intendedTarget": "origin/arena/644d5a58-auditrepo",
-      "snapshotScope": "Post-rebase state before the report/manifest addendum commit and before the non-force push.",
-      "reconciliationCommitCreated": true,
-      "reportAndManifestDeltaCommittedAtSnapshot": false
+      "snapshotScope": "Post-rebase state after the initial report addendum; this final external-status refresh is captured before its commit and before the non-force push.",
+      "reconciliationCommitCreated": true
     },
     "postSyncReconciliationCommit": "bb0824e699d8694620426f66e364c173731b9015",
     "postSyncReconciliationParent": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
@@ -192,7 +191,7 @@
     },
     "postSyncCumulativeDiffVsAssignedRemote": {
       "paths": 24,
-      "insertions": 1723,
+      "insertions": 1722,
       "deletions": 125,
       "binaryScreenshotDeletions": 2
     },
@@ -214,9 +213,9 @@
     },
     "currentMainChecks": {
       "checkRuns": 130,
-      "success": 24,
+      "success": 25,
       "skipped": 101,
-      "queued": 4,
+      "queued": 3,
       "cancelled": 1,
       "failure": 0,
       "combinedStatus": "pending",
