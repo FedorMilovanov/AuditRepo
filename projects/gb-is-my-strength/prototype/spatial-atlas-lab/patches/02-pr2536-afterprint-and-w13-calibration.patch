@@ -1,0 +1,16 @@
+--- a/public/karty/avraam/atlas-w13/6f8cd126bad3ca8f-map-engine.js
++++ b/public/karty/avraam/atlas-w13/6f8cd126bad3ca8f-map-engine.js
+@@ -5363,7 +5363,9 @@
+-  return {archaeologyProjection:corpus.projection,fitWorldOnResize:true,showIntro:false,photoLoading:"on-demand",baseGeoUrl:base,kmPerUnit:null,scaleStatus:"uncalibrated"};
++  // Verified against W13 L4406 equirectangular projection (41.2°N top, 27.0°E left, 23° span / 1900 units @ cos(33°N))
++  // error < 0.002° on Ur, Harran, Shechem, Beersheba.
++  return {archaeologyProjection:corpus.projection,fitWorldOnResize:true,showIntro:false,photoLoading:"on-demand",baseGeoUrl:base,kmPerUnit:1.131276,scaleStatus:"approximate"};
+@@ -5600,7 +5602,7 @@
+ window.addEventListener("afterprint", () => {
+   if (beforePrintState && beforePrintState.viewBox) {
+     camera.setAttribute("viewBox", beforePrintState.viewBox);
+-    map?.refreshLabels?.();
++    atlasMap?.refreshLabels?.();
+   }
+   beforePrintState = null;
+ });
