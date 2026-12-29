@@ -176,7 +176,7 @@
       "forcePush": false,
       "assignedBranchPr": "not found",
       "intendedTarget": "origin/arena/644d5a58-auditrepo",
-      "snapshotScope": "Post-rebase state after the initial report addendum; this final external-status refresh is captured before its commit and before the non-force push.",
+      "snapshotScope": "Post-rebase state after the initial report addendum; Product-main checks captured at 131 runs before this final status-refresh commit and before the non-force push.",
       "reconciliationCommitCreated": true
     },
     "postSyncReconciliationCommit": "bb0824e699d8694620426f66e364c173731b9015",
@@ -212,9 +212,9 @@
       "productMainAheadOfMergeBy": 272
     },
     "currentMainChecks": {
-      "checkRuns": 130,
+      "checkRuns": 131,
       "success": 25,
-      "skipped": 101,
+      "skipped": 102,
       "queued": 3,
       "cancelled": 1,
       "failure": 0,

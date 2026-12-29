@@ -23,7 +23,7 @@ The following read-only observation was captured in a prior reconciliation whose
 ## Current Product ref revalidation — 2026-12-29
 
 - Product PR #2583 is now **closed and merged** at `5291caf9b76a8ff94021127a8ea02ed3c3e5388e` (merged `2026-12-25T01:01:02Z`). Product `main` is `4c46b1693e19cc81ee27bc84f00524d5fe154745`, 272 commits beyond the merge.
-- The current Product-main check endpoint returned 130 runs: 25 success, 101 skipped, 3 queued, 1 cancelled, no failures; combined status remains `pending` with 0 status contexts. This does not establish an all-terminal green check set.
+- The current Product-main check endpoint returned 131 runs: 25 success, 102 skipped, 3 queued, 1 cancelled, no failures; combined status remains `pending` with 0 status contexts. This does not establish an all-terminal green check set.
 - The current W57 manifest's 12 asset hashes and byte lengths match the corresponding blobs at Product `main` (12/12). No Product-main browser rerun or owner visual acceptance was established by this read-only ref check; see the current reconciliation report at [`verification/arena-main-reconciliation-2026-12-01/REPORT.md`](../arena-main-reconciliation-2026-12-01/REPORT.md).
 
 
