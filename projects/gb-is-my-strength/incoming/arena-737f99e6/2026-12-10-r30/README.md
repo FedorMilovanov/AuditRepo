@@ -14,6 +14,7 @@
 - `evidence/css-layer-source-anchors.json` — exact Product/AuditRepo anchors, blob IDs, current invocation and ownership check.
 - `evidence/css-layer-comment-repro.json` — machine-readable output of the isolated A/B and inverse comment cases plus the real contract test.
 - `evidence/reproduce_css_comment_metrics.py` — stdlib-only reproducer; copies source files to temporary directories and never mutates Product.
+- `evidence/corpus-hygiene.json` — post-#870 integration readback, independent-clone integrity comparison, explicit supersessions and duplicate/artifact scan.
 
 ## Method
 

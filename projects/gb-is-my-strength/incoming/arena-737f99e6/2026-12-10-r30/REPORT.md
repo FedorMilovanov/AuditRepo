@@ -16,6 +16,8 @@ The existing `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING` row needs to remain **PAR
 
 Exact Product main: `2c0a9bb7c91ed7cb1173c8488177877aeb79373b`.
 
+> **Superseding correction:** the line above is a stale anchor label retained for history. The current Product remote-main readback is `475e575d387399f5a846abfe44b98f1610378f2d`; `2c0a9bb7…` is only the prior anchor. See `evidence/corpus-hygiene.json`.
+
 - `package.json:134` exposes `node scripts/css-layer-validator.js css/site.css --ceiling=200`; the static-publication chain includes `css:layer:validate`.
 - `data/css-cascade-baselines.json` now defines all three roots and ceilings: site `200`, Home `52`, floating-cluster `524`. Product #2574, merged as `b17c05666f3c4479781d4f6b7f8e73eab228b5f7`, is the related priority-ceiling fix.
 - The real command `node scripts/css-layer-validator.js css/site.css --ceiling=200` exits **0** and fans out to all three governed roots. Current measurements are site **18.0% / 200**, Home **35.3% / 52**, floating-cluster **10.2% / 523** (floors 18.0 / 35.3 / 10.1 respectively).
@@ -66,3 +68,13 @@ No Product file was changed. The current open Product PR file sets do not inters
 - Independent clean-clone verification: a separate blobless Git clone checked out the same exact files; the reproducer matched all packaged A/B, inverse and contract-test outcomes.
 
 This is a synthetic source-gate/test-harness experiment. It is not a browser, production-like build, live-site or visual acceptance witness, and it does not assert a reader-visible regression. Those are not needed to prove the specific validator integrity defect demonstrated here.
+
+## Superseding integration and corpus-hygiene readback
+
+- PR #870 is **MERGED** at `2026-12-28T17:25:58Z`; merge commit `951e8c590e468d401fd2b0b128e3b997e92968ba` contains all five original r30 files. Its `validate` and `preflight` checks both passed.
+- The independent blobless-clone rerun reproduced all 11 compared result groups. Its output is byte-identical to `evidence/css-layer-comment-repro.json` (SHA-256 `2be2161c98c8b66eeafdd4de77fb1f2376760992169011e461f23f22ffcd78d2`); only the selected anchored paths were checked for source integrity in the partial clone.
+- Own-corpus scan: 30 packages, 41 valid JSON files, zero invalid JSON, zero exact duplicate file groups and zero exact duplicate package signatures. The ignored r30 `__pycache__` artifact was removed; no historical package or foreign evidence was deleted.
+- A wider read-only scan found 33 exact duplicate-file groups elsewhere in `incoming`, but none involve `arena-737f99e6`; those foreign groups were left untouched.
+- The historical `IDENTIFICATION.md` checkpoint is superseded by the current addendum in the same file. Product and the shared MASTER matrix remain unchanged.
+
+Machine-readable anchors, commands, exit codes and limitations are in `evidence/corpus-hygiene.json`.
