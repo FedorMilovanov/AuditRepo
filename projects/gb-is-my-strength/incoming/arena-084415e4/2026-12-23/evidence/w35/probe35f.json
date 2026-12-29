@@ -1,0 +1,309 @@
+{
+ "meta": "wave-35f: audio-harness probe — ember 'playing' breach + breath + W57 edge-toggle sync",
+ "ember": {
+  "dark": {
+   "theme": "dark",
+   "before": {
+    "state": "idle",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Озвучка",
+    "media": null
+   },
+   "afterClick600": {
+    "state": "idle",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1
+    }
+   },
+   "afterClick26s": {
+    "state": "idle",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1
+    }
+   },
+   "pageErrors": []
+  },
+  "light": {
+   "theme": "light",
+   "before": {
+    "state": "idle",
+    "htmlDark": false,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Озвучка",
+    "media": null
+   },
+   "afterClick600": {
+    "state": "idle",
+    "htmlDark": false,
+    "animName": "none",
+    "filter": "drop-shadow(color(srgb 0.847059 0.666667 0.427451 / 0.42) 0px 0px 7px)",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1
+    }
+   },
+   "afterClick26s": {
+    "state": "idle",
+    "htmlDark": false,
+    "animName": "none",
+    "filter": "drop-shadow(color(srgb 0.847059 0.666667 0.427451 / 0.42) 0px 0px 7px)",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1
+    }
+   },
+   "pageErrors": []
+  }
+ },
+ "w57edge": [
+  {
+   "width": 1121,
+   "theme": "light",
+   "found": true,
+   "rect": {
+    "x": 1023,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1121,
+   "theme": "dark",
+   "found": true,
+   "rect": {
+    "x": 1023,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1280,
+   "theme": "light",
+   "found": true,
+   "rect": {
+    "x": 1174,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1280,
+   "theme": "dark",
+   "found": true,
+   "rect": {
+    "x": 1174,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1359,
+   "theme": "light",
+   "found": true,
+   "rect": {
+    "x": 1249,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1359,
+   "theme": "dark",
+   "found": true,
+   "rect": {
+    "x": 1249,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1360,
+   "theme": "light",
+   "found": true,
+   "rect": {
+    "x": 1250,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1360,
+   "theme": "dark",
+   "found": true,
+   "rect": {
+    "x": 1250,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1366,
+   "theme": "light",
+   "found": true,
+   "rect": {
+    "x": 1256,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  },
+  {
+   "width": 1366,
+   "theme": "dark",
+   "found": true,
+   "rect": {
+    "x": 1256,
+    "y": 24,
+    "w": 44,
+    "h": 44,
+    "vis": true
+   },
+   "ariaExpanded": "false",
+   "hideRight": true,
+   "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview ",
+   "railCls": null,
+   "after": {
+    "toggleLabel": "Свернуть «Аналитика»",
+    "ariaExpanded": "true",
+    "hideRight": false,
+    "panel": null
+   }
+  }
+ ]
+}
