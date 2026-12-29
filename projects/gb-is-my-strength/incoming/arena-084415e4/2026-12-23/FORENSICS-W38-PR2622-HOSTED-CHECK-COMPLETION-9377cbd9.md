@@ -1,6 +1,6 @@
 # Wave 38 — MAX #2622 exact-head hosted checks completed
 
-**AuditRepo preparation base:** `bc6e6d241ef6134b0da85ca316e57468e5499f95`. Before publication, the session branch was fast-forwarded to `4d91b304` and then merged with latest observed main `b7697ccbea3b5bd5a0246ede8bd84f23f2e47faa`.
+**AuditRepo preparation base:** `bc6e6d241ef6134b0da85ca316e57468e5499f95`. Before publication, the session branch was fast-forwarded to `4d91b304`, merged with main `b7697cc`, and then synced to current main `90cfd007d9737434e6e07f38c53e2e87a65a5470` (which includes PR #898).
 
 **Product:** [PR #2622](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622), exact head `9377cbd9afe1412288bc29c718e75bfa10a47fe1`; its last-reported base is `077097203acb57556fc18fbc50c70e0763cafb4c`. Product main has since advanced to `6bc57ac44278699898bb8bca739a5b6462beefb1`; the PR is 6 commits ahead / 2 behind current main.
 
@@ -15,7 +15,7 @@
 - [Grok Hermeneutics Product Pilot run 52493827236](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52493827236) completed **SUCCESS** on the same head. This is the relevant exact-head article-rail check: its flag-on build runs the Hermenevtika article route through the three-engine Grok rail browser contract described below.
 - The completed Reader Controls run exposes two non-expired artifacts through the Actions API: `reader-controls-a11y-52493827262` (51,978,825 bytes) and `reader-mobile-canonical-52493827262` (925,502 bytes). This addendum records their metadata and the check/step conclusions; it does not claim a local archive download or visual inspection of their contents.
 
-The latest owner-authored readback is [comment 8183131709](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622#issuecomment-8183131709). At its 10:55 UTC observation it reported the exact-head hosted job successful, the 43/3/0 rollup, and bounded local checks in a detached Product worktree (including residual Chromium 1568/1568, route semantics 2713/2713, and focus traversal 11/11). Those detached-worktree counts are attributed to that comment, not presented as this AuditRepo session's reruns. Its then-current main SHA (`07709720`) has since advanced to `6bc57ac4`; its old 6-ahead/0-behind comparison is superseded by the current 6-ahead/2-behind comparison above. The comment explicitly leaves #2622 OPEN/DRAFT and says no source edit, merge, deployment, or closure occurred. It also says hosted log/artifact downloads return EOF.
+The latest owner-authored readback is [comment 8183131709](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622#issuecomment-8183131709). At its 10:55 UTC observation it reported the exact-head hosted job successful, the 43/3/0 rollup, and bounded local checks in a detached Product worktree (including residual Chromium 1568/1568, route semantics 2713/2713, and focus traversal 11/11). Those detached-worktree counts are attributed to that comment, not presented as this AuditRepo session's reruns. Its then-current main SHA (`07709720`) has since advanced to `6bc57ac4`; its old 6-ahead/0-behind comparison is superseded by the current 6-ahead/2-behind comparison above. The comment explicitly leaves #2622 OPEN/DRAFT and says no source edit, merge, deployment, or closure occurred. It also says hosted log/artifact downloads return EOF. A later main-integrated readback in [AuditRepo PR #898 wave56 r54](../../arena-8533aa13/2026-12-29-r54/REPORT.md) independently recounts 32 completed Product runs (32 success), 46 check contexts (43 success / 3 skipped), the same head `9377cbd9`, and the intervening Product-main advance to `6bc57ac4` that leaves #2622 behind. That readback is status evidence, not a new article-fold boundary test.
 
 ## 2. The article-toggle question remains separate from the green check
 
@@ -38,7 +38,7 @@ The Product PR has not merged and remains draft. Product main is now `6bc57ac442
 - W57 matrix row remains open; **no row is closed or upgraded**. The article-toggle boundary is recorded as unverified, not as a bug.
 - No Product code or Product branch was changed.
 - The 611 pre-existing local untracked audit files were preserved in stash `preserve local audit artifacts before W38 sync to current main`; they are not part of this addendum.
-- The Product evidence was first assembled against AuditRepo main `bc6e6d24…`; before publication this fixed session branch was fast-forwarded to the newer current `main` `4d91b304…` (PR #805). The report/receipt are to reach real AuditRepo `main` via a new follow-up PR from this branch, then be re-read from the resulting main commit. This is not a reopening of PR #786.
+- The Product evidence was first assembled against AuditRepo main `bc6e6d24…`; this fixed session branch was subsequently synced through `4d91b304…` and `b7697ccb…`, then merged with current `main` `90cfd007…` (PR #898) before this final check. The report/receipt are to reach real AuditRepo `main` via follow-up PR #896 from this branch, then be re-read from the resulting main commit. This is not a reopening of PR #786.
 
 ## Evidence receipt
 

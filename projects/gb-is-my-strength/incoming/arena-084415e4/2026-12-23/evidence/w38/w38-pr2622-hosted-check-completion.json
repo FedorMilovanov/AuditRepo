@@ -4,8 +4,8 @@
   "audit_repo": {
     "branch": "arena/4e10987e-auditrepo",
     "base_head_before_addendum": "bc6e6d241ef6134b0da85ca316e57468e5499f95",
-    "publication_base_head_after_main_sync": "b7697ccbea3b5bd5a0246ede8bd84f23f2e47faa",
-    "publication_base_sync": "fast-forward to 4d91b304 after PR #805, then merged latest main b7697ccb before publication; scoped evidence changes reapplied without conflicts",
+    "publication_base_head_after_final_sync": "90cfd007d9737434e6e07f38c53e2e87a65a5470",
+    "publication_base_sync": "fast-forward to 4d91b304 after PR #805, merged main b7697ccb, then merged current main 90cfd007 (PR #898) before final PR checks; scoped evidence changes reapplied without conflicts",
     "previous_w57_pr": {
       "number": 786,
       "state": "MERGED",
@@ -106,6 +106,19 @@
     "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622#issuecomment-8183131709",
     "summary": "owner reports local detached-worktree build/contracts and exact-head hosted results; reports no Product edit/merge/deploy/closure; retains draft/visual-acceptance hold",
     "local_counts_are_owner_report_not_this_audit_rerun": true
+  },
+  "later_auditrepo_main_readback": {
+    "auditrepo_pr": 898,
+    "state": "MERGED",
+    "product_head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+    "completed_runs": 32,
+    "successful_runs": 32,
+    "failed_runs": 0,
+    "check_contexts": 46,
+    "successful_checks": 43,
+    "skipped_checks": 3,
+    "summary_path": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-29-r54/REPORT.md",
+    "scope": "API/status and base freshness readback; no new article-fold boundary runtime test"
   },
   "article_toggle_scope": {
     "candidate_source": "src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro",
