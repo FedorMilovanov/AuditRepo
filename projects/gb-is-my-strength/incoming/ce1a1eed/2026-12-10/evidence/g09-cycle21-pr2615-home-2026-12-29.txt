@@ -1,0 +1,34 @@
+G09 CYCLE-21 — VERIFICATION OF PRODUCT PR #2615 (HOME GENEALOGY ACCESS) — 2026-12-29
+(AuditRepo ШТУРМАН; proportional W1 check of the genealogy-adjacent surface)
+
+Target: Product PR #2615 head c6d742dd (lane/home-editorial-brief-20261228,
+base main). Rig /tmp/g09b2615 depth-1 @c6d742dd, production-like build PASS,
+server :4325. Probes probe-c21.mjs + probe-c21b.mjs, errors [] both runs.
+
+CLAIM: "add direct access to genealogy" from home.
+- Source @c6d742dd: Directions.astro:119 card link «Родословие →»
+  href="/rodosloviye/"; HomePageChrome.astro:70,110 nav links (desktop bar +
+  mobile menu). Comparative source check on main rig @07709720 home
+  components: NO /rodosloviye/ links — access is genuinely added by #2615.
+- Runtime desktop 1440×950: card link visible 105×44 (44px target height);
+  handle click → navigates to /rodosloviye/, atlas mounts («Показано 5 из 154»,
+  .react-flow present; 154 because #2615 base=main without #2614 data).
+  Nav «Родословие» items present in DOM (0×0 collapsed state on desktop —
+  menu-state dependent; no defect claimed).
+- Runtime mobile 390×844 (touch emulation): card link 97×44, no horizontal
+  overflow (scrollWidth=innerWidth=390).
+- Editorial Updates surface renders: headings include «Что нового» with two
+  update items (home long lens: hero/verse/search intact, frame g09-c21-home-desktop.png).
+
+METHOD NOTE: first desktop click attempt (c21) used pre-scroll coordinates
+and missed (URL unchanged) — discarded; c21b used element-handle scroll+click
+and landed correctly. No product defect inferred from the discarded run.
+
+DISPOSITION: #2615 genealogy-access claim CONFIRMED on live head; no matrix
+row (home access was not an admitted defect; recorded as verified candidate
+behavior). MASTER untouched (#897 sequencing). No Product PASS claimed.
+
+FRAMES (evidence/img/, md5s):
+  g09-c21-home-desktop.png   02d26ac147b693adb2fb4741b56369aa
+  g09-c21-after-click.png    6c418d68615f48904b10b293a5bf71e4
+  g09-c21-home-mobile.png    1a3b837695903368be764c93c3871282
