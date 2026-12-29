@@ -60,8 +60,25 @@ try {
   await page.waitForSelector('#atlas-svg .node-hit');
 
   const l0Marks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  const l0CollapsedFanStubs = await page.locator('#scene-root [data-edge-kind="fan-branch"]').count();
+  const l0CollapsedDots = await page.locator('#scene-root [data-decoration="legend-pill"] circle').count();
   const minimapPopulated = await page.locator('#mini-content rect, #mini-content path').count();
   await page.screenshot({ path: path.join(AFTER_DIR, 'l0-1440x1000-light.png') });
+
+  // Verify direct L0 person selection keeps L0 overview & minimap intact (MAX ATLAS 7643626499 invariant)
+  await page.locator('#scene-root .l0-spine-card').nth(3).click();
+  await page.waitForTimeout(80);
+  const l0AfterDirectPersonClick = {
+    marks: await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count(),
+    minimap: await page.locator('#mini-content rect, #mini-content path').count(),
+    dossierTitle: await page.locator('#person-dossier h3').textContent(),
+    activeTab: await page.locator('.tab.active').getAttribute('data-view'),
+  };
+  const l0DirectPersonPreservesOverview =
+    l0AfterDirectPersonClick.activeTab === 'l0' &&
+    l0AfterDirectPersonClick.marks === l0Marks &&
+    l0AfterDirectPersonClick.minimap === minimapPopulated &&
+    (l0AfterDirectPersonClick.dossierTitle || '').includes('Авраам');
 
   // Verify L0 in-place cluster fan-out (Elmqvist & Fekete 2010 unbalanced drill-down) + progressive fan reveal + 0px spine shift
   const spineBoxesBefore = await page.evaluate(() => [...document.querySelectorAll('.l0-spine-card')].map(el => {
@@ -169,7 +186,8 @@ try {
 
   report.checks.push({
     surface: 'genealogy-desktop',
-    l0Marks, minimapPopulated, l0FanMarks, fanMembersBeforeMore, fanMoreCount, fanMembersAfterMore,
+    l0Marks, l0CollapsedFanStubs, l0CollapsedDots, l0DirectPersonPreservesOverview,
+    minimapPopulated, l0FanMarks, fanMembersBeforeMore, fanMoreCount, fanMembersAfterMore,
     spineMaxShiftPx, tribesMarks, tribesFatherReviewedSpokes, tribesFatherPendingSpokes,
     familyMarks, familySonChips, gospelsMarks, dualMarks, jacobDualChildNodes, jacobDossierRefsVisible,
     outsideFilterCount,
@@ -213,6 +231,20 @@ try {
   await cpage.click('#pflp-btn'); // back to SA
   await cpage.waitForTimeout(100);
 
+  // Switch to ASTRO W13 Avraam & verify 22 places (19 route + 3 context) + 8 geometryPending stages + MapEngine v0.61.0
+  let w13Check = { present: false, markers: 0, contextMarkers: 0, stages: 0, hudText: '' };
+  if (await cpage.locator('[data-route="avraamW13"]').count() === 1) {
+    await cpage.click('[data-route="avraamW13"]');
+    await cpage.waitForTimeout(120);
+    w13Check = {
+      present: true,
+      markers: await cpage.locator('#markers-layer .place-marker').count(),
+      contextMarkers: await cpage.locator('#markers-layer .place-marker[data-role="context"]').count(),
+      stages: await cpage.locator('#stage-ribbon .stage-chip').count(),
+      hudText: (await cpage.locator('#hud-stats').textContent()) || '',
+    };
+  }
+
   // Switch to Ishod & click corridor
   await cpage.click('[data-route="ishod"]');
   await cpage.waitForTimeout(150);
@@ -242,6 +274,7 @@ try {
     saCount,
     greedyCount,
     renderedScreenLabelOverlapsAtSa: saOverlaps,
+    w13Check,
     pihahirothPointCount,
     corridorCount,
     shvatimRegionCount,
@@ -287,6 +320,9 @@ try {
     report.pageErrors.length === 0 &&
     report.failedRequests.length === 0 &&
     allUnder1500Cap &&
+    l0CollapsedFanStubs === 0 &&
+    l0CollapsedDots === 0 &&
+    l0DirectPersonPreservesOverview === true &&
     minimapPopulated >= 5 &&
     fanMembersBeforeMore >= 14 &&
     fanMoreCount >= 1 &&
@@ -306,6 +342,11 @@ try {
     vtProbeFinal?.readyOk === 3 &&
     vtProbeFinal?.skippedOrErr === 0 &&
     saOverlaps === 0 &&
+    w13Check.present === true &&
+    w13Check.markers === 18 &&
+    w13Check.contextMarkers === 2 &&
+    w13Check.stages === 8 &&
+    w13Check.hudText.includes('0.61.0') &&
     pihahirothPointCount === 0 &&
     corridorCount === 3 &&
     dossierOpen === 1 &&

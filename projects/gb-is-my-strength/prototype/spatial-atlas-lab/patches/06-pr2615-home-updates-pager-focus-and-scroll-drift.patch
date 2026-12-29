@@ -1,0 +1,81 @@
+diff --git a/src/components/home/HomeSections/Updates.astro b/src/components/home/HomeSections/Updates.astro
+index fdbc1be..99d56c2 100644
+--- a/src/components/home/HomeSections/Updates.astro
++++ b/src/components/home/HomeSections/Updates.astro
+@@ -264,10 +264,20 @@ const kinds = [...new Set(recent.map((item) => item.kind))];
+     let visible = cards.slice();
+     let active = 0;
+     const isMobile = () => window.matchMedia('(max-width:760px)').matches;
++    const reducedMotion = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
++    function keepPagerFocus(target) {
++      if (!isMobile() || !target || !target.disabled) return;
++      const other = target === prev ? next : prev;
++      if (other && !other.disabled) other.focus();
++      else viewport.focus();
++    }
+     function repaint() {
+-      counter.textContent = String(visible.length ? active + 1 : 0) + ' / ' + String(visible.length);
++      const label = String(visible.length ? active + 1 : 0) + ' / ' + String(visible.length);
++      if (counter.textContent !== label) counter.textContent = label;
++      const pressed = document.activeElement === prev ? prev : document.activeElement === next ? next : null;
+       prev.disabled = active <= 0 || !isMobile();
+       next.disabled = active >= visible.length - 1 || !isMobile();
++      if (pressed) keepPagerFocus(pressed);
+     }
+     // Reframe vertically when the reader goes to a different long card.
+     function showCardStart(smooth = true) {
+@@ -285,9 +295,15 @@ const kinds = [...new Set(recent.map((item) => item.kind))];
+       if (!visible.length) return;
+       active = Math.max(0, Math.min(visible.length - 1, index));
+       if (isMobile()) {
++        const useSmooth = smooth && !reducedMotion();
++        if (useSmooth) {
++          animating = true;
++          window.clearTimeout(animTimer);
++          animTimer = window.setTimeout(() => { animating = false; settle(); }, 700);
++        }
+         viewport.scrollTo({
+           left: visible[active].offsetLeft - visible[0].offsetLeft,
+-          behavior: smooth && !window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'auto'
++          behavior: useSmooth ? 'smooth' : 'auto'
+         });
+       }
+       repaint();
+@@ -304,6 +320,8 @@ const kinds = [...new Set(recent.map((item) => item.kind))];
+     let touching = false;
+     let settled = 0;
+     let settleTimer = 0;
++    let animating = false;
++    let animTimer = 0;
+     const nearestCard = () => {
+       const x = viewport.getBoundingClientRect().left;
+       let winner = 0, distance = Infinity;
+@@ -344,9 +362,17 @@ const kinds = [...new Set(recent.map((item) => item.kind))];
+       touching = false;
+       scheduleSettle();
+     }, { passive: true });
+-    viewport.addEventListener('scrollend', settle);
++    viewport.addEventListener('scrollend', () => {
++      if (animating) {
++        animating = false;
++        window.clearTimeout(animTimer);
++        settle();
++        return;
++      }
++      settle();
++    });
+     viewport.addEventListener('scroll', () => {
+-      if (!isMobile()) return;
++      if (!isMobile() || animating) return;
+       scheduleSettle();
+       if (frame) return;
+       frame = window.requestAnimationFrame(() => {
+@@ -368,6 +394,8 @@ const kinds = [...new Set(recent.map((item) => item.kind))];
+       viewport.scrollLeft = 0;
+       active = 0;
+       settled = 0;
++      animating = false;
++      window.clearTimeout(animTimer);
+       window.clearTimeout(settleTimer);
+       repaint();
+     };
