@@ -437,7 +437,7 @@
     },
     "SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE": {
       "status": "retired",
-      "reason": "2026-12-29: retired as stale/superseded and absorbed after Product PR #2583 (5291caf9b) merged on 2026-12-25 and all five owner symptoms plus nine browser findings were consolidated into GBS-READER-OWNER-VISUAL-BATCH and the nine GBS-READER-* rows through wave-37 @ 07709720. See verified/CLOSURE_LEDGER.md and verification/2026-12-29-wave8-matrix-consolidation-and-reverify/REPORT.md."
+      "reason": "2026-12-29: retired as stale/superseded and absorbed after Product PR #2583 (5291caf9b) merged on 2026-12-25, PR #2525 (67426ef82) and AuditRepo PR #805 (arena-72d45781 475e575d/4c46b169 diagnostic receipts) were superseded by waves 34–37 up to main@07709720/6bc57ac4, and all five owner symptoms plus nine browser findings remain tracked in GBS-READER-OWNER-VISUAL-BATCH and the nine GBS-READER-* rows. See verified/CLOSURE_LEDGER.md and verification/2026-12-29-wave8-matrix-consolidation-and-reverify/REPORT.md."
     }
   },
   "ignoredTokens": []
