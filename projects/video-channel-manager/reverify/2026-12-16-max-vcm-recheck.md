@@ -289,3 +289,18 @@ A review comment documented the precise failure and instructed retaining the ful
 - #1475: root-contract regression repaired on latest HEAD; exact-head CI pending.
 - #1476: unchanged HEAD `20eade8c`, 4/5 checks PASS, Early lint queued.
 - Provider mutation by this reverify: 0. No protected state repair or workflow dispatch by this reverify.
+
+
+### 8.14 Follow-up wave — PR #1477 and exact-head queues · 29 Dec 2026
+
+Fresh repository open-PR inventory returned #1477, #1476, #1475 and #1394. PR #1477 (`f007dde6...`, Draft) changes only `docs/operations/current-state.md` and is based on merge commit `776cdd6`. It documents the Svodka reseal and ledger deletion, but frames the deletion as routine and directs a future `initialize-state` without acknowledging the explicit no-delete/reinitialize condition in #1474's body/review. A comment was added to #1477 requesting correction: call it an unresolved state-integrity exception, retain old blob/commit as predecessor evidence, record exact old/new digests and 12 ID/schedule set plus zero intent/receipt observation, require owner-authorized reset/migration design with state-HEAD CAS and durable receipt, and keep publication HOLD. PR #1477 remains Draft; no merge or state repair performed.
+
+The merged #1474 commit `776cdd6` has its post-merge MAIN workflows still partly queued: Svodka quality and approved-release quality both PASS; main CI Early lint PASS and PowerShell Windows 7/5.1 PASS, while Python 3.11/3.12/3.13, PowerShell Linux 7, permanent-feed-contract, milovi-gap-read and gitleaks were queued at last read. Do not equate PR checks with full post-merge MAIN CI completion.
+
+PR #1475 remains open, non-Draft, exact HEAD `d3d342d8...`: Early lint, gitleaks, permanent-feed-contract PASS; milovi-gap-read in progress; full Python 3.11/3.12/3.13 and PowerShell Windows 5.1/7 + Linux 7 matrix queued. The 180-line root AGENTS.md contract is restored, but the exact HEAD is not certified yet.
+
+PR #1476 remains Draft, exact HEAD `e1ef530a...`: the first Ruff formatting failure was fixed with a formatting-only commit; all five exact-head checks (Early lint, permanent-feed-contract, milovi-gap-read, gitleaks, observe) were queued at last read. No merge.
+
+The merged Svodka workflow was read in full. It is manual-only and offers only `validate`, `initialize-state`, `publish`; no migration/rebind operation exists. The existing initialize path requires the target ledger file to be absent and creates a new ledger, confirming it is not a continuity-preserving migration. The old protected ledger deletion commit `ca1c73e9...` has no associated push workflow run in the current lookup. Two observed manual runs remain validate and initialize-state against the predecessor digest; no Svodka publish dispatch observed. This is bounded evidence only; it does not prove absence of out-of-band publication.
+
+No code, state branch, publication schedule, or provider data was mutated in this wave. Comments were added to #1477 only; AuditRepo evidence was appended here.
