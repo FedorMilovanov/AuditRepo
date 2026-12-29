@@ -11,23 +11,24 @@
 
 ## Executive outcome
 
-1. **The two assigned-branch commits were inspected path-by-path.** Local `HEAD` is `c733a5c11bfea4b6f432b3127366f0792fbbf08a`; the assigned remote is `d4609a1ba2ac7851088444e151c59a1864f75b1b`, two commits ahead. The commits are `54316f0407d99b88148badc8788d6d1da81827e4` and `d4609a1ba2ac7851088444e151c59a1864f75b1b`.
-2. **The worktree has substantive local deltas and was not declared reconciled based on tree-path checks.** Before branch synchronization it had 80 status paths (16 modified tracked, 64 untracked, 0 staged). Against the assigned remote tree, 58 of the 73 remotely changed paths were byte-identical, 13 differed, and two committed screenshot paths were absent. Seven local-only files were not in the remote tree. A separate `HEAD`-to-`origin/main` comparison over the 80 current status pathnames returned zero committed-tree path changes; that result does not compare the uncommitted bytes or integrate either branch.
-3. **The two absent PNGs were investigated, not blindly restored.** Both Git blobs in commit `54316f0…` are byte-identical to existing canonical WebKit evidence files. The local competency-package README and exact 50-entry checksum inventory intentionally keep those copies outside the competency package. The final disposition is to preserve the existing canonical bytes and keep duplicate paths out of that package; see the exact paths, hashes, and inventory rationale below.
-4. **Fresh AuditRepo `main` is now `d33705a03caf7fcea1f829a7903e2b8fd03e2da9`.** GitHub compare reports it 494 commits ahead of the assigned branch, with two assigned-branch-only commits. PRs #876, #877, and the newer infrastructure-only PR #744 are merged to `main`; none is a PR for this assigned branch. No PR is associated with the assigned head or either branch-only commit.
-5. **Product PR #2583 is closed/merged, but current-main acceptance is not established.** The merge commit is `5291caf9b76a8ff94021127a8ea02ed3c3e5388e` (merged `2026-12-25T01:01:02Z`); Product `main` is `4c46b1693e19cc81ee27bc84f00524d5fe154745`, 272 commits beyond the merge. Its 12 W57 manifest entries match current-main blob hashes and byte lengths. The Product-main check endpoint returned 128 runs (24 success, 99 skipped, 4 queued, 1 cancelled, 0 failures) and combined status `pending` with 0 status contexts. No current-main browser rerun or owner visual sign-off was established.
-6. **The bounded local verification wave passes 83/83 regression cases**, plus repository validation, package integrity, manifest pin, Product asset identity, and whitespace checks. The test runs do not close W21 acceptance or W16-IA-001 and do not qualify a fresh WebKit install.
+1. **Both assigned-branch-only commits were inspected path-by-path and integrated.** The pre-sync local `HEAD` was `c733a5c11bfea4b6f432b3127366f0792fbbf08a`; the fetched assigned remote was `d4609a1ba2ac7851088444e151c59a1864f75b1b`, two commits ahead. The two commits are `54316f0407d99b88148badc8788d6d1da81827e4` and `d4609a1ba2ac7851088444e151c59a1864f75b1b`. A standard rebase placed local reconciliation commit `bb0824e699d8694620426f66e364c173731b9015` directly on that remote tip; both remote commits remain ancestors. Thirteen content/add-add conflicts were resolved, then the resolved code and evidence gates were rerun.
+2. **The pre-sync worktree snapshot was audited as content, not just path names.** Before synchronization it had 80 status paths (16 modified tracked, 64 untracked, 0 staged). Against the assigned remote tree, 58 of the 73 remotely changed paths were byte-identical, 13 differed, and two committed screenshot paths were absent. Seven local-only files were not in the remote tree. The resulting resolved commit is reviewed separately below; the pre-sync `HEAD`-to-`origin/main` path-only check was not treated as content reconciliation or proof of integration.
+3. **The two PNGs were investigated and deliberately kept out of the exact-inventory package.** The standard rebase materialized both remote blobs; byte-for-byte comparison confirmed they match the canonical WebKit evidence files. The reconciliation commit removes only those duplicate package paths, while the remote-tip ancestor retains the original blobs and the canonical files remain unchanged. The package README and 50-entry manifest continue to agree.
+4. **AuditRepo `main` advanced during the final check to `3eba67767afb1d76416dd2fd9bebc0b65a7232d3` via PR #881.** GitHub compare against the assigned remote tip reports main +496 and assigned branch +2. PRs #744, #876, #877, and #881 are merged to main; no PR exists for the assigned branch. At the latest read, `preflight` was queued and `validate` was in progress; combined status was `pending` with zero status contexts. Main was not merged into this shallow, diverged branch.
+5. **Product PR #2583 is closed/merged, but current-main acceptance is not established.** The merge commit is `5291caf9b76a8ff94021127a8ea02ed3c3e5388e` (merged `2026-12-25T01:01:02Z`); Product `main` is `4c46b1693e19cc81ee27bc84f00524d5fe154745`, 272 commits beyond the merge. Its 12 W57 manifest entries match current-main blob hashes and byte lengths. The latest paginated Product-main check snapshot has 130 runs (24 success, 101 skipped, 4 queued, 1 cancelled, 0 failures) and combined status `pending` with 0 status contexts. No current-main browser rerun or owner visual sign-off was established.
+6. **The resolved branch content passes 83/83 regression cases**, plus repository validation, the 50-file package integrity check, W21 replay manifest pin, Product asset identity, and whitespace checks. The tests were repeated around the rebase resolution; they do not close W21 acceptance or W16-IA-001 and do not qualify a fresh WebKit install.
 
 ## Ref and PR state
 
 | Source | Ref / state | Reconciliation result |
 |---|---|---|
-| Local AuditRepo | `HEAD=c733a5c11bfea4b6f432b3127366f0792fbbf08a` | Shallow checkout; local branch was two commits behind its assigned remote. |
-| Assigned remote | `d4609a1ba2ac7851088444e151c59a1864f75b1b` | Parent is `54316f0407d99b88148badc8788d6d1da81827e4`; no PR found for the branch or either branch-only commit. |
-| AuditRepo `origin/main` | `d33705a03caf7fcea1f829a7903e2b8fd03e2da9` | Latest refreshed main, merge of PR #744 (parent `f11faa9…`); compare reports main +494 / assigned branch +2. `preflight` succeeded; `validate` is in progress. Combined status is `pending` with 0 contexts. |
+| Local AuditRepo | Pre-sync `HEAD=c733a5c11bfea4b6f432b3127366f0792fbbf08a`; reconciliation commit `bb0824e699d8694620426f66e364c173731b9015` | Standard rebase parent is the assigned remote tip `d4609a1…`; current local branch is one commit ahead of that tip before the report addendum is committed. |
+| Assigned remote | `d4609a1ba2ac7851088444e151c59a1864f75b1b` | Contains `54316f0…` and `d4609a1…`; both are ancestors of the local reconciliation commit. No PR found for the assigned branch. |
+| AuditRepo `origin/main` | `3eba67767afb1d76416dd2fd9bebc0b65a7232d3` | Latest refreshed main, merge of PR #881 (first parent `d33705a…`); compare against the assigned remote tip reports main +496 / assigned +2. At the latest check read, `preflight` is queued and `validate` is in progress; combined status is `pending` with 0 contexts. |
 | AuditRepo PR #876 | Merged as `39cddf00e2ba043cf4a7abcb4eb67719afdc7403` | MAX wave-35 work is on main; this does not represent the assigned branch PR. |
 | AuditRepo PR #877 | Merged as `f11faa909b39e0a9bf6902f9fcb71cb36884acae` | Independent read-only WebKit/browser audit; it preserves the stated acceptance limitations. |
-| AuditRepo PR #744 | Merged as `d33705a03caf7fcea1f829a7903e2b8fd03e2da9` on Dec 29 | AuditRepo infrastructure/evidence identity safeguards only; no Product code or browser evidence. It does not touch the 80 current worktree paths compared here. |
+| AuditRepo PR #744 | Merged as `d33705a03caf7fcea1f829a7903e2b8fd03e2da9` on Dec 29 | AuditRepo evidence identity safeguards; no Product code or browser evidence. It did not touch the 80 pre-sync worktree paths compared in this snapshot. |
+| AuditRepo PR #881 | Merged as `3eba67767afb1d76416dd2fd9bebc0b65a7232d3` on Dec 29 | Repository-structure validator now rejects symlinked required paths and adds regressions; merged after #744. It does not change this assigned branch. |
 | Product PR #2583 | `closed`, `merged=true`, merge/head `5291caf9b76a8ff94021127a8ea02ed3c3e5388e` | Merge timestamp reported as `2026-12-25T01:01:02Z`. |
 | Product `main` | `4c46b1693e19cc81ee27bc84f00524d5fe154745` | 272 commits beyond the #2583 merge; current checks are not terminally green. |
 
@@ -49,7 +50,7 @@ The local repository is shallow, and the old merge-base needed for a three-dot c
 - Diff: **19 files**, +3,566 / −386. The local Runtime Manager carries further self-audit environment hardening with focused tests. The local browser matrix additionally requires exact unique engine identity coverage before any matrix PASS; its regression test rejects a mismatched, missing, or duplicate engine name.
 - The saved W21 browser replay remains a writer-session receipt for an earlier source hash. The current source was not rerun in a browser after the later self-audit changes.
 
-Combined `HEAD` → assigned-remote diff: **73 paths**, +91,761 / −390. Comparison of the current pre-sync worktree against that remote tree by Git blob hash found:
+At the pre-sync snapshot, `c733a5c…` → assigned-remote diff was **73 paths**, +91,761 / −390. Comparison of the pre-sync worktree against that remote tree by Git blob hash found:
 
 - 58 remote-changed paths byte-identical to local working files;
 - 13 remote-changed paths different in the local working tree (including added local caveats/tests); these were not treated as interchangeable;
@@ -57,11 +58,11 @@ Combined `HEAD` → assigned-remote diff: **73 paths**, +91,761 / −390. Compar
 - 7 local-only paths absent from the remote tree;
 - 2 additional locally modified WebKit documentation paths that are not changed by the two-commit remote diff.
 
-The 80 status-pathnames had **0 committed-tree differences** between `HEAD` and refreshed `origin/main`; that narrow result is not a worktree-content check and does not mean the local branch-only changes or the two remote commits are integrated into main.
+At the pre-sync checkpoint, the 80 status-pathnames had **0 committed-tree differences** between the then-local `HEAD` and refreshed `origin/main`; that narrow result was not a worktree-content check and did not establish integration of local changes or the two remote commits into main.
 
 ## Screenshot byte disposition
 
-Both remote PNGs were hashed directly from the assigned-branch Git blobs (no extraction into the competency package). Each is byte-identical to its existing canonical WebKit file:
+Before branch synchronization, both remote PNGs were hashed directly from the assigned-branch Git blobs. The standard rebase later materialized the tracked paths; after confirming byte identity and the package inventory, I deliberately removed those duplicate paths in the local reconciliation commit. Each remains preserved in the remote-tip ancestor and is byte-identical to its existing canonical WebKit file:
 
 | Remote branch path | Blob SHA-256 | Bytes / dimensions | Existing canonical copy | Copy match |
 |---|---|---|---|---|
@@ -74,7 +75,7 @@ The local competency package has an exact **50-evidence-file** checksum inventor
 
 - Current PR API response: `state=closed`, `merged=true`, `draft=true` flag retained by the endpoint, `head.sha=merge_commit_sha=5291caf9b76a8ff94021127a8ea02ed3c3e5388e`, `base.sha=ff321eea4d665300bd2c08ca86c7f54676a04fd3`, merged `2026-12-25T01:01:02Z`.
 - Product compare from the merge to `main` reports **272 commits ahead**, 0 behind.
-- Product `main` check runs: **128 total; 24 success, 99 skipped, 4 queued, 1 cancelled, 0 failures**. Combined commit status: **pending**, 0 status contexts.
+- Product `main` check runs: **130 total; 24 success, 101 skipped, 4 queued, 1 cancelled, 0 failures**. Combined commit status: **pending**, 0 status contexts.
 - The current Product W57 `MANIFEST.json` lists 12 assets; all **12/12 SHA-256 and byte-length entries** match the Git blobs at Product `main`. This verifies current source identity only.
 - The older packaged `4a28a196…` snapshot is explicitly historical and superseded for PR lifecycle/current status. Its prior open/draft and in-progress job state is not current. The old `8c68656…` run-1 failure cause remains unresolved, and neither historical results nor the current-main asset hash check establish owner visual acceptance or a Product-main browser run.
 
@@ -105,11 +106,17 @@ The local competency package has an exact **50-evidence-file** checksum inventor
 
 These checks validate local code, evidence bytes, and repository structure; they do not constitute a fresh WebKit installation, independent W21 acceptance, or Product-main browser test.
 
-## Publication checkpoint
+## Post-sync reconciliation and publication checkpoint
 
-At the time of this report snapshot, no commit or push had been made for the current local delta. The standard next operation is to preserve the local delta in Git, reconcile it with the fetched assigned tip using ordinary Git operations, resolve any content conflicts without dropping local caveats/tests, deliberately keep the two duplicate PNG paths out of the exact-inventory package, rerun relevant gates, then make a **non-force push only to `arena/644d5a58-auditrepo`** if the final diff is safe. No PR exists for this branch at this checkpoint. No force push, low-level ref update, or destructive reset/clean is authorized or used.
+The local reconciliation commit `bb0824e699d8694620426f66e364c173731b9015` was created by an ordinary rebase onto the freshly fetched assigned tip `d4609a1ba2ac7851088444e151c59a1864f75b1b`. Graph verification shows `HEAD^` is exactly `d4609a1…`, with zero remote-only commits and one local-only reconciliation commit. All 13 conflicted paths were reviewed; no commit was skipped. The two PNG paths were removed only after byte-identity checks, and their canonical copies remain unchanged. The resulting cumulative tree delta from assigned tip `d4609a1…` is 24 paths, +1,723 / −125 (binary screenshot deletions are reported separately).
+
+The refreshed AuditRepo main `3eba677…` remains a separate, diverged line (main +496 / assigned tip +2 by GitHub compare). The checkout is shallow and the historical merge-base needed for a safe three-dot/destructive reconciliation is unavailable; I did **not** merge/reset/rebase this branch onto main. At the latest check read `preflight` was queued, `validate` was in progress, and combined status was pending with zero contexts. The assigned branch PR query returned no PR.
+
+Post-resolution gates passed: all six regression suites (83/83), competency-package exact inventory (50 evidence files), reconciliation verifier (21/21), repository validator, JSON parsing, shell syntax, W21 replay hash/manifest, Product W57 asset pins (12/12), and `git diff --check`. These do not constitute current Product-main browser acceptance or independent W21 acceptance.
+
+At this report snapshot the branch delta is committed locally but **not yet pushed**. The only permitted publication step is an ordinary, non-force `git push origin arena/644d5a58-auditrepo`, after one final fetch, status/diff/PR check, and confirmation that the fetched remote remains an ancestor. No force push, low-level ref update, reset, or clean was used.
 
 ## Source endpoints
 
-- AuditRepo: current `main` commit `d33705a03caf7fcea1f829a7903e2b8fd03e2da9`, compare from assigned branch tip `d4609a1ba2ac7851088444e151c59a1864f75b1b`, PRs #744/#876/#877, and current-main check-runs/status.
+- AuditRepo: current `main` commit `3eba67767afb1d76416dd2fd9bebc0b65a7232d3`, compare from assigned branch tip `d4609a1ba2ac7851088444e151c59a1864f75b1b`, merged PRs #744/#876/#877/#881, current-main check-runs/status, and PR #881 files.
 - Product: `https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2583`, Product `main` commit/compare/check-runs/status, and the W57 manifest/blob reads at `4c46b1693e19cc81ee27bc84f00524d5fe154745`.

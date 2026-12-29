@@ -10,10 +10,10 @@
     "assignedBranchStatus": "active",
     "localHeadAtPreSyncSnapshot": "c733a5c11bfea4b6f432b3127366f0792fbbf08a",
     "assignedRemoteHeadAtPreSyncSnapshot": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
-    "mainHead": "d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
-    "mainCommitDate": "2026-12-29T01:46:49Z",
-    "mainHeadParent": "f11faa909b39e0a9bf6902f9fcb71cb36884acae",
-    "latestMainPullRequest": 744,
+    "mainHead": "3eba67767afb1d76416dd2fd9bebc0b65a7232d3",
+    "mainCommitDate": "2026-12-29T01:58:45Z",
+    "mainHeadParent": "d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
+    "latestMainPullRequest": 881,
     "shallowClone": true,
     "localHeadVsAssignedRemote": {
       "localOnlyCommits": 0,
@@ -25,12 +25,14 @@
     },
     "assignedRemoteVsMainCompare": {
       "status": "diverged",
-      "mainAheadBy": 494,
+      "mainAheadBy": 496,
       "assignedBranchAheadBy": 2,
       "branchOnlyShas": [
         "54316f0407d99b88148badc8788d6d1da81827e4",
         "d4609a1ba2ac7851088444e151c59a1864f75b1b"
-      ]
+      ],
+      "comparedAssignedTip": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+      "comparedMainHead": "3eba67767afb1d76416dd2fd9bebc0b65a7232d3"
     },
     "remoteOnlyCommitsReviewed": [
       {
@@ -92,15 +94,37 @@
         "mergedAt": "2026-12-29T01:46:50Z",
         "mergeCommit": "d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
         "scope": "AuditRepo infrastructure/evidence integrity only; no Product/browser evidence."
+      },
+      {
+        "number": 881,
+        "state": "closed",
+        "mergedAt": "2026-12-29T01:58:46Z",
+        "mergeCommit": "3eba67767afb1d76416dd2fd9bebc0b65a7232d3",
+        "head": "4c429bbf590f4431ae30a4a5d8794c1205ec502f",
+        "scope": "Repository structure validator rejects symlinked required paths and adds regressions; no Product/browser evidence."
       }
     ],
     "mainChecks": {
       "checkRuns": 2,
-      "success": 1,
+      "success": 0,
       "failure": 0,
-      "nonterminal": 1,
+      "nonterminal": 2,
+      "queued": 1,
+      "inProgress": 1,
       "combinedStatus": "pending",
-      "combinedStatusContexts": 0
+      "combinedStatusContexts": 0,
+      "observedRuns": [
+        {
+          "name": "preflight",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "validate",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
     },
     "pngDisposition": {
       "decision": "Keep the two duplicate screenshot paths out of the competency evidence package; preserve their byte-identical canonical copies at the WebKit evidence paths.",
@@ -111,7 +135,10 @@
           "remotePath": "verification/arena-browser-competency-gate-2026-12-01/results/webkit/acceptance.png",
           "sha256": "50e6c68b3fa91c536f6f88b988f077ddce800b0fce888858d09da250cd5c0e65",
           "bytes": 8501,
-          "dimensions": [800, 600],
+          "dimensions": [
+            800,
+            600
+          ],
           "canonicalPath": "verification/arena-webkit-original-2026-12-13/results/webkit-acceptance.png",
           "canonicalCopyByteIdentical": true
         },
@@ -119,11 +146,15 @@
           "remotePath": "verification/arena-browser-competency-gate-2026-12-01/results/webkit/interaction-viewport.png",
           "sha256": "098d0c25b50443455cfe993a8015e7fb69b702e058dfe23b1364b1c733b0914e",
           "bytes": 20573,
-          "dimensions": [900, 700],
+          "dimensions": [
+            900,
+            700
+          ],
           "canonicalPath": "verification/arena-webkit-original-2026-12-13/results/interaction-viewport.png",
           "canonicalCopyByteIdentical": true
         }
-      ]
+      ],
+      "originalRemoteBlobsRemainInAssignedTipAncestor": true
     },
     "localMatrixFix": {
       "behavior": "Require exact unique identity coverage between selected engines and reported engine receipts before matrix PASS.",
@@ -140,12 +171,32 @@
     "independentW21Acceptance": "OPEN",
     "w16Ia001": "OPEN",
     "publicationAtReportSnapshot": {
-      "commitForCurrentWorktreeDelta": false,
+      "reconciliationCommit": "bb0824e699d8694620426f66e364c173731b9015",
       "pushAttempted": false,
       "forcePush": false,
       "assignedBranchPr": "not found",
-      "intendedTarget": "origin/arena/644d5a58-auditrepo"
-    }
+      "intendedTarget": "origin/arena/644d5a58-auditrepo",
+      "snapshotScope": "Post-rebase state before the report/manifest addendum commit and before the non-force push.",
+      "reconciliationCommitCreated": true,
+      "reportAndManifestDeltaCommittedAtSnapshot": false
+    },
+    "postSyncReconciliationCommit": "bb0824e699d8694620426f66e364c173731b9015",
+    "postSyncReconciliationParent": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+    "rebaseMethod": "git rebase origin/arena/644d5a58-auditrepo",
+    "rebaseConflictPathsResolved": 13,
+    "postSyncLocalHeadVsAssignedRemote": {
+      "localOnlyCommits": 1,
+      "remoteOnlyCommits": 0,
+      "remoteTipIsAncestor": true,
+      "localOnlyCommit": "bb0824e699d8694620426f66e364c173731b9015"
+    },
+    "postSyncCumulativeDiffVsAssignedRemote": {
+      "paths": 24,
+      "insertions": 1723,
+      "deletions": 125,
+      "binaryScreenshotDeletions": 2
+    },
+    "mainHeadSecondParent": "4c429bbf590f4431ae30a4a5d8794c1205ec502f"
   },
   "product": {
     "currentMain": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
@@ -162,9 +213,9 @@
       "productMainAheadOfMergeBy": 272
     },
     "currentMainChecks": {
-      "checkRuns": 128,
+      "checkRuns": 130,
       "success": 24,
-      "skipped": 99,
+      "skipped": 101,
       "queued": 4,
       "cancelled": 1,
       "failure": 0,
@@ -217,7 +268,10 @@
   "competencyPackageIntegrity": {
     "status": "PASS",
     "evidenceFileCount": 50,
-    "excludedFiles": ["SHA256SUMS", "verify_integrity.py"]
+    "excludedFiles": [
+      "SHA256SUMS",
+      "verify_integrity.py"
+    ]
   },
   "productW57AssetHashAndLengthChecks": {
     "passed": 12,
@@ -236,6 +290,11 @@
     "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/main",
     "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/5291caf9b76a8ff94021127a8ea02ed3c3e5388e...4c46b1693e19cc81ee27bc84f00524d5fe154745",
     "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4c46b1693e19cc81ee27bc84f00524d5fe154745/check-runs?per_page=100",
-    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4c46b1693e19cc81ee27bc84f00524d5fe154745/status"
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4c46b1693e19cc81ee27bc84f00524d5fe154745/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/881",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/881/files",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/d4609a1ba2ac7851088444e151c59a1864f75b1b...3eba67767afb1d76416dd2fd9bebc0b65a7232d3",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/3eba67767afb1d76416dd2fd9bebc0b65a7232d3/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/3eba67767afb1d76416dd2fd9bebc0b65a7232d3/status"
   ]
 }

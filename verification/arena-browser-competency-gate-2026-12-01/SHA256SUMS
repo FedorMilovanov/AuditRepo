@@ -1,5 +1,5 @@
-6ef6dd14b7631c2afe6958305350494dd59f5bd89f56b9a4ada9cdd1a800f7d5  ./README.md
-7ab94ab07b0c1b7dd57dd70740ac7239d88518fb37f689f889028145eaef0715  ./REPORT.md
+7ce2a4d3fb6c145c4afedb2e58253e1fe68d157cf983d76e7df9bc8318ee38e9  ./README.md
+8c69a2115d32ae2e3d75d2a307cdaee4407e02a4e1de6c6dd3efddece8845910  ./REPORT.md
 f7473a1c2d3f993310d4cf3d521f68f10401065a6ba9c112e0ee3d12b075594f  ./adapters/playwright-loader.mjs
 881af5aaaa804ddcbb4427fa552a6b5eb8aedcb8449e9278804535a159cd30cc  ./adapters/product-chromium.mjs
 e09dc5ddcee7398125408366909b0cb268bb0887673b58872fd8b8e0fd81bc88  ./adapters/product-webkit.mjs

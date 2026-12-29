@@ -138,6 +138,6 @@ The saved review/comment snapshot returned no formal review and no affirmative o
 This separate read-only check supersedes the saved `4a28…` PR lifecycle/check-state snapshot without rewriting historical run evidence.
 
 - GitHub now returns PR #2583 as **closed/merged**, merge commit `5291caf9b76a8ff94021127a8ea02ed3c3e5388e`, merged `2026-12-25T01:01:02Z`. Its merged head and merge SHA are the same. Product `main` is `4c46b1693e19cc81ee27bc84f00524d5fe154745`, 272 commits beyond the merge.
-- The Product-main check API returned 128 runs: 24 success, 99 skipped, 4 queued, 1 cancelled, 0 failures. The combined status is `pending` with 0 status contexts. This is not a terminal all-green state.
+- The Product-main check API returned 130 runs: 24 success, 101 skipped, 4 queued, 1 cancelled, 0 failures. The combined status is `pending` with 0 status contexts. This is not a terminal all-green state.
 - All 12 asset hashes and byte lengths declared in the current W57 manifest match the corresponding Product-main blobs. This is source identity verification only; it is not a browser run on current Product `main`.
 - No current-main browser rerun, affirmative owner visual acceptance, or release approval was established by this read-only check. W21 independent acceptance and W16-IA-001 remain **OPEN**, and the saved older-head browser results do not close them. Detailed reconciliation and source endpoints are in [`verification/arena-main-reconciliation-2026-12-01/REPORT.md`](../arena-main-reconciliation-2026-12-01/REPORT.md) and its normalized JSON.
