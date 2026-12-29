@@ -6,7 +6,7 @@
 - Branch: `arena/737f99e6-auditrepo`.
 - Project: `gb-is-my-strength`; Role: AUDIT / RED TEAM + isolated engineering handoff.
 - Date: 2026-12-10.
-- Product read-only anchor: `6bc57ac44278699898bb8bca739a5b6462beefb1`.
+- Evidence anchor: `6bc57ac44278699898bb8bca739a5b6462beefb1` (Product `main`, read-only).
 - AuditRepo review base: `c2da9a3d9beaba4fd66b5fb5614fab75013b5b19`; the branch is rebased onto latest `origin/main` before push/merge.
 - Status: **CANDIDATE / NOT APPLIED; MATRIX EDIT BLOCKED BY OPEN PR #901**. Product remains READ-ONLY.
 
