@@ -1,21 +1,21 @@
 # Wave 38 — MAX #2622 exact-head hosted checks completed
 
-**AuditRepo preparation base:** `bc6e6d241ef6134b0da85ca316e57468e5499f95`. Before publication, the session branch was fast-forwarded to current main `4d91b3041141649b83673e076fb0e1a218786480` (PR #805).
+**AuditRepo preparation base:** `bc6e6d241ef6134b0da85ca316e57468e5499f95`. Before publication, the session branch was fast-forwarded to `4d91b304` and then merged with latest observed main `b7697ccbea3b5bd5a0246ede8bd84f23f2e47faa`.
 
-**Product:** [PR #2622](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622), base `077097203acb57556fc18fbc50c70e0763cafb4c` → head `9377cbd9afe1412288bc29c718e75bfa10a47fe1`.
+**Product:** [PR #2622](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622), exact head `9377cbd9afe1412288bc29c718e75bfa10a47fe1`; its last-reported base is `077097203acb57556fc18fbc50c70e0763cafb4c`. Product main has since advanced to `6bc57ac44278699898bb8bca739a5b6462beefb1`; the PR is 6 commits ahead / 2 behind current main.
 
 **Mode:** read-only exact-head status and test-scope review; no Product edits, merge, deployment, or release acceptance.
 
 ## 1. Current exact-head status
 
-- PR #2622 is still **OPEN / draft**, `CLEAN`, 6 commits ahead / 0 behind / 25 changed files; no formal review decision or submitted review was present at the latest read.
+- PR #2622 is still **OPEN / draft**, 25 changed files, with no formal review decision or submitted review. Its last-reported base is `07709720`; current Product main is `6bc57ac4`, and comparison against current main is **6 ahead / 2 behind** (`diverged`, mergeable state `behind`).
 - The PR rollup is **43 SUCCESS / 3 SKIPPED / 0 FAILURE / 0 IN_PROGRESS** (46 total).
 - [Reader Controls Accessibility run 52493827262](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52493827262) completed **SUCCESS** on the exact head. Its accessibility/residual contracts, W57 dark visual contract, canonical mobile contract, real-asset matrix and final archival-media contract all completed successfully. `Publish canonical mobile failure details` was skipped; no step failed or was cancelled.
 - [Reader W57 pilot browser visual QA run 52493827276](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52493827276) also completed **SUCCESS** on the same head.
 - [Grok Hermeneutics Product Pilot run 52493827236](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52493827236) completed **SUCCESS** on the same head. This is the relevant exact-head article-rail check: its flag-on build runs the Hermenevtika article route through the three-engine Grok rail browser contract described below.
 - The completed Reader Controls run exposes two non-expired artifacts through the Actions API: `reader-controls-a11y-52493827262` (51,978,825 bytes) and `reader-mobile-canonical-52493827262` (925,502 bytes). This addendum records their metadata and the check/step conclusions; it does not claim a local archive download or visual inspection of their contents.
 
-The latest owner-authored readback is [comment 8183131709](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622#issuecomment-8183131709). It independently reports the exact-head hosted job successful, the overall 43/3/0 rollup, and bounded local checks in a detached Product worktree (including residual Chromium 1568/1568, route semantics 2713/2713, and focus traversal 11/11). Those detached-worktree counts are attributed to that comment, not presented as this AuditRepo session's reruns. The comment explicitly leaves #2622 OPEN/DRAFT and says no source edit, merge, deployment, or closure occurred. It also says hosted log/artifact downloads return EOF.
+The latest owner-authored readback is [comment 8183131709](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622#issuecomment-8183131709). At its 10:55 UTC observation it reported the exact-head hosted job successful, the 43/3/0 rollup, and bounded local checks in a detached Product worktree (including residual Chromium 1568/1568, route semantics 2713/2713, and focus traversal 11/11). Those detached-worktree counts are attributed to that comment, not presented as this AuditRepo session's reruns. Its then-current main SHA (`07709720`) has since advanced to `6bc57ac4`; its old 6-ahead/0-behind comparison is superseded by the current 6-ahead/2-behind comparison above. The comment explicitly leaves #2622 OPEN/DRAFT and says no source edit, merge, deployment, or closure occurred. It also says hosted log/artifact downloads return EOF.
 
 ## 2. The article-toggle question remains separate from the green check
 
@@ -33,7 +33,7 @@ A focused follow-up probe should use the same nativeFold-enabled Hermenevtika ar
 
 The previous AuditRepo W57 evidence PR [#786](https://github.com/FedorMilovanov/AuditRepo/pull/786) is already **MERGED** (merge commit `6fa1c0abd534ed4d17e8d47333fc1b6190a7edcd`). AuditRepo main also already contains the wave-37 report from PR #890; its earlier Product status snapshot was 41 pass / 1 pending / 3 skipped. This addendum updates that snapshot with the later exact-head completion, without reopening #786 or rewriting the historical wave-37 report.
 
-The Product PR has not merged and remains draft. Product main is still the PR base. The independent Product Deploy run `52450994680` remains failed at `Verify live service worker generation transition`; its cause is still unknown and is not inferred here. This is separate from the now-green #2622 hosted checks.
+The Product PR has not merged and remains draft. Product main is now `6bc57ac44278699898bb8bca739a5b6462beefb1`, while the PR's last-reported base is `077097203acb57556fc18fbc50c70e0763cafb4c`; compare against current main is 6 ahead / 2 behind. The green hosted checks named above ran at exact Product head `9377cbd9`, not on a candidate rebased onto the two newer main commits. The independent Product Deploy run `52450994680` remains failed at `Verify live service worker generation transition`; its cause is still unknown and is not inferred here. That run is separate from the now-green #2622 exact-head hosted checks.
 
 - W57 matrix row remains open; **no row is closed or upgraded**. The article-toggle boundary is recorded as unverified, not as a bug.
 - No Product code or Product branch was changed.
