@@ -1040,3 +1040,11 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Arithmetic (combined with the Wave 8 admission of `GBS-ATLAS-LABEL-MARKER-COLLISIONS-AND-GATE-UNWIRED`): systems 21→20, direct 38→39, active total 63→63.
 - Evidence: `../verification/2026-12-29-wave8-matrix-consolidation-and-reverify/REPORT.md` and `evidence/wave8-matrix-facts.json`.
 
+
+## 2026-12-29 — main→live promotion pipeline stall admission (ЛОЦМАН, wave 57)
+
+- Scope: admit `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` only (systems lane); no other row changed, no closure claimed.
+- Product evidence: seven consecutive deployable main heads `fcf0510df` → `6bc57ac44` with no successful `Deploy to GitHub Pages` — runs 52272290174, 52287415286, 52339319830, 52445982225, 52450994680, 52513883625 completed/failure and 52384233755 cancelled; every completed failure red at the single job `Promote exact readiness candidate` (fresh jobs-API readback). Last successful deploy run 51993192221 @`67426ef82`; live pointer last verified at that release 2026-12-28 (sandbox live-fetch HTTP 000 since). Governed pairs direct-recount intact on every head (css/sw `dc88e38e`, argon/preview == MANIFEST) — stall localized to the promotion step, cause unattributed without logs.
+- Disposition: **ADMITTED as a fresh systems row** for the current pipeline regression; the historical closure of `SYS-STRICT-NATIVE-PUBLICATION-COMPLETION` (12 successful deploys in an earlier era) is not reopened and its evidence stands.
+- Arithmetic: systems 20→21, active 63→64 (direct 39, improvements 3, residual 1 unchanged); `MASTER_BUG_MATRIX.md` summary table + section header updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-29-r55/REPORT.md` and `evidence/deploy-chain.txt`; lane context waves r49–r54.
