@@ -235,3 +235,10 @@ PR #1475 adds a separate six-ID owner-supplied collection and shared editorial r
 - Reconcile the MASTER matrix only after a full current-source recheck of all nine historical rows; do not mechanically carry forward W10 counts.
 
 **No full-platform certification, provider delivery claim, or PRODUCT ZERO claim is made.**
+
+
+### 8.8 AuditRepo integration status
+
+After this addendum, the existing AuditRepo PR #768 branch is `agent/vcm-max-reverify-20261216`, HEAD `be061fdd59a4dec8813aca3b7d511f72320c609b`. Fresh AuditRepo MAIN is `3eba67767afb1d76416dd2fd9bebc0b65a7232d3`.
+
+The exact compare is **diverged: 20 ahead / 727 behind**, and the changed-file set includes both this reverify document and `projects/video-channel-manager/verified/CLOSURE_LEDGER.md`. PR #768 reports `mergeable=false`. The branch therefore must not be merged as-is, force-updated, or treated as integrated. The old 16 Dec closure-ledger append overlaps subsequent AuditRepo history. Preserve this branch as evidence and reconcile against current AuditRepo MAIN in a narrow fresh-base documentation transaction before integration. No merge or ref rewrite was attempted.
