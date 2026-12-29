@@ -249,6 +249,59 @@ def main() -> int:
         assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 1
 
     with tempfile.TemporaryDirectory() as temp:
+        symlink_reference = (
+            MATRIX.replace(
+                "| `OPEN-ONE` | current defect | verification/current.md |",
+                "| `OPEN-ONE` | current defect | verification/current.md |\n"
+                "| `SYMLINK-ONE` | linked evidence is not a direct witness | verification/linked.md |",
+            )
+            .replace("## CURRENT DEFECTS — 1", "## CURRENT DEFECTS — 2")
+            .replace("| Active work units | **4** |", "| Active work units | **5** |")
+            .replace("| Direct current defects | **1** |", "| Direct current defects | **2** |")
+        )
+        project = write_project(pathlib.Path(temp), entries, matrix=symlink_reference)
+        external = pathlib.Path(temp) / "external-evidence.md"
+        external.write_text("A file outside the project corpus.\n", encoding="utf-8")
+        (project / "verification" / "linked.md").symlink_to(external)
+        report = build_report(project)
+        assert report["problemKinds"]["BROKEN-EVIDENCE-PATH"] == 1
+        assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 1
+        assert "SYMLINK-ONE" not in report["directWitnessedIds"]
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        current = project / "verification" / "current.md"
+        current.unlink()
+        external = pathlib.Path(temp) / "outside-witness.md"
+        external.write_text(
+            "`OPEN-ONE` `IMPROVE-ONE` `RESIDUAL-ONE` `SYS-ROOT-ONE`\n",
+            encoding="utf-8",
+        )
+        current.symlink_to(external)
+        report = build_report(project)
+        assert report["problemKinds"]["BROKEN-EVIDENCE-PATH"] == 4
+        assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 4
+        assert report["directWitnessedIds"] == []
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        matrix = project / "verified" / "MASTER_BUG_MATRIX.md"
+        target = pathlib.Path(temp) / "outside-matrix.md"
+        target.write_text(matrix.read_text(encoding="utf-8"), encoding="utf-8")
+        matrix.unlink()
+        matrix.symlink_to(target)
+        expect_value_error(project, "matrix must be a regular file")
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+        target = pathlib.Path(temp) / "outside-registry.json"
+        target.write_text(registry.read_text(encoding="utf-8"), encoding="utf-8")
+        registry.unlink()
+        registry.symlink_to(target)
+        expect_value_error(project, "alias registry must be a regular file")
+
+    with tempfile.TemporaryDirectory() as temp:
         direct_witness = (
             MATRIX.replace(
                 "| `OPEN-ONE` | current defect | verification/current.md |",
@@ -321,6 +374,24 @@ def main() -> int:
         (project / "verified" / "MATRIX_ID_ALIASES.json").write_text(
             '{"version":1,"aliases":{"INFO-ONE":{"status":"informational","reason":"a"},'
             '"INFO-ONE":{"status":"retired","reason":"b"}},"ignoredTokens":[]}\n',
+            encoding="utf-8",
+        )
+        expect_value_error(project, "duplicate JSON key")
+
+    for invalid_version in (True, 1.0, "1"):
+        with tempfile.TemporaryDirectory() as temp:
+            project = write_project(pathlib.Path(temp), entries)
+            registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+            data = json.loads(registry.read_text(encoding="utf-8"))
+            data["version"] = invalid_version
+            registry.write_text(json.dumps(data), encoding="utf-8")
+            expect_value_error(project, "expected integer version 1")
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+        registry.write_text(
+            '{"version":0,"version":1,"aliases":{},"ignoredTokens":[]}\n',
             encoding="utf-8",
         )
         expect_value_error(project, "duplicate JSON key")

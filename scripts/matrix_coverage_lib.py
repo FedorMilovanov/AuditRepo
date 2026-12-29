@@ -149,7 +149,7 @@ def is_finding_id(value: str) -> bool:
 def read_markdown(paths: Iterable[pathlib.Path]) -> dict[pathlib.Path, str]:
     result: dict[pathlib.Path, str] = {}
     for path in paths:
-        if path.is_file() and path.suffix.lower() == ".md":
+        if not path.is_symlink() and path.is_file() and path.suffix.lower() == ".md":
             result[path] = path.read_text(encoding="utf-8", errors="ignore")
     return result
 
@@ -391,9 +391,14 @@ def load_aliases(
 ) -> tuple[dict[str, str | None], set[str], dict[str, RegistryEntry], dict[str, int]]:
     if not path.exists():
         return {}, set(), {}, {status: 0 for status in REGISTRY_STATUSES}
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"{path}: alias registry must be a regular file")
     data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_json_keys)
-    if data.get("version") != 1:
-        raise ValueError(f"{path}: expected version 1")
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: alias registry must be a JSON object")
+    version = data.get("version")
+    if type(version) is not int or version != 1:
+        raise ValueError(f"{path}: expected integer version 1")
     raw_entries = data.get("aliases", {})
     if not isinstance(raw_entries, dict):
         raise ValueError(f"{path}: aliases must be an object")
@@ -449,9 +454,42 @@ def row_direct_witness(row: MatrixRow, project: pathlib.Path) -> tuple[bool, lis
     paths = list(dict.fromkeys(match.group("path") for match in PATH_RE.finditer(row.line)))
     active_existing_paths = 0
     for relative in paths:
+        relative_path = pathlib.PurePosixPath(relative)
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references unsafe path {relative}"
+            )
+            continue
         candidate = project / relative
+        cursor = project
+        has_symlink_component = False
+        for component in relative_path.parts:
+            if component in ("", "."):
+                continue
+            cursor = cursor / component
+            if cursor.is_symlink():
+                has_symlink_component = True
+                break
+        if has_symlink_component:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references symbolic link {relative}"
+            )
+            continue
+        try:
+            candidate.resolve(strict=False).relative_to(project.resolve())
+        except ValueError:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references path outside project {relative}"
+            )
+            continue
         if not candidate.is_file():
-            problems.append(f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} references missing {relative}")
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references missing {relative}"
+            )
             continue
         if relative.startswith(("archive/", "legacy/")):
             continue
@@ -480,8 +518,8 @@ def _occurrence_map(
 def build_report(project: pathlib.Path) -> dict[str, object]:
     matrix_path = project / "verified" / "MASTER_BUG_MATRIX.md"
     aliases_path = project / "verified" / "MATRIX_ID_ALIASES.json"
-    if not matrix_path.exists():
-        raise FileNotFoundError(matrix_path)
+    if matrix_path.is_symlink() or not matrix_path.is_file():
+        raise ValueError(f"{matrix_path}: matrix must be a regular file")
 
     matrix_text = matrix_path.read_text(encoding="utf-8")
     matrix_rows, open_ids, closed_rows = parse_matrix(matrix_text)

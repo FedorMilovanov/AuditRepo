@@ -23,6 +23,34 @@ class RetirementError(RuntimeError):
     """Fail-closed retirement error."""
 
 
+class DuplicateJSONKeyError(ValueError):
+    """Reject parser-dependent request and retirement manifest identities."""
+
+
+def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateJSONKeyError(f"duplicate JSON object key {key!r}")
+        result[key] = value
+    return result
+
+
+def load_json_object(path: Path, label: str) -> dict[str, Any]:
+    if path.is_symlink():
+        raise RetirementError(f"{label} must not be a symbolic link: {path}")
+    try:
+        value = json.loads(
+            path.read_text(encoding="utf-8"),
+            object_pairs_hook=reject_duplicate_json_keys,
+        )
+    except (OSError, UnicodeError, json.JSONDecodeError, DuplicateJSONKeyError) as error:
+        raise RetirementError(f"invalid {label} JSON at {path}: {error}") from error
+    if not isinstance(value, dict):
+        raise RetirementError(f"{label} must be a JSON object: {path}")
+    return value
+
+
 def delete_ref_with_lease(remote: str, branch: str, expected: str, *, cwd: Path | None = None) -> None:
     """Let Git's receive-pack enforce the exact reviewed old object ID."""
     ref = f"refs/heads/{branch}"
@@ -164,7 +192,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_request(request_path: Path) -> tuple[dict[str, Any], Path, dict[str, Any]]:
-    wrapper = json.loads(request_path.read_text(encoding="utf-8"))
+    wrapper = load_json_object(request_path, "retirement request")
     request_ref = wrapper.get("requestRef")
     if not request_ref:
         return wrapper, request_path, {}
@@ -175,9 +203,13 @@ def load_request(request_path: Path) -> tuple[dict[str, Any], Path, dict[str, An
     resolved = request_path.parent / ref_path.name
     if resolved == request_path or not resolved.is_file():
         raise RetirementError(f"requestRef is missing or self-referential: {request_ref}")
-    if wrapper.get("schemaVersion") != 1 or wrapper.get("execute") is not True:
+    if (
+        type(wrapper.get("schemaVersion")) is not int
+        or wrapper["schemaVersion"] != 1
+        or wrapper.get("execute") is not True
+    ):
         raise RetirementError("Execution wrapper is unsupported or disabled")
-    return json.loads(resolved.read_text(encoding="utf-8")), resolved, wrapper
+    return load_json_object(resolved, "retirement manifest"), resolved, wrapper
 
 
 def main() -> int:
@@ -223,7 +255,11 @@ def main() -> int:
         if wrapper:
             evidence["executionWrapper"] = wrapper
 
-        if manifest.get("schemaVersion") != 1 or manifest.get("execute") is not True:
+        if (
+            type(manifest.get("schemaVersion")) is not int
+            or manifest["schemaVersion"] != 1
+            or manifest.get("execute") is not True
+        ):
             raise RetirementError("Retirement request is unsupported or disabled")
 
         live_main = client.get_ref("main")
@@ -331,11 +367,16 @@ def main() -> int:
                     raise RetirementError(
                         f"comparisonBase {base} is not an ancestor of current main"
                     )
+                expected_ahead = item.get("expectedAhead")
+                if type(expected_ahead) is not int or expected_ahead < 0:
+                    raise RetirementError(
+                        f"{branch} expectedAhead must be a non-negative integer"
+                    )
                 relation = client.compare(str(base), actual)
-                if relation.get("ahead_by") != item.get("expectedAhead"):
+                if relation.get("ahead_by") != expected_ahead:
                     raise RetirementError(
                         f"{branch} ahead count drifted: "
-                        f"expected {item.get('expectedAhead')}, "
+                        f"expected {expected_ahead}, "
                         f"found {relation.get('ahead_by')}"
                     )
                 actual_paths = sorted(
@@ -347,9 +388,20 @@ def main() -> int:
                         f"{branch} changed-path set drifted: "
                         f"expected {expected_paths}, found {actual_paths}"
                     )
+                replacement_numbers = item.get("replacementPullRequests", [])
+                if not isinstance(replacement_numbers, list) or any(
+                    type(number) is not int or number <= 0
+                    for number in replacement_numbers
+                ):
+                    raise RetirementError(
+                        f"{branch} replacementPullRequests must be an array of positive integers"
+                    )
+                if len(set(replacement_numbers)) != len(replacement_numbers):
+                    raise RetirementError(
+                        f"{branch} replacementPullRequests must not contain duplicates"
+                    )
                 replacements = [
-                    client.merged_pr(int(number))
-                    for number in item.get("replacementPullRequests") or []
+                    client.merged_pr(number) for number in replacement_numbers
                 ]
                 if not replacements:
                     raise RetirementError(f"{branch} has no merged replacement PR")
