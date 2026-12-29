@@ -1,0 +1,186 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "wave": 39,
+ "productAnchor": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+ "auditRepoMainBase": "9dc6638b0909 (PR #907)",
+ "method": "separate per-engine harness invocations (wave-36 root cause); WebKit split F1-F3/F4-F5 receipts with CHROMIUM_BIN=/nonexistent-w39 forcing single-engine (recorded in receipts). Chromium: playwright-core 1.62.1 + sparticuz 158.0.8127.0. WebKit: bundled playwright 1.65.2 + repo-pinned WebKit 27.2.",
+ "exitCodes": {
+  "chromium": 1,
+  "webkit-a": 1,
+  "webkit-b": 1,
+  "note": "1 by design (F3 kak counted-error + F4 control predicate false-by-design); same expected shape as waves 36/38. No crashes this wave (wave-38 F5 settle patch in harness)."
+ },
+ "chromium": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F2": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F3": {
+   "legsRecorded": 4,
+   "legsErrored": 1,
+   "reproducedIn": 3,
+   "allReproduced": false
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "webkit": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F2": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F3": {
+   "legsRecorded": 4,
+   "legsErrored": 1,
+   "reproducedIn": 3,
+   "allReproduced": false
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "f4paperSamples": {
+  "chromium": [
+   {
+    "route": "kod-da-vinchi",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.92
+   },
+   {
+    "route": "kod-da-vinchi",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.85
+   },
+   {
+    "route": "lot-i-sodom",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.84
+   },
+   {
+    "route": "lot-i-sodom",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.84
+   },
+   {
+    "route": "hermenevtika",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1281.1,
+    "rateGroupVsPlayCenterDelta": -54.79
+   },
+   {
+    "route": "hermenevtika",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1281.1,
+    "rateGroupVsPlayCenterDelta": -54.79
+   }
+  ],
+  "webkit": [
+   {
+    "route": "kod-da-vinchi",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -53.84
+   },
+   {
+    "route": "kod-da-vinchi",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -53.38
+   },
+   {
+    "route": "lot-i-sodom",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -53.84
+   },
+   {
+    "route": "lot-i-sodom",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -53.84
+   },
+   {
+    "route": "hermenevtika",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1296.1,
+    "rateGroupVsPlayCenterDelta": -54.79
+   },
+   {
+    "route": "hermenevtika",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1296.1,
+    "rateGroupVsPlayCenterDelta": -54.79
+   }
+  ]
+ },
+ "headerLabelProbe": {
+  "chromium": "8/8 PASS",
+  "webkit": "8/8 PASS"
+ },
+ "kakTimeSeries": "w39-kakdiag.json: #gbAnalyticsStudy absent at 0/1000/2500/5000/8000ms after networkidle on BOTH engines @63c832e9 (quizLaunch also absent). Committed receipt answering PR #897 review point on wave-37 item 8 (wave-37's own 0-8s series was never committed; this receipt establishes the settled state at the current anchor, and wave-38 harness receipts already showed studyHostPresent=false both engines @6bc57ac4).",
+ "combinedReading": "F1 4/4, F2 4/4, F3 3/4 (kak premise), F4 paper 6/6 reproducedIn of 10 legs, F5 2/2 — both engines @63c832e9. Identical shape to waves 36/38 despite floating-cluster.css/site.css/layouts changing in delta (badge blocks byte-identical — see source witness)."
+}
