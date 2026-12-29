@@ -16,7 +16,7 @@
 |---|---|
 | `evidence/css-parser-candidate.patch` | Five-file Product candidate: AST syntax module, validator, contract tests, and only the direct PostCSS root declarations in `package.json`/`package-lock.json`. |
 | `evidence/reproduce_css_parser_candidate.js` | Portable original-vs-candidate runner with deterministic fixtures and assertions. |
-| `evidence/css-parser-candidate-review.json` | Raw commands, exits, stdout/stderr, source hashes, metrics, normalization comparisons, and limitations. |
+| `evidence/css-parser-candidate-review.json` | Raw commands, exits, stdout/stderr, source hashes, metrics, normalization comparisons, two metric-compatibility controls, and limitations. |
 | `REPORT.md` | Engineering decision, current-main evidence, ownership boundaries, and closure criteria. |
 | `evidence/css-row-proposed.md` | Proposed in-place CSS row text, preserved but **not applied** while AuditRepo PR `#901` owns that row. |
 | `evidence/sequential-matrix-review.json` | Raw dependency/typography review metadata and the PR `#901` ownership collision; no rows closed. |

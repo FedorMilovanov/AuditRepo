@@ -41,7 +41,14 @@ The complete patch was applied with `git apply --check` and `git apply` to a fre
 
 The candidate normalization was byte-identical to the recorded r30 v4 comment scanner on all three real roots (normalized lengths `323838`, `112780`, and `168287`). This is a real-root equivalence witness, not a claim that the historical v4 candidate as a whole was accepted.
 
-**Metric-compatibility gate:** the candidate removes comment bytes from the normalized denominator as well as from structural parsing. Consequently its `19.0% / 36.2% / 10.1%` layered percentages are not directly comparable with the original raw-source `18.0% / 35.3% / 10.2%` percentages, even though the floors and ceilings are unchanged. The GB owner must explicitly choose and review the measurement policy (raw-source compatibility versus comment-normalized measurement) before using these outputs for baseline acceptance or claiming an `18.0→18.6` migration. This candidate does not make that decision.
+**Metric-compatibility gate:** the candidate removes comment bytes from the normalized denominator as well as from structural parsing. Consequently its `19.0% / 36.2% / 10.1%` layered percentages are not directly comparable with the original raw-source `18.0% / 35.3% / 10.2%` percentages, even though the floors and ceilings are unchanged. The packaged reproducer includes two deterministic 400-character inert-comment controls (in addition to the 17 parser probes):
+
+| Fixture | Original layered | Candidate normalized layered | Exit original/candidate |
+|---|---:|---:|---:|
+| Comment in unlayered CSS | 7.4% | 58.6% | 0 / 0 |
+| Comment inside a layer block | 91.3% | 46.2% | 0 / 0 |
+
+The GB owner must explicitly choose and review the measurement policy (raw-source compatibility versus comment-normalized measurement) before using these outputs for baseline acceptance or claiming an `18.0→18.6` migration. This candidate does not make that decision.
 
 ### Negative controls
 

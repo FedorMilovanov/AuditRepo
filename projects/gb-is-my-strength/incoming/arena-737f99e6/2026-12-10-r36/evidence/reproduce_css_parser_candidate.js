@@ -152,6 +152,7 @@ try {
       project_fanout: {},
       parser_probes: [],
       normalization: {},
+      metric_compatibility: {},
       metric_policy: {
         comment_bytes_excluded_from_normalized_denominator: true,
         raw_and_normalized_layered_percentages_directly_comparable: false,
@@ -221,6 +222,28 @@ try {
     evidence.review.parser_probes.push(entry);
   }
 
+  const metricCompatibilityCases = {
+    unlayered_comment: `${base}/*${'x'.repeat(400)}*/\n`,
+    layered_comment: '@layer reset, base;\n@layer reset { .a { color: red; } /*' + 'x'.repeat(400) + '*/ }\n.b { color: blue; }\n',
+  };
+  for (const [name, css] of Object.entries(metricCompatibilityCases)) {
+    const file = path.join(fixtureDir, `metric-${name}.css`);
+    fs.writeFileSync(file, css);
+    const entry = { fixture_sha256: sha256(css), fixture: css, runs: {} };
+    for (const side of ['original', 'candidate']) {
+      const root = side === 'original' ? originalRoot : candidateRoot;
+      entry.runs[side] = runValidator(root, file, ['--single', '--floor=0', '--ceiling=1000']);
+    }
+    const readMetric = side => {
+      const match = entry.runs[side].stdout.match(/Layered: (\d+) chars \((\d+\.\d+)%\)/);
+      return { exit: entry.runs[side].exit, layered_chars: match?.[1] ?? null, layered_pct: match?.[2] ?? null };
+    };
+    entry.original = readMetric('original');
+    entry.candidate = readMetric('candidate');
+    entry.divergent = entry.original.layered_pct !== entry.candidate.layered_pct;
+    evidence.review.metric_compatibility[name] = entry;
+  }
+
   const syntax = require(path.join(candidateRoot, 'scripts/css-layer-syntax.js'));
   for (const file of ['css/site.css', 'css/home.css', 'css/floating-cluster.css']) {
     const css = fs.readFileSync(path.join(originalRoot, file), 'utf8');
@@ -248,6 +271,7 @@ try {
   checks.candidate_project_fanout_pass = evidence.review.project_fanout.candidate.exit === 0;
   checks.all_candidate_probe_expectations = evidence.review.parser_probes.every(item => item.candidate_exit_matches_expectation);
   checks.normalization_matches_recorded_v4 = Object.values(evidence.review.normalization).every(item => item.candidate_equals_recorded_v4);
+  checks.metric_compatibility_witness_recorded = Object.values(evidence.review.metric_compatibility).every(item => item.divergent && item.original.exit === 0 && item.candidate.exit === 0);
   checks.baselines_unchanged = evidence.review.source_files['data/css-cascade-baselines.json'].unchanged;
   checks.css_content_unchanged = ['css/site.css', 'css/home.css', 'css/floating-cluster.css'].every(file => evidence.review.source_files[file].unchanged);
   checks.original_product_clean = evidence.review.original_product_status === '';
