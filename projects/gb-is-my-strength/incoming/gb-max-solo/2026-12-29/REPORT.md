@@ -1,5 +1,13 @@
 # G09 candidate verification · 2026-12-29 UTC
 
+| Field | Value |
+| --- | --- |
+| project | gb-is-my-strength |
+| source_repo | FedorMilovanov/gb-is-my-strength |
+| agent | MAX SOLO |
+| date | 2026-12-29 UTC |
+| audited_anchor | `43fa248f67549b8226029ee78add5715deccb8a5` |
+
 [Product #2614](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2614#issuecomment-8199959372) is a draft stacked on [#2536](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536) at `462af36f17395d738391245877bba01a5eea9e38`. Product main at verification was `1ff91e9466840ab19ddc2dbca1923fdfc44063ca`. The following results apply only to the child candidate. No production closure, publication approval or change to the 66 active findings follows from this report.
 
 ## Reproduction
