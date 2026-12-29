@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-29T12:23:18.175Z",
+  "gbMain": {
+    "head": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+    "subject": "Merge pull request #2625 from FedorMilovanov/arena/b7e9221c-gb-is-my-strength"
+  },
+  "headAssetProjection": {
+    "astroFilesTotal": 633,
+    "hardcodedVParamHitsInAstro": 0,
+    "blagayavestProdUrlFilesInAstro": 0,
+    "blagayavestProdUrlHitsInAstro": 0,
+    "headChromeLayoutFilesWithGospodBogRu": 67,
+    "gospodBogRuHitsInHeadChromeLayout": 1330,
+    "feedXmlHitsInHeadChromeLayout": 62,
+    "manifestJsonHitsInHeadChromeLayout": 37
+  },
+  "cssCascadeGovernance": [
+    {
+      "file": "css/home.css",
+      "layeredPct": 35.3,
+      "ratchetFloorPct": 35.3,
+      "importantCount": 52,
+      "importantCeiling": 52,
+      "passed": true
+    },
+    {
+      "file": "css/floating-cluster.css",
+      "layeredPct": 10.2,
+      "ratchetFloorPct": 10.1,
+      "importantCount": 523,
+      "importantCeiling": 524,
+      "passed": true
+    },
+    {
+      "file": "css/site.css",
+      "layeredPct": 18,
+      "ratchetFloorPct": 18,
+      "importantCount": 200,
+      "importantCeiling": 200,
+      "passed": true
+    }
+  ],
+  "chromeLabelInName": {
+    "konfessiiBrandHasVisibleTextNoOverrideAriaLabel": true,
+    "konfessiiBuiltHtmlMatchesNewBrand": true,
+    "legacySiteJsTtsSpeedStillMissingRateInAriaLabel": true,
+    "chromeFocusTraversalContractSurfacesCount": 11,
+    "chromeFocusTraversalExcludedFamilies": "['np-u-type-open']"
+  },
+  "nagornayaMenuBtn": {
+    "pageChromesTotal": 9,
+    "menuBtn44x44Count": 8,
+    "menuBtnStillUsesCssBarDivsCount": 8
+  },
+  "gillSettingsTouchTargets": {
+    "fontStepSm13pxPresent": true,
+    "fontStepLg21pxPresent": true,
+    "tocSheetHandleHasNo28pxMinBox": true
+  }
+}
