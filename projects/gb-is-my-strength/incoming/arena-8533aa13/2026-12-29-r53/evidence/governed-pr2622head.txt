@@ -1,0 +1,7 @@
+governed pairs @pr2622head 9377cbd9afe1412288bc29c718e75bfa10a47fe1 — wave55 direct recount (contents-API raw)
+ css bytes 244578 md5[:8]= dc88e38e
+css/floating-cluster.css?v=dc88e38e
+ argon sha256=61f0a5b5e44ae86454e0c66c09c9e60e46ee253968376459dfda9885fe0cc4df
+ preview sha256=0c350c6c0d85e27f0bb2189ff925750dd722a63329bc2e218d0de63573e110f5
+ manifest: reader_argon_first.css 61f0a5b5e44ae86454e0c66c09c9e60e46ee253968376459dfda9885fe0cc4df 160068
+ manifest: reader_universal_preview.js 0c350c6c0d85e27f0bb2189ff925750dd722a63329bc2e218d0de63573e110f5 156090
