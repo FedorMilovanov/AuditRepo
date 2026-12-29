@@ -170,31 +170,7 @@ export function buildL0OverviewScene(
     const limit = fanLimits[cs.id] ?? 10;
     const slice = getClusterFanSlice(data, cs.id, limit);
 
-    if (admittedCount > 0 && !isExpanded) {
-      // Multi-filament organic fan indicator (REF04 peripheral dots — purely decorative count preview)
-      const nRays = Math.min(11, Math.max(4, admittedCount));
-      for (let i = 0; i < nRays; i++) {
-        const t = nRays === 1 ? 0 : i / (nRays - 1) - 0.5;
-        const ang = t * 1.35;
-        const rLen = 34 + (i % 3) * 14;
-        const dx = outerX + dir * Math.cos(ang) * rLen;
-        const dy = cs.y + 32 + Math.sin(ang) * (rLen * 0.95);
-        edges.push({
-          id: `fan-stub:${cs.id}:${i}`,
-          kind: 'fan-branch',
-          fromId: `cluster:${cs.id}`,
-          toId: `fan-stub:${cs.id}:${i}`,
-          path: `M${outerX},${cs.y + 32} Q${(outerX + dir * 18).toFixed(1)},${cs.y + 32} ${dx.toFixed(1)},${dy.toFixed(1)}`,
-          stroke: cs.col,
-          strokeWidth: 1.05,
-          opacity: 0.48,
-        });
-        decorations.push({
-          kind: 'legend-pill',
-          markup: `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${i % 2 === 0 ? 3.2 : 2.3}" fill="${cs.col}" opacity="0.72"/>`,
-        });
-      }
-    } else if (isExpanded) {
+    if (isExpanded) {
       expandedClusters.push(cs.id);
       const nPills = slice.shownIds.length;
       const cols = nPills <= 10 ? 1 : nPills <= 26 ? 2 : 3;

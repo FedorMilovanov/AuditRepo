@@ -434,6 +434,78 @@
     "GBS-GENEALOGY-RELATION-LABEL-DIRECTION": {
       "status": "retired",
       "reason": "2026-10-28: FIXED-CURRENT at Product main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8 (runtime anchor 4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53); fresh browser matrix desktop/mobile and Light/Dark under reduced motion, canonical genealogy browser contract PASS. See reverify/2026-10-28-genealogy-atlas-resulting-main.md section 5 and reconciliation section 8. Registered 2026-12-29 by G09 cycle-16 matrix audit."
+    },
+    "SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE": {
+      "status": "retired",
+      "reason": "2026-12-29: retired as stale/superseded and absorbed after Product PR #2583 (5291caf9b) merged on 2026-12-25, PR #2525 (67426ef82) and AuditRepo PR #805 (arena-72d45781 475e575d/4c46b169 diagnostic receipts) were superseded by waves 34–37 up to main@07709720/6bc57ac4, and all five owner symptoms plus nine browser findings remain tracked in GBS-READER-OWNER-VISUAL-BATCH and the nine GBS-READER-* rows. See verified/CLOSURE_LEDGER.md and verification/2026-12-29-wave8-matrix-consolidation-and-reverify/REPORT.md."
+    },
+    "GB-GENEALOGY-EDITORIAL-CLOSURE": {
+      "status": "retired",
+      "reason": "VERIFIED_CLOSED row in MASTER_BUG_MATRIX retired table: corrected #2137 exact head 9f6edc25, workflows 11/11 PASS, run 35927303479 candidate+promotion PASS, CAS merge d0e04a9c. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "SYS-GENEALOGY-WEBKIT-WITNESS": {
+      "status": "retired",
+      "reason": "Closed lane per MASTER_BUG_MATRIX retired-form row: #2139 merged, #2141 merge 15a2e533, full genealogy Chromium/WebKit/Firefox + reduced-motion gates PASS (run 35796264804); reverify 2026-10-28 calls it historically closed. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-NO-ERROR-BOUNDARY": {
+      "status": "retired",
+      "reason": "Exact-source recheck at Product main 077097203acb57556fc18fbc50c70e0763cafb4c (genealogy paths unchanged at 6bc57ac4): ErrorBoundary/componentDidCatch present in src/components/genealogy/GenealogyTree.tsx, 7 matches across src; claim was 0 matches at cb3681e. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ID-INVALID-SPACE": {
+      "status": "retired",
+      "reason": "Exact-data recheck at Product main 077097203acb57556fc18fbc50c70e0763cafb4c genealogy.json: 154 persons, 0 ids with leading/trailing space; claim was ' lud_shem' id+ref at cb3681e. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-LINEAGE-ANCESTOR-TRACE": {
+      "status": "retired",
+      "reason": "Exact-source recheck at Product main 077097203acb57556fc18fbc50c70e0763cafb4c: computeFocusLineage (src/components/genealogy/focusGraph.ts) follows father and mother ancestors for any person; claim at 485db8c was mother-only for jesus, paternal-only otherwise. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ARCHITECTURE-2026-06-19": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-ARCHITECTURE-2026-06-19.md dated v1 architecture fixation cited in strategy report. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-AUDIT-VS-REFERENCES-2026-07-11": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-AUDIT-VS-REFERENCES-2026-07-11.md historical SVG review, cited as historical evidence (not current product PASS). Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-DEEP-ANALYSIS-2026-06-18": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-DEEP-ANALYSIS-2026-06-18.md theological-textological base document. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-MASTERPLAN-2026-06-18": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-MASTERPLAN-2026-06-18.md v1 strategy document (React Flow + dagre). Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ENGINE-CONTRACT": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-ENGINE-CONTRACT-2026-07-11.md engine/transition design contract cited by path and section 2.3. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-INTERFACE-SPEC": {
+      "status": "informational",
+      "reason": "Document token, not a finding: GENEALOGY-INTERFACE-SPEC-2026-07-11.md interface specification cited by path and section. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-UNCERTAINTY-CONTRACT": {
+      "status": "informational",
+      "reason": "Document token, not a finding: uncertainty-contract transfer proposal document (incoming/arena-084415e4), not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-PROGRESS-2026-07-17": {
+      "status": "informational",
+      "reason": "Source table itself classifies P3/INFO and historical evidence (233 curated etymologies progress note), not a defect. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ATLAS-V1-MILESTONE": {
+      "status": "informational",
+      "reason": "Milestone heading token in atlas strategy report, not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-DEVELOPMENT": {
+      "status": "informational",
+      "reason": "Development-plan/spec document token cited for criteria (e.g. criteria 1.3 section 5), not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "R-GENEALOGY-DELIVERY": {
+      "status": "informational",
+      "reason": "Lane label in auditor-head-reverify report (post-unblock genealogy asset allowlist lane, alongside Lane R-W1), not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-DATA-INTEGRITY": {
+      "status": "informational",
+      "reason": "Grouping label for the genealogy integrity package (space-id, lineage trace, dangling children, missing ErrorBoundary share one data/logic root per wave3 root-cause note), not a standalone finding. Registered 2026-12-29 by G09 cycle-17 matrix audit."
     }
   },
   "ignoredTokens": []

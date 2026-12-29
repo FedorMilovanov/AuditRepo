@@ -1011,3 +1011,21 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **CLOSED as verified-current at `462af36f`** — boundary (0 errors on switch/afterprint/museum-close, `refreshLabels()` invoked from glue scope, `body[data-art]` theming correct) received at the then-current head. Re-open requires a fresh admission with a reproduced ReferenceError at a then-current head.
 - Arithmetic (with the classic entry above): direct 39→37, active 64→62 (same post-sync recomputation).
 - Evidence: `../incoming/ce1a1eed/2026-12-10/evidence/g09-reconfirm-462af36f-2026-12-28.txt` §3 (live runs + source segments); no frame claimed for this console-level boundary.
+
+
+## 2026-12-29 — Reader header-label current-main carry-forward
+
+- **Scope:** update the existing `GBS-READER-MOBILE-HEADER-LABEL-HIT-ZONE-OVERFLOW` row only; no new finding, no Product mutation, and no resurrection of the retired `SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE` lane.
+- **Current identity:** Product `main@6bc57ac44278699898bb8bca739a5b6462beefb1`; the exact delta from the wave-37 anchor `077097203acb57556fc18fbc50c70e0763cafb4c` is one unrelated `scripts/atlas-placement-browser-contract.mjs` path, with no Reader mechanism, contract, or workflow path changes.
+- **Disposition:** the retained wave-37 Chromium 158 and WebKit 27.2 header-label matrix remains applicable at the current source tree: 8/8 per engine across 375/390/401/430 × Light/Dark, with no speed overlap and Analytics-owned end/centre taps. The row remains **OPEN-CURRENT but mechanically narrowed**; only owner visual acceptance and final-head identity remain. This is not live acceptance and does not close the row.
+- **Authority:** `projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W37-HEADERLABEL-WEBKIT-AND-2622-REFRESH.md`, `evidence/w37/w37-source-and-probe-witness.json`, and the exact Product-main delta census above.
+
+## Reader PR #2583 exact-head acceptance lane — retired as stale/absorbed post-merge, Product `07709720`
+
+- Scope: retire `SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE` only (`MATRIX_ID_ALIASES.json` status `retired`).
+- Product evidence: Product PR `#2583` (`5291caf9b76a8ff94021127a8ea02ed3c3e5388e`, «fix(reader): align Gill controls with W57 desktop and mobile baseline») merged on `2026-12-25T01:01:02Z`, and Product `main` has since advanced through `2c0a9bb7`, `475e575d`, `4c46b169`, and `07709720`. The retired row still described `#2583` as «Draft/open at `1fc27564…` with four in-progress hosted checks».
+- Absorbing owners: all five owner symptoms (`GBS-READER-OWNER-VISUAL-BATCH`) and all nine decomposed browser findings (`GBS-READER-MOBILE-HEADER-LABEL-HIT-ZONE-OVERFLOW`, `GBS-READER-ANALYTICS-QUIZ-DRAWER-SCROLLPORT-OCCLUSION`, `GBS-READER-W57-SERIES-PANEL-DESKTOP-SYNC`, `GBS-READER-SPEED-BADGE-DARK-GEOMETRY`, `GBS-READER-MOBILE-SPEED-RATE-OPTIONS-INTERCEPTED`, `GBS-READER-MOBILE-BTOC-COVERS-QUIZ-SUMMARY-AT-BOTTOM-EDGE`, `GBS-READER-QUIZ-UPWARD-DRAWER-SCOPED-TO-HIDDEN-RIGHT-COLUMN`, `GBS-READER-SPEED-BADGE-PAPER-ROUTE-LEGACY-GEOMETRY`, `GBS-READER-SPEED-KEYBOARD-MOBILE-BROKEN-AND-INVISIBLE-FOCUS`) are tracked directly in `CURRENT DEFECTS` and continuously re-verified through waves 34–37 on both Chromium 158 and WebKit 27.2 at `07709720`.
+- Disposition: **RETIRED as stale/superseded and absorbed** into `GBS-READER-OWNER-VISUAL-BATCH` + the nine `GBS-READER-*` rows (no closure of the underlying owner-visual or browser boundaries is claimed).
+- Arithmetic (combined with the Wave 8 admission of `GBS-ATLAS-LABEL-MARKER-COLLISIONS-AND-GATE-UNWIRED`): systems 21→20, direct 38→39, active total 63→63.
+- Evidence: `../verification/2026-12-29-wave8-matrix-consolidation-and-reverify/REPORT.md` and `evidence/wave8-matrix-facts.json`.
+

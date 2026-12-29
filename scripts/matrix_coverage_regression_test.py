@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import tempfile
 
 import matrix_coverage_contexts
 from matrix_coverage_lib import (
     build_report,
     coverage_projects_for_changed_paths,
+    matrix_coverage_triggered,
 )
 
 MATRIX = """# MASTER
@@ -98,7 +100,20 @@ def expect_value_error(project: pathlib.Path, needle: str) -> None:
         raise AssertionError(f"expected ValueError containing {needle!r}")
 
 
+def assert_validate_workflow_uses_shared_coverage_trigger() -> None:
+    workflow = (
+        pathlib.Path(__file__).resolve().parent.parent
+        / ".github" / "workflows" / "auditrepo-validate.yml"
+    )
+    text = workflow.read_text(encoding="utf-8")
+    if "matrix_coverage_triggered(changed)" not in text:
+        raise AssertionError(
+            "AuditRepo Validate must use the canonical matrix coverage trigger"
+        )
+
+
 def main() -> int:
+    assert_validate_workflow_uses_shared_coverage_trigger()
     entries = {
         "ALIAS-ONE": {
             "status": "alias",
@@ -352,6 +367,75 @@ def main() -> int:
         report = build_report(project)
         assert report["problemKinds"]["STATE-COUNT-MISMATCH"] == 1
 
+    # Summary labels are part of the compact-matrix contract, not merely
+    # independent values: last-row-wins used to let duplicate labels hide
+    # stale or conflicting counts. Exercise every canonical state field in
+    # adjacent, separated, and both conflicting-order forms (28 cases), then
+    # all-seven and two-label combinations (2 more cases).
+    state_labels = (
+        "Active work units",
+        "Direct current defects",
+        "Verified necessary improvements",
+        "Narrowed residuals",
+        "System verification lanes",
+        "Owner decisions",
+        "Closed/stale/duplicate/absorbed rows in MASTER",
+    )
+    state_rows = {
+        line.split("|")[1].strip(): line
+        for line in MATRIX.splitlines()
+        if line.startswith("| ") and line.split("|")[1].strip() in state_labels
+    }
+    assert set(state_rows) == set(state_labels)
+    duplicate_state_cases: list[tuple[str, str, str]] = []
+    for label in state_labels:
+        row = state_rows[label]
+        count_match = re.search(r"\*\*(\d+)\*\*", row)
+        assert count_match, (label, row)
+        wrong_row = row.replace(f"**{count_match.group(1)}**", "**999**", 1)
+        duplicate_state_cases.extend(
+            [
+                (label, "adjacent-identical", MATRIX.replace(row, f"{row}\n{row}", 1)),
+                (label, "separated-identical", MATRIX.replace(row, f"{row}\n\n{row}", 1)),
+                (label, "conflict-before-valid", MATRIX.replace(row, f"{wrong_row}\n{row}", 1)),
+                (label, "valid-before-conflict", MATRIX.replace(row, f"{row}\n{wrong_row}", 1)),
+            ]
+        )
+    all_summary_rows_duplicated = MATRIX
+    for row in state_rows.values():
+        all_summary_rows_duplicated = all_summary_rows_duplicated.replace(
+            row, f"{row}\n{row}", 1
+        )
+    duplicate_state_cases.append(
+        ("all state labels", "all-seven-identical", all_summary_rows_duplicated)
+    )
+    two_conflicts = MATRIX
+    for label in state_labels[:2]:
+        row = state_rows[label]
+        count_match = re.search(r"\*\*(\d+)\*\*", row)
+        assert count_match, (label, row)
+        wrong_row = row.replace(f"**{count_match.group(1)}**", "**999**", 1)
+        two_conflicts = two_conflicts.replace(row, f"{wrong_row}\n{row}", 1)
+    duplicate_state_cases.append(
+        ("two state labels", "multiple-conflict-before-valid", two_conflicts)
+    )
+    assert len(duplicate_state_cases) == 30
+    for label, case, matrix in duplicate_state_cases:
+        with tempfile.TemporaryDirectory() as temp:
+            project = write_project(pathlib.Path(temp), entries, matrix=matrix)
+            report = build_report(project)
+            if case == "all-seven-identical":
+                expected_duplicates = 7
+            elif label == "two state labels":
+                expected_duplicates = 2
+            else:
+                expected_duplicates = 1
+            assert report["problemKinds"].get("STATE-ROW-DUPLICATE") == expected_duplicates, (
+                label,
+                case,
+                report["diagnostics"],
+            )
+
     with tempfile.TemporaryDirectory() as temp:
         missing_state = MATRIX.replace("| System verification lanes | **1** |\n", "")
         project = write_project(pathlib.Path(temp), entries, matrix=missing_state)
@@ -441,6 +525,10 @@ def main() -> int:
         assert resolve("scripts/matrix_coverage_lib.py") == ["gb-is-my-strength"]
         assert resolve("scripts/matrix_coverage_regression_test.py") == ["gb-is-my-strength"]
         assert resolve(".github/workflows/auditrepo-deep-audit.yml") == ["gb-is-my-strength"]
+        validate_workflow = ".github/workflows/auditrepo-validate.yml"
+        assert matrix_coverage_triggered([validate_workflow])
+        assert resolve(validate_workflow) == ["gb-is-my-strength"]
+        assert not matrix_coverage_triggered(["scripts/validate_audit_repo.py"])
         assert resolve(
             "scripts/matrix_coverage_contexts.py",
             "projects/project/reverify/current.md",
