@@ -509,3 +509,26 @@ Closed history does not remain in the active engineering matrix. Detailed histor
 - Issue outcome: Product #490 closed as `completed` when PR #491 merged.
 - Matrix disposition: P1 stays 1, P2 `5 → 4`, P3 stays 1, total active `7 → 6`.
 - Detailed evidence: `../reverify/REVERIFY_b216e10_2026-09-11_route-redirect-closure.md`.
+
+## 2026-09-12 — production community abuse authority closed
+
+- Scope: `TLP-COMM-ABUSE-001` only; no Product source mutation.
+- Source authority was already merged by Product #420/#422: trusted Worker/D1 authority, signed anonymous actors, target manifest enforcement, network abuse budgets and reconciled client delivery/runtime.
+- Production activation evidence:
+  - Product `main` remained `b216e100d51eef951fb7ef170c4e2689d89064bc`;
+  - Pages deploy `34655373996` completed `success` on that exact SHA;
+  - production Worker `the-legendary-poet-community.viktorcoy2012.workers.dev`, observed version `1be1d775-20ae-4738-b2cf-55ce0a514a5d`;
+  - D1 `the-legendary-poet-community` reported the canonical four-table schema;
+  - `GET /health` returned HTTP 200 with database, target authority and writes all ready;
+  - public `/community-targets.json` was reachable and `/ratings` rendered shared-backend mode.
+- Real browser proof used the production Managed Turnstile challenge; no test key/token, Worker secret or CAPTCHA bypass was used.
+- Live adversarial result:
+  - public and authenticated unknown targets both returned HTTP 404 `unknown_target`;
+  - two concurrent identical writes of one stable diagnostic comment id both returned HTTP 200 and converged to exactly one stored row;
+  - reusing that id with changed immutable payload returned HTTP 409 `comment_id_conflict`;
+  - a second real Turnstile interaction minted a different signed anonymous actor UUID.
+- Cleanup proof: production D1 enumerated exactly two diagnostic rating rows plus one diagnostic comment row; those exact rows were removed, post-cleanup `remaining=0`, the Pushkin aggregate returned `ratingCount=0` / `commentCount=0`, and `/health` stayed green.
+- Network-abuse rate-bucket increments were intentionally left as normal enforcement state; no raw IP is stored and deleting them without a safe actor-bound selector would weaken the abuse boundary.
+- Collision check: open Product PRs #494, #496, #499 and #500 did not own community production authority; AuditRepo had no open PR before this closure branch.
+- Matrix disposition: P1 `1 → 0`, P2 stays `5`, P3 stays `1`, total active `7 → 6`.
+- Detailed evidence: `../reverify/REVERIFY_b216e10_2026-09-12_community-abuse-live-closure.md`.
