@@ -1,0 +1,16 @@
+{
+  "name": "@gb/genealogy-interaction",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Transferable interaction/state module: anchored camera, reversible level machine, cancellation-safe motion, input map. Not a renderer.",
+  "exports": { ".": "./dist/src/index.js" },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test dist/test/*.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

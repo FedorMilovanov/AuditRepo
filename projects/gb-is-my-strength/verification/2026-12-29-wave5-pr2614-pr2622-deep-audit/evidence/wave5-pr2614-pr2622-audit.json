@@ -1,0 +1,522 @@
+{
+  "generatedAt": "2026-12-29",
+  "pr2614": {
+    "headSha": "6b80483477586f618bf82205e78b96ae864cf17b",
+    "atlasProjection": {
+      "maxInverseErrorPx": 1.705e-13,
+      "screenSpanAtMaxAngles32_35": {
+        "xScale": 0.848048096156426,
+        "yScale": 0.8191520442889918,
+        "shearFromX": 0.30394920313265,
+        "unproject100px": {
+          "x": 117.91784033620965,
+          "y": 78.3236358158329
+        }
+      }
+    },
+    "nahorAudit": {
+      "v1Count": 155,
+      "publishableCount": 155,
+      "nahorSerugChildren": [
+        "terah"
+      ],
+      "nahorHaranV1": {
+        "id": "nahor_haran",
+        "name": {
+          "ru": "Нахор (брат Авраама)",
+          "he": "נָחוֹר"
+        },
+        "father": "terah",
+        "spouse": [],
+        "children": [
+          "bethuel"
+        ],
+        "chronology": null,
+        "ref": "Быт 11:26–29; 22:20–23; 24:15, 67",
+        "lineage": "neutral",
+        "significance": "Сын Фарры и брат Авраама. У Нахора и Милки родился Вафуил. Его дочь Ревекка стала женой Исаака, сына Авраама.",
+        "era": "patriarchs",
+        "gender": "m",
+        "role": "patriarch"
+      },
+      "bethuelFatherV1": "nahor_haran",
+      "milcahInV2Persons": true,
+      "milcahInV1": false,
+      "milcahInPublishable": false,
+      "haranChildrenV1": null,
+      "nahorHaranSpouseV1": [],
+      "nahorHaranParentEdgeRefs": [
+        {
+          "kind": "parent",
+          "from": "nahor_haran",
+          "to": "bethuel",
+          "refs": [
+            "Быт 22:20–23"
+          ]
+        },
+        {
+          "kind": "parent",
+          "from": "terah",
+          "to": "nahor_haran",
+          "refs": [
+            "Быт 11:26–27"
+          ]
+        }
+      ]
+    },
+    "l0RelativeStopCoverage": {
+      "totalStops": 10,
+      "stopsWithZeroArrowHits": [
+        "adam",
+        "jesus"
+      ],
+      "brokenCount": 2
+    },
+    "l1ClustersSummary": {
+      "antediluvian-patriarchs": {
+        "memberCount": 14,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": []
+      },
+      "nations-of-noah": {
+        "memberCount": 26,
+        "hasNahorHaran": true,
+        "hasNahorSerug": true,
+        "zeroHitMembers": []
+      },
+      "abraham-descendants": {
+        "memberCount": 102,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": []
+      },
+      "esau-edom": {
+        "memberCount": 1,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": [
+          "esau"
+        ]
+      },
+      "tribes-12": {
+        "memberCount": 12,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": []
+      },
+      "levites": {
+        "memberCount": 10,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": [
+          "mary"
+        ]
+      },
+      "priests": {
+        "memberCount": 3,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": []
+      },
+      "house-of-david": {
+        "memberCount": 70,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": []
+      },
+      "matthew-1": {
+        "memberCount": 42,
+        "hasNahorHaran": false,
+        "hasNahorSerug": false,
+        "zeroHitMembers": [
+          "jesus"
+        ]
+      },
+      "luke-3": {
+        "memberCount": 76,
+        "hasNahorHaran": false,
+        "hasNahorSerug": true,
+        "zeroHitMembers": [
+          "jesus",
+          "joseph_nt"
+        ]
+      }
+    },
+    "kinshipPaths": [
+      {
+        "from": "rebekah",
+        "to": "isaac",
+        "length": 1,
+        "steps": [
+          {
+            "kind": "spouse",
+            "from": "isaac",
+            "to": "rebekah",
+            "refsCount": 1
+          }
+        ]
+      },
+      {
+        "from": "nahor_haran",
+        "to": "abram",
+        "length": 2,
+        "steps": [
+          {
+            "kind": "parent",
+            "from": "terah",
+            "to": "nahor_haran",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "terah",
+            "to": "abram",
+            "refsCount": 0
+          }
+        ]
+      },
+      {
+        "from": "nahor_haran",
+        "to": "lot",
+        "length": 0,
+        "steps": []
+      },
+      {
+        "from": "nahor_haran",
+        "to": "nahor_serug",
+        "length": 2,
+        "steps": [
+          {
+            "kind": "parent",
+            "from": "terah",
+            "to": "nahor_haran",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "nahor_serug",
+            "to": "terah",
+            "refsCount": 1
+          }
+        ]
+      },
+      {
+        "from": "abram",
+        "to": "jesus",
+        "length": 41,
+        "steps": [
+          {
+            "kind": "parent",
+            "from": "abram",
+            "to": "isaac",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "isaac",
+            "to": "jacob",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "jacob",
+            "to": "judah",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "judah",
+            "to": "perez",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "perez",
+            "to": "hezron",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "hezron",
+            "to": "ram",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "ram",
+            "to": "amminadab",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "amminadab",
+            "to": "nahshon",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "nahshon",
+            "to": "salmon",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "salmon",
+            "to": "boaz",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "boaz",
+            "to": "obed",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "obed",
+            "to": "jesse",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "jesse",
+            "to": "david",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "david",
+            "to": "solomon",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "solomon",
+            "to": "rehoboam",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "rehoboam",
+            "to": "abijah",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "abijah",
+            "to": "asa",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "asa",
+            "to": "jehoshaphat",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "jehoshaphat",
+            "to": "joram",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "joram",
+            "to": "uzziah",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "uzziah",
+            "to": "jotham",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "jotham",
+            "to": "ahaz",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "ahaz",
+            "to": "hezekiah",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "hezekiah",
+            "to": "manasseh",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "manasseh",
+            "to": "amon",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "amon",
+            "to": "josiah",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "josiah",
+            "to": "jehoiakim",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "jehoiakim",
+            "to": "jeconiah",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "jeconiah",
+            "to": "shealtiel",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "shealtiel",
+            "to": "zerubbabel",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "zerubbabel",
+            "to": "abihud_mt",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "abihud_mt",
+            "to": "eliakim_mt",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "eliakim_mt",
+            "to": "azor_mt",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "azor_mt",
+            "to": "zadok_mt",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "zadok_mt",
+            "to": "achim_mt",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "achim_mt",
+            "to": "eliud_mt",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "eliud_mt",
+            "to": "eleazar_mt",
+            "refsCount": 2
+          },
+          {
+            "kind": "parent",
+            "from": "eleazar_mt",
+            "to": "matthan_mt",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "matthan_mt",
+            "to": "jacob_mt",
+            "refsCount": 1
+          },
+          {
+            "kind": "parent",
+            "from": "jacob_mt",
+            "to": "joseph_nt",
+            "refsCount": 2
+          },
+          {
+            "kind": "legal-parent",
+            "from": "joseph_nt",
+            "to": "jesus",
+            "refsCount": 4
+          }
+        ]
+      },
+      {
+        "from": "terah",
+        "to": "sarah",
+        "length": 1,
+        "steps": [
+          {
+            "kind": "parent",
+            "from": "terah",
+            "to": "sarah",
+            "refsCount": 0
+          }
+        ]
+      },
+      {
+        "from": "laban",
+        "to": "jacob",
+        "length": 2,
+        "steps": [
+          {
+            "kind": "parent",
+            "from": "laban",
+            "to": "leah",
+            "refsCount": 0
+          },
+          {
+            "kind": "spouse",
+            "from": "jacob",
+            "to": "leah",
+            "refsCount": 2
+          }
+        ]
+      }
+    ],
+    "w13Check": {
+      "line4240HasUncalibrated": true,
+      "line5603HasUnboundMapRefresh": true,
+      "hasMapVarDeclarationInScope": false
+    }
+  },
+  "pr2622": {
+    "headSha": "f8daa4e08bc3558ec3a19b828666c795e41150b1",
+    "noteRegistryAudit": {
+      "totalNotes": 116,
+      "numberedNotes": 114,
+      "doveExplanations": 2,
+      "uniqueMarkerAccessibleNames": 115,
+      "duplicateMarkerLabels": [
+        "Пояснение переводчика"
+      ],
+      "uniqueBackLinkAccessibleNames": 115,
+      "duplicateBackLabels": [
+        "Вернуться к пояснению"
+      ],
+      "errorsFromNoteRegistry": []
+    },
+    "sharedFrameAudit": {
+      "hrailHomeHiddenGlobally": true,
+      "argonOverridesHrailHomeDisplay": false,
+      "argonPaperBgHexForPaperPalette": "#fff",
+      "sharedFrameExpectsHermBg": null,
+      "sharedFrameExpectsControlCount": 7,
+      "auditEditorNotesHardcodesDupes": true,
+      "readerRailFrameSetsHmSettingsAriaControls": true
+    }
+  }
+}

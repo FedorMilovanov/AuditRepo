@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-13T20:03:40.924Z",
+  "parts": [
+    {
+      "part": 1,
+      "name": "Official archive provenance and byte-identical original binaries",
+      "status": "PASS",
+      "detail": {
+        "zipSha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+        "zipEntries": 60,
+        "originalFileSha256": {
+          "pw_run.sh": "a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b",
+          "minibrowser-wpe/MiniBrowser": "990aafd77eb05fb166c0ab5ae9765d1e6ea728e1643f3d61773cb19be869e277",
+          "minibrowser-wpe/bin/MiniBrowser": "9dee6b7db29c45211044a850de213cb27fa4e7ba8b0f5ce7192d05a9135c3fbd"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "name": "Pinned Playwright / WebKit revision and version",
+      "status": "PASS",
+      "detail": {
+        "playwright": "1.65.2",
+        "playwrightCore": "1.65.2",
+        "revision": 2388,
+        "browserVersion": "27.2"
+      }
+    },
+    {
+      "part": 3,
+      "name": "Non-root portable install confined to one directory",
+      "status": "PASS",
+      "detail": {
+        "uid": 1001,
+        "installRoot": "/home/user/arena-webkit-clean3",
+        "confined": true
+      }
+    },
+    {
+      "part": 4,
+      "name": "All declared libraries, ELF closure, ABI and prepared configs",
+      "status": "PASS",
+      "detail": {
+        "declaredSonames": 574,
+        "bundleElfFiles": 875,
+        "browserElfFiles": 25,
+        "missingLddLibraries": 0,
+        "elfsRequiringNewerGlibc": 0,
+        "absoluteHostPathsInConfigs": {
+          "etc/fonts/fonts.conf": [],
+          "usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache": []
+        }
+      }
+    },
+    {
+      "part": 5,
+      "name": "Launch, clean close, relaunch, no dangerous sandbox flag",
+      "status": "PASS",
+      "detail": {
+        "version": "27.2",
+        "relaunchVersion": "27.2",
+        "orphanProcesses": 0,
+        "sandboxFlagAbsent": true
+      }
+    },
+    {
+      "part": 6,
+      "name": "WebKit/Safari user agent, not Chromium",
+      "status": "PASS",
+      "detail": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+      }
+    },
+    {
+      "part": 7,
+      "name": "JavaScript execution and DOM mutation",
+      "status": "PASS",
+      "detail": {
+        "evaluated": 5,
+        "domText": "JS executed 5"
+      }
+    },
+    {
+      "part": 8,
+      "name": "Page title and viewport",
+      "status": "PASS",
+      "detail": {
+        "title": "Original WebKit acceptance",
+        "viewport": {
+          "width": 800,
+          "height": 600
+        }
+      }
+    },
+    {
+      "part": 9,
+      "name": "Screenshot is a valid 800x600 PNG",
+      "status": "PASS",
+      "detail": {
+        "path": "/home/user/arena-webkit-clean3/results/webkit-acceptance.png",
+        "bytes": 8501,
+        "width": 800,
+        "height": 600
+      }
+    },
+    {
+      "part": 10,
+      "name": "No hidden dependency on original-session files",
+      "status": "PASS",
+      "detail": {
+        "forbiddenPatterns": [
+          "/tmp/arena-webkit-audit",
+          "/home/user/arena-webkit-proof",
+          "/home/user/.arena-webkit-proof.hidden",
+          "/tmp/.arena-webkit-audit.hidden",
+          "/home/user/arena-webkit-clean2"
+        ],
+        "hits": 0,
+        "sessionDirsPresent": [
+          "/home/user/.arena-webkit-proof.hidden",
+          "/tmp/.arena-webkit-audit.hidden",
+          "/home/user/arena-webkit-clean2"
+        ]
+      }
+    }
+  ],
+  "ok": true
+}

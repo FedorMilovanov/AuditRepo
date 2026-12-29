@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "2026-12-14-w15-clean-rebuild-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "work": "/tmp/arena-w15-replay",
+  "createdAt": "2026-12-14T20:13:04Z",
+  "python": "3.11.2",
+  "node": "v22.22.3",
+  "npm": "10.9.8",
+  "wheelCount": 6,
+  "tarballCount": 14,
+  "wheelBytes": 126046898,
+  "tarballBytes": 149207802,
+  "wheelNames": [
+    "brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "pypdf-7.4.0-py3-none-any.whl",
+    "tesseract_bin-1.1.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl",
+    "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl"
+  ],
+  "tarballNames": [
+    "geckodriver-8.0.0.tgz",
+    "playwright-browser-firefox-1.66.0.tgz",
+    "playwright-core-1.66.0.tgz",
+    "playwright-firefox-1.66.0.tgz",
+    "sparticuz-chromium-158.0.1.tgz",
+    "sparticuz-chromium-min-158.0.1.tgz",
+    "tesseract.js-5.1.1.tgz",
+    "tesseract.js-core-5.1.1.tgz",
+    "tesseract.js-data-dan-1.0.0.tgz",
+    "tesseract.js-data-deu-1.0.0.tgz",
+    "tesseract.js-data-eng-1.0.0.tgz",
+    "tesseract.js-data-fra-1.0.0.tgz",
+    "tesseract.js-data-rus-1.0.0.tgz",
+    "tesseract.js-data-spa-1.0.0.tgz"
+  ],
+  "wheelSha256": {
+    "brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "6b3c3d5794212a54434b4856f808f7bdf7ad48eacadaadb5b2346fc9a639365a",
+    "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c",
+    "pypdf-7.4.0-py3-none-any.whl": "3a424a03c8eb7fee05a7224b74db97f117b2fadb1627bfdee0cf5b27561492e9",
+    "tesseract_bin-1.1.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "20c88119f0ff827a25c3b71548d02bc4790a5a265db951c59c9c20036e8af1ef",
+    "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl": "cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c",
+    "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl": "ea6cc5d87b033cf0aedfbc8f9549a908cae6c50ac31f1698188fa48a74524b54"
+  },
+  "tarballSha256": {
+    "geckodriver-8.0.0.tgz": "799b0dda2362f5f84d5bdb8f62cc736300ccb0a86efd6dfc78363faab4c2a60b",
+    "playwright-browser-firefox-1.66.0.tgz": "354ab6c028c1f122c243805fb411e2d931bc9e9c12aff34ec1e45d84395e2d1b",
+    "playwright-core-1.66.0.tgz": "48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890",
+    "playwright-firefox-1.66.0.tgz": "6be7efd45e249544ef6ad41a7871858d0fa7f46df179a8f50053557ee83dc140",
+    "sparticuz-chromium-158.0.1.tgz": "7501f4d7659320a25c86568246c2ca87f5517860fb4af0e165d67c2e940fb84e",
+    "sparticuz-chromium-min-158.0.1.tgz": "4b1d251dce5d8800d28277a45160971fed7a465af8f010607a92b27027277c86",
+    "tesseract.js-5.1.1.tgz": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+    "tesseract.js-core-5.1.1.tgz": "8c1c83c01ecbfcaeb62a5a2d1023ea98162cad082aa47b9c2c39c129847dba8a",
+    "tesseract.js-data-dan-1.0.0.tgz": "2b29e1c31afa7607940ea7cc933092fe6299ae4697d05b9446b95507c6bee4c5",
+    "tesseract.js-data-deu-1.0.0.tgz": "929782d1d505ae09a568c41f2ea73182e84bb323205340abd72654584cd27b2c",
+    "tesseract.js-data-eng-1.0.0.tgz": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+    "tesseract.js-data-fra-1.0.0.tgz": "ffcef66c64e763499d56ea3f8d7470215390b7c3ab8f33df19a2ab0f2d88c0e5",
+    "tesseract.js-data-rus-1.0.0.tgz": "57b66bc5becf6ecfeb337c4eecf3d9770e17e3ea9f2c9c28e308c5cd04ce1be2",
+    "tesseract.js-data-spa-1.0.0.tgz": "b6814aa0f4f672c6772b9a5323b85c19887d030ffcf571e5c41a8b066fbb9d16"
+  },
+  "sources": [
+    "pypi.org",
+    "files.pythonhosted.org",
+    "registry.npmjs.org"
+  ],
+  "noOldTempPrefix": true,
+  "note": "Fresh work directory; no earlier W13/W14/W15 session runtime prefix was read."
+}

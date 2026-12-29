@@ -1,0 +1,267 @@
+[
+  {
+    "name": "nag",
+    "info": {
+      "links": [
+        {
+          "href": "/nagornaya/chast-1/",
+          "text": "Часть IСодержание",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/nagornaya/chast-3/",
+          "text": "Часть IIIАдресат",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/nagornaya/chast-5/",
+          "text": "Часть VЗакон и Евангелие",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/nagornaya/chast-1/",
+          "text": "Часть IСодержание",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/nagornaya/chast-3/",
+          "text": "Часть IIIАдресат",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/nagornaya/chast-5/",
+          "text": "Часть VЗакон и Евангелие",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/nagornaya/chast-1/",
+          "text": "← Часть I: Два текста, один Иисус",
+          "rel": null,
+          "visible": true
+        },
+        {
+          "href": "/nagornaya/chast-3/",
+          "text": "Часть III: Кому это сказано? →",
+          "rel": null,
+          "visible": true
+        }
+      ],
+      "nav": [
+        "<link rel=\"prev\" href=\"https://gospod-bog.ru/nagornaya/chast-1/\">",
+        "<link rel=\"next\" href=\"https://gospod-bog.ru/nagornaya/chast-3/\">"
+      ]
+    }
+  },
+  {
+    "name": "pastor",
+    "info": {
+      "links": [
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "I67 минЧасть I. 20 антисоветов пастору",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "III14 минЧасть III. Тексты Писания, которыми манипулируют",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "IЧасть I. 20 антисоветов пастору67 мин",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "IIIЧасть III. Тексты Писания, которыми манипулируют14 мин",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Перейти к части",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Коротко",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Двустороннее зеркало",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Откуда это берётся",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "I. Сердце и авторитет",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "II. Команда и ближайшее окружение",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "III. Инструменты контроля",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "IV. Отношения и внутренняя культура",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "V. Сокрытие, прикрытие и финал",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Итог",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Как не разрушиться: антидот",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Заключение",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Надежда",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "FAQ: как читать трезво",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/20-antisovetov-pastoru/",
+          "text": "Проверь себя",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Перейти к части",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Коротко",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Пять операций над текстом",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "«Не трогай помазанника»: тексты о неприкосновенности",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "«Не судите» и процедуры молчания",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Семья, деньги, кротость и прощение",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Жанр, устрашение и сокрытие",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Квалификации и духовная практика",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Тексты, которые прямо обличают злоупотребление",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Отдельный тест: «пастор всегда прав»",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Диагностический алгоритм",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Один текст над обеими сторонами",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Источники и сверка",
+          "rel": null,
+          "visible": false
+        },
+        {
+          "href": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+          "text": "Проверь себя",
+          "rel": null,
+          "visible": false
+        }
+      ],
+      "nav": []
+    }
+  }
+]

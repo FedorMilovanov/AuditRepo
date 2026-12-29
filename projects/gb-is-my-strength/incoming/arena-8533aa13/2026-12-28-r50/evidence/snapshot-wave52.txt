@@ -1,0 +1,22 @@
+wave52 revalidation snapshot — arena-8533aa13 recount 2026-12-28 (API + live fetch x2)
+
+AuditRepo: origin/main=30478b3 (Merge PR #863); remote branch arena/8533aa13-auditrepo ABSENT (deleted after PR #861 merge);
+ worktree resynced after uniqueness check: exactly 2 tracked files differed from main (verified/CLOSURE_LEDGER.md,
+ verified/MASTER_BUG_MATRIX.md) — both BEHIND main (main PR #863 added Home-brand closure section for Product #2611);
+ no unique local content lost. 1674 untracked files (other sessions, e.g. GOOGLE_YANDEX_API_MAX) left untouched.
+ AGENTS.md: absent anywhere in AuditRepo @main (git ls-tree grep = 0).
+ Canonical docs read @origin/main: ARENA_CORE_PROMPT 115 lines, AUDITREPO_OPERATING_MODEL 346, LOCAL_EXECUTION 90,
+ MULTI_WITNESS 129, PROTOTYPE_LOOP 78, CONCURRENT_EDIT 148.
+
+Product: main=2c0a9bb7c91ed7cb1173c8488177877aeb79373b (2026-12-28T11:40:38Z, merge #2611)
+ PR2525 comments=223 updated=2026-12-27T00:04:04Z (no new since wave51)
+ #2604 closed not_planned; #2605 OPEN comments=1 updated=2026-12-25T22:47:09Z (unchanged)
+ PR2575 open draft=true head=f96a12d73 base=67426ef82 updated=2026-12-28T16:12:45Z merged=false
+ live current.json (fetched twice in wave52): releaseSha=67426ef82a6058baed056f3bee00da08af93f7d5 runId=51993192221-1 digest=sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599
+
+Deploy failure classification (logs inaccessible: egress EOF; check outputs empty):
+ @fcf0510df: Deploy run 52272290174 attempt1 FAILURE; Source Link Audit 52280591999 FAILURE;
+   failing checks: source-links, Promote exact readiness candidate (title/summary empty); tally 62 runs = 9S/51skipped/2F
+ @2c0a9bb7: Deploy run 52287415286 attempt1 FAILURE; Secret scanning 52297692706 FAILURE; Dependency Security 52306975619 FAILURE;
+   tally 99 runs = 29S/65skipped/3F/1cancelled (+1 queued at snapshot)
+Root cause: NOT ESTABLISHED by auditor. Live production unaffected (still 67426ef82).

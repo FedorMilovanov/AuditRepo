@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "2026-12-13-w13-cont-provenance-1",
+  "generatedAt": "2026-12-14T12:27:26Z",
+  "method": "read-only approved-host metadata plus locally computed SHA-256; no binary artifacts committed",
+  "allowedHosts": [
+    "github.com",
+    "codeload.github.com",
+    "api.github.com",
+    "registry.npmjs.org",
+    "pypi.org",
+    "files.pythonhosted.org"
+  ],
+  "sessionArtifactsNotDurable": true,
+  "cpythonSource": {
+    "tag": "v3.11.2",
+    "tagObjectSha": "814da78353ba31d18a450d1a1aa4321cc17b985c",
+    "bytes": 26682459,
+    "sha256": "5ce2b6e8363d3a170e6fc2c5b7ef26f2c2565d4c4183ff092d3d36b7727499e8",
+    "url": "https://codeload.github.com/python/cpython/tar.gz/refs/tags/v3.11.2"
+  },
+  "npmTarballs": [
+    {
+      "name": "djvu-rs",
+      "version": "0.46.0",
+      "bytes": 491186,
+      "sha256": "faf96ec6749760912a09e6b05a106d5e5ab8c71203b229189eb783c5412b5a66",
+      "integrity": "sha512-ngVO2NXNx3h0CDMbC44qW+gDzFMAwRrku9+zmAwObeJmIQUAAkhmpUF6rQwRCdnho4uGr6HHjFmOGGB9EuUrqw==",
+      "unpackedSize": 1400000
+    },
+    {
+      "name": "webgpu",
+      "version": "0.6.2",
+      "bytes": 51264151,
+      "sha256": "77a6be6513b9f7c2e94425620ce603efb38cdc5d0393e1b31a1b0c8479330ffd",
+      "integrity": "sha512-3L4GfmqJLvYUIEWJngEQY+2HQiUlAFkg8+P8NDDj3Xx5hHHIFO/r8JW+ynfqBj7kHN4mbnwO74uB+lrRtLhp4Q==",
+      "unpackedSize": 137500000
+    }
+  ],
+  "npmLockSha256": "8c04b07cf8ed51b0b647b51f73b0de9f0bc444a89381452c0c3316b54c7d9ac7",
+  "installedNativeFiles": {
+    "dawn.node": {
+      "bytes": 21526416,
+      "sha256": "ab18a659f8325e874ea45c80347b64336d7f748601102753d2bc669fdecfd710"
+    },
+    "djvu_simd128_wasm": {
+      "bytes": 582848,
+      "sha256": "ae8a5cfda1a8a79a119bb1993424a3c691254ce57a83b33dff291608cd801cea"
+    },
+    "djvu_scalar_wasm": {
+      "bytes": 573538,
+      "sha256": "9a0b16e66316e36814f1af855c868087f8f66acf0a2d9f664f7d3462eeb00aaf"
+    }
+  },
+  "pypiWheels": [
+    {
+      "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 217807,
+      "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "bytes": 263382,
+      "sha256": "2a6f937e0b70133d1f826d0a253331b6fe1a4c874808cc12e16f2fb8177042f4",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "clr_loader-0.3.1-py3-none-any.whl",
+      "bytes": 55730,
+      "sha256": "cbad189de20d202a7d621956b0fc38049e13c9bf7ca2923441eff725cd121aa1",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 4922676,
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "go_bin-1.27.5-py3-none-manylinux_2_17_x86_64.whl",
+      "bytes": 74750185,
+      "sha256": "b721b669d9119916f5fb2700c7c858cbc80b158d241978b6915f59a967f17b44",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "jdk4py-25.0.5.1-py3-none-manylinux_2_17_x86_64.whl",
+      "bytes": 35695265,
+      "sha256": "b989b35d24f704cb40b402a82003d131056bf2b9794c33acb84bf42b5ebffd34",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "pdfminer_six-20260107-py3-none-any.whl",
+      "bytes": 6592252,
+      "sha256": "366585ba97e80dffa8f00cebe303d2f381884d8637af4ce422f1df3ef38111a9",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "pdfplumber-0.11.11-py3-none-any.whl",
+      "bytes": 60456,
+      "sha256": "81fd7c493ac69a0645a68da49320e4e2cace05d99824439accc7b5b3d955f3bc",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 7140667,
+      "sha256": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "bytes": 62600,
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "pypandoc_binary-1.17-py3-none-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "bytes": 34460960,
+      "sha256": "d6b620b21c9374e3e48aabd518492bf0776b148442ee28816f6aaf52da3d4387",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 4020833,
+      "sha256": "dc31aea5b0fb9fefc9b537a65f4113980b2c40798445736a7e6565bc85161e37",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "pythonnet-3.2.1-cp311.cp312.cp313.cp314.cp315-none-any.whl",
+      "bytes": 222572,
+      "sha256": "dd5668b74b0c903d9a24e1ba86f728fc490f8e919d56b3c24bf06739b9ee2b7f",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "rustc_bin-1.100.1-py3-none-manylinux_2_17_x86_64.whl",
+      "bytes": 67556249,
+      "sha256": "02d133713e0e0c82f5c4bf1fc231a61eb3d61d2dfa8f484d94a5c4ef5fd087d8",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "rustc_bin_driver-1.100.1-py3-none-manylinux_2_17_x86_64.whl",
+      "bytes": 60863734,
+      "sha256": "c9d4583739a4b619bd43d829c99652ce19e705116a161375b4961732befbbfd8",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "rustc_bin_llvm-1.100.1-py3-none-manylinux_2_17_x86_64.whl",
+      "bytes": 63277553,
+      "sha256": "31a2a9adef66a5a2db13923f5555a87d33c2aae4753266a3e2365f6c29a3e8ce",
+      "pypiDigestMatchesLocal": true
+    },
+    {
+      "filename": "rustup-1.29.3-py3-none-manylinux_2_17_x86_64.whl",
+      "bytes": 8029137,
+      "sha256": "6bba274b329287ddb4e8e7c6f7ef59a09666815af8563cb2b439f6a6b148002f",
+      "pypiDigestMatchesLocal": true
+    }
+  ],
+  "fixtures": [
+    {
+      "filename": "DjVu3Spec_bundled.djvu",
+      "bytes": 489402,
+      "sha256": "2f5e8995c86902daf2038fa8833b6e0dec63cf5aac69202f6b5cd349f1bc6bbc",
+      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
+    },
+    {
+      "filename": "boy.djvu",
+      "bytes": 4803,
+      "sha256": "8cde44879f3b961d0f3f317500fbfbf8a8f4fd07e030f39b04a0a472e5c17982",
+      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
+    },
+    {
+      "filename": "czech.djvu",
+      "bytes": 1979263,
+      "sha256": "0fa73335ef3651ae3bed23cdebdba766c0716ffc09db23f38fe2a0757c813f00",
+      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
+    },
+    {
+      "filename": "history.djvu",
+      "bytes": 330896,
+      "sha256": "26fd94cd8849636708ed842abf003ec3f7140b2a6faab135a0b131fc9ff2581e",
+      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
+    }
+  ],
+  "outputs": {
+    "djvu_boy_png": {
+      "bytes": 27008,
+      "sha256": "a568b0e71c0e109fc8b64726fe00474ececc80c979e43e542d605a5014d333f7"
+    },
+    "java_W13_class": {
+      "bytes": 402,
+      "sha256": "2d7f2302f0b1137418e4015e15d0cd4c5a517a846799c99885d3373893f6f4fc"
+    },
+    "go_hello": {
+      "bytes": 2346236,
+      "sha256": "f9fe84be31b0ac80f9e66b309f2af4aa3fe3590a351e2f4efdd421fcd6347457"
+    },
+    "go_hello_wasm": {
+      "bytes": 2505841,
+      "sha256": "71b182de2d71351c9c428ab89624ba1abd1ceebb940b2a0bd9bc33ec3c70be9a"
+    },
+    "rust_hello": {
+      "bytes": 4450896,
+      "sha256": "d9688cff87caeb0f301de23e1419879607e4f94d393ca05932d8c81fa0444212"
+    },
+    "zig_c_smoke": {
+      "bytes": 6584,
+      "sha256": "0b43f7177446243224e3cf650469041d8b4998603a971ae08942ebf8591ed2e8"
+    },
+    "pdf_table_latest": {
+      "bytes": 1812,
+      "sha256": "561f9f09debb0e36d2729168f1a4c2aad97715ac8f72b2579ed827a1e9c67528"
+    },
+    "pdf_table_png": {
+      "bytes": 12379,
+      "sha256": "59bbc3171c7587bea372d8349b932e729f0f86fe398cf325f87194d49154f61b"
+    },
+    "pandoc_docx": {
+      "bytes": 10463,
+      "sha256": "5b79b7f35980fe452bba6bf9a7b50404966f6ffb0064d4586247417e1440d33f"
+    },
+    "pandoc_binary": {
+      "bytes": 162198888,
+      "sha256": "decd3dd11a3fe0c16ce56443343ec53adde6fbed6f97d7f56f06b1c424248e7b"
+    },
+    "jdk_java": {
+      "bytes": 16264,
+      "sha256": "119be7dc09c11c805f4face21d268d4b05f807a56d5c6fca1956fc35f6d2c35b"
+    },
+    "go_binary": {
+      "bytes": 17304290,
+      "sha256": "309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9"
+    },
+    "rustc_binary": {
+      "bytes": 592024,
+      "sha256": "1789870ff56f917e87c331d305d51231f0e10fc75c64d42e2f7a325d01bc448c"
+    },
+    "rustup_binary": {
+      "bytes": 21347088,
+      "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
+    },
+    "pdf_table_earlier_sha256": "b6182b32b9d50dbedfcc638e76ba2f995b7272489472fad71061c8bb476db36f"
+  },
+  "notes": [
+    "Wheel SHA-256 values are locally computed and match PyPI JSON digests for pinned releases.",
+    "Generated reportlab PDF embeds a creation timestamp; two observed SHA-256 values are recorded and structural table result is the invariant.",
+    "Tarballs, wheels, fixtures, installed prefixes and generated binaries live only in /tmp and are not Git-tracked."
+  ]
+}

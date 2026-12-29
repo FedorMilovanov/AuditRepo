@@ -1,0 +1,24 @@
+check                                           got   want  verdict
+C1 admitted memberships                         355    355  MATCH
+C2 distinct admitted in clusters                143    143  MATCH
+C2 persons outside all clusters                  11     11  MATCH
+C3 clusters with admitted member                 10     10  MATCH
+C3 total clusters                                14     14  MATCH
+C4 nations admitted                               0      0  MATCH
+C5 spine direct                                   5      5  MATCH
+C5 spine folded                                   4      4  MATCH
+C5 folded containing legal-parent                 1      1  MATCH
+C6 spine nodes                                   10     10  MATCH
+C6 mega nodes                                    14     14  MATCH
+C6 golden edges                                   9      9  MATCH
+C6 cluster-link edges                            14     14  MATCH
+C7 children of Jacob                             12     12  MATCH
+C7 children with recorded mother                  8      8  MATCH
+
+extra (context, no fixed want):
+  children with exactly 2 recorded parents (whole corpus): 23
+  Jacob mothers: {"Асир": [], "Вениамин": ["Рахиль"], "Дан": [], "Гад": [], "Иссахар": ["Лия"], "Иосиф": ["Рахиль"], "Иуда": ["Лия"], "Левий": ["Лия"], "Неффалим": [], "Рувим": ["Лия"], "Симеон": ["Лия"], "Завулон": ["Лия"]}
+  legal-parent edges: [('Иосиф (Обручник)', 'Иисус Христос')]
+  folded Solomon->Jesus path (28 nodes): Соломон -> Ровоам -> Авия -> Аса -> Иосафат -> Иорам -> Озия (Азария) -> Иоафам -> Ахаз -> Езекия -> Манассия -> Амон -> Иосия -> Иоаким (Елиаким) -> Иехония -> Салафиил -> Зоровавель -> Авиуд (Мф) -> Елиаким (Мф) -> Азор (Мф) -> Садок (Мф) -> Ахим (Мф) -> Елиуд (Мф) -> Елеазар (Мф) -> Матфан (Мф) -> Иаков (Мф) -> Иосиф (Обручник) -> Иисус Христос
+
+RESULT: ALL CLAIMS MATCH

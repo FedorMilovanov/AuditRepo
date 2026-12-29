@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2026-12-15-w18-capability-map-1",
+  "statusVocabulary": ["VERIFIED", "VERIFIED_SESSION_SPECIFIC", "PARTIAL", "BLOCKED", "NOT_TESTED", "UNSAFE"],
+  "markers": {"applicability": "NOT_REQUIRED", "externalGate": "PENDING", "failedAttempt": "NOT_REPRODUCIBLE"},
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING for independent WebKit point 08 and integrator review",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityCount": 6,
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 3,
+    "PARTIAL": 3,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "UNSAFE": 0
+  },
+  "capabilities": [
+    {"id": "audit-comment-ingest", "capability": "All PR #762 agent comments, review comments and formal reviews read and mapped", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/findings-map.json", "limits": "36 issue comments, 9 review comments, 9 formal reviews; Google Drive off and not used"},
+    {"id": "runtime-manager-hardening", "capability": "Runtime Manager fail-closed integrity, private prefix, honest statuses and safe defaults", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/audit-response.json", "limits": "Full transitive dependency lock remains NOT_TESTED"},
+    {"id": "published-commit-replay", "capability": "Cold start and navigation replay from a published immutable commit", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/cold-start-from-commit.json, results/navigation.json", "limits": "One ocr profile and one module load; not full W11+ matrix"},
+    {"id": "webkit-script-safety", "capability": "Destructive evidence checkout, unsafe reinstall targets and adapter injection removed", "status": "PARTIAL", "evidence": "results/audit-response.json", "limits": "Full independent WebKit point 08 sandbox certification remains PENDING"},
+    {"id": "historical-receipt-integrity", "capability": "Historical W11+–W17 receipts, manifests and patches preserved with dated corrections", "status": "PARTIAL", "evidence": "results/findings-map.json", "limits": "W14 patch-verify receipt mismatch remains a documented historical boundary"},
+    {"id": "main-integration-readiness", "capability": "Full MAIN→PR delta structurally checked against external open PRs", "status": "PARTIAL", "evidence": "results/full-main-integration.json", "limits": "Semantic #544 README conflict and #608 older-base conflicts require integrator decision; no merge"}
+  ]
+}

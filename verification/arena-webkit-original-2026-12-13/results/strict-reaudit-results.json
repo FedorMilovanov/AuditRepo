@@ -1,0 +1,150 @@
+{
+  "generatedAt": "2026-12-13T20:37:44.801808Z",
+  "install": "/home/user/arena-webkit-clean3",
+  "overall": "PARTIAL \u2014 8 PASS, 1 PARTIAL, 1 PENDING",
+  "verdicts": {
+    "01": {
+      "status": "PASS",
+      "title": "Official source, version, revision, SHA-256, no WebKitGTK/WPE substitution",
+      "detail": {
+        "revision": 2388,
+        "browserVersion": "27.2",
+        "zipSha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+        "acceptancePart1": "PASS"
+      }
+    },
+    "02": {
+      "status": "PASS",
+      "title": "Permitted network policy; old GitHub Actions bridge analyzed and not repeated",
+      "detail": {
+        "source": "api.github.com raw Contents API, immutable blobs in branch history",
+        "noNewActionsRun": true,
+        "noRetainedLocalArchivesForFinalInstall": true,
+        "material": "/home/user/arena-webkit-material-github"
+      }
+    },
+    "03": {
+      "status": "PASS",
+      "title": "Clean reinstall from documentation into a fresh separate directory",
+      "detail": {
+        "durationSeconds": 31.803,
+        "installMiB": 747.0,
+        "target": "/home/user/arena-webkit-clean3",
+        "acceptanceOk": true
+      }
+    },
+    "04": {
+      "status": "PASS",
+      "title": "All 582 declared libraries, ELF closure, ABI, hidden-session dependencies",
+      "detail": {
+        "declaredSonamesBeforePrune": 582,
+        "declaredSonamesAfterPrune": 574,
+        "bundleElfFiles": 875,
+        "browserElfFiles": 25,
+        "missingLddLibraries": [],
+        "elfsRequiringNewerGlibc": [],
+        "absoluteHostPathsInConfigs": {
+          "etc/fonts/fonts.conf": [],
+          "usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache": []
+        },
+        "note": "8 optional pulseaudio/SDL/fluidsynth sonames pruned because the bundle omitted libpulsecommon-16.1.so; all original 582 were audited."
+      }
+    },
+    "05": {
+      "status": "PARTIAL",
+      "title": "Browser sandbox enabled",
+      "detail": {
+        "externalBwrap": "PASS",
+        "internalWebKitProcessSandbox": "NOT ESTABLISHED",
+        "negativeControlsOk": true,
+        "negativeControlChecks": 9,
+        "sandboxedInteractionOk": true,
+        "baselinePortalProbe": "NOT ESTABLISHED: WPE build has no bubblewrap sandbox; Flatpak portal is unavailable; WEBKIT_USE_PORTAL=1 does not create an OS-level sandbox. External bwrap wrapper is separate.",
+        "forcedFlatpakPortalProbe": "NOT ESTABLISHED: WPE build has no bubblewrap sandbox; Flatpak portal is unavailable; WEBKIT_USE_PORTAL=1 does not create an OS-level sandbox. External bwrap wrapper is separate.",
+        "flatpakSpawnShimInvoked": true,
+        "limitation": "Network namespace intentionally shared; Seccomp mode 0; external OS containment is not WebKit's own sandbox."
+      }
+    },
+    "06": {
+      "status": "PASS",
+      "title": "Real interactions: mouse/pointer/touch/keyboard/navigation/DOM/CSS/SVG/screenshot/trace",
+      "detail": {
+        "checks": 13,
+        "ok": true,
+        "names": [
+          "launch and browser.version",
+          "navigation: title and heading",
+          "mouse: hover, move, click, dblclick, wheel",
+          "pointer: down/move/up with pointerType",
+          "keyboard: type, Tab focus, Enter, modifier",
+          "DOM: create, mutate, remove, dataset, attributes",
+          "CSS: custom property, computed style, class toggle, media query",
+          "SVG: geometry, viewBox, click hit-testing on a shape",
+          "navigation: forward, hash, back, reload",
+          "screenshots: viewport, element, full page, clip",
+          "console/page errors: none during DOM interactions",
+          "touch: touchscreen.tap produces touchstart/touchend and responsive layout",
+          "trace: Playwright trace zip written with trace entries"
+        ]
+      }
+    },
+    "07": {
+      "status": "PASS",
+      "title": "Existing full project browser contract on WebKit at exact HEAD",
+      "detail": {
+        "ok": true,
+        "browserVersion": "27.2",
+        "projectHead": "c2aee70995ffd48c8fa1a5a9f088a990810156f5",
+        "projectVerifierSha256": "38f6744b069fd12122a59df6d491ee84f88fa51eec15c95c0c36d4c5bc082bce",
+        "checkGroups": 3,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "sourceUnchanged": true
+      }
+    },
+    "08": {
+      "status": "PENDING",
+      "title": "Independent second-agent clean-session reproduction",
+      "detail": {
+        "reason": "No delegation tool exposed; owner will provide a second-agent result.",
+        "instruction": "../SECOND_AGENT_INSTRUCTION.md",
+        "manifest": "../second-agent-manifest.json"
+      }
+    },
+    "09": {
+      "status": "PASS",
+      "title": "Chromium runtime, libraries and browser contracts remain unbroken",
+      "detail": {
+        "projectHead": "c2aee70995ffd48c8fa1a5a9f088a990810156f5",
+        "smoke": {
+          "ok": true,
+          "browserVersion": "153.0.8010.0",
+          "expectedVersion": "153.0.8010.0",
+          "title": "Arena smoke",
+          "text": "Arena browser ready"
+        },
+        "contract": {
+          "ok": true,
+          "browserVersion": "153.0.8010.0",
+          "checkGroups": 3,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "failedRequests": 0
+        },
+        "webkitInstallPresent": true
+      }
+    },
+    "10": {
+      "status": "PASS",
+      "title": "Integration: Browser Readiness, Capability Matrix, unified launcher/smoke/instruction",
+      "detail": {
+        "readiness": "../../../references/ARENA_BROWSER_READINESS.md",
+        "matrix": "../../../references/CAPABILITY_MATRIX.md",
+        "instruction": "../../../references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md",
+        "launcher": "../launcher.sh",
+        "smoke": "../smoke.cjs"
+      }
+    }
+  }
+}

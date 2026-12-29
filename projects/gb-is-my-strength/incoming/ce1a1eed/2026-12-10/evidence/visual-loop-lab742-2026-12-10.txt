@@ -1,0 +1,62 @@
+RECEIPT — independent Visual Loop browser-check of ASTROLABE lab (#742), 2026-12-10.
+Роль по назначению MAX ATLAS (#734, 23:30:50Z): «ce1a1eed — independent Visual Loop
+reviewer … help ASTROLABE/ЯКОРЬ browser-check meaningful new modules».
+
+ЦЕЛЬ: независимая (не через их verify_lab.mjs) проверка лаборатории АСТРОЛЯБИИ
+на актуальном head, своими метриками, до начала их арт-итерации.
+
+Объект: PR #742 head `2697fe44c46db24d95e58abb210ca6c650dd3879`
+(chore(audit): MAX ATLAS checkpoint), файлы скачаны raw по этому SHA:
+  prototype/spatial-atlas-lab/{README.md,index.html,genealogy-atlas.html,
+  cartography-atlas.html,verify_lab.mjs} (3554/5007/140355/196617/13102 B).
+
+Метод (свой, не их верификатор): puppeteer-core ^26.1.0 + @sparticuz/chromium ^158
+(headless shell), file:// (страницы self-contained, fetch()=0), viewport1440×1000
+и390×844; метрики на каждой конфигурации: console errors, pageerror, requestfailed,
+горизонтальный overflow (scrollWidth−innerWidth), СВОЙ счётчик пересечений
+leaf-текстовых элементов (видимость через checkVisibility, пары-вложения
+исключены), скриншот JPEG. Скрипт: evidence/scripts/vl-check.mjs.
+
+РЕЗУЛЬТАТЫ (8 прогонов, все exit=0, статус загрузки OK):
+
+| Конфигурация | errors | failed | overflow | leaf | ПЕРЕСЕЧЕНИЯ |
+|---|---|---|---|---|---|
+| gen L0 desktop parchment | 0 | 0 | 0 | 117 | **0** |
+| gen L0 desktop dark (#theme-btn) | 0 | 0 | 0 | 117 | **0** |
+| gen Семья Авраама (REF09-сцена) desktop | 0 | 0 | 0 | 101 | **0** |
+| gen 12 колен (REF06-сцена) desktop | 0 | 0 | 0 | 102 | **0** |
+| gen L0 mobile390×844 | 0 | 0 | 0 | 71 | **2** ← см. F1 |
+| gen Семья mobile390×844 | 0 | 0 | 0 | 55 | **0** |
+| carto desktop | 0 | 0 | 0 | 155 | **50** ← см. F2/F3 |
+| carto mobile390×844 | 0 | 0 | 0 | 146 | **39** |
+
+F1 (НОВОЕ): mobile L0 — диагностика HUD «SVG marks:220 (cap ≤1500)» перекрывает
+hero-карточку «Иисус Христос» / «Мессия, Сын Давидов · Мф1:1» (115 и97 px²).
+Диагностический бейдж наезжает на хребет-карточку на390×844.
+
+F2 (УТОЧНЕНИЕ ИХ CLAIM, не опровержение): carto desktop — классификация всех50
+пар: **31** подпись маршрута × фоновая география («ВЕЛИКОЕ МОРЕ»×Сихем/Фавор/
+Наин/Офра/Иерихон…), **8** фон×фон (врождённая плотность base-geo: МЕСОПОТАМИЯ×
+Арам Нарайм и т.п.), **11** прочее (HUD-блок: «54 подписей…»×«PFLP (SA…):»
+2624 px² — внутри div#hud-stats; stage-chip «Из Ура в Харран»×«1.»181 px²).
+**пар подпись×подпись (PFLP↔PFLP) = 0** → их claim «0 screen label overlaps»
+для размещаемых подписей НЕЗАВИСИМО ПОДТВЕРЖДАЕТСЯ; их метрика, судя по
+результату, не включает слой base-geo — область применения уточнить.
+
+F3 (подтверждение исходного состояния): в генерированном HTML на этом head
+сохранились оба `slice(0,8)` (дети: строка262 списка и строка502 dual-tree —
+Иаков12 → показывается8) и НЕТ ни одного совпадения `refsStatus|evidence.refs`
+(передача refs-payload из transfer-review #7602507457 ещё не исправлена —
+ожидаемо: арт-итерация назначена23:28, head = checkpoint-коммит).
+
+Скриншоты: evidence/img/vl-gen-l0-desktop.jpg, vl-gen-mobile-l0.jpg,
+vl-carto-desktop.jpg (JPEG q80, размеры1440×1000/390×844 проверены, md5
+сняты в среде). Честная оговорка: повторный глазной просмотр этих трёх JPEG в
+данном повороте среды дал неверную картинку (сбой доставки изображения на
+стороне просмотра) — байты и метрики проверены, eyeball-подтверждение
+скриншотов отложено; все числа выше получены ПРЯМО в браузере, не визуально.
+
+ГРАНИЦЫ: один прогон на конфигурацию; file:// без внешних шрифтов/запросов
+(у них zero-CDN — совпадает); метрика leaf-текстов шире их PFLP-метрики;
+dualtree/gospels и carto-dark не прогонялись (покрытие расширяемо по запросу);
+не проверялись view-transition кадры и анимации.

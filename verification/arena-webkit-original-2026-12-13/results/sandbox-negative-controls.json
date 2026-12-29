@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-13T20:06:09.406Z",
+  "mode": "external-bwrap",
+  "checks": [
+    {
+      "name": "parent namespace ids and host pid supplied",
+      "status": "PASS",
+      "detail": {
+        "parent": {
+          "user": "user:[4026531837]",
+          "pid": "pid:[4026531836]",
+          "mnt": "mnt:[4026531841]",
+          "net": "net:[4026531840]",
+          "ipc": "ipc:[4026531839]",
+          "uts": "uts:[4026531838]",
+          "cgroup": "cgroup:[4026531835]"
+        },
+        "hostPid": 71271
+      }
+    },
+    {
+      "name": "namespaces isolated: user/pid/mnt/ipc/uts differ from parent",
+      "status": "PASS",
+      "detail": {
+        "parent": {
+          "user": "user:[4026531837]",
+          "pid": "pid:[4026531836]",
+          "mnt": "mnt:[4026531841]",
+          "net": "net:[4026531840]",
+          "ipc": "ipc:[4026531839]",
+          "uts": "uts:[4026531838]",
+          "cgroup": "cgroup:[4026531835]"
+        },
+        "own": {
+          "user": "user:[4026532090]",
+          "pid": "pid:[4026532088]",
+          "mnt": "mnt:[4026532085]",
+          "net": "net:[4026531840]",
+          "ipc": "ipc:[4026532087]",
+          "uts": "uts:[4026532086]",
+          "cgroup": "cgroup:[4026532089]"
+        },
+        "isolated": {
+          "user": true,
+          "pid": true,
+          "mnt": true,
+          "ipc": true,
+          "uts": true
+        }
+      }
+    },
+    {
+      "name": "network namespace intentionally shared for localhost fixtures",
+      "status": "PASS",
+      "detail": {
+        "net": "net:[4026531840]",
+        "shared": true
+      }
+    },
+    {
+      "name": "original-session trees are absent from the sandbox filesystem",
+      "status": "PASS",
+      "detail": {
+        "hidden": [
+          "/home/user/.arena-webkit-proof.hidden",
+          "/tmp/.arena-webkit-audit.hidden",
+          "/home/user/arena-webkit-proof",
+          "/tmp/arena-webkit-audit",
+          "/home/user/arena-webkit-clean2",
+          "/home/user/arena-webkit-material",
+          "/home/user/arena-webkit-material-github"
+        ],
+        "visible": []
+      }
+    },
+    {
+      "name": "host /tmp marker is invisible; sandbox /tmp is private",
+      "status": "PASS",
+      "detail": {
+        "hostMarkerVisible": false,
+        "internalMarker": "/tmp/arena-sandbox-internal-marker"
+      }
+    },
+    {
+      "name": "/home/user and /run are fresh empty tmpfs mounts",
+      "status": "PASS",
+      "detail": {
+        "homeEntries": [],
+        "runEntries": []
+      }
+    },
+    {
+      "name": "base OS bind mounts are read-only",
+      "status": "PASS",
+      "detail": {
+        "/usr": {
+          "writeBlocked": true,
+          "errno": "EROFS"
+        },
+        "/usr/local": {
+          "writeBlocked": true,
+          "errno": "EROFS"
+        },
+        "/etc": {
+          "writeBlocked": true,
+          "errno": "EROFS"
+        },
+        "/sys": {
+          "writeBlocked": true,
+          "errno": "EROFS"
+        }
+      }
+    },
+    {
+      "name": "host process is neither visible nor signalable",
+      "status": "PASS",
+      "detail": {
+        "hostPid": 71271,
+        "procPathVisible": false,
+        "signalFailed": true,
+        "errno": "ESRCH",
+        "psLines": 4,
+        "sandboxPids": [
+          1,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "name": "process credentials: no capabilities, NoNewPrivs set",
+      "status": "PASS",
+      "detail": {
+        "uid": 1001,
+        "capEff": "0000000000000000",
+        "noNewPrivs": 1,
+        "seccompMode": 0,
+        "note": "Seccomp mode 0 = no seccomp filter; namespace isolation is the containment here."
+      }
+    }
+  ],
+  "ok": true,
+  "namespaces": {
+    "parent": {
+      "user": "user:[4026531837]",
+      "pid": "pid:[4026531836]",
+      "mnt": "mnt:[4026531841]",
+      "net": "net:[4026531840]",
+      "ipc": "ipc:[4026531839]",
+      "uts": "uts:[4026531838]",
+      "cgroup": "cgroup:[4026531835]"
+    },
+    "own": {
+      "user": "user:[4026532090]",
+      "pid": "pid:[4026532088]",
+      "mnt": "mnt:[4026532085]",
+      "net": "net:[4026531840]",
+      "ipc": "ipc:[4026532087]",
+      "uts": "uts:[4026532086]",
+      "cgroup": "cgroup:[4026532089]"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "subject": "PR #742 (arena/f2bcb980) head cb9a8801",
+ "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+ "verdict": "MATCH on all independently checkable claims; 1 nuance (SA-ARCH-01 file-size label) + external-literature claims remain HOLD",
+ "checks": {
+  "labHtmlDeterminism": "3/3 byte-identical regenerated==committed at head (index 6589e2b0 matches #745 citation)",
+  "corridorFilteredCounts": "build stdout: greedy 48/15, sa 54/9 (consistent with #745 §7)",
+  "packageVersions": {
+   "xyflow": "^12.12.1",
+   "dagre": "^3.1.3",
+   "ok": true
+  },
+  "fileSizes": {
+   "map-engine.js": 243915,
+   "sheet-engine.js": [
+    97403,
+    1251
+   ],
+   "atlas-reader.js": 18993,
+   "atlas-interactive.html": 294799,
+   "atlas-template.html_actual": 64850,
+   "note": "SA-ARCH-01 attributes 294799 to atlas-template.html; actual template is 64850 — size belongs to generated atlas-interactive.html (§0 states it correctly)"
+  },
+  "rawGraph": {
+   "persons": 3056,
+   "edges": 2053,
+   "multiParent": 282,
+   "components": 1308,
+   "isolated": 982,
+   "allExact": true
+  },
+  "pflpBuckets": {
+   "greedy": [
+    49,
+    {
+     "far": 15,
+     "mid": 11,
+     "close": 23
+    }
+   ],
+   "leaders": 16,
+   "demoted": 1,
+   "hidden": 15,
+   "saRank": [
+    55,
+    {
+     "far": 15,
+     "mid": 11,
+     "close": 29
+    }
+   ],
+   "saHidden": 9,
+   "iterations": 12000,
+   "rectOverlaps": 0,
+   "source": "my r2 third-witness run",
+   "ok": true
+  },
+  "offspringMarker11": {
+   "tipnrSha256Verified": "1a3b7d7df5cfa1e96eefa07dec92900bea278370c6788fadb5d036f3223b637c",
+   "resolvedOffspringQ": 43,
+   "mirrorMisses": 0,
+   "markerLost": 11,
+   "markerKept": 32,
+   "mechanism": "edges built parents-only (build.mjs:221-232); parent-side edge lacks (?) marker",
+   "exactMatch": true
+  },
+  "mirrorValidationConsistent": "VALIDATION.md says 0 mirror misses — my 0 consistent"
+ },
+ "notReverified": [
+  "external literature numbers (SVG ceilings, PDF hazards, Sharif ASSETS, Sanoma/JS-modules) — HOLD per their own bounds",
+  "live site BLOCKED (same sandbox egress)",
+  "Research HO claims other than the 11"
+ ]
+}

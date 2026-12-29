@@ -1,0 +1,5 @@
+deploy attempt3 FINAL @475e575d387399f5a846abfe44b98f1610378f2d — wave53 postscript recount (28.12 evening)
+runs total=67 by_conclusion={'skipped': 50, None: 3, 'success': 13, 'failure': 1}
+FAILRUN Deploy to GitHub Pages attempt1 id52339319830 created=2026-12-28T16:41:31Z updated=2026-12-28T17:33:48Z
+checks total=75 by_conclusion={'skipped': 56, None: 3, 'failure': 1, 'success': 15}
+FAILCHECK Promote exact readiness candidate | title= | summary=

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2026-12-15-w19-check-summary-1",
+  "baseHead": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "owner_observations_recorded": true,
+    "event_windows_partial": true,
+    "root_cause_mapped": true,
+    "model_attribution_not_tested": true,
+    "drive_read_only": true,
+    "command_no_new_regulation": true,
+    "policy_replay_pass": true,
+    "capability_map": true,
+    "negative_controls_pass": true,
+    "documentation_links": true,
+    "patch_apply": true,
+    "main_integration": true,
+    "pr_hunk_ownership": true,
+    "validator_pass": true,
+    "staged_whitespace": true,
+    "no_drive_content_committed": true
+  },
+  "verifyReceipts": "run verify_receipts.py after build_manifest.py",
+  "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates."
+}

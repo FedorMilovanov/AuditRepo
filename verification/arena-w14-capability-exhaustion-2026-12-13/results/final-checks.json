@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "2026-12-13-w14-final-checks-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "agent": "Линза-13",
+  "branch": "arena/c13e3c10-auditrepo",
+  "baseHead": "c89414221980ccf0f0073c9fa64bf59b1d740856",
+  "checkerReturnCodes": {
+    "verify_receipts": 0,
+    "check_links": 0,
+    "diff_check_excluding_self_patch": 0,
+    "verify_patch": 0,
+    "clean_replay_run_all": 0
+  },
+  "verifyReceipts": {
+    "baseHead": "c89414221980ccf0f0073c9fa64bf59b1d740856",
+    "capabilityCount": 34,
+    "statusCounts": {
+      "PARTIAL": 4,
+      "BLOCKED": 5,
+      "VERIFIED": 0,
+      "NOT_TESTED": 2,
+      "VERIFIED_SESSION_SPECIFIC": 23,
+      "UNSAFE": 0
+    },
+    "cleanReplay": "24/24",
+    "openPrCount": 20,
+    "numericRangeOverlaps": 0,
+    "w14SpecificConflictRegions": 0,
+    "patchApplyMismatches": 0,
+    "protectedFilesModified": [],
+    "outsideW14Files": [],
+    "markdownBoundaryProblems": [],
+    "problems": [],
+    "ok": true
+  },
+  "checkLinks": {
+    "baseHead": "c89414221980ccf0f0073c9fa64bf59b1d740856",
+    "changedFileCount": 50,
+    "markdownFileCount": 9,
+    "brokenLinks": [],
+    "protectedFilesModified": [],
+    "restoreCommandFilesAmongChangedMarkdown": [],
+    "canonicalRestoreFile": "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
+    "canonicalRestoreCommandPresent": true,
+    "statusReconciliationPresent": true,
+    "noNormativeWorkflowEnumInGuide": true,
+    "notReproducibleContextPresent": true,
+    "w14MasterNavigationPresent": true,
+    "w14ProjectValueRoutingPresent": true,
+    "hunkOwnershipOk": true,
+    "readmeLinksPreserved": true,
+    "agentNameInReport": true,
+    "envExportProblems": [],
+    "ok": true
+  },
+  "patchVerify": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "patchSha256": "a5422eab4d9d4a33eef3f50c93efd3a2756733d5e6faaa16e89b18b652ed166b",
+    "patchBytes": 306001,
+    "comparableFileCount": 46,
+    "mismatches": [],
+    "problems": []
+  },
+  "cleanReplay": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "passed": 24,
+    "total": 24,
+    "generalCapabilityReadiness": "PARTIAL"
+  },
+  "openPrRecheck": {
+    "ok": true,
+    "openPrCount": 20,
+    "numericRangeOverlaps": 0,
+    "w14SpecificConflictRegions": 0
+  },
+  "capabilityMap": {
+    "capabilityCount": 34,
+    "statusCounts": {
+      "VERIFIED": 0,
+      "VERIFIED_SESSION_SPECIFIC": 23,
+      "PARTIAL": 4,
+      "BLOCKED": 5,
+      "NOT_TESTED": 2,
+      "UNSAFE": 0
+    },
+    "generalReadiness": "PARTIAL"
+  },
+  "manifest": {
+    "changedFileCount": 50,
+    "scriptCount": 13,
+    "receiptCount": 21,
+    "patchSha256": "a5422eab4d9d4a33eef3f50c93efd3a2756733d5e6faaa16e89b18b652ed166b"
+  },
+  "selfPatchNote": "Plain git diff --check flags blank context lines inside W14_CHANGES.patch; the patch is self-excluded and diff context is never stripped. All other staged files pass git diff --cached --check.",
+  "remoteDelivery": "commit/push/readback recorded in the owner answer; this receipt was generated before the final commit",
+  "postFinalChecksRerun": {
+    "verifyReceiptsOk": true,
+    "checkLinksOk": true,
+    "diffCheckExcludingSelfPatchRc": 0
+  }
+}

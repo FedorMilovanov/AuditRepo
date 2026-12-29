@@ -1,0 +1,46 @@
+{
+  "repo": "FedorMilovanov/AuditRepo",
+  "branch": "arena/c13e3c10-auditrepo",
+  "firstAgentCommit": "81e2a53140f8d19b5c2ba38127d3612f38c83199",
+  "checkout": "latest commit on arena/c13e3c10-auditrepo containing SECOND_AGENT_INSTRUCTION.md",
+  "firstAgentProjectHeadForContract": "c2aee70995ffd48c8fa1a5a9f088a990810156f5",
+  "instruction": "SECOND_AGENT_INSTRUCTION.md",
+  "driver": "second-agent-verify.sh",
+  "resultTemplate": "second-agent-result-template.json",
+  "materialSource": "api.github.com raw Contents API; immutable blobs in branch history; no new Actions run",
+  "archiveChecksums": {
+    "webkit-debian-12.zip": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+    "webkit-debian12-libs.tar.gz": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4"
+  },
+  "expectedIdentityFields": {
+    "playwright": "1.65.2",
+    "webkitRevision": 2388,
+    "browserVersion": "27.2",
+    "acceptanceParts": 10,
+    "acceptanceOk": true,
+    "cleanInteractionChecks": 13,
+    "cleanInteractionOk": true,
+    "sandboxedInteractionChecks": 14,
+    "sandboxedInteractionOk": true,
+    "negativeControlChecks": 9,
+    "negativeControlOk": true,
+    "declaredSonamesAfterPrune": 574,
+    "bundleElfFiles": 875,
+    "browserElfFiles": 25,
+    "missingLddLibraries": 0,
+    "projectVerifierSha256": "38f6744b069fd12122a59df6d491ee84f88fa51eec15c95c0c36d4c5bc082bce",
+    "projectContractOk": true,
+    "projectContractBrowserVersion": "27.2",
+    "chromiumSmokeOk": true,
+    "chromiumBrowserVersion": "153.0.8010.0",
+    "chromiumContractOk": true,
+    "overall": "PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING",
+    "point05": "PARTIAL",
+    "point08": "PENDING"
+  },
+  "notes": [
+    "The second agent's repo HEAD will differ from the first agent's project-contract HEAD because this instruction is added in a later commit; identity is checked on the verifier file SHA-256, not the commit SHA.",
+    "Do not use retained local archives as the final install source; install-from-github.sh rebuilds material from api.github.com.",
+    "Point 08 remains PENDING in summarize-results.py until the owner compares this second-agent result with the first agent's strict-reaudit-results.json."
+  ]
+}
