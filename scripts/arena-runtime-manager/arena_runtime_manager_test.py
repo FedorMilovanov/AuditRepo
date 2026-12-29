@@ -34,6 +34,48 @@ class RuntimeManagerTransportTests(unittest.TestCase):
             run.assert_not_called()
             self.assertFalse(dest.exists())
 
+    def test_download_default_environment_drops_host_curl_proxy_ca_and_loader_settings(self):
+        with tempfile.TemporaryDirectory(prefix="arena-download-env-") as td:
+            dest = pathlib.Path(td) / "artifact.tgz"
+
+            def fake_run(cmd, **kwargs):
+                self.assertEqual(cmd[1], "--disable")
+                self.assertEqual(kwargs["env"], {
+                    "PATH": manager.SYSTEM_PATH, "HOME": "/nonexistent", "TMPDIR": "/tmp",
+                    "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC",
+                })
+                return {
+                    "exitCode": 22, "timedOut": False, "stderrHead": "HTTP error",
+                    "stdoutHead": "http_code=503\nssl_verify_result=0\nnum_redirects=0\nscheme=HTTPS",
+                }
+
+            hostile = {
+                "PATH": "/tmp/attacker-bin", "HOME": "/tmp/attacker-home",
+                "HTTPS_PROXY": "http://proxy.invalid", "CURL_HOME": "/tmp/curlrc",
+                "CURL_CA_BUNDLE": "/tmp/ca.pem", "SSL_CERT_FILE": "/tmp/ca.pem",
+                "LD_PRELOAD": "/tmp/evil.so", "NODE_OPTIONS": "--require=/tmp/evil.js",
+            }
+            with mock.patch.dict(manager.os.environ, hostile, clear=False):
+                with mock.patch.object(manager, "run", side_effect=fake_run):
+                    result = manager.safe_download("https://registry.npmjs.org/pkg.tgz", dest, {"registry.npmjs.org"})
+            self.assertEqual(result["failureClass"], "HTTP_STATUS_ERROR")
+            self.assertFalse(dest.exists())
+
+    def test_download_policy_rejects_credentials_and_nondefault_https_ports(self):
+        with tempfile.TemporaryDirectory(prefix="arena-download-url-policy-") as td:
+            dest = pathlib.Path(td) / "artifact.tgz"
+            with mock.patch.object(manager, "run") as run:
+                credentialed = manager.safe_download(
+                    "https://user:pass@registry.npmjs.org/pkg.tgz", dest, {"registry.npmjs.org"}
+                )
+                nondefault_port = manager.safe_download(
+                    "https://registry.npmjs.org:8443/pkg.tgz", dest, {"registry.npmjs.org"}
+                )
+            self.assertEqual(credentialed["failureClass"], "URL_POLICY_BLOCKED")
+            self.assertEqual(nondefault_port["failureClass"], "URL_POLICY_BLOCKED")
+            run.assert_not_called()
+            self.assertFalse(dest.exists())
+
     def test_successful_download_requires_exact_https_200_and_replaces_atomically(self):
         with tempfile.TemporaryDirectory(prefix="arena-download-ok-") as td:
             dest = pathlib.Path(td) / "artifact.tgz"
@@ -42,7 +84,21 @@ class RuntimeManagerTransportTests(unittest.TestCase):
                 tmp = pathlib.Path(cmd[cmd.index("-o") + 1])
                 tmp.write_bytes(b"verified-artifact")
                 self.assertNotIn("-L", cmd)
+                self.assertEqual(cmd[1], "--disable", "curlrc must not be allowed to alter transfer policy")
                 self.assertIn("--max-redirs", cmd)
+                self.assertEqual(kwargs["env"]["PATH"], manager.SYSTEM_PATH)
+                self.assertEqual(kwargs["env"]["HOME"], "/run-owned/home")
+                self.assertEqual(kwargs["env"]["TMPDIR"], "/run-owned/tmp")
+                self.assertEqual(set(kwargs["env"]), {"PATH", "HOME", "TMPDIR", "LANG", "LC_ALL", "TZ"})
+                self.assertEqual(
+                    cmd[cmd.index("-w") + 1],
+                    "\n".join([
+                        "http_code=%{http_code}",
+                        "ssl_verify_result=%{ssl_verify_result}",
+                        "num_redirects=%{num_redirects}",
+                        "scheme=%{scheme}",
+                    ]) + "\n",
+                )
                 return {
                     "exitCode": 0,
                     "timedOut": False,
@@ -50,8 +106,13 @@ class RuntimeManagerTransportTests(unittest.TestCase):
                     "stdoutHead": "http_code=200\nssl_verify_result=0\nnum_redirects=0\nscheme=HTTPS",
                 }
 
+            transfer_env = {
+                "PATH": "/tmp/attacker-bin", "HOME": "/run-owned/home", "TMPDIR": "/run-owned/tmp",
+                "HTTPS_PROXY": "http://proxy.invalid", "CURL_HOME": "/tmp/curlrc",
+                "CURL_CA_BUNDLE": "/tmp/ca.pem", "LD_PRELOAD": "/tmp/evil.so",
+            }
             with mock.patch.object(manager, "run", side_effect=fake_run):
-                result = manager.safe_download("https://registry.npmjs.org/pkg.tgz", dest, {"registry.npmjs.org"})
+                result = manager.safe_download("https://registry.npmjs.org/pkg.tgz", dest, {"registry.npmjs.org"}, transfer_env)
             self.assertEqual(result["status"], "DOWNLOADED")
             self.assertEqual(dest.read_bytes(), b"verified-artifact")
             self.assertEqual(result["transport"]["scheme"], "HTTPS")
@@ -138,6 +199,49 @@ class RuntimeManagerTransportTests(unittest.TestCase):
             self.assertTrue(result["timedOut"])
             self.assertEqual(result["exitCode"], 124)
             self.assertFalse(marker.exists(), "descendant escaped Runtime Manager timeout cleanup")
+
+    def test_aggregate_smoke_children_use_private_minimal_environment(self):
+        with tempfile.TemporaryDirectory(prefix="arena-runtime-smoke-env-") as td:
+            root = pathlib.Path(td)
+            prefix = root / "prefix"
+            prefix.mkdir()
+            work = root / "work"
+            results = root / "results"
+            args = manager.argparse.Namespace(
+                prefix=str(prefix), results_dir=str(results), work=str(work), webkit_install="",
+            )
+            calls = []
+
+            def fake_run(command, **kwargs):
+                child_env = kwargs["env"]
+                self.assertEqual(child_env["PATH"], manager.SYSTEM_PATH)
+                self.assertEqual(child_env["HOME"], str(work / "home"))
+                self.assertEqual(child_env["TMPDIR"], str(work / "tmp"))
+                self.assertEqual(child_env["PYTHONPATH"], str(prefix / "site-packages"))
+                self.assertEqual(child_env["NODE_PATH"], str(prefix / "node_modules"))
+                self.assertEqual(child_env["PIP_CONFIG_FILE"], os.devnull)
+                self.assertEqual(set(child_env), {
+                    "PATH", "HOME", "TMPDIR", "LANG", "LC_ALL", "TZ", "PYTHONPATH",
+                    "PYTHONNOUSERSITE", "PIP_CONFIG_FILE", "NODE_PATH",
+                })
+                out = pathlib.Path(command[command.index("--out") + 1])
+                out.write_text(json.dumps({"status": "VERIFIED_SESSION_SPECIFIC"}), encoding="utf-8")
+                calls.append(command[1])
+                return {"exitCode": 0, "timedOut": False, "error": None, "stdoutHead": "", "stderrHead": ""}
+
+            hostile = {
+                "PATH": "/tmp/attacker-bin", "HOME": "/tmp/attacker-home",
+                "NODE_OPTIONS": "--require=/tmp/pwn.js", "LD_PRELOAD": "/tmp/pwn.so",
+                "PYTHONHOME": "/tmp/python-pwn", "PIP_REQUIREMENT": "/tmp/evil.txt",
+                "HTTPS_PROXY": "http://proxy.invalid", "CURL_HOME": "/tmp/curlrc",
+            }
+            with mock.patch.dict(manager.os.environ, hostile, clear=False):
+                with mock.patch.object(manager, "run", side_effect=fake_run):
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        code = manager.cmd_smoke(args)
+            self.assertEqual(code, 0)
+            self.assertEqual(len(calls), 5)
+            self.assertTrue((results / "runtime-smoke.json").is_file())
 
     def test_browser_smoke_never_installs_and_requires_a_real_runner_receipt(self):
         with tempfile.TemporaryDirectory(prefix="arena-browser-smoke-manager-") as td:

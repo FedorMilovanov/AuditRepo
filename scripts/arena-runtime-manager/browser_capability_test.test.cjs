@@ -164,6 +164,35 @@ test('a selected-engine PASS is not promoted to whole-matrix PASS', () => {
   assert.equal(failedLaunch.status, 'BLOCKED');
 });
 
+test('matrix verdict requires exact unique engine identity coverage before it can pass', () => {
+  const pass = status => ({ name: 'chromium', status });
+  const wrongEngine = summarizeMatrix([{ name: 'webkit', status: 'VERIFIED_SESSION_SPECIFIC' }], ['chromium']);
+  assert.equal(wrongEngine.ok, false);
+  assert.equal(wrongEngine.status, 'BLOCKED');
+
+  const duplicateEngine = summarizeMatrix([
+    pass('VERIFIED_SESSION_SPECIFIC'),
+    pass('VERIFIED_SESSION_SPECIFIC'),
+  ], ['chromium', 'webkit']);
+  assert.equal(duplicateEngine.ok, false);
+  assert.equal(duplicateEngine.status, 'BLOCKED');
+
+  const duplicateSelection = summarizeMatrix([pass('VERIFIED_SESSION_SPECIFIC')], ['chromium', 'chromium']);
+  assert.equal(duplicateSelection.ok, false);
+  assert.equal(duplicateSelection.status, 'BLOCKED');
+
+  const missingIdentity = summarizeMatrix([{ status: 'VERIFIED_SESSION_SPECIFIC' }], ['chromium']);
+  assert.equal(missingIdentity.ok, false);
+  assert.equal(missingIdentity.status, 'BLOCKED');
+
+  const exactCoverage = summarizeMatrix([
+    { name: 'chromium', status: 'VERIFIED_SESSION_SPECIFIC' },
+    { name: 'webkit', status: 'VERIFIED_SESSION_SPECIFIC' },
+  ], ['chromium', 'webkit']);
+  assert.equal(exactCoverage.ok, true);
+  assert.equal(exactCoverage.status, 'VERIFIED_SESSION_SPECIFIC');
+});
+
 test('PNG evidence checks chunk CRCs, complete structure, decoded rows, and expected dimensions', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'arena-png-validation-test-'));
   const p = path.join(root, 'valid.png');

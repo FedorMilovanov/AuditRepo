@@ -777,7 +777,15 @@ function summarizeMatrix(engines, selectedEngines) {
   if (!Array.isArray(selectedEngines) || selectedEngines.length === 0 || engines.length === 0) {
     return { summary, ok: false, status: 'BLOCKED' };
   }
-  const allPassed = engines.length === selectedEngines.length && engines.every(e => e.status === 'VERIFIED_SESSION_SPECIFIC');
+  const selectedNames = new Set(selectedEngines);
+  const reportedNames = engines.map(engine => typeof engine?.name === 'string' ? engine.name : '');
+  const identityCoverageIsExact = selectedNames.size === selectedEngines.length &&
+    engines.length === selectedEngines.length &&
+    reportedNames.every(name => name && selectedNames.has(name)) &&
+    new Set(reportedNames).size === reportedNames.length &&
+    selectedEngines.every(name => reportedNames.includes(name));
+  if (!identityCoverageIsExact) return { summary, ok: false, status: 'BLOCKED' };
+  const allPassed = engines.every(e => e.status === 'VERIFIED_SESSION_SPECIFIC');
   const anyPassed = engines.some(e => e.status === 'VERIFIED_SESSION_SPECIFIC');
   const status = allPassed ? 'VERIFIED_SESSION_SPECIFIC' : (anyPassed ? 'PARTIAL' : (engines.every(e => e.status === 'BLOCKED') ? 'BLOCKED' : 'PARTIAL'));
   return { summary, ok: allPassed, status };

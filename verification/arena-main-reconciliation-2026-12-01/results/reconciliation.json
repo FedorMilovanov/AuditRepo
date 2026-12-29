@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 2,
+  "recordType": "auditrepo-assigned-branch-and-product-main-reconciliation",
+  "reconciliationDate": "2026-12-29",
+  "historicalEvidenceCutoff": "2026-12-01",
+  "timezone": "UTC",
+  "temporalInterpretation": "Source timestamps on 2026-12-24 through 2026-12-28 postdate the historical cutoff but are in the past relative to this 2026-12-29 reconciliation. They are preserved as source metadata; no local QA execution timestamp is inferred.",
+  "auditRepo": {
+    "assignedBranch": "arena/644d5a58-auditrepo",
+    "assignedBranchStatus": "active",
+    "localHeadAtPreSyncSnapshot": "c733a5c11bfea4b6f432b3127366f0792fbbf08a",
+    "assignedRemoteHeadAtPreSyncSnapshot": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+    "mainHead": "d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
+    "mainCommitDate": "2026-12-29T01:46:49Z",
+    "mainHeadParent": "f11faa909b39e0a9bf6902f9fcb71cb36884acae",
+    "latestMainPullRequest": 744,
+    "shallowClone": true,
+    "localHeadVsAssignedRemote": {
+      "localOnlyCommits": 0,
+      "remoteOnlyCommits": 2,
+      "remoteOnlyShas": [
+        "54316f0407d99b88148badc8788d6d1da81827e4",
+        "d4609a1ba2ac7851088444e151c59a1864f75b1b"
+      ]
+    },
+    "assignedRemoteVsMainCompare": {
+      "status": "diverged",
+      "mainAheadBy": 494,
+      "assignedBranchAheadBy": 2,
+      "branchOnlyShas": [
+        "54316f0407d99b88148badc8788d6d1da81827e4",
+        "d4609a1ba2ac7851088444e151c59a1864f75b1b"
+      ]
+    },
+    "remoteOnlyCommitsReviewed": [
+      {
+        "sha": "54316f0407d99b88148badc8788d6d1da81827e4",
+        "subject": "audit: preserve exact-head browser gate evidence",
+        "committedAt": "2026-12-24T00:16:01Z",
+        "filesChanged": 54,
+        "insertions": 88195,
+        "deletions": 4
+      },
+      {
+        "sha": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+        "subject": "Harden runtime browser checks and WebKit source gate",
+        "committedAt": "2026-12-24T01:29:11Z",
+        "filesChanged": 19,
+        "insertions": 3566,
+        "deletions": 386
+      }
+    ],
+    "combinedRemoteDiff": {
+      "paths": 73,
+      "insertions": 91761,
+      "deletions": 390
+    },
+    "worktreeBeforeSync": {
+      "statusPaths": 80,
+      "modifiedTrackedPaths": 16,
+      "untrackedPaths": 64,
+      "stagedPaths": 0,
+      "remoteChangedPathsByteIdentical": 58,
+      "remoteChangedPathsDifferentFromWorktree": 13,
+      "remoteAddedPngsNotMaterialized": 2,
+      "localOnlyPathsAbsentFromRemoteTree": 7,
+      "modifiedPathsNotChangedByRemoteCommits": 2,
+      "targetedHeadToMainTreeDiffOnStatusNames": 0,
+      "treeDiffInterpretation": "Committed-tree/path comparison only; it does not compare uncommitted bytes, reconcile the assigned remote tip, or establish integration into main."
+    },
+    "assignedBranchPullRequests": [],
+    "commitPullRequestAssociations": {
+      "54316f0407d99b88148badc8788d6d1da81827e4": [],
+      "d4609a1ba2ac7851088444e151c59a1864f75b1b": []
+    },
+    "mergedMainPullRequests": [
+      {
+        "number": 876,
+        "state": "closed",
+        "mergedAt": "2026-12-28T19:05:13Z",
+        "mergeCommit": "39cddf00e2ba043cf4a7abcb4eb67719afdc7403"
+      },
+      {
+        "number": 877,
+        "state": "closed",
+        "mergedAt": "2026-12-28T19:47:24Z",
+        "mergeCommit": "f11faa909b39e0a9bf6902f9fcb71cb36884acae"
+      },
+      {
+        "number": 744,
+        "state": "closed",
+        "mergedAt": "2026-12-29T01:46:50Z",
+        "mergeCommit": "d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
+        "scope": "AuditRepo infrastructure/evidence integrity only; no Product/browser evidence."
+      }
+    ],
+    "mainChecks": {
+      "checkRuns": 2,
+      "success": 1,
+      "failure": 0,
+      "nonterminal": 1,
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0
+    },
+    "pngDisposition": {
+      "decision": "Keep the two duplicate screenshot paths out of the competency evidence package; preserve their byte-identical canonical copies at the WebKit evidence paths.",
+      "packageInventoryEvidenceFiles": 50,
+      "packageVerifierStatus": "PASS",
+      "screenshots": [
+        {
+          "remotePath": "verification/arena-browser-competency-gate-2026-12-01/results/webkit/acceptance.png",
+          "sha256": "50e6c68b3fa91c536f6f88b988f077ddce800b0fce888858d09da250cd5c0e65",
+          "bytes": 8501,
+          "dimensions": [800, 600],
+          "canonicalPath": "verification/arena-webkit-original-2026-12-13/results/webkit-acceptance.png",
+          "canonicalCopyByteIdentical": true
+        },
+        {
+          "remotePath": "verification/arena-browser-competency-gate-2026-12-01/results/webkit/interaction-viewport.png",
+          "sha256": "098d0c25b50443455cfe993a8015e7fb69b702e058dfe23b1364b1c733b0914e",
+          "bytes": 20573,
+          "dimensions": [900, 700],
+          "canonicalPath": "verification/arena-webkit-original-2026-12-13/results/interaction-viewport.png",
+          "canonicalCopyByteIdentical": true
+        }
+      ]
+    },
+    "localMatrixFix": {
+      "behavior": "Require exact unique identity coverage between selected engines and reported engine receipts before matrix PASS.",
+      "negativeAndPositiveCases": 5,
+      "nodeTestSuiteTotal": 19
+    },
+    "currentRuntimeManagerSourceSha256": "51afe7016af48ffd15a8d52a67cf094fd77d696d722a639a98511c0d7ba2fcaa",
+    "w21BrowserReplaySha256": "fa63102cb7ff1d5ef0c8c2ac1182642eaa7cca4a328f5b003a0ad6a8b16b4005",
+    "w21BrowserReplayManifestMatches": true,
+    "playwrightApiSourcePolicy": "BLOCKED",
+    "npmRegistryFallbackForBlockedWebkitPolicy": "PROHIBITED",
+    "firefox": "BLOCKED",
+    "webkitInternalProcessSandbox": "NOT_ESTABLISHED",
+    "independentW21Acceptance": "OPEN",
+    "w16Ia001": "OPEN",
+    "publicationAtReportSnapshot": {
+      "commitForCurrentWorktreeDelta": false,
+      "pushAttempted": false,
+      "forcePush": false,
+      "assignedBranchPr": "not found",
+      "intendedTarget": "origin/arena/644d5a58-auditrepo"
+    }
+  },
+  "product": {
+    "currentMain": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
+    "currentMainCommitDate": "2026-12-28T20:58:18Z",
+    "pr2583": {
+      "number": 2583,
+      "state": "closed",
+      "merged": true,
+      "draftFlagReturned": true,
+      "headSha": "5291caf9b76a8ff94021127a8ea02ed3c3e5388e",
+      "baseSha": "ff321eea4d665300bd2c08ca86c7f54676a04fd3",
+      "mergeCommitSha": "5291caf9b76a8ff94021127a8ea02ed3c3e5388e",
+      "mergedAt": "2026-12-25T01:01:02Z",
+      "productMainAheadOfMergeBy": 272
+    },
+    "currentMainChecks": {
+      "checkRuns": 128,
+      "success": 24,
+      "skipped": 99,
+      "queued": 4,
+      "cancelled": 1,
+      "failure": 0,
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0
+    },
+    "w57Manifest": {
+      "path": "research/reader-w57-pilot/MANIFEST.json",
+      "assetEntries": 12,
+      "matchingMainBlobHashesAndByteLengths": 12,
+      "mismatches": 0,
+      "claimBoundary": "Current source identity only; no Product-main browser run or owner visual acceptance established."
+    }
+  },
+  "testSuites": [
+    {
+      "command": "python3 scripts/arena-runtime-manager/arena_runtime_manager_test.py",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "command": "node --test scripts/arena-runtime-manager/browser_capability_test.test.cjs",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "command": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "command": "python3 verification/arena-webkit-original-2026-12-13/playwright_api_source_test.py",
+      "passed": 4,
+      "failed": 0,
+      "assertionBoundary": "Regression tests verify that the unpinned WebKit package source is blocked before fetch/target creation; policy remains BLOCKED."
+    },
+    {
+      "command": "python3 verification/arena-webkit-original-2026-12-13/fetch_material_test.py",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "python3 verification/arena-main-reconciliation-2026-12-01/tests/test_verify_integrity.py",
+      "passed": 21,
+      "failed": 0
+    }
+  ],
+  "testCaseTotal": 83,
+  "repositoryValidator": "PASS",
+  "competencyPackageIntegrity": {
+    "status": "PASS",
+    "evidenceFileCount": 50,
+    "excludedFiles": ["SHA256SUMS", "verify_integrity.py"]
+  },
+  "productW57AssetHashAndLengthChecks": {
+    "passed": 12,
+    "total": 12
+  },
+  "gitDiffCheck": "PASS",
+  "apiSources": [
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/main",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/d4609a1ba2ac7851088444e151c59a1864f75b1b...d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/744",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/876",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/877",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/d33705a03caf7fcea1f829a7903e2b8fd03e2da9/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/d33705a03caf7fcea1f829a7903e2b8fd03e2da9/status",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2583",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/main",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/5291caf9b76a8ff94021127a8ea02ed3c3e5388e...4c46b1693e19cc81ee27bc84f00524d5fe154745",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4c46b1693e19cc81ee27bc84f00524d5fe154745/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4c46b1693e19cc81ee27bc84f00524d5fe154745/status"
+  ]
+}

@@ -10,6 +10,21 @@ browser contract. It is **superseded operationally** by the stricter re-audit in
 `smoke.cjs`, `install-from-github.sh` and `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md`
 for new work.
 
+## Current install-policy addendum (2026-12-01)
+
+The install instructions and successful registry-based package install described
+below are historical, not an active supply route. The current
+[`playwright-api-source-policy.json`](playwright-api-source-policy.json) is
+**BLOCKED** because no independently reviewed immutable GitHub Contents API
+commit and per-package tree hashes are pinned for `playwright@1.65.2` and
+`playwright-core@1.65.2`. Both `install-from-github.sh` and `reinstall.sh` stop
+before fetching material or creating/extracting a target; do not fall back to
+`registry.npmjs.org`. The existing staged WebKit tree may be exercised as
+writer-session runtime evidence, but that does not establish reproducible
+package provenance or fresh-install readiness. Updating the source policy alone
+would not yet make the pipeline complete: the current archive fetcher does not
+assemble the Playwright package trees or their API-source receipt.
+
 At the time of the original proof, `references/ARENA_BROWSER_READINESS.md` had
 SHA-256 `38612d34220bcfa86352114029bb3c0d7a853ac1b934bc1f0ace3c3177f3facf` and
 the two existing Chromium rows in `references/CAPABILITY_MATRIX.md` were

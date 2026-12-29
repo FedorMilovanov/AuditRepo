@@ -9,6 +9,20 @@
 
 This document supersedes the operational claims in `README.md` / `CAPABILITY_MATRIX.md` §1a for the stricter re-audit. The earlier proof is retained as historical evidence. No Chromium substitution, no fake WebKit symlink, no system WebKitGTK/WPE substitute, no `sudo`/`apt` install path, and no project dependency/CI change were used.
 
+## Current package-source gate addendum (2026-12-01)
+
+The successful install recorded below is historical writer-session evidence, not a
+currently reproducible package-source route. The current
+[`playwright-api-source-policy.json`](playwright-api-source-policy.json) is
+**BLOCKED**: no independently reviewed immutable GitHub Contents API commit and
+per-package tree SHA-256 pins are present for `playwright@1.65.2` and
+`playwright-core@1.65.2`. The active install drivers stop before fetching
+material or creating/extracting a target. Do not use the historical npm-registry
+package route. The existing staged tree can support a narrow runtime smoke, but
+that cannot establish source provenance or fresh-install readiness; the archive
+fetcher also still lacks Playwright package-tree assembly even if the policy is
+later approved.
+
 ---
 
 ## Verdicts

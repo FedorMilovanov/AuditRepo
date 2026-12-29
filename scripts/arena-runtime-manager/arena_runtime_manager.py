@@ -322,11 +322,36 @@ def classify_download_failure(result: dict[str, Any], metrics: dict[str, str]) -
     return "CURL_TRANSFER_ERROR"
 
 
-def safe_download(url: str, dest: pathlib.Path, allowed_hosts: set[str]) -> dict[str, Any]:
-    parts = urllib.parse.urlsplit(url)
-    host = parts.hostname or ""
+def safe_curl_environment(env: dict[str, str] | None = None) -> dict[str, str]:
+    """Allow only fixed executable/locale paths and run-owned HOME/TMPDIR.
+
+    Never inherit proxy, curl config, CA override, loader, or shell startup
+    variables. Curl's config file is disabled separately on the command line.
+    """
+    source = env or {}
+    return {
+        "PATH": SYSTEM_PATH,
+        "HOME": source.get("HOME", "/nonexistent"),
+        "TMPDIR": source.get("TMPDIR", "/tmp"),
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TZ": "UTC",
+    }
+
+
+def safe_download(url: str, dest: pathlib.Path, allowed_hosts: set[str], env: dict[str, str] | None = None) -> dict[str, Any]:
+    try:
+        parts = urllib.parse.urlsplit(url)
+        host = parts.hostname or ""
+        port = parts.port
+    except ValueError as e:
+        return {"status": "BLOCKED", "failureClass": "URL_POLICY_BLOCKED", "reason": f"malformed source URL: {e}", "url": url}
     if parts.scheme != "https":
         return {"status": "BLOCKED", "failureClass": "URL_POLICY_BLOCKED", "reason": "source URL must use HTTPS", "url": url}
+    if parts.username is not None or parts.password is not None:
+        return {"status": "BLOCKED", "failureClass": "URL_POLICY_BLOCKED", "reason": "source URL must not contain user information", "url": url}
+    if port not in {None, 443}:
+        return {"status": "BLOCKED", "failureClass": "URL_POLICY_BLOCKED", "reason": "source URL must use the default HTTPS port", "url": url}
     if host not in allowed_hosts:
         return {"status": "BLOCKED", "failureClass": "HOST_NOT_APPROVED", "reason": f"host {host} outside approved egress", "host": host, "url": url}
     dest = pathlib.Path(dest)
@@ -338,11 +363,11 @@ def safe_download(url: str, dest: pathlib.Path, allowed_hosts: set[str]) -> dict
     os.close(fd)
     tmp = pathlib.Path(tmp_name)
     r = run([
-        "curl", "-fsS", "--proto", "=https", "--max-redirs", "0",
+        "curl", "--disable", "-fsS", "--proto", "=https", "--max-redirs", "0",
         "--connect-timeout", "10", "--max-time", "300", "-o", str(tmp),
-        "-w", "http_code=%{http_code}\\nssl_verify_result=%{ssl_verify_result}\\nnum_redirects=%{num_redirects}\\nscheme=%{scheme}\\n",
+        "-w", "http_code=%{http_code}\nssl_verify_result=%{ssl_verify_result}\nnum_redirects=%{num_redirects}\nscheme=%{scheme}\n",
         url,
-    ], timeout=330, max_chars=1000)
+    ], env=safe_curl_environment(env), timeout=330, max_chars=1000)
     metrics = parse_curl_metrics(r)
     if r["exitCode"] != 0 or metrics.get("http_code") != "200":
         tmp.unlink(missing_ok=True)
@@ -361,14 +386,14 @@ def safe_download(url: str, dest: pathlib.Path, allowed_hosts: set[str]) -> dict
     return {"status": "DOWNLOADED", "url": url, "host": host, "transport": metrics, "curl": r}
 
 
-def verify_artifact(a: dict[str, Any], dest: pathlib.Path, allowed_hosts: set[str]) -> dict[str, Any]:
+def verify_artifact(a: dict[str, Any], dest: pathlib.Path, allowed_hosts: set[str], env: dict[str, str]) -> dict[str, Any]:
     url = a.get("sourceUrl")
     if not url:
         return {"id": a["id"], "status": "NOT_TESTED", "reason": "no direct sourceUrl in catalog"}
     name = a.get("wheelFilename") or (a["id"] + pathlib.Path(urllib.parse.urlsplit(url).path).suffix)
     path = dest / name
     if not (path.is_file() and not path.is_symlink() and sha256_file(path) == a["expectedSha256"] and path.stat().st_size == a["expectedSize"]):
-        d = safe_download(url, path, allowed_hosts)
+        d = safe_download(url, path, allowed_hosts, env)
         if d["status"] == "BLOCKED":
             return {"id": a["id"], **d, "url": url}
     actual = sha256_file(path)
@@ -399,9 +424,9 @@ def cmd_sources(args: argparse.Namespace) -> int:
     return r["exitCode"]
 
 
-def verify_closure_archive(url: str, sha256: str, size: int, dest: pathlib.Path, allowed_hosts: set[str]) -> pathlib.Path:
+def verify_closure_archive(url: str, sha256: str, size: int, dest: pathlib.Path, allowed_hosts: set[str], env: dict[str, str]) -> pathlib.Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    result = safe_download(url, dest, allowed_hosts)
+    result = safe_download(url, dest, allowed_hosts, env)
     if result.get("status") != "DOWNLOADED":
         raise RuntimeError(f"closure download failed: {url}: {result}")
     actual_size = dest.stat().st_size
@@ -447,14 +472,14 @@ def prepare_dependency_closures(catalog: dict[str, Any], ids: list[str], prefix:
         if lock_path not in plans["npm"]["downloadPaths"]:
             continue
         dest = npm_dir / (node["expectedSha256"] + ".tgz")
-        verify_closure_archive(node["resolved"], node["expectedSha256"], node["expectedBytes"], dest, allowed_hosts)
+        verify_closure_archive(node["resolved"], node["expectedSha256"], node["expectedBytes"], dest, allowed_hosts, env)
         identity = dependency_lock.validate_npm_tarball(dest, lock_path, node)
         npm_local_paths[lock_path] = dest
         evidence.append({"ecosystem": "npm", "path": lock_path, "url": node["resolved"], "sha256": sha256_file(dest), "bytes": dest.stat().st_size, "identity": identity})
     py_local_paths: dict[str, pathlib.Path] = {}
     for name, package in plans["pypi"]["packages"].items():
         dest = py_dir / package["expectedSha256"] / package["filename"]
-        verify_closure_archive(package["sourceUrl"], package["expectedSha256"], package["expectedBytes"], dest, allowed_hosts)
+        verify_closure_archive(package["sourceUrl"], package["expectedSha256"], package["expectedBytes"], dest, allowed_hosts, env)
         identity = dependency_lock.validate_pypi_wheel(dest, package)
         py_local_paths[name] = dest
         evidence.append({"ecosystem": "pypi", "name": name, "url": package["sourceUrl"], "sha256": sha256_file(dest), "bytes": dest.stat().st_size, "identity": identity})
@@ -628,7 +653,7 @@ def cmd_restore(args: argparse.Namespace) -> int:
         raise SystemExit(str(e))
     env = safe_installer_environment(prefix)
 
-    verified = [verify_artifact(a, prefix / "verified-artifacts", set(catalog["policy"]["allowedHosts"])) for a in direct]
+    verified = [verify_artifact(a, prefix / "verified-artifacts", set(catalog["policy"]["allowedHosts"]), env) for a in direct]
     blocked = [v for v in verified if v["status"] != "VERIFIED_SESSION_SPECIFIC"]
     commands: list[dict[str, Any]] = []
     # W16-AUDIT-01 / W16-IA-001: fail closed before any installer or chmod.
@@ -889,6 +914,12 @@ def cmd_smoke(args: argparse.Namespace) -> int:
         work, work_run_id = exclusive_run_dir(args.work, "arena-w20-runtime-work-", "smoke-work")
     except RuntimeError as e:
         raise SystemExit(f"W16-AUDIT-16: {e}")
+    preexisting_expected = sorted(
+        name for name in EXPECTED_SMOKE_RECEIPTS
+        if os.path.lexists(results / name)
+    )
+    if preexisting_expected:
+        raise SystemExit(f"W16-AUDIT-16: fresh smoke results directory already contains expected receipts: {preexisting_expected}")
     started_ns = time.time_ns()
     calls: list[dict[str, Any]] = []
     scripts = [
@@ -898,11 +929,20 @@ def cmd_smoke(args: argparse.Namespace) -> int:
         ("native", [sys.executable, str(TOOLS / "native_build_test.py"), "--prefix", str(prefix), "--work", str(work / "native"), "--out", str(results / "native-build.json")]),
         ("browsers", ["node", str(TOOLS / "browser_capability_test.cjs"), "--config", str(ROOT / "verification/arena-capability-expansion-2026-12-13/browser-config.json"), "--work", str(work / "browsers"), "--out", str(results / "browser-capability.json"), "--results", str(results), "--chromium-prefix", str(prefix), "--webkit-install", selected_webkit_install(args.webkit_install)]),
     ]
-    env = os.environ.copy()
-    env["PYTHONPATH"] = str(prefix / "site-packages")
-    env["NODE_PATH"] = str(prefix / "node_modules")
-    env["TMPDIR"] = str(work / "tmp")
-    pathlib.Path(env["TMPDIR"]).mkdir(parents=True, exist_ok=True)
+    env = {
+        "PATH": SYSTEM_PATH,
+        "HOME": str(work / "home"),
+        "TMPDIR": str(work / "tmp"),
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TZ": "UTC",
+        "PYTHONPATH": str(prefix / "site-packages"),
+        "PYTHONNOUSERSITE": "1",
+        "PIP_CONFIG_FILE": os.devnull,
+        "NODE_PATH": str(prefix / "node_modules"),
+    }
+    for private_dir in (pathlib.Path(env["HOME"]), pathlib.Path(env["TMPDIR"])):
+        private_dir.mkdir(mode=0o700, exist_ok=False)
     for name, cmd in scripts:
         r = run(cmd, cwd=ROOT, env=env, timeout=900, max_chars=3000)
         calls.append({"name": name, **r})
@@ -911,22 +951,48 @@ def cmd_smoke(args: argparse.Namespace) -> int:
     for p in sorted(results.glob("*.json")):
         if p.name == "runtime-smoke.json":
             continue
+        st = None
         try:
-            d = json.loads(p.read_text(encoding="utf-8"))
+            flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+            fd = os.open(p, flags)
+            with os.fdopen(fd, "r", encoding="utf-8") as stream:
+                st = os.fstat(stream.fileno())
+                if (not stat.S_ISREG(st.st_mode) or st.st_nlink != 1
+                        or (hasattr(os, "getuid") and st.st_uid != os.getuid())
+                        or st.st_size > 16 * 1024 * 1024):
+                    raise RuntimeError("receipt must be a bounded single-link regular file owned by this user")
+                d = json.load(stream)
             if isinstance(d, dict) and isinstance(d.get("status"), str):
                 receipt_statuses[p.name] = d["status"]
+            else:
+                receipt_statuses[p.name] = "CORRUPT"
         except Exception:
             receipt_statuses[p.name] = "CORRUPT"
-        st = p.stat()
+            if st is None:
+                try:
+                    st = p.lstat()
+                except OSError:
+                    st = None
+        # The fresh, private results directory was empty of expected outputs
+        # before child launch. Filesystem mtimes can be coarser than
+        # time.time_ns(), so absence-at-start plus a safe regular output is
+        # the creation proof; mtime remains diagnostic only.
+        created_by_run = (
+            p.name not in preexisting_expected and st is not None
+            and stat.S_ISREG(st.st_mode) and st.st_nlink == 1
+            and (not hasattr(os, "getuid") or st.st_uid == os.getuid())
+        )
         receipt_provenance[p.name] = {
-            "createdByThisRun": st.st_mtime_ns >= started_ns,
-            "mtimeNs": st.st_mtime_ns,
+            "absentAtRunStart": p.name not in preexisting_expected,
+            "createdByThisRun": created_by_run,
+            "mtimeNs": st.st_mtime_ns if st is not None else None,
+            "mtimeAtOrAfterStart": st.st_mtime_ns >= started_ns if st is not None else False,
             "runId": results_run_id,
         }
     missing = sorted(EXPECTED_SMOKE_RECEIPTS - set(receipt_statuses))
     stale = sorted(
         name for name in EXPECTED_SMOKE_RECEIPTS
-        if name in receipt_provenance and not receipt_provenance[name]["createdByThisRun"]
+        if not receipt_provenance.get(name, {}).get("createdByThisRun", False)
     )
     bad_statuses = {k: v for k, v in receipt_statuses.items() if v not in {"VERIFIED", "VERIFIED_SESSION_SPECIFIC"}}
     command_failures = [c["name"] for c in calls if c["exitCode"] != 0]
@@ -946,7 +1012,7 @@ def cmd_smoke(args: argparse.Namespace) -> int:
         "unexpectedReceiptStatuses": bad_statuses,
         "commandFailures": command_failures,
         "status": "PARTIAL" if degraded else "VERIFIED_SESSION_SPECIFIC",
-        "limits": "Aggregate status requires a fresh run-owned results directory, every expected operation receipt created after this run started, and successful commands; zero exit without output cannot inherit stale receipts.",
+        "limits": "Aggregate status requires a fresh run-owned results directory, every expected receipt to have been absent at run start and present afterward as a safe regular file, and successful commands. This freshness proof does not defend against hostile concurrent writes by the same user.",
     }
     out = results / "runtime-smoke.json"
     write_json(out, receipt)

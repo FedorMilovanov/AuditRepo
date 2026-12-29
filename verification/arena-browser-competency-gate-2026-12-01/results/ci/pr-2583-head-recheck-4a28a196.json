@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "recordType": "historical-normalized-readonly-github-api-recheck-summary",
+  "historicalEvidenceCutoff": "2026-12-01",
+  "currentRefRevalidationDate": "2026-12-29",
+  "supersededBy": "verification/arena-browser-competency-gate-2026-12-01/REPORT.md",
+  "snapshotSuperseded": true,
+  "temporalCaution": {
+    "sourceReportedTimestampsLaterThanHistoricalCutoff": true,
+    "examples": {
+      "pullRequestUpdatedAt": "2026-12-24T16:42:12Z",
+      "latestCommitAuthoredAt": "2026-12-24T16:41:43Z",
+      "activeCheckRunStartedAt": "2026-12-24T16:41:57Z",
+      "readerJobLatestRunUpdatedAt": "2026-12-24T16:41:58Z",
+      "readerJobStartedAt": "2026-12-24T16:41:57Z"
+    },
+    "currentSessionDate": "2026-12-29",
+    "interpretation": "These values are preserved as returned by GitHub. They postdate the 2026-12-01 historical evidence cutoff but predate the current 2026-12-29 reconciliation. They do not establish a local fetch timestamp or QA execution date; the recorded PR/check state is historical and superseded by the current revalidation."
+  },
+  "sources": [
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2583",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/8c68656e4efcbb16e6cd952d4260f930e7a84f3d...4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4a28a196f220643f69d4acf8fb3b4bdb70fcde9a/check-runs",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4a28a196f220643f69d4acf8fb3b4bdb70fcde9a/status",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2583/reviews",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/issues/2583/comments"
+  ],
+  "pullRequest": {
+    "number": 2583,
+    "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2583",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "updatedAt": "2026-12-24T16:42:12Z",
+    "head": {
+      "sha": "4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+      "ref": "arena/f4bdf44c-gb-is-my-strength"
+    },
+    "base": {
+      "sha": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b",
+      "ref": "lane/system-reader-selection-safety-20261210"
+    },
+    "prAuthorLogin": "FedorMilovanov"
+  },
+  "comparisonWithPackagedHead": {
+    "packagedHead": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "currentHead": "4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+    "status": "ahead",
+    "aheadBy": 4,
+    "behindBy": 0,
+    "commits": [
+      {
+        "sha": "f66beff26d1ec9fe55a86105be5896a7a07844b0",
+        "authoredAt": "2026-12-24T14:33:56Z",
+        "subject": "test(reader): align mobile rate target contract floor"
+      },
+      {
+        "sha": "f762a52740d85c0a4ca089e80d6640bd4c2ed1af",
+        "authoredAt": "2026-12-24T14:45:32Z",
+        "subject": "fix(reader): keep History drawer clear of follow controls"
+      },
+      {
+        "sha": "2aa43a9240f26e8b257d56a7b24f9ce46b33cc3b",
+        "authoredAt": "2026-12-24T15:39:31Z",
+        "subject": "fix(reader): keep midrange series actions reachable"
+      },
+      {
+        "sha": "4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+        "authoredAt": "2026-12-24T16:41:43Z",
+        "subject": "fix(reader): keep W38 dark speed popup warm in inline header"
+      }
+    ],
+    "changedPaths": [
+      ".github/workflows/reader-controls-a11y.yml",
+      "research/reader-w57-pilot/MANIFEST.json",
+      "research/reader-w57-pilot/assets/reader_argon_first.css",
+      "research/reader-w57-pilot/assets/reader_editorial_consolidation.css",
+      "research/reader-w57-pilot/assets/reader_universal_preview.js",
+      "scripts/reader-controls-a11y-browser-contract.mjs",
+      "scripts/reader-share-browser-outcome-contract.cjs",
+      "scripts/reader-w57-browser-visual-qa.mjs",
+      "scripts/series-layout-browser-contract.mjs"
+    ]
+  },
+  "exactHeadCheckRunsAtRead": {
+    "headSha": "4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+    "total": 23,
+    "counts": {
+      "success": 20,
+      "skipped": 2,
+      "inProgress": 1,
+      "failure": 0
+    },
+    "combinedCommitStatus": {
+      "state": "pending",
+      "totalStatuses": 0
+    },
+    "currentHeadMenuContract": {
+      "name": "Chromium + WebKit full-site menu contract",
+      "conclusion": "success",
+      "runId": 51627086649,
+      "jobId": 159576953356,
+      "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086649/job/159576953356"
+    },
+    "interactiveAudit": {
+      "conclusion": "success",
+      "runId": 51627086465,
+      "jobId": 159581437910,
+      "successfulStep": "Runtime interactive audit with durable evidence"
+    },
+    "nonterminalCheck": {
+      "name": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+      "runId": 51627086772,
+      "jobId": 159576953995,
+      "status": "in_progress",
+      "startedAt": "2026-12-24T16:41:57Z",
+      "successfulStep": {
+        "number": 21,
+        "name": "W57 dark speed popup visual contract",
+        "conclusion": "success"
+      },
+      "nextStep": {
+        "number": 23,
+        "name": "Reader speed persistence browser contract",
+        "status": "in_progress"
+      },
+      "laterStepsPending": [
+        "Reader real assets visual matrix",
+        "Baptisty archival media real visual contract",
+        "Upload exact evidence"
+      ],
+      "completedStepsAtRefresh": [
+        22,
+        "Canonical mobile Reader browser contract"
+      ],
+      "note": "The job snapshot was refreshed after the initial exact-head query. Step 22 had completed successfully and step 23 was running; job remained nonterminal."
+    }
+  },
+  "sourceRecheck": {
+    "midrangeSharePrintOwner": {
+      "relevantCommentAt": "2026-12-24T15:28:42Z",
+      "sourceCommit": "2aa43a9240f26e8b257d56a7b24f9ce46b33cc3b",
+      "paths": [
+        "research/reader-w57-pilot/assets/reader_universal_preview.js",
+        "scripts/reader-share-browser-outcome-contract.cjs",
+        "scripts/reader-w57-browser-visual-qa.mjs",
+        "scripts/series-layout-browser-contract.mjs"
+      ],
+      "finding": "The source moves the original series utility actions into .np-u-narrow-series-actions at 1121–1359px and restores the same nodes to the native footer outside that range. The outcome contract queries all button[data-action=share/print] controls, requires exactly one enabled, visible, in-viewport, hit-testable owner, and assigns a 43.5px minimum to the midrange slot (31.5px native footer; 40px other owners). Its owner-width set includes 390, 1120, 1121, 1280, 1359, 1360 and 1440px. This source change addresses the reported parent/size mismatch without requiring duplicate buttons.",
+      "limit": "Source-level confirmation only. The encompassing exact-head browser job was still in progress; no standalone terminal result for every Share/Print viewport is claimed here."
+    },
+    "w38DarkSpeedPopup": {
+      "sourceCommit": "4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+      "cssUsesWarmTokens": true,
+      "contractChecks": [
+        "dark popup surface and border while Research is open and closed",
+        "six native speed choices and preserved active chip",
+        "warm rate numerals",
+        "light-theme popup does not retain the rejected dark navy"
+      ],
+      "readerArgonFirstCssManifestCheck": {
+        "sha256": "b2b6217fd996434c84dab340f9008c004424dcc810e5528fb01deb62e5f6486b",
+        "bytes": 155288,
+        "matchesCurrentHeadBlob": true,
+        "method": "Fetched the exact-head GitHub Contents API blob and independently recalculated SHA-256 and byte length, then compared with the same-head W57 MANIFEST.json entry."
+      },
+      "hostedStepConclusion": "success",
+      "containingJobConclusion": null,
+      "containingJobStatus": "in_progress"
+    }
+  },
+  "reviewAndAcceptance": {
+    "formalReviewCount": 0,
+    "requestedReviewers": 0,
+    "inspectedIssueCommentCount": 13,
+    "latestCommentAt": "2026-12-24T16:42:12Z",
+    "latestCommentSummary": "The newest PR comment announces the new exact head and queued verification, and says the W38 contract had not passed as of that comment; it is not affirmative visual acceptance.",
+    "explicitOwnerVisualAcceptance": "NOT_ESTABLISHED",
+    "basis": "No formal review was returned. The inspected comments include no affirmative owner visual-acceptance statement; the latest PR-author comment predates later hosted step success and explicitly described W38 verification as pending."
+  },
+  "historicalFailureBoundary": {
+    "priorHead": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "attempt1Cause": "UNRESOLVED",
+    "attempt2OnSameHead": "success per preserved historical snapshot",
+    "currentHeadMenuSuccess": "A new success at 4a28a196f220643f69d4acf8fb3b4bdb70fcde9a does not identify the cause of the old attempt-1 failure."
+  },
+  "exactHeadCheckRunsAtLatestRead": {
+    "headSha": "4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+    "total": 23,
+    "counts": {
+      "success": 20,
+      "skipped": 2,
+      "in_progress": 1,
+      "failure": 0
+    },
+    "combinedCommitStatus": {
+      "state": "pending",
+      "totalStatuses": 0
+    },
+    "checkRuns": [
+      {
+        "name": "interactive-audit",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:50:13Z",
+        "completedAt": "2026-12-24T17:04:29Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086465/job/159581437910"
+      },
+      {
+        "name": "Placement and asset autofix",
+        "status": "completed",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-24T16:41:51Z",
+        "completedAt": "2026-12-24T16:41:51Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086738/job/159576956295"
+      },
+      {
+        "name": "Canonical headline autofix",
+        "status": "completed",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-24T16:41:51Z",
+        "completedAt": "2026-12-24T16:41:51Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086748/job/159576956195"
+      },
+      {
+        "name": "Vosk loader retry contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:49Z",
+        "completedAt": "2026-12-24T16:43:06Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086843/job/159576954880"
+      },
+      {
+        "name": "Grok flag-ON and flag-OFF real Product browser contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:43:08Z",
+        "completedAt": "2026-12-24T17:17:51Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086490/job/159576954050"
+      },
+      {
+        "name": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+        "status": "in_progress",
+        "conclusion": null,
+        "startedAt": "2026-12-24T16:41:57Z",
+        "completedAt": null,
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086772/job/159576953995"
+      },
+      {
+        "name": "Validate source metadata without building dist",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:14Z",
+        "completedAt": "2026-12-24T16:42:29Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086748/job/159576953726"
+      },
+      {
+        "name": "Source and Chromium projection contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:57Z",
+        "completedAt": "2026-12-24T16:46:30Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086726/job/159576953723"
+      },
+      {
+        "name": "Browser contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:56Z",
+        "completedAt": "2026-12-24T16:42:41Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086738/job/159576953621"
+      },
+      {
+        "name": "Consent UI and reader-route browser contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:01Z",
+        "completedAt": "2026-12-24T16:54:21Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086522/job/159576953470"
+      },
+      {
+        "name": "Source contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:57Z",
+        "completedAt": "2026-12-24T16:42:15Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086738/job/159576953437"
+      },
+      {
+        "name": "Chromium + WebKit full-site menu contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:43:13Z",
+        "completedAt": "2026-12-24T17:05:29Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086649/job/159576953356"
+      },
+      {
+        "name": "Source and Chromium favorite-store contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:47Z",
+        "completedAt": "2026-12-24T16:46:55Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086526/job/159576953113"
+      },
+      {
+        "name": "Machine writer lease and workflow CAS contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:10Z",
+        "completedAt": "2026-12-24T16:42:44Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086560/job/159576953051"
+      },
+      {
+        "name": "Chromium WebKit reader semantic projection",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:30Z",
+        "completedAt": "2026-12-24T16:47:23Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086538/job/159576952969"
+      },
+      {
+        "name": "Consent, assets and release source contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:08Z",
+        "completedAt": "2026-12-24T16:42:35Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086522/job/159576952953"
+      },
+      {
+        "name": "audit",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:58Z",
+        "completedAt": "2026-12-24T16:42:10Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086656/job/159576952824"
+      },
+      {
+        "name": "Home Chromium WebKit contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:37Z",
+        "completedAt": "2026-12-24T16:50:11Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086465/job/159576952804"
+      },
+      {
+        "name": "Source and Chromium lifecycle contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:42:21Z",
+        "completedAt": "2026-12-24T16:43:00Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086540/job/159576952791"
+      },
+      {
+        "name": "Native owners + Chromium WebKit",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:53Z",
+        "completedAt": "2026-12-24T16:49:42Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086578/job/159576952730"
+      },
+      {
+        "name": "Real Vosk cache, audio and UI responsiveness",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:56Z",
+        "completedAt": "2026-12-24T16:43:48Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086488/job/159576952597"
+      },
+      {
+        "name": "Hermenevtika Chromium WebKit chrome contract",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:53Z",
+        "completedAt": "2026-12-24T16:46:05Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086465/job/159576952512"
+      },
+      {
+        "name": "validate",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-24T16:41:53Z",
+        "completedAt": "2026-12-24T16:42:08Z",
+        "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086464/job/159576952289"
+      }
+    ],
+    "readerControlsCheckRun": {
+      "name": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+      "status": "in_progress",
+      "conclusion": null,
+      "startedAt": "2026-12-24T16:41:57Z",
+      "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086772/job/159576953995"
+    }
+  },
+  "latestReaderJobSnapshot": {
+    "runId": 51627086772,
+    "jobId": 159576953995,
+    "headSha": "4a28a196f220643f69d4acf8fb3b4bdb70fcde9a",
+    "runStatus": "in_progress",
+    "runConclusion": null,
+    "jobName": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+    "jobStatus": "in_progress",
+    "jobConclusion": null,
+    "sourceReportedRunUpdatedAt": "2026-12-24T16:41:58Z",
+    "sourceReportedStartedAt": "2026-12-24T16:41:57Z",
+    "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51627086772/job/159576953995",
+    "steps": [
+      {
+        "number": 21,
+        "name": "W57 dark speed popup visual contract",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 22,
+        "name": "Canonical mobile Reader browser contract",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 23,
+        "name": "Reader speed persistence browser contract",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 24,
+        "name": "Reader real assets visual matrix",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 25,
+        "name": "Baptisty archival media real visual contract",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "number": 26,
+        "name": "Upload exact evidence",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "interpretation": "At this refresh steps 21–23 had succeeded, step 24 (Reader real assets visual matrix) was in progress, steps 25–26 were pending. The job and run were nonterminal."
+  }
+}
