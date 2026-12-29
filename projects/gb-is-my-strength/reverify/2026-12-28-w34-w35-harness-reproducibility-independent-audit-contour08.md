@@ -60,3 +60,20 @@ Per the wave-35 package `FORENSICS-W35-HARNESS-INTEGRITY-475e575d.md` (agent `HE
 
 - Owner acceptance of the second-agent reproduction (point 08) would make the WebKit install an authoritative receipt; that acceptance is out of my authority — it stays PENDING by design.
 - When a buildable sandbox (Node ≥22.23.4) exists, re-running `repro/reader-findings-repro.mjs` with `WEBKIT_LAUNCHER=/home/user/arena-webkit-clean3/launcher.sh` is the single highest-value unblocked action, and the CI recipe for it is not written anywhere in the repo.
+
+## 6. Addendum — wave-36 closed 2 of the 6 gaps (2026-12-29, read-only re-check)
+
+**Anchors:** this note (2026-12-28, AuditRepo `f11faa909` / PR #877) vs AuditRepo main `6a882b81` (post-#883 wave-36 / #882 / #887) on `2026-12-29`. Read-only; no new claims about Product; no existing rows touched; no new rows admitted; no closures made.
+
+| # | Gap as recorded (2026-12-28) | Status 2026-12-29 |
+|---|---|---|
+| 1 | Node version not pinned in repo (build recipe in prose only) | **OPEN (unchanged)** — wave-36 §6 lists it as "owner-level, recorded not fixed here"; wave-36 itself used Node 22.23.4 via the npm `node` package (documented in §2 op 13), not a repo pin |
+| 2 | Harness header carried stale `8c68656e4` anchor | **CLOSED** — verified at the current file on main: anchor is taken from env `PRODUCT_SHA` (lines 67–71), hardcoded header retired (line 41–43), `schemaVersion: 2` / `harnessVersion: "w36"` present (line 63–64); merged via PR #883 |
+| 3 | Receipts carried no schema/version | **CLOSED** — receipts carry `schemaVersion: 2` (w35/w36 receipts read directly; harness line 63). v2 tagging is partial (no enforced schema yet — wave-36 §6 lists "receipt-schema enforcement beyond v2 tagging" as future work, not done) |
+| 4 | NSS 3.115 recipe documented in prose only | **OPEN (unchanged)** — recipe remains prose (FORENSICS-W34 §7 / FORENSICS-W36 §2 ops 15–18); not pinned as a versioned file on main |
+| 5 | WebKit legs at `475e575d` not run (audit's anchor) | **SUBSTANTIALLY CLOSED at current main `4c46b169`, PARTIAL at `475e575d`** — wave-36 (PR #883) ran the canonical harness with WebKit 27.2 (repo-pinned Debian-12 build, SHA-verified install, acceptance/interaction PASS) at Product `4c46b1693e19cc81ee27bc84f00524d5fe154745`: F1 4/4, F2 4/4, F3 3/4 (kak premise loud), F4 paper 6/6 + controls 0 errors, F5 2/2, on both engines (receipts `evidence/w36/`, md5s/verdicts read directly). At the audit's 2026-12-28 anchor `475e575d387399f5a846abfe44b98f1610378f2d` specifically, the recorded statement stands: wave-35 was Chromium-only ("WebKit NOT RUN (no launcher)") — 475e575d WebKit legs remain unrun |
+| 6 | Second-agent reproduction (point 08) | **OPEN (unchanged)** — owner acceptance of the second-agent install remains required; wave-36 ran the canonical harness, it is not a second-agent reproduction in the 2026-12-13 sense (different sandbox/engine-pairing), and the point-08 acceptance gate is not touched by this addendum |
+
+**What remains (honest):** gaps #1 (Node pin), #4 (NSS recipe versioning), #6 (point 08 owner acceptance) remain open, owner-level and recorded, not fixed here. Gap #2/#3 are closed on main; gap #5 is closed at the current anchor and remains open exactly at `475e575d`.
+
+**No new verdict on any F1–F5 finding, no closure of any row, no completion/production-acceptance claim.** This addendum re-states what the merged record (wave-36, #883) already establishes; it does not re-run anything.
