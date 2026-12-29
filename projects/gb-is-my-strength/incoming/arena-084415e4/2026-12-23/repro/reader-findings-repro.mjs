@@ -455,7 +455,11 @@ async function f5(browser, engineName) {
     // of the chip (focus-order flake), so retry the reopen+Shift+Tab up to 3 times.
     leg.shiftTabAttempts = [];
     for (let attempt = 0; attempt < 3; attempt++) {
-      await page.evaluate(() => { document.querySelector(".reader-mobile-speed-badge").focus(); });
+      // wave-38 settle: on WebKit the ArrowRight body-drop above can unmount the badge
+      // (w36-era race surfaced @6bc57ac4: querySelector null at loop focus). Re-wait,
+      // then focus null-safely; downstream predicates stay false-safe, verdict untouched.
+      await page.waitForSelector(".reader-mobile-speed-badge", { timeout: 8000 }).catch(() => {});
+      await page.evaluate(() => { const b = document.querySelector(".reader-mobile-speed-badge"); if (b) b.focus(); });
       await page.keyboard.press("Enter");
       await page.waitForTimeout(400);
       await page.keyboard.press("Shift+Tab");
