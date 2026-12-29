@@ -147,6 +147,54 @@ jobs:
     vendored_file.write_text("PINNED = False\n", encoding="utf-8")
     assert any("checksum mismatch" in error for error in verify_vendor(vendor, manifest))
 
+    duplicate_top_level = root / "duplicate-top-level.json"
+    duplicate_top_level.write_text(
+        '{"package":"Other","package":"PyYAML","version":"6.0.3",'
+        '"license":"MIT","files":{"parser.py":"' + digest + '"}}',
+        encoding="utf-8",
+    )
+    assert any("duplicate JSON object key 'package'" in error
+               for error in verify_vendor(vendor, duplicate_top_level))
+
+    duplicate_file_key = root / "duplicate-file-key.json"
+    duplicate_file_key.write_text(
+        '{"package":"PyYAML","version":"6.0.3","license":"MIT",'
+        '"files":{"parser.py":"' + digest + '","parser.py":"' + digest + '"}}',
+        encoding="utf-8",
+    )
+    assert any("duplicate JSON object key 'parser.py'" in error
+               for error in verify_vendor(vendor, duplicate_file_key))
+
+    non_object = root / "non-object.json"
+    non_object.write_text("[]", encoding="utf-8")
+    assert any("vendor manifest must be a JSON object" in error
+               for error in verify_vendor(vendor, non_object))
+
+with tempfile.TemporaryDirectory(prefix="auditrepo-workflow-vendor-symlink-") as temp:
+    root = Path(temp)
+    vendor = root / "vendor"
+    vendor.mkdir()
+    external = root / "outside.py"
+    external.write_text("PINNED = True\\n", encoding="utf-8")
+    link = vendor / "parser.py"
+    link.symlink_to(external)
+    digest = hashlib.sha256(external.read_bytes()).hexdigest()
+    manifest = root / "manifest.json"
+    manifest.write_text(json.dumps({
+        "package": "PyYAML", "version": "6.0.3", "license": "MIT",
+        "files": {"parser.py": digest},
+    }), encoding="utf-8")
+    assert any("must not be symbolic links" in error
+               for error in verify_vendor(vendor, manifest))
+
+    directory_target = root / "directory-target"
+    directory_target.mkdir()
+    (directory_target / "nested.py").write_text("PINNED = True\\n", encoding="utf-8")
+    directory_link = vendor / "linked-directory"
+    directory_link.symlink_to(directory_target, target_is_directory=True)
+    assert any("must not be symbolic links" in error
+               for error in verify_vendor(vendor, manifest))
+
 assert immutable_uses_error(f"actions/checkout@{PIN}") is None
 assert immutable_uses_error("./.github/actions/local") is None
 assert immutable_uses_error("actions/checkout@v4") is not None
