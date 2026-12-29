@@ -1,0 +1,259 @@
+{
+ "meta": "wave-35j: webspeech fallback breach — stub window.speechSynthesis (speak fires onstart via queueMicrotask, hold alive with timer); ember playing + breath both themes",
+ "run": {
+  "dark": {
+   "theme": "dark",
+   "before": {
+    "state": "idle",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Озвучка",
+    "ttsState": {
+     "version": 2,
+     "phase": "idle",
+     "engine": null,
+     "index": 0,
+     "partCount": 0,
+     "offset": 0,
+     "rate": 1,
+     "progress": 0,
+     "synthesisProgress": 0,
+     "error": null,
+     "nativePlaybackStarted": false,
+     "nativePlaybackError": null,
+     "voskPlaybackStarted": false,
+     "speechAvailability": "available"
+    },
+    "speechLog": []
+   },
+   "c1200": {
+    "state": "playing",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Пауза",
+    "ttsState": {
+     "version": 2,
+     "phase": "playing",
+     "engine": "webspeech",
+     "index": 0,
+     "partCount": 146,
+     "offset": 0,
+     "rate": 1,
+     "progress": 0,
+     "synthesisProgress": 0,
+     "error": null,
+     "nativePlaybackStarted": true,
+     "nativePlaybackError": null,
+     "voskPlaybackStarted": false,
+     "speechAvailability": "available"
+    },
+    "speechLog": [
+     {
+      "ev": "speak",
+      "text": "Введение",
+      "rate": 1
+     }
+    ]
+   },
+   "c3700": {
+    "state": "playing",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Пауза",
+    "ttsState": {
+     "version": 2,
+     "phase": "playing",
+     "engine": "webspeech",
+     "index": 0,
+     "partCount": 146,
+     "offset": 0,
+     "rate": 1,
+     "progress": 0,
+     "synthesisProgress": 0,
+     "error": null,
+     "nativePlaybackStarted": true,
+     "nativePlaybackError": null,
+     "voskPlaybackStarted": false,
+     "speechAvailability": "available"
+    },
+    "speechLog": [
+     {
+      "ev": "speak",
+      "text": "Введение",
+      "rate": 1
+     }
+    ]
+   },
+   "filterSamples": [
+    {
+     "filter": "none",
+     "animName": "none",
+     "state": "playing"
+    },
+    {
+     "filter": "none",
+     "animName": "none",
+     "state": "playing"
+    },
+    {
+     "filter": "none",
+     "animName": "none",
+     "state": "playing"
+    },
+    {
+     "filter": "none",
+     "animName": "none",
+     "state": "playing"
+    },
+    {
+     "filter": "none",
+     "animName": "none",
+     "state": "playing"
+    },
+    {
+     "filter": "none",
+     "animName": "none",
+     "state": "playing"
+    }
+   ],
+   "errors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ]
+  },
+  "light": {
+   "theme": "light",
+   "before": {
+    "state": "idle",
+    "htmlDark": false,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Озвучка",
+    "ttsState": {
+     "version": 2,
+     "phase": "idle",
+     "engine": null,
+     "index": 0,
+     "partCount": 0,
+     "offset": 0,
+     "rate": 1,
+     "progress": 0,
+     "synthesisProgress": 0,
+     "error": null,
+     "nativePlaybackStarted": false,
+     "nativePlaybackError": null,
+     "voskPlaybackStarted": false,
+     "speechAvailability": "available"
+    },
+    "speechLog": []
+   },
+   "c1200": {
+    "state": "playing",
+    "htmlDark": false,
+    "animName": "gbEmberBreath",
+    "filter": "drop-shadow(rgba(184, 137, 74, 0.36) 0px 0px 4.71914px)",
+    "anims": [
+     "gbEmberBreath"
+    ],
+    "aria": "Пауза",
+    "ttsState": {
+     "version": 2,
+     "phase": "playing",
+     "engine": "webspeech",
+     "index": 0,
+     "partCount": 146,
+     "offset": 0,
+     "rate": 1,
+     "progress": 0,
+     "synthesisProgress": 0,
+     "error": null,
+     "nativePlaybackStarted": true,
+     "nativePlaybackError": null,
+     "voskPlaybackStarted": false,
+     "speechAvailability": "available"
+    },
+    "speechLog": [
+     {
+      "ev": "speak",
+      "text": "Введение",
+      "rate": 1
+     }
+    ]
+   },
+   "c3700": {
+    "state": "playing",
+    "htmlDark": false,
+    "animName": "gbEmberBreath",
+    "filter": "drop-shadow(rgba(184, 137, 74, 0.267) 0px 0px 3.48991px)",
+    "anims": [
+     "gbEmberBreath"
+    ],
+    "aria": "Пауза",
+    "ttsState": {
+     "version": 2,
+     "phase": "playing",
+     "engine": "webspeech",
+     "index": 0,
+     "partCount": 146,
+     "offset": 0,
+     "rate": 1,
+     "progress": 0,
+     "synthesisProgress": 0,
+     "error": null,
+     "nativePlaybackStarted": true,
+     "nativePlaybackError": null,
+     "voskPlaybackStarted": false,
+     "speechAvailability": "available"
+    },
+    "speechLog": [
+     {
+      "ev": "speak",
+      "text": "Введение",
+      "rate": 1
+     }
+    ]
+   },
+   "filterSamples": [
+    {
+     "filter": "drop-shadow(rgba(184, 137, 74, 0.267) 0px 0px 3.48991px)",
+     "animName": "gbEmberBreath",
+     "state": "playing"
+    },
+    {
+     "filter": "drop-shadow(rgba(184, 137, 74, 0.37) 0px 0px 4.82917px)",
+     "animName": "gbEmberBreath",
+     "state": "playing"
+    },
+    {
+     "filter": "drop-shadow(rgba(184, 137, 74, 0.11) 0px 0px 1.41993px)",
+     "animName": "gbEmberBreath",
+     "state": "playing"
+    },
+    {
+     "filter": "drop-shadow(rgba(184, 137, 74, 0.016) 0px 0px 0.20407px)",
+     "animName": "gbEmberBreath",
+     "state": "playing"
+    },
+    {
+     "filter": "drop-shadow(rgba(184, 137, 74, 0.28) 0px 0px 3.66866px)",
+     "animName": "gbEmberBreath",
+     "state": "playing"
+    },
+    {
+     "filter": "drop-shadow(rgba(184, 137, 74, 0.365) 0px 0px 4.79614px)",
+     "animName": "gbEmberBreath",
+     "state": "playing"
+    }
+   ],
+   "errors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ]
+  }
+ }
+}

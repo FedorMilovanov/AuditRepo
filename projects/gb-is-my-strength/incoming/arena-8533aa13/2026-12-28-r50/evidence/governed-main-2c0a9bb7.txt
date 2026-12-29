@@ -1,0 +1,9 @@
+governed pairs @Product MAIN 2c0a9bb7c91ed7cb1173c8488177877aeb79373b — wave52 recount (contents-API raw)
+compare fcf0510df...2c0a9bb7: ahead=16 commits files=9 (home chrome styles, index.astro, home contract, scripts labs, reference docs/png); governed files NOT in changed list
+
+ css bytes 244578 md5[:8]= dc88e38e
+css/floating-cluster.css?v=dc88e38e
+ argon sha256=df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816
+ preview sha256=705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df
+ manifest: reader_argon_first.css df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816 155948
+ manifest: reader_universal_preview.js 705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df 156584

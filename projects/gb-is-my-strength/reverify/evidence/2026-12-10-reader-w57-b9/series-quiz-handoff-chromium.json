@@ -1,0 +1,216 @@
+{
+  "base": "http://127.0.0.1:36051",
+  "checks": [
+    {
+      "label": "chromium Gill II: one inline owner, no Learning or legacy quiz",
+      "ok": true,
+      "detail": "{\"learning\":false,\"study\":1,\"quizLegacy\":0,\"series\":32,\"inline\":true}"
+    },
+    {
+      "label": "chromium Gill II: own series bank 32",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium article quiz 4 editorial questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium Perereread current article: fragment+focus",
+      "ok": true,
+      "detail": "#sec-canticles"
+    },
+    {
+      "label": "chromium return after source retains answered question",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium Analytics: same DOM, continue question 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium Escape restores native sheet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium article final score and series opt-in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium series mode selected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium shuffled series wrong answer correctly marked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium shuffled series correct answer correctly marked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium series source hyperlink present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium cross-article source navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium Back restores same series question",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium mobile wrong-answer path: corrected question and answer are authored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium mobile wrong-answer path: incorrect answer graded correctly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium mobile wrong-answer path: explanation agrees with Gill II chronology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium mobile wrong-answer path: reread link targets the correcting section",
+      "ok": true,
+      "detail": "http://127.0.0.1:36051/articles/dzhon-gill-chast-2-uchenyi/#sec-systematics"
+    },
+    {
+      "label": "chromium mobile correct-answer and reread path: corrected question and answer are authored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium mobile correct-answer and reread path: correct answer graded correctly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium mobile correct-answer and reread path: explanation agrees with Gill II chronology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium mobile correct-answer and reread path: reread link targets the correcting section",
+      "ok": true,
+      "detail": "http://127.0.0.1:36051/articles/dzhon-gill-chast-2-uchenyi/#sec-systematics"
+    },
+    {
+      "label": "chromium mobile correct-answer and reread path: reread destination exists and contains the correcting historical evidence",
+      "ok": true,
+      "detail": "Завершив к 1766 году девятитомный библейский комментарий, в 1769 году Гилл опубликовал A Body of Doctrinal Divinity в двух томах quarto — один из важнейших систематических трудов партикулярных баптистовИсторическая кальвинистская ветвь англ"
+    },
+    {
+      "label": "chromium no duplicate IDs on Gill II",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium Apostasy 30 series-only questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium no-data route: no blank Quiz or Learning",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium no uncaught Product JS errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium desktop W57: study in existing Research, no second sheet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium collapsed dock has its own row below the scrollport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium 900px desktop: quiz stays docked below and its compact drawer opens upward inside the pane",
+      "ok": true,
+      "detail": "{\"separate\":true,\"dockAtBottom\":true,\"drawerOpensUp\":true,\"drawerFitsPane\":true,\"drawerHeight\":320,\"drawerLimit\":320,\"drawerScrolls\":true}"
+    },
+    {
+      "label": "chromium 900px: final Analytics card reachable above open quiz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium final card responds while quiz remains open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium 500px desktop: dock remains bottom-pinned and quiz scrolls inside its upward drawer",
+      "ok": true,
+      "detail": "{\"separate\":true,\"dockAtBottom\":true,\"drawerOpensUp\":true,\"drawerFitsPane\":true,\"drawerHeight\":190,\"drawerLimit\":190,\"drawerScrolls\":true}"
+    },
+    {
+      "label": "chromium 500px: final Analytics card reachable above open quiz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium final card responds while quiz remains open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium 500px: collapsing quiz releases space without covering cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium standard desktop: inline article quiz fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium desktop correct-answer and reread path: corrected question and answer are authored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium desktop correct-answer and reread path: correct answer graded correctly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium desktop correct-answer and reread path: explanation agrees with Gill II chronology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "chromium desktop correct-answer and reread path: reread link targets the correcting section",
+      "ok": true,
+      "detail": "http://127.0.0.1:36051/articles/dzhon-gill-chast-2-uchenyi/#sec-systematics"
+    },
+    {
+      "label": "chromium desktop correct-answer and reread path: reread destination exists and contains the correcting historical evidence",
+      "ok": true,
+      "detail": "Завершив к 1766 году девятитомный библейский комментарий, в 1769 году Гилл опубликовал A Body of Doctrinal Divinity в двух томах quarto — один из важнейших систематических трудов партикулярных баптистовИсторическая кальвинистская ветвь англ"
+    }
+  ],
+  "failures": []
+}
