@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -174,6 +175,16 @@ jobs:
         encoding="utf-8",
     )
     assert verify_vendor(vendor, manifest) == []
+    if os.name != "nt":
+        external_manifest = root / "external-manifest.json"
+        external_manifest.write_text(manifest.read_text(encoding="utf-8"), encoding="utf-8")
+        linked_manifest = root / "linked-manifest.json"
+        linked_manifest.symlink_to(external_manifest)
+        assert any("pinned vendor manifest must not be a symbolic link" in error
+                   for error in verify_vendor(vendor, linked_manifest))
+        linked_manifest.unlink()
+        linked_manifest.write_bytes(external_manifest.read_bytes())
+        assert verify_vendor(vendor, linked_manifest) == []
     vendored_file.write_text("PINNED = False\n", encoding="utf-8")
     assert any("checksum mismatch" in error for error in verify_vendor(vendor, manifest))
 
