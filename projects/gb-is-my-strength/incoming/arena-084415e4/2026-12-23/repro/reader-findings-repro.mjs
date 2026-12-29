@@ -38,6 +38,11 @@
  * The F3 "edge toggle not found" tolerance remains but is now surfaced as a warning.
  * A skipped/errored engine is named in verdict.coverageNote — single-engine results
  * must never be read as both-engines PASS.
+ * Wave-36 (2026-12-28, agent arena-084415e4): receipt gains schemaVersion=2 and the
+ * Product anchor is taken from env PRODUCT_SHA (hardcoded 8c68656e4 header retired —
+ * CONTOUR-08 reproducibility-audit gap #2). F3 route legs record an explicit
+ * studyHost premise; a route without the host errors LOUDLY (counted
+ * not-reproduced, never filtered), with the premise named in the leg.
  * Every leg records engine versions so a later wave can compare like for like.
  */
 import fs from "node:fs";
@@ -55,9 +60,13 @@ const HERM = "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevti
 fs.mkdirSync(OUT, { recursive: true });
 
 const report = {
+  schemaVersion: 2, // wave-36: explicit receipt schema (v1 = waves 26-35 ad-hoc shapes)
+  harnessVersion: "w36",
   generatedAt: new Date().toISOString(),
   base: BASE,
-  anchor: "Product head 8c68656e4efcbb16e6cd952d4260f930e7a84f3d (PR #2583 candidate lane), strangler production-like build; wave-29 re-verification (main 782b3734 delta = audit-cohort only)",
+  anchor: process.env.PRODUCT_SHA
+    ? "Product " + process.env.PRODUCT_SHA + ", strangler production-like build"
+    : "Product SHA not supplied (set PRODUCT_SHA per run) — anchor recorded in the wave receipt",
   engines: {},
   findings: {},
 };
@@ -96,6 +105,10 @@ async function newPage(browser, theme, vp) {
 async function gotoSettled(page, url, wait = 1500) {
   await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
   await page.waitForTimeout(wait);
+  // wave-36 settle robustness: WPE WebKit can mount reader chrome after networkidle
+  // (F5 smoke @4c46b169 raced .reader-mobile-speed-badge mount and crashed exit 2).
+  // Wait (best-effort, caught) for reader chrome to exist; verdict logic untouched.
+  await page.waitForSelector(".mobile-top-bar, .gb-floater, .gbs-theme-corner", { timeout: 12000 }).catch(() => {});
 }
 const rect = (r) => (r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) } : null);
 
@@ -104,6 +117,7 @@ async function f1(browser, engineName) {
   for (const theme of ["light", "dark"]) {
     const { ctx, page } = await newPage(browser, theme, { width: 390, height: 844 });
     await gotoSettled(page, BASE + GILL);
+    await page.waitForSelector(".reader-mobile-speed-badge", { timeout: 15000 }).catch(() => {}); // wave-36 settle (see gotoSettled note)
     const leg = { engine: engineName, theme, scenario: "F1 mobile speed rail @390x844" };
     // open the rail with a REAL tap on the badge
     const bc = await page.evaluate(() => { const b = document.querySelector(".reader-mobile-speed-badge"); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
@@ -258,7 +272,8 @@ async function f3(browser, engineName) {
     const leg = { engine: engineName, route: route.name, scenario: "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)" };
     leg.bodyClasses = await page.evaluate(() => ({ body: document.body.className.slice(0, 120), root: (document.getElementById("npUniversalDemo") || {}).className?.slice(0, 120) || null }));
     const sum = await page.evaluate(() => { const s = document.querySelector("#gbAnalyticsStudy > summary"); if (!s) return null; s.scrollIntoView({ block: "center", behavior: "auto" }); return true; });
-    if (!sum) { leg.error = "quiz summary not found on this route"; report.findings.F3.legs.push(leg); await ctx.close(); continue; }
+    leg.studyHostPresent = await page.evaluate(() => Boolean(document.querySelector("#gbAnalyticsStudy")));
+    if (!sum) { leg.error = "quiz summary not found on this route — studyHostPresent=" + leg.studyHostPresent + " (route premise: standalone routes without the study host error loudly and count as not-reproduced)"; report.findings.F3.legs.push(leg); await ctx.close(); continue; }
     let clicked = false;
     for (let attempt = 0; attempt < 4 && !clicked; attempt++) {
       await page.waitForTimeout(300);
@@ -423,6 +438,7 @@ async function f5(browser, engineName) {
   for (const theme of ["light", "dark"]) {
     const { ctx, page } = await newPage(browser, theme, { width: 390, height: 844 });
     await gotoSettled(page, BASE + GILL, 1400);
+    await page.waitForSelector(".reader-mobile-speed-badge", { timeout: 15000 }).catch(() => {}); // wave-36 settle (see gotoSettled note)
     const leg = { engine: engineName, theme, scenario: "F5 keyboard speed selection @390x844" };
     // (a) Enter on badge opens, focus stays on badge, arrows there do nothing
     await page.evaluate(() => { document.querySelector(".reader-mobile-speed-badge").focus(); });
