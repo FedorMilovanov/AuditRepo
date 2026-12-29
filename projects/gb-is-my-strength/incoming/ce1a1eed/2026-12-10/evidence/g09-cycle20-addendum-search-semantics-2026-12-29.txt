@@ -1,0 +1,38 @@
+G09 CYCLE-20 ADDENDUM — SEARCH LISTBOX SEMANTICS (errata to observation B) — 2026-12-29
+(AuditRepo ШТУРМАН; supplement to g09-cycle20-pr2614-verify-2026-12-29.txt, PR #910)
+
+ERRATA: cycle-20 observation B («Ваф» prefix → 0 suggestions framed as a
+suggestion-surfacing anomaly for the #2614 author) is RETRACTED as framed.
+Source-level mechanism (Product #2614 @4ac03bb4, inherited candidate lineage):
+
+- src/components/genealogy/search.ts:54-67 searchGenealogyPeople: prefix match
+  on name.ru scores 5, so «ваф» DOES match Вафуил (single result).
+- search.ts:85-96 automaticGenealogySearchResult: "Auto-select only when the
+  query is unambiguous" — results.length===1 returns that person for ANY
+  prefix length (not only exact names).
+- GenealogyTree.tsx:208: searchNeedsChoice = trim && !searchMatch &&
+  searchResults.length > 1 — the listbox (role=option list, L818) renders
+  ONLY for multi-result queries without an automatic match.
+
+Empirical confirmation (rig :4324, errors []): typing «Ваф» sets
+data-genealogy-search-result-count="1", renders 0 options, and centers the
+canvas on the Вафуил node (rect top=374 left=617, in view) — identical
+auto-jump to the exact-name case. Frame g09-c20e-vaf-jump.png
+md5 0b4d1212e7a27522aec4d8448f16c79b.
+
+UNIFIED BEHAVIOR (replaces A+B framing): >1 results → listbox with keyboard
+navigation (arena-activedescendant); exactly 1 result (exact name or unique
+prefix) → automatic canvas jump, no listbox, ArrowDown/Enter no-op. Same
+semantics verified on main rig @07709720 for exact names (cycle-20 probe:
+«Адам»→0, prefixes multi-result). By-design code path with an in-source
+rationale comment; NOT a #2614 defect and NOT an index gap (Вафуил present
+in search-index.json and in runtime persons).
+
+Residual keyboard nuance (unchanged, belongs to L277/L278 context, no new
+row): after a unique-result auto-jump, reaching the detail panel by keyboard
+alone requires traversing to the node — subject to the L278 edge burden
+(171 focusable edges before Adam on this candidate). Mouse/touch path
+verified working (jump → node click → panel) on all rigs.
+
+No disposition changes from cycle-20. MASTER still untouched (#897
+sequencing); this addendum rides the own lane.
