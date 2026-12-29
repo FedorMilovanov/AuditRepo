@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-10",
+  "project": "gb-is-my-strength",
+  "sourceRepository": "FedorMilovanov/gb-is-my-strength",
+  "sourceSha": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "sourceRefAtCapture": "refs/heads/main",
+  "sourceRefShaAtCapture": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "sourceArchive": {
+    "url": "https://codeload.github.com/FedorMilovanov/gb-is-my-strength/tar.gz/475e575d387399f5a846abfe44b98f1610378f2d",
+    "sha256": "6804402043ddf129f88230fa0db9e2fc6a886f71b0800db449d4319cc67d1312",
+    "archiveRoot": "gb-is-my-strength-475e575d387399f5a846abfe44b98f1610378f2d/",
+    "extractionMode": "fresh disposable extraction"
+  },
+  "buildSource": {
+    "kind": "exact-codeload-commit-archive",
+    "buildRoot": "/tmp/product-exact-build",
+    "syntheticProductSnapshotUsedAsBuildSource": false,
+    "productCheckoutModified": false,
+    "distCommittedToProduct": false
+  },
+  "toolchain": {
+    "node": "v22.23.4",
+    "astro": "7.4.12",
+    "pagefind": "1.5.2",
+    "buildInstant": "2026-12-10T00:00:00.000Z"
+  },
+  "commands": {
+    "productionLikeBuild": "npm run strangler:build:production-like",
+    "pagefind": "npm run pagefind:build:dist"
+  },
+  "results": {
+    "astroCheck": {
+      "errors": 0,
+      "warnings": 0,
+      "hints": 7,
+      "status": "PASS"
+    },
+    "productionLikeBuild": {
+      "pages": 115,
+      "copiedLegacyFiles": 1088,
+      "status": "PASS"
+    },
+    "pagefind": {
+      "pages": 106,
+      "words": 29349,
+      "status": "PASS"
+    },
+    "distFiles": 1561
+  },
+  "logs": {
+    "productionLikeBuildSha256": "bf9daac1cb3511e39ac6081ee75666bd035272b5cea0912b4e6e715cd0aa554f",
+    "pagefindSha256": "9eaad07ba72a5c0a6db9bef12eecd88df0d538fd971e57c0f90ef2ceabe95687"
+  },
+  "readOnlyBoundary": {
+    "sourceFilesModified": false,
+    "productRepositoryModified": false,
+    "auditRepoContainsDist": false,
+    "historicalReleaseEvidencePromoted": false
+  }
+}
