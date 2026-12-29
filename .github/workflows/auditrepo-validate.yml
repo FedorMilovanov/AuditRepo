@@ -208,7 +208,7 @@ jobs:
           retention-days: 14
 
       - name: Verify clean tracked tree
-        run: git diff --exit-code
+        run: git diff HEAD --exit-code
 
 # Full matrix/evidence coverage and repository-history forensic are intentionally
 # periodic/manual in auditrepo-deep-audit.yml. Ordinary documentation and intake
