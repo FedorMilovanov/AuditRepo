@@ -1063,3 +1063,13 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **CLOSED as verified-current at `63c832e92`** — main→live delivery demonstrably restored and pointed at current main. Re-open requires a fresh admission with reproduced `Promote exact readiness candidate` failures at a current head; the 7-head stall evidence (r55) remains the regression fingerprint.
 - Arithmetic: systems 21→20, active 64→63 (direct 39, improvements 3, residual 1 unchanged); summary table + section header + this ledger + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
 - Evidence: `../incoming/arena-8533aa13/2026-12-29-r57/REPORT.md`, `evidence/live-current.json`, `evidence/live-immutable-52553050977-1.json`; admission r55, narrowing r56.
+
+## 2026-12-29 — Wave 11 current-main defect admissions at `63c832e9` (skip-link target focus, map-engine intervals, glossary recovery)
+
+- Scope: admit `+3 direct` rows on `main@63c832e9`: `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`, `GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK`, `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`. No closure claimed.
+- Product evidence:
+  - `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`: `32` `.astro` files emit `.skip-link`, while `83` target `<main>`/`<div>` nodes (`id="main-content"`/`"content"`, incl. `HomeMain.astro:23`) omit `tabindex="-1"` vs `10` with `tabindex` (`0` JS skip-link focus handlers in `js/`); open candidate `PR #2626`.
+  - `GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK`: Node VM reproducer on shipped `karty/_engine/map-engine.js` (`:1808-1820`, `:4044-4052`, `:4165-4176`) proves `150ms` `progressInterval` and `120ms` `zoomRepeatTimer` leak past `touchcancel` and `instance.destroy()` (`zoomTickExecutedAfterDestroy: true`); open candidate `PR #2627`.
+  - `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`: Node VM reproducer on shipped `js/glossary.js` (`:6,12`) proves transient `fetch("/data/glossary.json")` failure leaves `hasDict: false` with `0` `online`/`visibilitychange` retry listeners (`autoRetriedOnOnline: false`); open candidate `PR #2619`.
+- Arithmetic: direct `39 → 42`, active `63 → 66` (`3` improvements, `1` residual, `20` systems unchanged after wave-59 closure); `MASTER_BUG_MATRIX.md` summary table, section header, and top note updated together.
+- Evidence: `../verification/2026-12-29-wave11-gb-main-63c832e9-new-defects/REPORT.md` and `evidence/wave11-gb-new-defects.json`.
