@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "record_type": "read-only exact-head hosted-check completion and source-scope receipt",
+  "audit_repo": {
+    "branch": "arena/4e10987e-auditrepo",
+    "base_head_before_addendum": "bc6e6d241ef6134b0da85ca316e57468e5499f95",
+    "publication_base_head_after_fast_forward": "4d91b3041141649b83673e076fb0e1a218786480",
+    "publication_base_sync": "fast-forward to current main after PR #805; scoped evidence changes reapplied without conflicts",
+    "previous_w57_pr": {
+      "number": 786,
+      "state": "MERGED",
+      "merge_commit": "6fa1c0abd534ed4d17e8d47333fc1b6190a7edcd",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/786"
+    }
+  },
+  "product_pr": {
+    "repository": "FedorMilovanov/gb-is-my-strength",
+    "number": 2622,
+    "state": "OPEN",
+    "draft": true,
+    "base_branch": "main",
+    "base_sha": "077097203acb57556fc18fbc50c70e0763cafb4c",
+    "head_branch": "lane/reader-shared-rail-20261228",
+    "head_sha": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+    "ahead": 6,
+    "behind": 0,
+    "changed_files": 25,
+    "review_decision": "",
+    "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622"
+  },
+  "check_rollup": {
+    "total": 46,
+    "success": 43,
+    "skipped": 3,
+    "failure": 0,
+    "in_progress": 0
+  },
+  "hosted_runs": [
+    {
+      "id": 52493827262,
+      "workflow": "Reader Controls Accessibility",
+      "head_sha": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52493827262",
+      "skipped_step": "Publish canonical mobile failure details",
+      "failed_or_cancelled_steps": 0,
+      "artifacts": [
+        {
+          "id": 18136802541,
+          "name": "reader-controls-a11y-52493827262",
+          "size_bytes": 51978825,
+          "expired": false,
+          "downloaded_or_visually_inspected_by_this_audit": false
+        },
+        {
+          "id": 18135409528,
+          "name": "reader-mobile-canonical-52493827262",
+          "size_bytes": 925502,
+          "expired": false,
+          "downloaded_or_visually_inspected_by_this_audit": false
+        }
+      ]
+    },
+    {
+      "id": 52493827276,
+      "workflow": "Reader W57 pilot browser visual QA",
+      "head_sha": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52493827276",
+      "test_scope": "series integrated rail fold/unfold at 1121px; no article rail fold assertion in the cited W57 scenario"
+    },
+    {
+      "id": 52493827236,
+      "workflow": "Grok Hermeneutics Product Pilot",
+      "head_sha": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52493827236",
+      "article_fold_test": {
+        "route": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+        "flag_on_build_env": "PUBLIC_GB_GROK_HERMENEUTICS_PILOT=1",
+        "script": "scripts/grok-rail-pilot-browser-test.mjs",
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "tested_viewports_px": [390, 1199, 1200, 1440],
+        "fold_interaction_viewports_px": [1200, 1440],
+        "assertions": [
+          "fold-chevron containment during animation",
+          "68px compact rail geometry",
+          "compact-mode state",
+          "aria-expanded=false after fold",
+          "TOC inert after fold",
+          "article rail hidden at 1199 and visible at 1200"
+        ],
+        "direct_1121px_article_fold_assertion": false
+      },
+      "additional_exact_head_step": "reader-ux-stability-browser-contract.mjs tests Hermenevtika fold at 1440px"
+    }
+  ],
+  "owner_readback": {
+    "comment_id": 8183131709,
+    "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2622#issuecomment-8183131709",
+    "summary": "owner reports local detached-worktree build/contracts and exact-head hosted results; reports no Product edit/merge/deploy/closure; retains draft/visual-acceptance hold",
+    "local_counts_are_owner_report_not_this_audit_rerun": true
+  },
+  "article_toggle_scope": {
+    "candidate_source": "src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro",
+    "article_can_fold_at": "min-width:1121px, when nativeFold is enabled",
+    "native_fold_article_route": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+    "direct_article_fold_evidence": "exact-head Grok flag-on browser test at 1200px and 1440px; not at 1121px",
+    "direct_exact_head_w57_assertion": "series rail only at 1121px",
+    "residual_contract": "shared controls geometry/labels/shapes; no article-toggle activation",
+    "disposition": "coverage gap at the 1121px article boundary only; no article runtime defect reproduced"
+  },
+  "separate_product_deploy_run": {
+    "id": 52450994680,
+    "head_sha": "077097203acb57556fc18fbc50c70e0763cafb4c",
+    "failed_step": "Verify live service worker generation transition",
+    "cause": "unknown"
+  },
+  "audit_disposition": {
+    "matrix_row_closed_or_upgraded": false,
+    "product_writes": false,
+    "product_merge_or_release_acceptance": false,
+    "next_evidence": "exact-head article fold/state probe at 1120/1121/1199/1200px, including compact state persisted across the 1200px rail-visibility boundary; keep owner visual acceptance separate"
+  }
+}
