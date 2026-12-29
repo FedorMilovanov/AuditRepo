@@ -1,7 +1,7 @@
 # Wave 8 — Matrix Consolidation, Exact-Main Re-verification, and Upstream PR Screening
 
-- Audited anchor: `077097203acb57556fc18fbc50c70e0763cafb4c` (`FedorMilovanov/gb-is-my-strength` `main`, Merge PR `#2621`)
-- Upstream companion anchors: `FedorMilovanov/gb-is-my-strength` `PR #2624` (`dfbed1db`), `FedorMilovanov/TheLegendaryPoet` `main` (`267d40f6`), `PR #737` (`ab2b5ef6`), `PR #738` (`8b46e466`)
+- Audited anchors: `077097203acb57556fc18fbc50c70e0763cafb4c` (Merge PR `#2621`) and live re-probe on `6bc57ac44278699898bb8bca739a5b6462beefb1` (`FedorMilovanov/gb-is-my-strength` `main`, Merge PR `#2625`: `scripts/atlas-placement-browser-contract.mjs` only)
+- Upstream companion anchors: `FedorMilovanov/gb-is-my-strength` `PR #2624` (`dfbed1db`), `PR #2626` (`e9324f5b`), `PR #2613` (`8898b936`), `PR #2616` (`6ad0a988`), `PR #2617` (`e9d8d78b`); `FedorMilovanov/TheLegendaryPoet` `main` (`267d40f6`), `PR #737` (`ab2b5ef6`), `PR #738` (`8b46e466`)
 - Evidence artifact: [`evidence/wave8-matrix-facts.json`](evidence/wave8-matrix-facts.json) (`node audit_wave8_matrix_facts.mjs /tmp/gb-current`)
 - Prior wave evidence: [`../2026-12-29-wave7-post-max-solo-reaudit-and-tlp-screening/evidence/wave7-reaudit.json`](../2026-12-29-wave7-post-max-solo-reaudit-and-tlp-screening/evidence/wave7-reaudit.json)
 
