@@ -304,3 +304,24 @@ PR #1476 remains Draft, exact HEAD `e1ef530a...`: the first Ruff formatting fail
 The merged Svodka workflow was read in full. It is manual-only and offers only `validate`, `initialize-state`, `publish`; no migration/rebind operation exists. The existing initialize path requires the target ledger file to be absent and creates a new ledger, confirming it is not a continuity-preserving migration. The old protected ledger deletion commit `ca1c73e9...` has no associated push workflow run in the current lookup. Two observed manual runs remain validate and initialize-state against the predecessor digest; no Svodka publish dispatch observed. This is bounded evidence only; it does not prove absence of out-of-band publication.
 
 No code, state branch, publication schedule, or provider data was mutated in this wave. Comments were added to #1477 only; AuditRepo evidence was appended here.
+
+
+### 8.15 Recovered exact predecessor Svodka ledger — immutable evidence · 29 Dec 2026
+
+Fetched `content/telegram/svodka/rich-new-year-ledger.json` from state commit `08f6732f8a213f00e1d10fe34481cf93641e4bca`. Exact Git blob SHA: `608467611e9c616f722cc489eeb22b23af9bc3af`. Predecessor release digest: `sha256:b4c5c9a934fe246f0cca762502fc7f8e8b3c39b9b1ff84acf5908ea0b1ba6fe8`; successor release digest: `sha256:ca40872438b39284768b476580e7fddca70ef1fdf7c1f76b8f2af9121090f3e6`. Project/channel: `svodka` / `@deep_info_life`.
+
+All 12 records are `state=pending`, `provider_effect=impossible`; all have null dispatch_mode, workflow_run_id, workflow_run_attempt, document_sha256, message_id, message_url, published_at_utc and error. The exact publication IDs/schedule offsets are:
+- `svodka-rich-ny-akitu` — 2026-12-30T10:00:00+03:00
+- `svodka-rich-ny-quiz-akitu` — 2026-12-30T20:00:00+03:00
+- `svodka-rich-ny-grapes` — 2026-12-31T10:00:00+03:00
+- `svodka-rich-ny-quiz-grapes` — 2026-12-31T20:00:00+03:00
+- `svodka-rich-ny-janus` — 2027-01-01T10:00:00+03:00
+- `svodka-rich-ny-quiz-janus` — 2027-01-01T20:00:00+03:00
+- `svodka-rich-ny-jumps` — 2027-01-02T10:00:00+03:00
+- `svodka-rich-ny-quiz-jumps` — 2027-01-02T20:00:00+03:00
+- `svodka-rich-ny-oldnewyear` — 2027-01-03T10:00:00+03:00
+- `svodka-rich-ny-quiz-oldnewyear` — 2027-01-03T20:00:00+03:00
+- `svodka-rich-ny-world` — 2027-01-04T10:00:00+03:00
+- `svodka-rich-ny-quiz-world` — 2027-01-04T20:00:00+03:00
+
+This proves the old ledger's exact content and zero durable intent/run/receipt fields; it does not prove no out-of-band Telegram send occurred. A comment containing the exact IDs, schedules, both digests, blob SHA and qualification was added to #1477. Preserve the predecessor blob/commit as immutable evidence. Publication HOLD remains until owner-authorized migration/reset design, state-HEAD compare-and-swap and durable receipt are reviewed.
