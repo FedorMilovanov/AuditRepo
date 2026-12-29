@@ -1125,6 +1125,18 @@ const countPixels=async(page,selector)=>page.evaluate((selector)=>{
             const toolRows=toolTops.length?
               1+toolTops.slice(1).filter(top=>Math.abs(top-toolTops[0])>4).length:0;
             const body=dialog?.children[1],bodyRect=body?.getBoundingClientRect();
+            // W120c: actual text fragments and hit areas of every verse-copy control,
+            // including wrapped footer rows at synthetic 200% root text.
+            const verseActions=[...(dialog?.querySelectorAll('[data-atlas-verse-copy]')||[])].map(button=>{
+              const footer=button.closest('[data-atlas-verse-footer]'), r=button.getBoundingClientRect(), f=footer?.getBoundingClientRect();
+              const range=document.createRange();range.selectNodeContents(button);
+              const fragments=[...range.getClientRects()].filter(x=>x.width>0&&x.height>0);
+              return {width:r.width,height:r.height,inside:!!f&&r.left>=f.left-1&&r.right<=f.right+1&&r.top>=f.top-1&&r.bottom<=f.bottom+1,
+                textInside:fragments.every(x=>x.left>=r.left-1&&x.right<=r.right+1&&x.top>=r.top-1&&x.bottom<=r.bottom+1)};
+            });
+            if(!verseActions.length||verseActions.some(x=>x.width<44||x.height<44||!x.inside||!x.textInside))
+              throw Error('W120c verse action geometry '+JSON.stringify(verseActions));
+
             const title=dialog?.querySelector('#modal-divine-name-title');
             const banner=title?.closest('[data-modal-name-banner]');
             const bannerRect=banner?.getBoundingClientRect();

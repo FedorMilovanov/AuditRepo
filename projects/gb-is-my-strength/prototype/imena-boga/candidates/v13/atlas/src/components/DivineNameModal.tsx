@@ -509,12 +509,12 @@ export const DivineNameModal: React.FC<DivineNameModalProps> = ({
                   >
                     {v.synodal}
                   </p>
-                  <footer className="font-ui mt-2 flex items-center justify-between gap-2 text-xs font-semibold">
-                    <span style={{ color: 'var(--gb-accent)' }}>{v.ref}</span>
+                  <footer data-atlas-verse-footer className="font-ui mt-2 flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs font-semibold">
+                    <span className="min-w-0 break-words" style={{ color: 'var(--gb-accent)' }}>{v.ref}</span>
                     <button
                       type="button"
                       onClick={() => handleCopyVerse(v.synodal, v.ref, idx)}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors hover:opacity-85"
+                      data-atlas-verse-copy className="inline-flex min-h-[44px] min-w-[44px] max-w-full cursor-pointer flex-wrap items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gb-accent)]"
                       style={{
                         borderColor: 'var(--gb-border)',
                         backgroundColor: 'var(--gb-surface)',

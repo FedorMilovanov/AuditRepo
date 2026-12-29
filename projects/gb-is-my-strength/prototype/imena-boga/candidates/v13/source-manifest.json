@@ -64,8 +64,8 @@
       "bytes_normalized": 18399
     },
     "atlas/src/components/DivineNameModal.tsx": {
-      "sha256": "e977200391fc0e2e5c1190bc7a9fad9fbb7d73acb1620a09b5bbb561be19e981",
-      "bytes_normalized": 33427
+      "sha256": "a62a0ebc59abff60f1fe03fef9c47e2f4424b46683087017a21af2b2fe53ae05",
+      "bytes_normalized": 33689
     },
     "atlas/src/components/DivineNameTiltCard.tsx": {
       "sha256": "4021bbee5b3afdbd8204c8b8c6eebc8f02c930df3a146deaaf358d480fdd8ce9",
@@ -148,8 +148,8 @@
       "bytes_normalized": 1637
     },
     "checks/browser.cjs": {
-      "sha256": "cf18c17cd8d52663ea6154941b7e6ae180e376fa67fa75a1e18ab5c33631b11f",
-      "bytes_normalized": 95645
+      "sha256": "fc07159ad44976f0fb97bd018ba94fd451d9c0c3a6711e1e1e53364e2d82abc4",
+      "bytes_normalized": 96709
     },
     "checks/cls_witness.cjs": {
       "sha256": "489940b378750851c43263137262de733aaf5ac843637477bfcc093fe3b7a615",
