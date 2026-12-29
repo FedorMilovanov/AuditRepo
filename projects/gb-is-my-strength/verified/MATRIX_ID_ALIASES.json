@@ -422,6 +422,18 @@
     "GBS-W13-ARTWORK-GLUE-UNBOUND-MAP": {
       "status": "retired",
       "reason": "2026-12-28: closed by cycle-11 boundary re-verify at Product #2536 head 462af36f17395d738391245877bba01a5eea9e38 on /karty/avraam/ (artwork switch H→A, afterprint dispatch and museum-close click all 0 errors; glue-scoped atlasMap?.refreshLabels() in artwork.onchange, scope-bound map.refreshLabels() in afterprint). Historical token F-W13-1 aliases this retired canonical. See verified/CLOSURE_LEDGER.md entry 2026-12-28 and incoming/ce1a1eed/2026-12-10/evidence/g09-reconfirm-462af36f-2026-12-28.txt §3. Re-open requires fresh admission."
+    },
+    "GBS-GENEALOGY-OVERVIEW-SEMANTICS": {
+      "status": "retired",
+      "reason": "2026-10-28: FIXED-CURRENT at Product main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8 (runtime anchor 4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53); fresh browser matrix desktop/mobile and Light/Dark under reduced motion, canonical genealogy browser contract PASS. See reverify/2026-10-28-genealogy-atlas-resulting-main.md section 3 and reconciliation section 8. Registered 2026-12-29 by G09 cycle-16 matrix audit."
+    },
+    "GBS-GENEALOGY-POINTER-PANEL-STATE-DESYNC": {
+      "status": "retired",
+      "reason": "2026-10-28: FIXED-CURRENT at Product main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8 (runtime anchor 4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53); fresh browser matrix desktop/mobile and Light/Dark under reduced motion, canonical genealogy browser contract PASS. See reverify/2026-10-28-genealogy-atlas-resulting-main.md section 4 and reconciliation section 8. Registered 2026-12-29 by G09 cycle-16 matrix audit."
+    },
+    "GBS-GENEALOGY-RELATION-LABEL-DIRECTION": {
+      "status": "retired",
+      "reason": "2026-10-28: FIXED-CURRENT at Product main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8 (runtime anchor 4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53); fresh browser matrix desktop/mobile and Light/Dark under reduced motion, canonical genealogy browser contract PASS. See reverify/2026-10-28-genealogy-atlas-resulting-main.md section 5 and reconciliation section 8. Registered 2026-12-29 by G09 cycle-16 matrix audit."
     }
   },
   "ignoredTokens": []
