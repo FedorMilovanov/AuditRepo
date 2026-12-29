@@ -302,6 +302,27 @@ def main() -> int:
         expect_value_error(project, "alias registry must be a regular file")
 
     with tempfile.TemporaryDirectory() as temp:
+        malformed_evidence_matrix = (
+            MATRIX.replace("## CURRENT DEFECTS — 1", "## CURRENT DEFECTS — 2")
+            .replace("| Active work units | **4** |", "| Active work units | **5** |")
+            .replace("| Direct current defects | **1** |", "| Direct current defects | **2** |")
+            .replace(
+                "| `OPEN-ONE` | current defect | verification/current.md |",
+                "| `OPEN-ONE` | current defect | verification/current.md |\n"
+                "| `ORPHAN-ONE` | has no evidence path |  |",
+            )
+        )
+        project = write_project(pathlib.Path(temp), entries, matrix=malformed_evidence_matrix)
+        evidence = project / "verification" / "current.md"
+        # Ignoring a bad byte can synthesize a valid ID (ORPHAN- + 0xff + ONE)
+        # and falsely satisfy evidence ownership for an active matrix row.
+        evidence.write_bytes(b"# ORPHAN-\xffONE\n")
+        expect_value_error(project, "evidence Markdown must be valid UTF-8")
+        evidence.write_text("# ORPHAN-ONE\n", encoding="utf-8")
+        valid_report = build_report(project)
+        assert valid_report["problems"] == 0
+
+    with tempfile.TemporaryDirectory() as temp:
         direct_witness = (
             MATRIX.replace(
                 "| `OPEN-ONE` | current defect | verification/current.md |",

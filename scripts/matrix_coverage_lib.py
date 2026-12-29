@@ -150,7 +150,10 @@ def read_markdown(paths: Iterable[pathlib.Path]) -> dict[pathlib.Path, str]:
     result: dict[pathlib.Path, str] = {}
     for path in paths:
         if not path.is_symlink() and path.is_file() and path.suffix.lower() == ".md":
-            result[path] = path.read_text(encoding="utf-8", errors="ignore")
+            try:
+                result[path] = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError as error:
+                raise ValueError(f"{path}: evidence Markdown must be valid UTF-8") from error
     return result
 
 
