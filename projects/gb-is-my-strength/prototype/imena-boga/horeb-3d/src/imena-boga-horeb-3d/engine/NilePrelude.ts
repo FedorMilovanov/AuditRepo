@@ -25,12 +25,14 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.07;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xa6adb0);
-  scene.fog = new THREE.FogExp2(0xc6b7a0, 0.017);
-  const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 110);
+  scene.background = new THREE.Color(0x9eabb0);
+  // Aerial perspective: the previous uniform beige fog flattened the whole
+  // river into two polygonal color bands. Keep depth without opaque haze.
+  scene.fog = new THREE.FogExp2(0xabb3ab, 0.012);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 130);
   // Shoot FROM the river side: neither reeds nor the bank obscure the chest.
   const wideShot = moment === 'discovery'
     ? { x: -1.55, y: 2.15, z: 3.2, focusX: 1.85, focusY: .92, focusZ: -2.0 }
@@ -43,8 +45,8 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
   const skyGeo=new THREE.SphereGeometry(80,32,18);
   const skyPosition=skyGeo.getAttribute('position');
   const skyColors:number[]=[];
-  const dawn=new THREE.Color(0xe6b98d),blue=new THREE.Color(0x91a9b5),
-    lower=new THREE.Color(0x999f95);
+  const dawn=new THREE.Color(0xecc29b),blue=new THREE.Color(0x879faf),
+    lower=new THREE.Color(0x9da9aa);
   for(let i=0;i<skyPosition.count;i++){
     const y=skyPosition.getY(i)/80;
     const color=dawn.clone();
@@ -58,8 +60,8 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
   }));
   sky.name='nile-sunrise-sky';
   scene.add(sky);
-  const hemi = new THREE.HemisphereLight(0xf6e4cd, 0x4c5142, 1.95);
-  const sun = new THREE.DirectionalLight(0xffdbb0, 2.25);
+  const hemi = new THREE.HemisphereLight(0xf0e7d9, 0x56685b, 1.75);
+  const sun = new THREE.DirectionalLight(0xffd7a8, 2.05);
   sun.position.set(-8, 12, -18);
   scene.add(hemi, sun);
   const material = (color: number, roughness = 0.9) =>
@@ -357,10 +359,16 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
       radius: number, mat: THREE.Material,
     ) => {
       const delta=end.clone().sub(start);
-      const limb=new THREE.Mesh(new THREE.CylinderGeometry(radius*.84,radius,delta.length(),7),mat);
+      const limb=new THREE.Mesh(new THREE.CylinderGeometry(radius*.87,radius,delta.length(),12),mat);
       limb.position.copy(start).add(end).multiplyScalar(.5);
       limb.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
       root.add(limb);
+      for(const p of [start,end]){
+        const joint=new THREE.Mesh(new THREE.SphereGeometry(radius,12,9),mat);
+        joint.position.copy(p);
+        joint.scale.set(1,.86,.94);
+        root.add(joint);
+      }
     };
 
     function createFigure(
@@ -400,8 +408,8 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
       gown.name='linen-pleats';
       gown.position.y=.62;
       body.add(gown);
-      const upper=new THREE.Mesh(new THREE.SphereGeometry(1,24,14),garment);
-      upper.scale.set(.25,.31,.21);
+      const upper=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),garment);
+      upper.scale.set(.265,.315,.228);
       upper.position.y=1.28;
       body.add(upper);
       // A visible cross-fold at the waist joins fabric sections smoothly.
@@ -413,9 +421,44 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
       const neck=new THREE.Mesh(new THREE.CylinderGeometry(.095,.11,.18,8),skin);
       neck.position.y=1.59;
       body.add(neck);
-      const head=new THREE.Mesh(new THREE.SphereGeometry(.205,14,10),skin);
+      // W10D anatomical face volumes: silhouette readable at walking
+      // distance, without portraits, invented identity or photoreal claims.
+      const face=new THREE.Group();
+      face.name='sculpted-human-face';
+      const head=new THREE.Mesh(new THREE.SphereGeometry(.205,28,20),skin);
+      head.scale.set(.91,1.08,.84);
       head.position.y=1.78;
-      body.add(head);
+      face.add(head);
+      const nose=new THREE.Mesh(new THREE.ConeGeometry(.024,.085,12),skin);
+      nose.rotation.x=Math.PI/2;
+      nose.position.set(0,1.756,.171);
+      face.add(nose);
+      for(const side of [-1,1]){
+        const cheek=new THREE.Mesh(new THREE.SphereGeometry(1,14,9),skin);
+        cheek.scale.set(.060,.042,.018);
+        cheek.position.set(side*.100,1.730,.133);
+        face.add(cheek);
+        // The sculptural eye line is low contrast, not painted-on makeup.
+        const brow=new THREE.Mesh(new THREE.SphereGeometry(1,12,7),skin);
+        brow.scale.set(.060,.010,.008);
+        brow.position.set(side*.087,1.817,.147);
+        face.add(brow);
+        const eye=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),
+          material(0x6c5548,.95));
+        eye.scale.set(.010,.006,.004);
+        eye.position.set(side*.084,1.789,.166);
+        face.add(eye);
+      }
+      const chin=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),skin);
+      chin.scale.set(.065,.032,.026);
+      chin.position.set(0,1.619,.106);
+      face.add(chin);
+      const lips=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),
+        material(0x976a57,.99));
+      lips.scale.set(.055,.011,.011);
+      lips.position.set(0,1.677,.173);
+      face.add(lips);
+      body.add(face);
       const hair=new THREE.Mesh(
         new THREE.SphereGeometry(.218,14,10,0,Math.PI*2,0,Math.PI*.59),
         darkHair);
@@ -487,6 +530,27 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
         wrap.name='linen-shoulder-drape';
         wrap.position.y=1.34;
         body.add(wrap);
+        // A separate over-shoulder linen panel adds volumetric folds
+        // without a speculative emblem or a texture copied from a museum.
+        const panelGeo=new THREE.PlaneGeometry(1,1,24,18);
+        const pp=panelGeo.getAttribute('position');
+        const linenShades:number[]=[];
+        for(let p=0;p<pp.count;p++){
+          const u=pp.getX(p),v=.5-pp.getY(p);
+          const center=.17-v*.31;
+          const fold=.021*Math.sin(u*35+v*12)+.012*Math.cos(u*22-v*8);
+          pp.setXYZ(p,center+u*.38,1.48-v*.52+Math.sin(u*3)*.016,
+            .195+.048*Math.sin(v*3.1)+fold);
+          const shade=.96+.04*Math.cos(u*23+v*5)+.025*Math.sin(v*12);
+          linenShades.push(shade,shade*.993,shade*.976);
+        }
+        panelGeo.setAttribute('color',new THREE.Float32BufferAttribute(linenShades,3));
+        panelGeo.computeVertexNormals();
+        const panel=new THREE.Mesh(panelGeo,new THREE.MeshStandardMaterial({
+          color:0xc9d7d0,vertexColors:true,roughness:.97,side:THREE.DoubleSide,
+        }));
+        panel.name='royal-woven-linen-panel';
+        body.add(panel);
         const hairBand=new THREE.Mesh(new THREE.TorusGeometry(.208,.024,5,24),collar);
         hairBand.rotation.x=Math.PI/2;
         hairBand.position.y=1.87;
@@ -505,6 +569,7 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
       contactShadow.position.y=.023;
       fig.add(contactShadow);
       fig.position.set(x,bankHeight(x,z),z);
+      fig.rotation.y=royal?.20:gesture==='reach'?.36:-.12;
       fig.scale.setScalar(height/1.95);
       figures.add(fig);
     }
@@ -589,7 +654,10 @@ export function createNilePrelude(canvas: HTMLCanvasElement, reducedMotion: bool
     previousWalkTime=0;
     if(enabled){
       walk.x=NILE_WALK.startX;walk.z=NILE_WALK.startZ;
-      walk.yaw=NILE_WALK.startYaw;walk.pitch=NILE_WALK.startPitch;
+      // In rescue mode the actual figures are left of the basket: aim at
+      // the staging, not the old basket-only sightline through reeds.
+      walk.yaw=moment==='discovery'?.82:NILE_WALK.startYaw;
+      walk.pitch=moment==='discovery'?-.24:NILE_WALK.startPitch;
       canvas.dataset.nileMode='walk';
     }else{
       canvas.dataset.nileMode='shot';
