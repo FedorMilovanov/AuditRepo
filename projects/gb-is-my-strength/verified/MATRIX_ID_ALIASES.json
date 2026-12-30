@@ -514,6 +514,14 @@
     "GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN": {
       "status": "retired",
       "reason": "2026-12-30: closed as verified-current at Product main 1577c857 after wave-61 admission and wave-62 closure: PR #2631 replaced both dead links (Wayback archive copy; SermonAudio same session) and resolved the penelope.uchicago.edu TLS class as an identity-gated incomplete-chain warn-probe in the auditor; Source Link Audit run 52655323669 success @1577c8571. See verified/CLOSURE_LEDGER.md and incoming/arena-8533aa13/2026-12-30-r60/REPORT.md."
+    },
+    "GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK": {
+      "status": "retired",
+      "reason": "2026-12-30 wave-15 closure at Product main 1577c857 (PR #2627 58fc13ca): karty/_engine/map-engine.js tracks intervals via _intervals/_stopInterval, clears zoomRepeatTimer on touchcancel/pointercancel/blur/pagehide/destroy(), and passes Map Engine Correctness 52646614658 + Deploy 52655323707 + VM re-check (0 leaked intervals). See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md."
+    },
+    "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED": {
+      "status": "retired",
+      "reason": "2026-12-30 wave-15 retirement (candidate-only on rejected legacy PR #2536): all red L0 Noah witnesses were confined to divergent/rejected #2536, while scripts/genealogy-browser-contract.mjs:1337 passes on main-identical genealogy tree (52647769744 @f2563e0d == main@1577c857). See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md."
     }
   },
   "ignoredTokens": []
