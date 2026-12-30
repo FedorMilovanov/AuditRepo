@@ -186,5 +186,10 @@ the #2614 3D path.
 4. For the **missed-opportunities matrix**: the "SVG-first lab"/"anchored expansion" images show others did
    substantial craft work on the 2D register; none of it became the #2614 3D concept.
 
-Cross-links: `13_visual_verification_package.md` (updated package + protocol), `12_expanded_experiment.md`
+**Addendum:** the owner's **original reference images are now recovered and viewed** — 10 WebP in
+`docs/design-references/selected/01_genealogy_references/` (see `17_owner_references_recovered.md`). They are
+parchment/gold editorial references with portrait medallions. The earlier "owner refs not available" note is
+superseded.
+
+Cross-links: `13_visual_verification_package.md` (updated package + protocol), `17_owner_references_recovered.md`, `12_expanded_experiment.md`
 (A–F; A = MAX #2614 remains `VISUAL_NOT_TESTED`), `11_reference_study.md` (craft bar), `10_missed_opportunities_matrix.md`.

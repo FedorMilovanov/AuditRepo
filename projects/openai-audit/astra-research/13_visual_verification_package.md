@@ -29,7 +29,7 @@ the reviewer also needs the **final #2614 frames** (ask owner to re-export/attac
 
 | Attempt | Outcome | Consequence |
 |---|---|---|
-| Fetch owner's original reference images (REF04/06/09 etc.) | Not present as images in this workspace; only referred to by code identifiers in receipts (`REF04`, `REF06`, `REF09` in `visual-loop-tactile2536...txt`) | **Owner originals: `UNKNOWN`/not recoverable here** — request from owner |
+| Fetch owner's original reference images (REF04/06/09 etc.) | **FOUND & VIEWED** — 10 WebP in the Product repo `docs/design-references/selected/01_genealogy_references/` (since 2026-06-20, commit `6dd88607`); see `17_owner_references_recovered.md` | **Owner originals: RECOVERED** (downloaded via GitHub API, md5-matched to prior reports) |
 | Recover final #2614 frames from CI artifact `genealogy-spatial-browser-history-52614255724-1` | Artifact exists in GitHub but every download returned blob EOF; locally cached `43fa-browser-history.zip` is **0 bytes** (`file` → 0, `zipfile` invalid) | **Final product frames: `VISUAL_NOT_TESTED`** |
 | Read earlier TACTILE candidate frames in repo (`incoming/ce1a1eed/2026-12-10/evidence/img/tactile/`) | Files exist and were **actually viewed** (5 TACTILE + 3 g09 + 3 lab + 1 anchored-expansion + 1 homepage = 13 frames; details + observations in `15_visual_contact_sheet_observed.md`) | Usable as **"prior implementation"** inputs, NOT final product |
 | Read my own prototype renders (C/D/E/F) | `experiment-gallery.html` is a live page an agent can screenshot in a browser; no static PNGs committed (avoid committing generated artifacts) | Agent must open the page and screenshot |
@@ -93,7 +93,7 @@ For each material, blind to which is "ours":
 
 | Gap | Who can supply | Exact ask |
 |---|---|---|
-| Owner's original references | Owner | The reference images/links the bar is defined against (REF04/06/09 or the originals) |
+| Owner's original references | **Done** | Recovered from Product repo — `docs/design-references/selected/01_genealogy_references/` (10 WebP); see `17_owner_references_recovered.md` |
 | Final #2614 frames | Owner / CI operator | Re-run the browser-history job or attach the artifact (`genealogy-spatial-browser-history-52614255724-1`) as a zip in the repo / share |
 | Full 12-frame TACTILE #2536 set | Owner / auditor | The `v-*.jpg` frames referenced in the receipt (only a subset is in-repo here) |
 | Prototype C/D/E/F renders | Any agent with a browser | Open `experiment-gallery.html` (local file or served) and screenshot the 4×3 matrix |
