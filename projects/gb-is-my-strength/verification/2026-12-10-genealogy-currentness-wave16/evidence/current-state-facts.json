@@ -2,8 +2,8 @@
   "scope": "Read-only currentness re-audit; no Product repository writes.",
   "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "b9482f35b32afacff01096d48d4741f6a2d8223a",
-    "latestMainTreeSha": "6b20fdad4b18494391880404c378ed502cc999d4",
+    "latestMainSha": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+    "latestMainTreeSha": "14a67bfa3fe7790c93eddbde02e271dfe930d2c7",
     "latestMainMatrixCounts": {
       "direct": 42,
       "improvements": 3,
@@ -49,8 +49,10 @@
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/evidence/pr2632-witness.txt",
       "M\tprojects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle27-legacy-reverify-2026-12-30.txt",
+      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle28-folio-deep-2026-12-30.txt",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-split.jpg",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-tour.jpg",
+      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c28-compare.jpg",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/audit_wave16_gb_facts.mjs",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/evidence/wave16-gb-facts.json",
@@ -299,6 +301,23 @@
         "changedFileCount": 5,
         "updatedAt": "2026-12-30T09:54:26Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/943"
+      },
+      "942": {
+        "number": 942,
+        "title": "audit(gb/genealogy): cycle-28 folio lab deep links verified; print pagination not reproduced",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/ce1a1eed-auditrepo",
+        "headSha": "d4a09afd7f33d2aee66137e0317c50a1fbfaf2ea",
+        "baseRef": "main",
+        "baseSha": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:58:20Z",
+        "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+        "changedFileCount": 3,
+        "updatedAt": "2026-12-30T09:58:22Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/942"
       }
     },
     "changedFiles": {
@@ -843,6 +862,17 @@
         "genealogyRowsChanged": false,
         "activeCountChanged": false,
         "note": "Independent wave-66 witness that Product PR #2632 is a lab-only candidate; no route/data integration, active-row change, or count change."
+      },
+      {
+        "from": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+        "to": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+        "pullRequest": 942,
+        "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+        "mergedAt": "2026-12-30T09:58:20Z",
+        "changedPathCount": 3,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Cycle-28 deep-surface witness for the Product #2632 lab candidate; Chromium did not reproduce the README print-page claim. Distinct from #936 cycle 27; no active row/status/count changes."
       }
     ],
     "latestMainGenealogyRowsChangedByLatestMerge": [],
@@ -916,6 +946,16 @@
         }
       },
       "943": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "942": {
         "validate": {
           "status": "completed",
           "conclusion": "success"
@@ -1007,17 +1047,17 @@
       ],
       "remoteTip": "6ec951e8a8433846ad77836369a1321373be9c1a",
       "localHeadAfterMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
-      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch was subsequently synced through main@b9482f35."
+      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch was subsequently synced through main@3441bcd2 after #943/#942."
     },
     "assignedBranchRemoteTipAtRefresh": "6ec951e8a8433846ad77836369a1321373be9c1a",
-    "assignedBranchLocalHeadAfterLatestMainSync": "17d6e9b8c3797a852ab950013b8a2f4ebbc5072a",
+    "assignedBranchLocalHeadAfterLatestMainSync": "ac7571af3430de2f6e59038a9a5b3538f27f98c6",
     "untrackedPathsPreservedAtRefresh": 613,
     "untrackedPathsCollidingWithLatestMain": 0,
     "wave16SharedMatrixNote": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "presentOnAssignedBranch": true,
       "presentOnLatestMainAtRefresh": false,
-      "anchorMain": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+      "anchorMain": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
       "genealogyRowStatusOrCountChanged": false,
       "latestOverallActiveTotal": 66,
       "separateMainlineUpdates": [
@@ -1026,7 +1066,8 @@
         "#938 matrix order",
         "#939 live-source witness",
         "#940 non-gene cross-lane reverify",
-        "#943 wave-66 Product #2632 lab-only witness; no active-row or count change"
+        "#943 wave-66 Product #2632 lab-only witness; no active-row or count change",
+        "#942 cycle-28 deep-surface witness for lab-only Product #2632; print claim not reproduced; no row/status/count change"
       ]
     },
     "latestMainWave66Product2632WitnessPR943": {
@@ -1074,7 +1115,35 @@
           "conclusion": "success"
         }
       },
-      "subsequentMainSync": "b9482f35b32afacff01096d48d4741f6a2d8223a"
+      "subsequentMainSync": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659"
+    },
+    "latestMainCycle28Product2632ProbePR942": {
+      "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+      "mergedAt": "2026-12-30T09:58:20Z",
+      "headSha": "d4a09afd7f33d2aee66137e0317c50a1fbfaf2ea",
+      "baseSha": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+      "changedPaths": [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle28-folio-deep-2026-12-30.txt",
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c28-compare.jpg",
+        "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md"
+      ],
+      "productPR": 2632,
+      "productPRHeadShaAtProbe": "4a0ce6f719b32fc32a2fd5aeeccc750db3fe952e",
+      "cycle": 28,
+      "deepLinksVerifiedInChromium": true,
+      "printPaginationClaimReproducedInChromium": false,
+      "chromiumPrintPages": {
+        "mainView": 1,
+        "jacobPersonView": 2
+      },
+      "activeGenealogyRowStatusChanged": false,
+      "activeCountChanged": false,
+      "pr936Cycle27RowsRemainOpen": true,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "note": "Separate lab-candidate witness; not Product route/data integration and not a replacement for #936 cycle-27 re-verification."
     }
   },
   "product": {
