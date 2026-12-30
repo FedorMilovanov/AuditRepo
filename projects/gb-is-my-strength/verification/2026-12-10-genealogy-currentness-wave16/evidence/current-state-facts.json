@@ -2,8 +2,8 @@
   "scope": "Read-only currentness re-audit; no Product repository writes.",
   "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "10addc28214b1dfcab6c66f5af9647620101aef7",
-    "latestMainTreeSha": "f4170bf37ab1c54018e0b49692bc2ad42aebaa92",
+    "latestMainSha": "d62648f3502597e959446543be3b9849008aca3c",
+    "latestMainTreeSha": "944208b92771ae1d644627a57f2a4f3f16ed2662",
     "latestMainMatrixCounts": {
       "direct": 42,
       "improvements": 3,
@@ -73,6 +73,9 @@
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r65/README.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r65/REPORT.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r65/evidence/pr2633-witness.txt",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r66/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r66/REPORT.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r66/evidence/pr2634-witness.txt",
       "M\tprojects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle27-legacy-reverify-2026-12-30.txt",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle28-folio-deep-2026-12-30.txt",
@@ -473,15 +476,16 @@
         "state": "open",
         "draft": false,
         "headRef": "arena/4e10987e-auditrepo",
-        "headSha": "f6d6b411d77380c6dee3539a11b79cc985604c19",
+        "headSha": "20047347b608b6085ac0284d1554611c261a2da7",
         "baseRef": "main",
-        "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+        "baseSha": "10addc28214b1dfcab6c66f5af9647620101aef7",
         "mergeable": true,
-        "mergeStateStatus": "behind",
+        "mergeStateStatus": "behindLatestMainAfter952",
         "mergedAt": null,
         "changedFileCount": 5,
-        "updatedAt": "2026-12-30T10:27:46Z",
-        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/946"
+        "updatedAt": "2026-12-30T10:35:58Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/946",
+        "isBehindLatestMain": true
       },
       "951": {
         "number": 951,
@@ -505,6 +509,23 @@
           "mp3telegrambot"
         ],
         "containsGbGenealogyPaths": false
+      },
+      "952": {
+        "number": 952,
+        "title": "Волна 68 (r66, LIVE MAIN MATRIX): witness PR #2634 — governed целы, новый red exact-pins",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/8533aa13-auditrepo",
+        "headSha": "61376e1902077ccb286e93151ff53690847536ea",
+        "baseRef": "main",
+        "baseSha": "10addc28214b1dfcab6c66f5af9647620101aef7",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:52:59Z",
+        "mergeCommit": "d62648f3502597e959446543be3b9849008aca3c",
+        "changedFileCount": 5,
+        "updatedAt": "2026-12-30T10:53:02Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/952"
       }
     },
     "changedFiles": {
@@ -1140,6 +1161,17 @@
         "genealogyRowsChanged": false,
         "activeCountChanged": false,
         "note": "Wave-43 full Reader re-attestation plus separate SVG-detach browser witness; GB genealogy dispositions and count unchanged. validate/preflight passed."
+      },
+      {
+        "from": "10addc28214b1dfcab6c66f5af9647620101aef7",
+        "to": "d62648f3502597e959446543be3b9849008aca3c",
+        "pullRequest": 952,
+        "mergeCommit": "d62648f3502597e959446543be3b9849008aca3c",
+        "mergedAt": "2026-12-30T10:52:59Z",
+        "changedPathCount": 5,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Wave-68 witness for Product PR #2634. Matrix note explicitly reports no row/count change; Node Toolchain Contract exact-pins failure is candidate/owner evidence only. validate/preflight passed."
       }
     ],
     "latestMainGenealogyRowsChangedByLatestMerge": [],
@@ -1300,9 +1332,21 @@
         "preflight": {
           "status": "completed",
           "conclusion": "success"
-        }
+        },
+        "headSha": "20047347b608b6085ac0284d1554611c261a2da7",
+        "note": "These checks were green on the last pushed head before syncing #952."
       },
       "951": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "952": {
         "validate": {
           "status": "completed",
           "conclusion": "success"
@@ -1394,17 +1438,17 @@
       ],
       "remoteTip": "6ec951e8a8433846ad77836369a1321373be9c1a",
       "localHeadAfterMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
-      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch has now been synced locally through main@10addc28 after #943/#942/#947/#945/#944/#950/#949/#951/#948, and this snapshot precedes publication of the sync commit."
+      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch has been synced locally through main@d62648f3 after #943/#942/#947/#945/#944/#950/#949/#951/#948/#952; this snapshot precedes publication of the next sync commit."
     },
     "assignedBranchRemoteTipAtRefresh": "6ec951e8a8433846ad77836369a1321373be9c1a",
-    "assignedBranchLocalHeadAfterLatestMainSync": "3a4ec63e5d773667e5f25e0852424e9ce6009a14",
+    "assignedBranchLocalHeadAfterLatestMainSync": "81126535be70e61f2a334b01c0ea30bff977c0d9",
     "untrackedPathsPreservedAtRefresh": 613,
     "untrackedPathsCollidingWithLatestMain": 0,
     "wave16SharedMatrixNote": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "presentOnAssignedBranch": true,
       "presentOnLatestMainAtRefresh": false,
-      "anchorMain": "10addc28214b1dfcab6c66f5af9647620101aef7",
+      "anchorMain": "d62648f3502597e959446543be3b9849008aca3c",
       "genealogyRowStatusOrCountChanged": false,
       "latestOverallActiveTotal": 66,
       "separateMainlineUpdates": [
@@ -1418,11 +1462,11 @@
         "#947 wave-17 GB system-lane reverify; no genealogy-row or count change",
         "#945 validator-only Git worktree-pointer support; no matrix change",
         "#944 wave-17 glossary recheck; glossary row remains OPEN, no genealogy/count change",
-        "Open #949 cycle-29 lab candidate correction of #942 print test path; not current-main integration",
         "#950 wave-67 Product #2633 TTS-label witness; unrelated to GB genealogy, no count change",
         "Merged #949 cycle-29 correction of #942 lab test path; candidate-only, Product main unchanged",
         "Merged #951 audits three other projects; no GB genealogy/count change",
-        "Merged #948 wave-43 Reader/SVG-detach witness; no genealogy/count change"
+        "Merged #948 wave-43 Reader/SVG-detach witness; no genealogy/count change",
+        "Merged #952 wave-68 Product #2634 candidate-gate witness; no GB genealogy/count change"
       ]
     },
     "latestMainWave66Product2632WitnessPR943": {
@@ -1470,8 +1514,8 @@
           "conclusion": "success"
         }
       },
-      "subsequentMainSync": "10addc28214b1dfcab6c66f5af9647620101aef7",
-      "lastPushedHeadBeforeLatestSync": "f6d6b411d77380c6dee3539a11b79cc985604c19"
+      "subsequentMainSync": "d62648f3502597e959446543be3b9849008aca3c",
+      "lastPushedHeadBeforeLatestSync": "20047347b608b6085ac0284d1554611c261a2da7"
     },
     "latestMainCycle28Product2632ProbePR942": {
       "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
@@ -1644,6 +1688,26 @@
       "latestMainSha": "10addc28214b1dfcab6c66f5af9647620101aef7",
       "mergeCommit": "10addc28214b1dfcab6c66f5af9647620101aef7",
       "mergedAt": "2026-12-30T10:32:19Z"
+    },
+    "latestMainWave68PR952": {
+      "mergeCommit": "d62648f3502597e959446543be3b9849008aca3c",
+      "mergedAt": "2026-12-30T10:52:59Z",
+      "headSha": "61376e1902077ccb286e93151ff53690847536ea",
+      "baseSha": "10addc28214b1dfcab6c66f5af9647620101aef7",
+      "changedFileCount": 5,
+      "productCandidate": "PR #2634 on Product; witness only, Product repo remains read-only",
+      "matrixChange": "witness note only",
+      "reportedHostedFailures": [
+        "Shared Files Guard",
+        "Node Toolchain Contract (exact-pins)"
+      ],
+      "genealogyRowsChanged": false,
+      "activeCountChanged": false,
+      "latestMainActiveTotal": 66,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      }
     }
   },
   "product": {
