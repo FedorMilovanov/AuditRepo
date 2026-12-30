@@ -2,15 +2,15 @@
   "scope": "Read-only currentness re-audit; no Product repository writes.",
   "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "856c59c5f96b27435f4d71bc146fd96414f2c460",
-    "latestMainTreeSha": "017bca3ed6e880ece6f84222cc461e60a2e6e743",
+    "latestMainSha": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+    "latestMainTreeSha": "07ad950bbd0203db262800fe1b893505bc35af42",
     "latestMainMatrixCounts": {
-      "direct": 41,
+      "direct": 42,
       "improvements": 3,
       "residual": 1,
       "systems": 20
     },
-    "latestMainActiveTotal": 65,
+    "latestMainActiveTotal": 66,
     "latestMainNoahActiveRowPresent": false,
     "latestMainNahorRowPresent": true,
     "latestMainAliases": {
@@ -144,18 +144,121 @@
       "935": {
         "number": 935,
         "title": "wave-41: scoped revalidation @1577c857 + genealogy actualization (HEB arena-084415e4)",
-        "state": "open",
+        "state": "closed",
         "draft": false,
         "headRef": "arena/084415e4-auditrepo",
-        "headSha": "ef36c8bc697f7eabcfbe752bb57a269b7dbef6a3",
+        "headSha": "54cdb128cc3cf38357b741b0a73dec7882f301ce",
         "baseRef": "main",
-        "baseSha": "fdec6122d710229b1bbd0fb35356c50fa7385f0d",
-        "mergeable": true,
-        "mergeStateStatus": "behind",
-        "mergedAt": null,
-        "mergeCommit": "c9427fb0be6d512bdad35d6b991b00108299e73b",
+        "baseSha": "856c59c5f96b27435f4d71bc146fd96414f2c460",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:23:48Z",
+        "mergeCommit": "67db8b4f972e7c82d20f9727425875a799a79b88",
         "changedFileCount": 11,
+        "updatedAt": "2026-12-30T09:23:51Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/935"
+      },
+      "922": {
+        "number": 922,
+        "title": "audit(gb): reconcile resulting Product main 1577c857",
+        "state": "open",
+        "draft": false,
+        "headRef": "arena/72d45781-auditrepo",
+        "headSha": "29c1c32e590cdf402439c6ee10bd1b861313968f",
+        "baseRef": "main",
+        "baseSha": "af79456293d49d4c04fba9c4cddcfac30c7bf034",
+        "mergeable": false,
+        "mergeStateStatus": "dirty",
+        "mergedAt": null,
+        "mergeCommit": null,
+        "changedFileCount": 12,
+        "updatedAt": "2026-12-30T09:41:23Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/922"
+      },
+      "936": {
+        "number": 936,
+        "title": "audit(gb/genealogy): cycle-27 legacy route reverify @1577c857 — fresh witnesses on 4 rows",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/ce1a1eed-auditrepo",
+        "headSha": "eff5b30a1226c3b93ec7043758897783bc5a1963",
+        "baseRef": "main",
+        "baseSha": "62f8ebc81573015231b332d80e97b9882dc602da",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:43:12Z",
+        "mergeCommit": "f6af6e14d9aface3972ef7553744856cbb9aa930",
+        "changedFileCount": 4,
+        "updatedAt": "2026-12-30T09:48:20Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/936"
+      },
+      "937": {
+        "number": 937,
+        "title": "Волна 64 (r62, LIVE MAIN MATRIX): admission GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE; матрица 65→66",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/8533aa13-auditrepo",
+        "headSha": "b658979deb1cc1a7624387bff5ae4aec3ffb0f05",
+        "baseRef": "main",
+        "baseSha": "67db8b4f972e7c82d20f9727425875a799a79b88",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:36:48Z",
+        "mergeCommit": "ec7dc0c4419c7fd5cee9a17b696a9473cfaac5a7",
+        "changedFileCount": 6,
+        "updatedAt": "2026-12-30T09:48:25Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/937"
+      },
+      "938": {
+        "number": 938,
+        "title": "wave-42 matrix-order @1577c857: narrowing leads + probe42 witnesses (65 unchanged, no closures)",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/084415e4-auditrepo",
+        "headSha": "fa1f53220e37ef3404dffaa4578e71695af18dfc",
+        "baseRef": "main",
+        "baseSha": "ec7dc0c4419c7fd5cee9a17b696a9473cfaac5a7",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:39:06Z",
+        "mergeCommit": "af79456293d49d4c04fba9c4cddcfac30c7bf034",
+        "changedFileCount": 6,
+        "updatedAt": "2026-12-30T09:48:31Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/938"
+      },
+      "939": {
+        "number": 939,
+        "title": "Волна 65 (r63, LIVE MAIN MATRIX): live-witness SVG-detach — дефект live by source identity",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/8533aa13-auditrepo",
+        "headSha": "de673162f26ee2247076a9115d89aa05fe993d55",
+        "baseRef": "main",
+        "baseSha": "af79456293d49d4c04fba9c4cddcfac30c7bf034",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:41:04Z",
+        "mergeCommit": "62f8ebc81573015231b332d80e97b9882dc602da",
+        "changedFileCount": 5,
+        "updatedAt": "2026-12-30T09:41:06Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/939"
+      },
+      "940": {
+        "number": 940,
+        "title": "audit(gb,mc): wave-16 exact-main matrix reverify & narrowing @1577c857 / @5db70778",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/f2bcb980-auditrepo",
+        "headSha": "d545690675d78948e4816a1f6fc330ec1c8e50f6",
+        "baseRef": "main",
+        "baseSha": "f6af6e14d9aface3972ef7553744856cbb9aa930",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:46:34Z",
+        "mergeCommit": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+        "changedFileCount": 9,
+        "updatedAt": "2026-12-30T09:46:36Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/940"
       }
     },
     "changedFiles": {
@@ -337,12 +440,278 @@
           "additions": 12,
           "deletions": 10
         }
+      ],
+      "922": [
+        {
+          "path": "projects/gb-is-my-strength/PROGRAM_CLOSURE_MATRIX.md",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 10
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-10-current-main-reconciliation/REPORT.md",
+          "status": "modified",
+          "additions": 49,
+          "deletions": 39
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-10-current-main-reconciliation/evidence/current-main-facts.json",
+          "status": "modified",
+          "additions": 177,
+          "deletions": 29
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-resulting-main-1577-reconciliation/REPORT.md",
+          "status": "added",
+          "additions": 61,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-resulting-main-1577-reconciliation/audit_current_main_1577.mjs",
+          "status": "added",
+          "additions": 265,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-resulting-main-1577-reconciliation/evidence/current-main-1577-facts.json",
+          "status": "added",
+          "additions": 194,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577-chrome-label-recheck/REPORT.md",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577-chrome-label-recheck/audit_wave16_gb_chrome_label.mjs",
+          "status": "added",
+          "additions": 71,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577-chrome-label-recheck/evidence/wave16-gb-chrome-label.json",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577-chrome-label-recheck/evidence/wave16-gb-program-currency.json",
+          "status": "added",
+          "additions": 290,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/CLOSURE_LEDGER.md",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1
+        }
+      ],
+      "936": [
+        {
+          "path": "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle27-legacy-reverify-2026-12-30.txt",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-split.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-tour.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 4
+        }
+      ],
+      "937": [
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/README.md",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/REPORT.md",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/evidence/svg-detach-witness.txt",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/CLOSURE_LEDGER.md",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 3
+        }
+      ],
+      "938": [
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W42-MATRIX-ORDER-1577c857.md",
+          "status": "added",
+          "additions": 69,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/README.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/combined-wrapper.json",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/probe42-chromium.json",
+          "status": "added",
+          "additions": 211,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/probe42-webkit.json",
+          "status": "added",
+          "additions": 211,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 10
+        }
+      ],
+      "939": [
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r63/README.md",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r63/REPORT.md",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r63/evidence/live-svg-source.txt",
+          "status": "added",
+          "additions": 30,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1
+        }
+      ],
+      "940": [
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/audit_wave16_gb_facts.mjs",
+          "status": "added",
+          "additions": 183,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/evidence/wave16-gb-facts.json",
+          "status": "added",
+          "additions": 137,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/CLOSURE_LEDGER.md",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 9
+        },
+        {
+          "path": "projects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/REPORT.md",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0
+        },
+        {
+          "path": "projects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/audit_wave16_mc_facts.mjs",
+          "status": "added",
+          "additions": 106,
+          "deletions": 0
+        },
+        {
+          "path": "projects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/evidence/wave16-mc-facts.json",
+          "status": "added",
+          "additions": 132,
+          "deletions": 0
+        },
+        {
+          "path": "projects/milovi-cake/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 3
+        }
       ]
     },
-    "assignedBranchMatrixNarrativeCorrectionsAgainstLatestMain": {
+    "assignedBranchCurrentHeadBeforeRefresh": "bf58148ebda7dcf6b5f858fc4db0f5501920e4c3",
+    "pr935BodyHeadlineReferences68": true,
+    "pr935ChangedPathsContainProductRepositorySource": false,
+    "branchHistoricalMatrixNarrativeCorrectionsAtPriorFactsAnchor": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "branchRef": "bf58148ebda7dcf6b5f858fc4db0f5501920e4c3",
-      "latestMainRef": "856c59c5f96b27435f4d71bc146fd96414f2c460",
       "changedLineCount": 3,
       "activeMatrixCountOrRowStateChanged": false,
       "changes": [
@@ -364,11 +733,240 @@
           "assignedBranchLine": "> **2026-12-29 wave-10 multi-project matrix reverify (Product main `63c832e926de6eacf8ea929f5be7c4dacd225cb5`, PR `#2616`):** reconciled active `MASTER_BUG_MATRIX.md` entries with `PR #2616` (`fix(release): restore service-worker promotion` + integrated Reader/a11y fixes) alongside wave-58 (`PR #908`): (1) **`SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` (NARROWED — root cause verified)**: `PR #2616` resolved the 7-head `Promote exact readiness candidate` failure (`sw.js` `CACHE_VERSION` bumped from `gb-v264-reader-w57-candidate-20261217` to `gb-v265-production-recovery-20261227` across `sw.js`, `sw-cache-version-baseline.json`, and `offline-route-matrix.json`, plus `scripts/sw-generation-source-audit.mjs` wired into `deploy-candidate-contract.yml`; `36/36` `sw.js`↔`asset-version.js` pairs match; `node --test scripts/release-pipeline-contract-test.mjs` PASS; the sole `Deploy to GitHub Pages` run `52553050977` succeeded; `52558041663` is a separate successful `Deployment Witness Ledger` (`workflow_run`), not a second deploy; the accepted exact-run generic/Diotrophes hosted-pointer evidence was recorded, with the platform current.json readback arriving in wave 59; (2) **`GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM` (NARROWED — source fix landed)**: `#2575` CSS fix landed in `css/floating-cluster.css:757-779` (`.font-step` `min-width:44px; min-height:44px`, `.gill-settings-overlay .toc-sheet__handle` `flex:0 0 28px`, `.font-track` `48px`), leaving `320/390/430` real Gill mobile tap + Firefox/WebKit confirmation open; (3) **`GBS-SUMMARY-MICROHEADING-READABILITY` (NARROWED)**: `css/site.css:172,174` already enforces `--summary-heading-font-size:12px`, `line-height:1.35`, `67` `src/` files carry `summary-card__head` (incl. `#2580` Pastor series integrated in `#2616`), leaving `12` `src/` files (`DiotrophesDraft`, `FaithfulWitnessSupplement`, `10` Baptist `.mdx`) plus 50-route `390/1280` parity open; (4) **`SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING`**: `css/floating-cluster.css` `@layer` coverage increased `10.2% → 10.4%` (`523/524` `!important`); (5) **`SYS-DEPENDENCY-ADVISORY-LIFECYCLE`**: noted open remediation candidate `PR #2630` (`parse5 8.1.1 + svgo-chain overrides`). Arithmetic unchanged: **39 direct + 3 improvements + 1 residual + 21 systems = 64 active units**. Evidence: `../verification/2026-12-29-wave10-gb-main-63c832e9-matrix-reverify/REPORT.md` and `evidence/wave10-gb-facts.json`.",
           "topic": "wave-10 chronology updated with wave-59 hosted-pointer readback"
         }
-      ]
+      ],
+      "latestMainRefAtPriorFactsSnapshot": "856c59c5f96b27435f4d71bc146fd96414f2c460",
+      "priorFactsSnapshotMainRef": "856c59c5f96b27435f4d71bc146fd96414f2c460"
     },
-    "assignedBranchCurrentHeadBeforeRefresh": "bf58148ebda7dcf6b5f858fc4db0f5501920e4c3",
-    "pr935BodyHeadlineReferences68": true,
-    "pr935ChangedPathsContainProductRepositorySource": false
+    "latestMainWave64ReaderAdmission": "GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
+    "latestMainWave65LiveSourceWitness": true,
+    "latestMainWave42MatrixOrderMerged": true,
+    "latestMainCycle27GenealogyReverifyMerged": true,
+    "latestMainWave16CrossLaneMatrixReverifyMerged": true,
+    "factsAnchorBeforeThisRefresh": "856c59c5f96b27435f4d71bc146fd96414f2c460",
+    "mainAdvancesSinceLastNarrativeAnchor": [
+      {
+        "from": "ec7dc0c4419c7fd5cee9a17b696a9473cfaac5a7",
+        "to": "af79456293d49d4c04fba9c4cddcfac30c7bf034",
+        "pullRequest": 938,
+        "changedPathCount": 6,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Reader matrix-order/narrowing pass; 66-unit state from #937 preserved."
+      },
+      {
+        "from": "af79456293d49d4c04fba9c4cddcfac30c7bf034",
+        "to": "62f8ebc81573015231b332d80e97b9882dc602da",
+        "pullRequest": 939,
+        "mergeCommit": "62f8ebc81573015231b332d80e97b9882dc602da",
+        "mergedAt": "2026-12-30T09:41:04Z",
+        "changedPathCount": 5,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "existingRow": "GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
+        "note": "Live source-identity evidence for already admitted Reader row."
+      },
+      {
+        "from": "62f8ebc81573015231b332d80e97b9882dc602da",
+        "to": "f6af6e14d9aface3972ef7553744856cbb9aa930",
+        "pullRequest": 936,
+        "mergeCommit": "f6af6e14d9aface3972ef7553744856cbb9aa930",
+        "mergedAt": "2026-12-30T09:43:12Z",
+        "changedPathCount": 4,
+        "changedGenealogyRows": [
+          "GBS-GENEALOGY-SEARCH-KEYBOARD-ACTIVE-HIDDEN",
+          "GBS-GENEALOGY-PANEL-OFFSCREEN-FOCUS",
+          "GBS-GENEALOGY-SPLIT-SHORT-VIEWPORT-CLIPPING",
+          "GBS-GENEALOGY-TOUR-UNREACHABLE-AND-CONTROL-OCCLUSION"
+        ],
+        "allFourRemainOpen": true,
+        "activeCountChanged": false,
+        "note": "Cycle-27 current-Product witnesses merged, no disposition change."
+      },
+      {
+        "from": "f6af6e14d9aface3972ef7553744856cbb9aa930",
+        "to": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+        "pullRequest": 940,
+        "mergeCommit": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+        "mergedAt": "2026-12-30T09:46:34Z",
+        "changedPathCount": 9,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Separate SYS/Chrome/Library/Baptist/Reader matrix reverify; 66 unchanged."
+      }
+    ],
+    "latestMainGenealogyRowsChangedByLatestMerge": [],
+    "latestMainGenealogyRowsChangedSinceNarrativeAnchor": [
+      "GBS-GENEALOGY-SEARCH-KEYBOARD-ACTIVE-HIDDEN",
+      "GBS-GENEALOGY-PANEL-OFFSCREEN-FOCUS",
+      "GBS-GENEALOGY-SPLIT-SHORT-VIEWPORT-CLIPPING",
+      "GBS-GENEALOGY-TOUR-UNREACHABLE-AND-CONTROL-OCCLUSION"
+    ],
+    "latestMainGenealogyRowDispositionsUnchanged": true,
+    "latestMainActiveTotalRecountedFromMatrix": true,
+    "currentChecks": {
+      "922": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "936": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "937": {
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "938": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "939": {
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "940": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      }
+    },
+    "pr922MatrixFilesChanged": true,
+    "pr922MatrixGenealogyRowsChanged": false,
+    "pr922CurrentOverlap": {
+      "changedFiles": 12,
+      "base": "af79456293d49d4c04fba9c4cddcfac30c7bf034",
+      "state": "open",
+      "mergeState": "dirty",
+      "sameMatrixArea": "Chrome-label currentness note, not genealogy rows",
+      "overlapWithMergedPr940": "Chrome-label matrix note overlaps; corresponding current-main note is already merged in #940."
+    },
+    "pr936Checks": {
+      "validate": {
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "preflight": {
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    "pr936GenealogyRowsReverified": [
+      "GBS-GENEALOGY-SEARCH-KEYBOARD-ACTIVE-HIDDEN",
+      "GBS-GENEALOGY-PANEL-OFFSCREEN-FOCUS",
+      "GBS-GENEALOGY-SPLIT-SHORT-VIEWPORT-CLIPPING",
+      "GBS-GENEALOGY-TOUR-UNREACHABLE-AND-CONTROL-OCCLUSION"
+    ],
+    "pr936RowsRemainOpen": true,
+    "pr936BodyStillClaims65FromPre937Context": true,
+    "pr938MergedNoFurtherCountChange": true,
+    "pr938OriginalBodyClaims65FromPre937Context": true,
+    "pr939MergedExistingReaderRowNoCountChange": true,
+    "pr940Checks": {
+      "validate": {
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "preflight": {
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    "pr940NoGenealogyRowChange": true,
+    "pr940NoCountChange": true,
+    "allPullRequestsOnExactAssignedBranchAtRefresh": [
+      {
+        "headRefName": "arena/4e10987e-auditrepo",
+        "headRefOid": "6a41494d431e25b164a156339f8109a96d550939",
+        "mergedAt": "2026-12-29T12:21:53Z",
+        "number": 896,
+        "state": "MERGED",
+        "title": "W38: record exact-head PR 2622 article-fold coverage",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/896"
+      },
+      {
+        "headRefName": "arena/4e10987e-auditrepo",
+        "headRefOid": "b9dc945c423b41b60c74a29f5a73869b8ac6df8d",
+        "mergedAt": "2026-12-28T18:53:18Z",
+        "number": 786,
+        "state": "MERGED",
+        "title": "audit(gb): add Reader W57 candidate reverify and evidence",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/786"
+      }
+    ],
+    "branchNoteWaveStatusAtRefresh": "pr_open",
+    "assignmentStatusMismatchAtRefresh": {
+      "expected": "pr_open",
+      "observed": "no active PR on exact assigned ref",
+      "historicalSameRefPRs": [
+        {
+          "number": 896,
+          "state": "MERGED",
+          "mergedAt": "2026-12-29T12:21:53Z"
+        },
+        {
+          "number": 786,
+          "state": "MERGED",
+          "mergedAt": "2026-12-28T18:53:18Z"
+        }
+      ],
+      "remoteTip": "6ec951e8a8433846ad77836369a1321373be9c1a",
+      "localHeadAfterMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
+      "resolution": "A new PR will be opened from this assigned branch after refresh and validation."
+    },
+    "assignedBranchRemoteTipAtRefresh": "6ec951e8a8433846ad77836369a1321373be9c1a",
+    "assignedBranchLocalHeadAfterLatestMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
+    "untrackedPathsPreservedAtRefresh": 613,
+    "untrackedPathsCollidingWithLatestMain": 0,
+    "wave16SharedMatrixNote": {
+      "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+      "presentOnAssignedBranch": true,
+      "presentOnLatestMainAtRefresh": false,
+      "anchorMain": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+      "genealogyRowStatusOrCountChanged": false,
+      "latestOverallActiveTotal": 66,
+      "separateMainlineUpdates": [
+        "GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
+        "#936 cycle-27 gene reverify",
+        "#938 matrix order",
+        "#939 live-source witness",
+        "#940 non-gene cross-lane reverify"
+      ]
+    }
   },
   "product": {
     "latestMainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
@@ -1091,6 +1689,7 @@
         "mergedAt": null,
         "mergeCommit": "88854ab73d6ebd9511fdf7e4839bb15fb305a9dc",
         "changedFileCount": 44,
+        "updatedAt": "2026-12-29T21:16:53Z",
         "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536"
       },
       "2614": {
@@ -1107,6 +1706,7 @@
         "mergedAt": null,
         "mergeCommit": "36e79540598254835f4b6fa116aa2ba4e0a97e0d",
         "changedFileCount": 25,
+        "updatedAt": "2026-12-29T21:09:30Z",
         "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2614"
       },
       "2632": {
@@ -1123,6 +1723,7 @@
         "mergedAt": null,
         "mergeCommit": "5feae1b0effc489d0b79593295f5f2fab9b16137",
         "changedFileCount": 14,
+        "updatedAt": "2026-12-30T08:34:28Z",
         "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2632"
       }
     },
