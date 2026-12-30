@@ -1129,3 +1129,15 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Product evidence: `8/8` pure-Node contract scripts PASS on `1577c857` (no Product mutation).
 - Live evidence: not claimed; source and pure-Node contracts only.
 - Detailed evidence: `../verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md` and `evidence/wave16-gb-facts.json`.
+
+## 2026-12-30 — Wave 17 `main@1577c857` system-lane refresh & `PR #2634` review (66 active)
+
+- Scope: exact-source re-verification of four non-`#922`-colliding `SYS-*` lanes in `projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` at `main@1577c857191c0ca705576b20959d66cd4a7c59e0`, plus review of open `PR #2634` (`19ee4ad9`).
+- Result:
+  - `SYS-READER-PRINT-EXCLUSION-POLICY-PARITY`: narrowed at source (`TeenSeriesCorrectionBoundary.astro:4` & `ApostasySeriesCorrectionBoundary.astro:4` now declare `data-print-policy="include"`; `reader-export.css:89-101` collapses `figure.gbs2-hero.gbs2-noimg`; `reader-projection.js` & `print-pagination-geometry.js` `v3`); full-route PDF/hidden-node runtime verification remains open.
+  - `SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY`: `src/runtime/article-tooltips.js` advanced to `VERSION = 23` (`0` legacy `_tooltipControllers`, `setTipInert`, opener `Tab` bridge, locked mobile sheet cycling, `document.body.appendChild(tip)`); `v23` 23-route browser re-measure required.
+  - `SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY`: `AntisovetovBody.astro` now has `37` `.map-trigger` (`34` unique `data-tip` `1..44`), `css/site.css` retains `.fn-marker { min-width:0!important;min-height:unset }` (`44×44` `::after`).
+  - `SYS-PRINT-LINKED-CARD-ATOMICITY`: source parity confirmed (`css/site.css` `.gbs2-next-card`, `reader-export.css`, `print-pagination-geometry.js` `v3`, `print-reversible-card-contract.mjs`); native Gill PDF annotation-geometry gate remains open.
+  - `PR #2634` (`19ee4ad9`): expands `scripts/map-engine-correctness-browser-test.mjs` (`70 → 82`) and stages `02-engine-study-rebased.patch` (`19` hunks) while `metadata-ssot-closure` and `production-like-contract` fail on `19ee4ad9` and frozen `/karty/avraam/` on `1577c857` remains un-synced.
+- Arithmetic: unchanged (`66` active = `42` direct + `3` improvements + `1` residual + `20` systems).
+- Evidence: `../verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md` and `evidence/wave17-gb-facts.json`.
