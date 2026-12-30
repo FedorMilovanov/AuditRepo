@@ -510,6 +510,10 @@
     "GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE": {
       "status": "informational",
       "reason": "2026-12-29 current-main reconciliation: the history/back witness exists only on divergent/open Product #2536 head 462af36f; current Product main 63c832e9 has no candidate atlas-to-classic toggle. Retain as candidate-only provenance; do not treat it as a current-main defect or closure."
+    },
+    "GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN": {
+      "status": "retired",
+      "reason": "2026-12-30: closed as verified-current at Product main 1577c857 after wave-61 admission and wave-62 closure: PR #2631 replaced both dead links (Wayback archive copy; SermonAudio same session) and resolved the penelope.uchicago.edu TLS class as an identity-gated incomplete-chain warn-probe in the auditor; Source Link Audit run 52655323669 success @1577c8571. See verified/CLOSURE_LEDGER.md and incoming/arena-8533aa13/2026-12-30-r60/REPORT.md."
     }
   },
   "ignoredTokens": []
