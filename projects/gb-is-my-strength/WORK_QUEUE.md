@@ -6,6 +6,14 @@ Before starting any lane, inspect current Product `main`, open PRs/branches and 
 
 ## Selected evidence-backed candidates
 
+### Current genealogy boundary — Product main `1577c857`; AuditRepo main `fdec6122`
+
+- Wave 16 rechecked exact Product tree paths, mainline compare windows and PR diffs. No genealogy-to-`LEGACY` move is present; the public route remains classic React Flow with the 154/181 publishable slice. Details: [`verification/2026-12-10-genealogy-currentness-wave16/REPORT.md`](verification/2026-12-10-genealogy-currentness-wave16/REPORT.md).
+- AuditRepo wave 15 (#934) already retired `GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED` as candidate-only and set the active matrix to 65. Wave 16 confirms that boundary; it does not re-retire the row or change arithmetic. Merged #932 adds candidate-only folio evidence, not Product integration.
+- Preserve the promotion-lane history exactly: `52553050977` is the one Pages deploy, `52558041663` is a separate witness-ledger run, and wave 59 closed the lane. The three historical text corrections in the assigned branch do not change active counts or reopen that lane.
+- Product owner rejected #2536/#2614 as foundations. Product #2632 remains an open draft limited to `research/component-lab/rodosloviye/`; it is not a route/data/generator migration. Do not promote its prototype or candidate pass without an owner-selected integration and resulting-main verification.
+- Keep `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` and the seven classic-route interaction rows OPEN. No current-main interaction acceptance is claimed by this recheck.
+
 ## 2026-12-22 G09 REF04 polish candidates (optional; from ce1a1eed delta @ eceb7e3)
 
 - **L0 fit band:** navigator fit sits at **64%** (was 62% at `3160388a`); the ADDENDUM-5 art fix-list targeted **65–75%** with detail labels at zoom ≥0.8. Labels already render at 64%, so this is a one-notch fit-default polish, not a defect. Verify against owner screenshots before changing the default.
