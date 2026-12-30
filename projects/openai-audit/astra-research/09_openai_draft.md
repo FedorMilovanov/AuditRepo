@@ -85,7 +85,9 @@ re-derived from the goal. That is the central missed opportunity.
   are not available in this workspace. Earlier TACTILE candidate frames exist in-repo
   (`incoming/ce1a1eed/.../evidence/img/tactile/`) and are admissible as *prior implementation* only.
 - A **real, grounded** independent visual review *was* performed earlier on the TACTILE #2536 candidate
-  (12 unique frames; 0 errors/overflow; only minor text overlaps 47–2979 px²) — proving a visual path exists
+  (12 unique frames; 0 errors/overflow; **real defects found and later fixed**: 6× "Иисус Христос" box
+  overlap up to 5253 px² on desktop L0; a mobile card overlap 1531 px²; header overlaps 666–874 px² — by the
+  later synced head, text-leaf overlaps 0 with 1 residual box overlap) — proving a visual path exists
   and was used for that candidate, and underlining that no equivalent aesthetic gate is recorded for #2614.
 - Prepared package for an **independent multimodal agent** (`13_visual_verification_package.md`): owner refs
   (to be supplied), prior impl, final impl (to be re-exported), alt prototypes; identical 4 device/theme ×

@@ -31,8 +31,10 @@ Cross-link: metrics in `prototype-c/layout_metrics.txt`.
   has 30 files byte-identical to GB `94665e13b`; Drive holds Wave 14/15/16 docs + HANDOFF_REPORT.
 - Verified evidence: independent Visual Loop review of the *earlier* SVG-first/#2536 candidate
   (`incoming/ce1a1eed/.../visual-loop-tactile2536-2026-12-11.txt`) found **0 console/page errors, 0 overflow,
-  12 unique real frames**, and only **minor text overlaps** (47–2979 px²) — i.e. a *real, grounded* visual
-  check was performed and TACTILE reached a reasonable visual bar in that candidate.
+  12 unique real frames**, and found **real defects**: 6× "Иисус Христос" box overlap up to 5253 px² (desktop
+  L0), a mobile card overlap 1531 px², header overlaps 666–874 px² — later synced head `8524d88` reached
+  0 text-leaf overlaps with 1 residual box overlap. I.e. a *real, grounded* visual check was performed (and
+  it found and drove fixes), unlike #2614 where no equivalent aesthetic gate is recorded.
 - Caveat: the cached TACTILE frames (`incoming/ce1a1eed/2026-12-10/evidence/img/tactile/`) are a **pre-#2614
   candidate**, admissible as "prior implementation" evidence, NOT final product.
 - **Visual truth for B: `VISUAL_NOT_TESTED` for the final state** (only the earlier candidate was visually

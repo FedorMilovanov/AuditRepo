@@ -60,7 +60,7 @@ Timeline, all dates UTC, SHAs abbreviated:
 |---|---|---|
 | 2026-12-10 | Other agent `arena-737f99e6` publishes d3-dag library research (Dagre vs d3-dag 2.0.0 on 154-person graph) | `incoming/arena-737f99e6/2026-12-10-r2/README.md` |
 | 2026-12-11 | TACTILE G09 SVG-first candidate PR #2536 created (`462af36f` line of work) | PR #2536 |
-| 2026-12-11 | Independent Visual Loop review of TACTILE #2536 `d30dafa2`: 0 errors, 0 overflow, 12 unique real frames; only small text overlaps (47–2979 px²) | `incoming/ce1a1eed/2026-12-10/evidence/visual-loop-tactile2536-2026-12-11.txt` |
+| 2026-12-11 | Independent Visual Loop review of TACTILE #2536 `d30dafa2`: 0 errors, 0 overflow, 12 unique real frames; found **real defects** — 6× "Иисус Христос" box overlap up to 5253 px² (desktop L0), mobile card overlap 1531 px², header 666–874 px²; by the later synced head `8524d88` text-leaf overlaps 0 with 1 residual box overlap | `incoming/ce1a1eed/2026-12-10/evidence/visual-loop-tactile2536-2026-12-11.txt` |
 | 2026-12-23 → 12-28 | G09 delta cycles (delta-19b752f5, 3160388, eceb7e3) continue; "tactile rig wiped" noted | `incoming/ce1a1eed/2026-12-10/evidence/g09-residuals-3160388-2026-12-17.txt:38` |
 | 2026-12-28 | Owner opens lane **#2614** (`genealogy-nahor-bethuel-20261228`) from base `462af36f` | PR #2614 body |
 | 2026-12-28/29 | #2614 head commits: `6b804834` (*rotate a shared 3D atlas with reversible 2D*), `48e3e8a4` (keep camera across reloads), `43fa248f` (test landscape pan) | `/tmp/arena-forensics/commits/*.json` |
