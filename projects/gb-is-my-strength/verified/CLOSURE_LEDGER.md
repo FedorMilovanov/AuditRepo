@@ -1089,3 +1089,11 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **ADMITTED** as a fresh direct row; distinct from `GBS-JOURNAL-READER-SOURCE-LOCATORS-MISSING` (locator presence) and preserved `_blank`/`noopener` boundary. Closure requires a green `Source Link Audit` run on resulting main with zero hard-error annotations.
 - Arithmetic: direct 43→44, active 67→68 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
 - Evidence: `../incoming/arena-8533aa13/2026-12-30-r59/REPORT.md` and `evidence/source-link-annotations.txt`.
+
+## 2026-12-30 — source-link audit hard errors closed as verified-current at `1577c857` (ЛОЦМАН, wave 62)
+
+- Scope: close `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` only (admitted wave 61); genealogy rows untouched (witness note in matrix only).
+- Product evidence: PR #2631 merged 2026-12-30T01:32:14Z, merge commit `1577c857191c0ca705576b20959d66cd4a7c59e0` == current Product main. Dead links replaced: biblegateway Col.1.23 → Wayback Machine snapshot 2024-03-15 marked as archive copy in the article; lilys.ai note 913688 → SermonAudio 1211172035597 (same Lawson session, boundary rewritten to verbatim quote). TLS class: auditor now retries once with verification disabled solely to confirm reachability and downgrades to `warn` (code `incomplete-chain`, never `pass`) only when the leaf is unexpired, hostname-matching (`checkServerIdentity`) and not self-signed; expired/foreign/self-signed/404-on-probe stays hard; contract tests added in PR (+97 lines `source-link-audit-contract-test.cjs`). `Source Link Audit` run 52655323669 @`1577c8571` completed/success.
+- Disposition: **CLOSED as verified-current** — boundary (green audit on resulting main, zero hard errors, no blanket ignore: identity/expiry-gated warn only) received. Re-open requires a fresh admission with reproduced hard errors at a current head.
+- Arithmetic: direct 44→43, active 68→67 (improvements 3, residual 1, systems 20 unchanged); summary + section header + ledger + `MATRIX_ID_ALIASES.json` (`retired`) in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r60/REPORT.md` and `evidence/wave62-facts.txt`; admission r59, wave-60 passive witness.
