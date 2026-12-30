@@ -2,8 +2,8 @@
   "scope": "Read-only currentness re-audit; no Product repository writes.",
   "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
-    "latestMainTreeSha": "47dfc445d9212c2e071ee20740cb27a839f1ddd9",
+    "latestMainSha": "10addc28214b1dfcab6c66f5af9647620101aef7",
+    "latestMainTreeSha": "f4170bf37ab1c54018e0b49692bc2ad42aebaa92",
     "latestMainMatrixCounts": {
       "direct": 42,
       "improvements": 3,
@@ -24,8 +24,19 @@
       }
     },
     "mainChangesSincePreviouslyReviewedDec61": [
+      "A\tprojects/bible-bot/verification/2026-12-30-wave18-bb-main-cff0708e-security-audit/REPORT.md",
+      "A\tprojects/bible-bot/verification/2026-12-30-wave18-bb-main-cff0708e-security-audit/audit_wave18_bb_facts.py",
+      "A\tprojects/bible-bot/verification/2026-12-30-wave18-bb-main-cff0708e-security-audit/evidence/wave18-bb-facts.json",
+      "M\tprojects/bible-bot/verified/CLOSURE_LEDGER.md",
+      "M\tprojects/bible-bot/verified/MASTER_BUG_MATRIX.md",
+      "A\tprojects/deep-movie-review/verification/2026-12-30-wave18-dmr-main-3fe10a77-deps-and-pr-audit/REPORT.md",
+      "A\tprojects/deep-movie-review/verification/2026-12-30-wave18-dmr-main-3fe10a77-deps-and-pr-audit/audit_wave18_dmr_facts.mjs",
+      "A\tprojects/deep-movie-review/verification/2026-12-30-wave18-dmr-main-3fe10a77-deps-and-pr-audit/evidence/wave18-dmr-facts.json",
+      "M\tprojects/deep-movie-review/verified/CLOSURE_LEDGER.md",
+      "M\tprojects/deep-movie-review/verified/MASTER_BUG_MATRIX.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W41-SCOPED-REVALIDATION-1577c857.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W42-MATRIX-ORDER-1577c857.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W43-FULL-REATTEST-1577c857.md",
       "M\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/README.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-combined-wrapper.json",
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-harness-chromium-1577c857.json",
@@ -37,7 +48,19 @@
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/combined-wrapper.json",
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/probe42-chromium.json",
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/probe42-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w43/combined-wrapper.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w43/harness-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w43/harness-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w43/probe43-header-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w43/probe43-header-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w43/probe43-theme-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w43/probe43-theme-webkit.json",
       "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w41/chromium-F4-dzhon-gill-light-hover.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w43/chromium-F4-kod-da-vinchi-dark-hover.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w43/chromium-theme-rodosloviye-after-path-tap.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w43/webkit-F3-inlinequiz-1366x768-open.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w43/webkit-F3-series-gill-expanded-open.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w43/webkit-theme-rodosloviye-after-path-tap.png",
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/README.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/REPORT.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/evidence/svg-detach-witness.txt",
@@ -47,12 +70,17 @@
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/README.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/REPORT.md",
       "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/evidence/pr2632-witness.txt",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r65/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r65/REPORT.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r65/evidence/pr2633-witness.txt",
       "M\tprojects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle27-legacy-reverify-2026-12-30.txt",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle28-folio-deep-2026-12-30.txt",
+      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle29-folio-kbd-print-2026-12-30.txt",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-split.jpg",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-tour.jpg",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c28-compare.jpg",
+      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c29-spread.jpg",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/audit_wave16_gb_facts.mjs",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/evidence/wave16-gb-facts.json",
@@ -73,6 +101,11 @@
       "A\tprojects/milovi-school/verification/2026-12-30-wave17-ms-main-1f6809cf-audit/evidence/wave17-ms-facts.json",
       "M\tprojects/milovi-school/verified/CLOSURE_LEDGER.md",
       "M\tprojects/milovi-school/verified/MASTER_BUG_MATRIX.md",
+      "A\tprojects/mp3telegrambot/verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md",
+      "A\tprojects/mp3telegrambot/verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/audit_wave18_mp3_facts.py",
+      "A\tprojects/mp3telegrambot/verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/evidence/wave18-mp3-facts.json",
+      "M\tprojects/mp3telegrambot/verified/CLOSURE_LEDGER.md",
+      "M\tprojects/mp3telegrambot/verified/MASTER_BUG_MATRIX.md",
       "M\tscripts/validate_audit_repo.py",
       "M\tscripts/validate_audit_repo_regression_test.py"
     ],
@@ -369,18 +402,18 @@
       "948": {
         "number": 948,
         "title": "wave-43 full re-attestation @1577c857 + SVG-detach browser witness (66 unchanged by this wave)",
-        "state": "open",
+        "state": "closed",
         "draft": false,
         "headRef": "arena/084415e4-auditrepo",
-        "headSha": "362ec2a7ace33a962687d8b5ec6c05fd76f8b724",
+        "headSha": "fa34f3d8cd546e811adc14bca388390c427bdb60",
         "baseRef": "main",
-        "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
-        "mergeable": true,
-        "mergeStateStatus": "blocked",
-        "mergedAt": null,
-        "mergeCommit": null,
+        "baseSha": "98477da7f0d6706f1e863628a57294dbbe9b36c8",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:32:19Z",
+        "mergeCommit": "10addc28214b1dfcab6c66f5af9647620101aef7",
         "changedFileCount": 15,
-        "updatedAt": "2026-12-30T10:25:04Z",
+        "updatedAt": "2026-12-30T10:32:19Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/948"
       },
       "944": {
@@ -403,20 +436,75 @@
       "949": {
         "number": 949,
         "title": "audit(gb/genealogy): cycle-29 lab keyboard census + print verified 13 pages (corrects c28)",
-        "state": "open",
+        "state": "closed",
         "draft": false,
         "headRef": "arena/ce1a1eed-auditrepo",
-        "headSha": "abef121f138bae345ffbc1c7e1d5fdc0d5033991",
+        "headSha": "79f57900b8846fba15556068630ad115ed1449fe",
         "baseRef": "main",
-        "baseSha": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+        "baseSha": "95dc5567d51bbe9ed97fa277f7a5ea4655beca13",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:29:43Z",
+        "mergeCommit": "fa7e46b80aa0057b886c0430110124b84a6cf0e5",
+        "changedFileCount": 3,
+        "updatedAt": "2026-12-30T10:29:45Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/949"
+      },
+      "950": {
+        "number": 950,
+        "title": "Волна 67 (r65, LIVE MAIN MATRIX): witness PR #2633 TTS speed label — governed целы, guard = known blocker",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/8533aa13-auditrepo",
+        "headSha": "8fa21f1d295b1693ca60502b50d5245d6e70aab6",
+        "baseRef": "main",
+        "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:28:09Z",
+        "mergeCommit": "95dc5567d51bbe9ed97fa277f7a5ea4655beca13",
+        "changedFileCount": 5,
+        "updatedAt": "2026-12-30T10:28:12Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/950"
+      },
+      "946": {
+        "number": 946,
+        "title": "audit(gb): refresh wave16 genealogy currentness",
+        "state": "open",
+        "draft": false,
+        "headRef": "arena/4e10987e-auditrepo",
+        "headSha": "f6d6b411d77380c6dee3539a11b79cc985604c19",
+        "baseRef": "main",
+        "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
         "mergeable": true,
         "mergeStateStatus": "behind",
         "mergedAt": null,
-        "mergeCommit": null,
-        "potentialMergeCommit": "ef4b070c64b2eff4dc38bdabbfdfd35884a3cb62",
-        "changedFileCount": 3,
-        "updatedAt": "2026-12-30T10:24:47Z",
-        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/949"
+        "changedFileCount": 5,
+        "updatedAt": "2026-12-30T10:27:46Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/946"
+      },
+      "951": {
+        "number": 951,
+        "title": "audit(dmr,mp3,bb): wave-18 dependency/security-gate blockers on main",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/f2bcb980-auditrepo",
+        "headSha": "aab6172798edb238069fa1e4d5ed4941e8ea7905",
+        "baseRef": "main",
+        "baseSha": "fa7e46b80aa0057b886c0430110124b84a6cf0e5",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:30:58Z",
+        "mergeCommit": "98477da7f0d6706f1e863628a57294dbbe9b36c8",
+        "changedFileCount": 15,
+        "updatedAt": "2026-12-30T10:31:00Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/951",
+        "changedProjects": [
+          "bible-bot",
+          "deep-movie-review",
+          "mp3telegrambot"
+        ],
+        "containsGbGenealogyPaths": false
       }
     },
     "changedFiles": {
@@ -1005,6 +1093,53 @@
         "genealogyRowsChanged": false,
         "activeCountChanged": false,
         "note": "Wave-17 glossary recovery current-main recheck; glossary finding remains OPEN, no genealogy-row or count change."
+      },
+      {
+        "from": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+        "to": "95dc5567d51bbe9ed97fa277f7a5ea4655beca13",
+        "pullRequest": 950,
+        "mergeCommit": "95dc5567d51bbe9ed97fa277f7a5ea4655beca13",
+        "mergedAt": "2026-12-30T10:28:09Z",
+        "changedPathCount": 5,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Wave-67 witness of Product TTS-label PR #2633; unrelated matrix witness note, no GB genealogy-row or count changes. validate/preflight passed."
+      },
+      {
+        "from": "95dc5567d51bbe9ed97fa277f7a5ea4655beca13",
+        "to": "fa7e46b80aa0057b886c0430110124b84a6cf0e5",
+        "pullRequest": 949,
+        "mergeCommit": "fa7e46b80aa0057b886c0430110124b84a6cf0e5",
+        "mergedAt": "2026-12-30T10:29:43Z",
+        "changedPathCount": 3,
+        "genealogyRowsChanged": false,
+        "genealogyEvidenceChanged": [
+          "GBS-GENEALOGY-EDGE-KEYBOARD-TRAVERSAL"
+        ],
+        "activeCountChanged": false,
+        "note": "Cycle-29 lab candidate keyboard census and corrected intended spread-dialog print path (13 sheets/13 PDF pages); candidate-only, no Product-main disposition or count change. validate/preflight passed."
+      },
+      {
+        "from": "fa7e46b80aa0057b886c0430110124b84a6cf0e5",
+        "to": "98477da7f0d6706f1e863628a57294dbbe9b36c8",
+        "pullRequest": 951,
+        "mergeCommit": "98477da7f0d6706f1e863628a57294dbbe9b36c8",
+        "mergedAt": "2026-12-30T10:30:58Z",
+        "changedPathCount": 15,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Separate wave-18 dependency/security audit across bible-bot, deep-movie-review, and mp3telegrambot; no GB genealogy paths or count change. validate/preflight passed."
+      },
+      {
+        "from": "98477da7f0d6706f1e863628a57294dbbe9b36c8",
+        "to": "10addc28214b1dfcab6c66f5af9647620101aef7",
+        "pullRequest": 948,
+        "mergeCommit": "10addc28214b1dfcab6c66f5af9647620101aef7",
+        "mergedAt": "2026-12-30T10:32:19Z",
+        "changedPathCount": 15,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Wave-43 full Reader re-attestation plus separate SVG-detach browser witness; GB genealogy dispositions and count unchanged. validate/preflight passed."
       }
     ],
     "latestMainGenealogyRowsChangedByLatestMerge": [],
@@ -1119,12 +1254,12 @@
       },
       "948": {
         "validate": {
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         "preflight": {
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         }
       },
       "944": {
@@ -1139,12 +1274,42 @@
       },
       "949": {
         "validate": {
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         "preflight": {
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "950": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "946": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "951": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
         }
       }
     },
@@ -1229,17 +1394,17 @@
       ],
       "remoteTip": "6ec951e8a8433846ad77836369a1321373be9c1a",
       "localHeadAfterMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
-      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch was subsequently synced through main@d6f19454 after #943/#942/#947/#945/#944."
+      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch has now been synced locally through main@10addc28 after #943/#942/#947/#945/#944/#950/#949/#951/#948, and this snapshot precedes publication of the sync commit."
     },
     "assignedBranchRemoteTipAtRefresh": "6ec951e8a8433846ad77836369a1321373be9c1a",
-    "assignedBranchLocalHeadAfterLatestMainSync": "7299ddc357c996976bc7a1d1ff31ee89b66e1f30",
+    "assignedBranchLocalHeadAfterLatestMainSync": "3a4ec63e5d773667e5f25e0852424e9ce6009a14",
     "untrackedPathsPreservedAtRefresh": 613,
     "untrackedPathsCollidingWithLatestMain": 0,
     "wave16SharedMatrixNote": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "presentOnAssignedBranch": true,
       "presentOnLatestMainAtRefresh": false,
-      "anchorMain": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+      "anchorMain": "10addc28214b1dfcab6c66f5af9647620101aef7",
       "genealogyRowStatusOrCountChanged": false,
       "latestOverallActiveTotal": 66,
       "separateMainlineUpdates": [
@@ -1253,7 +1418,11 @@
         "#947 wave-17 GB system-lane reverify; no genealogy-row or count change",
         "#945 validator-only Git worktree-pointer support; no matrix change",
         "#944 wave-17 glossary recheck; glossary row remains OPEN, no genealogy/count change",
-        "Open #949 cycle-29 lab candidate correction of #942 print test path; not current-main integration"
+        "Open #949 cycle-29 lab candidate correction of #942 print test path; not current-main integration",
+        "#950 wave-67 Product #2633 TTS-label witness; unrelated to GB genealogy, no count change",
+        "Merged #949 cycle-29 correction of #942 lab test path; candidate-only, Product main unchanged",
+        "Merged #951 audits three other projects; no GB genealogy/count change",
+        "Merged #948 wave-43 Reader/SVG-detach witness; no genealogy/count change"
       ]
     },
     "latestMainWave66Product2632WitnessPR943": {
@@ -1301,7 +1470,8 @@
           "conclusion": "success"
         }
       },
-      "subsequentMainSync": "d6f1945407ba2d7eedd59135658e0f1c798bc179"
+      "subsequentMainSync": "10addc28214b1dfcab6c66f5af9647620101aef7",
+      "lastPushedHeadBeforeLatestSync": "f6d6b411d77380c6dee3539a11b79cc985604c19"
     },
     "latestMainCycle28Product2632ProbePR942": {
       "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
@@ -1376,18 +1546,6 @@
       },
       "note": "Accepts only explicit gitdir: .git pointer files for linked worktrees and rejects malformed pointer input; no project-matrix change."
     },
-    "relatedOpenPR948ReaderSvgDetach": {
-      "headSha": "362ec2a7ace33a962687d8b5ec6c05fd76f8b724",
-      "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
-      "branch": "arena/084415e4-auditrepo",
-      "changedFileCount": 15,
-      "isBehindLatestMain": false,
-      "witnessRow": "GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
-      "genealogyRecheck": false,
-      "assignedBranchSubstitute": false,
-      "state": "open",
-      "mergeableState": "blocked"
-    },
     "latestMainGlossaryRecoveryPR944": {
       "mergeCommit": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
       "mergedAt": "2026-12-30T10:24:45Z",
@@ -1403,13 +1561,29 @@
       },
       "note": "Separate system-lane recheck; map-engine positive control remains closed; no genealogy or count movement."
     },
-    "openPR949Cycle29LabCandidate": {
-      "headSha": "abef121f138bae345ffbc1c7e1d5fdc0d5033991",
-      "baseSha": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+    "latestMainTtsLabelWitnessPR950": {
+      "mergeCommit": "95dc5567d51bbe9ed97fa277f7a5ea4655beca13",
+      "mergedAt": "2026-12-30T10:28:09Z",
+      "headSha": "8fa21f1d295b1693ca60502b50d5245d6e70aab6",
+      "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+      "changedFileCount": 5,
+      "matrixChange": "unrelated Product #2633 TTS-label witness note",
+      "genealogyRowsChanged": false,
+      "activeCountChanged": false,
+      "latestMainActiveTotal": 66,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "currentMainContainsNote": true
+    },
+    "mergedPR949Cycle29LabCandidate": {
+      "headSha": "79f57900b8846fba15556068630ad115ed1449fe",
+      "baseSha": "95dc5567d51bbe9ed97fa277f7a5ea4655beca13",
       "branch": "arena/ce1a1eed-auditrepo",
       "changedFileCount": 3,
-      "state": "open",
-      "isBehindLatestMain": true,
+      "state": "merged",
+      "isBehindLatestMain": false,
       "productCandidate": "#2632 at 4a0ce6f7; isolated folio lab; not Product main integration",
       "keyboardCensus": {
         "mode2dVisibleTabbables": 46,
@@ -1426,10 +1600,50 @@
       "activeCountChanged": false,
       "productMainChanged": false,
       "checks": {
-        "validate": "queued",
-        "preflight": "queued"
+        "validate": "success",
+        "preflight": "success"
       },
-      "note": "Open AuditRepo candidate evidence correcting the cycle-28 lab print test path; not merged and does not change Product-main disposition."
+      "note": "Open AuditRepo candidate evidence correcting the cycle-28 lab print test path; not merged and does not change Product-main disposition.",
+      "mergeableState": "merged",
+      "auditRepoMergeCommit": "fa7e46b80aa0057b886c0430110124b84a6cf0e5",
+      "mergedAt": "2026-12-30T10:29:43Z"
+    },
+    "latestMainWave18PR951": {
+      "mergeCommit": "98477da7f0d6706f1e863628a57294dbbe9b36c8",
+      "mergedAt": "2026-12-30T10:30:58Z",
+      "headSha": "aab6172798edb238069fa1e4d5ed4941e8ea7905",
+      "baseSha": "fa7e46b80aa0057b886c0430110124b84a6cf0e5",
+      "changedFileCount": 15,
+      "changedProjects": [
+        "bible-bot",
+        "deep-movie-review",
+        "mp3telegrambot"
+      ],
+      "containsGbGenealogyPaths": false,
+      "genealogyRowsChanged": false,
+      "activeCountChanged": false,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      }
+    },
+    "latestMainGenealogyEvidenceChangedByEarlierMerge": [
+      "GBS-GENEALOGY-EDGE-KEYBOARD-TRAVERSAL"
+    ],
+    "relatedPR948ReaderSvgDetach": {
+      "headSha": "fa34f3d8cd546e811adc14bca388390c427bdb60",
+      "baseSha": "98477da7f0d6706f1e863628a57294dbbe9b36c8",
+      "branch": "arena/084415e4-auditrepo",
+      "changedFileCount": 15,
+      "isBehindLatestMain": false,
+      "witnessRow": "GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
+      "genealogyRecheck": false,
+      "assignedBranchSubstitute": false,
+      "state": "merged",
+      "mergeableState": "merged",
+      "latestMainSha": "10addc28214b1dfcab6c66f5af9647620101aef7",
+      "mergeCommit": "10addc28214b1dfcab6c66f5af9647620101aef7",
+      "mergedAt": "2026-12-30T10:32:19Z"
     }
   },
   "product": {
