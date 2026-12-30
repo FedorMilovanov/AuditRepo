@@ -510,6 +510,14 @@
     "GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE": {
       "status": "informational",
       "reason": "Latest current-main recheck: the history/back witness exists only on divergent/open Product #2536/#2614 candidate heads; current Product main 226411435 has no candidate atlas-to-classic toggle. Retain as candidate-only provenance; do not treat it as a current-main defect or closure."
+    },
+    "GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK": {
+      "status": "retired",
+      "reason": "2026-12-30: retired after Product #2627 merged at 58fc13ca and resulting-main Map Engine Correctness workflow 52646614658 passed; tracked interval cleanup, destroy teardown, and cancellation paths are present and the relevant paths are unchanged through Product main 1577c857. See verification/2026-12-30-resulting-main-1577-reconciliation/REPORT.md."
+    },
+    "GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN": {
+      "status": "retired",
+      "reason": "2026-12-30: retired after Product #2631 merged at 1577c857 and Source Link Audit workflow 52655323669 passed the production-like build/audit job with zero hard-error findings; dead locators were replaced and incomplete TLS chains remain guarded warnings. See verification/2026-12-30-resulting-main-1577-reconciliation/REPORT.md."
     }
   },
   "ignoredTokens": []

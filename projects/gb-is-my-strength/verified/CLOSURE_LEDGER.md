@@ -1107,3 +1107,17 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **ADMITTED** as a fresh direct row; distinct from `GBS-JOURNAL-READER-SOURCE-LOCATORS-MISSING` (locator presence) and preserved `_blank`/`noopener` boundary. Closure requires a green `Source Link Audit` run on resulting main with zero hard-error annotations.
 - Arithmetic: direct 43→44, active 67→68 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
 - Evidence: `../incoming/arena-8533aa13/2026-12-30-r59/REPORT.md` and `evidence/source-link-annotations.txt`.
+
+## 2026-12-30 — resulting-main reconciliation at Product `1577c857`
+
+- Scope: reconcile the current active matrix against Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0` without applying preserved candidate/prototype material.
+- Result:
+  - closed-by-fix: `GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK` — Product #2627 merged at `58fc13ca`; Map Engine Correctness run `52646614658`, job `correctness-contract`, passed. The resulting tree carries tracked interval ownership, destroy teardown, and pointer/touch/window cancellation coverage; relevant map paths are unchanged from the #2627 merge through current main.
+  - closed-by-fix: `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` — Product #2631 merged at `1577c857`; Source Link Audit run `52655323669`, job `source-links`, passed the production-like build and audit step with zero hard-error findings. The two dead locators were replaced; incomplete TLS-chain results remain guarded warnings only after certificate validity, hostname, and reachability checks.
+  - remaining independent: `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` remains open-current. Product main still has `154` raw/publishable persons, `181` publishable relations, no `nahor_haran`, `bethuel.father = nahor_serug`, `59` dangling child references, and `13` asymmetric parent/child links.
+  - candidate-only: Product #2614 (`43fa248f`), Product #2632 (`4a0ce6f`), and AuditRepo #930 (`6500429f`) are not resulting-main evidence. The canonical current genealogy remains under the native `/rodosloviye/` route and `src/components/genealogy/`; no current-main SpatialAtlas/classic or legacy-retirement claim is admitted.
+- Arithmetic: direct `44 → 42`; active `68 → 66` (`3` improvements, `1` residual, `20` systems unchanged). `MASTER_BUG_MATRIX.md`, this ledger, and `MATRIX_ID_ALIASES.json` were reconciled together.
+- Product evidence: [#2627](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2627), merge `58fc13ca`; [Map Engine Correctness run 52646614658](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52646614658). [#2631](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2631), merge `1577c857`; [Source Link Audit run 52655323669](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52655323669).
+- Regression witness: exact Product-tree receipt `../verification/2026-12-30-resulting-main-1577-reconciliation/evidence/current-main-1577-facts.json`; generator `audit_current_main_1577.mjs` verifies head identity, source hashes, relevant-path ancestry, lifecycle markers, and candidate boundaries.
+- Live evidence: not required and not claimed. No fresh local browser, owner visual approval, or live deployment readback is inferred.
+- Detailed evidence: `../verification/2026-12-30-resulting-main-1577-reconciliation/REPORT.md`.

@@ -1,0 +1,186 @@
+{
+  "generatedAtUtc": "2026-12-30T09:00:43.396Z",
+  "productRepo": "FedorMilovanov/gb-is-my-strength",
+  "productMain": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "previousProductMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+  "exactHead": true,
+  "genealogy": {
+    "rawPersonCount": 154,
+    "publishablePersonCount": 154,
+    "publishableRelationCount": 181,
+    "nahorSerug": {
+      "id": "nahor_serug",
+      "father": "serug",
+      "children": [
+        "terah",
+        "bethuel"
+      ],
+      "ref": "Быт 11:22–25"
+    },
+    "bethuel": {
+      "id": "bethuel",
+      "father": "nahor_serug",
+      "ref": "Быт 22:22-23; 24:15"
+    },
+    "nahorHaranPresent": false,
+    "publishableNahorHaranPresent": false,
+    "danglingChildren": 59,
+    "asymmetricParentChild": 13,
+    "publishableMetaExternalRefs": 65,
+    "publishableMetaCounts": {
+      "persons": 154,
+      "relations": 181,
+      "parentRelations": 170,
+      "spouseRelations": 10,
+      "legalParentRelations": 1,
+      "relationEvidenceReviewed": 75,
+      "relationEvidencePending": 106,
+      "directScriptureRelations": 74,
+      "gospelSequences": 2,
+      "gospelOccurrences": 118,
+      "textualAssertions": 116,
+      "textualAssertionsMatchedRelations": 114,
+      "textualAssertionsWithoutRelations": 2,
+      "textualAssertionsReviewedCrosswalks": 55
+    },
+    "relationsTouchingNahorBethuel": [
+      {
+        "kind": "parent",
+        "from": "nahor--gen-11-22",
+        "to": "bethuel--gen-22-22",
+        "role": "father",
+        "authority": "curated-v1-explicit-field",
+        "source": {
+          "childV1Id": "bethuel",
+          "field": "father"
+        },
+        "evidence": {
+          "provenanceClass": "curated-source-derived",
+          "assertion": "source-derived",
+          "directScripture": null,
+          "refsStatus": "relation-level-review-pending",
+          "refs": []
+        }
+      },
+      {
+        "kind": "parent",
+        "from": "nahor--gen-11-22",
+        "to": "terah--gen-11-24",
+        "role": "father",
+        "authority": "curated-v1-explicit-field",
+        "source": {
+          "childV1Id": "terah",
+          "field": "father"
+        },
+        "evidence": {
+          "provenanceClass": "curated-source-derived",
+          "assertion": "source-derived",
+          "directScripture": null,
+          "refsStatus": "relation-level-review-pending",
+          "refs": []
+        }
+      }
+    ],
+    "routeUsesPublishableProjection": true,
+    "sourceHashes": {
+      "genealogy": "a2f9cbe597d0228f479de5ebc1033442050e54a5b2fc2d3e307088939649eb61",
+      "publishablePersons": "dc7a1bbc87d847a3c125b9474825221ade762ff2600af034e7a44ec2677a514a",
+      "publishableRelations": "544901b8afc6709ba0e872a5124b6bf8d6d9688f65e40b6cb0c91aecfaf8e8e2",
+      "publishableMeta": "a8c5ef31fdfbe42e36f7b472704e3d6e2a649f66eaeb64dcabf94cd55da293d9"
+    }
+  },
+  "canonicalCurrentSurface": {
+    "route": "src/pages/rodosloviye/index.astro",
+    "genealogyComponentRoot": "src/components/genealogy/",
+    "genealogyComponentFiles": [
+      "DetailPanel.tsx",
+      "GenealogyTree.css",
+      "GenealogyTree.tsx",
+      "PersonNode.tsx",
+      "RelationshipInspector.tsx",
+      "SplitView.css",
+      "SplitView.tsx",
+      "focusGraph.ts",
+      "gospelSequences.ts",
+      "layout.ts",
+      "publishableAdapter.d.ts",
+      "publishableAdapter.mjs",
+      "search.ts",
+      "semanticGraph.ts",
+      "theme.ts",
+      "types.ts"
+    ],
+    "genealogyLegacyPaths": [],
+    "classicImplementationMatches": [],
+    "componentBlobs": {
+      "route": "f62a2af15cab271be514b715fd557596b6414a4b",
+      "tree": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+      "adapter": "8c526e86892d7b946b3480aecca01f2d4b75ca9c"
+    },
+    "relevantCurrentMainDiffFrom226411435": [],
+    "w13DiffFrom226411435": [],
+    "disposition": "Canonical native genealogy remains current; no current-main SpatialAtlas/classic implementation or genealogy legacy retirement was established."
+  },
+  "mapPathStability": {
+    "fromMapRepairMerge": "58fc13ca18b32515dc9c6ea8ed041bf00df4d81f",
+    "toResultingMain": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+    "comparedPaths": [
+      "karty/_engine/map-engine.js",
+      "scripts/map-engine-correctness-browser-test.mjs",
+      ".github/workflows/map-engine-correctness.yml"
+    ],
+    "changedPaths": [],
+    "unchanged": true
+  },
+  "mapEngineResultingMain": {
+    "merge": "58fc13ca18b32515dc9c6ea8ed041bf00df4d81f",
+    "pullRequest": 2627,
+    "workflowRun": 52646614658,
+    "workflowConclusion": "success",
+    "contractJob": "correctness-contract",
+    "lifecycleChecks": {
+      "trackedIntervalSet": true,
+      "progressUsesTrackedInterval": true,
+      "zoomUsesTrackedInterval": true,
+      "destroyClearsTrackedIntervals": true,
+      "cancellationHandlers": true
+    },
+    "allLifecycleChecksPresent": true
+  },
+  "sourceLinkResultingMain": {
+    "merge": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+    "pullRequest": 2631,
+    "workflowRun": 52655323669,
+    "workflowConclusion": "success",
+    "sourceLinksJob": "source-links",
+    "sourceLinkAuditStep": "Source link audit (production-like dist)",
+    "hardErrorsOnResultingMain": 0,
+    "disposition": "Dead source locators were replaced; incomplete TLS chains are guarded as warnings only after leaf validity, hostname and reachability checks."
+  },
+  "candidateBoundaries": {
+    "product2614": {
+      "head": "43fa248f67549b8226029ee78add5715deccb8a5",
+      "state": "OPEN_DRAFT",
+      "disposition": "candidate-only; not resulting-main evidence"
+    },
+    "product2632": {
+      "head": "4a0ce6f719b32fc32a2fd5aeeccc750db3fe952e",
+      "state": "OPEN_DRAFT",
+      "disposition": "isolated research/component-lab/rodosloviye candidate; no public route, generator, dependency or release mutation admitted"
+    },
+    "auditRepo930": {
+      "head": "6500429fc04e2efd5661e614d3b350fb1323c019",
+      "state": "OPEN_DRAFT",
+      "disposition": "frames and inventory are candidate evidence only; no current-main closure or Product release acceptance"
+    }
+  },
+  "arithmeticDisposition": {
+    "directBefore": 44,
+    "directRetired": 2,
+    "directAfter": 42,
+    "improvements": 3,
+    "residual": 1,
+    "systems": 20,
+    "activeAfter": 66
+  }
+}
