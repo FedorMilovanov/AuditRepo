@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASTRA Experiment Gallery — C/D/E/F on real GB #2614 data (155 persons)</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d1117; --panel:#131a24; --ink:#e6edf3; --muted:#8b98a8; --line:#2a3441; --accent:#6ea8fe; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+  header { padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { margin:0 0 2px; font-size:15px; }
+  header p { margin:0; color:var(--muted); font-size:12px; max-width:90ch; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+  .toolbar .group { display:flex; gap:4px; }
+  button { background:#1a2433; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12px; }
+  button:hover { border-color:#3b6bb0; }
+  button.active { background:#254a80; border-color:#3b6bb0; }
+  .spacer { flex:1; }
+  label.toggle { display:flex; gap:5px; align-items:center; font-size:12px; color:var(--muted); }
+  .wrap { flex:1; display:flex; min-height:0; }
+  .stage { flex:1; position:relative; overflow:hidden; background:radial-gradient(circle at 50% 35%, #121b28 0%, #0b0f15 70%); perspective:1100px; }
+  .scene { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  .node { position:absolute; left:0; top:0; transform-style:preserve-3d; }
+  .dot { width:9px; height:9px; margin:-4.5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 1px #0a0f16, 0 0 7px #6ea8fe88; }
+  .dot.messianic { background:#e6b450; box-shadow:0 0 0 1px #0a0f16,0 0 7px #e6b45088; }
+  .dot.inline { background:#8fd6a0; box-shadow:0 0 0 1px #0a0f16,0 0 7px #8fd6a088; }
+  .dot.other { background:#9aa4b2; box-shadow:0 0 0 1px #0a0f16; }
+  .dot.female { border-radius:2px; }
+  .label { position:absolute; left:8px; top:-6px; white-space:nowrap; font-size:10px; color:#c9d4e2; text-shadow:0 1px 2px #000,0 0 3px #000; pointer-events:none; }
+  .stage.zoomlabels .label { font-size:12px; color:#fff; }
+  .edge { position:absolute; left:0; top:0; height:1px; background:#2f4a6b; transform-origin:0 50%; pointer-events:none; }
+  .edge.extra { background:repeating-linear-gradient(90deg,#5a7; 0 4px,transparent 4px 7px); }
+  .legend { padding:8px 16px; background:var(--panel); border-top:1px solid var(--line); font-size:11px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+  .hud { position:absolute; right:10px; bottom:10px; background:#0d1420cc; border:1px solid var(--line); border-radius:6px; padding:6px 9px; font-size:11px; color:var(--muted); }
+  .tools-note { position:absolute; left:10px; top:10px; font-size:11px; color:var(--muted); background:#0d1420cc; border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASTRA controlled experiment — candidates C / D / E / F on real GB genealogy data</h1>
+  <p>155 persons, 182 relations from the GB <code>genealogy/v2/publishable</code> dataset (lane #2614 head <code>43fa248f</code>). Four
+  intentionally different <b>concepts</b>; same data, same interaction budget. Layouts are pure functions in
+  <code>layouts.mjs</code>; this page is a readable rendering of them. Not the GB product; no GB integration.</p>
+</header>
+
+<div class="toolbar">
+  <div class="group" id="layoutBtns">
+    <button data-layout="C-semantic" class="active">C · semantic spatio-temporal</button>
+    <button data-layout="D-monument">D · monumental tree</button>
+    <button data-layout="E-radial">E · radial / cluster</button>
+    <button data-layout="F-2d-tree">F · quality 2D tree</button>
+  </div>
+  <div class="spacer"></div>
+  <label class="toggle"><input type="checkbox" id="themeToggle" checked> dark</label>
+  <label class="toggle"><input type="checkbox" id="zoomLabels"> zoom labels</label>
+  <label class="toggle"><input type="checkbox" id="rotate"> auto-rotate</label>
+</div>
+
+<div class="wrap">
+  <div class="stage" id="stage">
+    <div class="scene" id="scene"></div>
+    <div class="tools-note" id="controlsNote">drag = orbit · wheel = zoom</div>
+    <div class="hud" id="hud"></div>
+  </div>
+</div>
+
+<div class="legend" id="legend"></div>
+
+<script type="module">
+import { LAYOUTS, extraParentLinks } from './layouts.mjs';
+import { PERSONS, RELATIONS } from './gb155.mjs';
+
+const BY = new Map(PERSONS.map(p => [p.id, p]));
+const stage = document.getElementById('stage');
+const scene = document.getElementById('scene');
+const hud = document.getElementById('hud');
+
+let currentLayout = 'C-semantic';
+let yaw = 0.6, pitch = -0.5, dist = 120;
+let autoRotate = false;
+let is2D = false;
+
+function lineageClass(l){ return l==='messianic'?'messianic':(l==='inline'||l==='collateral'||l==='tribe'?'inline':'other'); }
+
+function render(){
+  const pts = LAYOUTS[currentLayout]();
+  const pos = new Map(pts.map(p => [p.id, p]));
+  scene.innerHTML = '';
+
+  // edges — primary parent links from RELATIONS that are the first parent in the data
+  const primaryParent = new Map();
+  for (const p of PERSONS) primaryParent.set(p.id, p.parents && p.parents.length ? p.parents[0] : null);
+  const edges = [];
+  for (const p of PERSONS){
+    const par = primaryParent.get(p.id);
+    if (par && pos.has(par)) edges.push([par, p.id, false]);
+  }
+  for (const e of extraParentLinks()) if (pos.has(e.from) && pos.has(e.to)) edges.push([e.from, e.to, true]);
+
+  // We render edges in 3D by placing a thin bar between endpoints using midpoint+rotate (approx), or
+  // simpler: for 2D layouts draw straight; for 3D use per-edge element rotated in XY plane and scaled.
+  const mid = new Map();
+  for (const e of edges){
+    const a = pos.get(e[0]), b = pos.get(e[1]);
+    const dx=b.x-a.x, dy=b.y-a.y, dz=b.z-a.z;
+    const len = Math.hypot(dx, dy) || 1;
+    const ang = Math.atan2(dy, dx) * 180/Math.PI;
+    const zAvg = (a.z+b.z)/2;
+    const el = document.createElement('div');
+    el.className = 'edge'+(e[2]?' extra':'');
+    el.style.width = len+'px';
+    el.style.transform = `translate3d(${(a.x+b.x)/2}px,${(a.y+b.y)/2}px,${zAvg}px) translateZ(-0.1px) rotate(${ang}deg)`;
+    scene.appendChild(el);
+  }
+
+  // nodes
+  for (const p of pts){
+    const rec = BY.get(p.id);
+    const node = document.createElement('div');
+    node.className = 'node';
+    node.style.transform = `translate3d(${p.x}px,${p.y}px,${p.z}px)`;
+    const dot = document.createElement('div');
+    dot.className = 'dot '+lineageClass(rec.lineage)+(rec.gender==='f'?' female':'');
+    node.appendChild(dot);
+    if (rec.gen <= 2 || rec.role){
+      const lab = document.createElement('div');
+      lab.className='label';
+      lab.textContent = rec.name;
+      node.appendChild(lab);
+    }
+    node.title = `${rec.name} · gen ${rec.gen} · ${rec.lineage||''} · birthAM ${rec.birthAM}`;
+    scene.appendChild(node);
+  }
+
+  hud.textContent = `${pts.length} nodes · ${edges.length} edges · ${currentLayout}`;
+  updateLegend();
+}
+
+function updateLegend(){
+  document.getElementById('legend').innerHTML = `
+    <span><i style="background:#e6b450"></i>messianic</span>
+    <span><i style="background:#8fd6a0"></i>inline/collateral</span>
+    <span><i style="background:#9aa4b2"></i>other</span>
+    <span>▪ = female (square)</span>
+    <span>— primary parent · ⋯ extra/legal parent</span>`;
+}
+
+function applyView(){
+  const el = document.getElementById('scene');
+  el.style.transform = is2D
+    ? `translate(-50%,-50%)`
+    : `translate(-50%,-50%) rotateX(${pitch}rad) rotateY(${yaw}rad) translateZ(-${dist}px)`;
+}
+
+function animate(){
+  if (autoRotate){ yaw += 0.004; applyView(); }
+  requestAnimationFrame(animate);
+}
+
+// interactions — pointer drag orbit + wheel zoom
+let drag=false, lx=0, ly=0;
+stage.addEventListener('pointerdown', e=>{ drag=true; lx=e.clientX; ly=e.clientY; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e=>{
+  if(!drag||is2D) return;
+  yaw += (e.clientX-lx)*0.006; pitch += (e.clientY-ly)*0.006;
+  pitch = Math.max(-1.4, Math.min(1.4, pitch));
+  lx=e.clientX; ly=e.clientY; applyView();
+});
+stage.addEventListener('pointerup', e=>{ drag=false; });
+stage.addEventListener('wheel', e=>{ e.preventDefault(); dist = Math.max(15, Math.min(400, dist + e.deltaY*0.15)); applyView(); }, {passive:false});
+
+// layout buttons
+document.querySelectorAll('#layoutBtns button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#layoutBtns button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLayout = btn.dataset.layout;
+    is2D = currentLayout==='F-2d-tree';
+    // sensible default camera per concept
+    if(currentLayout==='C-semantic'){ yaw=0.9; pitch=-0.55; dist=140; }
+    if(currentLayout==='D-monument'){ yaw=0.0; pitch=-0.3; dist=120; }
+    if(currentLayout==='E-radial'){ yaw=0.3; pitch=-0.9; dist=150; }
+    if(currentLayout==='F-2d-tree'){ yaw=0; pitch=0; dist=0; }
+    render(); applyView();
+  });
+});
+document.getElementById('rotate').addEventListener('change', e=>{ autoRotate=e.target.checked; });
+document.getElementById('zoomLabels').addEventListener('change', e=>{ stage.classList.toggle('zoomlabels', e.target.checked); });
+document.getElementById('themeToggle').addEventListener('change', e=>{
+  document.documentElement.style.colorScheme = e.target.checked?'dark':'light';
+  document.body.style.background = e.target.checked?'#0d1117':'#f5f7fa';
+  document.body.style.color = e.target.checked?'#e6edf3':'#111';
+});
+
+render(); applyView(); animate();
+</script>
+</body>
+</html>
