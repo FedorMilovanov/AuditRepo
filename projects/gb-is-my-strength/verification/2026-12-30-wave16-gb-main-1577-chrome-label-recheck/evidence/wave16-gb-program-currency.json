@@ -4,11 +4,11 @@
   "product_main": "1577c857191c0ca705576b20959d66cd4a7c59e0",
   "scope": "bounded resulting-main currency refresh; no wholesale program remeasure",
   "active_matrix": {
-    "direct": 41,
+    "direct": 42,
     "improvements": 3,
     "residual": 1,
     "systems": 20,
-    "active": 65
+    "active": 66
   },
   "resulting_main_dispositions": [
     {
@@ -25,6 +25,11 @@
       "id": "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED",
       "disposition": "retired-candidate-only",
       "evidence": "wave15 exact-main receipt"
+    },
+    {
+      "id": "GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
+      "disposition": "open-current",
+      "evidence": "wave-64 resulting-main admission on current AuditRepo main; Product main source persistence"
     },
     {
       "id": "GBS-CHROME-LABEL-IN-NAME-MISMATCH",
@@ -279,6 +284,7 @@
   "boundaries": [
     "No open Product PR is resulting-main evidence unless merged and reverified on Product main.",
     "No live-site or owner visual acceptance is claimed by this source/program currency receipt.",
-    "Older dated program paragraphs remain historical snapshots and are not silently rewritten wholesale."
+    "Older dated program paragraphs remain historical snapshots and are not silently rewritten wholesale.",
+    "The later wave-64 AuditRepo-main admission is preserved; this wave does not close or alter that new current-main row."
   ]
 }

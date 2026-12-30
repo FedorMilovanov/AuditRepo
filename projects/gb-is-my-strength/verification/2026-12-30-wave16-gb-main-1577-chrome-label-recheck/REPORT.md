@@ -10,13 +10,13 @@
 
 ## Resulting-main matrix state
 
-The exact Product main remains `1577c857`; the wave-15 exact-main receipt was rerun against the disposable tree and returned the same current-main facts. The authoritative GB arithmetic remains:
+The exact Product main remains `1577c857`; the later AuditRepo wave-64 reader-theme admission is retained separately, and the wave-15 exact-main receipt was rerun against the disposable tree and returned the same current-main facts. The authoritative GB arithmetic remains:
 
-- **41** direct defects;
+- **42** direct defects;
 - **3** verified necessary improvements;
 - **1** narrowed residual;
 - **20** system verification lanes;
-- **65** active units.
+- **66** active units.
 
 Resulting-main disposition remains bounded:
 
@@ -24,6 +24,7 @@ Resulting-main disposition remains bounded:
 - `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` is closed by merged #2631 and the green Source Link Audit run.
 - `GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED` is retired as stale candidate-only provenance confined to rejected legacy #2536; this does not repair or close the Nahor/Bethuel row.
 - `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED`, `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP`, `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`, `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`, and `SYS-DEPENDENCY-ADVISORY-LIFECYCLE` remain open on current main.
+- `GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE` is a separate later current-main admission preserved on the merged AuditRepo main; this wave does not close or alter it.
 - `GBS-CHROME-LABEL-IN-NAME-MISMATCH` remains **OPEN-CURRENT / ACTIVE-NARROWED**. The current source still gives `.gbx-tts-speed` a visible numeric rate while retaining the static accessible name `Скорость`; open #2633 is not resulting-main evidence and its current guard/candidate workflows failed. See the companion receipt and report in this directory.
 
 The latest GitHub Pages deployment record is deployment `8947584008`, SHA `1577c857`, with a successful deployment status. This is a delivery/control-plane fact only; this report does not substitute it for route-by-route live or owner visual acceptance.

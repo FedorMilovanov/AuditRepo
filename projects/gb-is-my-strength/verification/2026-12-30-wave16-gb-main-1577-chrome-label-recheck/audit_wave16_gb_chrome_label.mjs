@@ -50,11 +50,11 @@ const facts = {
   currentMainDefect,
   candidateBoundary,
   arithmetic: {
-    direct: 41,
+    direct: 42,
     improvements: 3,
     residual: 1,
     systems: 20,
-    active: 65,
+    active: 66,
     changed: false,
   },
 };

@@ -1108,11 +1108,19 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Arithmetic: direct `43 → 41`, active `67 → 65` (`3` improvements, `1` residual, `20` systems unchanged); `MASTER_BUG_MATRIX.md` + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
 - Evidence: `../verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md` and `evidence/wave15-gb-facts.json`.
 
-## 2026-12-30 — Wave 16 resulting-main currency refresh at `1577c857` (no arithmetic change)
+## 2026-12-30 — reader theme SVG-detached-target reconcile admission (ЛОЦМАН, wave 64)
 
-- Scope: recheck the authoritative GB matrix and bounded program-state fields against exact Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0`; inspect current open Product PRs as context only; synchronize the AuditRepo self-matrix boundary.
-- Current-main result: `GBS-CHROME-LABEL-IN-NAME-MISMATCH` remains `OPEN-CURRENT / ACTIVE-NARROWED` because `js/site.js:269` still gives `.gbx-tts-speed` a visible numeric rate with the static accessible name `Скорость`; #2633 is not merged and its current guard/candidate runs are failed. Wave-15 closures, the rejected #2536/#2614 provenance boundary, and the remaining open current-main rows are unchanged.
+- Scope: admit `GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE` only (direct defect); no other row changed.
+- Product evidence: owner reproduction (Product PR #2622 comment 2026-12-29T12:31:27Z; confirmed-current readback 17:01:06Z) — `.gb-fc-theme path` click sets `html.dark` + legacy `localStorage.theme=dark` but canonical `gb:reader-preferences:v1.theme` stays `light` (reload reverts); `event.target` detached (`isConnected=false`), `closest('.gb-fc-theme')` null, `composedPath()` contains the button; `scheduleLegacyThemeReconcile` early-returns. Edge-hit + keyboard Space negative controls persist. Persistence @Product main `1577c857` verified by ЛОЦМАН direct blob read: `js/reader-preferences.js` sha `5c2fd5123230f5585cbb8b179b534d225898633d` (16444B) == regression blob.
+- Disposition: **ADMITTED** — no pre-existing canonical row owned this signal (wave-58 parenthetical only). Closure requires the composedPath fallback in the single canonical owner plus persisted-preference proof by real SVG-path taps across reload, exact-head and live.
+- Arithmetic: direct 41→42, active 65→66 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r62/REPORT.md` and `evidence/svg-detach-witness.txt`.
+
+## 2026-12-30 — Wave 16 resulting-main currency refresh at `1577c857` (no additional arithmetic change)
+
+- Scope: recheck the authoritative GB matrix and bounded program-state fields against exact Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0`; inspect current open Product PRs as context only; synchronize the AuditRepo self-matrix boundary after the later wave-64 admission already landed on AuditRepo `main`.
+- Current-main result: `GBS-CHROME-LABEL-IN-NAME-MISMATCH` remains `OPEN-CURRENT / ACTIVE-NARROWED` because `js/site.js:269` still gives `.gbx-tts-speed` a visible numeric rate with the static accessible name `Скорость`; #2633 is not merged and its current guard/candidate runs are failed. `GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE` is a separate wave-64 current-main admission and is not closed or altered here. Wave-15 closures, the rejected #2536/#2614 provenance boundary, and the remaining open current-main rows are unchanged.
 - Program currency: resulting Product deployment `8947584008` points at `1577c857` with status `success`; the dated branch snapshot is `178` total / `177` non-main and `20` open PRs / `8` non-draft. No branch was classified, deleted, or accepted from this snapshot.
-- Disposition: **NO CLOSURE / NO ADMISSION / NO ALIAS CHANGE**. `MATRIX_ID_ALIASES.json` remains unchanged because no active ID was retired or newly admitted. The AuditRepo self-project matrix remains `0` active units and intentionally does not mirror GB Product rows.
-- Arithmetic: unchanged at **41 direct + 3 improvements + 1 residual + 20 systems = 65 active units**.
+- Disposition: **NO CLOSURE / NO ADDITIONAL ADMISSION / NO ALIAS CHANGE**. `MATRIX_ID_ALIASES.json` remains unchanged by this wave because no active ID was retired or newly admitted. The later wave-64 admission and its evidence remain preserved in the merged authoritative matrix/ledger.
+- Arithmetic: unchanged relative to the merged current matrix at **42 direct + 3 improvements + 1 residual + 20 systems = 66 active units**.
 - Evidence: `../verification/2026-12-30-wave16-gb-main-1577-chrome-label-recheck/REPORT.md`, `evidence/wave16-gb-chrome-label.json`, and `evidence/wave16-gb-program-currency.json`.

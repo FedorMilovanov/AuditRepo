@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "wave": 41,
+ "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+ "auditRepoMainBase": "e35baea795ba (PR #928); matrix 68 units",
+ "scope_decision": "PROPORTIONAL verification: Product delta 22641143->1577c857 = 15 commits/11 files (karty map-engine timer cleanup, source-link audit, scripture-index regen, 1 MDX link wording, lawson registry) with ZERO reader-path files; all 6 mechanism blobs identical (W2). Runtime re-run scoped to F1,F4,F5 (canonical harness subset legs, both engines) + HEADER-LABEL probe 8 cells x2. F2/F3 legs NOT re-run this wave: their owners (article-quiz.js, GillAnalyticsStudy.astro, layouts/rails) are absent from the delta and blob-identical; wave-40 full results + wave-39 kak time-series stand. Rationale recorded in FORENSICS-W41 §3 (Operating Model: no ritual re-runs without new causal information; MULTI_WITNESS proportionality).",
+ "method": "separate per-engine invocations; WebKit split F1 / F4-F5 with CHROMIUM_BIN=/nonexistent-w41 (recorded in receipts).",
+ "exitCodes": {
+  "chromium_subset": 1,
+  "webkit_a_F1only": 0,
+  "webkit_b": 1,
+  "note": "webkit-a exit 0 because the subset contains only F1 (fully reproduced); honesty preserved by naming the subset in file names and this wrapper. Chromium subset exit 1 via F4 control predicate (false-by-design)."
+ },
+ "chromium": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "webkit": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "f4paperSamples": {
+  "chromium": [
+   {
+    "route": "kod-da-vinchi",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.92
+   },
+   {
+    "route": "kod-da-vinchi",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.84
+   }
+  ],
+  "webkit": [
+   {
+    "route": "kod-da-vinchi",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -53.84
+   },
+   {
+    "route": "kod-da-vinchi",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -54.05
+   }
+  ]
+ },
+ "headerLabelProbe": {
+  "chromium": "8/8 PASS",
+  "webkit": "8/8 PASS"
+ },
+ "combinedReading": "Scoped revalidation @1577c857: F1 4/4, F4 paper 6/6, F5 2/2 on both engines; HEADER-LABEL 8/8 x2. F2/F3 carry wave-40 same-shape results forward under blob-identity + zero-path delta (explicitly scoped, not silently omitted)."
+}

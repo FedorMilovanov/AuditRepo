@@ -32,11 +32,11 @@
     "disposition": "candidate-only; do not close the current-main row or promote the candidate contract claim"
   },
   "arithmetic": {
-    "direct": 41,
+    "direct": 42,
     "improvements": 3,
     "residual": 1,
     "systems": 20,
-    "active": 65,
+    "active": 66,
     "changed": false
   }
 }
