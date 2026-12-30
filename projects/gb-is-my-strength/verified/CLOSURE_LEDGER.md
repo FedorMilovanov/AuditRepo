@@ -1089,3 +1089,21 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **ADMITTED** as a fresh direct row; distinct from `GBS-JOURNAL-READER-SOURCE-LOCATORS-MISSING` (locator presence) and preserved `_blank`/`noopener` boundary. Closure requires a green `Source Link Audit` run on resulting main with zero hard-error annotations.
 - Arithmetic: direct 43→44, active 67→68 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
 - Evidence: `../incoming/arena-8533aa13/2026-12-30-r59/REPORT.md` and `evidence/source-link-annotations.txt`.
+
+## 2026-12-30 — source-link audit hard errors closed as verified-current at `1577c857` (ЛОЦМАН, wave 62)
+
+- Scope: close `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` only (admitted wave 61); genealogy rows untouched (witness note in matrix only).
+- Product evidence: PR #2631 merged 2026-12-30T01:32:14Z, merge commit `1577c857191c0ca705576b20959d66cd4a7c59e0` == current Product main. Dead links replaced: biblegateway Col.1.23 → Wayback Machine snapshot 2024-03-15 marked as archive copy in the article; lilys.ai note 913688 → SermonAudio 1211172035597 (same Lawson session, boundary rewritten to verbatim quote). TLS class: auditor now retries once with verification disabled solely to confirm reachability and downgrades to `warn` (code `incomplete-chain`, never `pass`) only when the leaf is unexpired, hostname-matching (`checkServerIdentity`) and not self-signed; expired/foreign/self-signed/404-on-probe stays hard; contract tests added in PR (+97 lines `source-link-audit-contract-test.cjs`). `Source Link Audit` run 52655323669 @`1577c8571` completed/success.
+- Disposition: **CLOSED as verified-current** — boundary (green audit on resulting main, zero hard errors, no blanket ignore: identity/expiry-gated warn only) received. Re-open requires a fresh admission with reproduced hard errors at a current head.
+- Arithmetic: direct 44→43, active 68→67 (improvements 3, residual 1, systems 20 unchanged); summary + section header + ledger + `MATRIX_ID_ALIASES.json` (`retired`) in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r60/REPORT.md` and `evidence/wave62-facts.txt`; admission r59, wave-60 passive witness.
+
+## 2026-12-30 — Wave 15 `main@1577c857` closures & genealogy legacy reset (`67 → 65`)
+
+- Scope: re-verify `main@1577c857191c0ca705576b20959d66cd4a7c59e0` (`PR #2627` + `PR #2631`) on top of `AuditRepo/main@dec61c0` (`PR #931`, `67` active) and reconcile legacy genealogy candidate `PR #2536` / `PR #2614` rejection against live `main` and draft lab `PR #2632`.
+- Result:
+  - closed-by-fix: `GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK` (`PR #2627` `58fc13ca` → `1577c857`; `karty/_engine/map-engine.js` `_intervals`/`_stopInterval` + `touchcancel`/`pointercancel`/`window.blur`/`window.pagehide`/`destroy()`, VM execution confirms 0 leaked intervals / 0 post-destroy ticks; `Map Engine Correctness` `52646614658`, `Deploy to GitHub Pages` `52655323707`, `Runtime Interactive Audit` `52655323754` all `success`). Also independently corroborated `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` (already closed in `PR #931`): `2/2` local contract suites pass and both dead 404 hrefs are confirmed replaced.
+  - stale/invalid: `GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED` (branch-only defect confined to rejected legacy `PR #2536` `462af36f`; `scripts/genealogy-browser-contract.mjs:1337` passes on main-identical genealogy tree in `52647769744` @`f2563e0d` and 4 prior full-matrix runs).
+  - remaining independent: live classic `/rodosloviye/` rows, `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` (`154/181` on `1577c857`), `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP`, `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`, `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`, and `SYS-DEPENDENCY-ADVISORY-LIFECYCLE` stay `OPEN` on `1577c857`.
+- Arithmetic: direct `43 → 41`, active `67 → 65` (`3` improvements, `1` residual, `20` systems unchanged); `MASTER_BUG_MATRIX.md` + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
+- Evidence: `../verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md` and `evidence/wave15-gb-facts.json`.

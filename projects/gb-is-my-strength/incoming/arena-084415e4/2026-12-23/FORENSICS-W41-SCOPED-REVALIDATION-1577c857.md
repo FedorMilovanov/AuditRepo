@@ -7,9 +7,10 @@ AuditRepo lane `arena/084415e4-auditrepo`. **Date:** 2026-12-29.
 scoped runtime (canonical harness subset legs F1/F4/F5 both engines +
 HEADER-LABEL probe). **No Product writes.**
 
-**Headline: no matrix row is closed and no row is upgraded; arithmetic 68**
-stands on colleagues (#924/#925 admissions; wave-40 brackets verified intact
-×10 at reset; this wave changes no counts). MAX pushed the karty map-engine
+**Headline: no matrix row is closed and no row is upgraded; arithmetic 65
+at sync** (colleagues: #924/#925 admissions →68 at base, then #934 wave-15
+closures + genealogy legacy reset during delivery →65; wave-40 brackets
+verified intact ×10 at reset; this wave changes no counts). MAX pushed the karty map-engine
 timer-cleanup + source-link audit wave (#2627/#2631: 15 commits, **11 files,
 zero reader-path files**); all six mechanism blobs are byte-identical to the
 previous anchor. Verification this wave is therefore **explicitly scoped**
@@ -30,7 +31,7 @@ the generated scripture index.
 
 | Object | SHA / state |
 |---|---|
-| AuditRepo main (lane base) | `e35baea795ba` (PR #928); matrix **68 units** |
+| AuditRepo main (lane base) | `e35baea795ba` (PR #928) @68, synced to `fdec612` (#932) at delivery; matrix **65 units** after #934 wave-15 legacy reset |
 | Product main (anchor) | `1577c857191c0ca705576b20959d66cd4a7c59e0` |
 | Delta `22641143 → 1577c857` | 15 commits / 11 files — karty map-engine cleanup, source-link audit, index regen; **0 reader-path files; 6 mechanism blobs identical** |
 | Product PR #2622 (MAX SOLO) | OPEN draft, head `9377cbd9` unchanged; hosted 43S/3sk/0F; overlap = `data/scripture-search-index.json` only |
@@ -82,15 +83,15 @@ legs whose surfaces moved in earlier deltas), and all reproduced.
 
 ## 4. Genealogy-section actualization (observed state)
 
-- **AuditRepo:** ШТУРМАН cycle-24 kinship-finder verification (#925) and
-  cycle-25 spatial-pan spot-check on candidate #2614 (#926) landed as
-  evidence + matrix row-text; #928 (f2bcb980 wave14) admitted exact-head
-  defects across gb/mp3telegrambot/tlp. Matrix: **68 units**, genealogy rows
-  still active, retired-registry count unchanged (92) at this readback —
-  i.e. current MAIN shows evidence-cycle continuity, not a completed mass
-  retirement of genealogy rows into legacy. The owner's report of an
-  in-progress genealogy refactor/legacy move by the owning lanes is noted;
-  this lane records the observed state and invents no events.
+- **AuditRepo:** at base (`e35baea`) ШТУРМАН cycles 24/25 evidence and
+  #928 wave14 admissions had landed (68 units, retired-registry 92). During
+  this wave's delivery window the genealogy legacy reset completed:
+  #934 wave-15 (`main@1577c857` closures & genealogy legacy reset, 67→65;
+  incl. ЛОЦМАН wave-62 closure of the source-link row) and #932 cycle-26
+  (folio lab #2632 verified) merged — matrix **65 units**, retired-registry
+  95. Reader rows structurally untouched (wave-40 brackets ×10 intact at
+  sync readback). The owner's refactor/legacy report thus completed on
+  MAIN during this wave; recorded as observed at each boundary.
 - **Product:** the genealogy-adjacent change in this delta is
   `karty/_engine/map-engine.js` destroy-path timer/observer cleanup
   (atlas surface) — outside Reader scope; covered by owner's MapEngine
@@ -100,7 +101,7 @@ legs whose surfaces moved in earlier deltas), and all reproduced.
 
 ## 5. Row status after wave-41
 
-**No row closed, no row upgraded; 68 units stand.** Scoped revalidation
+**No row closed, no row upgraded; 65 units at sync (colleague reset).** Scoped revalidation
 confirms F1/F4/F5/HEADER-LABEL at the new anchor both engines; F2/F3 carry
 wave-40 results under blob-identity (explicitly scoped). HEADER-LABEL owner
 acceptance remains the sole boundary for that row.
