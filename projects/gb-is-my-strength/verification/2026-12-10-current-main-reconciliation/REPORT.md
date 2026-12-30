@@ -1,7 +1,7 @@
 # Product current-main reconciliation — follow-up at `226411435`
 
 - **Project:** `gb-is-my-strength` / `FedorMilovanov/gb-is-my-strength`
-- **Audit package:** follow-up current-head recheck after AuditRepo wave 60 and Product PR #2626
+- **Audit package:** follow-up current-head recheck after AuditRepo wave 60, Product PR #2626, and AuditRepo wave 13/#923
 - **Previous Product anchor:** `63c832e926de6eacf8ea929f5be7c4dacd225cb5`
 - **Current Product main:** `226411435dc5343749f000c1eb2e98833df13a8f`
 - **Relevant merge:** Product PR #2626, merge `226411435`, head `8a788e08ce525f3e3ffe1dd2f378be0f493ab78e`
@@ -11,7 +11,7 @@
 
 This follow-up refreshes the earlier reconciliation after MAX/Product advanced the Product main. Product remained read-only. Evidence from open or candidate branches is retained as branch evidence and is not promoted to Product-main acceptance.
 
-The W13 source defect persists unchanged at the latest Product head. Product PR #2626 did land a bounded skip-link repair, but its resulting-head report still attributes 63 route instances to other open owner lanes; the skip-link row is narrowed, not closed. The #2536/#2614 SpatialAtlas/classic and history/back witnesses remain candidate-only because the current Product tree still has no candidate `?atlas=classic` implementation. Active arithmetic remains **42 direct + 3 improvements + 1 residual + 20 systems = 66**.
+The W13 source defect persists unchanged at the latest Product head. Product PR #2626 did land a bounded skip-link repair; the later wave-13 source/contract recheck records 74 targets with `tabindex`, 19 remaining source target gaps, and a seven-route landmark-gap baseline, so the skip-link row is narrowed, not closed. Wave 13 also admits the distinct Nahor/Bethuel genealogy data-integrity row and reconfirms the map-engine, glossary, and dependency lanes as open. The #2536/#2614 SpatialAtlas/classic and history/back witnesses remain candidate-only because the current Product tree still has no candidate `?atlas=classic` implementation. Active arithmetic remains **43 direct + 3 improvements + 1 residual + 20 systems = 67**.
 
 ## Current-head reconciliation
 
@@ -19,8 +19,10 @@ The W13 source defect persists unchanged at the latest Product head. Product PR 
 | --- | --- | --- |
 | Product `main` `226411435` | 21 commits ahead of the prior `63c832e9` anchor; PR #2626 is merged | Governing source identity |
 | W13 map glue | Same component blob `ea5a26dcbac574aaaefa1d5ae825c259c59e6ff6`; same engine blob `09b63f4371d4ea382d364c3bbc928979f6734209`; same SHA-256 `66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024`; two free `map.refreshLabels()` calls remain | `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP` remains **OPEN-CURRENT** |
-| Skip-link repair | PR #2626 resulting-head hosted contract: 116 routes × 1440/390, 738/738 checks; form A `17 → 0`, form B `73 → 63`; remaining 63 are attributed to lanes #2616/#2508/#2507/#2509/#2536/#2622 | `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED` remains **OPEN-CURRENT**, narrowed |
+| Skip-link repair | PR #2626 resulting-head hosted contract: 116 routes × 1440/390, 738/738 checks; form A `17 → 0`, form B `73 → 63`. Wave-13 current-main source/contract recheck records `74` targets with `tabindex`, `19` source target gaps, and `LANDMARK_GAP_BASELINE = 7` live routes | `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED` remains **OPEN-CURRENT**, narrowed |
+| Genealogy data | Wave-13 direct inspection of the live publishable `/rodosloviye/` projection finds Bethuel attached to `nahor_serug`, missing `nahor_haran`, `59` dangling child references, and `13` asymmetric parent links | `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` remains **OPEN-CURRENT** |
 | G09 candidate | MAX child #2614 at `43fa248f67549b8226029ee78add5715deccb8a5` reports candidate classic Back/Forward and bounded keyboard/Noah evidence; AuditRepo #921 independently re-verified the candidate keyboard/history/L0 claims | Candidate-only informational provenance; no current-main closure or current-main classic-history row |
+| Dependency contract | Wave-13 recheck confirms lockfile pins `parse5@7.3.0`, `svgo@4.1.0`, `css-select@6.0.0`, and `nth-check@2.1.1`; the scheduled security contract remains fail-closed with open PR #2630 | `SYS-DEPENDENCY-ADVISORY-LIFECYCLE` remains **OPEN** as a system lane |
 | Promotion/live | Three consecutive promoted heads through `226411435`; wave-60 platform fetch reads live `current.json` with release/control SHA equality | `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` remains a verified retired closure |
 
 ## W13 current-main source witness
@@ -35,7 +37,11 @@ The 21-commit comparison from `63c832e9` to `226411435` contains no W13 engine/c
 
 ## Skip-link resulting-head boundary
 
-Product PR #2626 merged at the current head after a hosted production-like Chromium sweep. Its report records 738/738 checks, eliminates the two directly measured forms of the original defect, and makes the remaining 63 route instances explicit and owner-attributed. That is useful narrowing evidence, not a zero-gap closure: the six owner lines still require their own resulting-main changes and a contract run with no remaining landmark gaps. This AuditRepo environment does not have a launchable browser executable, so no local browser acceptance or owner visual acceptance is claimed here.
+Product PR #2626 merged at the current head after a hosted production-like Chromium sweep. Its report records 738/738 checks, eliminates the two directly measured forms of the original defect, and makes the remaining 63 route instances explicit and owner-attributed. Wave 13 then re-read the exact current-main source and skip-link contract: `74` target nodes carry `tabindex`, `19` source target nodes remain without it, and `LANDMARK_GAP_BASELINE = 7` live routes are routed to `landmarkGaps` instead of asserting focus landing. These are complementary boundaries, not a zero-gap closure: the remaining route owners and source targets still require repair and a contract run that asserts focus landing. This AuditRepo environment does not have a launchable browser executable, so no local browser acceptance or owner visual acceptance is claimed here.
+
+## Wave-13 current-main defect admission
+
+AuditRepo #923 added an exact-head Product `main@226411435` recheck at `projects/gb-is-my-strength/verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/`. Its committed facts reproduce the map-engine interval leak and glossary network-recovery failure, reconfirm the open dependency-advisory lifecycle, and admit `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` as one distinct direct current-main row. The genealogy witness is source/data and publishable-projection evidence; it is not a browser, visual, owner, or live acceptance certificate. Product PR #2614 remains an open candidate branch and is not treated as the resulting-main repair for this row.
 
 ## G09 candidate-only boundary
 
@@ -54,9 +60,9 @@ This is independent live-pointer evidence, not merely a successful deployment st
 
 ## Canonical consequences
 
-- `MASTER_BUG_MATRIX.md`: moved the current-head identity to `226411435`; narrowed the skip-link row after #2626 without closing it; kept W13 open-current; retained candidate-only G09 provenance and the wave-60 promotion closure; arithmetic remains 66.
-- `CLOSURE_LEDGER.md`: recorded the follow-up current-head recheck, the W13/skip-link/G09 boundaries, and the wave-60 live-pointer witness.
-- `MATRIX_ID_ALIASES.json`: kept G09 composition/history as informational and refreshed their reasons to the latest current head; retained the independently verified promotion closure.
-- `evidence/current-main-facts.json`: records the latest Product head, exact W13 identities, skip-link narrowing, candidate relations, workflow/deployment identifiers, live pointer identity, and arithmetic.
+- `MASTER_BUG_MATRIX.md`: moved the current-head identity to `226411435`; narrowed the skip-link row with the wave-13 source/contract boundary; added the distinct Nahor/Bethuel direct row; reconfirmed map-engine, glossary, and dependency lanes; kept W13 open-current, candidate-only G09 provenance, and the wave-60 promotion closure; arithmetic is 67.
+- `CLOSURE_LEDGER.md`: records the follow-up current-head recheck, the wave-13 defect admission, the W13/skip-link/G09 boundaries, and the wave-60 live-pointer witness.
+- `MATRIX_ID_ALIASES.json`: keeps G09 composition/history as informational and retains the independently verified promotion closure; no alias is created for the new direct row.
+- `evidence/current-main-facts.json`: records the latest Product head, exact W13 identities, wave-13 source/runtime/genealogy facts, skip-link narrowing, candidate relations, workflow/deployment identifiers, live pointer identity, and arithmetic.
 
 No Product source or workflow was changed. Historical 63c832e9 evidence remains preserved and is not overwritten as if it were a 226411435 witness.

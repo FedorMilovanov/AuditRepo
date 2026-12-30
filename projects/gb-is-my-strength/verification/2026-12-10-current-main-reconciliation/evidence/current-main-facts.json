@@ -41,6 +41,11 @@
       "head": "1fa8ff27147efa9f4343d27f119f8f4eb4e6118d",
       "currentMainRelation": "open Product fix candidate; not merged into current main",
       "disposition": "candidate-only glossary recovery evidence"
+    },
+    "2630": {
+      "head": "42b4d5e0576463748395eda293a8ddd5469ce918",
+      "currentMainRelation": "open dependency-remediation candidate; Product main is not based on this head",
+      "disposition": "candidate-only dependency advisory repair evidence; scheduled fail-closed contract remains open"
     }
   },
   "w13CurrentMain": {
@@ -99,7 +104,23 @@
     },
     "skipLinkContract": {
       "result": "738/738 hosted checks at merged PR #2626 head",
-      "residualAttributedRouteInstances": 63
+      "residualAttributedRouteInstances": 63,
+      "wave13SourceRecheck": {
+        "astroFilesWithSkipLink": 33,
+        "targetsWithTabindex": 74,
+        "targetsWithoutTabindex": 19,
+        "contractLandmarkGapBaseline": 7,
+        "liveRoutesRoutedToLandmarkGaps": [
+          "/",
+          "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+          "/rodosloviye/",
+          "/articles/diotrefy-nashego-vremeni/",
+          "/biografii/",
+          "/hard-texts/",
+          "/pastor-series/"
+        ],
+        "disposition": "Current-main source/contract narrowing only; seven live landmark gaps remain and focus landing is not asserted for them."
+      }
     },
     "grok": {
       "run": 52635047505,
@@ -126,12 +147,12 @@
     "liveCurrentJsonIdentity": "platform-fetch witness: releaseSha == controlPlaneSha == Product main 226411435dc5343749f000c1eb2e98833df13a8f; immutable path /deployments/226411435dc5343749f000c1eb2e98833df13a8f/52635047473-1.json; sandbox curl remains HTTP 000"
   },
   "canonicalArithmetic": {
-    "direct": 42,
+    "direct": 43,
     "improvements": 3,
     "residual": 1,
     "systems": 20,
-    "active": 66,
-    "note": "Current-head recheck changed no row count: #2626 narrowed skip-link residuals, W13 remains open, candidate-only G09 rows remain informational, and wave-60 sustained live-pointer evidence retains the promotion closure."
+    "active": 67,
+    "note": "Wave-13 added one direct Nahor/Bethuel current-main data-integrity row and narrowed the skip-link source/contract boundary; W13 remains open-current, G09/classic-history remains candidate-only, and wave-60 retains the separate promotion closure."
   },
   "genealogyCurrentMain": {
     "componentRoot": "src/components/genealogy/",
@@ -185,5 +206,33 @@
       "2622"
     ],
     "disposition": "Narrowed but OPEN-CURRENT; hosted contract pass does not prove zero residual owner gaps."
+  },
+  "genealogyNahorBethuelCurrentMain": {
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "row": "GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED",
+    "evidence": "projects/gb-is-my-strength/verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/evidence/wave13-gb-facts.json",
+    "v1PersonCount": 154,
+    "v1BethuelFather": "nahor_serug",
+    "v1NahorHaranPresent": false,
+    "v1DanglingChildrenCount": 59,
+    "v1AsymmetricParentChildCount": 13,
+    "publishableHasNahorGen1126": false,
+    "publishableMetaHasUnresolvedNahorHaran": true,
+    "v2InternalEdgesAlreadyLinkNahorGen1126ToBethuel": true,
+    "kinshipGuardChecksBethuelOrNahor": false,
+    "disposition": "OPEN-CURRENT direct data-integrity defect; Product PR #2614 is candidate-only and does not establish resulting-main closure."
+  },
+  "wave13CurrentMain": {
+    "auditRepoPullRequest": 923,
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "report": "projects/gb-is-my-strength/verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/REPORT.md",
+    "facts": "projects/gb-is-my-strength/verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/evidence/wave13-gb-facts.json",
+    "reconfirmedOpenRows": [
+      "GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK",
+      "GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY",
+      "SYS-DEPENDENCY-ADVISORY-LIFECYCLE"
+    ],
+    "newDirectRow": "GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED",
+    "disposition": "Exact-head source/runtime/data reconciliation; no browser, visual, owner, accessibility, or live acceptance inferred."
   }
 }
