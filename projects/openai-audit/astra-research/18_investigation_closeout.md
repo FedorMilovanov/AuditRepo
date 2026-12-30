@@ -74,8 +74,10 @@
 ## 4. Verification of constraints & remote state
 
 - `python3 scripts/validate_audit_repo.py` → **PASS** after each increment (last run at this close-out).
-- Branch `arena/a760cbf7-auditrepo`, PR #929 (open, not merged, **not closed**). Remote HEAD verified:
-  `7c53ece` (`gh pr view 929 --json headRefOid`); CI checks `preflight` + `validate` pass.
+- Branch `arena/a760cbf7-auditrepo`, PR #929 (open, not merged, **not closed**). Remote HEAD verified equal
+  to local `HEAD` via `gh pr view 929 --json headRefOid` at the time of this audit; CI checks `preflight` +
+  `validate` pass. (This document is itself committed, so the branch HEAD advances past the audit — a
+  hard-coded SHA here would go stale by design; the PR head always equals the last push.)
 - GB Product: **no writes** (read-only `gh api` + `raw` fetches only). No other branches touched.
 - Raw owner exports (`/tmp/arena-coding-uploads/`) are **not committed**; only de-personalised derivations.
 - No email, no public post, no paid action, no support submission.
