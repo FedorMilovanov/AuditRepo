@@ -1,5 +1,16 @@
 # Родословие GB · Схема 2D и Древо 3D
 
+## Agent identity
+
+- Agent: Codex · авторский визуальный просмотр
+- Project: gb-is-my-strength
+- Source repo: FedorMilovanov/gb-is-my-strength
+- Date: 2026-12-30
+- Source commit: 488b0b5b9e5bf64a64a24d098484f7887bbe3a73
+- Lane: lane/rodosloviye-folio-20261230
+
+## Версия для просмотра
+
 [Черновик GB #2632](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2632) · [кандидат и авторский разбор](https://github.com/FedorMilovanov/gb-is-my-strength/tree/488b0b5b9e5bf64a64a24d098484f7887bbe3a73/research/component-lab/rodosloviye) · [полный инвентарь](inventory.json)
 
 Снято 30 декабря 2026 года. Ревизия GB `488b0b5b9e5bf64a64a24d098484f7887bbe3a73`. SHA-256 автономного HTML — `5c9850c801230be70db4a70ea00f18aecc39908df5417752febc28d71a7a165b`. Для показа использованы четыре файла publishable из `43fa248f67549b8226029ee78add5715deccb8a5`, код интерфейса написан заново. Входные данные содержат 155 персон и 182 связи. Из них 81 прошла редакционную сверку, в том числе отдельно обозначенное толкование. Остальные 101 ожидают проверки.
