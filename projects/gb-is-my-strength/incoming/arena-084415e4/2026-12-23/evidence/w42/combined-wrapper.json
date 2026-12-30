@@ -1,0 +1,51 @@
+{
+ "wave": 42,
+ "kind": "combined-wrapper",
+ "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+ "auditRepoMainAtOrientation": "67db8b4f972e (Merge PR #935, wave-41)",
+ "date": "2026-12-29",
+ "distProvenance": "/tmp/gb-w41/dist (production-like build of clone @1577c857191c, HEAD re-verified this wave via git rev-parse; served on :8788)",
+ "purpose": "closure-grade same-head witnesses for matrix-order narrowing of OCCLUSION + DARK-GEOMETRY rows and PAPER scope confirmation; no row closed",
+ "legs": {
+  "chromium": {
+   "receipt": "probe42-chromium.json",
+   "engine": "Chromium 158 (sparticuz executablePath /tmp/chromium)",
+   "cells": "1366x768 + 390x600, light+dark",
+   "occlusionOverlaps": 0,
+   "candidatesPerCell": [
+    182,
+    182,
+    181,
+    181
+   ],
+   "hostPosition": "static (in-flow, quizPlaceholder)",
+   "darkBadgeDesktop": "9px/700 lining-nums tabular-nums, boxShadow none",
+   "darkBadgeMobile390": "legacy 8px/800 normal (.gb-floater fallback)",
+   "darkPlayBoxShadow": "none"
+  },
+  "webkit": {
+   "receipt": "probe42-webkit.json",
+   "engine": "WebKit 27.2 (Playwright WebKit 2388 via /tmp/webkit-w41/launcher.sh)",
+   "cells": "1366x768 + 390x600, light+dark",
+   "occlusionOverlaps": 0,
+   "candidatesPerCell": [
+    182,
+    182,
+    181,
+    181
+   ],
+   "hostPosition": "static (in-flow, quizPlaceholder)",
+   "darkBadgeDesktop": "9px/700 lining-nums tabular-nums, boxShadow none",
+   "darkBadgeMobile390": "legacy 8px/800 normal (.gb-floater fallback)",
+   "darkPlayBoxShadow": "none"
+  }
+ },
+ "matrixActions": [
+  "OCCLUSION current-state lead + w42 bracket (narrowed, OPEN-CURRENT)",
+  "DARK-GEOMETRY current-state lead + w42 bracket (narrowed, OPEN-CURRENT)",
+  "PAPER-ROUTE w42 bracket (scope includes 390px series mobile-bar legacy badge)",
+  "OWNER-VISUAL-BATCH w42 state bracket",
+  "wave-42 brackets on remaining six lane rows (scoped carries; anchor unchanged)"
+ ],
+ "arithmetic": "unchanged: 41 direct + 3 improvements + 1 residual + 20 systems = 65 active units"
+}
