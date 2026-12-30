@@ -6,6 +6,8 @@
 
 Reverified 2026-09-24 after Product release `d0e04a9c7ac78082f44ad70c4b1e3bbf50b5065b`.
 
+**2026-12-30 matrix-order reconciliation line (post wave-16).** Product main advanced to `1577c857191c0ca705576b20959d66cd4a7c59e0` (`PR #2627` + `PR #2631`) since this roadmap's snapshot. Specific dated claims superseded by live state, per the 2026-12-30 closures: `Source Link Audit` hard errors (row #7 below) were closed 2026-12-30 as verified-current at `1577c857` (`Source Link Audit` run 52655323669 success; both dead 404 links replaced; TLS class resolved inside the auditor); the live-promotion/dependency lanes (rows #3/#4) are corroborated by live pointer == main at `1577c857` (run 52655323707-1, wave-59 closure) and the 2026-12-30 wave-16 narrowing (SYS-READING-TIME-PROGRESS 4/5, SYS-SCRIPTURE UI label fix, content-authoring/series wiring) and wave-64 admission (SVG-detach row) are recorded in `verified/MASTER_BUG_MATRIX.md` § Current state. Row/dependency-lifecycle claims in this roadmap remain governed by `verified/MASTER_BUG_MATRIX.md` § Current state + `CLOSURE_LEDGER.md`; do not re-admit a program item solely from this roadmap's 2026-09-24 wording.
+
 **2026-09-29 incompleteness re-measure (arena-incompleteness-auditor).** Product `main` is still
 `d0e04a9c7ac78082f44ad70c4b1e3bbf50b5065b`, so no wave changed state because of a release. Waves 5B
 and 6 were re-measured against source/artifact and live surface; Wave 8's Dependabot reference was

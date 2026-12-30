@@ -1108,6 +1108,7 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Arithmetic: direct `43 → 41`, active `67 → 65` (`3` improvements, `1` residual, `20` systems unchanged); `MASTER_BUG_MATRIX.md` + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
 - Evidence: `../verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md` and `evidence/wave15-gb-facts.json`.
 
+
 ## 2026-12-30 — reader theme SVG-detached-target reconcile admission (ЛОЦМАН, wave 64)
 
 - Scope: admit `GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE` only (direct defect); no other row changed.
@@ -1130,6 +1131,7 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Live evidence: not claimed; source and pure-Node contracts only.
 - Detailed evidence: `../verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md` and `evidence/wave16-gb-facts.json`.
 
+
 ## 2026-12-30 — Wave 17 `main@1577c857` system-lane refresh & `PR #2634` review (66 active)
 
 - Scope: exact-source re-verification of four non-`#922`-colliding `SYS-*` lanes in `projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` at `main@1577c857191c0ca705576b20959d66cd4a7c59e0`, plus review of open `PR #2634` (`19ee4ad9`).
@@ -1141,3 +1143,12 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
   - `PR #2634` (`19ee4ad9`): expands `scripts/map-engine-correctness-browser-test.mjs` (`70 → 82`) and stages `02-engine-study-rebased.patch` (`19` hunks) while `metadata-ssot-closure` and `production-like-contract` fail on `19ee4ad9` and frozen `/karty/avraam/` on `1577c857` remains un-synced.
 - Arithmetic: unchanged (`66` active = `42` direct + `3` improvements + `1` residual + `20` systems).
 - Evidence: `../verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md` and `evidence/wave17-gb-facts.json`.
+
+## 2026-12-30 — matrix reconciliation pass (read-only, no closures)
+
+- Scope: re-verify canonical matrix at AuditRepo `78bcd7a` / Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0` (post wave-17) and order the embedded snapshots. Read-only: no row closed/retired/upgraded; no aliases changed; no Product source touched.
+- Evidence: `validate_audit_repo.py` PASS; `check_matrix_coverage.py` PASS (66 active = 42 direct + 3 improvements + 1 residual + 20 systems, parsed == summary; section headers 42/3/1/20; aliases 129 — 95 retired incl. both wave-15 closures + wave-62; ledger wave-15/62/64/65/16/17 entries on file); VCM matrix re-counted self-consistent (8 = 4+3+0+1).
+- Disposition: **INACTIVE-NO-CHANGE** — embedded snapshots (wave-63 "67", wave-62 "67", wave-61 "68", wave-60 "66", wave-15 "65", wave-41 "65") historical, NOT rewritten; reconciliation note governs (66). Drift flagged: PR #935 (wave-41) body "68 on colleagues" superseded by merged wave-16/17 arithmetic 66; wave-63 "parsed == summary" at 67 was pre-wave-15 and pre-wave-64/17.
+- Format: stray `"> ` prefix on wave-66 note normalized to blockquote `> `; all markers normalized this pass (whole file walks clean).
+- Owner decisions pending (untouched, not deleted): #922 (dirty/conflicting), stash@{0} WIP (superseded for gb-is-my-strength work and VCM WIP; references deletions unverified).
+- Arithmetic: unchanged — 42 direct + 3 improvements + 1 residual + 20 systems = **66**. Evidence: MASTER_BUG_MATRIX.md § Current state (reconciliation note) + this entry.
