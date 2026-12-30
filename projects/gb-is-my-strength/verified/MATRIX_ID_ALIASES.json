@@ -510,6 +510,10 @@
     "GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE": {
       "status": "informational",
       "reason": "2026-12-29 current-main reconciliation: the history/back witness exists only on divergent/open Product #2536 head 462af36f; current Product main 63c832e9 has no candidate atlas-to-classic toggle. Retain as candidate-only provenance; do not treat it as a current-main defect or closure."
+    },
+    "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED": {
+      "status": "retired",
+      "reason": "2026-12-30 wave-15: retired as candidate-only. Every red witness (efd98e64d…056f3d5feb) was on the rejected Product #2536 branch; owner rejected #2536/#2614 as a foundation and reset /rodosloviye/ to PROTOTYPE LOOP ORIGINAL. On current main the assertion «Initial L0 must show every story anchor» (scripts/genealogy-browser-contract.mjs:1337) passes full browser gates against the exact main tree (run 52647769744 @f2563e0d5d, tree == main@1577c857; also 52641569420, 52621757643, 52615249883, dispatch 49114232637 @7d629dae; chromium/webkit/firefox × 8 viewports) — Noah is not suppressed on main. See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-genealogy-direction-matrix-reconciliation/REPORT.md."
     }
   },
   "ignoredTokens": []

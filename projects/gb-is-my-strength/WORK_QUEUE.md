@@ -6,7 +6,11 @@ Before starting any lane, inspect current Product `main`, open PRs/branches and 
 
 ## Selected evidence-backed candidates
 
-## 2026-12-22 G09 REF04 polish candidates (optional; from ce1a1eed delta @ eceb7e3)
+## 2026-12-30 — genealogy direction reset (owner decision; NOT a candidate list)
+
+The owner rejected Product #2536 and #2614 as a foundation and reset `/rodosloviye/` to the **PROTOTYPE LOOP ORIGINAL** mission (author-owned independent 2D+3D concept on the real `154/181` slice; Product #2632 draft is a direction reference only). Everything below is historical optional material and must **not** be used to continue the rejected G09/#2536/#2614 composition. Current genealogy work is tracked only in `verified/MASTER_BUG_MATRIX.md` (`## Current state`, 2026-12-30 block) plus the review at `../_gb-rodosloviye-original/review-astra-2632/REVIEW.md`.
+
+## 2026-12-22 G09 REF04 polish candidates (optional; from ce1a1eed delta @ eceb7e3) — historical, rejected direction
 
 - **L0 fit band:** navigator fit sits at **64%** (was 62% at `3160388a`); the ADDENDUM-5 art fix-list targeted **65–75%** with detail labels at zoom ≥0.8. Labels already render at 64%, so this is a one-notch fit-default polish, not a defect. Verify against owner screenshots before changing the default.
 - **Slim right rail on L0:** navigator panel narrowed 242 → **218 px** at `eceb7e3`; ADDENDUM-5 asked for a slim rail so the center gets ~70% field. Decide the target width with the owner; do not reintroduce the two-sidebar dominance.
