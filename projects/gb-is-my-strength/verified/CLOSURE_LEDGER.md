@@ -1107,3 +1107,11 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
   - remaining independent: live classic `/rodosloviye/` rows, `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` (`154/181` on `1577c857`), `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP`, `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`, `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`, and `SYS-DEPENDENCY-ADVISORY-LIFECYCLE` stay `OPEN` on `1577c857`.
 - Arithmetic: direct `43 → 41`, active `67 → 65` (`3` improvements, `1` residual, `20` systems unchanged); `MASTER_BUG_MATRIX.md` + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
 - Evidence: `../verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md` and `evidence/wave15-gb-facts.json`.
+
+## 2026-12-30 — reader theme SVG-detached-target reconcile admission (ЛОЦМАН, wave 64)
+
+- Scope: admit `GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE` only (direct defect); no other row changed.
+- Product evidence: owner reproduction (Product PR #2622 comment 2026-12-29T12:31:27Z; confirmed-current readback 17:01:06Z) — `.gb-fc-theme path` click sets `html.dark` + legacy `localStorage.theme=dark` but canonical `gb:reader-preferences:v1.theme` stays `light` (reload reverts); `event.target` detached (`isConnected=false`), `closest('.gb-fc-theme')` null, `composedPath()` contains the button; `scheduleLegacyThemeReconcile` early-returns. Edge-hit + keyboard Space negative controls persist. Persistence @Product main `1577c857` verified by ЛОЦМАН direct blob read: `js/reader-preferences.js` sha `5c2fd5123230f5585cbb8b179b534d225898633d` (16444B) == regression blob.
+- Disposition: **ADMITTED** — no pre-existing canonical row owned this signal (wave-58 parenthetical only). Closure requires the composedPath fallback in the single canonical owner plus persisted-preference proof by real SVG-path taps across reload, exact-head and live.
+- Arithmetic: direct 41→42, active 65→66 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r62/REPORT.md` and `evidence/svg-detach-witness.txt`.
