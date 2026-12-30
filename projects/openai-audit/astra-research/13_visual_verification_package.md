@@ -1,9 +1,27 @@
 # 13 · Visual Verification Package for an Independent Multimodal Agent (Phase II)
 
+> **UPDATE (after actually viewing real frames):** see `15_visual_contact_sheet_observed.md`. This environment
+> *can* open image files; I inspected **13 real candidate/prototype frames** from the repo (TACTILE #2536,
+> g09 cycles 21–25, spatial-atlas-lab, anchored-expansion). The **final #2614 product frames** and the owner's
+> reference images are still **not available** → final-product aesthetic remains `VISUAL_NOT_TESTED`.
+> This file remains the protocol + material list for an independent reviewer; read it together with §15.
+
 Status of my own environment: I **can** open images via the `read_file` tool on image files (jpg/png/webp/gif),
 but I cannot render a live GB Product build, and the **final #2614 render frames are unrecoverable** here.
-Therefore I do **not** claim any aesthetic verdict. Everything in this file keeps **`VISUAL_NOT_TESTED`** until
-an agent that can actually view the real renders inspects them. No simulated visual judgement is offered.
+Therefore I do **not** claim a final aesthetic verdict. The final product keeps **`VISUAL_NOT_TESTED`** until an
+agent that can view the real final renders inspects them. No simulated visual judgement is offered.
+
+### 1a. Real materials found in-repo (available now, no new artifacts)
+
+- TACTILE #2536 candidate: `projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/tactile/*.jpg`
+- g09 cycles 18–25 (near-final candidate): `…/evidence/img/g09-c*.png` (c21…c25, mobile 320/390 + panels)
+- SVG-first lab (other agent, 2D quality): `projects/gb-is-my-strength/prototype/spatial-atlas-lab/evidence/{before,after}/…png`
+- Anchored Expansion Lab: `projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/evidence/*.png`
+- Classic graph + panel: `…/evidence/img/g09-c22-panel-adam.png`, `…/img/g09-c24-kinship-jacob.png`
+- Atlas/carto older: `verification/atlas/**` and `incoming/claude-atlas-deep-audit/2026-07-10/evidence/screenshots/**`
+
+Total genealogy/atlas-named images in tree: **~120**. Use these as the *prior-implementation contact sheet*;
+the reviewer also needs the **final #2614 frames** (ask owner to re-export/attach the CI artifact).
 
 ---
 
@@ -13,7 +31,7 @@ an agent that can actually view the real renders inspects them. No simulated vis
 |---|---|---|
 | Fetch owner's original reference images (REF04/06/09 etc.) | Not present as images in this workspace; only referred to by code identifiers in receipts (`REF04`, `REF06`, `REF09` in `visual-loop-tactile2536...txt`) | **Owner originals: `UNKNOWN`/not recoverable here** — request from owner |
 | Recover final #2614 frames from CI artifact `genealogy-spatial-browser-history-52614255724-1` | Artifact exists in GitHub but every download returned blob EOF; locally cached `43fa-browser-history.zip` is **0 bytes** (`file` → 0, `zipfile` invalid) | **Final product frames: `VISUAL_NOT_TESTED`** |
-| Read earlier TACTILE candidate frames in repo (`incoming/ce1a1eed/2026-12-10/evidence/img/tactile/`) | Files exist (r-classic.jpg, r-l1-family.jpg, r-l1-tribes.jpg, r-spatial-l0.jpg, r-spatial-l0-dark-btn.jpg …) — real images from the *pre-#2614 candidate* | Usable as **"prior implementation"** inputs, NOT final product |
+| Read earlier TACTILE candidate frames in repo (`incoming/ce1a1eed/2026-12-10/evidence/img/tactile/`) | Files exist and were **actually viewed** (5 TACTILE + 3 g09 + 3 lab + 1 anchored-expansion + 1 homepage = 13 frames; details + observations in `15_visual_contact_sheet_observed.md`) | Usable as **"prior implementation"** inputs, NOT final product |
 | Read my own prototype renders (C/D/E/F) | `experiment-gallery.html` is a live page an agent can screenshot in a browser; no static PNGs committed (avoid committing generated artifacts) | Agent must open the page and screenshot |
 
 **Do not cite** prover-notes/results that claim a visual PASS without a real image check — the prior report
