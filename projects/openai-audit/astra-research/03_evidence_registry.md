@@ -37,7 +37,7 @@ private exports are committed (per `AGENT_INSTRUCTIONS.md`).
 
 | ID | Evidence | Status |
 |---|---|---|
-| E16 | Attached 3 PNGs in `/tmp/*-coding-uploads`: "Generated image" concept mockups, not verified product screenshots; producer/model unestablished | NOT PRODUCT EVIDENCE |
+| E16 | 3 chat-attached images (`image-1/2/3.png`, prior researcher's session): `Generated image` concept mockups — per owner clarification (2026-12-30) these are **new, never-introduced story/portrait REFERENCES** (hero portraits, narrative cards, «История Авраама» storybook), not product screenshots; producer unestablished; not in this workspace | OWNER-SUPPLIED NEW REFERENCES (`VISUAL_NOT_TESTED`, see `17_…` §5) |
 | E17 | Real lab/older screenshots exist: `prototype/spatial-atlas-lab/evidence/**` and `incoming/ce1a1eed/2026-12-10/evidence/img/tactile/` — but these are **lab/older candidate**, not final #2614 product frames | VISUAL_NOT_TESTED (final product) |
 | E18 | CI run `52614255724` at `43fa248f…` passed (9/9); artifact `genealogy-spatial-browser-history-52614255724-1` (~42 MB) exists; download returned blob EOF | VISUAL_NOT_TESTED (artifact unrecoverable here) |
 | E19 | Prior visual report (`incoming/ce1a1eed/2026-12-10/REPORT.md` ~lines 62–65) explicitly **failed image viewing** | Cannot be cited as completed visual PASS |
@@ -55,3 +55,4 @@ private exports are committed (per `AGENT_INSTRUCTIONS.md`).
 | E21 | Several 30–40 min sessions; 5-hour Plus limit exhausted across HIGH+MAX | OWNER TESTIMONY (no receipts) |
 | E22 | "wanted fundamentally different powerful top-tier 3D; got back-shadows, almost same visual, useless ugly 3D" | OWNER TESTIMONY |
 | E23 | Suspects reference anchoring: "maybe because I dropped references she latched onto them" | OWNER HYPOTHESIS (not proven cause) |
+| E24 | Owner's reference set sits in the Product repo: `docs/design-references/selected/01_genealogy_references/` — 10 WebP since **2026-06-20** (commit `6dd88607`); downloaded & viewed in Phase II (`17_owner_references_recovered.md`) | CONFIRMED (gh api contents + md5 match) |

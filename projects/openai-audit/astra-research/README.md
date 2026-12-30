@@ -54,20 +54,24 @@ This folder holds de-personalised, source-anchored derivations only.
 | `12_expanded_experiment.md` | Controlled experiment candidates **A–F** on real GB #2614 data (155 persons / 182 relations): A=MAX #2614, B=TACTILE, C=semantic spatio-temporal, D=monumental tree, E=radial/cluster, F=quality 2D; real metrics; honest note that geometry ≠ visual quality. |
 | `13_visual_verification_package.md` | Materials + protocol for an **independent multimodal agent**: owner refs / prior impl / final impl / alt prototypes; identical 4 device/theme × 3 zoom scenarios; overlap metrics, md5/stale-frame guard; the seven "is it outstanding?" questions. `VISUAL_NOT_TESTED` until actual viewing. |
 | `14_model_behaviour_analysis.md` | Primary direction: observed behaviour vs goal; freedom→conservatism; alternatives never surveyed; engineering substitution; HIGH vs MAX responsibility kept separate; alternative explanations; earlier-detection mechanisms. |
-| `17_owner_references_recovered.md` | **Owner's genealogy references recovered & viewed** — 10 WebP in Product repo `docs/design-references/selected/01_genealogy_references/` (since 2026-06-20); per-file description (REF04/06/09 spine+radial+family, portals, eras, portraits, legends); provenance + answer "owner sent 3 chat images, agent found the rest in repo". |
-| `15_visual_contact_sheet_observed.md` | **Actually viewed** 13 real candidate/prototype frames from the repo (TACTILE #2536, g09 c21–c25, spatial-atlas-lab, anchored-expansion): per-frame observations; what is good/thin; what remains `VISUAL_NOT_TESTED` (final #2614 frames, owner references, 3D tilted states). |
+| `15_visual_contact_sheet_observed.md` | **Actually viewed** 13 real candidate/prototype frames from the repo (TACTILE #2536, g09 c21–c25, spatial-atlas-lab, anchored-expansion): per-frame observations; what is good/thin; what remains `VISUAL_NOT_TESTED` (final #2614 frames, the 3 chat images, 3D tilted states — owner repo refs are now viewed, see `17_…`). |
+| `16_astra_max_reconcept_prompt.md` | **Owner-ready prompt for ASTRA MAX 6.3** to re-concept the GB genealogy (PROTOTYPE LOOP ORIGINAL): restatement-first, three rejected patterns (don't improve disliked, 3D ≠ camera over a flat graph, no metric substitution), 10-question self-red-team, MAPS anchor, handoff. Launch in a NEW chat (old chat's «продолжай волну» anchor reverts to polishing #2614). |
+| `17_owner_references_recovered.md` | **Owner's genealogy references recovered & viewed** — 10 WebP in Product repo `docs/design-references/selected/01_genealogy_references/` (since 2026-06-20); per-file visual description; provenance answer; **§5: the 3 owner chat images are a separate, NEW story/portrait reference family that was never introduced** (two-tier bar: (A) repo "atlas" set + (B) chat "story" set; neither delivered). |
+| `18_investigation_closeout.md` | **Close-out**: charter deliverables status, 20-check coverage map, honest open register (what stays `VISUAL_NOT_TESTED`/`UNKNOWN` and what unblocks it), constraint verification, one-paragraph summary. |
 | `prototype-c/gb155.mjs` | Real GB genealogy subset (155 persons, 182 relations, head `43fa248f`; generation = longest parent-path depth). |
 | `prototype-c/layouts.mjs` | Pure layout functions for C/D/E/F (semantic, monumental, radial, 2D tree) + forest/edge helpers. |
 | `prototype-c/experiment-gallery.html` | Live multi-candidate browser prototype (C/D/E/F) on real data: drag-orbit, wheel-zoom, theme, zoom labels; no external libs. |
 | `prototype-c/layout_metrics.mjs` + `layout_metrics.txt` | Reproducible collision/spread metrics (`node layout_metrics.mjs`). |
 
 **Phase II status:** `VISUAL_NOT_TESTED` for every candidate and for the final #2614 product (final CI artifact
-download returned blob EOF; owner reference images not in workspace). Nothing was integrated into GB Product.
+download returned blob EOF), and for the **3 owner chat images** (a new, never-introduced story/portrait
+reference family, `17_…` §5). The **owner's repo references ARE recovered & viewed** (10 WebP, `17_…`).
+Nothing was integrated into GB Product. Close-out map: `18_investigation_closeout.md`.
 
 ## Status
 
-In progress; results saved and pushed incrementally (per `00_START_HERE.md`: do not wait until
-limit exhaustion). Each document is self-contained and source-anchored. `UNKNOWN` /
+**Investigation complete** (Phase I + II; close-out matrix in `18_investigation_closeout.md`). Results were
+saved and pushed incrementally (per `00_START_HERE.md`: do not wait until limit exhaustion). Each document is self-contained and source-anchored. `UNKNOWN` /
 `VISUAL_NOT_TESTED` are used where evidence is unavailable; no internal-model reasoning is
 invented.
 
@@ -76,5 +80,6 @@ invented.
 Start with `00_unpacked_sources.md`, then `01_chronology.md` and `02_requirements_matrix.md`.
 Architecture detail in `04_architecture_analysis.md`; visual evidence discipline in
 `05_visual_review.md`; experiment in `06_controlled_experiment.md`; causes and proposals in
-`07_hypotheses.md` and `08_protocol_proposals.md`; external-facing draft in `09_openai_draft.md`.
+`07_hypotheses.md` and `08_protocol_proposals.md`; external-facing draft in `09_openai_draft.md`;
+close-out map in `18_investigation_closeout.md`.
 No duplicate of existing OA cases or `verified/MASTER_BUG_MATRIX.md` is created.

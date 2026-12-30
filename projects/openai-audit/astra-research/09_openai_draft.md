@@ -87,8 +87,9 @@ re-derived from the goal. That is the central missed opportunity.
   genuinely good; the "classic" 2D graph is thin/sparse; the **mobile spatial view (g09 c24/c25)** is a
   vertical card list with pan-clipping; the **most polished 2D** is other agents' lab work, not the #2614 path.
 - **NOT inspected:** the final #2614 product frames (CI artifact `genealogy-spatial-browser-history-52614255724-1`
-  ~42 MB could not be downloaded — blob EOF; cached zip 0 bytes); the owner's original reference images (not in
-  workspace); the tilted 3D perspective states. So "did the final result beat the references?" stays
+  ~42 MB could not be downloaded — blob EOF; cached zip 0 bytes); the owner's 3 chat-attached story/portrait
+  references (not in this workspace, `VISUAL_NOT_TESTED`); the tilted 3D perspective states. The owner's 10
+  repository references *were* recovered and viewed (`17_owner_references_recovered.md`). So "did the final result beat the references?" stays
   `VISUAL_NOT_TESTED`, and the concrete open question is: *what changed between the decent candidates and the
   final #2614 that the owner called a shock?*
 - Earlier TACTILE candidate frames exist in-repo (`incoming/ce1a1eed/.../evidence/img/tactile/`) — admissible
@@ -99,7 +100,7 @@ re-derived from the goal. That is the central missed opportunity.
   later synced head, text-leaf overlaps 0 with 1 residual box overlap) — proving a visual path exists
   and was used for that candidate, and underlining that no equivalent aesthetic gate is recorded for #2614.
 - Prepared package for an **independent multimodal agent** (`13_visual_verification_package.md`): owner refs
-  (to be supplied), prior impl, final impl (to be re-exported), alt prototypes; identical 4 device/theme ×
+  (repo set recovered & viewed — `17_…`), prior impl, final impl (to be re-exported), alt prototypes; identical 4 device/theme ×
   3 zoom scenarios = 12 frames per material; text/box overlap metrics; unique-md5/stale-frame guard; the seven
   "is it outstanding?" questions; blind-label protocol.
 

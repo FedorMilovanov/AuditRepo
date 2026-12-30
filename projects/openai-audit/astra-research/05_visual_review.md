@@ -4,7 +4,9 @@
 > "no vision capability is available" was too broad. This environment **can** open image files; in
 > Phase II, 13 real candidate/prototype frames were actually viewed (TACTILE #2536, g09 c21–c25,
 > spatial-atlas-lab, anchored-expansion). **What remains `VISUAL_NOT_TESTED` is the final #2614
-> product** (frames unrecoverable) and the owner's original reference images (not in workspace).
+> product** (frames unrecoverable); the owner's reference images **were** recovered & viewed
+> (10 WebP, `17_owner_references_recovered.md`) — only the 3 owner chat images remain unseen
+> (`VISUAL_NOT_TESTED`, see `17_…` §5).
 > Treat the "no vision" wording below as superseded; the forensic *discipline* (no PASS from
 > filenames/DOM/CI) still stands.
 

@@ -2,8 +2,9 @@
 
 > **UPDATE (after actually viewing real frames):** see `15_visual_contact_sheet_observed.md`. This environment
 > *can* open image files; I inspected **13 real candidate/prototype frames** from the repo (TACTILE #2536,
-> g09 cycles 21–25, spatial-atlas-lab, anchored-expansion). The **final #2614 product frames** and the owner's
-> reference images are still **not available** → final-product aesthetic remains `VISUAL_NOT_TESTED`.
+> g09 cycles 21–25, spatial-atlas-lab, anchored-expansion). The **owner's reference images were recovered &
+> viewed** (10 WebP, `17_owner_references_recovered.md`); the **final #2614 product frames** remain
+> unavailable → final-product aesthetic stays `VISUAL_NOT_TESTED`.
 > This file remains the protocol + material list for an independent reviewer; read it together with §15.
 
 Status of my own environment: I **can** open images via the `read_file` tool on image files (jpg/png/webp/gif),
@@ -41,7 +42,7 @@ the reviewer also needs the **final #2614 frames** (ask owner to re-export/attac
 
 | Material | Location | Status |
 |---|---|---|
-| Owner original references | NOT recovered | **request from owner** (ask for the original REF images / links) |
+| Owner original references | **RECOVERED & VIEWED** — 10 WebP in Product repo `docs/design-references/selected/01_genealogy_references/` (since 2026-06-20, `6dd88607`), md5-matched to prior reports; see `17_owner_references_recovered.md` | **Done** (repository set). The 3 owner chat images (new story/portrait direction, never introduced) remain unseen → `VISUAL_NOT_TESTED` (`17_…` §5) |
 | Prior implementation (pre-#2614 candidate) — TACTILE #2536 | `projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/tactile/*.jpg` (5 files present locally) + receipts `visual-loop-tactile2536-2026-12-11.txt` (describes 12 unique frames, some referenced as `v-*.jpg` that are NOT present here) | partial; real images exist |
 | Final implementation (#2614, MAX) | **NOT recoverable here** (artifact EOF) | `VISUAL_NOT_TESTED` — ask owner to re-export or re-run CI and fetch |
 | Alternative prototypes C/D/E/F | `projects/openai-audit/astra-research/prototype-c/experiment-gallery.html` (live, real data) + `spatial-atlas-c.html` (Phase I) | live browser prototypes |

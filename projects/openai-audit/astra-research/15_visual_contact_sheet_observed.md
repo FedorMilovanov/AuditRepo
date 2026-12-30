@@ -159,12 +159,14 @@ the #2614 3D path.
 **NOT established (kept open):**
 - **Final #2614 product frames** (`43fa248f`/`2108034d`): NOT viewed — artifact download EOF, cached zip 0
   bytes. The two g09 c24/c25 pngs are from an earlier cycle; treat them as "near-final candidate", not final.
-- **The owner's original reference images**: not in this workspace → cannot compare to them.
+- The owner's original reference images: **now recovered & viewed** — 10 WebP in the Product repo, see
+  `17_owner_references_recovered.md` (the earlier "not in this workspace" note in §3 is superseded).
 - **The actual 3D perspective states** (rotated/tilted, the "3D" mode of the later atlas): I did not find
   frames showing the tilted 3D relief state. `UNKNOWN`.
 - **Aesthetic verdict vs the owner's bar** ("outstanding, beats references"): I can say the candidate
   material is "decent to good in the 2D/SVG register, thin in the classic graph, list-like on mobile
-  spatial". I cannot crown it either way — that needs the final frames + the owner's references.
+  spatial". I cannot crown it either way — that needs the final frames (owner references are now viewed,
+  `17_owner_references_recovered.md`).
 - Anything about **performance** from images (not a visual property).
 
 ---
