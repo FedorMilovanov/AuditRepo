@@ -2,8 +2,8 @@
   "scope": "Read-only currentness re-audit; no Product repository writes.",
   "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
-    "latestMainTreeSha": "14a67bfa3fe7790c93eddbde02e271dfe930d2c7",
+    "latestMainSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+    "latestMainTreeSha": "47dfc445d9212c2e071ee20740cb27a839f1ddd9",
     "latestMainMatrixCounts": {
       "direct": 42,
       "improvements": 3,
@@ -56,12 +56,25 @@
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/audit_wave16_gb_facts.mjs",
       "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/evidence/wave16-gb-facts.json",
+      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md",
+      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/audit_wave17_gb_facts.mjs",
+      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/evidence/wave17-gb-facts.json",
+      "A\tprojects/gb-is-my-strength/verification/wave17-glossary-recovery/REPORT.md",
+      "A\tprojects/gb-is-my-strength/verification/wave17-glossary-recovery/audit_wave17_glossary.mjs",
+      "A\tprojects/gb-is-my-strength/verification/wave17-glossary-recovery/evidence/current-main-runtime-probe.json",
       "M\tprojects/gb-is-my-strength/verified/CLOSURE_LEDGER.md",
       "M\tprojects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "A\tprojects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/REPORT.md",
       "A\tprojects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/audit_wave16_mc_facts.mjs",
       "A\tprojects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/evidence/wave16-mc-facts.json",
-      "M\tprojects/milovi-cake/verified/MASTER_BUG_MATRIX.md"
+      "M\tprojects/milovi-cake/verified/MASTER_BUG_MATRIX.md",
+      "A\tprojects/milovi-school/verification/2026-12-30-wave17-ms-main-1f6809cf-audit/REPORT.md",
+      "A\tprojects/milovi-school/verification/2026-12-30-wave17-ms-main-1f6809cf-audit/audit_wave17_ms_facts.mjs",
+      "A\tprojects/milovi-school/verification/2026-12-30-wave17-ms-main-1f6809cf-audit/evidence/wave17-ms-facts.json",
+      "M\tprojects/milovi-school/verified/CLOSURE_LEDGER.md",
+      "M\tprojects/milovi-school/verified/MASTER_BUG_MATRIX.md",
+      "M\tscripts/validate_audit_repo.py",
+      "M\tscripts/validate_audit_repo_regression_test.py"
     ],
     "assignedBranch": "arena/4e10987e-auditrepo",
     "assignedBranchRemoteTipBeforeWave16": "02bf140629e19962f4ea2fe277b11e26afb7183e",
@@ -318,6 +331,92 @@
         "changedFileCount": 3,
         "updatedAt": "2026-12-30T09:58:22Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/942"
+      },
+      "947": {
+        "number": 947,
+        "title": "audit(ms,gb): wave-17 milovi-school defects & gb system-lane reverify",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/f2bcb980-auditrepo",
+        "headSha": "d7ea1840e259bb60325c5716ac2223d8f2c954d1",
+        "baseRef": "main",
+        "baseSha": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:18:35Z",
+        "mergeCommit": "78bcd7a96ed95757670cd0db33996a1ae571b604",
+        "changedFileCount": 10,
+        "updatedAt": "2026-12-30T10:18:37Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/947"
+      },
+      "945": {
+        "number": 945,
+        "title": "fix(audit): support git worktree pointers in validator",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/737f99e6-auditrepo",
+        "headSha": "77be832afc911502d2682075bc4e83d4867d88b3",
+        "baseRef": "main",
+        "baseSha": "78bcd7a96ed95757670cd0db33996a1ae571b604",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:23:03Z",
+        "mergeCommit": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+        "changedFileCount": 2,
+        "updatedAt": "2026-12-30T10:23:06Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/945"
+      },
+      "948": {
+        "number": 948,
+        "title": "wave-43 full re-attestation @1577c857 + SVG-detach browser witness (66 unchanged by this wave)",
+        "state": "open",
+        "draft": false,
+        "headRef": "arena/084415e4-auditrepo",
+        "headSha": "362ec2a7ace33a962687d8b5ec6c05fd76f8b724",
+        "baseRef": "main",
+        "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+        "mergeable": true,
+        "mergeStateStatus": "blocked",
+        "mergedAt": null,
+        "mergeCommit": null,
+        "changedFileCount": 15,
+        "updatedAt": "2026-12-30T10:25:04Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/948"
+      },
+      "944": {
+        "number": 944,
+        "title": "audit(gb): wave 17 glossary recovery current-main recheck",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/25e30f8e-auditrepo",
+        "headSha": "277b98f9dc4b1336652cb381df9dcb2484c77262",
+        "baseRef": "main",
+        "baseSha": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:24:45Z",
+        "mergeCommit": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+        "changedFileCount": 4,
+        "updatedAt": "2026-12-30T10:24:46Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/944"
+      },
+      "949": {
+        "number": 949,
+        "title": "audit(gb/genealogy): cycle-29 lab keyboard census + print verified 13 pages (corrects c28)",
+        "state": "open",
+        "draft": false,
+        "headRef": "arena/ce1a1eed-auditrepo",
+        "headSha": "abef121f138bae345ffbc1c7e1d5fdc0d5033991",
+        "baseRef": "main",
+        "baseSha": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+        "mergeable": true,
+        "mergeStateStatus": "behind",
+        "mergedAt": null,
+        "mergeCommit": null,
+        "potentialMergeCommit": "ef4b070c64b2eff4dc38bdabbfdfd35884a3cb62",
+        "changedFileCount": 3,
+        "updatedAt": "2026-12-30T10:24:47Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/949"
       }
     },
     "changedFiles": {
@@ -873,6 +972,39 @@
         "genealogyRowsChanged": false,
         "activeCountChanged": false,
         "note": "Cycle-28 deep-surface witness for the Product #2632 lab candidate; Chromium did not reproduce the README print-page claim. Distinct from #936 cycle 27; no active row/status/count changes."
+      },
+      {
+        "from": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+        "to": "78bcd7a96ed95757670cd0db33996a1ae571b604",
+        "pullRequest": 947,
+        "mergeCommit": "78bcd7a96ed95757670cd0db33996a1ae571b604",
+        "mergedAt": "2026-12-30T10:18:35Z",
+        "changedPathCount": 10,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Wave-17 cross-project update with GB system-lane source reverify; four existing SYS rows narrowed, no genealogy-row disposition or count change."
+      },
+      {
+        "from": "78bcd7a96ed95757670cd0db33996a1ae571b604",
+        "to": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+        "pullRequest": 945,
+        "mergeCommit": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+        "mergedAt": "2026-12-30T10:23:03Z",
+        "changedPathCount": 2,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Validator-only support for valid .git worktree pointers with a malformed-pointer negative test; no matrix or Product changes."
+      },
+      {
+        "from": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+        "to": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+        "pullRequest": 944,
+        "mergeCommit": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+        "mergedAt": "2026-12-30T10:24:45Z",
+        "changedPathCount": 4,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Wave-17 glossary recovery current-main recheck; glossary finding remains OPEN, no genealogy-row or count change."
       }
     ],
     "latestMainGenealogyRowsChangedByLatestMerge": [],
@@ -964,6 +1096,56 @@
           "status": "completed",
           "conclusion": "success"
         }
+      },
+      "947": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "945": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "948": {
+        "validate": {
+          "status": "queued",
+          "conclusion": null
+        },
+        "preflight": {
+          "status": "queued",
+          "conclusion": null
+        }
+      },
+      "944": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "949": {
+        "validate": {
+          "status": "queued",
+          "conclusion": null
+        },
+        "preflight": {
+          "status": "queued",
+          "conclusion": null
+        }
       }
     },
     "pr922MatrixFilesChanged": true,
@@ -1047,17 +1229,17 @@
       ],
       "remoteTip": "6ec951e8a8433846ad77836369a1321373be9c1a",
       "localHeadAfterMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
-      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch was subsequently synced through main@3441bcd2 after #943/#942."
+      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch was subsequently synced through main@d6f19454 after #943/#942/#947/#945/#944."
     },
     "assignedBranchRemoteTipAtRefresh": "6ec951e8a8433846ad77836369a1321373be9c1a",
-    "assignedBranchLocalHeadAfterLatestMainSync": "ac7571af3430de2f6e59038a9a5b3538f27f98c6",
+    "assignedBranchLocalHeadAfterLatestMainSync": "7299ddc357c996976bc7a1d1ff31ee89b66e1f30",
     "untrackedPathsPreservedAtRefresh": 613,
     "untrackedPathsCollidingWithLatestMain": 0,
     "wave16SharedMatrixNote": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "presentOnAssignedBranch": true,
       "presentOnLatestMainAtRefresh": false,
-      "anchorMain": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+      "anchorMain": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
       "genealogyRowStatusOrCountChanged": false,
       "latestOverallActiveTotal": 66,
       "separateMainlineUpdates": [
@@ -1067,7 +1249,11 @@
         "#939 live-source witness",
         "#940 non-gene cross-lane reverify",
         "#943 wave-66 Product #2632 lab-only witness; no active-row or count change",
-        "#942 cycle-28 deep-surface witness for lab-only Product #2632; print claim not reproduced; no row/status/count change"
+        "#942 cycle-28 deep-surface witness for lab-only Product #2632; print claim not reproduced; no row/status/count change",
+        "#947 wave-17 GB system-lane reverify; no genealogy-row or count change",
+        "#945 validator-only Git worktree-pointer support; no matrix change",
+        "#944 wave-17 glossary recheck; glossary row remains OPEN, no genealogy/count change",
+        "Open #949 cycle-29 lab candidate correction of #942 print test path; not current-main integration"
       ]
     },
     "latestMainWave66Product2632WitnessPR943": {
@@ -1115,7 +1301,7 @@
           "conclusion": "success"
         }
       },
-      "subsequentMainSync": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659"
+      "subsequentMainSync": "d6f1945407ba2d7eedd59135658e0f1c798bc179"
     },
     "latestMainCycle28Product2632ProbePR942": {
       "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
@@ -1144,6 +1330,106 @@
         "preflight": "success"
       },
       "note": "Separate lab-candidate witness; not Product route/data integration and not a replacement for #936 cycle-27 re-verification."
+    },
+    "latestMainWave17GBSystemReverifyPR947": {
+      "mergeCommit": "78bcd7a96ed95757670cd0db33996a1ae571b604",
+      "mergedAt": "2026-12-30T10:18:35Z",
+      "headSha": "d7ea1840e259bb60325c5716ac2223d8f2c954d1",
+      "baseSha": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
+      "changedPathCount": 10,
+      "gbChangedPaths": [
+        "projects/gb-is-my-strength/verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md",
+        "projects/gb-is-my-strength/verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/audit_wave17_gb_facts.mjs",
+        "projects/gb-is-my-strength/verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/evidence/wave17-gb-facts.json",
+        "projects/gb-is-my-strength/verified/CLOSURE_LEDGER.md",
+        "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md"
+      ],
+      "systemRowsReverified": [
+        "SYS-READER-PRINT-EXCLUSION-POLICY-PARITY",
+        "SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY",
+        "SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY",
+        "SYS-PRINT-LINKED-CARD-ATOMICITY"
+      ],
+      "genealogyRowsChanged": [],
+      "genealogyDispositionChanged": false,
+      "activeCountChanged": false,
+      "productMainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "note": "Separate wave-17 system-lane work; not a genealogy recheck and not a replacement for #936 cycle-27 evidence."
+    },
+    "latestMainValidatorWorktreePointerSupportPR945": {
+      "mergeCommit": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+      "mergedAt": "2026-12-30T10:23:03Z",
+      "headSha": "77be832afc911502d2682075bc4e83d4867d88b3",
+      "changedPaths": [
+        "scripts/validate_audit_repo.py",
+        "scripts/validate_audit_repo_regression_test.py"
+      ],
+      "genealogyRowsChanged": false,
+      "activeCountChanged": false,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "note": "Accepts only explicit gitdir: .git pointer files for linked worktrees and rejects malformed pointer input; no project-matrix change."
+    },
+    "relatedOpenPR948ReaderSvgDetach": {
+      "headSha": "362ec2a7ace33a962687d8b5ec6c05fd76f8b724",
+      "baseSha": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+      "branch": "arena/084415e4-auditrepo",
+      "changedFileCount": 15,
+      "isBehindLatestMain": false,
+      "witnessRow": "GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
+      "genealogyRecheck": false,
+      "assignedBranchSubstitute": false,
+      "state": "open",
+      "mergeableState": "blocked"
+    },
+    "latestMainGlossaryRecoveryPR944": {
+      "mergeCommit": "d6f1945407ba2d7eedd59135658e0f1c798bc179",
+      "mergedAt": "2026-12-30T10:24:45Z",
+      "headSha": "277b98f9dc4b1336652cb381df9dcb2484c77262",
+      "changedFileCount": 4,
+      "glossaryFinding": "GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY",
+      "glossaryFindingRemainsOpen": true,
+      "genealogyRowsChanged": false,
+      "activeCountChanged": false,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "note": "Separate system-lane recheck; map-engine positive control remains closed; no genealogy or count movement."
+    },
+    "openPR949Cycle29LabCandidate": {
+      "headSha": "abef121f138bae345ffbc1c7e1d5fdc0d5033991",
+      "baseSha": "8bc86f6ffd554f5ff3b821b1a1b7ecead3b3ace5",
+      "branch": "arena/ce1a1eed-auditrepo",
+      "changedFileCount": 3,
+      "state": "open",
+      "isBehindLatestMain": true,
+      "productCandidate": "#2632 at 4a0ce6f7; isolated folio lab; not Product main integration",
+      "keyboardCensus": {
+        "mode2dVisibleTabbables": 46,
+        "mode2dFocusableSvgGraphNodes": 20,
+        "mode3dTabbables": 59
+      },
+      "printCorrectionOfCycle28": {
+        "cycle28TestedSpreadDialogPath": false,
+        "cycle29IntendedPathBuildsPages": 13,
+        "chromiumPrintPdfPages": 13
+      },
+      "candidateGenealogyRow": "GBS-GENEALOGY-EDGE-KEYBOARD-TRAVERSAL",
+      "rowRemainsOpenForProductMain": true,
+      "activeCountChanged": false,
+      "productMainChanged": false,
+      "checks": {
+        "validate": "queued",
+        "preflight": "queued"
+      },
+      "note": "Open AuditRepo candidate evidence correcting the cycle-28 lab print test path; not merged and does not change Product-main disposition."
     }
   },
   "product": {
