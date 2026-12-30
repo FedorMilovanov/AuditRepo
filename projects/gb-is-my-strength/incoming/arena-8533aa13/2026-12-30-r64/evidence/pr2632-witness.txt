@@ -1,0 +1,6 @@
+Wave66 evidence (ЛОЦМАН) — independent witness of Product PR #2632 (rodosloviye folio lab)
+PR: open draft, branch lane/rodosloviye-folio-20261230 (Codex lane), base=1577c857191c0ca705576b20959d66cd4a7c59e0 (== current Product main), head=4a0ce6f719b32fc32a2fd5aeeccc750db3fe952e, mergeable_state=clean, 14 files / 9 commits.
+Files: ALL added under research/component-lab/rodosloviye/ (README, app.js, build.mjs, chapters.js, folio.css, model.js, plates.js, sculpture.js, shell.mjs, verify.cjs, 4 webp). Zero src/, zero governed bytes.
+Hosted @head (paginated): runs 6 = 6 success / 0 failure (all completed); checks 9 = 8 success / 1 skipped / 0 failure.
+Governed pairs @head direct recount: css 245545B md5[:8]=9719796a == sw literal ?v=9719796a; argon df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816; preview 705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df — identical to main @1577c857.
+Overlap vs PR #2536 file list: EMPTY (disjoint surfaces: research lab folio vs src/components/genealogy composition). Conceptual adjacency only (both rodosloviye futures) — editorial decision for owner/lanes, not a collision.

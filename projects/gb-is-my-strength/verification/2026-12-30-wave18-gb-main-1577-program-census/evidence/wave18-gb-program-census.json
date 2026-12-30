@@ -1,0 +1,216 @@
+{
+  "audited_at_utc": "2026-12-30T10:08:00Z",
+  "product_repo": "FedorMilovanov/gb-is-my-strength",
+  "product_main": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "auditrepo_main_at_measurement": "8bc86f6f",
+  "active_matrix": {
+    "direct": 42,
+    "improvements": 3,
+    "residual": 1,
+    "systems": 20,
+    "active": 66
+  },
+  "github_pages_deployment": {
+    "id": 8947584008,
+    "sha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+    "status": "success"
+  },
+  "branch_census": {
+    "total": 179,
+    "non_main": 178,
+    "sha256": "cf280bc1b99177a878da082b89bbb704b4bf381752b05b8a9945dc94e478a0ab",
+    "authority": "GitHub paginated branches API per_page=100"
+  },
+  "open_pr_census": {
+    "total": 21,
+    "non_draft": 9,
+    "sha256": "e41a5c048686f40894a11036cb6932c9f4651d43900e0e805a5be827e36800e5",
+    "items": [
+      {
+        "number": 2634,
+        "head": "19ee4ad94624de5be28bb6c483b33ea26bfa829d",
+        "isDraft": false,
+        "title": "test(karty): adversarial destroy-path battery + W13 source-of-truth handoff package",
+        "updatedAt": "2026-12-30T09:48:17Z"
+      },
+      {
+        "number": 2633,
+        "head": "622202b16450d5298be5c9b9d7c1b7874988bbc6",
+        "isDraft": false,
+        "title": "fix(a11y): TTS speed button accessible name must contain its visible rate (WCAG 2.5.3)",
+        "updatedAt": "2026-12-30T09:47:52Z"
+      },
+      {
+        "number": 2632,
+        "head": "4a0ce6f719b32fc32a2fd5aeeccc750db3fe952e",
+        "isDraft": true,
+        "title": "feat(rodosloviye): Книга родов — 2D-схема и пространственное древо в изолированной лаборатории",
+        "updatedAt": "2026-12-30T08:34:28Z"
+      },
+      {
+        "number": 2630,
+        "head": "42b4d5e0576463748395eda293a8ddd5469ce918",
+        "isDraft": false,
+        "title": "fix(deps): close parse5 and svgo-chain advisories (parse5 8.1.1 + patched overrides)",
+        "updatedAt": "2026-12-30T09:46:41Z"
+      },
+      {
+        "number": 2622,
+        "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+        "isDraft": true,
+        "title": "fix(reader): единая панель, палитры изданий, пояснения и выделение текста",
+        "updatedAt": "2026-12-29T17:01:06Z"
+      },
+      {
+        "number": 2619,
+        "head": "24aa0b7608bcdca2d4e57dfe9ff6291215616ff6",
+        "isDraft": false,
+        "title": "fix(glossary): recover hydration after network failures",
+        "updatedAt": "2026-12-30T09:55:15Z"
+      },
+      {
+        "number": 2617,
+        "head": "444060dfdc089d32773449ba8bc76fe24123fef9",
+        "isDraft": false,
+        "title": "test(audit): preserve raw findings and separate evidence from cause",
+        "updatedAt": "2026-12-29T20:52:22Z"
+      },
+      {
+        "number": 2615,
+        "head": "c6d742ddc85a0fe63a26d09227f1461119b6cba6",
+        "isDraft": true,
+        "title": "feat(home): compact editorial updates and add direct access to genealogy",
+        "updatedAt": "2026-12-29T10:10:48Z"
+      },
+      {
+        "number": 2614,
+        "head": "43fa248f67549b8226029ee78add5715deccb8a5",
+        "isDraft": true,
+        "title": "feat(genealogy): единое древо 3D и 2D, навигация по родству и исправление линии Нахора",
+        "updatedAt": "2026-12-29T21:09:30Z"
+      },
+      {
+        "number": 2581,
+        "head": "c9b201c621f48b8c102da2180b3061bb6486094b",
+        "isDraft": true,
+        "title": "research(christmas): provisional research corpus and Isaiah W02",
+        "updatedAt": "2026-12-20T17:32:40Z"
+      },
+      {
+        "number": 2579,
+        "head": "255999a0d370ee0e82dc39a08dbcff7cebd76b06",
+        "isDraft": true,
+        "title": "fix(security): reject inconsistent npm audit report evidence",
+        "updatedAt": "2026-12-17T18:48:46Z"
+      },
+      {
+        "number": 2573,
+        "head": "26f9efccfba23de0539696c36677a6123dcd78ce",
+        "isDraft": true,
+        "title": "feat(music): integrate canonical native Reader preview (W16, not public release)",
+        "updatedAt": "2026-12-23T23:55:55Z"
+      },
+      {
+        "number": 2563,
+        "head": "8945fa43f382bcbefa2a5ff702b204921031f55d",
+        "isDraft": false,
+        "title": "deps(deps-dev): bump the npm-non-major group across 1 directory with 7 updates",
+        "updatedAt": "2026-12-28T03:36:04Z"
+      },
+      {
+        "number": 2536,
+        "head": "462af36f17395d738391245877bba01a5eea9e38",
+        "isDraft": false,
+        "title": "feat(genealogy): G09 SVG-first spatial atlas candidate (REF04/06/09 vertical slice)",
+        "updatedAt": "2026-12-29T21:16:53Z"
+      },
+      {
+        "number": 2509,
+        "head": "fa15ae40f1af67651c84b2c85a2ff5cae21482f5",
+        "isDraft": true,
+        "title": "[VISUAL LOOP W04] Restore biography archive without regressing print and accessibility",
+        "updatedAt": "2026-12-19T17:23:13Z"
+      },
+      {
+        "number": 2508,
+        "head": "606f4ad233d79f682c132e8d7d16c1b1e6665456",
+        "isDraft": true,
+        "title": "[VISUAL LOOP W03] Recover canonical Heart book directory lost during #2401 integration",
+        "updatedAt": "2026-12-17T21:05:37Z"
+      },
+      {
+        "number": 2507,
+        "head": "dfd8a4c2ce112a67f0817d98b15be0bb969b2611",
+        "isDraft": true,
+        "title": "[VISUAL LOOP W01] Премиальная композиция пасторской серии",
+        "updatedAt": "2026-12-17T21:17:43Z"
+      },
+      {
+        "number": 2444,
+        "head": "947031aee95bf3563de9568e58ab5581352a8eaa",
+        "isDraft": true,
+        "title": "fix(genealogy): reject ambiguous etymology person matches",
+        "updatedAt": "2026-12-28T08:46:44Z"
+      },
+      {
+        "number": 2443,
+        "head": "b0a807d7d526765a0b2645d0c6a066afa60fb746",
+        "isDraft": true,
+        "title": "fix(genealogy): make nations research importer portable",
+        "updatedAt": "2026-12-28T01:27:11Z"
+      },
+      {
+        "number": 2404,
+        "head": "e71d11bba2df43b02fd152cbd7ecca97f183f3f5",
+        "isDraft": false,
+        "title": "deps(deps-dev): bump @xyflow/react from 12.12.1 to 13.0.3",
+        "updatedAt": "2026-12-29T17:59:08Z"
+      },
+      {
+        "number": 2403,
+        "head": "f02d7733cb4c185fc7cf0734833e0c388405a8e1",
+        "isDraft": false,
+        "title": "deps(deps-dev): bump @astrojs/react from 6.0.4 to 7.1.9",
+        "updatedAt": "2026-12-29T17:59:07Z"
+      }
+    ]
+  },
+  "candidate_boundaries": {
+    "2634": {
+      "head": "19ee4ad94624de5be28bb6c483b33ea26bfa829d",
+      "resulting_main": false,
+      "failed_checks": [
+        "metadata-ssot-closure",
+        "production-like-contract"
+      ]
+    },
+    "2633": {
+      "head": "622202b16450d5298be5c9b9d7c1b7874988bbc6",
+      "resulting_main": false,
+      "failed_checks": [
+        "guard"
+      ],
+      "pending_runtime_checks": true
+    },
+    "2619": {
+      "head": "24aa0b7608bcdca2d4e57dfe9ff6291215616ff",
+      "resulting_main": false,
+      "failed_checks": [
+        "npm-audit",
+        "guard"
+      ],
+      "pending_candidate_checks": true
+    },
+    "2632": {
+      "head": "4a0ce6f719b32fc32a2fd5aeeccc750db3fe952e",
+      "resulting_main": false,
+      "disposition": "isolated research lab only"
+    }
+  },
+  "auditrepo_common_matrix": {
+    "path": "projects/auditrepo/verified/MASTER_BUG_MATRIX.md",
+    "active_work_units": 0,
+    "gb_rows_mirrored": 0
+  },
+  "disposition": "no closure, no new admission, no alias change, no live acceptance"
+}

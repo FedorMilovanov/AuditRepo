@@ -1116,11 +1116,37 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Arithmetic: direct 41→42, active 65→66 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
 - Evidence: `../incoming/arena-8533aa13/2026-12-30-r62/REPORT.md` and `evidence/svg-detach-witness.txt`.
 
-## 2026-12-30 — Wave 16 resulting-main currency refresh at `1577c857` (no additional arithmetic change)
+## 2026-12-30 — Wave 16 `main@1577c857` targeted matrix reverify & narrowing (66 active)
 
-- Scope: recheck the authoritative GB matrix and bounded program-state fields against exact Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0`; inspect current open Product PRs as context only; synchronize the AuditRepo self-matrix boundary after the later wave-64 admission already landed on AuditRepo `main`.
-- Current-main result: `GBS-CHROME-LABEL-IN-NAME-MISMATCH` remains `OPEN-CURRENT / ACTIVE-NARROWED` because `js/site.js:269` still gives `.gbx-tts-speed` a visible numeric rate with the static accessible name `Скорость`; #2633 is not merged and its current guard/candidate runs are failed. `GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE` is a separate wave-64 current-main admission and is not closed or altered here. Wave-15 closures, the rejected #2536/#2614 provenance boundary, and the remaining open current-main rows are unchanged.
-- Program currency: resulting Product deployment `8947584008` points at `1577c857` with status `success`; the dated branch snapshot is `178` total / `177` non-main and `20` open PRs / `8` non-draft. No branch was classified, deleted, or accepted from this snapshot.
-- Disposition: **NO CLOSURE / NO ADDITIONAL ADMISSION / NO ALIAS CHANGE**. `MATRIX_ID_ALIASES.json` remains unchanged by this wave because no active ID was retired or newly admitted. The later wave-64 admission and its evidence remain preserved in the merged authoritative matrix/ledger.
-- Arithmetic: unchanged relative to the merged current matrix at **42 direct + 3 improvements + 1 residual + 20 systems = 66 active units**.
-- Evidence: `../verification/2026-12-30-wave16-gb-main-1577-chrome-label-recheck/REPORT.md`, `evidence/wave16-gb-chrome-label.json`, and `evidence/wave16-gb-program-currency.json`.
+- Scope: exact-source and pure-Node contract re-verification of legacy `SYS-*`, `GBS-CHROME-*`, `GBS-LIBRARY-*`, `GBS-BAPTIST-*`, and `GBS-READER-*` rows in `projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` on Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0` (`PR #2631`), alongside `projects/milovi-cake/verified/MASTER_BUG_MATRIX.md` @ `5db70778f8`.
+- Result:
+  - narrowed-in-place (active arithmetic unchanged at `66` = `42 direct + 3 improvements + 1 residual + 20 systems`, pending residual runtime/source completion):
+    - `SYS-READING-TIME-PROGRESS-AUTHORITY`: `4/5` prior drifts closed at `1577c857` (`6/6` core heart-book wrappers migrated to `HARD_TEXTS_SERIES` with `0` `heartProgress` callers in `src/`, `0/18` `hardTextsSeriesConfig`↔MDX drifts incl. `tma-na-serdce` `34`, `GillSpravochnikHeaderHero` `15 мин`, `DiotrophesDraft` `35 мин`); `/baptisty-rossii/` dual `#gbs2Pct`/`#gbs2MobPct` writers (`js/enhancements.js` + `js/floating-cluster-controller.js`) remain OPEN.
+    - `SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY`: `js/search.js` UI mislabeling («Точное вхождение») fixed (`Переход к разделу` vs `Упоминание в материале`, `search-scripture-occurrence-card-contract.mjs` PASS); `data/scripture-search-index.json` retains `1,630 / 3,573` unanchored occurrences (`810 / 1,398` first-occurrence unanchored).
+    - `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` & `SYS-SERIES-DISCOVERY-CURRENT-AUTHORITY`: `.github/workflows/content-authoring-publication.yml` now enforces `content-authoring-publication-contract.mjs` (`71` MDX / `54` series parts PASS) and `series-membership-contract.mjs` (`8` series / `54` parts PASS); `9` `/baptisty-rossii/` Astro routes remain decoupled from MDX and `pastor-series` discovery still drifts (`10` hub vs `9` `series.json` vs `2` `feed-pastor-series.xml` vs `3` `sitemap-pastor-series.xml`).
+    - `SYS-READER-PRINT-ACTION-LABEL-SEMANTICS`: direct `data-action="print"` source labels outside `reader-actions.js`/`GillPartTocOverlay` narrow to `GillSeriesRail.astro:240` (`Скачать страницу`) and `ReaderRail.astro:98` (`Скачать PDF`).
+  - confirmed-open & PR-refreshed: `GBS-CHROME-LABEL-IN-NAME-MISMATCH` (`js/site.js:269` still `aria-label="Скорость"`, open `PR #2633`), `GBS-LIBRARY-DAILY-QUOTE-SAME-PAGE-HANDOFF` (`#2525` merged `2026-12-26`, `js/reader-library-v3.js:594-597` unchanged), `GBS-BAPTIST-NARROW-READER-FONT-SCALE-OVERRIDDEN`, `GBS-BAPTIST-LANDING-SHEET-CHAPTER-CARD-COLLAPSE`, `SYS-REVERSIBLE-CARD-DESCENDANT-ACTIVATION-COLLISION`, and `GBS-READER-OWNER-VISUAL-BATCH` (`#2583`/`#2525` `MERGED`, `#2575` `CLOSED`).
+- Product evidence: `8/8` pure-Node contract scripts PASS on `1577c857` (no Product mutation).
+- Live evidence: not claimed; source and pure-Node contracts only.
+- Detailed evidence: `../verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md` and `evidence/wave16-gb-facts.json`.
+
+## 2026-12-30 — Wave 17 `main@1577c857` system-lane refresh & `PR #2634` review (66 active)
+
+- Scope: exact-source re-verification of four non-`#922`-colliding `SYS-*` lanes in `projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` at `main@1577c857191c0ca705576b20959d66cd4a7c59e0`, plus review of open `PR #2634` (`19ee4ad9`).
+- Result:
+  - `SYS-READER-PRINT-EXCLUSION-POLICY-PARITY`: narrowed at source (`TeenSeriesCorrectionBoundary.astro:4` & `ApostasySeriesCorrectionBoundary.astro:4` now declare `data-print-policy="include"`; `reader-export.css:89-101` collapses `figure.gbs2-hero.gbs2-noimg`; `reader-projection.js` & `print-pagination-geometry.js` `v3`); full-route PDF/hidden-node runtime verification remains open.
+  - `SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY`: `src/runtime/article-tooltips.js` advanced to `VERSION = 23` (`0` legacy `_tooltipControllers`, `setTipInert`, opener `Tab` bridge, locked mobile sheet cycling, `document.body.appendChild(tip)`); `v23` 23-route browser re-measure required.
+  - `SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY`: `AntisovetovBody.astro` now has `37` `.map-trigger` (`34` unique `data-tip` `1..44`), `css/site.css` retains `.fn-marker { min-width:0!important;min-height:unset }` (`44×44` `::after`).
+  - `SYS-PRINT-LINKED-CARD-ATOMICITY`: source parity confirmed (`css/site.css` `.gbs2-next-card`, `reader-export.css`, `print-pagination-geometry.js` `v3`, `print-reversible-card-contract.mjs`); native Gill PDF annotation-geometry gate remains open.
+  - `PR #2634` (`19ee4ad9`): expands `scripts/map-engine-correctness-browser-test.mjs` (`70 → 82`) and stages `02-engine-study-rebased.patch` (`19` hunks) while `metadata-ssot-closure` and `production-like-contract` fail on `19ee4ad9` and frozen `/karty/avraam/` on `1577c857` remains un-synced.
+- Arithmetic: unchanged (`66` active = `42` direct + `3` improvements + `1` residual + `20` systems).
+- Evidence: `../verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md` and `evidence/wave17-gb-facts.json`.
+
+## 2026-12-30 — Wave 18 Product program census at `1577c857` (no matrix disposition change)
+
+- Scope: refresh the Product branch/PR census after wave 17 and preserve candidate-only boundaries; no Product mutation, no live acceptance, no new GB row.
+- Product `main` remains `1577c857191c0ca705576b20959d66cd4a7c59e0`; deployment `8947584008` remains successful at that SHA. The dated census is now `179` branches / `178` non-main and `21` open PRs / `9` non-draft.
+- Candidate context: #2634 (`19ee4ad9`) has failed `metadata-ssot-closure` and `production-like-contract`; #2633 (`622202b1`) has a failed guard; #2619 (`24aa0b76`) has failed `npm-audit` and guard. None is resulting-main evidence. Rejected #2536/#2614 and isolated #2632 remain non-authoritative context.
+- Disposition: **NO CLOSURE / NO NEW ADMISSION / NO ALIAS CHANGE**. AuditRepo self-matrix remains `0` active units and does not mirror GB rows.
+- Arithmetic: unchanged at **42 direct + 3 improvements + 1 residual + 20 systems = 66 active units**.
+- Evidence: `../verification/2026-12-30-wave18-gb-main-1577-program-census/REPORT.md` and `evidence/wave18-gb-program-census.json`.
