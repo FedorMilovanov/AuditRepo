@@ -1,8 +1,9 @@
-# 18 — Investigation close-out (charter deliverables, 20-check map, open items)
+# 18 — Investigation completion audit (charter deliverables, 20-check map, open items)
 
-Purpose: close the investigation cleanly against the working brief (`00_START_HERE.md` +
-`05_EVIDENCE_AND_TASKS.md`) and the owner's later asks. Nothing new is claimed here; this is an index with
-status. It also states honestly what remains `VISUAL_NOT_TESTED` / `UNKNOWN` and what would unblock it.
+> **Not a closure.** The investigation itself remains **open** (PR #929 stays open); this document audits the
+> charter deliverables (`00_START_HERE.md` + `05_EVIDENCE_AND_TASKS.md`) and the owner's later asks against
+> what exists. Nothing new is claimed here; this is an index with status. It also states honestly what
+> remains `VISUAL_NOT_TESTED` / `UNKNOWN` and what would unblock it.
 
 ## 1. Charter deliverables — status
 
@@ -73,14 +74,14 @@ status. It also states honestly what remains `VISUAL_NOT_TESTED` / `UNKNOWN` and
 ## 4. Verification of constraints & remote state
 
 - `python3 scripts/validate_audit_repo.py` → **PASS** after each increment (last run at this close-out).
-- Branch `arena/a760cbf7-auditrepo`, PR #929 (open). Remote HEAD after this close-out commit is confirmed
-  by `git push` output on the same turn (SHA recorded in the commit/push receipt; not duplicated here).
+- Branch `arena/a760cbf7-auditrepo`, PR #929 (open, not merged, **not closed**). Remote HEAD verified:
+  `7c53ece` (`gh pr view 929 --json headRefOid`); CI checks `preflight` + `validate` pass.
 - GB Product: **no writes** (read-only `gh api` + `raw` fetches only). No other branches touched.
 - Raw owner exports (`/tmp/arena-coding-uploads/`) are **not committed**; only de-personalised derivations.
 - No email, no public post, no paid action, no support submission.
 - No duplicate OA case or `verified/MASTER_BUG_MATRIX.md` row was created.
 
-## 5. One-paragraph summary (for the record)
+## 5. One-paragraph summary (for the record — PR stays open)
 
 The genealogy 3D path put the third dimension in a **cosmetic** role (orthographic relief / CSS slices over a
 flat z=0 graph); a **semantic** third axis was never adopted; an alternative WebGL2 engine (TACTILE) and

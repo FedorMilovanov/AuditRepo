@@ -57,7 +57,7 @@ This folder holds de-personalised, source-anchored derivations only.
 | `15_visual_contact_sheet_observed.md` | **Actually viewed** 13 real candidate/prototype frames from the repo (TACTILE #2536, g09 c21–c25, spatial-atlas-lab, anchored-expansion): per-frame observations; what is good/thin; what remains `VISUAL_NOT_TESTED` (final #2614 frames, the 3 chat images, 3D tilted states — owner repo refs are now viewed, see `17_…`). |
 | `16_astra_max_reconcept_prompt.md` | **Owner-ready prompt for ASTRA MAX 6.3** to re-concept the GB genealogy (PROTOTYPE LOOP ORIGINAL): restatement-first, three rejected patterns (don't improve disliked, 3D ≠ camera over a flat graph, no metric substitution), 10-question self-red-team, MAPS anchor, handoff. Launch in a NEW chat (old chat's «продолжай волну» anchor reverts to polishing #2614). |
 | `17_owner_references_recovered.md` | **Owner's genealogy references recovered & viewed** — 10 WebP in Product repo `docs/design-references/selected/01_genealogy_references/` (since 2026-06-20); per-file visual description; provenance answer; **§5: the 3 owner chat images are a separate, NEW story/portrait reference family that was never introduced** (two-tier bar: (A) repo "atlas" set + (B) chat "story" set; neither delivered). |
-| `18_investigation_closeout.md` | **Close-out**: charter deliverables status, 20-check coverage map, honest open register (what stays `VISUAL_NOT_TESTED`/`UNKNOWN` and what unblocks it), constraint verification, one-paragraph summary. |
+| `18_investigation_closeout.md` | **Completion audit** (not a closure — investigation stays open): charter deliverables status, 20-check coverage map, honest open register (what stays `VISUAL_NOT_TESTED`/`UNKNOWN` and what unblocks it), constraint verification, one-paragraph summary. |
 | `prototype-c/gb155.mjs` | Real GB genealogy subset (155 persons, 182 relations, head `43fa248f`; generation = longest parent-path depth). |
 | `prototype-c/layouts.mjs` | Pure layout functions for C/D/E/F (semantic, monumental, radial, 2D tree) + forest/edge helpers. |
 | `prototype-c/experiment-gallery.html` | Live multi-candidate browser prototype (C/D/E/F) on real data: drag-orbit, wheel-zoom, theme, zoom labels; no external libs. |
@@ -70,8 +70,9 @@ Nothing was integrated into GB Product. Close-out map: `18_investigation_closeou
 
 ## Status
 
-**Investigation complete** (Phase I + II; close-out matrix in `18_investigation_closeout.md`). Results were
-saved and pushed incrementally (per `00_START_HERE.md`: do not wait until limit exhaustion). Each document is self-contained and source-anchored. `UNKNOWN` /
+**Investigation deliverables complete** for Phase I + II (completion audit in `18_investigation_closeout.md`).
+The investigation itself stays **open** for the `VISUAL_NOT_TESTED` items (final #2614 frames, the 3 chat images).
+Results were saved and pushed incrementally (per `00_START_HERE.md`: do not wait until limit exhaustion). Each document is self-contained and source-anchored. `UNKNOWN` /
 `VISUAL_NOT_TESTED` are used where evidence is unavailable; no internal-model reasoning is
 invented.
 
