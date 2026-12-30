@@ -1,0 +1,137 @@
+{
+  "verifiedAt": "2026-12-30",
+  "productHead": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "readingTimeAndProgress": {
+    "coreWrappers": [
+      {
+        "slug": "chto-bibliya-nazyvaet-serdcem",
+        "usesHardTextsSeries": true,
+        "usesHeartProgress": false
+      },
+      {
+        "slug": "krajne-li-isporcheno-serdce",
+        "usesHardTextsSeries": true,
+        "usesHeartProgress": false
+      },
+      {
+        "slug": "rimlyanam-7-veruyushchiy-ili-neveruyushchiy",
+        "usesHardTextsSeries": true,
+        "usesHeartProgress": false
+      },
+      {
+        "slug": "novoe-serdce",
+        "usesHardTextsSeries": true,
+        "usesHeartProgress": false
+      },
+      {
+        "slug": "serdce-i-duh",
+        "usesHardTextsSeries": true,
+        "usesHeartProgress": false
+      },
+      {
+        "slug": "serdce-spravochnik",
+        "usesHardTextsSeries": true,
+        "usesHeartProgress": false
+      }
+    ],
+    "heartProgressDefinitionAndCallersInSrc": [
+      "src/components/article-pilots/_shared/heartSeriesData.ts"
+    ],
+    "hardTextsConfigExtraCount": 18,
+    "hardTextsConfigVsMdxDrifts": [],
+    "gillSpravochnikHeaderHeroMinutes": [
+      "15 мин"
+    ],
+    "diotrophesDraftMinutes": [
+      "35 мин"
+    ],
+    "diotrophesPageHeadReadingTime": 35,
+    "tmaMdxReadingTime": 34,
+    "baptistyDualWriterResidual": {
+      "landingLoadsEnhancements": true,
+      "landingLoadsFloatingClusterRuntime": true,
+      "bodyLoadsEnhancements": true,
+      "bodyLoadsFloatingClusterRuntime": true,
+      "enhancementsWritesGbs2Pct": true,
+      "floatingClusterWritesGbs2Pct": true
+    }
+  },
+  "scriptureReachability": {
+    "references": 1398,
+    "occurrences": 3573,
+    "unanchoredOccurrences": 1630,
+    "firstOccurrenceUnanchoredRefs": 810,
+    "searchJsLegacyExactLabelPresent": false,
+    "searchJsHonestLabelsPresent": true
+  },
+  "seriesDiscoveryAndContentAuthoring": {
+    "seriesJsonPartCounts": {
+      "nagornaya": 5,
+      "dzhon-gill": 6,
+      "pastor-series": 9,
+      "hard-texts": 6,
+      "russian-baptism": 10,
+      "genesis-6": 6,
+      "teen-double-life": 7,
+      "apostasy-series": 5
+    },
+    "pastorCardsInHub": 10,
+    "feedPastorItems": 2,
+    "sitemapPastorUrls": 3,
+    "workflowExists": true
+  },
+  "printActionLabels": {
+    "readerActionsHasMenuSemantics": true,
+    "gillSeriesRailPrintButton": "<button class=\"gbs-rail-foot__btn\" type=\"button\" data-action=\"print\" aria-label=\"Скачать страницу\" data-tip=\"Скачать\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\" /><polyline points=\"7 10 12 15 17 10\" /><path d=\"M5 21h14\" /></svg></button>",
+    "readerRailPrintButton": "<button class=\"hrail-bottom-btn\" data-action=\"print\" type=\"button\" aria-label=\"Скачать PDF\">"
+  },
+  "chromeAndBaptistAndLibrary": {
+    "ttsSpeedHasNumericAriaLabelOnMain": false,
+    "ttsSpeedLine269ContainsLiteralAriaLabelSkorost": true,
+    "dailyQuoteOpenSourceLines594_597": [
+      "if (quote.url) {",
+      "const link = node('a', 'gb-hl-mini', 'Открыть источник');",
+      "link.href = quote.url; controls.append(link);",
+      "}"
+    ],
+    "max360RulesInSiteCss": [
+      "@media (max-width:360px){.sd-grid{grid-template-columns:repeat(3,1fr)}}",
+      "@media (max-width:360px){.article-main,.home-main{padding-left:16px;padding-right:16px}.article-header h1{font-size:clamp(22px, 6vw, 26px)}.article-body p,.article-main p{font-size:16px;line-height:1.6}.compare-cards,.figure-pair,.stat-grid{grid-template-columns:1fr!important}}"
+    ],
+    "reversibleCardsExcludedFromHeadingAnchors": false
+  },
+  "pureNodeContracts": {
+    "node scripts/gill-reading-time-canonical-audit.js": {
+      "ok": true,
+      "tail": "✅ Gill reading-time canonical audit passed"
+    },
+    "node scripts/gill-series-data-consistency-audit.js": {
+      "ok": true,
+      "tail": "✅ ALL CHECKS PASSED — Gill canonical data and public projections are consistent"
+    },
+    "node scripts/series-membership-contract.mjs": {
+      "ok": true,
+      "tail": "SERIES MEMBERSHIP CONTRACT: PASS (typed authority, unique membership)"
+    },
+    "node scripts/series-membership-contract-test.mjs": {
+      "ok": true,
+      "tail": "✅ series membership contract test passed (8 cases, incl. 6 negative witnesses)"
+    },
+    "node scripts/series-landing-discovery-seed-test.mjs": {
+      "ok": true,
+      "tail": "✅ series landing discovery seed contract"
+    },
+    "node scripts/content-authoring-publication-contract.mjs": {
+      "ok": true,
+      "tail": "CONTENT AUTHORING CONTRACT: PASS (every publishable entry and published series part owns a route)"
+    },
+    "node scripts/search-scripture-occurrence-card-contract.mjs": {
+      "ok": true,
+      "tail": "Search Scripture occurrence card contract passed: reference/title, href, tag, meta and accessible name of every card agree with the destination."
+    },
+    "node scripts/reader-print-preflight-contract.cjs": {
+      "ok": true,
+      "tail": "Reader print preflight contract: 5/5 PASS"
+    }
+  }
+}
