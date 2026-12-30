@@ -117,3 +117,14 @@
 | MP3-MEDIA-INTEGRATION-OPTIONAL-001 | CI installs and verifies pinned FFmpeg/FFprobe, sets `MP3_REQUIRE_MEDIA_INTEGRATION=1`; `tests/test_livedub_audio_media_integration.py` fails rather than skips missing tools in authoritative mode; `tests/test_media_tool_ci_contract.py` guards provenance/fail-closed behavior. Successful CI media and test steps observed. |
 
 Disposition: nine bounded roots retired, `MP3-REFACTOR-CANARY-001` remains as the single narrowed residual. No credentials, real Telegram sends, provider billing, release or Product mutation performed. Current source/CI evidence does not establish a deployed runtime canary. Historical reports and original closure entries are preserved.
+
+## 2026-12-30 — wave-18 `Pillow==13.0.0` blocking advisory admission (`ff6c731b`)
+
+- Scope: full `requirements-lock.txt` (`90` distributions) PyPI OSV scan, `tools/audit_requirements_lock.py` exception boundary, `PR #501`/`#500`/`#497` `Dependency audit` blockers, and `MP3-NAME-SPROUL-CANONICAL-001` re-confirmation.
+- Signal class: Product / supply-chain / CI.
+- Exact anchor: `FedorMilovanov/mp3telegrambot@ff6c731b11cbe18a410e5e8b7958305d398b26be`.
+- Result: remaining (`3 -> 4` active units: `+1 direct` `MP3-LOCK-PILLOW-ADVISORY-001`; `3` direct + `1` narrowed residual).
+- Source-repo evidence: `requirements-lock.txt:57` pins `Pillow==13.0.0` (`GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940`, `fixed_in: []`); `tools/audit_requirements_lock.py` sets `ALLOWED_ADVISORIES = {}`, causing `Dependency audit / Dependency audit` and `Required PR Gate` to fail even on `PR #501` (`52004868931`, where `filelock==4.3.0` is already fixed) as well as `PR #500`, `PR #497`, and scheduled `main` runs (`52532405849`, `52315079004`).
+- Regression witness: `audit_wave18_mp3_facts.py` confirms `filelock==4.2.5` (`30` advisories) + `Pillow==13.0.0` (`1` advisory), `0` `ImageMath` references across `.py` files, and `normalize_person_names('Р.Ч. Спрол') == 'Р. Ч. Спрол'`.
+- Live evidence: not required (GitHub Actions run metadata observed via `gh`).
+- Detailed evidence: [`wave 18`](../verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md).
