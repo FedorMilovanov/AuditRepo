@@ -123,3 +123,22 @@ What an autonomy-respecting agent could have found in the corpus at the time of 
 
 See `11_reference_study.md` (20+ real-world comparison), `12_expanded_experiment.md` (A–F) for the constructive
 counterpart, and `09_openai_draft.md` (updated) for the mechanism proposals.
+
+---
+
+## 6. Addendum — parallel 2D craft work existed but did not enter the #2614 path (visual evidence)
+
+After actually viewing real frames (`15_visual_contact_sheet_observed.md`), a further missed-opportunity becomes
+concrete: *other* paths produced **art-directed 2D/SVG work** that the #2614 3D line never absorbed:
+
+| Work | Evidence (viewed frame) | What it had |
+|---|---|---|
+| **TACTILE #2536 candidate** | `incoming/ce1a1eed/2026-12-10/evidence/img/tactile/r-spatial-l0.jpg` (+dark), `r-l1-family.jpg`, `r-l1-tribes.jpg` | Parchment art direction; generation-halo spine; fan-out branch cards with counts; era panel; navigator with minimap; radial "12 колен" composition |
+| **SVG-first lab (other agent)** | `prototype/spatial-atlas-lab/evidence/after/l0-1440x1000-light.png`, `family-1440x1000-light.png`, `family-390x844-dark.png` | Era "stations" with caps headers; "Веер · N" fan cards; reviewed/pending provenance chips; full person card (Hebrew name, refs, parents/spouses/children, reviewed tags); search over 154; legend; minimap; "SVG marks: N (cap ≤ 1500)" |
+| **Anchored Expansion Lab** | `prototype/genealogy-anchored-expansion/evidence/01-l0-overview-desktop-1440x1000.png` | Era bands; cluster boxes with "сырой TIPNR / сертифицировано" counts; "Раскрыть семью Иакова"; measurement JSON; explicit "эксперимент Prototype Lab · не Product" |
+| **g09 cycles 21–25** | `…/img/g09-c24-spatial-320.png`, `g09-c25-spatial-pan.png`, `g09-c22-panel-adam.png` | Mobile spatial = stacked cards (pan-clipping visible); classic 2D = illustrated person boxes + rich detail panel |
+
+**Reading:** the craft register the owner wanted *existed in the corpus* (some of it from other agents' labs),
+but the #2614 3D path's commits do not pull it in as a **concept** — only micro-ideas (label sizing, hit areas).
+This is additional evidence that the failure is **behavioural/product-level** (not re-owning the goal, not
+synthesising available craft), not a lack of available quality material.
