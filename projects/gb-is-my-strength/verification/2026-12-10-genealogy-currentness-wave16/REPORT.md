@@ -6,7 +6,7 @@ Read-only re-audit of Product genealogy at the latest observed Product `main`, w
 
 **No genealogy-to-`LEGACY` move is present on Product main.** The live `/rodosloviye/` route still mounts the classic React Flow app and its 154-person / 181-relation publishable projection. Product #2536/#2614 remain unmerged, owner-rejected foundations; #2632 remains a draft laboratory isolated under `research/component-lab/rodosloviye/`. The current-main Nahor/Bethuel data defect and seven classic-route interaction rows remain open.
 
-This is a **no-count recheck**, not a second Noah retirement or a new Product closure. Current AuditRepo main is `fdec6122d710229b1bbd0fb35356c50fa7385f0d`; it already contains wave 15 (#934, `67 → 65`) and merged cycle-26 PR #932. The active arithmetic remains **41 direct + 3 improvements + 1 residual + 20 systems = 65**. The assigned branch also preserves three narrative-only historical matrix corrections against `fdec6122`: the wave-58/59 run distinction and the wave-10 paragraph's wave-59 hosted-pointer chronology. These correct stale prose without changing any active row, status, closure, or count.
+This is a **no-count recheck**, not a second Noah retirement or a new Product closure. Current AuditRepo main is `856c59c5f96b27435f4d71bc146fd96414f2c460`; it contains wave 15 (#934, `67 → 65`), merged cycle-26 PR #932, and the merged wave-63 final-census witness #933. That census adds no genealogy row or count change; the active arithmetic remains **41 direct + 3 improvements + 1 residual + 20 systems = 65**. The assigned branch also preserves three narrative-only historical matrix corrections against `856c59c5`: the wave-58/59 run distinction and the wave-10 paragraph's wave-59 hosted-pointer chronology. These correct stale prose without changing any active row, status, closure, or count.
 
 ## 1. Current Product tree and live route
 
@@ -81,18 +81,19 @@ Wave 15 already retired `GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED` as **can
 
 ## 4. AuditRepo main and relevant PR status
 
-The live AuditRepo main is `fdec6122d710229b1bbd0fb35356c50fa7385f0d`:
+The live AuditRepo main is `856c59c5f96b27435f4d71bc146fd96414f2c460`:
 
 | PR | Current state | Effect relevant to this recheck |
 |---|---|---|
 | [#931](https://github.com/FedorMilovanov/AuditRepo/pull/931) | Merged at `dec61c0c…` | Previous wave-62 baseline was 67 after source-link closure. |
 | [#934](https://github.com/FedorMilovanov/AuditRepo/pull/934) | Merged at `2cb7a73d…` | Wave 15 closed the map-engine row and retired Noah as candidate-only; matrix became 65 (41 direct + 3 + 1 + 20). |
 | [#932](https://github.com/FedorMilovanov/AuditRepo/pull/932) | Merged at `fdec6122…` | Adds the cycle-26 folio evidence, two frame images, and matrix-only candidate supersession clauses; no arithmetic/status change. |
-| [#933](https://github.com/FedorMilovanov/AuditRepo/pull/933) | OPEN, BLOCKED at refresh; head `1776d117…` on `arena/8533aa13-auditrepo` | Separate wave-63 live-census PR with five changed paths; it is not the assigned branch or a genealogy-to-LEGACY move. Its mergeability state is not used to change the genealogy count. |
+| [#933](https://github.com/FedorMilovanov/AuditRepo/pull/933) | Merged at `856c59c5…` | Final census at Product `1577c857`: 72 runs / 89 checks, zero failures. Its five-path AuditRepo update makes no genealogy-row or count change. |
+| [#935](https://github.com/FedorMilovanov/AuditRepo/pull/935) | OPEN, non-draft, behind; head `ef36c8bc…` on `arena/084415e4-auditrepo` | Separate scoped cross-project revalidation, 11 AuditRepo paths and no Product source files. Its PR-body headline still says 68, while the attached report notes 65 after #934; it is not evidence of a Product path move and is not the assigned branch. |
 | [#929](https://github.com/FedorMilovanov/AuditRepo/pull/929) | OPEN, dirty/conflicting; head `b61c9975…` | Forensic proposal; not a current Product integration. |
 | [#930](https://github.com/FedorMilovanov/AuditRepo/pull/930) | OPEN, draft, behind; head `6500429f…` | Frame folio only; bound to an earlier Product #2632 revision as noted above. |
 
-The assigned branch is `arena/4e10987e-auditrepo`; the remote branch tip before this wave was `02bf1406…`. GitHub’s exact-head open-PR query returned no open PR for that branch at the refresh point. The open #933 uses a different branch and is not treated as this assignment’s PR. This distinction is recorded rather than silently substituting #933 for the assigned branch status.
+The assigned branch is `arena/4e10987e-auditrepo`; its remote tip before this wave was `02bf1406…`. The branch assignment says `pr_open`, but GitHub’s exact-head open-PR query returned no PR for this branch at the evidence refresh point. #933 is now merged, while #935 uses another branch; neither is treated as this assignment’s PR. The discrepancy is documented and left unresolved here: no PR was created, closed, or substituted.
 
 ## 5. Matrix and promotion guardrails
 
@@ -109,6 +110,6 @@ The assigned branch is `arena/4e10987e-auditrepo`; the remote branch tip before 
 ## AuditRepo validation
 
 - `python3 scripts/validate_audit_repo.py` — PASS.
-- `python3 scripts/check_matrix_coverage.py --project projects/gb-is-my-strength --verbose` — PASS: 65 active IDs, 0 direct-witness gaps, 0 historical-only active IDs; 2,295 evidence-only IDs are non-blocking.
+- `python3 scripts/check_matrix_coverage.py --project projects/gb-is-my-strength --verbose` — PASS against the current 65-row tree: 0 direct-witness gaps, 0 historical-only active IDs; 2,295 evidence-only IDs are non-blocking.
 - `python3 -m json.tool projects/gb-is-my-strength/verification/2026-12-10-genealogy-currentness-wave16/evidence/current-state-facts.json` — PASS.
-- Wave 16 SHA/path/data/count/history assertions and `git diff --cached --check` — PASS.
+- Wave 16 Product path/data, current-main count, historical-boundary, and PR-state assertions plus `git diff --check` — PASS.

@@ -1,9 +1,9 @@
 {
   "scope": "Read-only currentness re-audit; no Product repository writes.",
-  "collectionDate": "2026-12-10",
+  "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "fdec6122d710229b1bbd0fb35356c50fa7385f0d",
-    "latestMainTreeSha": "4a92145fd4c8014f68d3397573ea25f7453fc8ef",
+    "latestMainSha": "856c59c5f96b27435f4d71bc146fd96414f2c460",
+    "latestMainTreeSha": "017bca3ed6e880ece6f84222cc461e60a2e6e743",
     "latestMainMatrixCounts": {
       "direct": 41,
       "improvements": 3,
@@ -24,6 +24,10 @@
       }
     },
     "mainChangesSincePreviouslyReviewedDec61": [
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r61/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r61/REPORT.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r61/evidence/final-census-1577c857.txt",
+      "M\tprojects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle26-folio-lab-2026-12-29.txt",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c26-bethuel.jpg",
       "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c26-ruth.jpg",
@@ -37,7 +41,7 @@
     "assignedBranch": "arena/4e10987e-auditrepo",
     "assignedBranchRemoteTipBeforeWave16": "02bf140629e19962f4ea2fe277b11e26afb7183e",
     "assignedBranchPreWave16LocalHead": "92eeac05ff561f4b32809236e6b72218a9403509",
-    "localOriginMainAtRefresh": "fdec6122d710229b1bbd0fb35356c50fa7385f0d",
+    "localOriginMainAtRefresh": "856c59c5f96b27435f4d71bc146fd96414f2c460",
     "assignmentStatusFromBranchNote": "pr_open",
     "openPullRequestsOnExactAssignedBranchAtRefresh": [],
     "pullRequests": {
@@ -108,16 +112,16 @@
       "933": {
         "number": 933,
         "title": "Волна 63 (r61, LIVE MAIN MATRIX): final-census witness — main @1577c857 полностью зелёный (0F)",
-        "state": "open",
+        "state": "closed",
         "draft": false,
         "headRef": "arena/8533aa13-auditrepo",
         "headSha": "1776d1174a3d5c54f43737938db9332e340253e6",
         "baseRef": "main",
         "baseSha": "fdec6122d710229b1bbd0fb35356c50fa7385f0d",
-        "mergeable": true,
-        "mergeStateStatus": "blocked",
-        "mergedAt": null,
-        "mergeCommit": "b41622ba6a703844e90acbe898181357bd313304",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:13:44Z",
+        "mergeCommit": "856c59c5f96b27435f4d71bc146fd96414f2c460",
         "changedFileCount": 5,
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/933"
       },
@@ -136,6 +140,22 @@
         "mergeCommit": "2cb7a73d31d6ce788dd6754558657432f6b11c8a",
         "changedFileCount": 6,
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/934"
+      },
+      "935": {
+        "number": 935,
+        "title": "wave-41: scoped revalidation @1577c857 + genealogy actualization (HEB arena-084415e4)",
+        "state": "open",
+        "draft": false,
+        "headRef": "arena/084415e4-auditrepo",
+        "headSha": "ef36c8bc697f7eabcfbe752bb57a269b7dbef6a3",
+        "baseRef": "main",
+        "baseSha": "fdec6122d710229b1bbd0fb35356c50fa7385f0d",
+        "mergeable": true,
+        "mergeStateStatus": "behind",
+        "mergedAt": null,
+        "mergeCommit": "c9427fb0be6d512bdad35d6b991b00108299e73b",
+        "changedFileCount": 11,
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/935"
       }
     },
     "changedFiles": {
@@ -249,35 +269,106 @@
           "deletions": 0,
           "patch": "@@ -514,6 +514,14 @@\n     \"GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN\": {\n       \"status\": \"retired\",\n       \"reason\": \"2026-12-30: closed as verified-current at Product main 1577c857 after wave-61 admission and wave-62 closure: PR #2631 replaced both dead links (Wayback archive copy; SermonAudio same session) and resolved the penelope.uchicago.edu TLS class as an identity-gated incomplete-chain warn-probe in the auditor; Source Link Audit run 52655323669 success @1577c8571. See verified/CLOSURE_LEDGER.md and incoming/arena-8533aa13/2026-12-30-r60/REPORT.md.\"\n+    },\n+    \"GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK\": {\n+      \"status\": \"retired\",\n+      \"reason\": \"2026-12-30 wave-15 closure at Product main 1577c857 (PR #2627 58fc13ca): karty/_engine/map-engine.js tracks intervals via _intervals/_stopInterval, clears zoomRepeatTimer on touchcancel/pointercancel/blur/pagehide/destroy(), and passes Map Engine Correctness 52646614658 + Deploy 52655323707 + VM re-check (0 leaked intervals). See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md.\"\n+    },\n+    \"GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED\": {\n+      \"status\": \"retired\",\n+      \"reason\": \"2026-12-30 wave-15 retirement (candidate-only on rejected legacy PR #2536): all red L0 Noah witnesses were confined to divergent/rejected #2536, while scripts/genealogy-browser-contract.mjs:1337 passes on main-identical genealogy tree (52647769744 @f2563e0d == main@1577c857). See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md.\"\n     }\n   },\n   \"ignoredTokens\": []"
         }
+      ],
+      "935": [
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W41-SCOPED-REVALIDATION-1577c857.md",
+          "status": "added",
+          "additions": 130,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/README.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-combined-wrapper.json",
+          "status": "added",
+          "additions": 98,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-harness-chromium-1577c857.json",
+          "status": "added",
+          "additions": 942,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-harness-webkit-a-1577c857.json",
+          "status": "added",
+          "additions": 252,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-harness-webkit-b-1577c857.json",
+          "status": "added",
+          "additions": 724,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-probe-chromium.json",
+          "status": "added",
+          "additions": 343,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-probe-webkit.json",
+          "status": "added",
+          "additions": 343,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-source-witness.json",
+          "status": "added",
+          "additions": 35,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w41/chromium-F4-dzhon-gill-light-hover.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 10
+        }
       ]
     },
     "assignedBranchMatrixNarrativeCorrectionsAgainstLatestMain": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
-      "branchRef": "92eeac05ff561f4b32809236e6b72218a9403509",
-      "latestMainRef": "fdec6122d710229b1bbd0fb35356c50fa7385f0d",
+      "branchRef": "bf58148ebda7dcf6b5f858fc4db0f5501920e4c3",
+      "latestMainRef": "856c59c5f96b27435f4d71bc146fd96414f2c460",
       "changedLineCount": 3,
       "activeMatrixCountOrRowStateChanged": false,
       "changes": [
         {
-          "lineInLatestMain": 23,
+          "lineInLatestMain": 25,
           "latestMainLine": "\"> **2026-12-29 wave-59 ЛОЦМАН closure (arena-8533aa13, Product main `63c832e926de6eacf8ea929f5be7c4dacd225cb5`):** `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` **CLOSED as verified-current** — the admission closure boundary is fully received: (1) successful `Deploy to GitHub Pages` runs on current main (52553050977 + 52558041663, attempt 1, 0 job failures; wave-58 narrowing); (2) live `https://gospod-bog.ru/deployments/current.json` read back this wave (platform fetch; sandbox curl egress still HTTP 000): `releaseSha` == `controlPlaneSha` == current main `63c832e92…`, `immutablePath` `/deployments/63c832e92…/52553050977-1.json`, digest `sha256:a12558dc…`; immutable record corroborates (generatedAt 2026-12-29T15:56:31.718Z, 1564 files, node 22.23.4, profiles 117/html 116/sitemap 106); (3) governed pairs direct-recount intact at the promoted head (wave-58: css `9719796a` == sw, argon/preview == MANIFEST). Row retired to `CLOSURE_LEDGER.md` + `MATRIX_ID_ALIASES.json` (`retired`); re-open requires a fresh admission with reproduced promotion failures at a current head. Arithmetic: **39 direct + 3 improvements + 1 residual + 20 systems = 63 active units**. Evidence: `../incoming/arena-8533aa13/2026-12-29-r57/REPORT.md`, `evidence/live-current.json`, `evidence/live-immutable-52553050977-1.json`.",
           "assignedBranchLine": "\"> **2026-12-29 wave-59 ЛОЦМАН closure (arena-8533aa13, Product main `63c832e926de6eacf8ea929f5be7c4dacd225cb5`):** `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` **CLOSED as verified-current** — the admission closure boundary is fully received: (1) one successful `Deploy to GitHub Pages` run on current main (52553050977, `push`, attempt 1; wave-58 narrowing) and a separate successful `Deployment Witness Ledger` run (52558041663, `workflow_run`; not another Pages deploy); (2) live `https://gospod-bog.ru/deployments/current.json` read back this wave (platform fetch; sandbox curl egress still HTTP 000): `releaseSha` == `controlPlaneSha` == current main `63c832e92…`, `immutablePath` `/deployments/63c832e92…/52553050977-1.json`, digest `sha256:a12558dc…`; immutable record corroborates (generatedAt 2026-12-29T15:56:31.718Z, 1564 files, node 22.23.4, profiles 117/html 116/sitemap 106); (3) governed pairs direct-recount intact at the promoted head (wave-58: css `9719796a` == sw, argon/preview == MANIFEST). Row retired to `CLOSURE_LEDGER.md` + `MATRIX_ID_ALIASES.json` (`retired`); re-open requires a fresh admission with reproduced promotion failures at a current head. Arithmetic: **39 direct + 3 improvements + 1 residual + 20 systems = 63 active units**. Evidence: `../incoming/arena-8533aa13/2026-12-29-r57/REPORT.md`, `evidence/live-current.json`, `evidence/live-immutable-52553050977-1.json`.",
           "topic": "wave-59 closure and deploy-versus-ledger run classification"
         },
         {
-          "lineInLatestMain": 25,
+          "lineInLatestMain": 27,
           "latestMainLine": "\"> **2026-12-29 wave-58 ЛОЦМАН narrowing (arena-8533aa13, Product main `63c832e926de6eacf8ea929f5be7c4dacd225cb5`):** `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` **NARROWED** — two consecutive successful deploys @`63c832e92` (runs 52553050977 / 52558041663, 0 job failures) + Pages deployment 8935275636; governed pairs intact by direct recount at the promoted head (css `9719796a` == sw; argon/preview == MANIFEST). Closure boundary not fully received: live-pointer equality unread (observer egress HTTP 000) and sustained success unwitnessed. Arithmetic unchanged **39+3+1+21=64**. Witnessed without row changes: PR #2622 still BEHIND current main (head `9377cbd9`); owner readbacks report a shared `GBReaderPreferences` SVG-theme regression confirmed-current at `63c832e92` (blob-identical in #2622 and merged tree) — Reader-lane ownership, no duplicate row admitted here. Evidence: `../incoming/arena-8533aa13/2026-12-29-r56/REPORT.md`, `evidence/deploy-recovery.txt`.",
           "assignedBranchLine": "\"> **2026-12-29 wave-58 ЛОЦМАН narrowing (arena-8533aa13, Product main `63c832e926de6eacf8ea929f5be7c4dacd225cb5`):** `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` **NARROWED** — one successful `Deploy to GitHub Pages` run 52553050977 (`push`, attempt 1) + Pages deployment 8935275636; 52558041663 is a separate successful `Deployment Witness Ledger` run (`workflow_run`), not another deployment. Governed pairs intact by direct recount at the promoted head (css `9719796a` == sw; argon/preview == MANIFEST). At this wave the lane remained NARROWED/OPEN pending the platform current.json readback and a later promoted-head durability witness. The accepted exact-run generic contract and Diotrophes route witness already provided hosted pointer evidence; this sandbox’s independent fetch returned HTTP 000, which is not absence of hosted evidence. Arithmetic unchanged **39+3+1+21=64**. Witnessed without row changes: PR #2622 still BEHIND current main (head `9377cbd9`); owner readbacks report a shared `GBReaderPreferences` SVG-theme regression confirmed-current at `63c832e92` (blob-identical in #2622 and merged tree) — Reader-lane ownership, no duplicate row admitted here. Evidence: `../incoming/arena-8533aa13/2026-12-29-r56/REPORT.md`, `evidence/deploy-recovery.txt`.",
           "topic": "wave-58 narrowing and deploy-versus-ledger run classification"
         },
         {
-          "lineInLatestMain": 27,
+          "lineInLatestMain": 29,
           "latestMainLine": "> **2026-12-29 wave-10 multi-project matrix reverify (Product main `63c832e926de6eacf8ea929f5be7c4dacd225cb5`, PR `#2616`):** reconciled active `MASTER_BUG_MATRIX.md` entries with `PR #2616` (`fix(release): restore service-worker promotion` + integrated Reader/a11y fixes) alongside wave-58 (`PR #908`): (1) **`SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` (NARROWED — root cause verified)**: `PR #2616` resolved the 7-head `Promote exact readiness candidate` failure (`sw.js` `CACHE_VERSION` bumped from `gb-v264-reader-w57-candidate-20261217` to `gb-v265-production-recovery-20261227` across `sw.js`, `sw-cache-version-baseline.json`, and `offline-route-matrix.json`, plus `scripts/sw-generation-source-audit.mjs` wired into `deploy-candidate-contract.yml`; `36/36` `sw.js`↔`asset-version.js` pairs match; `node --test scripts/release-pipeline-contract-test.mjs` PASS; `Deploy to GitHub Pages` runs `52553050977` and `52558041663` `success`); external `current.json` readback remains open; (2) **`GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM` (NARROWED — source fix landed)**: `#2575` CSS fix landed in `css/floating-cluster.css:757-779` (`.font-step` `min-width:44px; min-height:44px`, `.gill-settings-overlay .toc-sheet__handle` `flex:0 0 28px`, `.font-track` `48px`), leaving `320/390/430` real Gill mobile tap + Firefox/WebKit confirmation open; (3) **`GBS-SUMMARY-MICROHEADING-READABILITY` (NARROWED)**: `css/site.css:172,174` already enforces `--summary-heading-font-size:12px`, `line-height:1.35`, `67` `src/` files carry `summary-card__head` (incl. `#2580` Pastor series integrated in `#2616`), leaving `12` `src/` files (`DiotrophesDraft`, `FaithfulWitnessSupplement`, `10` Baptist `.mdx`) plus 50-route `390/1280` parity open; (4) **`SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING`**: `css/floating-cluster.css` `@layer` coverage increased `10.2% → 10.4%` (`523/524` `!important`); (5) **`SYS-DEPENDENCY-ADVISORY-LIFECYCLE`**: noted open remediation candidate `PR #2630` (`parse5 8.1.1 + svgo-chain overrides`). Arithmetic unchanged: **39 direct + 3 improvements + 1 residual + 21 systems = 64 active units**. Evidence: `../verification/2026-12-29-wave10-gb-main-63c832e9-matrix-reverify/REPORT.md` and `evidence/wave10-gb-facts.json`.",
           "assignedBranchLine": "> **2026-12-29 wave-10 multi-project matrix reverify (Product main `63c832e926de6eacf8ea929f5be7c4dacd225cb5`, PR `#2616`):** reconciled active `MASTER_BUG_MATRIX.md` entries with `PR #2616` (`fix(release): restore service-worker promotion` + integrated Reader/a11y fixes) alongside wave-58 (`PR #908`): (1) **`SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` (NARROWED — root cause verified)**: `PR #2616` resolved the 7-head `Promote exact readiness candidate` failure (`sw.js` `CACHE_VERSION` bumped from `gb-v264-reader-w57-candidate-20261217` to `gb-v265-production-recovery-20261227` across `sw.js`, `sw-cache-version-baseline.json`, and `offline-route-matrix.json`, plus `scripts/sw-generation-source-audit.mjs` wired into `deploy-candidate-contract.yml`; `36/36` `sw.js`↔`asset-version.js` pairs match; `node --test scripts/release-pipeline-contract-test.mjs` PASS; the sole `Deploy to GitHub Pages` run `52553050977` succeeded; `52558041663` is a separate successful `Deployment Witness Ledger` (`workflow_run`), not a second deploy; the accepted exact-run generic/Diotrophes hosted-pointer evidence was recorded, with the platform current.json readback arriving in wave 59; (2) **`GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM` (NARROWED — source fix landed)**: `#2575` CSS fix landed in `css/floating-cluster.css:757-779` (`.font-step` `min-width:44px; min-height:44px`, `.gill-settings-overlay .toc-sheet__handle` `flex:0 0 28px`, `.font-track` `48px`), leaving `320/390/430` real Gill mobile tap + Firefox/WebKit confirmation open; (3) **`GBS-SUMMARY-MICROHEADING-READABILITY` (NARROWED)**: `css/site.css:172,174` already enforces `--summary-heading-font-size:12px`, `line-height:1.35`, `67` `src/` files carry `summary-card__head` (incl. `#2580` Pastor series integrated in `#2616`), leaving `12` `src/` files (`DiotrophesDraft`, `FaithfulWitnessSupplement`, `10` Baptist `.mdx`) plus 50-route `390/1280` parity open; (4) **`SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING`**: `css/floating-cluster.css` `@layer` coverage increased `10.2% → 10.4%` (`523/524` `!important`); (5) **`SYS-DEPENDENCY-ADVISORY-LIFECYCLE`**: noted open remediation candidate `PR #2630` (`parse5 8.1.1 + svgo-chain overrides`). Arithmetic unchanged: **39 direct + 3 improvements + 1 residual + 21 systems = 64 active units**. Evidence: `../verification/2026-12-29-wave10-gb-main-63c832e9-matrix-reverify/REPORT.md` and `evidence/wave10-gb-facts.json`.",
           "topic": "wave-10 chronology updated with wave-59 hosted-pointer readback"
         }
       ]
-    }
+    },
+    "assignedBranchCurrentHeadBeforeRefresh": "bf58148ebda7dcf6b5f858fc4db0f5501920e4c3",
+    "pr935BodyHeadlineReferences68": true,
+    "pr935ChangedPathsContainProductRepositorySource": false
   },
   "product": {
     "latestMainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
