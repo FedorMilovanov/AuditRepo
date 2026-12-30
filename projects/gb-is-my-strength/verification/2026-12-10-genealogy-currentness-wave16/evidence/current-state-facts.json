@@ -2,8 +2,8 @@
   "scope": "Read-only currentness re-audit; no Product repository writes.",
   "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "5874970accb41bf74460d8a871b4d85d73ace4f5",
-    "latestMainTreeSha": "07ad950bbd0203db262800fe1b893505bc35af42",
+    "latestMainSha": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+    "latestMainTreeSha": "6b20fdad4b18494391880404c378ed502cc999d4",
     "latestMainMatrixCounts": {
       "direct": 42,
       "improvements": 3,
@@ -24,19 +24,42 @@
       }
     },
     "mainChangesSincePreviouslyReviewedDec61": [
-      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r61/README.md",
-      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r61/REPORT.md",
-      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r61/evidence/final-census-1577c857.txt",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W41-SCOPED-REVALIDATION-1577c857.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W42-MATRIX-ORDER-1577c857.md",
+      "M\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-combined-wrapper.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-harness-chromium-1577c857.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-harness-webkit-a-1577c857.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-harness-webkit-b-1577c857.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-probe-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-probe-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w41/w41-source-witness.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/combined-wrapper.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/probe42-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w42/probe42-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w41/chromium-F4-dzhon-gill-light-hover.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/REPORT.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r62/evidence/svg-detach-witness.txt",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r63/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r63/REPORT.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r63/evidence/live-svg-source.txt",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/REPORT.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/evidence/pr2632-witness.txt",
       "M\tprojects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
-      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle26-folio-lab-2026-12-29.txt",
-      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c26-bethuel.jpg",
-      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c26-ruth.jpg",
-      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md",
-      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/audit_wave15_gb_facts.mjs",
-      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/evidence/wave15-gb-facts.json",
+      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle27-legacy-reverify-2026-12-30.txt",
+      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-split.jpg",
+      "A\tprojects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/g09-c27-tour.jpg",
+      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md",
+      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/audit_wave16_gb_facts.mjs",
+      "A\tprojects/gb-is-my-strength/verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/evidence/wave16-gb-facts.json",
       "M\tprojects/gb-is-my-strength/verified/CLOSURE_LEDGER.md",
       "M\tprojects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
-      "M\tprojects/gb-is-my-strength/verified/MATRIX_ID_ALIASES.json"
+      "A\tprojects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/REPORT.md",
+      "A\tprojects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/audit_wave16_mc_facts.mjs",
+      "A\tprojects/milovi-cake/verification/2026-12-30-wave16-mc-main-5db70778-reverify/evidence/wave16-mc-facts.json",
+      "M\tprojects/milovi-cake/verified/MASTER_BUG_MATRIX.md"
     ],
     "assignedBranch": "arena/4e10987e-auditrepo",
     "assignedBranchRemoteTipBeforeWave16": "02bf140629e19962f4ea2fe277b11e26afb7183e",
@@ -259,6 +282,23 @@
         "changedFileCount": 9,
         "updatedAt": "2026-12-30T09:46:36Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/940"
+      },
+      "943": {
+        "number": 943,
+        "title": "Волна 66 (r64, LIVE MAIN MATRIX): witness PR #2632 folio lab — governed целы, overlap с #2536 = ∅",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/8533aa13-auditrepo",
+        "headSha": "211463844f9b0e3b201420db6624114bd871f338",
+        "baseRef": "main",
+        "baseSha": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T09:54:24Z",
+        "mergeCommit": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+        "changedFileCount": 5,
+        "updatedAt": "2026-12-30T09:54:26Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/943"
       }
     },
     "changedFiles": {
@@ -792,6 +832,17 @@
         "genealogyRowsChanged": false,
         "activeCountChanged": false,
         "note": "Separate SYS/Chrome/Library/Baptist/Reader matrix reverify; 66 unchanged."
+      },
+      {
+        "from": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+        "to": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+        "pullRequest": 943,
+        "mergeCommit": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+        "mergedAt": "2026-12-30T09:54:24Z",
+        "changedPathCount": 5,
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Independent wave-66 witness that Product PR #2632 is a lab-only candidate; no route/data integration, active-row change, or count change."
       }
     ],
     "latestMainGenealogyRowsChangedByLatestMerge": [],
@@ -855,6 +906,16 @@
         }
       },
       "940": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "943": {
         "validate": {
           "status": "completed",
           "conclusion": "success"
@@ -946,17 +1007,17 @@
       ],
       "remoteTip": "6ec951e8a8433846ad77836369a1321373be9c1a",
       "localHeadAfterMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
-      "resolution": "A new PR will be opened from this assigned branch after refresh and validation."
+      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; the assigned branch was subsequently synced through main@b9482f35."
     },
     "assignedBranchRemoteTipAtRefresh": "6ec951e8a8433846ad77836369a1321373be9c1a",
-    "assignedBranchLocalHeadAfterLatestMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
+    "assignedBranchLocalHeadAfterLatestMainSync": "17d6e9b8c3797a852ab950013b8a2f4ebbc5072a",
     "untrackedPathsPreservedAtRefresh": 613,
     "untrackedPathsCollidingWithLatestMain": 0,
     "wave16SharedMatrixNote": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "presentOnAssignedBranch": true,
       "presentOnLatestMainAtRefresh": false,
-      "anchorMain": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+      "anchorMain": "b9482f35b32afacff01096d48d4741f6a2d8223a",
       "genealogyRowStatusOrCountChanged": false,
       "latestOverallActiveTotal": 66,
       "separateMainlineUpdates": [
@@ -964,8 +1025,56 @@
         "#936 cycle-27 gene reverify",
         "#938 matrix order",
         "#939 live-source witness",
-        "#940 non-gene cross-lane reverify"
+        "#940 non-gene cross-lane reverify",
+        "#943 wave-66 Product #2632 lab-only witness; no active-row or count change"
       ]
+    },
+    "latestMainWave66Product2632WitnessPR943": {
+      "mergeCommit": "b9482f35b32afacff01096d48d4741f6a2d8223a",
+      "mergedAt": "2026-12-30T09:54:24Z",
+      "headSha": "211463844f9b0e3b201420db6624114bd871f338",
+      "baseSha": "5874970accb41bf74460d8a871b4d85d73ace4f5",
+      "changedPaths": [
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/README.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/REPORT.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r64/evidence/pr2632-witness.txt",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
+        "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md"
+      ],
+      "productPR": 2632,
+      "productPRHeadShaAtWitness": "4a0ce6f719b32fc32a2fd5aeeccc750db3fe952e",
+      "productCandidateFiles": 14,
+      "productCandidateAllFilesInResearchLab": true,
+      "productCandidateSourceFilesChanged": 0,
+      "fileOverlapWithProductPR2536": [],
+      "changedGenealogyRows": [],
+      "activeCountChanged": false,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "note": "Independent evidence about a draft lab candidate; no Product route/data integration is claimed."
+    },
+    "publicationPullRequestAfterRefresh": {
+      "number": 946,
+      "title": "audit(gb): refresh wave16 genealogy currentness",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/946",
+      "stateAtInitialCheck": "open",
+      "createdAt": "2026-12-30T09:53:30Z",
+      "baseRefName": "main",
+      "headRefName": "arena/4e10987e-auditrepo",
+      "headShaAtInitialCheck": "9c2822c5483dc6227fe511d1cba5ead235444f23",
+      "checksAtInitialHead": {
+        "validate": {
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "subsequentMainSync": "b9482f35b32afacff01096d48d4741f6a2d8223a"
     }
   },
   "product": {
