@@ -79,11 +79,20 @@ addressed (1) partially and (2) weakly via geometry; it did not deliver (3) as a
 (4), or (5). → The technology was never the requirement; the **ends** were clear and achievable, and were never
 re-derived from the goal. That is the central missed opportunity.
 
-### 5. Visual evidence — status `VISUAL_NOT_TESTED`
-- Not independently inspected: the final product CI artifact (`genealogy-spatial-browser-history-52614255724-1`,
-  ~42 MB) could not be downloaded (blob EOF; local cached zip 0 bytes); the owner's original reference images
-  are not available in this workspace. Earlier TACTILE candidate frames exist in-repo
-  (`incoming/ce1a1eed/.../evidence/img/tactile/`) and are admissible as *prior implementation* only.
+### 5. Visual evidence — status `VISUAL_NOT_TESTED` for the *final* product (13 candidate frames inspected)
+- **Actually viewed 13 real candidate/prototype frames** from the repo (TACTILE #2536 candidate; g09 cycles
+  21–25; spatial-atlas-lab; anchored-expansion lab) — see `15_visual_contact_sheet_observed.md`. Observations:
+  the #2536 candidate is a *thoughtful, art-directed 2D/SVG spatial atlas* (parchment field, gold line work,
+  era stations, fan cards, provenance chips, person card with Hebrew names, minimap) and some frames are
+  genuinely good; the "classic" 2D graph is thin/sparse; the **mobile spatial view (g09 c24/c25)** is a
+  vertical card list with pan-clipping; the **most polished 2D** is other agents' lab work, not the #2614 path.
+- **NOT inspected:** the final #2614 product frames (CI artifact `genealogy-spatial-browser-history-52614255724-1`
+  ~42 MB could not be downloaded — blob EOF; cached zip 0 bytes); the owner's original reference images (not in
+  workspace); the tilted 3D perspective states. So "did the final result beat the references?" stays
+  `VISUAL_NOT_TESTED`, and the concrete open question is: *what changed between the decent candidates and the
+  final #2614 that the owner called a shock?*
+- Earlier TACTILE candidate frames exist in-repo (`incoming/ce1a1eed/.../evidence/img/tactile/`) — admissible
+  as *prior implementation* only, not final product.
 - A **real, grounded** independent visual review *was* performed earlier on the TACTILE #2536 candidate
   (12 unique frames; 0 errors/overflow; **real defects found and later fixed**: 6× "Иисус Христос" box
   overlap up to 5253 px² on desktop L0; a mobile card overlap 1531 px²; header overlaps 666–874 px² — by the

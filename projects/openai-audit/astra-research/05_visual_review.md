@@ -1,6 +1,14 @@
 # 05 — Visual review (forensic discipline)
 
-## Hard limitation of this environment
+> **PHASE II CORRECTION (see `15_visual_contact_sheet_observed.md`).** The statement below that
+> "no vision capability is available" was too broad. This environment **can** open image files; in
+> Phase II, 13 real candidate/prototype frames were actually viewed (TACTILE #2536, g09 c21–c25,
+> spatial-atlas-lab, anchored-expansion). **What remains `VISUAL_NOT_TESTED` is the final #2614
+> product** (frames unrecoverable) and the owner's original reference images (not in workspace).
+> Treat the "no vision" wording below as superseded; the forensic *discipline* (no PASS from
+> filenames/DOM/CI) still stands.
+
+## Hard limitation of this environment (superseded — see notice above)
 
 Image content could **not** be independently inspected in this sandbox: the file reader returns
 images but no vision capability is available to analyse pixels. Therefore **every aesthetic /
