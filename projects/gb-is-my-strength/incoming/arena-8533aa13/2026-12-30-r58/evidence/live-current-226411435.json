@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 3,
+  "repository": "FedorMilovanov/gb-is-my-strength",
+  "releaseSha": "226411435dc5343749f000c1eb2e98833df13a8f",
+  "controlPlaneSha": "226411435dc5343749f000c1eb2e98833df13a8f",
+  "immutablePath": "/deployments/226411435dc5343749f000c1eb2e98833df13a8f/52635047473-1.json",
+  "workflow": {
+    "name": "Deploy to GitHub Pages",
+    "stage": "readiness",
+    "controlPlaneSha": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "runId": 52635047473,
+    "runAttempt": 1,
+    "eventName": "push"
+  },
+  "artifact": {
+    "candidateId": "226411435dc5343749f000c1eb2e98833df13a8f:52635047473-1",
+    "digest": "sha256:527419e9672de26746598eb9be81d62c2e844aee816497835c4e281cf11d1aff"
+  }
+}

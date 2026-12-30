@@ -7,10 +7,10 @@ AuditRepo lane `arena/084415e4-auditrepo`. **Date:** 2026-12-29.
 Product mains and merged colleague state. W2 source witness + W4 full
 harness (both engines) + HEADER-LABEL probe. **No Product writes.**
 
-**Headline: no matrix row is closed and no row is upgraded; arithmetic is 66**
-(коллега #918 current-main reconciliation — candidate-only history row
-replaced by `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP` — accepted as-is, wave-39
-brackets verified intact; this wave changes no counts). MAX pushed further:
+**Headline: no matrix row is closed and no row is upgraded; arithmetic is 68
+at sync** (коллеги: #918 reconciliation →66, subsequent admissions →68 incl.
+ЛОЦМАН wave-61 `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` #924 — all accepted
+as-is, wave-39 brackets verified intact; this wave changes no counts). MAX pushed further:
 the a11y skip-link wave (#2626/#2628, 21 commits / 85 files) made every
 article-pilot `<main>` programmatically focusable (`tabindex="-1"`, one line
 per MainShell ×16). All six mechanism blobs are byte-identical to the
@@ -26,7 +26,7 @@ scripture index — zero mechanism overlap.
 
 | Object | SHA / state |
 |---|---|
-| AuditRepo main (lane base) | `4956112eeb6c` (PR #919); matrix **66 units** (#918 reconciliation) |
+| AuditRepo main (lane base) | `4956112eeb6c` (PR #919), synced to `c1b4cc9` (#925) at delivery; matrix **68 units** (#918 → subsequent admissions incl. #924) |
 | Product main (anchor) | `226411435dc5343749f000c1eb2e98833df13a8f` |
 | Delta `63c832e9 → 22641143` | 21 commits / 85 files — a11y skip-link (#2626/#2628), CI failure-evidence, visual-parity scripts, index refresh; **all 6 mechanism blobs identical** (incl. floating-cluster.css, site.css) |
 | Product PR #2622 (MAX SOLO) | OPEN draft, head `9377cbd9` unchanged; hosted 43S/3sk/0F; BEHIND; delta overlap = 1 generated file |
@@ -80,7 +80,10 @@ Owner visual acceptance remains the sole boundary.
 - **#918 (72d45781) current-main reconciliation @`63c832e9`:** W13 artwork-glue
   row OPEN-CURRENT (free `map.refreshLabels()` calls still in current engine;
   #2536 repair not ancestor) replaces candidate-only history row (→informational);
-  arithmetic 66. Accepted; my rows untouched (brackets verified).
+  arithmetic 66 then. Accepted; my rows untouched (brackets verified).
+- **#924 (ЛОЦМАН wave-61) + #925 (ШТУРМАН cycle-24), merged during this wave:**
+  +2 admissions (`GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` etc.) → **68** at
+  sync. Accepted as-is; this wave's note records 68, changes no counts.
 - **#919 (MAX lane):** G09 keyboard/Noah/touch evidence attached to tested
   child — genealogy scope, no Reader overlap; noted, not re-verified (owner
   lane's evidence stands on its receipts).
@@ -91,7 +94,7 @@ Owner visual acceptance remains the sole boundary.
 
 ## 5. Row status after wave-40
 
-**No row closed, no row upgraded; 66 units stand on colleague #918.**
+**No row closed, no row upgraded; 68 units stand on colleagues (#918+#924 et al.).**
 Five findings reproduce at the current anchor on both engines (fifth-anchor
 shape stability across recovery + a11y waves). HEADER-LABEL mechanical
 boundary ×5 anchors; owner acceptance pending. DARK-GEOMETRY unchanged.
