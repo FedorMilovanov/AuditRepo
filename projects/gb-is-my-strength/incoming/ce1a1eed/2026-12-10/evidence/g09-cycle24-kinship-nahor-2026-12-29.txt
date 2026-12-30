@@ -1,0 +1,43 @@
+G09 CYCLE-24 — KINSHIP FINDER FUNCTIONAL TEST + NAHOR ROW CORROBORATION — 2026-12-29
+(AuditRepo ШТУРМАН; candidate rig :4324 @#2614 43fa248f, main rig source @63c832e9)
+
+1. FLEET ROW `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` (#923, OPEN @main 22641143)
+   independently corroborated at source on main rig data/genealogy/genealogy.json:
+   persons=154; bethuel.father = "nahor_serug" (wrong attribution);
+   nahor_serug.children = [terah, bethuel]; nahor_haran ABSENT while
+   terah.children references it; dangling children refs = 59. Matches the row
+   text exactly (genealogy paths unchanged @22641143 per compare).
+   Candidate side (@43fa248f, cycle-20/23): 155 persons, bethuel.father =
+   nahor_haran, terah.children includes nahor_haran, dangling = 58.
+
+2. KINSHIP FINDER «Как связаны два человека?» (candidate-only; absent on main per c22):
+   - UI: <details class="genealogy-path"> + <summary> toggle in the person panel;
+     inside, ONE native <select aria-label="С кем проследить связь"> with 155
+     options (placeholder + 154 persons… incl. disambiguated duplicates
+     jacob/jacob_mt, jesus/joshua_lk).
+   - Function: from Adam panel, choosing «Иаков» renders the lineage path as
+     relation buttons with references, incl. «Нахор → Фарра — Отец · прямой
+     текст Быт 11:24», «Фарра → Авраам», «Авраам → Исаак — Мф 1:2»,
+     «Исаак → Иаков — Мф 1:2» (headless Chromium, errors []).
+   - Keyboard: summary focus → Tab #1 lands on the select; subsequent stops
+     are the path relation buttons (native buttons). No keyboard trap seen.
+   - Method notes: first probes looked for <button>/<input> (finder is
+     summary+select) — discarded runs documented; selection via puppeteer
+     select() on option values.
+
+3. TOUR ESCAPE on candidate: Escape also does NOT close the tour @43fa248f
+   (Шаг 1 из 75 stays; same minor convention note as main, cycle-22).
+
+4. SPATIAL L0 @320×760 (candidate overview): Адам/Ной/Авраам/Давид/Иисус all
+   present in page text.
+
+DISPOSITION: kinship finder functional + keyboard-operable on candidate —
+recorded as candidate behavior witness (appended pointer to the Nahor row
+for the Фарра→Авраам path segment + BQ). No status/arithmetic change;
+Nahor row stays OPEN for product main pending #2614 merge.
+
+FRAMES (evidence/img/, md5s):
+  g09-c24-kinship-jacob.png 6b44aed42409afe6485e0e6313bc2c09
+  g09-c24-panel-adam.png    71dee1c893dade9fd504a1ce93cc32b4
+  g09-c24-spatial-320.png   c4e9acae6a0c20c229d2755026d6a86d
+Reports: /tmp/g09b2614/c24{,b,c,d}-report.json.
