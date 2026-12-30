@@ -1,0 +1,30 @@
+Wave65 evidence (ЛОЦМАН, 2026-12-30) — live-served defective functions, GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE
+
+--- LIVE https://gospod-bog.ru/js/reader-preferences.js (platform fetch, this wave) ---
+ function closestLegacyThemeControl(target) {
+ if (!target || typeof target.closest !== 'function') return null;
+ try { return target.closest(LEGACY_THEME_CONTROL_SELECTOR); }
+ catch (_) { return null; }
+ }
+
+ function scheduleLegacyThemeReconcile(event) {
+ if (!closestLegacyThemeControl(event && event.target)) return;
+ // Legacy controls can still own their visual click handler while migration
+ // is in progress. Reconcile only after the complete click dispatch, then
+ // persist the resulting html.dark state through the canonical owner. Modern
+ // controls already call setTheme(), so this becomes a strict no-op for them.
+ ...
+ }
+(composedPath: absent from the served file — no fallback)
+
+--- REPO @1577c857191c0ca705576b20959d66cd4a7c59e0 (contents-API raw, grep) ---
+214:  function closestLegacyThemeControl(target) {
+220:  function scheduleLegacyThemeReconcile(event) {
+221:    if (!closestLegacyThemeControl(event && event.target)) return;
+263:  document.addEventListener('click', scheduleLegacyThemeReconcile);
+blob sha=5c2fd5123230f5585cbb8b179b534d225898633d (16444B) — identical functions; composedPath absent in repo file too.
+
+--- LIVE sw.js precache parity (platform fetch) ---
+CACHE_VERSION = 'gb-v265-production-recovery-20261227'
+'/css/floating-cluster.css?v=9719796a'  == repo sw @main (9719796a) ✓
+'/js/reader-preferences.js?v=f7880f37' present in precache list.
