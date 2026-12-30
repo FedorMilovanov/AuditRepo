@@ -23,12 +23,12 @@
 | Не изменяй GB, не вмешивайся в чужие ветки | — | **respected** — GB read via `gh api` only; no writes; own AuditRepo branch only |
 | Публиковать промежуточные результаты по мере работы | git history | **done** — incremental commits, validator PASS each time |
 
-### Owner asks after the brief (also closed)
+### Owner asks after the brief (handled)
 
 | Ask | Where | Status |
 |---|---|---|
 | «ТЕПЕРЬ ИЩИ сам референсы» — find and open the owner's reference images | `17_owner_references_recovered.md` | **done** — all 10 repo WebP downloaded, md5-checked, **viewed** |
-| «референсы она сама искала в РЕПО» — provenance | `17_…` §«Answer» | **answered** — owner sent chat + 3 images; the rest were repo-found by the agent (`03_previous_research_raw.txt` L3221) |
+| «референсы она сама искала в РЕПО» — provenance | `17_…` §1 | **answered** — owner sent chat + 3 images; the rest were repo-found by the agent (`03_previous_research_raw.txt` L3221) |
 | «3 изображения это ЕЩЁ НОВЫЕ РЕФЕРЕНСЫ … с картинками героев» | `17_…` §5 | **recorded** — the 3 chat images are a *separate, never-introduced* story/portrait reference family; two-tier bar (A repo atlas / B story) |
 | Ready-to-use prompt for ASTRA MAX 6.3 (new chat, genealogy only) | `16_astra_max_reconcept_prompt.md` | **done** — owner-ready |
 
