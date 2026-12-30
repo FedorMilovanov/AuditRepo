@@ -1107,3 +1107,12 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
   - remaining independent: live classic `/rodosloviye/` rows, `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` (`154/181` on `1577c857`), `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP`, `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`, `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`, and `SYS-DEPENDENCY-ADVISORY-LIFECYCLE` stay `OPEN` on `1577c857`.
 - Arithmetic: direct `43 → 41`, active `67 → 65` (`3` improvements, `1` residual, `20` systems unchanged); `MASTER_BUG_MATRIX.md` + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
 - Evidence: `../verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md` and `evidence/wave15-gb-facts.json`.
+
+## 2026-12-30 — Wave 16 resulting-main currency refresh at `1577c857` (no arithmetic change)
+
+- Scope: recheck the authoritative GB matrix and bounded program-state fields against exact Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0`; inspect current open Product PRs as context only; synchronize the AuditRepo self-matrix boundary.
+- Current-main result: `GBS-CHROME-LABEL-IN-NAME-MISMATCH` remains `OPEN-CURRENT / ACTIVE-NARROWED` because `js/site.js:269` still gives `.gbx-tts-speed` a visible numeric rate with the static accessible name `Скорость`; #2633 is not merged and its current guard/candidate runs are failed. Wave-15 closures, the rejected #2536/#2614 provenance boundary, and the remaining open current-main rows are unchanged.
+- Program currency: resulting Product deployment `8947584008` points at `1577c857` with status `success`; the dated branch snapshot is `178` total / `177` non-main and `20` open PRs / `8` non-draft. No branch was classified, deleted, or accepted from this snapshot.
+- Disposition: **NO CLOSURE / NO ADMISSION / NO ALIAS CHANGE**. `MATRIX_ID_ALIASES.json` remains unchanged because no active ID was retired or newly admitted. The AuditRepo self-project matrix remains `0` active units and intentionally does not mirror GB Product rows.
+- Arithmetic: unchanged at **41 direct + 3 improvements + 1 residual + 20 systems = 65 active units**.
+- Evidence: `../verification/2026-12-30-wave16-gb-main-1577-chrome-label-recheck/REPORT.md`, `evidence/wave16-gb-chrome-label.json`, and `evidence/wave16-gb-program-currency.json`.

@@ -1,0 +1,284 @@
+{
+  "audited_at_utc": "2026-12-30T09:38:00Z",
+  "product_repo": "FedorMilovanov/gb-is-my-strength",
+  "product_main": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "scope": "bounded resulting-main currency refresh; no wholesale program remeasure",
+  "active_matrix": {
+    "direct": 41,
+    "improvements": 3,
+    "residual": 1,
+    "systems": 20,
+    "active": 65
+  },
+  "resulting_main_dispositions": [
+    {
+      "id": "GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK",
+      "disposition": "closed",
+      "evidence": "wave15 exact-main receipt"
+    },
+    {
+      "id": "GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN",
+      "disposition": "closed",
+      "evidence": "Product Source Link Audit run 52655323669"
+    },
+    {
+      "id": "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED",
+      "disposition": "retired-candidate-only",
+      "evidence": "wave15 exact-main receipt"
+    },
+    {
+      "id": "GBS-CHROME-LABEL-IN-NAME-MISMATCH",
+      "disposition": "open-current-active-narrowed",
+      "evidence": "wave16 exact-main source receipt; Product #2633 not merged"
+    },
+    {
+      "id": "GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED",
+      "disposition": "open-current",
+      "evidence": "wave15 exact-main source receipt"
+    },
+    {
+      "id": "GBS-W13-ARTWORK-GLUE-UNBOUND-MAP",
+      "disposition": "open-current",
+      "evidence": "wave15 exact-main source receipt"
+    },
+    {
+      "id": "GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY",
+      "disposition": "open-current",
+      "evidence": "wave15 exact-main source receipt"
+    },
+    {
+      "id": "GBS-SKIP-LINK-TARGET-FOCUS-OMITTED",
+      "disposition": "open-current",
+      "evidence": "wave15 exact-main source receipt"
+    },
+    {
+      "id": "SYS-DEPENDENCY-ADVISORY-LIFECYCLE",
+      "disposition": "open-current",
+      "evidence": "wave15 exact-main source receipt"
+    }
+  ],
+  "github_pages_deployment": {
+    "id": 8947584008,
+    "sha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+    "environment": "github-pages",
+    "created_at": "2026-12-30T02:00:28Z",
+    "updated_at": "2026-12-30T02:01:14Z",
+    "latest_observed_status": "success",
+    "latest_status_at": "2026-12-30T02:01:14Z"
+  },
+  "branch_census": {
+    "measured_at_utc": "2026-12-30T09:37:00Z",
+    "total": 178,
+    "non_main": 177,
+    "branch_name_sha256": "335c84f3ac97fd13464cb3683c85fb5fe41958e57b72b872e255e3eb9d0234d9",
+    "authority": "GitHub branches API, paginated, per_page=100"
+  },
+  "open_pull_requests": {
+    "total": 20,
+    "non_draft": 8,
+    "inventory_sha256": "bd98d7808a236787a379d17980902ab70779f9b757bf034882f0efde06ffc6a7",
+    "items": [
+      {
+        "number": 2633,
+        "title": "fix(a11y): TTS speed button accessible name must contain its visible rate (WCAG 2.5.3)",
+        "head": "ab501eb19dac4f12f4b83bdfac00243ec63fdc63",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-30T09:06:19Z"
+      },
+      {
+        "number": 2632,
+        "title": "feat(rodosloviye): Книга родов — 2D-схема и пространственное древо в изолированной лаборатории",
+        "head": "4a0ce6f719b32fc32a2fd5aeeccc750db3fe952e",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-30T08:34:28Z"
+      },
+      {
+        "number": 2630,
+        "title": "fix(deps): close parse5 and svgo-chain advisories (parse5 8.1.1 + patched overrides)",
+        "head": "42b4d5e0576463748395eda293a8ddd5469ce918",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-29T18:14:42Z"
+      },
+      {
+        "number": 2622,
+        "title": "fix(reader): единая панель, палитры изданий, пояснения и выделение текста",
+        "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-29T17:01:06Z"
+      },
+      {
+        "number": 2619,
+        "title": "fix(glossary): recover hydration after network failures",
+        "head": "3e7b690c85cf4f6570a246b0da15d79af6387fee",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-30T08:51:46Z"
+      },
+      {
+        "number": 2617,
+        "title": "test(audit): preserve raw findings and separate evidence from cause",
+        "head": "444060dfdc089d32773449ba8bc76fe24123fef9",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-29T20:52:22Z"
+      },
+      {
+        "number": 2615,
+        "title": "feat(home): compact editorial updates and add direct access to genealogy",
+        "head": "c6d742ddc85a0fe63a26d09227f1461119b6cba6",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-29T10:10:48Z"
+      },
+      {
+        "number": 2614,
+        "title": "feat(genealogy): единое древо 3D и 2D, навигация по родству и исправление линии Нахора",
+        "head": "43fa248f67549b8226029ee78add5715deccb8a5",
+        "isDraft": true,
+        "base": "arena/42638379-gb-is-my-strength",
+        "updatedAt": "2026-12-29T21:09:30Z"
+      },
+      {
+        "number": 2581,
+        "title": "research(christmas): provisional research corpus and Isaiah W02",
+        "head": "c9b201c621f48b8c102da2180b3061bb6486094b",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-20T17:32:40Z"
+      },
+      {
+        "number": 2579,
+        "title": "fix(security): reject inconsistent npm audit report evidence",
+        "head": "255999a0d370ee0e82dc39a08dbcff7cebd76b06",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-17T18:48:46Z"
+      },
+      {
+        "number": 2573,
+        "title": "feat(music): integrate canonical native Reader preview (W16, not public release)",
+        "head": "26f9efccfba23de0539696c36677a6123dcd78ce",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-23T23:55:55Z"
+      },
+      {
+        "number": 2563,
+        "title": "deps(deps-dev): bump the npm-non-major group across 1 directory with 7 updates",
+        "head": "8945fa43f382bcbefa2a5ff702b204921031f55d",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-28T03:36:04Z"
+      },
+      {
+        "number": 2536,
+        "title": "feat(genealogy): G09 SVG-first spatial atlas candidate (REF04/06/09 vertical slice)",
+        "head": "462af36f17395d738391245877bba01a5eea9e38",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-29T21:16:53Z"
+      },
+      {
+        "number": 2509,
+        "title": "[VISUAL LOOP W04] Restore biography archive without regressing print and accessibility",
+        "head": "fa15ae40f1af67651c84b2c85a2ff5cae21482f5",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-19T17:23:13Z"
+      },
+      {
+        "number": 2508,
+        "title": "[VISUAL LOOP W03] Recover canonical Heart book directory lost during #2401 integration",
+        "head": "606f4ad233d79f682c132e8d7d16c1b1e6665456",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-17T21:05:37Z"
+      },
+      {
+        "number": 2507,
+        "title": "[VISUAL LOOP W01] Премиальная композиция пасторской серии",
+        "head": "dfd8a4c2ce112a67f0817d98b15be0bb969b2611",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-17T21:17:43Z"
+      },
+      {
+        "number": 2444,
+        "title": "fix(genealogy): reject ambiguous etymology person matches",
+        "head": "947031aee95bf3563de9568e58ab5581352a8eaa",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-28T08:46:44Z"
+      },
+      {
+        "number": 2443,
+        "title": "fix(genealogy): make nations research importer portable",
+        "head": "b0a807d7d526765a0b2645d0c6a066afa60fb746",
+        "isDraft": true,
+        "base": "main",
+        "updatedAt": "2026-12-28T01:27:11Z"
+      },
+      {
+        "number": 2404,
+        "title": "deps(deps-dev): bump @xyflow/react from 12.12.1 to 13.0.3",
+        "head": "e71d11bba2df43b02fd152cbd7ecca97f183f3f5",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-29T17:59:08Z"
+      },
+      {
+        "number": 2403,
+        "title": "deps(deps-dev): bump @astrojs/react from 6.0.4 to 7.1.9",
+        "head": "f02d7733cb4c185fc7cf0734833e0c388405a8e1",
+        "isDraft": false,
+        "base": "main",
+        "updatedAt": "2026-12-29T17:59:07Z"
+      }
+    ]
+  },
+  "candidate_boundaries": {
+    "product_2633": {
+      "head": "ab501eb19dac4f12f4b83bdfac00243ec63fdc63",
+      "resulting_main": false,
+      "guard_run": 52717769661,
+      "guard_conclusion": "failure",
+      "candidate_run": 52717769800,
+      "candidate_conclusion": "failure"
+    },
+    "product_2630": {
+      "head": "42b4d5e05764",
+      "resulting_main": false,
+      "disposition": "candidate-only; dependency claim not admitted"
+    },
+    "product_2619": {
+      "head": "3e7b690c85cf",
+      "resulting_main": false,
+      "disposition": "candidate-only; glossary repair not admitted"
+    },
+    "product_2632": {
+      "head": "4a0ce6f719b3",
+      "resulting_main": false,
+      "disposition": "isolated research lab; not live genealogy acceptance"
+    }
+  },
+  "auditrepo_common_matrix": {
+    "path": "projects/auditrepo/verified/MASTER_BUG_MATRIX.md",
+    "active_work_units": 0,
+    "direct": 0,
+    "improvements": 0,
+    "residuals": 0,
+    "systems": 0,
+    "owner_decisions": 0,
+    "external_gb_rows_mirrored": 0,
+    "disposition": "unchanged by design; Product-project rows remain in the GB matrix only"
+  },
+  "boundaries": [
+    "No open Product PR is resulting-main evidence unless merged and reverified on Product main.",
+    "No live-site or owner visual acceptance is claimed by this source/program currency receipt.",
+    "Older dated program paragraphs remain historical snapshots and are not silently rewritten wholesale."
+  ]
+}
