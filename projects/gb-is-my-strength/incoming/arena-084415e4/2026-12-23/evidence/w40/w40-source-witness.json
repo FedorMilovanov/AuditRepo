@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "wave": 40,
+ "productAnchorNew": "226411435dc5343749f000c1eb2e98833df13a8f",
+ "productAnchorPrev": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+ "auditRepoMain": "4956112eeb6c (PR #919 G09 attach); matrix 66 active units (colleague #918 current-main reconciliation: candidate-only history row replaced by GBS-W13-ARTWORK-GLUE-UNBOUND-MAP, arithmetic 66; wave-39 brackets intact x10 verified)",
+ "compare_63c832e9_to_22641143": {
+  "ahead_by": 21,
+  "files_changed": 85,
+  "contents": "a11y skip-link wave (#2626 + #2628): focusable main landmarks (tabindex=-1, one line per MainShell x16), skip-link contract workflow/scripts, CI failure-evidence hardening, visual-parity scripts, scripture index refresh, article content",
+  "mechanism_blobs": {
+   "GillAnalyticsStudy.astro": "IDENTICAL e6a57e95ec61",
+   "speedSlot.ts": "IDENTICAL 40c0bb24d204",
+   "reader-controls-a11y.js": "IDENTICAL 5901e4ec786f",
+   "article-quiz.js": "IDENTICAL 00a2082b4ce5",
+   "css/floating-cluster.css": "IDENTICAL d2c3f45a2cb1",
+   "css/site.css": "IDENTICAL d30519c5c218"
+  }
+ },
+ "candidate_PR2622_MAX_SOLO": {
+  "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1 (UNCHANGED)",
+  "state": "OPEN draft; BEHIND/MERGEABLE; hosted 43 success/3 skipped/0 fail (unchanged head)",
+  "delta_overlap": "exactly 1 file: data/scripture-search-index.json (generated index refreshed by a11y waves) — zero mechanism overlap; rebase absorbs",
+  "disposition": "unchanged: canFold article-branch drift + merge-triggered W57 re-witness pending IF merged. No row changes."
+ },
+ "colleague_state": {
+  "merged_since_wave39": [
+   "#916 genealogy cycle-22 sweep",
+   "#917 genealogy cycle-19 row-text",
+   "#918 current-main matrix reconciliation (W13 row; 66 units)",
+   "#919 G09 keyboard/Noah/touch evidence attach"
+  ],
+  "deploy": "SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED closed in #914 (live == 63c832e9, wave-39 note); no new stall evidence at 22641143 from this lane (deploy-chain is ЛОЦМАН scope)",
+  "open_PR897": "still OPEN (arena-644d5a58); kak-series point cured in wave-39; no action"
+ },
+ "rows": "No row closed, no row upgraded. Arithmetic 66 stands on colleague #918; this wave changes no counts."
+}
