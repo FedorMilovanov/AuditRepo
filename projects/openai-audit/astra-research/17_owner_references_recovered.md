@@ -136,3 +136,50 @@ it.**
   EOF). Those keep `VISUAL_NOT_TESTED`.
 - Hash check: I computed md5 of the downloaded files; the three key refs match `art-verdict.json`
   (`c244b91a…` for 04, `ab420b32…` for 06, `054b9e47…` for 09) → same bytes as the prior reviewer saw.
+
+---
+
+## 5. IMPORTANT DISTINCTION — the "3 images" are a *separate, newer* reference family (owner clarification)
+
+Owner clarified (2026-12-30): **the 3 chat images are NEW references with hero character portraits that were
+never introduced/implemented anywhere** («3 изображения это ЕЩЕ НОВЫЕ РЕФЕРЕНСЫ, которые мы даже не вводили
+никуда, с картинками героев»). They are **NOT** the repo `docs/design-references/**` set described in §1–2.
+
+What the 3 images were, as recorded by the previous researcher who viewed them
+(`03_previous_research_raw.txt` L3492, L3556–3558; files `image-1.png`, `image-2.png`, `image-3.png`):
+
+| # | Their described content | What it implies |
+|---|---|---|
+| image-1 | **Dark-mode premium biblical genealogy "story" UI** — charcoal background, luminous muted-gold genealogy lines, foreground **illustrated narrative card for Abraham**, left sidebar, center tree nodes, **large portrait** | a *story* direction (person-first narrative card + portrait), not a graph |
+| image-2 | **Desktop "LIVING BIBLICAL GENEALOGY ATLAS"** — genealogy tree as atmospheric background/navigation layer; the **main-focus person's STORY** in a warm ivory/parchment reading card; left tree, right detail, map | tree = navigation, **reading card = payload** |
+| image-3 | **Mobile vertical "BIBLICAL genealogy storybook"** — tree fades into background; foreground immersive chapter about a person; huge title **«История Авраама»**, portrait, body text, CTA, bottom nav | mobile = a *story chapter*, not a zoomed-out graph |
+
+**Consequences (correcting the earlier reading):**
+
+1. These are a **different art direction** from the parchment/gold reference set: they introduce
+   **hero portraits / illustrated narrative cards / storybook storytelling** — a "living genealogy story"
+   register. The repo `design-references` set has *engraving-style portrait medallions* too, but not this
+   full narrative-card/storybook treatment.
+2. The previous researcher called them "concept art / Generated image, not product" — that provenance stays
+   `UNKNOWN` (screenshots of `Generated image` output; producer not established). But the owner's
+   clarification means they should be treated as **owner-supplied new REFERENCES**, not as failed product
+   screenshots.
+3. **They were never brought into the build**: nothing in the repo/PR history implements a storybook
+   reading mode with hero portraits for the genealogy (verified 2026-12-30: `SpatialAtlasView.tsx` at
+   `43fa248f` contains no story/portrait-card mode — its 46 'story' matches are all `history.state`; the only
+   portrait is one small SVG `JacobPatriarchPortrait` glyph in `spatialIcons.tsx`, not a hero-portrait system). So this is a **second, separate missed opportunity** — a whole direction (story + portraits)
+   that was proposed but never introduced into the work.
+4. **They are not in this workspace**: the current session's upload folder (`/tmp/arena-coding-uploads/`)
+   holds only the six text files; the three PNGs were attached to the *previous* researcher's session and
+   are gone (`image-1.png`/`image-2.png`/`image-3.png` found nowhere on disk). Their md5/sha were not
+   recorded in the surviving raw export. → **`VISUAL_NOT_TESTED` for these 3** (I did not see them; only the
+   prior researcher's description survives). If the owner re-uploads them, they can be analyzed directly.
+
+**Thus the reference picture is now two-tier:**
+- **(A) Repo set (10 WebP, since 2026-06-20)** — parchment/gold, spine + fans, radial 12 tribes, family
+  grids, era rails, legends, portraits-as-medallions → *"the atlas"* art direction.
+- **(B) 3 owner chat images (new, never introduced)** — "living genealogy story": hero portraits, narrative
+  reading cards, storybook mobile → *"the story"* art direction.
+
+The implementation pursued neither (A) faithfully nor (B) at all. That sharpens the question the owner
+raised: the bar was *two* visible directions; the delivered result matched neither.
