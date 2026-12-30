@@ -1,0 +1,43 @@
+G09 CYCLE-26 — NEW FOLIO LAB (Product PR #2632) INDEPENDENT VERIFICATION — 2026-12-29
+(AuditRepo ШТУРМАН; actualization after owner rejection of #2536/#2614)
+
+CONTEXT: Product #2632 (lane/rodosloviye-folio-20261230 @4a0ce6f7, base main
+1577c857) — isolated lab research/component-lab/rodosloviye/ (14 files, no
+route/generator changes). PR body: owner rejected #2536 and #2614 ("Владелец
+отклонил #2536 и #2614"); only four input JSONs read from #2614 @43fa248f;
+visualization/control built anew. Product main genealogy code unchanged
+(compare 22641143...1577c857: 0 genealogy files) — all OPEN rows stand.
+
+BUILD REPRODUCTION (independent):
+- `node build.mjs` base slice (main data): 154 persons / 181 relations, exit 0.
+- Show slice (publishable @43fa248f via git archive): 155 / 182, exit 0.
+- Show HTML SHA-256 = c222b0752fe471af22411d3bad7509186de1379f558e89118558949ee604a760
+  — BYTE-IDENTICAL to the README control hash. Deterministic build confirmed.
+
+RUNTIME WALKTHROUGH (headless Chromium, errors [] all runs; probes c26/c26b/c26c/c26d):
+1. 2D spine renders (Адам/Ной/Авраам/Иаков/Давид/Иисус Христос + refs); mode
+   buttons «Схема 2D»/«Древо 3D», «Все 155 имён на схеме» present.
+2. «+10» expander (SVG text/g chip between Иаков and Давид) expands the gap;
+   Руфь chip («Мать · Руфь») selectable → panel: «Ближайшее родство: Вооз —
+   Муж, Овид — Сын», bio with «Руфь 1–4; Мф 1:5», relation rows with refs
+   («Муж Вооз Руф 2:1») and «Сверено · основание» details (Руф 4:10, 4:13–17).
+3. Search by «/»: focuses input «Имя или место Писания»; «Вафуил» → 1 result;
+   person view correct: father «Нахор (брат Авраама)» (Быт 11:26, «Сверено ·
+   основание»), children Лаван/Ревекка, refs Быт 22:20–23; 24:15; 28:5.
+   Minor note: after Escape, focus remained in the search INPUT (search
+   overlay Esc behavior; README's Esc-return claim is for views).
+4. Deep link ?mode=3d&person=jacob&layer=leah renders canvas (WebGL/fallback)
+   with Иаков/Лия present. Mobile 390×844: renders, no horizontal overflow.
+
+DISPOSITION: lab independently verified functional on its walkthrough claims;
+deterministic build reproduced. Matrix effect: supersession clauses appended
+to EDGE row (#2614 candidate-fix provenance after owner rejection — row stays
+OPEN for product main) and Nahor row (lab navigation correct on show-slice;
+control slice 154/181 excludes the contradictory link by construction).
+No arithmetic/status change. #2536/#2614 remain OPEN-but-rejected candidates;
+their cycle-18/20/23 witnesses stand as provenance only.
+
+FRAMES (evidence/img/, jpg q82 from rig PNGs, md5s):
+  g09-c26-ruth.jpg    5b93d58208ff941a0cd50eef1068c273
+  g09-c26-bethuel.jpg 95e9a675f55195e1dbe675b385f6ae90
+Reports: /tmp/g09b2632/c26{,b,c,d}-report.json.
