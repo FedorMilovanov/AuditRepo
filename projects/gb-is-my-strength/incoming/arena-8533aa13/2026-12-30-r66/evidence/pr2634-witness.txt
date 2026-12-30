@@ -1,0 +1,7 @@
+Wave68 evidence (ЛОЦМАН) — independent witness of Product PR #2634 (map-engine adversarial destroy-path + W13 handoff)
+PR: open, not draft, head=30e2cb48f427f61d528cf47d5e528791637a94e8, base=1577c857191c0ca705576b20959d66cd4a7c59e0 (== current main), mergeable_state=blocked at snapshot.
+Files (8): .gitattributes (+4), audit/arena-atlas-2026-12-30/* (decision package + w13-handoff: SOURCE-OF-TRUTH, verify-provenance.sh, engine-study patch, ADVERSARIAL-CONTRACT, evidence.json), scripts/map-engine-correctness-browser-test.mjs (+174). Body claims: no changes to frozen W13 export / integrity.json / AvraamMap.astro / route data — file list consistent (no src/ files).
+Hosted @head snapshot (paginated, 1 in-flight): runs 9 = 6 success / 2 failure (Shared Files Guard id 52730274202; Node Toolchain Contract id 52730274233) / 1 in_progress; checks 17 = 13 success / 2 failure (guard; exact-pins) / 1 skipped / 1 pending.
+Reading: guard = known cross-PR ownership blocker (#774 lineage). exact-pins (Node Toolchain Contract) failure is new on this PR — pins adjudication belongs to the PR/integration owner (toolchain lane status unknown to this witness; .gitattributes +4 touches line-ending surface, no package files in delta).
+Governed pairs @head direct recount: css md5[:8]=9719796a (unchanged pair on main side); sw CACHE_VERSION unchanged gv-v265 (no sw.js in delta); argon-first prefix df763beb233af0cc (== MANIFEST unchanged).
+Frozen-W13 non-touch verified by file list only (no content diff taken); no row/count changes in matrix (witness note only).
