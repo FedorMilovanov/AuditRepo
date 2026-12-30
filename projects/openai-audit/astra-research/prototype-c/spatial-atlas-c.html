@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prototype C — semantic-depth spatial atlas (concept demo)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #0e1116; color: #e6e6e6; }
+  header { padding: 12px 16px; border-bottom: 1px solid #222; }
+  header h1 { font-size: 16px; margin: 0 0 4px; }
+  header p { margin: 0; color: #9aa4b2; max-width: 70ch; }
+  .controls { padding: 8px 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button { background: #1b2230; color: #e6e6e6; border: 1px solid #2c3647; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button.active { background: #2d4a7a; border-color: #3b6bb0; }
+  .stage { height: 64vh; min-height: 360px; display: grid; place-items: center; perspective: 900px; overflow: hidden; }
+  .scene { position: relative; transform-style: preserve-3d; transition: transform .2s ease; }
+  .node { position: absolute; transform-style: preserve-3d; transform: translate(-50%, -50%); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #6ea8fe; box-shadow: 0 0 0 2px #0e1116, 0 0 8px #6ea8fe88; }
+  .tag { position: absolute; left: 14px; top: -8px; white-space: nowrap; font-size: 11px; color: #cdd6e4; text-shadow: 0 1px 2px #000; }
+  .gen-line { position: absolute; left: -9999px; }
+  .legend { padding: 8px 16px 20px; color: #9aa4b2; font-size: 12px; }
+  .legend b { color: #cdd6e4; }
+  .collision { color: #ff9a9a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prototype C — semantic-depth spatial atlas (concept demo)</h1>
+  <p>A deliberately different concept from the GB flat-graph relief. Here the <b>third axis is
+  generation (time)</b>, not cosmetic depth: X = geographic east–west, Y = geographic north–south,
+  Z = generation from the root. Rotating reveals generational strata that a 2D map collapses. Small
+  public dataset; not the GB product and not using publishableAdapter.mjs.</p>
+</header>
+
+<div class="controls">
+  <button id="mode3d" class="active">3D (X=geo, Y=geo, Z=generation)</button>
+  <button id="mode2d">2D map (X=geo, Y=geo, Z ignored)</button>
+  <button id="rotate">Auto-rotate: off</button>
+  <span id="status"></span>
+</div>
+
+<div class="stage"><div class="scene" id="scene"></div></div>
+
+<div class="legend">
+  <div>Spacing rule: same-generation nodes must be ≥ 0.18 apart in geo-space. Collisions:
+  <span id="collisions" class="collision">—</span></div>
+  <div>Generation range (Z): <b id="zrange">—</b>. Each generation is a horizontal stratum; the
+  3rd dimension therefore encodes <b>time/lineage depth</b>, giving 3D genuine analytical value.</div>
+</div>
+
+<script type="module">
+import { PERSONS, position, checkSpacing, GAP_Z } from './core.mjs';
+
+const SCALE = 150;          // world units -> px
+const scene = document.getElementById('scene');
+let mode3d = true, rotating = false, angle = -25;
+
+// Pre-compute positions; center geo space on (0,0).
+const nodes = PERSONS.map(p => ({ p, pos: position(p) }));
+const maxGen = Math.max(...PERSONS.map(p => p.gen));
+const minGen = Math.min(...PERSONS.map(p => p.gen));
+
+function build() {
+  scene.innerHTML = '';
+  for (const { p, pos } of nodes) {
+    const el = document.createElement('div');
+    el.className = 'node';
+    // Z in 3D is generation; invert so older generations sit "back/higher".
+    const z = mode3d ? -(pos.z) * SCALE : 0;
+    el.style.transform =
+      `translate3d(${pos.x * SCALE}px, ${(-pos.y) * SCALE}px, ${z}px)`;
+    el.innerHTML = `<div class="dot"></div><div class="tag">${p.label} <small>(g${p.gen})</small></div>`;
+    scene.appendChild(el);
+  }
+  document.getElementById('zrange').textContent = `${minGen} → ${maxGen} (${GAP_Z} unit/gen)`;
+  const fails = checkSpacing(PERSONS);
+  const c = document.getElementById('collisions');
+  c.textContent = fails.length === 0 ? 'none' : fails.map(f => `${f.a}/${f.b}=${f.d.toFixed(2)}`).join(', ');
+  c.className = fails.length === 0 ? '' : 'collision';
+}
+
+function apply() {
+  const rx = 18;                       // fixed tilt to reveal strata
+  const ry = mode3d && rotating ? angle : (mode3d ? -25 : 0);
+  scene.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+}
+
+function tick() {
+  if (rotating) { angle = (angle + 0.4) % 360; apply(); }
+  requestAnimationFrame(tick);
+}
+tick();
+
+document.getElementById('mode3d').onclick = (e) => {
+  mode3d = true; e.target.classList.add('active');
+  document.getElementById('mode2d').classList.remove('active'); build(); apply();
+};
+document.getElementById('mode2d').onclick = (e) => {
+  mode3d = false; e.target.classList.add('active');
+  document.getElementById('mode3d').classList.remove('active'); build(); apply();
+};
+document.getElementById('rotate').onclick = (e) => {
+  rotating = !rotating; e.target.textContent = `Auto-rotate: ${rotating ? 'on' : 'off'}`;
+};
+
+// Initialise from reduced-motion preference if present.
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) rotating = false;
+build(); apply();
+document.getElementById('status').textContent = `${PERSONS.length} nodes, ${maxGen - minGen + 1} generations.`;
+</script>
+</body>
+</html>
