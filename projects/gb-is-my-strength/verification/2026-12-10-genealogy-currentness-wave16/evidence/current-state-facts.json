@@ -2,8 +2,8 @@
   "scope": "Read-only currentness re-audit; no Product repository writes.",
   "collectionDate": "2026-12-30",
   "auditRepo": {
-    "latestMainSha": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
-    "latestMainTreeSha": "20ed8b3cb83700908b2d44fddb8f13a93414dbb4",
+    "latestMainSha": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+    "latestMainTreeSha": "83758c8a27e88c19c1c7a1fccee38fc393bef8f5",
     "latestMainMatrixCounts": {
       "direct": 42,
       "improvements": 3,
@@ -118,12 +118,28 @@
       "M\tprojects/the-legendary-poet/verified/CLOSURE_LEDGER.md",
       "M\tprojects/the-legendary-poet/verified/MASTER_BUG_MATRIX.md",
       "M\tscripts/validate_audit_repo.py",
-      "M\tscripts/validate_audit_repo_regression_test.py"
+      "M\tscripts/validate_audit_repo_regression_test.py",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r67/README.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r67/REPORT.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r67/evidence/pr2619-witness.txt",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W44-TARGETED-1577c857.md",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/combined-wrapper.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44b-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44b-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44c-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44c-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44g-chromium.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44g-webkit.json",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-A2-expanded-1366-light.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-B5-series-settings.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-C2-desktop-light.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-C3-mobile-light.png",
+      "A\tprojects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/webkit-A2-expanded-1366-light.png"
     ],
     "assignedBranch": "arena/4e10987e-auditrepo",
     "assignedBranchRemoteTipBeforeWave16": "02bf140629e19962f4ea2fe277b11e26afb7183e",
     "assignedBranchPreWave16LocalHead": "92eeac05ff561f4b32809236e6b72218a9403509",
-    "localOriginMainAtRefresh": "856c59c5f96b27435f4d71bc146fd96414f2c460",
+    "localOriginMainAtRefresh": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
     "assignmentStatusFromBranchNote": "pr_open",
     "openPullRequestsOnExactAssignedBranchAtRefresh": [],
     "pullRequests": {
@@ -484,16 +500,19 @@
         "state": "open",
         "draft": false,
         "headRef": "arena/4e10987e-auditrepo",
-        "headSha": "da8751243b56a855f2aa1d0d46e3e237b31f6646",
+        "headSha": "817afaf94b516bb641337cf249d093a6e790dd21",
         "baseRef": "main",
-        "baseSha": "d62648f3502597e959446543be3b9849008aca3c",
+        "baseSha": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
         "mergeable": true,
-        "mergeStateStatus": "behindLatestMainAfter953",
+        "mergeStateStatus": "behind",
         "mergedAt": null,
         "changedFileCount": 5,
-        "updatedAt": "2026-12-30T10:55:53Z",
+        "updatedAt": "2026-12-30T10:57:57Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/946",
-        "isBehindLatestMain": true
+        "isBehindLatestMain": true,
+        "latestMainSha": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+        "prePushSnapshot": true,
+        "observedAfterMainAdvanceAtLeast": "2026-12-30T11:05:14Z"
       },
       "951": {
         "number": 951,
@@ -556,18 +575,20 @@
       "954": {
         "number": 954,
         "title": "Волна 69 (r67, LIVE MAIN MATRIX): witness PR #2619 — governed целы, новый red npm-audit",
-        "state": "open",
+        "state": "closed",
         "draft": false,
         "headRef": "arena/8533aa13-auditrepo",
-        "headSha": "c9f74ca21c6e1c2af1b607e9dd752a1a4c5c5d76",
+        "headSha": "5f185b32938a2c5cef78d108decf602c750273de",
         "baseRef": "main",
-        "baseSha": "d62648f3502597e959446543be3b9849008aca3c",
-        "mergeable": true,
-        "mergeStateStatus": "behind",
-        "mergedAt": null,
+        "baseSha": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T10:59:27Z",
         "changedFileCount": 5,
-        "updatedAt": "2026-12-30T10:55:27Z",
-        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/954"
+        "updatedAt": "2026-12-30T10:59:55Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/954",
+        "isBehindLatestMain": false,
+        "mergeCommit": "8cbe9be2629732a9c30d45de3d0be251030dbbde"
       },
       "941": {
         "number": 941,
@@ -584,6 +605,24 @@
         "changedFileCount": 4,
         "updatedAt": "2026-12-30T10:22:49Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/941"
+      },
+      "955": {
+        "number": 955,
+        "title": "wave-44 targeted measurements @1577c857: expanded-host occlusion + all-rates optical matrix + settings theme contrast",
+        "state": "closed",
+        "draft": false,
+        "headRef": "arena/084415e4-auditrepo",
+        "headSha": "e0b8e957e4e902c8ffc026b52f2f7bb21a2c2293",
+        "baseRef": "main",
+        "baseSha": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+        "mergeable": null,
+        "mergeStateStatus": "unknown",
+        "mergedAt": "2026-12-30T11:05:14Z",
+        "mergeCommit": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+        "changedFileCount": 15,
+        "updatedAt": "2026-12-30T11:05:16Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/955",
+        "isBehindLatestMain": false
       }
     },
     "changedFiles": {
@@ -1241,6 +1280,30 @@
         "genealogyRowsChanged": false,
         "activeCountChanged": false,
         "note": "Wave-19 dependency/advisory audit for Milovi School and The Legendary Poet; no GB paths, no GB genealogy or count change. validate/preflight passed."
+      },
+      {
+        "from": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
+        "to": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+        "pullRequest": 954,
+        "mergeCommit": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+        "mergedAt": "2026-12-30T10:59:27Z",
+        "changedPathCount": 5,
+        "changedGenealogyRows": [],
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Wave-69 witness of Product PR #2619 glossary hydration; merged into AuditRepo as evidence only, no Product-main integration, genealogy disposition, or active-count change. validate/preflight passed."
+      },
+      {
+        "from": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+        "to": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+        "pullRequest": 955,
+        "mergeCommit": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+        "mergedAt": "2026-12-30T11:05:14Z",
+        "changedPathCount": 15,
+        "changedGenealogyRows": [],
+        "genealogyRowsChanged": false,
+        "activeCountChanged": false,
+        "note": "Wave-44 targeted Reader measurements at Product main@1577c857; updates existing Reader evidence only, no closures, genealogy disposition, or active-count changes. validate/preflight passed."
       }
     ],
     "latestMainGenealogyRowsChangedByLatestMerge": [],
@@ -1395,15 +1458,20 @@
       },
       "946": {
         "validate": {
-          "status": "pending",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52735633654"
         },
         "preflight": {
-          "status": "pending",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52735633653"
         },
-        "headSha": "da8751243b56a855f2aa1d0d46e3e237b31f6646",
-        "note": "Checks were queued when observed before the main@e683 sync; CI state after publishing a new head must be rechecked."
+        "headSha": "817afaf94b516bb641337cf249d093a6e790dd21",
+        "observedAt": "2026-12-30T10:58:43Z",
+        "snapshotContext": "At the pre-push observation after #955 advanced AuditRepo main to ce9ca66c, PR #946 was still at head 817afaf94b516bb641337cf249d093a6e790dd21 and marked behind. Validate and preflight had passed only on that prior head; those checks do not cover this current-main refresh.",
+        "mergeStateStatusAtMainAdvance": "behind",
+        "latestMainSha": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068"
       },
       "951": {
         "validate": {
@@ -1438,12 +1506,21 @@
       "954": {
         "validate": {
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "success",
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52735857933",
+          "headSha": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+          "updatedAt": "2026-12-30T11:00:08Z"
         },
         "preflight": {
           "status": "completed",
-          "conclusion": "success"
-        }
+          "conclusion": "success",
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52735857814",
+          "headSha": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+          "updatedAt": "2026-12-30T10:59:53Z"
+        },
+        "headSha": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+        "prHeadSha": "5f185b32938a2c5cef78d108decf602c750273de",
+        "observedAt": "2026-12-30T11:00:08Z"
       },
       "941": {
         "validate": {
@@ -1454,6 +1531,24 @@
           "status": "completed",
           "conclusion": "success"
         }
+      },
+      "955": {
+        "preflight": {
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52736592223",
+          "headSha": "e0b8e957e4e902c8ffc026b52f2f7bb21a2c2293",
+          "updatedAt": "2026-12-30T11:04:22Z"
+        },
+        "validate": {
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52736592234",
+          "headSha": "e0b8e957e4e902c8ffc026b52f2f7bb21a2c2293",
+          "updatedAt": "2026-12-30T11:05:03Z"
+        },
+        "headSha": "e0b8e957e4e902c8ffc026b52f2f7bb21a2c2293",
+        "observedAt": "2026-12-30T11:05:16Z"
       }
     },
     "pr922MatrixFilesChanged": true,
@@ -1537,17 +1632,20 @@
       ],
       "remoteTip": "6ec951e8a8433846ad77836369a1321373be9c1a",
       "localHeadAfterMainSync": "05d02cb283bd84a76564ce9ad8c42857429eb22a",
-      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; branch has now been synced locally through main@e683ce63 after #943/#942/#947/#945/#944/#950/#949/#951/#948/#952/#953; this snapshot precedes publication of that sync commit."
+      "resolution": "Resolved after refresh: PR #946 was opened on the assigned branch at initial head 9c2822c5483dc6227fe511d1cba5ead235444f23 on 2026-12-30T09:53:30Z; branch sync through main@e683ce63 was pushed as 817afaf94b516bb641337cf249d093a6e790dd21 and both required checks passed. This facts-only update records that verified head before the next PR refresh run. After the verified 817afaf9 push, AuditRepo main advanced to 8cbe9be2 when #954 merged; PR #946 became behind. This refresh merged latest main locally as 919644a30c873c56a465c96e63200dd521033684 without changing the genealogy disposition or active count. After #954, merged #955 advanced AuditRepo main to ce9ca66c; PR #946 remained behind on its prior pushed head. This refresh merged latest main locally as 3da919f61d50299dd2ae7cb7882e1407c32f56da and preserves the 66-active no-count boundary.",
+      "latestMainAfterPriorVerifiedPush": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+      "priorVerifiedRemoteHead": "817afaf94b516bb641337cf249d093a6e790dd21",
+      "priorVerifiedHeadIsBehindLatestMain": true
     },
     "assignedBranchRemoteTipAtRefresh": "6ec951e8a8433846ad77836369a1321373be9c1a",
-    "assignedBranchLocalHeadAfterLatestMainSync": "d907dd9b56a5ce1f739f51b84c07f1f4f44e5f08",
+    "assignedBranchLocalHeadAfterLatestMainSync": "3da919f61d50299dd2ae7cb7882e1407c32f56da",
     "untrackedPathsPreservedAtRefresh": 613,
     "untrackedPathsCollidingWithLatestMain": 0,
     "wave16SharedMatrixNote": {
       "path": "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
       "presentOnAssignedBranch": true,
       "presentOnLatestMainAtRefresh": false,
-      "anchorMain": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
+      "anchorMain": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
       "genealogyRowStatusOrCountChanged": false,
       "latestOverallActiveTotal": 66,
       "separateMainlineUpdates": [
@@ -1567,7 +1665,8 @@
         "Merged #948 wave-43 Reader/SVG-detach witness; no genealogy/count change",
         "Merged #952 wave-68 Product #2634 candidate-gate witness; no GB genealogy/count change",
         "Merged #953 Milovi School / The Legendary Poet dependency audit; no GB genealogy/count change",
-        "Open #954 Product #2619 glossary candidate witness; not current-main integration or genealogy update"
+        "Merged #954 Product #2619 glossary-candidate witness; AuditRepo evidence is current, captured Product candidate is not Product-main integration, and genealogy/count remain unchanged.",
+        "Merged #955 wave-44 targeted Reader measurements at Product main@1577c857; existing Reader evidence only, no closure, genealogy-row change, or active-count change."
       ]
     },
     "latestMainWave66Product2632WitnessPR943": {
@@ -1615,8 +1714,16 @@
           "conclusion": "success"
         }
       },
-      "subsequentMainSync": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
-      "lastPushedHeadBeforeLatestSync": "da8751243b56a855f2aa1d0d46e3e237b31f6646"
+      "subsequentMainSync": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+      "lastPushedHeadBeforeLatestSync": "817afaf94b516bb641337cf249d093a6e790dd21",
+      "lastVerifiedPushedHead": "817afaf94b516bb641337cf249d093a6e790dd21",
+      "lastVerifiedChecks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "lastVerifiedAt": "2026-12-30T10:58:43Z",
+      "lastMainSyncMergeCommit": "3da919f61d50299dd2ae7cb7882e1407c32f56da",
+      "statusAfterLatestMainAdvance": "At the pre-push observation after #955 merged, PR #946 remained behind at its previously verified head 817afaf9; this refresh syncs the assigned branch through ce9ca66c."
     },
     "latestMainCycle28Product2632ProbePR942": {
       "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
@@ -1828,27 +1935,132 @@
         "preflight": "success"
       }
     },
-    "openPR954GlossaryCandidateWitness": {
-      "headSha": "c9f74ca21c6e1c2af1b607e9dd752a1a4c5c5d76",
-      "baseSha": "d62648f3502597e959446543be3b9849008aca3c",
+    "latestMainMergePullRequest": 955,
+    "mergedPR954GlossaryCandidateWitness": {
+      "headSha": "5f185b32938a2c5cef78d108decf602c750273de",
+      "baseSha": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
       "branch": "arena/8533aa13-auditrepo",
-      "state": "open",
-      "mergeStateStatus": "behind",
+      "state": "merged_in_auditrepo",
+      "mergeCommit": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+      "mergedAt": "2026-12-30T10:59:27Z",
       "changedFileCount": 5,
       "witnessProductPR": 2619,
       "candidateArea": "glossary hydration recovery",
-      "reportedCandidateFailures": [
-        "Shared Files Guard",
-        "Dependency Security (npm-audit)"
-      ],
-      "currentMainIncluded": false,
+      "productWitnessSnapshot": {
+        "state": "open_at_snapshot",
+        "headSha": "24aa0b7608bcdca2d4e57dfe9ff6291215616ff6",
+        "baseSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+        "productMainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+        "reportedCandidateFailures": [
+          "Shared Files Guard",
+          "Dependency Security (npm-audit)"
+        ]
+      },
+      "auditRepoMainIncluded": true,
+      "productMainIntegrationEstablished": false,
       "changesGenealogyDisposition": false,
       "changesActiveCount": false,
+      "activeCount": 66,
       "checks": {
         "validate": "success",
         "preflight": "success"
       },
-      "note": "Separate open AuditRepo witness for Product PR #2619; no Product-main integration and not a substitute for #944 current-main glossary recheck."
+      "note": "AuditRepo #954 merged as a witness record only. The captured Product PR #2619 snapshot was OPEN on Product main@1577c857; it does not establish Product-main integration and does not substitute for #944’s Product-current-main glossary recheck."
+    },
+    "latestMainWave69PR954": {
+      "mergeCommit": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+      "mergedAt": "2026-12-30T10:59:27Z",
+      "headSha": "5f185b32938a2c5cef78d108decf602c750273de",
+      "baseSha": "e683ce63faa8fcad27e6363fa1bbd0dc8405a87b",
+      "changedFileCount": 5,
+      "changedPaths": [
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r67/README.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r67/REPORT.md",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r67/evidence/pr2619-witness.txt",
+        "projects/gb-is-my-strength/incoming/arena-8533aa13/REGISTER.md",
+        "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md"
+      ],
+      "productWitnessPR": 2619,
+      "productEvidenceAtSnapshot": {
+        "state": "open",
+        "headSha": "24aa0b7608bcdca2d4e57dfe9ff6291215616ff6",
+        "baseSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+        "productMainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+        "candidateFailures": [
+          "Shared Files Guard",
+          "Dependency Security (npm-audit)"
+        ]
+      },
+      "matrixChange": "five-path witness record only",
+      "genealogyRowsChanged": false,
+      "genealogyDispositionChanged": false,
+      "activeCountChanged": false,
+      "latestMainActiveTotal": 66,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "checkRuns": {
+        "validate": 52735857933,
+        "preflight": 52735857814
+      },
+      "note": "Merged into AuditRepo main; the Product PR #2619 evidence remains a captured candidate snapshot, not Product-main integration."
+    },
+    "latestMainCoverageSummary": {
+      "activeIds": 66,
+      "closedRows": 0,
+      "openRows": 66,
+      "evidenceFiles": 1489,
+      "historicalFiles": 544,
+      "legacyArchiveIds": 1124,
+      "registryEntries": 129,
+      "evidenceOnlyIds": 2301
+    },
+    "latestMainWave44PR955": {
+      "mergeCommit": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+      "mergedAt": "2026-12-30T11:05:14Z",
+      "headSha": "e0b8e957e4e902c8ffc026b52f2f7bb21a2c2293",
+      "baseSha": "8cbe9be2629732a9c30d45de3d0be251030dbbde",
+      "changedFileCount": 15,
+      "changedPaths": [
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W44-TARGETED-1577c857.md",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/README.md",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/combined-wrapper.json",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44b-chromium.json",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44b-webkit.json",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44c-chromium.json",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44c-webkit.json",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44g-chromium.json",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w44/probe44g-webkit.json",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-A2-expanded-1366-light.png",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-B5-series-settings.png",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-C2-desktop-light.png",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/chromium-C3-mobile-light.png",
+        "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/screenshots/w44/webkit-A2-expanded-1366-light.png",
+        "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md"
+      ],
+      "productMainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+      "measurements": [
+        "expanded-host quiz occlusion: 0 overlaps in sampled conditions",
+        "desktop badge/mobile painted-pill centres stable across six rates and both themes/engines",
+        "series settings text-button theme change persists canonical dark across reload; SVG-detach issue remains isolated to its separate path"
+      ],
+      "matrixChange": "targeted brackets on existing Reader rows only",
+      "genealogyRowsChanged": false,
+      "genealogyDispositionChanged": false,
+      "activeCountChanged": false,
+      "latestMainActiveTotal": 66,
+      "closures": false,
+      "productMainChanged": false,
+      "checks": {
+        "validate": "success",
+        "preflight": "success"
+      },
+      "checkRuns": {
+        "validate": 52736592234,
+        "preflight": 52736592223
+      },
+      "note": "Separate wave-44 Reader-lane current-main measurement at Product main@1577c857. No genealogy status/count change and not a substitute for wave-16 PR #946."
     }
   },
   "product": {
