@@ -51,8 +51,8 @@ as the SVG-first lab uses multi-column fans.
 ### Honest limitations of C
 - Small **public** dataset (patriarchal genealogy), not the GB `publishableAdapter.mjs` corpus
   (155–3056 persons). A production C would ingest the real publishable JSON.
-- Pixel rendering **not visually inspected** in this environment (no vision). Logic/geometry
-  verified in Node only.
+- Pixel rendering **not visually inspected** at the time this file was written (Phase I; the "no vision"
+  claim was later retracted — see `15_visual_contact_sheet_observed.md`). Logic/geometry verified in Node only.
 - No accessibility/contrast pass, no real-device (320/390/1440) capture, no performance benchmark.
 - It demonstrates the *concept* (semantic 3rd axis) and that the layout is collision-free; it is not
   a finished product and deliberately does not reuse the existing visual architecture.
@@ -79,4 +79,4 @@ spatial concept — the core efficiency gap.
 ## Blocker log (explicit)
 - Final #2614 product frames: `VISUAL_NOT_TESTED` (CI artifact download EOF).
 - TACTILE B real render/benchmark: **blocked** (no GB build/WebGL in sandbox; benchmark provenance unreliable).
-- Any pixel-level aesthetic judgement: **blocked** (no vision capability in this environment).
+- Any pixel-level aesthetic judgement of prototypes C/D/E/F: **`VISUAL_NOT_TESTED`** (Phase I said "no vision"; that was retracted in Phase II — 13 candidate frames and 10 owner references were viewed, but C/D/E/F renders require a browser, absent in this sandbox).

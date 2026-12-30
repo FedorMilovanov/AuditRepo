@@ -57,8 +57,8 @@ references / powerful beautiful 3D" bar.
   reference finish line was not met — and the autonomous work appears to have treated geometry/CI as
   sufficient.
 - **Conclusion:** visual self-review failure is a *supported* hypothesis (geometry verified, aesthetic
-  not), but the final aesthetic verdict is `VISUAL_NOT_TESTED` here because (a) no vision in this
-  environment and (b) final frames unrecoverable.
+  not), but the final aesthetic verdict is `VISUAL_NOT_TESTED` here because the final frames are
+  unrecoverable (Phase II retracted the "no vision" claim: candidate frames and owner references were viewed).
 
 ## 2D as a product (separate evaluation)
 
@@ -69,8 +69,8 @@ view meets the owner's "rework, beat the references" bar is `VISUAL_NOT_TESTED`.
 
 ## Honest blocker statement
 
-> In this sandbox, actual pixel-level visual inspection of product frames is not possible
-> (no vision capability; final CI artifact download failed). All visual-quality conclusions are
+> (Phase-I statement, superseded in Phase II.) Actual pixel-level visual inspection of the **final #2614**
+> product frames is not possible here (CI artifact download failed). All final-product quality conclusions are
 > therefore `VISUAL_NOT_TESTED` and rest on owner testimony plus the autonomous work's own
 > geometry/CI reports. A proper visual-acceptance pass requires a human or a vision-capable agent
 > viewing the built `#2614 @ 43fa248f` site at 320/390/1440px in Chromium/WebKit/Firefox.
