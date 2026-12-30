@@ -1,0 +1,48 @@
+G09 CYCLE-23 — ACTUALIZATION: MAX INTAKE (#919) INDEPENDENTLY RE-VERIFIED ON #2614 @43fa248f — 2026-12-29
+(AuditRepo ШТУРМАН; W1 proportional re-check of colleague claims after both repos moved)
+
+MOVES ABSORBED THIS WAVE:
+- AuditRepo main 74a4ed1a → 4956112e (#918 reconcile: 42+3+1+20=66, W13 glue re-OPENED
+  current-main, candidate-only rows informational; #919 MAX intake header) → 0e1e3e9d (#920).
+- Product main 63c832e9 → 22641143 (21 commits, 85 files, ZERO genealogy paths per
+  GitHub compare — cycle-18/22 main dispositions stand).
+- Product #2614 head 4ac03bb4 → 43fa248f67549b8226029ee78add5715deccb8a5
+  (delta: GenealogyTree.tsx/css, SpatialAtlasView, atlasLabels/Projection,
+  semanticGraph, 3 contracts; +647/−53). Rig /tmp/g09b2614 rebuilt @43fa248f,
+  production-like build PASS, server :4324. Probes c23/c23b, errors [].
+
+MAX CLAIMS (gb-max-solo REPORT on main) vs MY INDEPENDENT MEASUREMENTS:
+1. EDGE-KEYBOARD fixed on child — CONFIRMED, with precise shape:
+   classic full-detail census = 2 graph tabbables total (was 326 @4ac03bb4):
+   1 person node (Adam) + 1 relation edge, RU aria «Адам — Каин. Открыть
+   основание связи». Real Tab walk from search: Adam node at stop #17.
+   Programmatic focus of the tabbable edge + Enter → relation inspector opens
+   (focus lands on BUTTON aria «Закрыть сведения о связи»); Escape → focus
+   returns to the edge element. (MAX asserted Adam→Seth via their contract;
+   my census shows a single roving tabbable relation at a time, Adam→Cain at
+   census moment — mechanism equivalent.) FIXED-candidate @43fa248f only;
+   product main @22641143 still carries the 170-edge burden (paths unchanged).
+2. HISTORY-BACK fixed on child — CONFIRMED at URL/mode level: overview
+   (history.length 2) → toggle classic pushes ?atlas=classic (length 3) →
+   Back restores /rodosloviye/ spatial branch (no page exit; react-flow
+   classic canvas gone) → Forward restores ?atlas=classic. MAX scenario
+   (2D branch + Вениамин search → classic → Back) reproduced identically.
+   Boundary: camera/focus deep-equality not pixel-measured by me.
+   (Matrix note: #918 already reclassified this row informational; witness
+   recorded here + BQ, no row edit.)
+3. L0 five anchors — CONFIRMED: classic overview text contains
+   Адам/Ной/Авраам/Давид/Иисус together @43fa248f. S1 keyboard regression:
+   active fully visible (45.17/45px). Nahor data intact at new head
+   (155 persons, bethuel.father=nahor_haran, dangling 58).
+
+DISPOSITION: MAX intake sentences in MASTER (EDGE + L0 rows) independently
+corroborated; my witness appended to EDGE row only (row stays OPEN for
+product main). No arithmetic change by this wave (fleet: 42+3+1+20=66).
+Product PR #2626 (skip-link) merged meanwhile — wave-11 fleet row surface,
+observed only, not my lane.
+
+FRAMES (evidence/img/, md5s):
+  g09-c23-edge.png     b6200ac4feb70eee86d91cacdbb704cc
+  g09-c23-history.png  f3e7803a8e70f91d8cc0857cf39a09fa
+Reports: /tmp/g09b2614/c23-report.json (partial — probe crashed after census
+on a variable typo, segment discarded), c23b-report.json (complete).

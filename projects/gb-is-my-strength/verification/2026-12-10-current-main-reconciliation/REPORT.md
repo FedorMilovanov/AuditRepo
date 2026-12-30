@@ -20,7 +20,7 @@ The W13 source defect persists unchanged at the latest Product head. Product PR 
 | Product `main` `226411435` | 21 commits ahead of the prior `63c832e9` anchor; PR #2626 is merged | Governing source identity |
 | W13 map glue | Same component blob `ea5a26dcbac574aaaefa1d5ae825c259c59e6ff6`; same engine blob `09b63f4371d4ea382d364c3bbc928979f6734209`; same SHA-256 `66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024`; two free `map.refreshLabels()` calls remain | `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP` remains **OPEN-CURRENT** |
 | Skip-link repair | PR #2626 resulting-head hosted contract: 116 routes × 1440/390, 738/738 checks; form A `17 → 0`, form B `73 → 63`; remaining 63 are attributed to lanes #2616/#2508/#2507/#2509/#2536/#2622 | `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED` remains **OPEN-CURRENT**, narrowed |
-| G09 candidate | MAX child #2614 at `43fa248f67549b8226029ee78add5715deccb8a5` reports candidate classic Back/Forward and bounded keyboard/Noah evidence | Candidate-only informational provenance; no current-main closure or current-main classic-history row |
+| G09 candidate | MAX child #2614 at `43fa248f67549b8226029ee78add5715deccb8a5` reports candidate classic Back/Forward and bounded keyboard/Noah evidence; AuditRepo #921 independently re-verified the candidate keyboard/history/L0 claims | Candidate-only informational provenance; no current-main closure or current-main classic-history row |
 | Promotion/live | Three consecutive promoted heads through `226411435`; wave-60 platform fetch reads live `current.json` with release/control SHA equality | `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` remains a verified retired closure |
 
 ## W13 current-main source witness
@@ -39,7 +39,7 @@ Product PR #2626 merged at the current head after a hosted production-like Chrom
 
 ## G09 candidate-only boundary
 
-AuditRepo #919 added MAX's child-candidate report for Product #2614 at `43fa248f67549b8226029ee78add5715deccb8a5`, including candidate classic Back/Forward behavior, a bounded keyboard relation interaction, and the Noah/L0 probe. The candidate report itself says it does not establish production closure. The latest Product main tree still uses the native `GenealogyTree` surface and has no candidate SpatialAtlas/classic implementation or `?atlas=classic` toggle. The composition and classic-history/back IDs therefore remain informational aliases; neither is silently promoted to a current-main defect or closure.
+AuditRepo #919 added MAX's child-candidate report for Product #2614 at `43fa248f67549b8226029ee78add5715deccb8a5`, including candidate classic Back/Forward behavior, a bounded keyboard relation interaction, and the Noah/L0 probe. AuditRepo #921 then independently re-verified those candidate claims at the same Product #2614 head: the cycle-23 receipt records the bounded keyboard census, relation-inspector focus return, URL-level history restoration, and five-anchor/L0 checks. The receipt explicitly keeps the witness on the candidate branch and reports no Product-main closure. The latest Product main tree still uses the native `GenealogyTree` surface and has no candidate SpatialAtlas/classic implementation or `?atlas=classic` toggle. The composition and classic-history/back IDs therefore remain informational aliases; neither is silently promoted to a current-main defect or closure.
 
 ## Promotion/live and workflow boundary
 

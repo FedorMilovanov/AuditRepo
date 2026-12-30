@@ -19,7 +19,18 @@
     "2614": {
       "head": "43fa248f67549b8226029ee78add5715deccb8a5",
       "currentMainRelation": "candidate-only; current Product main lacks the candidate SpatialAtlas/classic implementation",
-      "disposition": "candidate-only G09 evidence from AuditRepo #919"
+      "disposition": "candidate-only G09 evidence from AuditRepo #919, independently re-verified by AuditRepo #921",
+      "independentAuditRepoWitness": {
+        "pullRequest": 921,
+        "receipt": "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle23-pr2614-newhead-2026-12-29.txt",
+        "testedProductHead": "43fa248f67549b8226029ee78add5715deccb8a5",
+        "claims": [
+          "bounded keyboard relation interaction with localized edge semantics and focus return",
+          "URL-level classic history Back/Forward restoration",
+          "five-anchor/L0 and Nahor data checks"
+        ],
+        "disposition": "candidate-only corroboration; no current-main acceptance or closure"
+      }
     },
     "2627": {
       "head": "303c1733b90253c048c335a5f5b9fcf8986114d2",
