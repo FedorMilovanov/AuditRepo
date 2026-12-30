@@ -506,20 +506,21 @@
         "state": "open",
         "draft": false,
         "headRef": "arena/4e10987e-auditrepo",
-        "headSha": "6067b95e3a29171845782d4c80a9657fde47b358",
+        "headSha": "32991bf2972b750f328427f35e913272317c96ce",
         "baseRef": "main",
-        "baseSha": "ce9ca66c4625f0f5ed0a9e58c4e13cc4da2e2068",
+        "baseSha": "a194fc2b18b76e98af3396fc09a451de581cf34a",
         "mergeable": true,
-        "mergeStateStatus": "behind",
+        "mergeStateStatus": "clean",
         "mergedAt": null,
         "changedFileCount": 5,
-        "updatedAt": "2026-12-30T10:57:57Z",
+        "updatedAt": "2026-12-30T18:08:31Z",
         "url": "https://github.com/FedorMilovanov/AuditRepo/pull/946",
-        "isBehindLatestMain": true,
+        "isBehindLatestMain": false,
         "latestMainSha": "a194fc2b18b76e98af3396fc09a451de581cf34a",
-        "prePushSnapshot": true,
+        "prePushSnapshot": false,
         "observedAfterMainAdvanceAtLeast": "2026-12-30T13:52:43Z",
-        "snapshotContext": "Live GitHub observation immediately before pushing this current-main refresh: PR #946 remained OPEN on head 6067b95e based on ce9ca66c, with 5 changed files; mergeable=true, mergeStateStatus=behind. This is intentionally a pre-push snapshot; latest main is a194fc2b."
+        "snapshotContext": "Live GitHub snapshot after the current-main refresh push: PR #946 remains OPEN and unmerged on the exact assigned branch at head 32991bf2972b750f328427f35e913272317c96ce, based on current main a194fc2b18b76e98af3396fc09a451de581cf34a; five files changed, mergeable=true, mergeStateStatus=clean.",
+        "observedAt": "2026-12-30T18:09:12Z"
       },
       "951": {
         "number": 951,
@@ -1527,18 +1528,24 @@
         "validate": {
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52735633654"
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52809690758",
+          "runId": 52809690758,
+          "headSha": "32991bf2972b750f328427f35e913272317c96ce",
+          "completedAt": "2026-12-30T18:09:12Z"
         },
         "preflight": {
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52735633653"
+          "url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/52809690617",
+          "runId": 52809690617,
+          "headSha": "32991bf2972b750f328427f35e913272317c96ce",
+          "completedAt": "2026-12-30T18:09:02Z"
         },
-        "headSha": "6067b95e3a29171845782d4c80a9657fde47b358",
-        "observedAt": "2026-12-30T10:58:43Z",
-        "snapshotContext": "At the pre-push observation after #957 advanced AuditRepo main to a194fc2b, PR #946 was still at checked head 6067b95e (based on ce9ca66c); GitHub reported the OPEN PR as mergeable=true but behind. Validate and preflight had passed on that prior head; those checks do not cover this current-main refresh.",
-        "mergeStateStatusAtMainAdvance": "behind",
-        "latestMainSha": "a194fc2b18b76e98af3396fc09a451de581cf34a"
+        "headSha": "32991bf2972b750f328427f35e913272317c96ce",
+        "observedAt": "2026-12-30T18:09:12Z",
+        "mergeStateStatusAtObservation": "clean",
+        "latestMainSha": "a194fc2b18b76e98af3396fc09a451de581cf34a",
+        "snapshotContext": "Both required hosted checks passed on pushed PR #946 head 32991bf2972b750f328427f35e913272317c96ce (base main a194fc2b); PR remained OPEN and unmerged."
       },
       "951": {
         "validate": {
@@ -1817,14 +1824,30 @@
       },
       "subsequentMainSync": "a194fc2b18b76e98af3396fc09a451de581cf34a",
       "lastPushedHeadBeforeLatestSync": "6067b95e3a29171845782d4c80a9657fde47b358",
-      "lastVerifiedPushedHead": "6067b95e3a29171845782d4c80a9657fde47b358",
+      "lastVerifiedPushedHead": "32991bf2972b750f328427f35e913272317c96ce",
       "lastVerifiedChecks": {
         "validate": "success",
+        "validateRunId": 52809690758,
+        "preflight": "success",
+        "preflightRunId": 52809690617
+      },
+      "lastVerifiedAt": "2026-12-30T18:09:12Z",
+      "lastMainSyncMergeCommit": "f4691178eb2e3a56df742edfa32a85c4e6d51750",
+      "statusAfterLatestMainAdvance": "PR #946 remains OPEN and unmerged on the assigned branch; base is current main a194fc2b, mergeStateStatus clean, and validate/preflight passed on pushed head 32991bf2.",
+      "firstPostSyncPushedHead": "32991bf2972b750f328427f35e913272317c96ce",
+      "stateAtLatestRefreshVerification": "open",
+      "mergeStateStatusAtLatestRefreshVerification": "clean",
+      "baseShaAtLatestRefreshVerification": "a194fc2b18b76e98af3396fc09a451de581cf34a",
+      "changedFilesAtLatestRefreshVerification": 5,
+      "refreshedPushedHead": "32991bf2972b750f328427f35e913272317c96ce",
+      "refreshMergeCommit": "f4691178eb2e3a56df742edfa32a85c4e6d51750",
+      "refreshedChecks": {
+        "validateRunId": 52809690758,
+        "validate": "success",
+        "preflightRunId": 52809690617,
         "preflight": "success"
       },
-      "lastVerifiedAt": "2026-12-30T11:09:56Z",
-      "lastMainSyncMergeCommit": "f4691178eb2e3a56df742edfa32a85c4e6d51750",
-      "statusAfterLatestMainAdvance": "At the pre-push observation after #957 merged, PR #946 remained behind at previously verified head 6067b95e (based on ce9ca66c); this refresh syncs the assigned branch through a194fc2b."
+      "snapshotObservedAt": "2026-12-30T18:09:12Z"
     },
     "latestMainCycle28Product2632ProbePR942": {
       "mergeCommit": "3441bcd23ff7dc2f6a656ee9ac15b3937fa30659",
