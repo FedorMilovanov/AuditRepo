@@ -1,4 +1,4 @@
-C-semantic n=155 bbox {"dx":90,"dy":13.5,"dz":17.5} min2D { mind: '0.900', pairsUnder0_35: 0 } min3D { mind: '1.01', pairsUnder0_5: 0 }
-D-monument n=155 bbox {"dx":39.7,"dy":37.5,"dz":9} min2D { mind: '0.258', pairsUnder0_35: 31 } min3D { mind: '0.258', pairsUnder0_5: 29 }
-E-radial n=155 bbox {"dx":70,"dy":64.5,"dz":9} min2D { mind: '0.0811', pairsUnder0_35: 16 } min3D { mind: '0.0811', pairsUnder0_5: 18 }
-F-2d-tree n=155 bbox {"dx":105,"dy":59.6,"dz":0} min2D { mind: '0.387', pairsUnder0_35: 0 } min3D { mind: '0.387', pairsUnder0_5: 31 }
+C-semantic n=155 bbox {"dx":90,"dy":13.5,"dz":17.5} min2D {"min":0.9,"pairsUnder0_35":0} min3D {"min":1.006,"pairsUnder0_5":0}
+D-monument n=155 bbox {"dx":39.7,"dy":37.5,"dz":9} min2D {"min":0.258,"pairsUnder0_35":31} min3D {"min":0.258,"pairsUnder0_5":29}
+E-radial n=155 bbox {"dx":70,"dy":64.5,"dz":9} min2D {"min":0.081,"pairsUnder0_35":16} min3D {"min":0.081,"pairsUnder0_5":18}
+F-2d-tree n=155 bbox {"dx":105,"dy":59.6,"dz":0} min2D {"min":0.387,"pairsUnder0_35":0} min3D {"min":0.387,"pairsUnder0_5":31}

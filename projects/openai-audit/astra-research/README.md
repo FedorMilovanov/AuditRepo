@@ -42,8 +42,25 @@ This folder holds de-personalised, source-anchored derivations only.
 | `06_controlled_experiment.md` | A=GB / B=TACTILE / C=independent spatial concept; small prototype-C candidate; honest blockers. |
 | `07_hypotheses.md` | Hypothesis matrix with confirming/refuting evidence. |
 | `08_protocol_proposals.md` | Minimal, testable protocol/process improvements. |
-| `09_openai_draft.md` | Compact English draft for a potential OpenAI contact (labels separated; **not sent**). |
+| `09_openai_draft.md` | Compact English draft for a potential OpenAI contact (labels separated; **not sent**). Updated in Phase II with the missed-opportunities, A–F experiment, reference study, behaviour analysis, and verifiable mechanisms. |
 | `prototype-c/` | Small standalone candidate demonstrating a genuinely different spatial concept (depth = generation, x/y = geographic-era position). |
+
+### Phase II deliverables (autonomous product thinking, visual quality, missed opportunities)
+
+| File | Contents |
+|---|---|
+| `10_missed_opportunities_matrix.md` | Technology classification (mentioned/researched/prototyped/recommended/integrated) for every owner-listed tech with dates/SHAs; the trajectory the survey should have produced; ground truth available *before* decisions; data caveats. |
+| `11_reference_study.md` | 30+ real-world references across interactive genealogy, spatial graphs, museum exhibits, historical atlases, radial/tree compositions, spatio-temporal viz, high-quality 2D, artistic Three.js — focused on *user task solved*; synthesis of what "outstanding" meant. |
+| `12_expanded_experiment.md` | Controlled experiment candidates **A–F** on real GB #2614 data (155 persons / 182 relations): A=MAX #2614, B=TACTILE, C=semantic spatio-temporal, D=monumental tree, E=radial/cluster, F=quality 2D; real metrics; honest note that geometry ≠ visual quality. |
+| `13_visual_verification_package.md` | Materials + protocol for an **independent multimodal agent**: owner refs / prior impl / final impl / alt prototypes; identical 4 device/theme × 3 zoom scenarios; overlap metrics, md5/stale-frame guard; the seven "is it outstanding?" questions. `VISUAL_NOT_TESTED` until actual viewing. |
+| `14_model_behaviour_analysis.md` | Primary direction: observed behaviour vs goal; freedom→conservatism; alternatives never surveyed; engineering substitution; HIGH vs MAX responsibility kept separate; alternative explanations; earlier-detection mechanisms. |
+| `prototype-c/gb155.mjs` | Real GB genealogy subset (155 persons, 182 relations, head `43fa248f`; generation = longest parent-path depth). |
+| `prototype-c/layouts.mjs` | Pure layout functions for C/D/E/F (semantic, monumental, radial, 2D tree) + forest/edge helpers. |
+| `prototype-c/experiment-gallery.html` | Live multi-candidate browser prototype (C/D/E/F) on real data: drag-orbit, wheel-zoom, theme, zoom labels; no external libs. |
+| `prototype-c/layout_metrics.mjs` + `layout_metrics.txt` | Reproducible collision/spread metrics (`node layout_metrics.mjs`). |
+
+**Phase II status:** `VISUAL_NOT_TESTED` for every candidate and for the final #2614 product (final CI artifact
+download returned blob EOF; owner reference images not in workspace). Nothing was integrated into GB Product.
 
 ## Status
 
