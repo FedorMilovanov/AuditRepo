@@ -100,7 +100,23 @@
     "sourceLinkAudit": {
       "run": 52635047477,
       "conclusion": "failure",
-      "disposition": "separate network-audit failure; no duplicate matrix row"
+      "currentHeadAnnotations": 4,
+      "previousRun": 52553050843,
+      "previousHeadAnnotations": 7,
+      "currentHeadErrorClasses": {
+        "http404CorroboratedDead": 2,
+        "unableToVerifyLeafSignatureContentAlive": 2
+      },
+      "currentHeadDeadLinks": [
+        "biblegateway Col.1.23",
+        "lilys.ai note 913688"
+      ],
+      "currentHeadTlsChainLinks": [
+        "penelope.uchicago.edu Ammian 22",
+        "penelope.uchicago.edu Josephus ant-4"
+      ],
+      "disposition": "admitted as GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN; network-audit failure only, with no inference beyond recorded annotations",
+      "staticSourceLinkContractBoundary": "separate; static-contract success is not converted into network-audit acceptance"
     },
     "skipLinkContract": {
       "result": "738/738 hosted checks at merged PR #2626 head",
@@ -147,12 +163,12 @@
     "liveCurrentJsonIdentity": "platform-fetch witness: releaseSha == controlPlaneSha == Product main 226411435dc5343749f000c1eb2e98833df13a8f; immutable path /deployments/226411435dc5343749f000c1eb2e98833df13a8f/52635047473-1.json; sandbox curl remains HTTP 000"
   },
   "canonicalArithmetic": {
-    "direct": 43,
+    "direct": 44,
     "improvements": 3,
     "residual": 1,
     "systems": 20,
-    "active": 67,
-    "note": "Wave-13 added one direct Nahor/Bethuel current-main data-integrity row and narrowed the skip-link source/contract boundary; W13 remains open-current, G09/classic-history remains candidate-only, and wave-60 retains the separate promotion closure."
+    "active": 68,
+    "note": "Wave-61 admitted one direct Source Link Audit network-error row from recorded CI annotations; wave-13 Nahor/Bethuel remains direct, W13 remains open-current, G09/classic-history remains candidate-only, and wave-60 retains the separate promotion closure."
   },
   "genealogyCurrentMain": {
     "componentRoot": "src/components/genealogy/",
@@ -234,5 +250,23 @@
     ],
     "newDirectRow": "GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED",
     "disposition": "Exact-head source/runtime/data reconciliation; no browser, visual, owner, accessibility, or live acceptance inferred."
+  },
+  "wave61CurrentMain": {
+    "auditRepoPullRequest": 924,
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "row": "GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN",
+    "report": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r59/REPORT.md",
+    "annotations": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r59/evidence/source-link-annotations.txt",
+    "currentRun": {
+      "run": 52635047477,
+      "annotations": 4
+    },
+    "priorRun": {
+      "run": 52553050843,
+      "head": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+      "annotations": 7
+    },
+    "boundary": "Two dead external links plus two runner TLS-chain annotations for content independently verified alive; static Source Link contract and locator/target/browser boundaries remain separate.",
+    "disposition": "OPEN-CURRENT direct network-audit row; closure requires resulting-main Source Link Audit with zero hard-error annotations."
   }
 }

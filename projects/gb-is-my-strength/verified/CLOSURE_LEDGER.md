@@ -1099,3 +1099,11 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - **Reconfirmed distinct open lanes:** the map-engine interval leak, glossary network-recovery failure, and dependency-advisory lifecycle remain open at the same Product head. They are not collapsed into the genealogy row or the promotion lane.
 - **Existing boundaries:** W13 remains **OPEN-CURRENT** with the two free `map.refreshLabels()` calls; #2536/#2614 SpatialAtlas/classic and history/back evidence remains candidate-only; wave 60 remains the independently verified promotion/live closure.
 - **Arithmetic:** current active matrix is **43 direct + 3 improvements + 1 residual + 20 systems = 67**. Evidence: `../verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/REPORT.md`, `evidence/wave13-gb-facts.json`, and `../verification/2026-12-10-current-main-reconciliation/REPORT.md`.
+
+## 2026-12-30 — source-link audit hard errors on main admission (ЛОЦМАН, wave 61)
+
+- Scope: admit `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` only (direct defect); no other row changed.
+- Product evidence: `Source Link Audit` runs 52553050843 @`63c832e92` (7 `source-link hard error` annotations) and 52635047477 @`226411435` (4) via check-run annotations API — HTTP 404 biblegateway.com Col.1.23 + lilys.ai note 913688 (both corroborated dead by independent platform fetch), `UNABLE_TO_VERIFY_LEAF_SIGNATURE` penelope.uchicago.edu ×2 (content alive by independent fetch — runner TLS-chain class). Three nature/doi 404s present @`63c832e92` since repaired in delta. This network-audit admission is kept separate from the static Source Link contract result; no inference is made beyond the recorded annotations.
+- Disposition: **ADMITTED** as a fresh direct row; distinct from `GBS-JOURNAL-READER-SOURCE-LOCATORS-MISSING` (locator presence) and preserved `_blank`/`noopener` boundary. Closure requires a green `Source Link Audit` run on resulting main with zero hard-error annotations.
+- Arithmetic: direct 43→44, active 67→68 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r59/REPORT.md` and `evidence/source-link-annotations.txt`.
