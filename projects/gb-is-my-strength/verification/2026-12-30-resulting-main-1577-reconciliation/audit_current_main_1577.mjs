@@ -232,6 +232,14 @@ const facts = {
     residual: 1,
     systems: 20,
     activeAfter: 66,
+    auditRepoWave15Followup: {
+      pullRequest: 934,
+      commit: '2a72050d4b00856728d0044c11516675c69a6918',
+      additionalRetiredRow: 'GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED',
+      disposition: 'stale/invalid candidate-only row; current-main genealogy contract passes on Product 1577c857',
+      finalDirect: 41,
+      finalActive: 65,
+    },
   },
 };
 
