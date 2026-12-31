@@ -1,0 +1,55 @@
+{
+  "openBibleBlob": "9da83575127fc5aa1dab7aff61e01d4bc5ac9fdc",
+  "oldDraft": "1f9a6c9cff8e566db61987593ee43769ada4fd63",
+  "newDraft": "ccc2b613676bea32afdd2dd04f936e56fdb17c72",
+  "draftPlaces": 115,
+  "canonicalPlaces": 123,
+  "rows": [
+    {
+      "place": "ur",
+      "source": "m08a591",
+      "slug": "urartu",
+      "description": "point in region"
+    },
+    {
+      "place": "sodom",
+      "source": "m3edbe2",
+      "slug": "south-of-the-lisan",
+      "description": "point in region"
+    },
+    {
+      "place": "sodom",
+      "source": "m56a09d",
+      "slug": "north-of-the-dead-sea",
+      "description": "point in region"
+    },
+    {
+      "place": "zoar",
+      "source": "m3edbe2",
+      "slug": "south-of-the-lisan",
+      "description": "point in region"
+    },
+    {
+      "place": "zoar",
+      "source": "m56a09d",
+      "slug": "north-of-the-dead-sea",
+      "description": "point in region"
+    },
+    {
+      "place": "pihahiroth",
+      "source": "me3cdde",
+      "slug": "plain-near-jabal-jinayfah",
+      "description": "settlement in region"
+    },
+    {
+      "place": "pihahiroth",
+      "source": "maaba23",
+      "slug": "between-maghfar-and-lake-timsah",
+      "description": "point in region"
+    }
+  ],
+  "summaries": [
+    "pihahiroth",
+    "sodom"
+  ]
+}
