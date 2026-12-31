@@ -1,0 +1,81 @@
+{
+  "generatedAtUtc": "2026-12-30T09:55:19.956Z",
+  "product": "FedorMilovanov/Milovi_School",
+  "mainSha": "1f6809cf65ce300abbd76d907190cb3cb3f24cf3",
+  "recipeContractParity": {
+    "totalRecipeDataBlocks": 47,
+    "articlesWithRecipeDataCount": 47,
+    "renderedParityCheckedRecipes": [
+      "recipe-croissant-poilane"
+    ],
+    "uncheckedRecipeDataCount": 46,
+    "painAuChocolat": {
+      "hasUpdatedAt": false,
+      "recipeDataLine": "prepTime: 'PT4H', cookTime: 'PT18M', yield: '8-10 пан о шокола', ingredients: ['Мука T45 — 250 г', 'Мука T55 — 250 г', 'Соль — 10 г', 'Сахар — 50 г', 'Свежие дрожжи — 25 г', 'Тёплое молоко — 150 мл', 'Тёплая вода — 100 мл', 'Яйцо — 1 шт', 'Масло в тесто — 50 г', 'Масло для туража (beurre de tourage) — 250 г', 'Шоколадные бруски 44% — 16 шт', 'Яйцо для дорюр — 1 шт']",
+      "prepTime": "PT4H",
+      "cookTime": "PT18M",
+      "yield": "8-10 пан о шокола",
+      "ingredientCount": 12,
+      "mentions16Bars": true
+    },
+    "millefeuilleInverser": {
+      "hasUpdatedAt": false,
+      "author": "Philippe Conticini, François Perret",
+      "recipeDataLine": "prepTime: 'PT14H', cookTime: 'PT40M', yield: '6 порций', ingredients: ['375г сухого масла', '500г муки T55', '500г молока', 'Стручок ванили', '250г сливок 35%']",
+      "prepTime": "PT14H",
+      "cookTime": "PT40M",
+      "yield": "6 порций",
+      "ingredientCount": 5,
+      "claimsNoDeformationOrShrinkage": true
+    }
+  },
+  "seoMetadataAndQuotes": {
+    "mousseAuChocolat": {
+      "title": "Мусс о шокола: классический французский шоколадный мусс",
+      "hasMousseCalqueInTitle": true
+    },
+    "cuisineBrigade": {
+      "title": "Бригада де кухни: иерархия французского ресторана",
+      "excerpt": "Классическая организация профессиональной кухни, придуманная Эскоффером.",
+      "claimsInventedByEscoffier": true,
+      "hasUncitedEscoffierDirectQuote": true,
+      "escoffierQuoteSnippet": "«Кухня — это армия», — писал Эскоффер. — «Шеф-повар — это генерал. Его приказы должны выполняться быстро, без дискуссий, без исключений».",
+      "quoteCheckerBlindSpot": {
+        "minQuoteChars": 45,
+        "attrWindowAfterQuoteChars": 160,
+        "firstClauseLengthChars": 17,
+        "strictExitCodeOnMain": 0
+      }
+    }
+  },
+  "pythonChecksSummary": {
+    "audit_content": {
+      "exitCode": 0,
+      "summary": "OK: 155 articles have unique deep content entries."
+    },
+    "audit_article_depth": {
+      "exitCode": 0,
+      "summary": "- candidates still below target: 0 | - missing metadata source: 0 | - read-time mismatches (2+ min): 0 | - report: artifacts/content-depth-report/report.json"
+    },
+    "audit_canon_articles": {
+      "exitCode": 0,
+      "summary": "- PASS: all 15 Canon routes >= 1000 words and >= 5 sections | - PASS: legacy routes retain >=2 body citations plus the sitewide verified metadata-source contract | - PASS: exact Genin/Hermé dossiers retain stricter provenance and fail-closed wording | - PASS: 15 unique Canon article bindings; superseded legacy history routes excluded"
+    },
+    "audit_editorial_quality": {
+      "exitCode": 0,
+      "summary": "- expansion source links: total=541, min=2, mean=3.49 | - trusted domains used: 62 | - issues: 0 | - report: artifacts/editorial-quality-report/report.json"
+    },
+    "audit_mixed_script": {
+      "exitCode": 0,
+      "summary": "слов со смешением алфавитов: 0 | смешений не найдено"
+    },
+    "audit_attributed_quotes_strict": {
+      "exitCode": 0,
+      "summary": "карточек «Мысль дня» (DashboardBento): 7 |   без sourceUrl: 0 |  | приписанных цитат без источника не найдено"
+    },
+    "audit_source_links_selftest": {
+      "exitCode": 0,
+      "summary": "source-link selftest: OK (metadata parser, generic-path and root-redirect fixtures)"
+    }
+  }
+}

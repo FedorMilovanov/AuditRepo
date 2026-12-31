@@ -1,0 +1,252 @@
+{
+ "schemaVersion": 2,
+ "harnessVersion": "w36",
+ "generatedAt": "2026-12-30T09:01:10.858Z",
+ "base": "http://127.0.0.1:8788",
+ "anchor": "Product 1577c857191c0ca705576b20959d66cd4a7c59e0, strangler production-like build",
+ "engines": {
+  "chromium": {
+   "error": "Error: browserType.launch: Failed to launch chromium because executable doesn't exist at /nonexistent-w41"
+  },
+  "webkit": {
+   "version": "webkit-launcher /tmp/webkit-w41/launcher.sh",
+   "ran": true
+  }
+ },
+ "findings": {
+  "F1": {
+   "legs": [
+    {
+     "engine": "webkit",
+     "theme": "light",
+     "scenario": "F1 mobile speed rail @390x844",
+     "rail": {
+      "overflowX": "auto",
+      "scrollWidth": 274,
+      "clientWidth": 126,
+      "scrollLeft": 5,
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(100% - 10px), rgba(0, 0, 0, 0) 100%)",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 126,
+       "h": 44
+      },
+      "chips": [
+       {
+        "v": "0.75",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.25",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.5",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "gb-ember__glyph"
+       },
+       {
+        "v": "1.75",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": ""
+       },
+       {
+        "v": "2",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "reader-mobile-action gb-icon reader-mobile"
+       }
+      ],
+      "visibleCount": 3
+     },
+     "reproducedClipped": true,
+     "tapAtClipped2xPosition": {
+      "settingsOpen": true,
+      "searchOpen": false,
+      "settingsVisible": true,
+      "chipText": "1×"
+     },
+     "reproducedTapHazard": true,
+     "afterDrag": {
+      "x": 192,
+      "y": 29,
+      "inBox": true,
+      "hitSelf": true
+     },
+     "dragTap2xSelects": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     }
+    },
+    {
+     "engine": "webkit",
+     "theme": "dark",
+     "scenario": "F1 mobile speed rail @390x844",
+     "rail": {
+      "overflowX": "auto",
+      "scrollWidth": 274,
+      "clientWidth": 126,
+      "scrollLeft": 5,
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(100% - 10px), rgba(0, 0, 0, 0) 100%)",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 126,
+       "h": 44
+      },
+      "chips": [
+       {
+        "v": "0.75",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.25",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.5",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "gb-ember__glyph"
+       },
+       {
+        "v": "1.75",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": ""
+       },
+       {
+        "v": "2",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "reader-mobile-action gb-icon reader-mobile"
+       }
+      ],
+      "visibleCount": 3
+     },
+     "reproducedClipped": true,
+     "tapAtClipped2xPosition": {
+      "settingsOpen": true,
+      "searchOpen": false,
+      "settingsVisible": true,
+      "chipText": "1×"
+     },
+     "reproducedTapHazard": true,
+     "afterDrag": {
+      "x": 192,
+      "y": 29,
+      "inBox": true,
+      "hitSelf": true
+     },
+     "dragTap2xSelects": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     }
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 320,
+      "height": 568
+     },
+     "scenario": "F1 small-screen speed rail visibility",
+     "rail": {
+      "clientWidth": 100,
+      "scrollWidth": 274,
+      "visibleRates": [
+       "0.75",
+       "1",
+       "1.25"
+      ],
+      "hiddenRates": [
+       "1.5",
+       "1.75",
+       "2"
+      ],
+      "chip2xCenterX": 322
+     },
+     "reproducedClipped": true,
+     "tapAtHidden2x": {
+      "positionOnScreen": false,
+      "x": 322,
+      "changedState": false
+     },
+     "reproducedTapHazard": true
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 360,
+      "height": 640
+     },
+     "scenario": "F1 small-screen speed rail visibility",
+     "rail": {
+      "clientWidth": 128,
+      "scrollWidth": 274,
+      "visibleRates": [
+       "0.75",
+       "1",
+       "1.25"
+      ],
+      "hiddenRates": [
+       "1.5",
+       "1.75",
+       "2"
+      ],
+      "chip2xCenterX": 342
+     },
+     "reproducedClipped": true,
+     "reproducedTapHazard": true
+    }
+   ]
+  },
+  "F2": {
+   "legs": []
+  },
+  "F3": {
+   "legs": []
+  },
+  "F4": {
+   "legs": []
+  },
+  "F5": {
+   "legs": []
+  }
+ },
+ "verdict": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsRun": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true,
+   "enginesRan": [
+    "webkit"
+   ]
+  },
+  "coverageNote": "Chromium NOT RUN"
+ }
+}

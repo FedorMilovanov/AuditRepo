@@ -1,5 +1,7 @@
 # Wave 15 — `gb-is-my-strength` genealogy direction reset: #2536/#2614 rejected, candidate-only Noah L0 row retired, matrix reconciled
 
+> Historical proposal at the cited revision. [Merged wave 15](https://github.com/FedorMilovanov/AuditRepo/pull/934) already retired the Noah candidate-only row and resolved a separate map finding. Use the [current table](../../verified/MASTER_BUG_MATRIX.md#current-state) and [ledger](../../verified/CLOSURE_LEDGER.md) for subsequent counts. The arithmetic and proposed edits below describe the independent investigation only.
+
 - **Date:** 2026-12-30 (UTC)
 - **Product repository:** `FedorMilovanov/gb-is-my-strength`
 - **Product `main` HEAD:** `1577c857191c0ca705576b20959d66cd4a7c59e0` (merge of PR #2631, `2026-12-30T01:32:14Z`; PR head `f2563e0d5d34a9c5bc4b50456d82306636b30725`, tree `ef894937906ff2f3949258a28f92d65f2acb1583` == main tree)
