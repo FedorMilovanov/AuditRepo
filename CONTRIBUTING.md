@@ -66,6 +66,8 @@ In the same closure/consolidation wave:
 
 Do not create or maintain a second active matrix.
 
+For a local review during cleanup, run `python3 scripts/validate_audit_repo.py --matrix-advisory`. This prints each outdated count or closed row in a compact MASTER as a warning. A missing matrix, malformed ID, missing state row or invalid intake still fails. The output identifies local triage separately. Run `python3 scripts/validate_audit_repo.py` for the strict result before integration. CI retains its strict checks and evidence coverage.
+
 ## Implementation handoff
 
 Before Product mutation:

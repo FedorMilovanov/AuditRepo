@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import argparse
 import os
 import sys
 import re
@@ -179,7 +180,15 @@ def report_has_real_evidence(report_file):
     ))
 
 
-def validate_matrix_summary(proj, errors):
+# Only reconciliation drift is advisory on request. Unknown and structural
+# diagnostics always fail, including malformed IDs and missing state rows.
+MATRIX_DRIFT = (
+    'STATE-COUNT-MISMATCH:', 'SECTION-COUNT-MISMATCH:',
+    'CLOSED-IN-ACTIVE:', 'ACTIVE-MATRIX-CONTAINS-CLOSED:',
+)
+
+
+def validate_matrix_summary(proj, errors, advisories=None):
     """Validate compact active-work matrices; retain legacy counter compatibility."""
     matrix = proj / 'verified' / 'MASTER_BUG_MATRIX.md'
     if not matrix.is_file():
@@ -195,7 +204,11 @@ def validate_matrix_summary(proj, errors):
             from matrix_coverage_lib import parse_matrix, matrix_integrity_problems
             rows, _open_ids, _closed_rows = parse_matrix(text)
             for problem in matrix_integrity_problems(text, rows):
-                fail(f'{proj.name}: {problem}', errors)
+                message = f'{proj.name}: {problem}'
+                if advisories is not None and problem.startswith(MATRIX_DRIFT):
+                    advisories.append(message)
+                else:
+                    fail(message, errors)
         except (ImportError, ValueError) as exc:
             fail(f'{proj.name}: compact matrix validation failed: {exc}', errors)
         return
@@ -243,6 +256,13 @@ def validate_matrix_summary(proj, errors):
             )
 
 
+parser = argparse.ArgumentParser(description='Validate AuditRepo structure and evidence.', allow_abbrev=False)
+parser.add_argument(
+    '--matrix-advisory', action='store_true',
+    help='Report stale compact matrix counts and closed rows as warnings during local triage.',
+)
+args = parser.parse_args()
+advisories = [] if args.matrix_advisory else None
 errors = []
 changed_paths = load_changed_paths()
 legacy_empty_reports = []
@@ -290,7 +310,7 @@ for proj in project_dirs():
     if not (proj / 'verified' / 'MASTER_BUG_MATRIX.md').is_file():
         fail(f'{proj.name}: missing verified/MASTER_BUG_MATRIX.md', errors)
 
-    validate_matrix_summary(proj, errors)
+    validate_matrix_summary(proj, errors, advisories)
 
     incoming = proj / 'incoming'
     for date_dir in incoming.glob('*/*'):
@@ -379,10 +399,17 @@ if legacy_empty_reports:
         print('-', shown)
     print('New or modified intake folders are blocking; historical debt remains visible for staged cleanup.')
 
+if advisories:
+    for message in advisories:
+        print(f'MATRIX ADVISORY: {message}')
+
 if errors:
     print('AUDITREPO VALIDATION: FAIL')
     for e in errors:
         print('-', e)
     sys.exit(1)
 
-print('AUDITREPO VALIDATION: PASS')
+if args.matrix_advisory:
+    print(f'AUDITREPO LOCAL TRIAGE: PASS ({len(advisories)} matrix advisories)')
+else:
+    print('AUDITREPO VALIDATION: PASS')

@@ -68,6 +68,7 @@ def build_fixture(root: Path) -> Path:
 
 def run_validator(
     root: Path, *, strict: bool = True, changed_paths: Path | None = None,
+    matrix_advisory: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env['AUDITREPO_ROOT'] = str(root)
@@ -76,8 +77,11 @@ def run_validator(
     env.pop('AUDITREPO_CHANGED_PATHS_FILE', None)
     if changed_paths is not None:
         env['AUDITREPO_CHANGED_PATHS_FILE'] = str(changed_paths)
+    command = [sys.executable, str(VALIDATOR)]
+    if matrix_advisory:
+        command.append('--matrix-advisory')
     return subprocess.run(
-        [sys.executable, str(VALIDATOR)],
+        command,
         text=True,
         capture_output=True,
         env=env,
@@ -413,6 +417,30 @@ def main() -> int:
         require(compact_closed.returncode == 1, 'closed row inside compact MASTER unexpectedly passed', compact_closed)
         require('ACTIVE-MATRIX-CONTAINS-CLOSED' in compact_closed.stdout, 'closed-row failure was not specific', compact_closed)
 
+        # A work-in-progress summary may be stale. Local triage must name
+        # each discrepancy without advertising strict validation success.
+        for fixture, code in (
+            (wrong_count, 'STATE-COUNT-MISMATCH'),
+            (compact_matrix().replace('CURRENT DEFECTS — 1', 'CURRENT DEFECTS — 2'), 'SECTION-COUNT-MISMATCH'),
+            (closed_in_master, 'ACTIVE-MATRIX-CONTAINS-CLOSED'),
+            (compact_matrix().replace('Current defect.', 'FIXED locally.'), 'CLOSED-IN-ACTIVE'),
+        ):
+            matrix_path.write_text(fixture, encoding='utf-8')
+            normal = run_validator(root)
+            require(normal.returncode == 1 and code in normal.stdout, f'strict check lost {code}', normal)
+            local = run_validator(root, matrix_advisory=True)
+            require(local.returncode == 0, f'local triage blocked on {code}', local)
+            require(f'MATRIX ADVISORY: fixture-project: {code}:' in local.stdout, 'missing diagnostic', local)
+            require('AUDITREPO LOCAL TRIAGE: PASS' in local.stdout, 'triage marker missing', local)
+            require('AUDITREPO VALIDATION: PASS' not in local.stdout, 'strict PASS in triage mode', local)
+
+        malformed = wrong_count.replace('FIXTURE-BUG-01', 'bad id')
+        matrix_path.write_text(malformed, encoding='utf-8')
+        mixed = run_validator(root, matrix_advisory=True)
+        require(mixed.returncode == 1 and 'NONCANONICAL-MATRIX-ID' in mixed.stdout, 'invalid ID passed', mixed)
+        require('MATRIX ADVISORY:' in mixed.stdout, 'drift lost alongside structural error', mixed)
+        require('TRIAGE: PASS' not in mixed.stdout, 'false local success on mixed errors', mixed)
+
         # A project whose entire governed matrix is deleted is an incomplete
         # repository state, not a project whose matrix checks are skipped.
         matrix_path.unlink()
@@ -422,6 +450,13 @@ def main() -> int:
             'missing verified/MASTER_BUG_MATRIX.md' in missing_matrix.stdout,
             'missing-matrix failure was not specific',
             missing_matrix,
+        )
+
+        missing_local = run_validator(root, matrix_advisory=True)
+        require(
+            missing_local.returncode == 1 and 'missing verified/MASTER_BUG_MATRIX.md' in missing_local.stdout,
+            'local triage skipped the missing matrix',
+            missing_local,
         )
 
         # Generated CI workspaces (reports/, receipts) must never be able to
