@@ -4,6 +4,8 @@
 >
 > **MASTER=0 is not project-complete.** MASTER answers “what confirmed defect/system/decision work is currently admitted?”. This file answers “what product, editorial, research, publication and retirement programs remain before the owner can truthfully call the project complete?”.
 
+For subsequent changes, including the Source Link Audit and live promotion checks, consult the [current matrix](verified/MASTER_BUG_MATRIX.md#current-state) and [closure ledger](verified/CLOSURE_LEDGER.md). The dated roadmap alone cannot reopen a closed finding.
+
 Reverified 2026-09-24 after Product release `d0e04a9c7ac78082f44ad70c4b1e3bbf50b5065b`.
 
 **2026-09-29 incompleteness re-measure (arena-incompleteness-auditor).** Product `main` is still

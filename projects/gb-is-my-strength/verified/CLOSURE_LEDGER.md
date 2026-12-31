@@ -1141,3 +1141,7 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
   - `PR #2634` (`19ee4ad9`): expands `scripts/map-engine-correctness-browser-test.mjs` (`70 → 82`) and stages `02-engine-study-rebased.patch` (`19` hunks) while `metadata-ssot-closure` and `production-like-contract` fail on `19ee4ad9` and frozen `/karty/avraam/` on `1577c857` remains un-synced.
 - Arithmetic: unchanged (`66` active = `42` direct + `3` improvements + `1` residual + `20` systems).
 - Evidence: `../verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md` and `evidence/wave17-gb-facts.json`.
+
+## 2026-12-30 reconciliation — reviewed 2027-01-01 (#941)
+
+At AuditRepo `a194fc2b`, the four active sections contain 42 direct defects, 3 improvements, 1 residual and 20 systems (66 total), with zero owner decisions in the matrix. Earlier totals in dated observations remain historical. The reconciliation preserves the wave 58–71 text and repairs the Markdown quote prefixes. No admission, retirement, change of owner or Product release follows from this recount.

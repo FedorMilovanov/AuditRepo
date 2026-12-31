@@ -2,6 +2,8 @@
 
 # gb-is-my-strength / gospod-bog.ru
 
+Use the [current state table](verified/MASTER_BUG_MATRIX.md#current-state) for active counts. Dated wave notes describe their own revisions. Check the [closure ledger](verified/CLOSURE_LEDGER.md) before reopening older findings.
+
 AuditRepo project for `FedorMilovanov/gb-is-my-strength`.
 
 ## Start
