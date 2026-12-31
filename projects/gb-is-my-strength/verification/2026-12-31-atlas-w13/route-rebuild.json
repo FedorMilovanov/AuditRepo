@@ -1,0 +1,174 @@
+{
+  "head": "59eed69eb74b3b72bf1cf3e803e944de1fee7e91",
+  "maps": 11,
+  "previous": {
+    "draft": 115,
+    "occurrences": 133
+  },
+  "fresh": {
+    "draft": 124,
+    "occurrences": 144
+  },
+  "newOccurrences": [
+    "avraam:babylon",
+    "avraam:mari",
+    "avraam:paran-region",
+    "nachalo:akkad",
+    "nachalo:ararat",
+    "nachalo:babylon",
+    "nachalo:calah",
+    "nachalo:eden",
+    "nachalo:nineveh",
+    "nachalo:resen",
+    "nachalo:ur",
+    "nachalo:uruk-city"
+  ],
+  "obsoleteOccurrences": [
+    "shoftim:hebron_shoftim"
+  ],
+  "obsolete": {
+    "overrides": [
+      "hebron-shoftim"
+    ],
+    "noMatch": [],
+    "mergeInto": [
+      "hebron-shoftim"
+    ]
+  },
+  "proposedNames": [
+    {
+      "from": "babylon--башня",
+      "to": "babylon",
+      "occurrence": "nachalo:babylon"
+    },
+    {
+      "from": "paran-region",
+      "to": "paran",
+      "occurrence": "avraam:paran-region"
+    }
+  ],
+  "replay": {
+    "ids": 123,
+    "occurrences": 144,
+    "frames": 127,
+    "variants": [],
+    "withoutExactRoutePoint": [],
+    "exactRoutePoints": 127
+  },
+  "editorial": {
+    "ranked": 120,
+    "greekNames": 18,
+    "greekInFreshHebrew": [
+      "alexandria",
+      "antioch",
+      "athens--ареопаг",
+      "corinth",
+      "cyprus--саламин",
+      "ephesus",
+      "iconium",
+      "laodicea",
+      "pergamon",
+      "philadelphia",
+      "philippi",
+      "rome",
+      "sardis",
+      "smyrna",
+      "thessalonica",
+      "thyatira"
+    ],
+    "addedWithoutOpenBible": [
+      "akkad",
+      "ararat",
+      "calah",
+      "eden",
+      "mari",
+      "nineveh",
+      "resen",
+      "uruk-city"
+    ],
+    "greekNotRecoverableByRelabeling": [
+      "jericho-nt",
+      "salamis",
+      "tarsus"
+    ]
+  },
+  "research": {
+    "pr": 698,
+    "commit": "c2db96e7d175af8fcf75963e1d106aa3cdab91fb",
+    "eligible": 39,
+    "queued": 32,
+    "interpretations": 103,
+    "scope": {
+      "avraam": [
+        "zoar",
+        "gerar",
+        "lahairoi",
+        "bethel",
+        "hovah",
+        "mamre",
+        "shur",
+        "beersheba"
+      ],
+      "ishod": [
+        "etham",
+        "aaron-mount",
+        "rephidim",
+        "elim",
+        "marah",
+        "rameses",
+        "succoth",
+        "plains-moab"
+      ],
+      "shoftim": [
+        "ophrah",
+        "mizpah-gilead",
+        "kishon",
+        "timnah",
+        "harod"
+      ],
+      "shvatim": [
+        "ai"
+      ],
+      "melachim": [
+        "bethel",
+        "gibeah",
+        "mizpah-judah",
+        "jezreel",
+        "kir-haraseth"
+      ],
+      "yeshua": [
+        "golgotha",
+        "capernaum",
+        "bethany"
+      ],
+      "maccabim": [
+        "beit-shean",
+        "beth-zur"
+      ],
+      "nachalo": [
+        "resen"
+      ]
+    },
+    "otherEligible": [
+      "bethany-beyond-jordan",
+      "emmaus",
+      "kadesh-barnea",
+      "mount-sinai",
+      "pihahiroth",
+      "sodom",
+      "ur"
+    ],
+    "zoar": [
+      "candidate",
+      "alternative",
+      "minor",
+      "minor",
+      "minor",
+      "minor",
+      "minor",
+      "minor",
+      "rejected"
+    ]
+  },
+  "canPromote": false
+}
