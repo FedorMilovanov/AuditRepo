@@ -1,0 +1,44 @@
+{
+  "head": "c4d1e08d8d2638641c55868dac03f48ae998b578",
+  "browser": "149.0.7827.0",
+  "runs": [
+    {
+      "width": 384,
+      "height": 824,
+      "deviceScaleFactor": 2.8125,
+      "colorScheme": "dark",
+      "steps": 19,
+      "turns": 6,
+      "taps": 15,
+      "frames": 49,
+      "escape": 7,
+      "closeButton": 8
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "deviceScaleFactor": 2.625,
+      "colorScheme": "light",
+      "steps": 19,
+      "turns": 6,
+      "taps": 15,
+      "frames": 49,
+      "escape": 7,
+      "closeButton": 8
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "deviceScaleFactor": 2,
+      "colorScheme": "dark",
+      "steps": 19,
+      "turns": 6,
+      "taps": 15,
+      "frames": 49,
+      "escape": 7,
+      "closeButton": 8
+    }
+  ],
+  "errors": [],
+  "engine": "e030bb6b86fbc0ffb11894bfb0ae4a43737883caeb6c2ea948f2141d063ad27d"
+}
