@@ -1,0 +1,359 @@
+[
+  {
+    "id": 737,
+    "repo": "FedorMilovanov/AuditRepo",
+    "commit": "4044e0d7cee9fc1458ae1dcd8491aacf99eafcb2",
+    "files": [
+      [
+        "projects/gb-is-my-strength/prototype/atlas-label-leader-model/evidence/label-benjamin-ridge-p8.svg",
+        "c159ca7575e4946311b86b4017c5d2f06403a20b"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/atlas-label-leader-model/evidence/label-jerusalem-cluster-baseline.svg",
+        "ea2f8e0a13c285789eed262656e0c79ca87481fe"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/atlas-label-leader-model/evidence/label-jerusalem-cluster-p8.svg",
+        "be5944f7a69ac7d24cf807b4a2a45464dea090a2"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/atlas-label-leader-model/experiment.py",
+        "73bb0b14667f3e0ace57cf8a371cc2d8bb56876d"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/genealogy-fanout-bundle/evidence/fanout-abraham-descendants-bundled.svg",
+        "090d7dcaebb024460b8b66514eb0de242b9c88db"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/maps-p8-solver/p8-solver.mjs",
+        "35767917e760360b447807b2bb978b07d3c170e1"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/maps-p8-solver/test.mjs",
+        "16d716397bcf4da058e249df602b36f788f00d81"
+      ]
+    ]
+  },
+  {
+    "id": 738,
+    "repo": "FedorMilovanov/AuditRepo",
+    "commit": "87036cfd096ab9b25082f074660b8b8e8af524c2",
+    "files": [
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/app/g09-slice.html",
+        "8abb765adec62f887707810b76068e51a323c8a5"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/app/slice-render.mjs",
+        "fbe7dfa6439116ad79bc14cd4b628d0aaaad17b9"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/app/slice-state.mjs",
+        "71fb5914ca96732ce115235511335701f90fdaee"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/components/ref09-family-composition/renderer.mjs",
+        "ca8cd0617d65b5868675af47d3f08d0f774cd5b7"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/evidence/specimen-l0.svg",
+        "d5fb1caa7886ab05d47738e7cfada58974909505"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/evidence/specimen-l1-ref09.svg",
+        "9f709bf78026ceef1e929d19c74f7a5bdd879f38"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/evidence/specimen-l1-v2.svg",
+        "178f006b2477dd3de36ea65169c5c62d8edfa8a5"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/evidence/specimen-minimap-flow.svg",
+        "a756b9278be7651e9c7d617228a37b6ebea32401"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/reference/ref06-original.webp",
+        "d39cacb9a738db908c7908889f47eac2324c9989"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/g09-vertical-slice/reference/ref09-original.webp",
+        "9ae4e0fdddee95d76efaaec27733d26d11df2b0a"
+      ]
+    ]
+  },
+  {
+    "id": 739,
+    "repo": "FedorMilovanov/AuditRepo",
+    "commit": "2b37ef7bfe55cefdd4ccc372d9548e54caaf1347",
+    "files": [
+      [
+        "projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/data.js",
+        "9663138abfbcb4d925a4c15eb695a05685b851b4"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/evidence/02-l1-anchored-expansion-desktop.png",
+        "84daa628d2919b46c8e5978afbfaa917848d171a"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/index.html",
+        "c587e69c497dbe931788e011d86452d30858f3ea"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/ts/src/anchored.ts",
+        "d0b533ba7e40a66ff4ce8dace0f226b31d2a8a33"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/ts/src/camera.ts",
+        "96c7de4581dc31ba57cdff254d18c5691ea7fb78"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/ts/src/staged.ts",
+        "ce8d04a17ddd6de66edf855316a79caa53c9491a"
+      ]
+    ]
+  },
+  {
+    "id": 742,
+    "repo": "FedorMilovanov/AuditRepo",
+    "commit": "541e3073b2415424fd1af7a5115168d92b7de190",
+    "files": [
+      [
+        "projects/gb-is-my-strength/prototype/spatial-atlas-lab/build_lab.mjs",
+        "9be0cb6c59c35738409e600b690ccdc138cdf2ee"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/spatial-atlas-lab/cartography-atlas.html",
+        "44e7ddeedacfd4a32b5a7431673919dde234b98a"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/spatial-atlas-lab/evidence/05-carto-avraam-sa-desktop.png",
+        "985611747269acd2ef03ab751dcee893d1e80b8b"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/spatial-atlas-lab/render-core/sceneBuilder.ts",
+        "06104952d9d8a05d110ea378457948a8baabe846"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/spatial-atlas-lab/render-core/svgRenderer.ts",
+        "dcbe159d500c662e2f23f97bafa05bba9c343ea3"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/spatial-atlas-lab/render-core/themeTokens.ts",
+        "fa8e4f1f5c20d6a47c125ba9de7d4a2c4dd6f7af"
+      ],
+      [
+        "projects/gb-is-my-strength/prototype/spatial-atlas-lab/verify_lab.mjs",
+        "1bbe8ffce658cc89a1e0e5912beddff6e042bd63"
+      ]
+    ]
+  },
+  {
+    "id": 744,
+    "repo": "FedorMilovanov/AuditRepo",
+    "commit": "1837bbe3c0eca2883c501c7aafed1309af0bf55e",
+    "files": [
+      [
+        "projects/gb-is-my-strength/maps/fixtures/avraam-ishod-label-priority.json",
+        "953de7eb57b073bfe313f10c10fa97ac3bb8d017"
+      ],
+      [
+        "projects/gb-is-my-strength/maps/label-priority.mjs",
+        "42dfbb53ac7780e83e73cdba3f96ca22d1696be6"
+      ],
+      [
+        "projects/gb-is-my-strength/maps/label-priority.test.mjs",
+        "e102b6703807bc7a6d1ecb50d58f0e83f9743bb8"
+      ]
+    ]
+  },
+  {
+    "id": 748,
+    "repo": "FedorMilovanov/AuditRepo",
+    "commit": "825bd89dbcc3511e1f888ce08110621d79e86c41",
+    "files": [
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/bench/bench.mjs",
+        "9744b22ed497da35ff23b61bcef63646b32ea8f1"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/bench/order-sweep.mjs",
+        "312334fa6faf206d201118fdd50fce2b80bd6887"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/bench/package.json",
+        "4b8d446c588c534bfa6459d6103913908d4fc24d"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/bench/results/results.json",
+        "5ed5afe97fa2f061389f5d8e5643898661f80a0a"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/b-map-atlas-1440x1000.jpg",
+        "389648543051daae40223287831de9b83ff4b320"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/b-map-avraam-1440x1000.jpg",
+        "4514a2de9cd07bc5986e768927d6e2af38b01d11"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/map-avraam-live.jpg",
+        "e6a753ba697ebc8e99ae6b43ec68e7ba308482e2"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/vl-carto-desktop.jpg",
+        "4d05dafdcadcc32521136a7beb0ed77680e10e6b"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/scripts/boxes.mjs",
+        "5a14f183e7f898f56c97c3683a997bbe44f42a2a"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/scripts/vl-check.mjs",
+        "69f28b7c17b87175ff119411878fdfd7269825d8"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/scripts/vl-product.mjs",
+        "0bea9b3acf0e91848b91ec28ef79d63ed64b6a57"
+      ],
+      [
+        "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/visual-loop-lab742-2026-12-10.txt",
+        "f03968f3f0d30937d4a91a11cc21cfa0079a501e"
+      ]
+    ]
+  },
+  {
+    "id": 2536,
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "commit": "8d09404dd0119806e7b0df6c3c035716f684048a",
+    "files": [
+      [
+        "src/components/genealogy/SpatialAtlasView.tsx",
+        "8e324ca9da8db50bea0d939ad749b853c3494ff7"
+      ],
+      [
+        "src/components/genealogy/spatialIcons.tsx",
+        "33e4a57b8e5f4261d23c7396e4810840b25ee89f"
+      ],
+      [
+        "src/components/genealogy/spatialScene.ts",
+        "7b21e9660de921dc13b7b7f2b2bd985d48038126"
+      ]
+    ]
+  },
+  {
+    "id": "gb",
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "commit": "b479ca84fcd4fa9b1b4450498a12a06ac2fc5866",
+    "files": [
+      [
+        "karty/avraam/base.svg",
+        "9b02b022c54ea0f7e1a8b65e9b64265de35fa364"
+      ],
+      [
+        "karty/_engine/base-geo.svg",
+        "182d893e5a00b226ab78bacb16eb06ba558a2562"
+      ],
+      [
+        "scripts/atlas-labels.js",
+        "0530491fadcc52403a5edab0b95ce5623328b246"
+      ],
+      [
+        "data/atlas/generated/labels-levant.json",
+        "bc14e45459a1e45ed254e94ea6f56b6fc5287df1"
+      ],
+      [
+        "karty/ishod/route.json",
+        "d0b54d28b5ccd36e6db2c3db3ba399ed17d70b03"
+      ]
+    ]
+  },
+  {
+    "id": "icons",
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "commit": "b479ca84fcd4fa9b1b4450498a12a06ac2fc5866",
+    "files": [
+      [
+        "scripts/genealogy-build/lib/icons.mjs",
+        "f24865c5180b0392824d7fdd41927f3f1bd3a2d2"
+      ],
+      [
+        "scripts/genealogy-build/lib/palette.mjs",
+        "0be17fd1d744f2794239871f73d7b0ebc0d1de00"
+      ],
+      [
+        "scripts/genealogy-build/lib/christ-halo.mjs",
+        "07808f9c8daeee72bbf957bcbf111cdfe2ea6d1b"
+      ],
+      [
+        "docs/design-references/selected/01_genealogy_references/04_bibleyskiy-atlas-rodosloviy.webp",
+        "c5622d86260eb35664f404567a746309e114c737"
+      ],
+      [
+        "karty/avraam/base.svg",
+        "9b02b022c54ea0f7e1a8b65e9b64265de35fa364"
+      ]
+    ]
+  },
+  {
+    "id": 652,
+    "repo": "FedorMilovanov/Research",
+    "commit": "dabf2b9dfdcdd05bbace96224f0a92c2fb63394a",
+    "files": [
+      [
+        "БИБЛЕЙСКИЙ АТЛАС/GEO-DOSSIER-sodom.md",
+        "a5c436ffa93dc6fb63b930670d7b667e3223b1f6"
+      ]
+    ]
+  },
+  {
+    "id": "registry",
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "commit": "b479ca84fcd4fa9b1b4450498a12a06ac2fc5866",
+    "files": [
+      [
+        "karty/avraam/route.json",
+        "87c94acfbb75a525dd1d5e9c805978df08dfb4c8"
+      ],
+      [
+        "karty/ishod/route.json",
+        "d0b54d28b5ccd36e6db2c3db3ba399ed17d70b03"
+      ],
+      [
+        "karty/pavel/route.json",
+        "468497c8462019fbcf63acaa4a77f8e8f474a5de"
+      ],
+      [
+        "karty/revelation/route.json",
+        "6e271aa5b6389fa1e2e27f4942a0f7a2ffc8261a"
+      ],
+      [
+        "karty/melachim/route.json",
+        "ce910507a777f2e0d2d937e0e1939b46a75a2ff2"
+      ],
+      [
+        "karty/shvatim/route.json",
+        "1004791e190085e5b998f4906368d49fece8f018"
+      ],
+      [
+        "karty/yeshua/route.json",
+        "abbed9f16db64f91c2cd6bcee6e5a38c85b3d8ec"
+      ],
+      [
+        "karty/shoftim/route.json",
+        "277afb3598a9bd3537220320f554b26422bd728c"
+      ],
+      [
+        "karty/maccabim/route.json",
+        "452f2313ad5052ee40bde692dcbaad4c67cee530"
+      ],
+      [
+        "karty/early-church/route.json",
+        "d4c14d828798fe8a2a20b474fea031ac6b6b9598"
+      ],
+      [
+        "karty/nachalo/route.json",
+        "7f85ef572cc92b57091c279f524bf801f4eaa3b1"
+      ]
+    ]
+  }
+]

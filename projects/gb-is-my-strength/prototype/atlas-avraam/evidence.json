@@ -1,0 +1,287 @@
+{
+  "wave": "W15",
+  "edition": "W13",
+  "state": "release-candidate",
+  "gbPR": 2557,
+  "gbHead": "488b13aeaffb94bdbd0b94160ba605591a80de35",
+  "gbTree": "07fed8445a23544d63c3b538d5617d22a7f41326",
+  "legacyGB": "d68ceb4afc6e2a8d88049b0953e0c0b4c895e049",
+  "sourceW13": "cf112e05c9540b740de8c0f9484746fd721fa773",
+  "sharedFilesGuard": {
+    "run": 48961074377,
+    "prior": [
+      2445,
+      2454
+    ],
+    "paths": [
+      "src/components/karty/avraam/AvraamMap.astro",
+      "scripts/avraam-reference-baseline.mjs"
+    ]
+  },
+  "local": {
+    "browser": "Chromium 141",
+    "astroPages": 113,
+    "assetsVerified": 33,
+    "routeSourceStrict": 114,
+    "avraamAudit": 56,
+    "staticProjectionWitness": 5,
+    "scriptureReferences": 1389,
+    "scriptureOccurrences": 3551,
+    "exportCompared": true,
+    "log": [
+      "1440 [] ['ready', 1152, 909, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-fea1400ffb661820.css', 610729], ['223ffd39d077438a-map-engine.js', 1310509], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "1440 museum / manuscript / Shechem / return / travel OK",
+      "390 [] ['ready', 390, 684, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-fea1400ffb661820.css', 610729], ['223ffd39d077438a-map-engine.js', 1310509], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "390 museum / manuscript / Shechem / return / travel OK",
+      "1024 [] ['ready', 1024, 673, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-fea1400ffb661820.css', 610729], ['223ffd39d077438a-map-engine.js', 1310509], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "1024 museum / manuscript / Shechem / return / travel OK",
+      "739 [] ['ready', 739, 591, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-fea1400ffb661820.css', 610729], ['223ffd39d077438a-map-engine.js', 1310509], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "739 museum / manuscript / Shechem / return / travel OK",
+      "844 [] ['ready', 844, 317, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-fea1400ffb661820.css', 610729], ['223ffd39d077438a-map-engine.js', 1310509], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "844 museum / manuscript / Shechem / return / travel OK",
+      "320 [] ['ready', 320, 408, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-fea1400ffb661820.css', 610729], ['223ffd39d077438a-map-engine.js', 1310509], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "320 museum / manuscript / Shechem / return / travel OK",
+      "nojs fallback OK",
+      "js fallback OK",
+      "svg fallback OK",
+      "json fallback OK",
+      "?place=ur 1 True http://127.0.0.1:8299/karty/avraam/?place=ur",
+      "#place=shechem 1 True http://127.0.0.1:8299/karty/avraam/?place=shechem",
+      "?place=egypt 1 True http://127.0.0.1:8299/karty/avraam/?place=egypt",
+      "?place=mari 1 True http://127.0.0.1:8299/karty/avraam/?place=mari"
+    ],
+    "links": [
+      "?place=ur 1 True http://127.0.0.1:8299/karty/avraam/?place=ur",
+      "#place=shechem 1 True http://127.0.0.1:8299/karty/avraam/?place=shechem",
+      "?place=egypt 1 True http://127.0.0.1:8299/karty/avraam/?place=egypt",
+      "?place=mari 1 True http://127.0.0.1:8299/karty/avraam/?place=mari"
+    ],
+    "dossier": {
+      "expectedStates": 324,
+      "actualStates": 324,
+      "contrastSummary": {
+        "samples": 654,
+        "minimum": 11.378,
+        "maximum": 11.378,
+        "invalid": 0
+      },
+      "failures": [],
+      "warnings": []
+    },
+    "externalPhotos": "38 opt-in references; test response for image decoding, not live verification",
+    "publicationAudit": "PASS",
+    "search": {
+      "schemaVersion": 2,
+      "conclusion": "success",
+      "browsers": [
+        "chromium"
+      ],
+      "scopeRoute": "/articles/",
+      "overlayRoute": "/karty/avraam/",
+      "scopeResults": [
+        {
+          "name": "chromium",
+          "kind": "scope",
+          "route": "/articles/",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "conclusion": "success"
+        },
+        {
+          "name": "chromium-mobile",
+          "kind": "scope",
+          "route": "/articles/",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "conclusion": "success"
+        }
+      ],
+      "overlayResults": [
+        {
+          "name": "chromium",
+          "kind": "overlay-order",
+          "route": "/karty/ishod/",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "conclusion": "success"
+        },
+        {
+          "name": "chromium",
+          "kind": "overlay-order",
+          "route": "/karty/avraam/?place=ur",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "conclusion": "success"
+        },
+        {
+          "name": "chromium-mobile",
+          "kind": "overlay-order",
+          "route": "/karty/ishod/",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "conclusion": "success"
+        },
+        {
+          "name": "chromium-mobile",
+          "kind": "overlay-order",
+          "route": "/karty/avraam/?place=ur",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "conclusion": "success"
+        }
+      ]
+    },
+    "baseline": [
+      {
+        "id": "desktop-1920x1080",
+        "fatal": null,
+        "verificationFailures": []
+      },
+      {
+        "id": "desktop-1440x900",
+        "fatal": null,
+        "verificationFailures": []
+      },
+      {
+        "id": "desktop-1366x768",
+        "fatal": null,
+        "verificationFailures": []
+      },
+      {
+        "id": "tablet-1024x768",
+        "fatal": null,
+        "verificationFailures": []
+      },
+      {
+        "id": "mobile-430x932",
+        "fatal": null,
+        "verificationFailures": []
+      },
+      {
+        "id": "mobile-390x844",
+        "fatal": null,
+        "verificationFailures": []
+      },
+      {
+        "id": "mobile-360x800",
+        "fatal": null,
+        "verificationFailures": []
+      },
+      {
+        "id": "mobile-360x740",
+        "fatal": null,
+        "verificationFailures": []
+      }
+    ]
+  },
+  "screenshots": {
+    "gb1024.png": "0a1a80bdd3c51970807dce7f8aa38e9d5d6b74eedb5a5b5b31ee0bd1467db093",
+    "gb1440.png": "d43cbed2bfff2fbbf7fc5b486e5c1eed873cf35fec028b1e3698a1bf101c838e",
+    "gb844.png": "799325cef736403b3ba6a3efd42788ca6c52792edf89f41f868c20c904cb8c00",
+    "gb320.png": "406b8b2ce369e7af52e468355821e03670fe101c89f197c7004359fce0cce7e1",
+    "gb390.png": "78e1f2edaceceb624720a06ddcdb4bad905e22db433c9d58162a499e5aed4620",
+    "gb739.png": "b71a9b0dc22951b5f2c67a26c47c616588aecf327dbfcb397abda5248fe5b1c9"
+  },
+  "after2454OverviewOnly": [
+    {
+      "id": "desktop-1920x1080",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    },
+    {
+      "id": "desktop-1440x900",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    },
+    {
+      "id": "desktop-1366x768",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    },
+    {
+      "id": "tablet-1024x768",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    },
+    {
+      "id": "mobile-430x932",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    },
+    {
+      "id": "mobile-390x844",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    },
+    {
+      "id": "mobile-360x800",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    },
+    {
+      "id": "mobile-360x740",
+      "access": true,
+      "colors": [
+        "rgb(238, 238, 241)",
+        "rgb(219, 244, 255)",
+        "rgb(218, 244, 255)"
+      ],
+      "n": 11,
+      "failures": []
+    }
+  ]
+}

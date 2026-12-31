@@ -1,0 +1,82 @@
+{
+  "candidate": "W09",
+  "baseline": "847af3895710d223faa7f4410cca0c38e09c57f9",
+  "browser": "Chromium 141.0.7390.0",
+  "sha256": {
+    "Abraham.html": "0bc97306eec7315a534af3564980ed2cec97340559c0f20c1ff5b987a2cbecdd",
+    "Abraham.pdf": "9ccd18e665e760f5133fcfd83b4355a4a91df98cc7f18541a8cba808c7a24000",
+    "duet1440.png": "911733937f074154f27fa7bdcfda16fe83c3e9c404426cc9556603faf5bdab39",
+    "duet320.png": "2546947942e225f16c31a065ee92407bcb5712d9b3f9bd365f956b961e055ec2",
+    "duet390.png": "427ccee461cb62f076036ff88ceac86df3df79407ebdf017871e3b2aa74d9a20",
+    "duet568.png": "61b9064d52d3c9a5e4b7e2f6d253c2d64a095b63f4a155923c7f724e73872da7",
+    "duet844.png": "a49a2c3fda4c18f0287e3ccb3aeeab125fd529477b0d46a04aafdd9e9bda7bec",
+    "sea1440.png": "282b8c9963b14f9361c2c834576919a9788fdc143a3c3098acf96efacb4522db",
+    "sea320.png": "ccad2b86d0f239ca0a6e88b312cf0713fcf3c47ca959d315b250dd5f2a30d627",
+    "sea390.png": "8f69a14f84b3d47f1244a889a27d076246cd171eaef84d2eead5c52eca98cc29",
+    "sea568.png": "c8c4d58d01fad6845060d0596d8de4827913ecc1b6e7ba3b2a9519b015fb7edb",
+    "sea844.png": "3d481b25fc39482775bd2254ea00fb8b8300178a22ee373f62c3e3fc5abb5297"
+  },
+  "description": "Targeted final run. motion.py initially passed an empty string as a path by shell runner, opening directory. Retried without arguments with all assertions enabled. Four-page PDF verified separately.",
+  "logs": {
+    "duet": [
+      "1440 56 [] []",
+      "390 56 [] []",
+      "320 56 [] []",
+      "844 56 [] []",
+      "568 56 [] []"
+    ],
+    "compare": [
+      "1440 31 localizations OK",
+      "390 31 localizations OK",
+      "320 31 localizations OK",
+      "844 31 localizations OK"
+    ],
+    "measure": [
+      "1440 profile, reverse, keyboard, layout OK []",
+      "390 profile, reverse, keyboard, layout OK []",
+      "320 profile, reverse, keyboard, layout OK []",
+      "844 profile, reverse, keyboard, layout OK []"
+    ],
+    "corpuscheck": [
+      "1440 archive + notes OK []",
+      "390 archive + notes OK []",
+      "320 archive + notes OK []",
+      "844 archive + notes OK []"
+    ],
+    "lookupcheck": [
+      "390 search + reset OK",
+      "1440 search + reset OK"
+    ],
+    "gallerycheck": [
+      "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'hebron', 'beersheba'] [1440, 1010]",
+      "390 ['shechem', 'kadesh'] [390, 844]",
+      "320 ['shechem', 'hebron', 'gerar'] [320, 568]",
+      "844 ['ur', 'harran', 'mari', 'babylon', 'kadesh', 'gerar'] [844, 390]",
+      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
+    ],
+    "motion": [
+      "1440 Shechem [130, 121, 113, 105, 98]",
+      "1440 0 frames changes jump [79, 19, 0]",
+      "1440 1 frames changes jump [74, 16, 0]",
+      "390 Shechem [61, 56, 53, 49, 46]",
+      "390 0 frames changes jump [69, 14, 0]",
+      "390 1 frames changes jump [63, 11, 0]"
+    ],
+    "resilience": [
+      "141.0.7390.0",
+      "390 overview, fieldNote, archive, cursor, chart OK",
+      "1440 overview, fieldNote, archive, cursor, chart OK"
+    ],
+    "embedded390": [
+      "[[54, 371, '', 'border-box'], [119.5, 363, '243.5px', 'border-box'], [71.5, 115.5, '', 'border-box']]",
+      "390 sandbox, dialogs, dossier OK rotation + manual zoom OK"
+    ],
+    "embedded320": [
+      "[[54, 284, '', 'border-box'], [115.5, 276, '160.5px', 'border-box'], [67.5, 111.5, '', 'border-box']]",
+      "320 sandbox, dialogs, dossier OK rotation + manual zoom OK"
+    ],
+    "embedded1440": [
+      "1440 sandbox, dialogs, dossier OK "
+    ]
+  }
+}

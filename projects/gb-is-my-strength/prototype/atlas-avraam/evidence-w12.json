@@ -1,0 +1,92 @@
+{
+  "candidate": "W12",
+  "baseline": "851187df8c1f4c042ed307fadd12aa1ada516358",
+  "browser": "Chromium 141.0.7390.0",
+  "sha256": {
+    "Abraham.html": "790f03bfeff8cbf9d77b428d8b2cb5797ae7bad212607ea843df6b065b0e0ccc",
+    "registry.json": "b48950dbf5c3d08e6d8b6a7c4f616dabbd69302a10d7439649be2ad29a4b2d97",
+    "terrain.lock.json": "ff2f35780806d6672a994058b2a443a9897a67e3b937b276d4cc2e555f6cae45",
+    "originals.json": "0e4912d127cf6dbae3d5356da760b66ee3ba0eff916cf5a131d0bceb3ed7e84e",
+    "folio1440.png": "3ef0826d6ea10329057602bc7c568d560f0b0bebb5a4c33a499d618dc5214c09",
+    "folio739.png": "4807b89b8f6ba0b37b9fd1a47bb8ae999fb892815ea8efbf6030c65b6e111b7d",
+    "folio390.png": "5acad0511f0fbc873f3adee29f6de70600bdcbc3401e0e36f04765030aedc4a8",
+    "folio320.png": "7d8c27e7f6d21075f2f1a3b5279d3f8ea550d224984dd8ed57b7b9248378f5cb",
+    "folio568.png": "1ec9970225f2d54400d5892483f20f669d048363ed85b9fc46381243be727c5d",
+    "plate1440-7.png": "fb3756ea38ed036db32e035be6bf8e2986abdf0dac7fe1da136badbcb3cf59bc",
+    "plate1440-4.png": "12226d655ecc02573f7d01c2fceee57a953c9f75a7d34dad8232e9fa3f2aa091",
+    "plate1440-11.png": "594667f7ec09897cf181df2cd1c728f3978b9691ea6d2eff28322c33aa6f5665",
+    "entry.png": "82eaf6c8e7d7fd5eebce83f744212b7641bddf97184b596d27235c8dc1ce909e",
+    "hebronAlbum.png": "82ce9de9473cebb2cc719669d1228d290b0ad94d8c72d538d5f39e77f05a03bf",
+    "mariAlbum.png": "fcf6199e8b0728e99dd45185ddf5efe03f17e2565059f81dfa9834cedbbaa0fc"
+  },
+  "description": "Targeted W12. 13 image records, full JPEG hashes in originals.json. No live GB change.",
+  "logs": {
+    "folio_check": [
+      "1440 1010 13 images, navigation, zoom, focus, museum, dossier OK",
+      "390 844 13 images, navigation, zoom, focus, museum, dossier OK",
+      "739 666 13 images, navigation, zoom, focus, museum, dossier OK",
+      "320 568 13 images, navigation, zoom, focus, museum, dossier OK",
+      "568 320 13 images, navigation, zoom, focus, museum, dossier OK"
+    ],
+    "album_entry": [
+      "babylon 2",
+      "bethel 2",
+      "damascus 1",
+      "dan 1",
+      "egypt 4",
+      "harran 2",
+      "hebron 4",
+      "mari 1",
+      "shechem 1",
+      "sodom 1",
+      "ur 2"
+    ],
+    "restore": [
+      "13 verified",
+      "done"
+    ],
+    "cabinet": [
+      "739 dossier, focus, museum, clean []",
+      "390 dossier, focus, museum, clean []",
+      "1440 dossier, focus, museum, clean []",
+      "320 dossier, focus, museum, clean []"
+    ],
+    "gallerycheck": [
+      "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'hebron', 'beersheba'] [1440, 1010]",
+      "390 ['shechem', 'kadesh'] [390, 844]",
+      "320 ['shechem', 'hebron'] [320, 568]",
+      "844 ['ur', 'harran', 'mari', 'babylon', 'kadesh', 'gerar'] [844, 390]",
+      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
+    ],
+    "returncheck": [
+      "1440 Лестницы зиккурата delta 0 caption True",
+      "1440 Вода на стене дворца delta 6.103515625e-05 caption True",
+      "390 Лестницы зиккурата delta 0.0 caption True",
+      "390 Вода на стене дворца delta 0 caption True",
+      "320 Лестницы зиккурата delta 0.0 caption False",
+      "320 Вода на стене дворца delta 0 caption False",
+      "844 Лестницы зиккурата delta 0.0 caption False",
+      "844 Вода на стене дворца delta 6.103515625e-05 caption False"
+    ],
+    "corpuscheck": [
+      "1440 archive + notes OK []",
+      "390 archive + notes OK []",
+      "320 archive + notes OK []",
+      "844 archive + notes OK []"
+    ],
+    "rotation": [
+      "390 -953.6593059936909 0 3807.3186119873817 1430",
+      "320 -815.7391304347825 0 3531.478260869565 1430",
+      "844 0 -951.1538461538462 1900 3332.3076923076924"
+    ],
+    "lookupcheck": [
+      "390 search + reset OK",
+      "1440 search + reset OK"
+    ],
+    "resilience": [
+      "141.0.7390.0",
+      "390 overview, fieldNote, archive, cursor, chart OK",
+      "1440 overview, fieldNote, archive, cursor, chart OK"
+    ]
+  }
+}

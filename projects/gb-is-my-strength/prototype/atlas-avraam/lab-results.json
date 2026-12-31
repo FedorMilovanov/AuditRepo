@@ -1,0 +1,230 @@
+{
+  "P8": {
+    "places": 144,
+    "baseline": 65,
+    "p8": 0,
+    "leaders": 23,
+    "maps": {
+      "avraam": {
+        "places": 22,
+        "baseline": 3,
+        "p8": 0,
+        "leaders": 1
+      },
+      "ishod": {
+        "places": 11,
+        "baseline": 0,
+        "p8": 0,
+        "leaders": 0
+      },
+      "pavel": {
+        "places": 10,
+        "baseline": 1,
+        "p8": 0,
+        "leaders": 0
+      },
+      "revelation": {
+        "places": 7,
+        "baseline": 2,
+        "p8": 0,
+        "leaders": 1
+      },
+      "melachim": {
+        "places": 17,
+        "baseline": 9,
+        "p8": 0,
+        "leaders": 2
+      },
+      "shvatim": {
+        "places": 18,
+        "baseline": 4,
+        "p8": 0,
+        "leaders": 2
+      },
+      "yeshua": {
+        "places": 15,
+        "baseline": 31,
+        "p8": 0,
+        "leaders": 8
+      },
+      "shoftim": {
+        "places": 12,
+        "baseline": 6,
+        "p8": 0,
+        "leaders": 3
+      },
+      "maccabim": {
+        "places": 12,
+        "baseline": 4,
+        "p8": 0,
+        "leaders": 2
+      },
+      "early-church": {
+        "places": 11,
+        "baseline": 4,
+        "p8": 0,
+        "leaders": 3
+      },
+      "nachalo": {
+        "places": 9,
+        "baseline": 1,
+        "p8": 0,
+        "leaders": 1
+      }
+    }
+  },
+  "visual": {
+    "original": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "errors": [],
+      "failed": [],
+      "status": 200,
+      "metrics": {
+        "overflowPx": 0,
+        "leafCount": 155,
+        "overlapCount": 32,
+        "topOverlaps": [
+          {
+            "a": "МЕСОПОТАМИЯ",
+            "b": "אֲרַם נַהֲרַיִם",
+            "area": 437
+          },
+          {
+            "a": "ПЛОДОРОДНЫЙ ПОЛУМЕСЯЦ",
+            "b": "ПАДАН-АРАМ",
+            "area": 428
+          },
+          {
+            "a": "ВЕЛИКОЕ  МОРЕ",
+            "b": "Изреель",
+            "area": 280
+          },
+          {
+            "a": "СИНАЙ",
+            "b": "Рефидим",
+            "area": 210
+          },
+          {
+            "a": "ВЕЛИКОЕ  МОРЕ",
+            "b": "Наин",
+            "area": 182
+          },
+          {
+            "a": "ВЕЛИКОЕ  МОРЕ",
+            "b": "Сихем",
+            "area": 172
+          }
+        ]
+      }
+    },
+    "original-mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "failed": [],
+      "status": 200,
+      "metrics": {
+        "overflowPx": 0,
+        "leafCount": 153,
+        "overlapCount": 32,
+        "topOverlaps": [
+          {
+            "a": "МЕСОПОТАМИЯ",
+            "b": "אֲרַם נַהֲרַיִם",
+            "area": 56
+          },
+          {
+            "a": "ПЛОДОРОДНЫЙ ПОЛУМЕСЯЦ",
+            "b": "ПАДАН-АРАМ",
+            "area": 48
+          },
+          {
+            "a": "ВЕЛИКОЕ  МОРЕ",
+            "b": "Изреель",
+            "area": 32
+          },
+          {
+            "a": "СИНАЙ",
+            "b": "Рефидим",
+            "area": 23
+          },
+          {
+            "a": "ВЕЛИКОЕ  МОРЕ",
+            "b": "Наин",
+            "area": 21
+          },
+          {
+            "a": "ВЕЛИКОЕ  МОРЕ",
+            "b": "Сихем",
+            "area": 19
+          }
+        ]
+      }
+    },
+    "w06": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "errors": [],
+      "failed": [],
+      "status": 200,
+      "metrics": {
+        "overflowPx": 0,
+        "leafCount": 66,
+        "overlapCount": 0,
+        "topOverlaps": []
+      }
+    },
+    "w06-mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "failed": [],
+      "status": 200,
+      "metrics": {
+        "overflowPx": 0,
+        "leafCount": 35,
+        "overlapCount": 0,
+        "topOverlaps": []
+      }
+    },
+    "w07": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "errors": [],
+      "failed": [],
+      "status": 200,
+      "metrics": {
+        "overflowPx": 0,
+        "leafCount": 66,
+        "overlapCount": 0,
+        "topOverlaps": []
+      }
+    },
+    "w07-mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "failed": [],
+      "status": 200,
+      "metrics": {
+        "overflowPx": 0,
+        "leafCount": 35,
+        "overlapCount": 0,
+        "topOverlaps": []
+      }
+    }
+  }
+}
