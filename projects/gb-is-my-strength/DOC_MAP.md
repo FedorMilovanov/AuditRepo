@@ -24,6 +24,7 @@ collect evidence
 | Fact | Owner | Notes |
 |---|---|---|
 | Current Product code, HEAD, open PRs, branches, CI and deploy | `FedorMilovanov/gb-is-my-strength` | inspect immediately before Product work |
+| Рабочие прототипы | [Каталог разработок](../../references/prototype-lab/CATALOG.md) | Исходники и тесты хранятся в `prototype/<experiment>/` или в указанной ветке. Перед продолжением проверьте владельца и последнюю версию. |
 | Raw observations and anchor-specific evidence | `incoming/<agent>/<date>/` | evidence; not automatic current truth |
 | Current/package verification | `verification/` | multi-witness or package synthesis when useful |
 | Significant re-verification | `reverify/` | current applicability, conflict or high-risk recheck |

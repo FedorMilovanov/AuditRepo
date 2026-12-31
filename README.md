@@ -17,6 +17,8 @@ many audit passes
 → retire solved work to legacy
 ```
 
+**[Отдел разработок](references/PROTOTYPE_LAB.md)** · [Каталог прототипов](references/prototype-lab/CATALOG.md) · [Как продолжить проект](references/prototype-lab/DEVELOPMENT_DEPARTMENT.md)
+
 ## Core principle
 
 A project MASTER is a **working verification notebook**, not a lifetime bug log.
@@ -132,7 +134,9 @@ Reusable instructions for Arena-based work and sandbox capability setup live in 
 
 ## Prototype Lab
 
-Для сохраняемых экспериментальных макетов, сравнений Arena, независимых UI-эталонов и передачи проверенных решений в Product существует [Prototype Lab](references/PROTOTYPE_LAB.md). Прототипы не заменяют Product source/CI/deploy и не ведут вторую активную матрицу.
+В [каталоге](references/prototype-lab/CATALOG.md) собраны исходники, инструкции запуска и результаты проверок. В [правилах передачи](references/prototype-lab/DEVELOPMENT_DEPARTMENT.md) описано, как продолжить существующую разработку и отделить эксперимент от выпуска на сайте.
+
+## Arena verification history
 
 - [Arena W20 Real-Agent Command Validation (2026-12-15)](verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md) — additive W19 causal correction, a minimal real-agent A/B protocol with completed work/time/commands/credits, and narrow W18 safety/false-certification fixes; `12.5×` remains policy replay only. Evidence: [`manifest.json`](verification/arena-w20-real-agent-validation-2026-12-15/manifest.json).
 
