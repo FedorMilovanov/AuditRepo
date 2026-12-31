@@ -74,10 +74,19 @@ PROJECT_COVERAGE_TRIGGER_RE = re.compile(
 # Coverage-engine changes are regression-tested against the canonical corpus.
 COVERAGE_ENGINE_TRIGGER_RE = re.compile(
     r"^scripts/(?:check_matrix_coverage|matrix_coverage_)"
-    r"|^\.github/workflows/auditrepo-deep-audit\.yml$"
+    r"|^\.github/workflows/auditrepo-(?:deep-audit|validate)\.yml$"
 )
 DEFAULT_COVERAGE_PROJECT = "gb-is-my-strength"
 SAFE_PROJECT_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+
+def matrix_coverage_triggered(changed_paths: Iterable[str]) -> bool:
+    """Return whether a change affects a governed matrix corpus or its gate."""
+    for raw in changed_paths:
+        path = str(raw).strip().replace("\\", "/")
+        if PROJECT_COVERAGE_TRIGGER_RE.match(path) or COVERAGE_ENGINE_TRIGGER_RE.match(path):
+            return True
+    return False
 
 
 def coverage_projects_for_changed_paths(
@@ -149,8 +158,11 @@ def is_finding_id(value: str) -> bool:
 def read_markdown(paths: Iterable[pathlib.Path]) -> dict[pathlib.Path, str]:
     result: dict[pathlib.Path, str] = {}
     for path in paths:
-        if path.is_file() and path.suffix.lower() == ".md":
-            result[path] = path.read_text(encoding="utf-8", errors="ignore")
+        if not path.is_symlink() and path.is_file() and path.suffix.lower() == ".md":
+            try:
+                result[path] = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError as error:
+                raise ValueError(f"{path}: evidence Markdown must be valid UTF-8") from error
     return result
 
 
@@ -222,7 +234,7 @@ def matrix_integrity_problems(
     actual_counts: collections.Counter[str] = collections.Counter()
     declared_section_counts: dict[str, int] = {}
     seen_sections: set[str] = set()
-    state_rows: dict[str, tuple[int, str]] = {}
+    state_rows: dict[str, list[tuple[int, str]]] = collections.defaultdict(list)
     compact_schema = any(marker in matrix.upper() for marker in ACTIVE_SECTION_MARKERS)
 
     for line_no, line in enumerate(matrix.splitlines(), 1):
@@ -242,7 +254,7 @@ def matrix_integrity_problems(
         cells = parse_table_cells(line)
         if section == "Current state" and cells and cells[0] not in HEADER_IDS:
             if len(cells) >= 2:
-                state_rows[cells[0].strip()] = (line_no, cells[1].strip())
+                state_rows[cells[0].strip()].append((line_no, cells[1].strip()))
             continue
 
         kind = section_kind(section)
@@ -293,20 +305,25 @@ def matrix_integrity_problems(
             "Closed/stale/duplicate/absorbed rows in MASTER": 0,
         }
         for label, expected in expected_state.items():
-            entry = state_rows.get(label)
-            if not entry:
+            entries = state_rows.get(label, [])
+            if not entries:
                 problems.append(f"STATE-ROW-MISSING: Current state row {label!r} is absent")
                 continue
-            line_no, value = entry
-            parsed = _clean_count_value(value)
-            if parsed is None:
+            if len(entries) > 1:
+                lines = ", ".join(str(line_no) for line_no, _ in entries)
                 problems.append(
-                    f"STATE-VALUE-INVALID: Current state row {label!r} at line {line_no} has non-numeric value {value!r}"
+                    f"STATE-ROW-DUPLICATE: Current state row {label!r} appears {len(entries)} times at lines {lines}"
                 )
-            elif parsed != expected:
-                problems.append(
-                    f"STATE-COUNT-MISMATCH: Current state row {label!r} declares {parsed} but matrix contains {expected}"
-                )
+            for line_no, value in entries:
+                parsed = _clean_count_value(value)
+                if parsed is None:
+                    problems.append(
+                        f"STATE-VALUE-INVALID: Current state row {label!r} at line {line_no} has non-numeric value {value!r}"
+                    )
+                elif parsed != expected:
+                    problems.append(
+                        f"STATE-COUNT-MISMATCH: Current state row {label!r} declares {parsed} but matrix contains {expected}"
+                    )
 
     return problems
 
@@ -391,9 +408,14 @@ def load_aliases(
 ) -> tuple[dict[str, str | None], set[str], dict[str, RegistryEntry], dict[str, int]]:
     if not path.exists():
         return {}, set(), {}, {status: 0 for status in REGISTRY_STATUSES}
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"{path}: alias registry must be a regular file")
     data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_json_keys)
-    if data.get("version") != 1:
-        raise ValueError(f"{path}: expected version 1")
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: alias registry must be a JSON object")
+    version = data.get("version")
+    if type(version) is not int or version != 1:
+        raise ValueError(f"{path}: expected integer version 1")
     raw_entries = data.get("aliases", {})
     if not isinstance(raw_entries, dict):
         raise ValueError(f"{path}: aliases must be an object")
@@ -449,9 +471,42 @@ def row_direct_witness(row: MatrixRow, project: pathlib.Path) -> tuple[bool, lis
     paths = list(dict.fromkeys(match.group("path") for match in PATH_RE.finditer(row.line)))
     active_existing_paths = 0
     for relative in paths:
+        relative_path = pathlib.PurePosixPath(relative)
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references unsafe path {relative}"
+            )
+            continue
         candidate = project / relative
+        cursor = project
+        has_symlink_component = False
+        for component in relative_path.parts:
+            if component in ("", "."):
+                continue
+            cursor = cursor / component
+            if cursor.is_symlink():
+                has_symlink_component = True
+                break
+        if has_symlink_component:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references symbolic link {relative}"
+            )
+            continue
+        try:
+            candidate.resolve(strict=False).relative_to(project.resolve())
+        except ValueError:
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references path outside project {relative}"
+            )
+            continue
         if not candidate.is_file():
-            problems.append(f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} references missing {relative}")
+            problems.append(
+                f"BROKEN-EVIDENCE-PATH: active work {row.finding_id} "
+                f"references missing {relative}"
+            )
             continue
         if relative.startswith(("archive/", "legacy/")):
             continue
@@ -480,8 +535,8 @@ def _occurrence_map(
 def build_report(project: pathlib.Path) -> dict[str, object]:
     matrix_path = project / "verified" / "MASTER_BUG_MATRIX.md"
     aliases_path = project / "verified" / "MATRIX_ID_ALIASES.json"
-    if not matrix_path.exists():
-        raise FileNotFoundError(matrix_path)
+    if matrix_path.is_symlink() or not matrix_path.is_file():
+        raise ValueError(f"{matrix_path}: matrix must be a regular file")
 
     matrix_text = matrix_path.read_text(encoding="utf-8")
     matrix_rows, open_ids, closed_rows = parse_matrix(matrix_text)

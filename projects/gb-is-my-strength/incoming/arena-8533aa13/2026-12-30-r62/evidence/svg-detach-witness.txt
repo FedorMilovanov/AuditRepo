@@ -1,0 +1,6 @@
+Wave64 evidence (ЛОЦМАН) — SVG detach regression persistence @current main
+--- js/reader-preferences.js blob @1577c857 (contents API) ---
+sha=5c2fd5123230f5585cbb8b179b534d225898633d size=16444
+owner-confirmed regression blob @63c832e92: 5c2fd5123230f5585cbb8b179b534d225898633d (identical)
+--- owner handoff (Product PR #2622 comment 2026-12-29T12:31:27Z, key mechanism) ---
+Clicking .gb-fc-theme path: html.dark=true + legacy localStorage.theme=dark, but canonical gb:reader-preferences:v1.theme stays light; reload returns light. event.target = detached <path> (isConnected=false); target.closest('.gb-fc-theme')=null; composedPath() contains connected button. scheduleLegacyThemeReconcile early-returns (closest only on detached target). Edge-hit and keyboard Space controls persist correctly (negative controls). Repro: /rodosloviye/, Chromium 390x844, production-like artifact with current shared-runtime hashes. Exact live deployment unverified by owner.

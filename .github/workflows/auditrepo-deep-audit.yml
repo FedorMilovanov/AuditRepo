@@ -11,8 +11,6 @@ permissions:
 
 jobs:
   matrix-evidence-coverage:
-    # Notebook reconciliation is on demand; scheduled Git-history forensics remain.
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,6 +24,11 @@ jobs:
           python3 scripts/check_auditrepo_structure.py
           python3 scripts/validate_audit_repo.py
           python3 scripts/validate_audit_repo_regression_test.py
+
+      - name: Audit tracked evidence sidecars against retained bytes
+        run: |
+          python3 scripts/check_artifact_admission_regression_test.py
+          python3 scripts/check_artifact_admission.py --audit-tracked-sidecars
 
       - name: Run full matrix/evidence coverage for every governed project
         shell: bash
@@ -116,7 +119,7 @@ jobs:
         run: node scripts/repository_history_forensic_audit.mjs --strict
 
       - name: Verify tracked tree is unchanged
-        run: git diff --exit-code
+        run: git diff HEAD --exit-code
 
       - name: Upload forensic inventory
         if: always()
@@ -129,5 +132,5 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-# Matrix reconciliation is explicitly on demand, not a delivery prerequisite.
-# Scheduled repository-history forensic checks remain independent.
+# Deep checks remain available and regular, but they no longer block every
+# ordinary documentation, intake or classification PR.

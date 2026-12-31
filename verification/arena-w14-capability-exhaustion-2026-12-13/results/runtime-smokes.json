@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "2026-12-13-w14-runtime-smokes-1",
+  "agent": "Линза-13",
+  "prefix": "/tmp/arena-w14-replay/py",
+  "python": "3.11.2",
+  "isolatedPythonInvocation": "python3 -S; sys.path.insert(0, prefix)",
+  "wasmtime": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "package": "wasmtime 51.0.0",
+    "wasmBytes": 41,
+    "exports": [
+      "add"
+    ],
+    "addResult": 5,
+    "expected": 5,
+    "limits": "Python Wasmtime embedding and WAT convenience parser; no WASI component-model or browser WASM claim."
+  },
+  "zig": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "package": "ziglang 0.17.1",
+    "version": "0.17.1",
+    "command": "zig cc -target x86_64-linux-gnu -O2",
+    "output": "zig-cc-add=5",
+    "compileReturnCode": 0,
+    "compileStderr": "",
+    "limits": "Native C smoke only; no Zig package manager, cross-target matrix, C++ standard library or system-header coverage claim."
+  },
+  "dotnetCoreClr": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "capabilityStatus": "PARTIAL",
+    "packages": [
+      "dotnetcore2 3.1.23",
+      "pythonnet 3.2.1",
+      "clr-loader 0.3.1",
+      "cffi 2.1.1"
+    ],
+    "dotnetRoot": "/tmp/arena-w14-replay/py/dotnetcore2/bin",
+    "runtimeConfig": "/tmp/arena-w14-replay/runtimeconfig-3.1.json",
+    "invariantGlobalizationRequired": true,
+    "dotnetInfoHostLine": "Version: 3.1.23",
+    "child": {
+      "runtime": "coreclr",
+      "productVersion": "3.1.23",
+      "invariantGlobalization": true,
+      "systemString": "w14-dotnet-ok"
+    },
+    "childReturnCode": 0,
+    "childStderr": "",
+    "recovery": "Use the runtime wheel bundled hostfxr/CoreCLR, DOTNET_ROOT, and an explicit netcoreapp3.1 runtimeconfig with invariant globalization; do not call dotnetcore2.ensure_dependencies() unless the blocked azuremldownloads.azureedge.net fallback is explicitly authorized.",
+    "limits": "Basic CoreCLR hosting and System.String only; .NET 3.1 is end-of-life, no SDK/compiler, no NuGet restore, no culture-sensitive behavior under invariant globalization, no external downloads; general .NET toolchain remains PARTIAL."
+  }
+}

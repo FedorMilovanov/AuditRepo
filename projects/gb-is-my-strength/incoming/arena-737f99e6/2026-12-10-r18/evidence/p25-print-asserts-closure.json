@@ -1,0 +1,35 @@
+{
+  "wave": "r18",
+  "checkedAt": "2026-12-17T20:05:00Z",
+  "subject": "Closure of standing acceptance item P2-5 (print PDF page-count / clipping / SVG-text asserts) at #2536 head 3160388a",
+  "refs": {
+    "productPR2536": {"head": "3160388aa296", "ci": "26 total / 0 fail / 0 pending", "contract": "scripts/genealogy-browser-contract.mjs (153108 B)"},
+    "priorHead": "8d09404dd0119806e7b0df6c3c035716f684048a (146935 B — asserts already present)",
+    "orderSource": "MAX disposition #2536 @2026-12-11T20:03Z (P2-5: print PDF page-count/clipping/SVG-text asserts)"
+  },
+  "assertInventory": [
+    {"family": "page-count", "pins": [":2149 %PDF- header check", ":2150-2152 pdfPages = count of /Type /Page, assert 2..4 range", ":2153 size > 10000 bytes"], "verdict": "PRESENT"},
+    {"family": "clipping", "pins": [":2144-2145 anchorOutsideStage === false — every [data-g09-anchor] rect within stage rect ±2px ('Print stage clipped L0 spine anchor(s)')", ":2140-2141 svgW >= 500 && svgH >= 400", ":2139 hiddenOk — print media hides breadcrumbs/actions/rails/legend/#themeToggle"], "verdict": "PRESENT"},
+    {"family": "SVG-text", "pins": [":2142-2143 textCount >= 40 && pathCount >= 20 from [data-g09-stage] .g09-svg ('must retain vector text & path primitives')"], "verdict": "PRESENT"},
+    {"family": "reporting", "pins": [":2164-2167 printPdfBytes/pdfPages/printSvg/printPrimitives recorded"], "verdict": "PRESENT"}
+  ],
+  "dating": "all three families already present at prior head 8d09404 (:2093/:2095/:2102) — not new; my r9 note 'PDF asserts unverified' was an EXECUTION gap (no browser), not missing asserts",
+  "executionEvidence": [
+    "CI full browser release gate SUCCESS at 3160388a (part of 26/0) — contract phase-1 includes this print section and executed green",
+    "RISMER independent artifact (проход 11): print-v11.pdf 4 pages, 417130 B — page count ∈ [2,4] consistent with assert",
+    "TACTILE local verification report @13:10 (gate PRESENT + local run)"
+  ],
+  "coverageBoundary": {
+    "hiddenSelectors": [".g09-topbar__breadcrumbs", ".g09-topbar__actions", ".g09-left-rail", ".g09-right-rail", ".g09-legend", "#themeToggle"],
+    "notCovered": "#gbFloatingControls (global floating cluster) — NOT in hiddenSelectors and no print rule hides it (r16 spot-check: floating-cluster.css 4 print blocks cover numerals/flip/faq/watermark only)",
+    "consequence": "RISMER's '2 buttons still print in PDF' defect lives OUTSIDE this assert's coverage — assert cannot catch it; handoff SYSTEM (recorded in r16), not a P2-5 gap"
+  },
+  "standingOrderStatus": {
+    "P1-1": "legal-parent: legal spine click→RelationshipInspector→Escape focus witness green in CI (contract :2078-2088) + RISMER проход 11 click witness on 1440/768 — functionally closed; original dead-click superseded by legal-final spine feature",
+    "P1-2": "short-landscape compact — closed r11 (landscape cell + «К Христу →»)",
+    "P1-3": "real-member L0 fan — closed r11 (real leaves + «+N · всего M»); fan constants now 148×66 pitch 71 (r15)",
+    "P2-4": "membership SSOT — closed r9 (10 arrays 355/143 exact parity)",
+    "P2-5": "CLOSED this wave — all three assert families present at exact head, executed green in CI, independently consistent with RISMER's PDF; residual print defect (floating buttons) routed to SYSTEM, out of P2-5 scope"
+  },
+  "verdict": "P2-5 CLOSED — no further action from my lane; visual/art items remain owner-only"
+}

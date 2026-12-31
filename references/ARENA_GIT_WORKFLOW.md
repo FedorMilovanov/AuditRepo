@@ -77,3 +77,11 @@ If a later command is needed, carry the saved status explicitly (`rc=$?; echo "e
 ## 6. Claim boundary
 
 All timings/behaviors are from one session (Git 2.39.5 against `github.com`, whitelisted egress). If `github.com` is blocked for your task's remote, blobless clone/fetch are equally blocked — use only what is reachable, and report the blocker precisely. Merged results from these techniques are ordinary git semantics; nothing here replaces review of the actual diff.
+
+## 7. W16 reset recovery boundary — dated append 2026-12-14
+
+**Ownership:** appended after §6; PR #608's earlier `@@ -59,6 +59,7 @@` hunk is untouched. This is a dated diagnostic, not a new recovery protocol or permission to use global reset/clean/force-push.
+
+In a temporary Git repository W16 created `lost.txt`, ran `git add lost.txt`, then `git reset --hard <earlier-commit>` without committing it. `git fsck --unreachable` listed the staged blob and `git cat-file -p <blob-sha>` recovered the exact bytes. A second file that was never staged or committed did **not** appear among unreachable objects and was not recoverable this way. This is `VERIFIED_SESSION_SPECIFIC` for the local object store after a reset; it depends on the blob having entered `.git/objects` and on garbage collection not having run. Receipt: [`git-recovery.json`](../verification/arena-w16-tooling-accessibility-2026-12-14/results/git-recovery.json), generator [`check_git_recovery.py`](../verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_git_recovery.py).
+
+Practical boundary: prefer a fresh owned checkout from a verified remote ref, `git ls-remote`, tree/blob comparison and exact patch transfer (W16 reattached this branch from `d2f77cb` to `95b5c127` that way). Use dangling-blob recovery only as a last-resort diagnostic in your own temporary/owned repository, never to overwrite an unidentified checkout or another writer's tree. A clean worktree is not proof that earlier local changes survived.

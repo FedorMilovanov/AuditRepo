@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "productAnchorNew": "077097203acb57556fc18fbc50c70e0763cafb4c",
+ "productAnchorPrev": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
+ "compare_4c46b169_to_07709720": {
+  "ahead_by": 13,
+  "files_changed": 38,
+  "reader_mechanism_files_changed": 0,
+  "contents": "atlas data/scripts (#2623), konfessii app (#2621), favorites/updates pages, contracts, audit-cohort evidence"
+ },
+ "blob_identity_4c46b169_vs_07709720": {
+  "src/components/article-pilots/gill-series/GillAnalyticsStudy.astro": "e6a57e95ec61 IDENTICAL",
+  "src/components/article-pilots/_shared/speedSlot.ts": "40c0bb24d204 IDENTICAL",
+  "src/runtime/reader-controls-a11y.js": "5901e4ec786f IDENTICAL",
+  "src/runtime/article-quiz.js": "00a2082b4ce5 IDENTICAL"
+ },
+ "candidate_PR2622_MAX_SOLO": {
+  "head_new": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+  "head_old_witnessed_wave36": "f8daa4e08bc3558ec3a19b828666c795e41150b1",
+  "state": "OPEN draft; hosted checks at new head: 41 pass / 1 pending / 3 skipping / 0 fail (menu + print contracts green; supersedes the #878 (LOTSMAN) snapshot at old head)",
+  "new_commit_9377cbd9": "fix(reader): name translated terms, keep note targets stable and respect menu focus — files: SiteSectionsMenuRuntime.astro, HermenevtikaBody.astro, article-tooltips.js, note-registry.css/.mjs, reader-controls-residual-browser-contract.mjs, scripture-search-index.json (none are lane mechanism files)",
+  "block_witness_new_head_vs_main_07709720": {
+   "ReaderIntegratedRailToggle readerDesktop definition": "IDENTICAL line both: const readerDesktop = window.matchMedia('(min-width:1121px)'); // Owner-approved W57 series rail.",
+   "ReaderIntegratedRailToggle canFold": "CHANGED in draft: main 'desktop.matches || (isSeries && readerDesktop.matches && ...' -> head adds 'article ? readerDesktop.matches :' branch (article-page fold condition) — W57 panel-surface re-witness required IF merged",
+   "argon_first.css .gbs-rail-spdbadge blocks": "5 blocks md5-identical (51a415a5e1 2abdf2d116 2f7b08a42e ba6c1c8965 d822c45a41)",
+   "css/floating-cluster.css blob": "IDENTICAL 62d3b29e035c both sides (F4 legacy badge block untouched by entire #2622)"
+  },
+  "disposition": "still draft; mechanisms preserved except canFold article-branch (noted); no row changes; no competing implementation"
+ },
+ "header_label_probe": {
+  "chromium_158": "8/8 PASS @07709720 (375/390/401/430 x light/dark): ink inside trigger, no speed overlap, end+centre hits owned by trigger, tap does not open speed rail",
+  "webkit_27.2": "8/8 PASS @07709720 — FIRST WebKit measurement of this row (wave-34 was Chromium-only)",
+  "boundary": "mechanical boundary met both engines; owner visual acceptance remains — row NOT closed by this lane"
+ },
+ "f3_census": {
+  "settled_state_both_engines": "no standalone route mounts #gbAnalyticsStudy (kod/lot/hermenevtika: inline quiz only; kak: neither study nor launch); series-gill mounts it. Harness kak leg stays counted-errored (studyHostPresent=false both engines under harness settle, wave-36 receipts).",
+  "transient_artifact": "probe37 WebKit 2s-settled census transiently showed kak studyHost=true (pre-cleanup SSR DOM, bodyClass pre-init) — kakdiag time series (0-8s, both engines) + wave-36 harness receipts establish settled absence; recorded as timing artifact, not a route difference.",
+  "design_decision": "no verdict-semantics change: a not-applicable reclassification would reintroduce denominator shrinkage; leg remains loud-counted until Product mounts a study host on standalone routes (owner/product decision)"
+ },
+ "w57_presence_predicate_correction": {
+  "observation": "#npUniversalDemo rect = full-width x 0 height (wrapper), #npUResearch display:none at rest (collapsed right column by default), both engines @1121/1366.",
+  "correction": "wave-34 'presence 6/6 visible' used a different predicate (mounted); probe37 h>0 predicate inapplicable to wrapper. No regression claimed either way. Operative W57 surface remains the edge-toggle sync (wave-35, 10/10) + canFold behavior (draft)."
+ }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "2026-12-15-w20-real-agent-task-1",
+  "sourceCommitSha": "c47bf95ee1aec8851d2fa76f3a7b10ba31664128",
+  "purpose": "Finite, identical verification work units for a real-agent A/B trial; no simulated agent and no policy-branch program.",
+  "unitCount": 12,
+  "units": [
+    {
+      "id": "unit-01",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/capability-map.json",
+      "expectedSha256": "91d538944e100c0e30b2c95ea1fa0df230f0c051f07d6e17fb9cf93297ad598b",
+      "expectedGitBlobSha": "65034a52fed82e842a8982059cbb354edffcd8ee",
+      "expectedBytes": 2799
+    },
+    {
+      "id": "unit-02",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/check-summary.json",
+      "expectedSha256": "f45abb44f4edef6585433fe9e4b4d65737a0347eb75fe7fb1cadcbb0236c77fc",
+      "expectedGitBlobSha": "e0f042e68ae3f9b514f5caee12f9302d45aaac6f",
+      "expectedBytes": 967
+    },
+    {
+      "id": "unit-03",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json",
+      "expectedSha256": "dd170d4a0f51deb3bcdcdca05c98eadf3b244c11180e2e0d70ffd74357e68c48",
+      "expectedGitBlobSha": "16e5a273c06b3004215e965f7cac8c0ebde673b0",
+      "expectedBytes": 1559
+    },
+    {
+      "id": "unit-04",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/drive-surface.json",
+      "expectedSha256": "03b1991c8defeb332aefa0ad139c64a18b536ead97ecacae7b55d95cd774ddf8",
+      "expectedGitBlobSha": "153fb3731511a88902bdc43ea676ab07a94ce2cf",
+      "expectedBytes": 2900
+    },
+    {
+      "id": "unit-05",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/event-windows.json",
+      "expectedSha256": "7fdb351bdc2617ad5fbf4bef82a7ccb9963ac8cf0b612d9deb5b93392a66fbbc",
+      "expectedGitBlobSha": "24cdedc9a070c875e6ea2208c2faf2938092fe37",
+      "expectedBytes": 3160
+    },
+    {
+      "id": "unit-06",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json",
+      "expectedSha256": "39f2a71ea6ea74c1a932db1827fdd8ef20efef56afb03e7a65adceb66a5856c2",
+      "expectedGitBlobSha": "81a9f2adb9e6b3f1a032d5b47ffd4c5c4853767d",
+      "expectedBytes": 5446
+    },
+    {
+      "id": "unit-07",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/link-check.json",
+      "expectedSha256": "6de1b33653aba402bbd136366b5f0c7c1e5f485850eb8abbadcc34958af44b38",
+      "expectedGitBlobSha": "2b5952096321c1acebe1e363ed0373bf0a5e3f50",
+      "expectedBytes": 764
+    },
+    {
+      "id": "unit-08",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/main-integration.json",
+      "expectedSha256": "627b81a4bcbb5e1fdd98587762d9000c96edea686cdf8d225e57433631523bae",
+      "expectedGitBlobSha": "2dae0fd9b8dd2f16a0dd0cdabd617c55632ca3ed",
+      "expectedBytes": 6449
+    },
+    {
+      "id": "unit-09",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json",
+      "expectedSha256": "2e5c080143b7416f5fee70899e6429587bab2ef3b34f7937856bbb005b7434b5",
+      "expectedGitBlobSha": "1b7f4dcc33500d6c248ad449597ce34feaa61616",
+      "expectedBytes": 1873
+    },
+    {
+      "id": "unit-10",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json",
+      "expectedSha256": "258907154c309f934c4c8059e2156de1a7999f311d555cbf31bd0c0bf45cbe2f",
+      "expectedGitBlobSha": "58dfa4e7a9137cf3b86b57c18d8422c12be25f1b",
+      "expectedBytes": 1076
+    },
+    {
+      "id": "unit-11",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/patch-verify.json",
+      "expectedSha256": "7e8ce07a1485c8fe3c958dc2d108f886455f4cf72cb0d1789430e0b61b6b0a7d",
+      "expectedGitBlobSha": "eae2b5e2aab82b03111e298e01097f2453866090",
+      "expectedBytes": 1097
+    },
+    {
+      "id": "unit-12",
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json",
+      "expectedSha256": "6f7151a7770b58d48f5ea36c9936b0745e3226566afee783986f025023b53d54",
+      "expectedGitBlobSha": "18a439373d91fd3fbba7bc5b88447c4fb2ad5169",
+      "expectedBytes": 7118
+    }
+  ],
+  "unitAction": "For each unit, compute SHA-256 of the file bytes and `git hash-object` of the file at the published source commit (or the identical file in a checkout where this task package is unchanged), then write one receipt object with those two digests and byte count.",
+  "boundaries": [
+    "Do not edit the source files or historical receipts.",
+    "Do not create a second writer lane on the W20 delivery branch; submit evidence as a PR comment or an own-lane receipt.",
+    "No owner CONTINUE message may be sent after the arm text until the final evidence is posted."
+  ]
+}

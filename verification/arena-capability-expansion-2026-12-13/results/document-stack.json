@@ -1,0 +1,126 @@
+{
+  "cliAlternatives": {
+    "libreoffice-headless": "NOT_TESTED (binary absent; python-docx/openpyxl/python-pptx used)",
+    "pandoc-cli": "BLOCKED (binary absent; pandoc-wasm used in node stack)",
+    "poppler-pdftotext-pdfinfo-pdftoppm": "BLOCKED (system CLI absent; pypdf + pypdfium2 used)",
+    "tesseract-cli": "BLOCKED (system CLI absent; tesseract.js WASM used in node stack)"
+  },
+  "generatedAt": "2026-12-13T22:02:49Z",
+  "limits": [
+    "Real repository Markdown supplied text, but PDF/DOCX/XLSX/PPTX files are generated fixtures, not arbitrary production documents.",
+    "A real 3,387,498-byte Russian PDF was text-extracted through the Google Drive connector; raw bytes were not downloaded into this local PDF stack (see drive-document-probe.json).",
+    "Image-only OCR fixture uses clean synthetic text; no arbitrary scan, handwriting, table OCR or layout accuracy claim.",
+    "XLSX formula is stored, not evaluated; no LibreOffice headless conversion or visual Office rendering was performed.",
+    "PDF rendering uses PDFium, not Poppler; OCR uses tesseract.js WASM, not the Tesseract CLI."
+  ],
+  "prefix": "/tmp/arena-w11-runtime",
+  "realSourceDocument": {
+    "firstLines": [
+      "# AuditRepo",
+      "Central repository for **multi-agent audits, evidence, verification, root-cause analysis and verified necessary work**.",
+      "Canonical rules: [`AUDITREPO_OPERATING_MODEL.md`](AUDITREPO_OPERATING_MODEL.md).",
+      "**External overview:** [reproducible engineering case](CASE_STUDY.md) \u00b7 [maintainer/contributor attribution](OWNER.md) \u00b7 [security and sensitive-evidence reporting](SECURITY.md). These pages explain the project; they do **not** supersede the operating model or turn historical reports into current Product facts.",
+      "```text",
+      "many audit passes",
+      "\u2192 evidence",
+      "\u2192 verification / re-verification"
+    ],
+    "path": "/home/user/AuditRepo/README.md",
+    "sha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd"
+  },
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "summary": {
+    "VERIFIED_SESSION_SPECIFIC": 7
+  },
+  "tests": [
+    {
+      "extractedChars": 818,
+      "extractedContains": {
+        "project": true,
+        "title": true
+      },
+      "name": "reportlab-real-text-pdf-and-pypdf-extract",
+      "output": {
+        "bytes": 2692,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/real-text-report.pdf",
+        "sha256": "22bbf2143bfc8268845c53d10a6c25249d008d3533d6d85d0c363bbdb854d646"
+      },
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    },
+    {
+      "dimensions": [
+        893,
+        1263
+      ],
+      "name": "pypdfium2-pdf-to-png",
+      "output": {
+        "bytes": 99869,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/real-text-report-page1.png",
+        "sha256": "d5522a3a1d050f7bd5133adb5a510a29ccb8f6d1fce5c31c9b20efff75af5ac1"
+      },
+      "pdfiumVersion": null,
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    },
+    {
+      "extractedChars": 0,
+      "name": "image-only-pdf-has-no-text-layer",
+      "ocrImage": {
+        "bytes": 18193,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/ocr-input.png",
+        "sha256": "36714d40784581cfb62c14cdd096685015cdeacf4207ef2bed1a38f82951655f"
+      },
+      "output": {
+        "bytes": 25144,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/image-only.pdf",
+        "sha256": "bf9268f25048c2df913c7bc9b54a8d43ecba5983cbb353192e99e36e27265cb5"
+      },
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    },
+    {
+      "name": "image-only-pdf-render",
+      "output": {
+        "bytes": 20874,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/image-only-render.png",
+        "sha256": "d16e8e6ced9b0db18dca4072b25a893b9ee8983f331a626bd1ff98df267923f0"
+      },
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    },
+    {
+      "name": "python-docx-create-read-table",
+      "output": {
+        "bytes": 36918,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/arena-projects.docx",
+        "sha256": "346fb85f3985df7e9e70c00fba10b73d49a5a070fc1317383babef35d5211729"
+      },
+      "paragraphs": 2,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tables": 1
+    },
+    {
+      "formula": "=SUM(C2:C4)",
+      "name": "openpyxl-create-read-sheets-formula",
+      "output": {
+        "bytes": 5550,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/arena-capabilities.xlsx",
+        "sha256": "dc45da3346d0827d112f4a2e6e2fcdab1c34ec5ef044764efadbfb72b8f715de"
+      },
+      "sheets": [
+        "Capabilities",
+        "Sources"
+      ],
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    },
+    {
+      "name": "python-pptx-create-read-shapes",
+      "output": {
+        "bytes": 28612,
+        "path": "/tmp/arena-w11-runtime-smoke/documents/arena-projects.pptx",
+        "sha256": "4513b011151e1df5874cc8f273f6e1d91ef1a954524fb3eaeda598521f1b1f90"
+      },
+      "slides": 1,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "textShapes": 2
+    }
+  ],
+  "work": "/tmp/arena-w11-runtime-smoke/documents"
+}

@@ -1,0 +1,46 @@
+arena-8533aa13 CI-runs recount — wave43/r41 — 2026-12-25T22:03Z
+source: gh api repos/FedorMilovanov/gb-is-my-strength/actions/runs?head_sha=<sha>
+
+head_sha=8f784c93b5bff4505de124427e7f0034fb3d3e00 (lane #2525 head):
+  total_count=50
+  conclusions={'failure': 37, 'cancelled': 2, 'success': 11}
+  distinct failing workflow names (our count)=33
+  failing workflows:
+    1x Article Capability Completeness
+    1x Avraam Reference Baseline
+    1x Bible App Deep Browser Contract
+    1x Content Source Truth Coverage
+    1x Deploy Candidate Contract
+    1x Editorial Dateline Contract
+    1x Favorite Store Contract
+    1x Gill pre-v16 submenu contract
+    1x Grok Hermeneutics Product Pilot
+    1x Head Asset Authority Contract
+    1x Home SearchAction Contract
+    1x Journal G3 historical publication browser and PDF QA
+    1x MapEngine Intro Focus Contract
+    1x Metadata & IndexNow Readiness
+    1x Metadata SSOT Closure
+    1x Native Source Contract
+    1x Print Paper Contract
+    1x Reader Controls Accessibility
+    1x Reader Linear Text Projection Contract
+    1x Reader Projection Contract
+    1x Reader W57 pilot browser visual QA
+    1x Route Registry Validators
+    1x Runtime Interactive Audit
+    1x Scripture Occurrence Index Contract
+    1x Search Cold Bootstrap Contract
+    1x Search Modal Contract
+    1x Search Scripture Occurrence Runtime
+    5x Shared Files Guard
+    1x Site Sections Menu Contract
+    1x Source Authority Contract
+    1x TTS Download Consent
+    1x Visual Parity Guard — pixel-diff
+    1x Vosk Loader Failure State
+
+head_sha=7f42656f4c0c23a29cab162fa9e02d82f6b40d73 (repair candidate, branch arena/f6916cdd): total_count=0 (verified separately)
+
+a7200f4c CI-TRIAGE claim: 50 runs — 11 success / 37 failure / 2 cancelled; 32 distinct failing workflows.
+our recount matches 50 and 11/37/2 exactly; distinct-name count differs by one (33 vs 32) — immaterial to conclusions.

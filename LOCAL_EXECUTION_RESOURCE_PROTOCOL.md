@@ -51,6 +51,15 @@ This policy does **not** prohibit TinyFish/Fish, remote browsers, Computer Use, 
 
 **Decision shorthand:** direct authorized API / existing evidence → appropriate local or hosted execution → specialized/paid intermediary when it adds necessary capability or materially better evidence. These are preferences, not a compulsory sequence; use the right surface directly when the need is clear. Never trade quality, security, provider policy, privacy, ownership, required visual evidence or release gates for resource savings.
 
+
+### 1.3 Remote Desktop Commander — connection discovery and failover
+
+**When the task requires Desktop Commander, discover the currently available authorized connections and use any suitable reachable one. No account name or remembered identifier is a default. One offline connection does not mean Desktop Commander is unavailable.**
+
+- Use the account selectors exposed by the current tool; perform a bounded read-only device inventory for each available selector when discovery is needed. Verify reachability with a harmless read-only call and use one selected account/device pair, passing its exact device ID. If it fails, check the other authorized connections before declaring the workstation unavailable. Do not invent selectors, reconnect accounts unnecessarily, rotate accounts to evade limits, or duplicate work.
+- Machine access is not browser-profile authentication or provider-write authorization. Preserve desktop isolation, privacy, permissions, quotas and all existing project gates. Reconcile uncertain writes before retrying. If no suitable connection is reachable, continue using other authorized execution surfaces where possible.
+- No separate inventory for ordinary GitHub/API work, no mandatory account-name handoff or per-call reporting. Report only a material limitation or necessary evidence; never persist current account/device identifiers as defaults.
+
 ## 2. Proportionate execution and useful calls
 
 Classify the actual workload, not the executable name. Examples are illustrative, not hard quotas.

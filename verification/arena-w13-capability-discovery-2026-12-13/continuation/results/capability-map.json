@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "2026-12-13-w13-cont-capability-map-1",
+  "generatedAt": "2026-12-14T12:25:28Z",
+  "purpose": "Additive continuation capability map; historical W13 capability-map.json is unchanged.",
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "markers": {
+    "applicability": "NOT_REQUIRED",
+    "externalGate": "PENDING",
+    "failedAttempt": "NOT_REPRODUCIBLE"
+  },
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 13,
+    "PARTIAL": 3,
+    "BLOCKED": 5,
+    "NOT_TESTED": 3,
+    "UNSAFE": 0
+  },
+  "capabilityCount": 24,
+  "capabilities": [
+    {
+      "id": "cpython-c-extension-source-headers",
+      "domain": "native",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "codeload.github.com/python/cpython tag v3.11.2",
+      "version": "3.11.2",
+      "command": "./configure --without-ensurepip; gcc -fPIC -shared -I Include -I . w13_cext.c",
+      "result": "pyconfig.h generated; w13_cext.cpython-311-x86_64-linux-gnu.so imported; add(2,3)=5",
+      "limits": "Source tree and .so are session artifacts; no make/install/system headers; other CPython ABI versions not tested.",
+      "reproducibility": "scripts/w13_cext.c + run_all.sh",
+      "recoveryCost": "26,682,459-byte source tarball + configure + gcc",
+      "dependencies": [
+        "gcc 12.2.0",
+        "CPython 3.11.2 runtime",
+        "codeload.github.com"
+      ],
+      "alternativeRoute": "system python3-dev headers (not installed)",
+      "application": "Build CPython C extensions from approved source when Python.h is missing."
+    },
+    {
+      "id": "cffi-abi-call",
+      "domain": "native",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI cffi wheel",
+      "version": "2.1.1",
+      "command": "ffi.cdef(\"int abs(int);\"); ffi.dlopen(None).abs(-42)",
+      "result": "42",
+      "limits": "ABI mode only; no out-of-line compilation; libc symbol assumed.",
+      "reproducibility": "scripts/cffi_smoke.py",
+      "recoveryCost": "217,807-byte wheel",
+      "dependencies": [
+        "cffi 2.1.1",
+        "pycparser 3.12"
+      ],
+      "alternativeRoute": "ctypes",
+      "application": "Call C symbols without system headers."
+    },
+    {
+      "id": "zig-cc-c-compile",
+      "domain": "native",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI ziglang wheel already restored by W11+",
+      "version": "0.17.1",
+      "command": "zig cc zig_c_smoke.c -o zig_c_smoke",
+      "result": "zig-cc-ok",
+      "limits": "Additive smoke of an existing W11+ artifact; not a new Go/Rust replacement.",
+      "reproducibility": "scripts/zig_c_smoke.c + run_all.sh",
+      "recoveryCost": "reuse existing wheel",
+      "dependencies": [
+        "ziglang 0.17.1"
+      ],
+      "alternativeRoute": "gcc",
+      "application": "Portable C/C++ compilation in isolated prefix."
+    },
+    {
+      "id": "webgpu-node-dawn-vulkan-swiftshader-compute",
+      "domain": "graphics",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "npm webgpu tarball + W13 Chromium SwiftShader Vulkan ICD",
+      "version": "0.6.2",
+      "command": "create([\"backend=vulkan\"]); WGSL compute 2+3; buffer readback",
+      "result": "computeResult=5; adapter google/swiftshader/SwiftShader driver 5.0.0",
+      "limits": "Software Vulkan only; no hardware GPU, no browser navigator.gpu, no canvas/video integration; session-specific LD_LIBRARY_PATH/VK_ICD_FILENAMES.",
+      "reproducibility": "scripts/webgpu_compute.mjs + scripts/webgpu_adapter_info.mjs + run_all.sh",
+      "recoveryCost": "51,264,151-byte npm tarball; ignore-scripts install; W13 browser libs",
+      "dependencies": [
+        "Node 22.22.3",
+        "webgpu 0.6.2",
+        "libvulkan.so.1 + libvk_swiftshader.so from W13 session"
+      ],
+      "alternativeRoute": "browser WebGPU (absent)",
+      "application": "Offline GPU-style compute smoke in Node."
+    },
+    {
+      "id": "webgpu-node-dawn-texture-readback",
+      "domain": "graphics",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "npm webgpu tarball + W13 Chromium SwiftShader Vulkan ICD",
+      "version": "0.6.2",
+      "command": "storage texture write; copyTextureToBuffer; mapAsync",
+      "result": "[64,128,191,255] as expected for vec4(0.25,0.5,0.75,1.0)",
+      "limits": "Same software-only/session-specific boundary as compute case.",
+      "reproducibility": "scripts/webgpu_texture.mjs",
+      "recoveryCost": "reuse installed webgpu",
+      "dependencies": [
+        "same as compute case"
+      ],
+      "alternativeRoute": "none tested",
+      "application": "Texture readback verification without a real GPU."
+    },
+    {
+      "id": "webgpu-node-dawn-default-without-vulkan-env",
+      "domain": "graphics",
+      "status": "BLOCKED",
+      "source": "npm webgpu tarball, clean environment",
+      "version": "0.6.2",
+      "command": "node scripts/webgpu_compute.mjs with LD_LIBRARY_PATH/VK_* unset",
+      "result": "requestAdapter returned null; warning libvulkan.so.1 missing",
+      "limits": "Not a general WebGPU failure: adding session Vulkan ICD resolves it.",
+      "reproducibility": "run_all.sh default-without-env case",
+      "recoveryCost": "none",
+      "dependencies": [],
+      "alternativeRoute": "explicit backend=vulkan with SwiftShader env",
+      "application": "Documents why environment variables are part of the receipt."
+    },
+    {
+      "id": "webgpu-node-dawn-null-backend",
+      "domain": "graphics",
+      "status": "PARTIAL",
+      "source": "npm webgpu tarball",
+      "version": "0.6.2",
+      "command": "W13_BACKEND=null node scripts/webgpu_compute.mjs",
+      "result": "adapter exists but compute returned 585498525 instead of 5",
+      "limits": "NOT_REPRODUCIBLE as a compute result; null backend is not a valid substitute.",
+      "reproducibility": "scripts/webgpu_compute.mjs",
+      "recoveryCost": "reuse installed webgpu",
+      "dependencies": [],
+      "alternativeRoute": "backend=vulkan",
+      "application": "Negative control for backend selection."
+    },
+    {
+      "id": "djvu-wasm-render",
+      "domain": "documents",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "npm djvu-rs tarball + GitHub raw fixture",
+      "version": "0.46.0",
+      "command": "WasmDocument.from_bytes; page(0).render(100)",
+      "result": "boy.djvu: 1 page, 192x256 RGBA, 196,608 bytes; SIMD128 variant; 22,926/49,152 non-white pixels",
+      "limits": "No DjVu encoding/editing/export; fixture from external GitHub repo; PNG encoded via Pillow from W11+ prefix.",
+      "reproducibility": "scripts/djvu_smoke.mjs + run_all.sh",
+      "recoveryCost": "491,186-byte npm tarball + 4,803-byte fixture",
+      "dependencies": [
+        "Node 22",
+        "djvu-rs 0.46.0",
+        "Pillow 11.3.0"
+      ],
+      "alternativeRoute": "native DjVu tools (not approved/available)",
+      "application": "Render DjVu pages in WASM."
+    },
+    {
+      "id": "djvu-wasm-text-layer",
+      "domain": "documents",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "npm djvu-rs tarball + GitHub raw fixture",
+      "version": "0.46.0",
+      "command": "page.text(); page.text_zones_json(100)",
+      "result": "DjVu3Spec_bundled.djvu: 71 pages, text length 3,015, zones JSON 21,920 bytes; boy/czech/history have no text layer",
+      "limits": "Only files that already contain TXTz/TXTa layers; no OCR performed.",
+      "reproducibility": "scripts/djvu_text_smoke.mjs",
+      "recoveryCost": "reuse installed djvu-rs + 489,402-byte fixture",
+      "dependencies": [
+        "djvu-rs 0.46.0"
+      ],
+      "alternativeRoute": "external OCR engine (absent)",
+      "application": "Extract existing DjVu text and word/line zones."
+    },
+    {
+      "id": "djvu-wasm-ocr",
+      "domain": "documents",
+      "status": "NOT_TESTED",
+      "source": "djvu-rs README/API surface",
+      "version": "0.46.0",
+      "command": "not run",
+      "result": "No OCR API in the JS/WASM package",
+      "limits": "Package is reading/rendering/text-layer only; Python/Rust/CLI are separate.",
+      "reproducibility": "n/a",
+      "recoveryCost": "n/a",
+      "dependencies": [],
+      "alternativeRoute": "tesseract/OCR engine (absent)",
+      "application": "Do not claim scanned DjVu OCR."
+    },
+    {
+      "id": "pdf-vector-table-extraction",
+      "domain": "documents",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI pdfplumber + reportlab-generated vector PDF",
+      "version": "0.11.11",
+      "command": "pdfplumber.page.extract_tables()",
+      "result": "exact 3x3 table [['Item','Qty','Total'],['Widget','2','10'],['Gadget','3','15']]",
+      "limits": "Vector PDF with drawn grid; not arbitrary scanned/complex tables; generated PDF bytes include a creation timestamp.",
+      "reproducibility": "scripts/documents_smoke.py",
+      "recoveryCost": "60,456-byte pdfplumber wheel + transitive wheels",
+      "dependencies": [
+        "pdfplumber 0.11.11",
+        "pdfminer.six 20260107",
+        "Pillow 13.0.0",
+        "reportlab"
+      ],
+      "alternativeRoute": "Camelot/Tabula (not tested)",
+      "application": "Extract tables from locally generated vector PDFs."
+    },
+    {
+      "id": "pdfium-render",
+      "domain": "documents",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI pypdfium2 transitive wheel",
+      "version": "5.15.2",
+      "command": "PdfDocument(...)[0].render(scale=1).to_pil()",
+      "result": "612x792 PNG, 12,379 bytes, sha256 59bbc317…",
+      "limits": "Rendering only; no Poppler CLI, no text extraction claim from PDFium.",
+      "reproducibility": "scripts/documents_smoke.py",
+      "recoveryCost": "4,020,833-byte wheel",
+      "dependencies": [
+        "pypdfium2 5.15.2",
+        "Pillow 13.0.0"
+      ],
+      "alternativeRoute": "pdftoppm (absent)",
+      "application": "Render PDF pages without system Poppler."
+    },
+    {
+      "id": "pandoc-portable-html-md-docx",
+      "domain": "documents",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI pypandoc-binary wheel",
+      "version": "1.17 / pandoc 3.9",
+      "command": "convert_text HTML→Markdown and Markdown→DOCX",
+      "result": "# W13 Pandoc …; DOCX 10,463 bytes with word/document.xml text",
+      "limits": "Portable pandoc binary is 162,198,888 bytes; PDF engine and arbitrary Office/LibreOffice conversion not covered.",
+      "reproducibility": "scripts/documents_smoke.py",
+      "recoveryCost": "34,460,960-byte wheel",
+      "dependencies": [
+        "pypandoc-binary 1.17"
+      ],
+      "alternativeRoute": "pandoc-wasm npm package (not tested)",
+      "application": "Portable document conversion from approved PyPI wheel."
+    },
+    {
+      "id": "pandoc-pdf-engine",
+      "domain": "documents",
+      "status": "BLOCKED",
+      "source": "PyPI pypandoc-binary wheel",
+      "version": "1.17 / pandoc 3.9",
+      "command": "convert_text Markdown→PDF",
+      "result": "exit code 47: pdflatex not found",
+      "limits": "No apt/sudo/system install; tinytex not approved; no other --pdf-engine tested.",
+      "reproducibility": "scripts/documents_smoke.py",
+      "recoveryCost": "n/a",
+      "dependencies": [],
+      "alternativeRoute": "HTML→PDF via browser (W13 PARTIAL)",
+      "application": "Boundary for Pandoc PDF output."
+    },
+    {
+      "id": "scanned-pdf-ocr",
+      "domain": "documents",
+      "status": "NOT_TESTED",
+      "source": "environment PATH probe",
+      "version": "n/a",
+      "command": "type -P tesseract",
+      "result": "tesseract absent",
+      "limits": "No arbitrary scan OCR attempted; W13 arbitrary scan OCR remains NOT_TESTED.",
+      "reproducibility": "run_all.sh",
+      "recoveryCost": "n/a",
+      "dependencies": [],
+      "alternativeRoute": "cloud OCR connector (off)",
+      "application": "Preserve honest OCR boundary."
+    },
+    {
+      "id": "jdk4py-runtime",
+      "domain": "toolchain",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI jdk4py manylinux wheel",
+      "version": "25.0.5.1",
+      "command": "java -version; java -cp WORK/java W13",
+      "result": "OpenJDK 25.0.5.1; minimal Java 8 class printed w13-java-ok",
+      "limits": "Wheel is a JRE subset: no javac/jshell/jdk.compiler; minimal class generated by scripts/make_java_class.py.",
+      "reproducibility": "scripts/make_java_class.py + run_all.sh",
+      "recoveryCost": "35,695,265-byte wheel",
+      "dependencies": [
+        "jdk4py 25.0.5.1"
+      ],
+      "alternativeRoute": "install-jdk downloads from non-approved hosts",
+      "application": "Run precompiled JVM bytecode in isolated prefix."
+    },
+    {
+      "id": "jdk4py-compiler",
+      "domain": "toolchain",
+      "status": "BLOCKED",
+      "source": "PyPI jdk4py wheel contents",
+      "version": "25.0.5.1",
+      "command": "java W13.java; jrunscript -e",
+      "result": "Module jdk.compiler not in boot Layer; no js script engine; javac/jshell absent",
+      "limits": "No compiler module in wheel; source-file mode cannot work.",
+      "reproducibility": "run_all.sh",
+      "recoveryCost": "n/a",
+      "dependencies": [],
+      "alternativeRoute": "precompiled .class files or another approved JDK wheel (not found)",
+      "application": "Boundary for Java compilation."
+    },
+    {
+      "id": "go-bin-toolchain",
+      "domain": "toolchain",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI go-bin manylinux wheel",
+      "version": "1.27.5",
+      "command": "go version; go build -o hello w13; GOOS=js GOARCH=wasm go build",
+      "result": "go1.27.5 linux/amd64; hello printed w13-go-ok; hello.wasm 2,505,841 bytes",
+      "limits": "Isolated GOROOT/GOPATH/GOCACHE; no module proxy use; no system install.",
+      "reproducibility": "scripts/go_main.go + run_all.sh",
+      "recoveryCost": "74,750,185-byte wheel",
+      "dependencies": [
+        "go-bin 1.27.5"
+      ],
+      "alternativeRoute": "ziglang is not a Go compiler",
+      "application": "Portable Go compilation from approved PyPI wheel."
+    },
+    {
+      "id": "rustc-bin-toolchain",
+      "domain": "toolchain",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "source": "PyPI rustc-bin + driver + llvm wheels",
+      "version": "1.100.1",
+      "command": "rustc -C linker=gcc -C link-self-contained=no hello.rs",
+      "result": "rustc 1.100.1; hello printed w13-rust-ok",
+      "limits": "Wheel lacks self-contained linker; system gcc 12.2.0 used as external linker. No Cargo project/network dependency build.",
+      "reproducibility": "scripts/rust_hello.rs + run_all.sh",
+      "recoveryCost": "67,556,249 + 60,863,734 + 63,277,553-byte wheels",
+      "dependencies": [
+        "rustc-bin 1.100.1",
+        "rustc-bin-driver",
+        "rustc-bin-llvm",
+        "gcc"
+      ],
+      "alternativeRoute": "rustup default stable downloads from static.rust-lang.org (not approved)",
+      "application": "Portable Rust compilation from approved PyPI wheels."
+    },
+    {
+      "id": "rustup-manager-only",
+      "domain": "toolchain",
+      "status": "PARTIAL",
+      "source": "PyPI rustup wheel",
+      "version": "1.29.3",
+      "command": "rustup --version; rustup toolchain list",
+      "result": "rustup 1.29.3; no installed toolchains; rustc shim reports no default",
+      "limits": "Toolchain download host static.rust-lang.org is outside the approved host list; not attempted.",
+      "reproducibility": "run_all.sh",
+      "recoveryCost": "8,029,137-byte wheel",
+      "dependencies": [
+        "rustup 1.29.3"
+      ],
+      "alternativeRoute": "rustc-bin wheels (verified)",
+      "application": "Distinguish toolchain manager from compiler."
+    },
+    {
+      "id": "dotnet-bindings",
+      "domain": "toolchain",
+      "status": "PARTIAL",
+      "source": "PyPI pythonnet + clr-loader wheels",
+      "version": "3.2.1 / 0.3.1",
+      "command": "pythonnet.load(\"coreclr\")",
+      "result": "RuntimeError: Failed to create a .NET runtime (coreclr) using the parameters {}",
+      "limits": "Bindings installable; no CoreCLR host in wheel or PATH.",
+      "reproducibility": "scripts/dotnet_smoke.py",
+      "recoveryCost": "222,572 + 55,730-byte wheels",
+      "dependencies": [
+        "pythonnet 3.2.1",
+        "clr-loader 0.3.1",
+        "cffi 2.1.1"
+      ],
+      "alternativeRoute": "Mono/.NET runtime from non-approved host (not attempted)",
+      "application": "Boundary for Python↔.NET interop."
+    },
+    {
+      "id": "dotnet-runtime-host",
+      "domain": "toolchain",
+      "status": "BLOCKED",
+      "source": "PyPI name probe + PATH",
+      "version": "n/a",
+      "command": "type -P dotnet; PyPI probes for dotnet-runtime/dotnet-sdk/coreclr",
+      "result": "no dotnet executable; candidate runtime wheels 404",
+      "limits": "No approved PyPI wheel containing a CoreCLR host was found among probed names; not an exhaustive registry search.",
+      "reproducibility": "results/toolchain-metadata.json",
+      "recoveryCost": "n/a",
+      "dependencies": [],
+      "alternativeRoute": "not established",
+      "application": "Keep .NET execution blocked, not silently NOT_TESTED."
+    },
+    {
+      "id": "libreoffice-poppler-cli",
+      "domain": "documents",
+      "status": "BLOCKED",
+      "source": "PATH probe",
+      "version": "n/a",
+      "command": "type -P libreoffice soffice pdftoppm pdftotext",
+      "result": "all absent",
+      "limits": "No apt/sudo/system install; W13 blocked host/egress policy unchanged.",
+      "reproducibility": "run_all.sh",
+      "recoveryCost": "n/a",
+      "dependencies": [],
+      "alternativeRoute": "pypdfium2/pdfplumber wheels (verified)",
+      "application": "Preserve document-tool boundary."
+    },
+    {
+      "id": "wasmer-cp311-abi",
+      "domain": "runtime",
+      "status": "NOT_TESTED",
+      "source": "PyPI wasmer metadata",
+      "version": "1.1.0",
+      "command": "not run",
+      "result": "observed wheels are cp310 and older; no cp311 wheel observed",
+      "limits": "W13 uses wasmtime instead; ABI compatibility was not assumed.",
+      "reproducibility": "results/package-metadata.json",
+      "recoveryCost": "n/a",
+      "dependencies": [],
+      "alternativeRoute": "wasmtime (W13 verified)",
+      "application": "Avoid false-positive WASM runtime claim."
+    }
+  ],
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "notReproducibleAttempts": [
+    {
+      "id": "webgpu-node-dawn-null-backend",
+      "reason": "compute result 585498525 != expected 5"
+    }
+  ],
+  "externalGates": [
+    {
+      "id": "webkit-point08",
+      "state": "PENDING",
+      "owner": "independent second agent / integrator"
+    }
+  ],
+  "finalLimitations": [
+    "All positive results are dated session facts, not platform guarantees.",
+    "Software Vulkan/SwiftShader is not a hardware GPU or browser WebGPU.",
+    "No new PR, no CORE/Operating Model/validator/workflow edit, no new Actions run.",
+    "Google Drive is connected but off; it was not used."
+  ]
+}

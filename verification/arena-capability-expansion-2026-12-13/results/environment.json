@@ -1,0 +1,585 @@
+{
+  "environmentLimits": [
+    "Only approved egress hosts are used by the Runtime Manager; no proxy, auth, or TLS bypass.",
+    "Absence from PATH is not proof of absence from the image; this receipt records which paths and commands were checked.",
+    "Resource numbers are current observations on 2-vCPU/4-GiB-class instances, not platform-wide limits."
+  ],
+  "generatedAt": "2026-12-13T22:01:28Z",
+  "graphics": {
+    "devDri": null,
+    "display": {
+      "DISPLAY": null,
+      "WAYLAND_DISPLAY": null,
+      "XDG_SESSION_TYPE": null
+    },
+    "envSoftware": {
+      "EGL_PLATFORM": null,
+      "LIBGL_ALWAYS_SOFTWARE": null,
+      "MESA_LOADER_DRIVER_OVERRIDE": null
+    },
+    "nvidiaProc": false,
+    "sysBusPciDevices": null,
+    "sysClassDrm": null
+  },
+  "identity": {
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "kernel": {
+      "command": "uname -a",
+      "exitCode": 0,
+      "outputHead": "Linux e2b.local 6.1.158+ #1 SMP PREEMPT_DYNAMIC Mon May 11 18:48:24 UTC 2026 x86_64 GNU/Linux",
+      "outputLines": 1,
+      "outputSha256": "5c8fc7771f5f8f7bf2cc68e6cd1c0e2f6a6bb74a1db246f6670d22ed8a2d8e3a"
+    },
+    "nproc": 2,
+    "nprocProbe": {
+      "command": "bash -lc nproc; grep -c ^processor /proc/cpuinfo",
+      "exitCode": 0,
+      "outputHead": "2\n2",
+      "outputLines": 2,
+      "outputSha256": "fcd36f0b0c5511ffe74811be26e5de6db2a604f2418c1c9809d0c72b76577549"
+    },
+    "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n"
+  },
+  "limits": {
+    "cgroups": {
+      "cgroupVersion": "2",
+      "controllers": "cpuset cpu io memory hugetlb pids\n",
+      "cpu.max": "max 100000\n",
+      "cpu.stat": "usage_usec 1005473054\nuser_usec 822144276\nsystem_usec 183328777\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "io.max": "",
+      "memory.current": "3697311744\n",
+      "memory.max": "3997061120\n",
+      "memory.swap.current": "0\n",
+      "memory.swap.max": "max\n",
+      "pids.current": "3\n",
+      "pids.max": "max\n",
+      "procSelfCgroup": "0::/user",
+      "resolvedBase": "/sys/fs/cgroup/user"
+    },
+    "namespaceInodes": {
+      "cgroup": "4026531835",
+      "ipc": "4026531839",
+      "mnt": "4026531841",
+      "net": "4026531840",
+      "pid": "4026531836",
+      "pid_for_children": "4026531836",
+      "time": "4026531834",
+      "user": "4026531837",
+      "uts": "4026531838"
+    },
+    "openFileLimit": "9223372036854775807\n",
+    "pidMax": "4194304\n",
+    "procStatus": {
+      "CapBnd": "000001ffffffffff",
+      "CapEff": "0000000000000000",
+      "Gid": "1001\t1001\t1001\t1001",
+      "Name": "python3",
+      "NoNewPrivs": "0",
+      "Seccomp": "0",
+      "Threads": "1",
+      "Uid": "1001\t1001\t1001\t1001"
+    },
+    "threadsMax": "31469\n"
+  },
+  "pythonHost": {
+    "implementation": "CPython",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "version": "3.11.2"
+  },
+  "pythonModulesSystem": {
+    "PIL": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('PIL'); print(json.dumps({'module':'PIL','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'PIL'",
+      "outputLines": 9,
+      "outputSha256": "32f1b2647799549ef0772922a0c388dd4bf215b773983ab85a250de30b4e4c0b"
+    },
+    "cv2": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('cv2'); print(json.dumps({'module':'cv2','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'cv2'",
+      "outputLines": 9,
+      "outputSha256": "e19e011fec196e0895eebb0e4a49825397199f04dea1bc95628c4215c1f50886"
+    },
+    "docx": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('docx'); print(json.dumps({'module':'docx','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'docx'",
+      "outputLines": 9,
+      "outputSha256": "02cfa8d6acfc1f60071420c2dd4031fe03fe24583bd1dcd127ba05b46dc62261"
+    },
+    "imageio_ffmpeg": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('imageio_ffmpeg'); print(json.dumps({'module':'imageio_ffmpeg','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'imageio_ffmpeg'",
+      "outputLines": 9,
+      "outputSha256": "3bd97ba74fa2f8ffb0cd233c8bff7ed7b740b005999156b058540f4f59211f11"
+    },
+    "lxml": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('lxml'); print(json.dumps({'module':'lxml','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'lxml'",
+      "outputLines": 9,
+      "outputSha256": "f0aea198cb281587355abf5439385ccdffc68de1a1cb99ebbb6f39bb303007f9"
+    },
+    "numpy": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('numpy'); print(json.dumps({'module':'numpy','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'numpy'",
+      "outputLines": 9,
+      "outputSha256": "46b05b5fa5837dff738ba4d6f86e1dab932017e336bc8e2350b337d41ecb370c"
+    },
+    "openpyxl": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('openpyxl'); print(json.dumps({'module':'openpyxl','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'openpyxl'",
+      "outputLines": 9,
+      "outputSha256": "3f72dc7fdba19fdae9fefd4ed70b1566c51a1fb20f22cc282eae170e495adfca"
+    },
+    "pptx": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('pptx'); print(json.dumps({'module':'pptx','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'pptx'",
+      "outputLines": 9,
+      "outputSha256": "9cef87227973b0149eda098bc4adc929af17bfafad06d919a12497a79b51f731"
+    },
+    "pypdf": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('pypdf'); print(json.dumps({'module':'pypdf','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'pypdf'",
+      "outputLines": 9,
+      "outputSha256": "b6e87e65547f7f8a7b484071bca7e82e7cb55766ddbb70da7d2a7ac51b4e4780"
+    },
+    "pypdfium2": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('pypdfium2'); print(json.dumps({'module':'pypdfium2','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'pypdfium2'",
+      "outputLines": 9,
+      "outputSha256": "3daa95dbaaff7b9efe619f5f2d42468d02052c972f2b6495f5dd4fdbdf94400f"
+    },
+    "reportlab": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('reportlab'); print(json.dumps({'module':'reportlab','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 1,
+      "outputHead": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1206, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1142, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'reportlab'",
+      "outputLines": 9,
+      "outputSha256": "559c5bbd2d22e0a2045eb84ed4e15e2d482baa213f9a3caef1bbd3e918f3be4f"
+    },
+    "sqlite3": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('sqlite3'); print(json.dumps({'module':'sqlite3','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 0,
+      "outputHead": "{\"module\": \"sqlite3\", \"version\": null, \"file\": \"/usr/lib/python3.11/sqlite3/__init__.py\"}",
+      "outputLines": 1,
+      "outputSha256": "fdecd481a9451c43bead179c9b721fc20e202761bb91d9b1d730e06596e5f5c9"
+    },
+    "ssl": {
+      "command": "python3 -c import importlib,json; m=importlib.import_module('ssl'); print(json.dumps({'module':'ssl','version':getattr(m,'__version__',None),'file':getattr(m,'__file__',None)}))",
+      "exitCode": 0,
+      "outputHead": "{\"module\": \"ssl\", \"version\": null, \"file\": \"/usr/lib/python3.11/ssl.py\"}",
+      "outputLines": 1,
+      "outputSha256": "f4a01b35ddc4a14bb9fefb0aabb72510b69f0f24537170c6e89c20945cca3c9f"
+    }
+  },
+  "resources": {
+    "disk": {
+      "command": "df -h / /tmp /home/user /home/user/AuditRepo",
+      "exitCode": 0,
+      "outputHead": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root        21G  6.9G   14G  35% /\n/dev/root        21G  6.9G   14G  35% /\n/dev/root        21G  6.9G   14G  35% /\n/dev/root        21G  6.9G   14G  35% /",
+      "outputLines": 5,
+      "outputSha256": "09aa0b1483f7303ffc948ab3fd355dee138d0251e50ecfeb5cdfa6c7437a13f2"
+    },
+    "free": {
+      "command": "free -m",
+      "exitCode": 0,
+      "outputHead": "total        used        free      shared  buff/cache   available\nMem:            3939         388         263           1        3553        3551\nSwap:              0           0           0",
+      "outputLines": 3,
+      "outputSha256": "65f997583d4f812cea1779e239b57f44eb89ffc250e2622b2c8956ad5b23f356"
+    },
+    "inodes": {
+      "command": "df -i / /tmp /home/user /home/user/AuditRepo",
+      "exitCode": 0,
+      "outputHead": "Filesystem      Inodes IUsed   IFree IUse% Mounted on\n/dev/root      5714800 46235 5668565    1% /\n/dev/root      5714800 46235 5668565    1% /\n/dev/root      5714800 46235 5668565    1% /\n/dev/root      5714800 46235 5668565    1% /",
+      "outputLines": 5,
+      "outputSha256": "29bfd43e83c145572c6277a40b202669a6f98afe107b64c9d52ffb3a754f300e"
+    },
+    "meminfoHead": "MemTotal:        4034452 kB\nMemFree:          269132 kB\nMemAvailable:    3636312 kB\nBuffers:           28960 kB\nCached:          3477928 kB\nSwapCached:            0 kB\nActive:          2408624 kB\nInactive:        1134440 kB\nActive(anon):        320 kB\nInactive(anon):    36916 kB\nActive(file):    2408304 kB\nInactive(file):  1097524 kB\nUnevictable:           8 kB\nMlocked:               4 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               100 kB\nWriteback:             0 kB\nAnonPages:         36192 kB\nMapped:            28036 kB\nShmem:              1056 kB\nKReclaimable:     131940 kB\nSlab:             156944 kB\nSReclaimable:     131940 kB\nSUnreclaim:        25004 kB\nKernelStack:        1316 kB\nPageTables:          980 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2017224 kB\nCommitted_AS:     156024 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        4416 kB\nVmallocChunk:          0 kB\nPercpu:              592 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       67584 kB\nDirectMap2M:     3078144 kB\nDirectMap1G:     3145728 kB\n",
+    "mountsSample": [
+      {
+        "device": "/dev/root",
+        "fstype": "ext4",
+        "mountPoint": "/",
+        "options": "rw,relatime,discard"
+      },
+      {
+        "device": "devtmpfs",
+        "fstype": "devtmpfs",
+        "mountPoint": "/dev",
+        "options": "rw,relatime,size=2014060k,nr_inodes=503515,mode=755"
+      },
+      {
+        "device": "tmpfs",
+        "fstype": "tmpfs",
+        "mountPoint": "/dev/shm",
+        "options": "rw,nosuid,nodev"
+      },
+      {
+        "device": "tmpfs",
+        "fstype": "tmpfs",
+        "mountPoint": "/run",
+        "options": "rw,nosuid,nodev,size=806892k,nr_inodes=819200,mode=755"
+      },
+      {
+        "device": "tmpfs",
+        "fstype": "tmpfs",
+        "mountPoint": "/run/lock",
+        "options": "rw,nosuid,nodev,noexec,relatime,size=5120k"
+      },
+      {
+        "device": "tmpfs",
+        "fstype": "tmpfs",
+        "mountPoint": "/etc/ssl/certs",
+        "options": "rw,nosuid,nodev,size=806892k,nr_inodes=819200,mode=755"
+      }
+    ],
+    "ulimit": {
+      "command": "bash -lc ulimit -a",
+      "exitCode": 0,
+      "outputHead": "real-time non-blocking time  (microseconds, -R) unlimited\ncore file size              (blocks, -c) 0\ndata seg size               (kbytes, -d) unlimited\nscheduling priority                 (-e) 0\nfile size                   (blocks, -f) unlimited\npending signals                     (-i) 15734\nmax locked memory           (kbytes, -l) 8192\nmax memory size             (kbytes, -m) unlimited\nopen files                          (-n) 1024\npipe size                (512 bytes, -p) 8\nPOSIX message queues         (bytes, -q) 819200\nreal-time priority                  (-r) 0\nstack size                  (kbytes, -s) 8192\ncpu time                   (seconds, -t) unlimited\nmax user processes                  (-u) 15734\nvirtual memory              (kbytes, -v) unlimited\nfile locks                          (-x) unlimited",
+      "outputLines": 17,
+      "outputSha256": "370d386cad905eace85e6ffa7c6fb5c1fdc8a364746e444abc3b8f3528e9580f"
+    }
+  },
+  "runtimePrefix": {
+    "entries": [
+      "node_modules",
+      "package-lock.json",
+      "package.json",
+      "site-packages",
+      "tmp",
+      "verified-artifacts"
+    ],
+    "exists": true,
+    "nodeModules": true,
+    "path": "/tmp/arena-w11-runtime",
+    "sitePackages": true
+  },
+  "scope": "one dated Arena/E2B session; recheck every new session",
+  "toolchain": {
+    "glibc": {
+      "command": "bash -lc getconf GNU_LIBC_VERSION",
+      "exitCode": 0,
+      "outputHead": "glibc 2.36",
+      "outputLines": 1,
+      "outputSha256": "254ae0f771282149db83bd9e3ea5ffb7b61b890ed52438e5e22b2f47354dedb4"
+    },
+    "ldd": {
+      "command": "bash -lc ldd --version | head -1",
+      "exitCode": 0,
+      "outputHead": "ldd (Debian GLIBC 2.36-9+deb12u14) 2.36",
+      "outputLines": 1,
+      "outputSha256": "0b656ed2961f026c38731dd0c7eae7b51b75f64407cb26756b1da1661f3de8fc"
+    },
+    "tools": {
+      "Xorg": {
+        "detected": false,
+        "which": null
+      },
+      "Xvfb": {
+        "detected": false,
+        "which": null
+      },
+      "bash": {
+        "detected": true,
+        "versionProbe": {
+          "command": "bash --version",
+          "exitCode": 0,
+          "outputHead": "GNU bash, version 5.2.15(1)-release (x86_64-pc-linux-gnu)\nCopyright (C) 2022 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\n\nThis is free software; you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.",
+          "outputLines": 6,
+          "outputSha256": "350bba2d06baf850ae1674838f54969666ba4f40e60a8a13709c39c4a069e10c"
+        },
+        "which": "/usr/bin/bash"
+      },
+      "bwrap": {
+        "detected": false,
+        "which": null
+      },
+      "bwrap-webkit-bundle": {
+        "detected": true,
+        "versionProbe": {
+          "command": "/home/user/arena-webkit-clean3/libs/usr/bin/bwrap --version",
+          "exitCode": 0,
+          "outputHead": "bubblewrap 0.8.0",
+          "outputLines": 1,
+          "outputSha256": "571742502d89d7f259692acfd9a98ca25b0f7ae8b7ee0cb57bf5bf3e5c13e134"
+        },
+        "which": "/home/user/arena-webkit-clean3/libs/usr/bin/bwrap"
+      },
+      "cargo": {
+        "detected": false,
+        "which": null
+      },
+      "clang": {
+        "detected": false,
+        "which": null
+      },
+      "cmake": {
+        "detected": false,
+        "which": null
+      },
+      "containerd": {
+        "detected": false,
+        "which": null
+      },
+      "convert": {
+        "detected": true,
+        "versionProbe": {
+          "command": "convert -version",
+          "exitCode": 0,
+          "outputHead": "Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org\nCopyright: (C) 1999-2021 ImageMagick Studio LLC\nLicense: https://imagemagick.org/script/license.php\nFeatures: Cipher DPC Modules OpenMP(4.5) \nDelegates (built-in): bzlib djvu fftw fontconfig freetype heic jbig jng jp2 jpeg lcms lqr ltdl lzma openexr pangocairo png tiff webp wmf x xml zlib",
+          "outputLines": 5,
+          "outputSha256": "fd42948caff007dfed2388ee99dfe3862ec63b421494cf97eb1efd043446d63d"
+        },
+        "which": "/usr/bin/convert"
+      },
+      "crun": {
+        "detected": false,
+        "which": null
+      },
+      "docker": {
+        "detected": false,
+        "which": null
+      },
+      "eglinfo": {
+        "detected": false,
+        "which": null
+      },
+      "ffmpeg": {
+        "detected": false,
+        "which": null
+      },
+      "ffprobe": {
+        "detected": false,
+        "which": null
+      },
+      "g++": {
+        "detected": true,
+        "versionProbe": {
+          "command": "g++ --version",
+          "exitCode": 0,
+          "outputHead": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+          "outputLines": 4,
+          "outputSha256": "364b3b28527203033a9e3f96aad7ff4f487dad3bf649f77695322f5374725e29"
+        },
+        "which": "/usr/bin/g++"
+      },
+      "gcc": {
+        "detected": true,
+        "versionProbe": {
+          "command": "gcc --version",
+          "exitCode": 0,
+          "outputHead": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+          "outputLines": 4,
+          "outputSha256": "ae5620828474cd542f18f5a23232aa046845541cb5151e910ef70ce849bcf5b0"
+        },
+        "which": "/usr/bin/gcc"
+      },
+      "gh": {
+        "detected": true,
+        "versionProbe": {
+          "command": "gh --version",
+          "exitCode": 0,
+          "outputHead": "gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)\nhttps://github.com/cli/cli/releases/tag/v2.23.0",
+          "outputLines": 2,
+          "outputSha256": "035eef755dc85e66dddebae332a9cfeb2e457c4ce724d2f7fe389b3d7f8f5610"
+        },
+        "which": "/usr/bin/gh"
+      },
+      "git": {
+        "detected": true,
+        "versionProbe": {
+          "command": "git --version",
+          "exitCode": 0,
+          "outputHead": "git version 2.39.5",
+          "outputLines": 1,
+          "outputSha256": "e5e0058fa7a2d15393f3941208481fc8140cef60be3c4fccd16bf4cd20ca482e"
+        },
+        "which": "/usr/bin/git"
+      },
+      "glxinfo": {
+        "detected": false,
+        "which": null
+      },
+      "go": {
+        "detected": false,
+        "which": null
+      },
+      "gs": {
+        "detected": false,
+        "which": null
+      },
+      "ldconfig": {
+        "detected": true,
+        "versionProbe": {
+          "command": "/sbin/ldconfig -p",
+          "exitCode": 0,
+          "outputHead": "206 libs found in cache `/etc/ld.so.cache'\n\tlibzstd.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libzstd.so.1\n\tlibz.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libz.so.1\n\tlibx265.so.199 (libc6,x86-64) => /lib/x86_64-linux-gnu/libx265.so.199\n\tlibxxhash.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxxhash.so.0\n\tlibxtables.so.12 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxtables.so.12\n\tlibxml2.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxml2.so.2\n\tlibxcb.so.1 (libc6,x86-64) => /lib/x86_64-li",
+          "outputLines": 208,
+          "outputSha256": "e953ea836eaab42efdd89d1b8b88caf660b92bbe03338c24dd870a9415a4d1aa"
+        },
+        "which": "/sbin/ldconfig"
+      },
+      "libreoffice": {
+        "detected": false,
+        "which": null
+      },
+      "make": {
+        "detected": true,
+        "versionProbe": {
+          "command": "make --version",
+          "exitCode": 0,
+          "outputHead": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.",
+          "outputLines": 6,
+          "outputSha256": "80d1c3084576e301b01ddf18f3de9232a66fc1298b1bc8dde39eca8b9aa99645"
+        },
+        "which": "/usr/bin/make"
+      },
+      "ninja": {
+        "detected": false,
+        "which": null
+      },
+      "node": {
+        "detected": true,
+        "versionProbe": {
+          "command": "node --version",
+          "exitCode": 0,
+          "outputHead": "v22.22.3",
+          "outputLines": 1,
+          "outputSha256": "c4706d8d3a417388bca1e2f81d0b2d6c6d3065b518f954f89add9e7ccef3ed41"
+        },
+        "which": "/usr/local/bin/node"
+      },
+      "npm": {
+        "detected": true,
+        "versionProbe": {
+          "command": "npm --version",
+          "exitCode": 0,
+          "outputHead": "10.9.8",
+          "outputLines": 1,
+          "outputSha256": "14a160a8ffccea62f180299000b49333031cb68fd756604efc59db78ede20144"
+        },
+        "which": "/usr/local/bin/npm"
+      },
+      "nvidia-smi": {
+        "detected": false,
+        "which": null
+      },
+      "pandoc": {
+        "detected": false,
+        "which": null
+      },
+      "pdfinfo": {
+        "detected": false,
+        "which": null
+      },
+      "pdftoppm": {
+        "detected": false,
+        "which": null
+      },
+      "pdftotext": {
+        "detected": false,
+        "which": null
+      },
+      "perl": {
+        "detected": true,
+        "versionProbe": {
+          "command": "perl --version",
+          "exitCode": 0,
+          "outputHead": "This is perl 5, version 36, subversion 0 (v5.36.0) built for x86_64-linux-gnu-thread-multi\n(with 60 registered patches, see perl -V for more detail)\n\nCopyright 1987-2022, Larry Wall\n\nPerl may be copied only under the terms of either the Artistic License or the\nGNU General Public License, which may be found in the Perl 5 source kit.\n\nComplete documentation for Perl, including FAQ lists, should be found on\nthis system using \"man perl\" or \"perldoc perl\".  If you have access to the\nInternet, point y",
+          "outputLines": 11,
+          "outputSha256": "b0ddc07aa42cc4928e839f99d35cbe775b95b20799a6bcc55932e6cf503e111b"
+        },
+        "which": "/usr/bin/perl"
+      },
+      "pip": {
+        "detected": true,
+        "versionProbe": {
+          "command": "python3 -m pip --version",
+          "exitCode": 0,
+          "outputHead": "pip 23.0.1 from /usr/lib/python3/dist-packages/pip (python 3.11)",
+          "outputLines": 1,
+          "outputSha256": "6084e8031d236af5bcc44119df851b2850355f396d0d5bc8400b9956da038273"
+        },
+        "which": "/usr/bin/python3"
+      },
+      "pkg-config": {
+        "detected": false,
+        "which": null
+      },
+      "podman": {
+        "detected": false,
+        "which": null
+      },
+      "python3": {
+        "detected": true,
+        "versionProbe": {
+          "command": "python3 --version",
+          "exitCode": 0,
+          "outputHead": "Python 3.11.2",
+          "outputLines": 1,
+          "outputSha256": "13b038a94d7d2a4561c6ad74d4422852112a28a44d1d6341f069a3fa8026ff79"
+        },
+        "which": "/usr/bin/python3"
+      },
+      "ruby": {
+        "detected": false,
+        "which": null
+      },
+      "runc": {
+        "detected": false,
+        "which": null
+      },
+      "rustc": {
+        "detected": false,
+        "which": null
+      },
+      "sqlite3": {
+        "detected": false,
+        "which": null
+      },
+      "strace": {
+        "detected": false,
+        "which": null
+      },
+      "tesseract": {
+        "detected": false,
+        "which": null
+      },
+      "unshare": {
+        "detected": true,
+        "versionProbe": {
+          "command": "unshare --version",
+          "exitCode": 0,
+          "outputHead": "unshare from util-linux 2.38.1",
+          "outputLines": 1,
+          "outputSha256": "fa82ee6b6fbab15f88ccaa4de07a84ee916f4ebf045c7e44e94f95309a85d9d5"
+        },
+        "which": "/usr/bin/unshare"
+      },
+      "vulkaninfo": {
+        "detected": false,
+        "which": null
+      },
+      "xdg-dbus-proxy-webkit-bundle": {
+        "detected": true,
+        "versionProbe": {
+          "command": "/home/user/arena-webkit-clean3/libs/usr/bin/xdg-dbus-proxy --version",
+          "exitCode": 0,
+          "outputHead": "xdg-dbus-proxy 0.1.4",
+          "outputLines": 1,
+          "outputSha256": "b0a67490343a1b58157c81f0326abe8c561e34cc204ec44520d321ffe7955ebe"
+        },
+        "which": "/home/user/arena-webkit-clean3/libs/usr/bin/xdg-dbus-proxy"
+      }
+    }
+  }
+}

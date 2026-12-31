@@ -1,0 +1,12 @@
+{
+  "status": "WRITER_SESSION_PHYSICAL_TREE_NEGATIVE",
+  "sourceHead": "3d3cdf582031fd0542623db9ba12a2fefdcecd54",
+  "prefix": "/tmp/w21-w29-ocr-18855",
+  "baselineMatch": true,
+  "injectedRelativePath": "node_modules/w21-unapproved-audit-extra",
+  "hiddenLockModified": false,
+  "rejection": "RuntimeError: physical npm tree mismatch: missing=[], extra=['node_modules/w21-unapproved-audit-extra']",
+  "removedAfterControl": true,
+  "restoredBaselineMatch": true,
+  "scope": "Actual previously successful OCR npm installation, comparator function invoked directly; not independent auditor acceptance."
+}

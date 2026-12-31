@@ -1,0 +1,72 @@
+{
+  "assertions": [
+    "Every results/*.json parsed successfully.",
+    "All capability-status.json statuses are in the required vocabulary.",
+    "Durable catalog SHA matched the GitHub API receipt and the local catalog.",
+    "Sources 34 verified / 8 blocked; browsers 2 verified / 1 blocked.",
+    "Media 40/40, documents 7/7, Node/WASM 5/5.",
+    "Python C extension BLOCKED; Rust/Go NOT_TESTED.",
+    "CI evidence PARTIAL; latest main run failed.",
+    "Container negative controls all true; aggregate smoke PARTIAL."
+  ],
+  "checks": {
+    "aggregateSmoke": "PARTIAL",
+    "allReceiptsValidJson": true,
+    "browsers": {
+      "BLOCKED": 1,
+      "VERIFIED_SESSION_SPECIFIC": 2
+    },
+    "capabilityRows": 20,
+    "ciStatus": "PARTIAL",
+    "containerNegativeControls": {
+      "bwrapCapEffZero": true,
+      "bwrapNoNewPrivs": true,
+      "bwrapPidNamespaceDiffers": true,
+      "bwrapSeccompMode": "0",
+      "bwrapUserNamespaceDiffers": true,
+      "networkNamespaceIntentionallyShared": true,
+      "unsharePidNamespaceDiffers": true
+    },
+    "documents": {
+      "VERIFIED_SESSION_SPECIFIC": 7
+    },
+    "durableProof": {
+      "catalogSha256": "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a",
+      "commit": "b5c49dfecfdd86decc688e1e7ab44ac405c39626",
+      "match": true
+    },
+    "media": {
+      "VERIFIED_SESSION_SPECIFIC": 40
+    },
+    "nativeStatus": {
+      "C": "VERIFIED_SESSION_SPECIFIC",
+      "C++": "VERIFIED_SESSION_SPECIFIC",
+      "Go": "NOT_TESTED",
+      "Node-API-addon": "VERIFIED_SESSION_SPECIFIC",
+      "Python-C-extension": "BLOCKED",
+      "Rust": "NOT_TESTED",
+      "WASM": "VERIFIED_SESSION_SPECIFIC"
+    },
+    "nodeWasm": {
+      "VERIFIED_SESSION_SPECIFIC": 5
+    },
+    "sources": {
+      "blocked": 8,
+      "partial": 0,
+      "total": 42,
+      "verifiedSessionSpecific": 34
+    },
+    "statusVocabulary": [
+      "BLOCKED",
+      "NOT_TESTED",
+      "PARTIAL",
+      "UNSAFE",
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC"
+    ]
+  },
+  "generatedAt": "2026-12-13T22:14:58Z",
+  "limits": "This validates internal receipt consistency only; it is not independent reproduction, project acceptance, or a platform guarantee.",
+  "purpose": "Consistency validation of W11+ JSON receipts and status vocabulary; not a new capability claim.",
+  "status": "VERIFIED_SESSION_SPECIFIC"
+}

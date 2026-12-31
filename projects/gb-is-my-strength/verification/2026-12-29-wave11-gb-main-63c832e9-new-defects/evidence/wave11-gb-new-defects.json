@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-29T20:33:02.911Z",
+  "gbMain": {
+    "head": "63c832e926de6eacf8ea929f5be7c4dacd225cb5"
+  },
+  "skipLinkTargetFocusOmitted": {
+    "astroFilesWithSkipLink": 32,
+    "targetsWithTabindexCount": 10,
+    "targetsWithTabindex": [
+      "src/components/article-pilots/nebo-sarsekim/NeboSarsekimArticlePage.astro:main#main-content",
+      "src/components/articles/ArticlesMain.astro:main#main-content",
+      "src/components/bible-history-archaeology/BibleHistoryLanding.astro:main#main-content",
+      "src/components/journal/G3Dossier.astro:main#main-content",
+      "src/components/journal/G3HistoryArticle.astro:main#main-content",
+      "src/components/journal/JournalLanding.astro:main#main-content",
+      "src/components/karty/avraam/AvraamMap.astro:section#stage",
+      "src/components/map/AtlasBody.astro:main#atlasMain",
+      "src/layouts/BaseLayout.astro:main#main-content",
+      "src/pages/karty/index.astro:main#kartyMain"
+    ],
+    "targetsWithoutTabindexCount": 83,
+    "homeMainMissingTabindex": true,
+    "sampleTargetsWithoutTabindex": [
+      "src/components/about/AboutPageChrome.astro:main#main-content",
+      "src/components/article-pilots/_shared/series/SeriesReaderChrome.astro:div#content",
+      "src/components/article-pilots/antisovetov/AntisovetovBody.astro:main#main-content",
+      "src/components/article-pilots/apostasy-series/ApostasySeriesArticlePage.astro:main#main-content",
+      "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro:main#main-content",
+      "src/components/article-pilots/diotrophes/DiotrophesDraft.astro:main#main-content",
+      "src/components/article-pilots/genesis6/Genesis6ArticlePage.astro:main#main-content",
+      "src/components/article-pilots/gill-context/GillContextMainShell.astro:main#main-content",
+      "src/components/article-pilots/gill-part1/GillPart1MainShell.astro:main#main-content",
+      "src/components/article-pilots/gill-part2/GillPart2MainShell.astro:main#main-content",
+      "src/components/article-pilots/gill-part3/GillPart3MainShell.astro:main#main-content",
+      "src/components/article-pilots/gill-part4/GillPart4MainShell.astro:main#main-content",
+      "src/components/article-pilots/gill-spravochnik/GillSpravochnikMainShell.astro:main#main-content",
+      "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro:main#content",
+      "src/components/article-pilots/kak-hranit/KakHranitBody.astro:main#main-content",
+      "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro:main#main-content",
+      "src/components/article-pilots/kod-da-vinchi/KodDaVinchiMainShell.astro:main#main-content",
+      "src/components/article-pilots/krajne/KrajneBody.astro:main#main-content",
+      "src/components/article-pilots/myslennaya/MyslennayaBody.astro:main#main-content",
+      "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro:main#main-content",
+      "src/components/article-pilots/nebo-sarsekim/NeboSarsekimArticlePage.astro:div#content",
+      "src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro:main#main-content",
+      "src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro:main#main-content",
+      "src/components/article-pilots/pastor-series/PastorSeriesArticlePage.astro:main#main-content",
+      "src/components/article-pilots/religioznoe/ReligioznoeBody.astro:main#main-content"
+    ]
+  },
+  "mapEngineIntervalLeaks": {
+    "intervalsBeforeInteraction": [
+      150
+    ],
+    "intervalsDuringHold": [
+      150,
+      120
+    ],
+    "intervalsAfterTouchCancel": [
+      150,
+      120
+    ],
+    "intervalsAfterDestroy": [
+      150,
+      120
+    ],
+    "leakedProgressInterval150msAfterDestroy": true,
+    "leakedZoomRepeat120msAfterTouchCancel": true,
+    "leakedZoomRepeat120msAfterDestroy": true,
+    "zoomTickExecutedAfterDestroy": true
+  },
+  "glossaryNetworkFailureNoRecovery": {
+    "afterFailureFetchCount": 2,
+    "runtimeAfterFailure": {
+      "hasDict": false,
+      "promiseCleared": true,
+      "windowOnlineListeners": 0,
+      "documentVisibilityListeners": 0,
+      "documentListenersRegistered": [
+        "gb:quiz-rendered"
+      ]
+    },
+    "fetchCountAfterOnlineEvent": 2,
+    "autoRetriedOnOnline": false
+  }
+}

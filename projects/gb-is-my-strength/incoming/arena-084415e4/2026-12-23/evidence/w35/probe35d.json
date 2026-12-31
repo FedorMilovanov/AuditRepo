@@ -1,0 +1,2650 @@
+{
+ "w57": [
+  {
+   "width": 1121,
+   "theme": "light-ish",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 163,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 163,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 29,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 81,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 133,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1023,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1025,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1025,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1029,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 766,
+     "y": 194,
+     "w": 46,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 819,
+     "y": 194,
+     "w": 23,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 849,
+     "y": 194,
+     "w": 46,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 902,
+     "y": 194,
+     "w": 37,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 947,
+     "y": 194,
+     "w": 46,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1000,
+     "y": 194,
+     "w": 23,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1025,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1023,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    }
+   ]
+  },
+  {
+   "width": 1121,
+   "theme": "dark",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 163,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 163,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 29,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 81,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 133,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1023,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1025,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1025,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1029,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 766,
+     "y": 194,
+     "w": 46,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 819,
+     "y": 194,
+     "w": 23,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 849,
+     "y": 194,
+     "w": 46,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 902,
+     "y": 194,
+     "w": 37,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 947,
+     "y": 194,
+     "w": 46,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1000,
+     "y": 194,
+     "w": 23,
+     "h": 27,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1025,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1023,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "theme": "light-ish",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 163,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 163,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 29,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 81,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 133,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1174,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1176,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1176,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1180,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 132,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 158,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 184,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 210,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 236,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 262,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1176,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1174,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "theme": "dark",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 163,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 163,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 29,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 81,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 133,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1174,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1176,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1176,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1180,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 132,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 158,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 184,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 210,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 236,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1133,
+     "y": 262,
+     "w": 42,
+     "h": 22,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1176,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1174,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    }
+   ]
+  },
+  {
+   "width": 1359,
+   "theme": "light-ish",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 173,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 173,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 34,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 86,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 138,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1249,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1251,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1251,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1255,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 130,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 156,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 182,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 208,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 234,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 260,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1251,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1249,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    }
+   ]
+  },
+  {
+   "width": 1359,
+   "theme": "dark",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 173,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 173,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 34,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 86,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 138,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1249,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1251,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1251,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1255,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 130,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 156,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 182,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 208,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 234,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1192,
+     "y": 260,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1251,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1249,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": ""
+    }
+   ]
+  },
+  {
+   "width": 1360,
+   "theme": "light-ish",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 174,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 174,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 34,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 86,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 138,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1250,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1252,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1252,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1256,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 130,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 156,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 182,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 208,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 234,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 260,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1252,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1250,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    }
+   ]
+  },
+  {
+   "width": 1360,
+   "theme": "dark",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 174,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 174,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 34,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 86,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 138,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1250,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1252,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1252,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1256,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 130,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 156,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 182,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 208,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 234,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1193,
+     "y": 260,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1252,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1250,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    }
+   ]
+  },
+  {
+   "width": 1366,
+   "theme": "light-ish",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 175,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 175,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 35,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 87,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 139,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1256,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1258,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1258,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1262,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 130,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 156,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 182,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 208,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 234,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 260,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1258,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1256,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    }
+   ]
+  },
+  {
+   "width": 1366,
+   "theme": "dark",
+   "cands": [
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-fold",
+     "tid": null,
+     "aria": "Свернуть оглавление",
+     "dataRail": null,
+     "x": 175,
+     "y": 23,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-toc-toggle",
+     "tid": null,
+     "aria": "Свернуть разделы оглавления",
+     "dataRail": null,
+     "x": 175,
+     "y": 142,
+     "w": 29,
+     "h": 29,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Открыть меню",
+     "dataRail": null,
+     "x": 35,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Скачать или распечатать",
+     "dataRail": null,
+     "x": 87,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "hrail-bottom-btn",
+     "tid": null,
+     "aria": "Поделиться",
+     "dataRail": null,
+     "x": 139,
+     "y": 640,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "np-u-type-open",
+     "tid": null,
+     "aria": "Настройки чтения",
+     "dataRail": null,
+     "x": 13,
+     "y": 761,
+     "w": 97,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "tid": null,
+     "aria": "Развернуть «Аналитика»",
+     "dataRail": null,
+     "x": 1256,
+     "y": 24,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon gb-theme-toggle",
+     "tid": null,
+     "aria": "Тема",
+     "dataRail": null,
+     "x": 1258,
+     "y": 88,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-icon",
+     "tid": null,
+     "aria": "Поиск",
+     "dataRail": null,
+     "x": 1258,
+     "y": 138,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember",
+     "tid": null,
+     "aria": "Озвучка",
+     "dataRail": null,
+     "x": 1262,
+     "y": 192,
+     "w": 32,
+     "h": 32,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 0.75×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 130,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn is-active",
+     "tid": null,
+     "aria": "Скорость 1×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 156,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.25×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 182,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.5×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 208,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 1.75×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 234,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "tid": null,
+     "aria": "Скорость 2×",
+     "dataRail": null,
+     "x": 1199,
+     "y": 260,
+     "w": 50,
+     "h": 26,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "gb-save",
+     "tid": null,
+     "aria": "Добавить в Избранное",
+     "dataRail": null,
+     "x": 1258,
+     "y": 238,
+     "w": 40,
+     "h": 40,
+     "vis": true
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "visible",
+     "tid": null,
+     "aria": "Моя библиотека — сохранено 0",
+     "dataRail": null,
+     "x": 1256,
+     "y": 736,
+     "w": 44,
+     "h": 44,
+     "vis": true
+    }
+   ],
+   "playCentre": {
+    "x": 0,
+    "y": 0
+   },
+   "edgeToggles": [
+    "ctw-bout ctw-bout--anchored ctw-bout--ed",
+    "ctw-bout ctw-bout--anchored ctw-bout--ed"
+   ],
+   "clicks": [
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Открыть меню",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Скачать или распечатать",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    },
+    {
+     "cls": "hrail-bottom-btn",
+     "aria": "Поделиться",
+     "panelFound": false,
+     "panelVisible": null,
+     "railCls": null,
+     "railDataOpen": null,
+     "bodyClass": "gb-fc-active"
+    }
+   ]
+  }
+ ],
+ "pulse": {
+  "dark": {
+   "state": "idle",
+   "animName": "none",
+   "animDur": "0s",
+   "animCount": "1",
+   "opacity": "1",
+   "filter": "none",
+   "transform": "none",
+   "glowFound": false,
+   "anims": []
+  },
+  "darkAfterClick": {
+   "state": "idle",
+   "animName": "none",
+   "animDur": "0s",
+   "animCount": "1",
+   "opacity": "1",
+   "filter": "none",
+   "transform": "none",
+   "glowFound": false,
+   "anims": []
+  },
+  "light": {
+   "state": "idle",
+   "animName": "none",
+   "opacity": "1",
+   "anims": []
+  }
+ },
+ "kak": {
+  "detailsIds": [
+   "",
+   "np-u-sub",
+   "np-u-sub",
+   "np-u-sub",
+   "np-u-sub",
+   "np-u-sub",
+   "npW57NotesDetails",
+   "np-u-window np-u-window--scrip",
+   "np-u-window np-u-window--lexic",
+   "np-u-lex-definition"
+  ],
+  "summaries": [
+   "Полное оглавление6 разделов · 5 подразде",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "quizLaunch": false,
+  "quizPlaceholder": null,
+  "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-",
+  "previewMode": null
+ }
+}

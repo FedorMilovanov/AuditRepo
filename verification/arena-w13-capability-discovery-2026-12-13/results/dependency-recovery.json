@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "2026-12-13-w13-dependency-recovery",
+  "prefix": "/tmp/arena-w13-runtime",
+  "w13PythonTarget": "/tmp/arena-w13-runtime/site-packages-w13",
+  "wheelhouse": "/tmp/arena-w13-wheelhouse",
+  "requirements": [
+    "uv==0.13.15",
+    "ziglang==0.17.1",
+    "wasmtime==51.0.0",
+    "duckdb==2.0.1",
+    "pyarrow==26.0.1",
+    "opencv-python-headless==5.1.0.95",
+    "zstandard==0.26.0",
+    "psutil==7.2.2",
+    "lxml==6.2.1",
+    "defusedxml==0.7.1",
+    "cmake==4.5.1",
+    "ninja==1.13.2",
+    "meson==1.12.1"
+  ],
+  "npmPackages": [
+    "puppeteer-core@26.1.0",
+    "sharp@0.35.6",
+    "three@0.187.0",
+    "pixelmatch@8.0.0",
+    "pngjs@7.0.0"
+  ],
+  "commands": [
+    {
+      "name": "pip-download-wheelhouse",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "download",
+        "--only-binary=:all:",
+        "--no-cache-dir",
+        "--disable-pip-version-check",
+        "--dest",
+        "/tmp/arena-w13-wheelhouse",
+        "-r",
+        "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "Collecting uv==0.13.15\n  Downloading uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 285.5 MB/s eta 0:00:00\nCollecting ziglang==0.17.1\n  Downloading ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl (101.1 MB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.1/101.1 MB 297.0 MB/s eta 0:00:00\nCollecting wasmtime==51.0.0\n  Downloading wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl (9.5 MB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 203.5 MB/s eta 0:00:00\nCollecting duckdb==2.0.1\n  Downloading duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 301.6 MB/s eta 0:00:00",
+      "stderrHead": ""
+    },
+    {
+      "name": "pip-offline-install",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/tmp/arena-w13-wheelhouse",
+        "--target",
+        "/tmp/arena-w13-runtime/site-packages-w13",
+        "--ignore-installed",
+        "--no-compile",
+        "--disable-pip-version-check",
+        "-r",
+        "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "Looking in links: /tmp/arena-w13-wheelhouse\nProcessing /tmp/arena-w13-wheelhouse/uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nProcessing /tmp/arena-w13-wheelhouse/ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl\nProcessing /tmp/arena-w13-wheelhouse/wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl\nProcessing /tmp/arena-w13-wheelhouse/duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\nProcessing /tmp/arena-w13-wheelhouse/pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl\nProcessing /tmp/arena-w13-wheelhouse/opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl\nProcessing /tmp/arena-w13-wheelhouse/zstandard-0.26.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nProcessing /tmp/arena",
+      "stderrHead": ""
+    },
+    {
+      "name": "uv-bootstrap-from-wheelhouse",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/tmp/arena-w13-wheelhouse",
+        "--target",
+        "/tmp/arena-w13-runtime/uv",
+        "--ignore-installed",
+        "--no-compile",
+        "--disable-pip-version-check",
+        "uv==0.13.15"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "Looking in links: /tmp/arena-w13-wheelhouse\nProcessing /tmp/arena-w13-wheelhouse/uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nInstalling collected packages: uv\nSuccessfully installed uv-0.13.15\n",
+      "stderrHead": ""
+    },
+    {
+      "name": "uv-version",
+      "command": [
+        "/tmp/arena-w13-runtime/uv/bin/uv",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "uv 0.13.15 (x86_64-unknown-linux-gnu)\n",
+      "stderrHead": "",
+      "uvBinary": "/tmp/arena-w13-runtime/uv/bin/uv"
+    },
+    {
+      "name": "uv-offline-install",
+      "command": [
+        "/tmp/arena-w13-runtime/uv/bin/uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-index",
+        "--python",
+        "/usr/bin/python3",
+        "--target",
+        "/tmp/arena-w13-uv-offline-target",
+        "--find-links",
+        "/tmp/arena-w13-wheelhouse",
+        "defusedxml==0.7.1"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "",
+      "stderrHead": "Using CPython 3.11.2 interpreter at: /usr/bin/python3\nResolved 1 package in 1ms\nInstalled 1 package in 1ms\n + defusedxml==0.7.1\n"
+    },
+    {
+      "name": "uv-offline-import",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import defusedxml; print(defusedxml.__version__)"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "0.7.1\n",
+      "stderrHead": ""
+    },
+    {
+      "name": "npm-exact-install",
+      "command": [
+        "npm",
+        "install",
+        "--prefix",
+        "/tmp/arena-w13-runtime",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--save-exact",
+        "puppeteer-core@26.1.0",
+        "sharp@0.35.6",
+        "three@0.187.0",
+        "pixelmatch@8.0.0",
+        "pngjs@7.0.0"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "\nup to date in 557ms\n",
+      "stderrHead": ""
+    },
+    {
+      "name": "npm-ls",
+      "command": [
+        "npm",
+        "ls",
+        "--prefix",
+        "/tmp/arena-w13-runtime",
+        "--depth=0"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "arena-w13-runtime@ /tmp/arena-w13-runtime\n├── @emnapi/runtime@1.11.3 extraneous\n├── @ffmpeg-installer/linux-x64@4.1.0\n├── @ffprobe-installer/linux-x64@5.2.0\n├── @img/sharp-wasm32@0.35.6 extraneous\n├── @sparticuz/chromium@153.0.0\n├── @tesseract.js-data/eng@1.0.0\n├── espeak-ng@1.0.2\n├── node-linux-x64@22.22.3\n├── pandoc-wasm@1.2.0\n├── pixelmatch@8.0.0\n├── playwright-core@1.65.2\n├── playwright@1.64.1\n├── pngjs@7.0.0\n├── puppeteer-core@26.1.0\n├── sharp@0.35.6\n├── tesseract.js@5.1.1\n├── three@0.187.0\n└── tslib@2.9.1 extraneous\n\n",
+      "stderrHead": ""
+    },
+    {
+      "name": "npm-pack-puppeteer-core@26.1.0",
+      "command": [
+        "npm",
+        "pack",
+        "puppeteer-core@26.1.0",
+        "--pack-destination",
+        "/tmp/arena-w13-npm-tarballs"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "puppeteer-core-26.1.0.tgz\n",
+      "stderrHead": "npm notice\nnpm notice 📦  puppeteer-core@26.1.0\nnpm notice Tarball Contents\nnpm notice 3.0kB README.md\nnpm notice 341.7kB lib/es5-iife/puppeteer-core-browser.d.ts\nnpm notice 1.1MB lib/es5-iife/puppeteer-core-browser.js\nnpm notice 829B lib/puppeteer/api/api.d.ts\nnpm notice 592B lib/puppeteer/api/api.d.ts.map\nnpm notice 709B lib/puppeteer/api/api.js\nnpm notice 517B lib/puppeteer/api/api.js.map\nnpm notice 3.1kB lib/puppeteer/api/BluetoothEmulation.d.ts\nnpm notice 806B lib/puppeteer/api/BluetoothEmulation.d.ts.map\nnpm notice 146B lib/puppeteer/api/BluetoothEmulation.js\nnpm notice 150B lib/puppeteer/api/BluetoothEmulation.js.map\nnpm notice 31.5kB lib/puppeteer/api/Browser.d.ts\nnpm notice 9.1kB lib/puppeteer/api/Browser.d.ts.map\nnpm notice 10.3kB lib/puppeteer/api/Browser.js\nnpm notice 4.0kB lib/"
+    },
+    {
+      "name": "npm-pack-pngjs@7.0.0",
+      "command": [
+        "npm",
+        "pack",
+        "pngjs@7.0.0",
+        "--pack-destination",
+        "/tmp/arena-w13-npm-tarballs"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "pngjs-7.0.0.tgz\n",
+      "stderrHead": "npm notice\nnpm notice 📦  pngjs@7.0.0\nnpm notice Tarball Contents\nnpm notice 3.0kB CHANGELOG.md\nnpm notice 1.1kB LICENSE\nnpm notice 9.4kB README.md\nnpm notice 572.7kB browser.js\nnpm notice 0B lib\nnpm notice 6.5kB lib/bitmapper.js\nnpm notice 4.7kB lib/bitpacker.js\nnpm notice 4.2kB lib/chunkstream.js\nnpm notice 662B lib/constants.js\nnpm notice 853B lib/crc.js\nnpm notice 4.3kB lib/filter-pack.js\nnpm notice 558B lib/filter-parse-async.js\nnpm notice 483B lib/filter-parse-sync.js\nnpm notice 4.8kB lib/filter-parse.js\nnpm notice 2.4kB lib/format-normaliser.js\nnpm notice 2.0kB lib/interlace.js\nnpm notice 1.2kB lib/packer-async.js\nnpm notice 1.2kB lib/packer-sync.js\nnpm notice 3.7kB lib/packer.js\nnpm notice 372B lib/paeth-predictor.js\nnpm notice 4.4kB lib/parser-async.js\nnpm notice 2.6kB lib/parser-s"
+    },
+    {
+      "name": "npm-ci-offline",
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--prefix",
+        "/tmp/arena-w13-offline-npm"
+      ],
+      "exitCode": 0,
+      "stdoutHead": "\nadded 82 packages in 7s\n",
+      "stderrHead": ""
+    },
+    {
+      "name": "npm-offline-import",
+      "command": [
+        "node",
+        "-e",
+        "..."
+      ],
+      "exitCode": 0,
+      "stdoutHead": "puppeteer-core 26.1.0\nsharp 0.35.6\n",
+      "stderrHead": ""
+    },
+    {
+      "name": "python-imports",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import duckdb,pyarrow,zstandard,psutil,lxml,defusedxml; ..."
+      ],
+      "exitCode": 0,
+      "stdoutHead": "duckdb 2.0.1 pyarrow 26.0.1 zstandard 0.26.0 psutil 7.2.2 lxml 6.2.1 defusedxml 0.7.1\n",
+      "stderrHead": ""
+    }
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "wheelCount": 14,
+  "wheelSha256": {
+    "cmake-4.5.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "05f9049726eea26e73392069898c454035e0e27b81a0b17bbaab92250e38fe08",
+    "defusedxml-0.7.1-py2.py3-none-any.whl": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+    "duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "eb32b389d99d14cbbec4c110f58237c77eacefc65ef6f737619f413c97a91a77",
+    "lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl": "e00bf11565ee75e55d552e80bb59b9691bdaa91f7b9bf8d5bec2c41910c286bc",
+    "meson-1.12.1-py3-none-any.whl": "930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02",
+    "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c",
+    "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93",
+    "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl": "7d387d4a64abe0c737440d38b5a90822f9bbcc10c8ce06a35904d6ecf7a2fb30",
+    "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+    "pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl": "39cb0f2418282c24bea6ceda77b03e5a8f0a5766b63a8bf194d4e2a2c423548c",
+    "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28",
+    "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl": "cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c",
+    "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl": "ea6cc5d87b033cf0aedfbc8f9549a908cae6c50ac31f1698188fa48a74524b54",
+    "zstandard-0.26.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "419d5f49c3953c9b2989b2bfc105db06e7f0537546384ef0b8be158f5b24adf4"
+  },
+  "wheelhouseSha256": "5ce182db5b18621cf770856abb14ded0bc74c692159e38264892d7aa445d6917",
+  "uvBinary": "/tmp/arena-w13-runtime/uv/bin/uv",
+  "npmLockSha256": "f7c63a11f44d5e2096198fbed729ab94fb07368f4a3fe088e7c3cb3dfe9673a7",
+  "npmPackageJson": {
+    "dependencies": {
+      "@ffmpeg-installer/linux-x64": "^4.1.0",
+      "@ffprobe-installer/linux-x64": "^5.2.0",
+      "@sparticuz/chromium": "^153.0.0",
+      "@tesseract.js-data/eng": "^1.0.0",
+      "espeak-ng": "^1.0.2",
+      "node-linux-x64": "^22.22.3",
+      "pandoc-wasm": "^1.2.0",
+      "pixelmatch": "8.0.0",
+      "playwright": "^1.64.1",
+      "playwright-core": "^1.65.2",
+      "pngjs": "7.0.0",
+      "puppeteer-core": "26.1.0",
+      "sharp": "0.35.6",
+      "tesseract.js": "^5.1.1",
+      "three": "0.187.0"
+    }
+  },
+  "npmTarballs": {
+    "pngjs-7.0.0.tgz": "c4b71873d48a692dd5eeb1dcb62185c7aafe40f2180c7cc7f30ec71e89a080be",
+    "puppeteer-core-26.1.0.tgz": "71872299b017314184c66d0369a2a234de1b2dd5ddb65f0c9adbdc8c4f1c49f3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "cases": {
+    "B2_plain_link_rule_both_docs": {
+      "url": "http://127.0.0.1:8931/page2r.html",
+      "landing": [],
+      "page1Probes": []
+    },
+    "C_js_pattern_rule_both_docs": {
+      "url": "http://127.0.0.1:8931/page2r.html",
+      "landing": [
+        "PROBE landing [{\"tag\":\"sync\",\"avt\":true,\"anims\":[]},{\"tag\":\"raf1\",\"avt\":true,\"anims\":[\"-ua-view-transition-group-anim-root@::view-transition-group(root)\",\"-ua-view-transition-fade-in@::view-transition-new(root)\",\"-ua-mix-blend-mode-plus-lighter@::view-transition-new(root)\",\"-ua-view-transition-fade-out@::view-transition-old(root)\",\"-ua-mix-blend-mode-plus-lighter@::view-transition-old(root)\"]},{\"tag\":\"raf2\",\"avt\":true,\"anims\":[\"-ua-view-transition-group-anim-root@::view-transition-group(root)\",\"-ua-view-transition-fade-in@::view-transition-new(root)\",\"-ua-mix-blend-mode-plus-lighter@::view-transition-new(root)\",\"-ua-view-transition-fade-out@::view-transition-old(root)\",\"-ua-mix-blend-mode-plus-lighter@::view-transition-old(root)\"]},{\"tag\":\"t100\",\"avt\":true,\"anims\":[\"-ua-view-transition-group-anim-root@::view-transition-group(root)\",\"-ua-view-transition-fade-in@::view-transition-new(root)\",\"-ua-mix-blend-mode-plus-lighter@::view-transition-new(root)\",\"-ua-view-transition-fade-out@::view-transition-old(root)\",\"-ua-mix-blend-mode-plus-lighter@::view-transition-old(root)\"]}]"
+      ],
+      "page1Probes": [
+        "PROBE ready-resolved"
+      ]
+    }
+  }
+}

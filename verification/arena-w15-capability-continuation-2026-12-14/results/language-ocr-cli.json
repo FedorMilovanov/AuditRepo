@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "2026-12-14-w15-language-ocr-cli-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "tesseractVersion": "tesseract 5.5.2-23-g397887",
+  "availableLanguages": [
+    "dan",
+    "deu",
+    "eng",
+    "fra",
+    "rus",
+    "spa"
+  ],
+  "tessdata": "/tmp/arena-w15-replay/tessdata",
+  "rows": [
+    {
+      "language": "eng",
+      "expected": "W15 ENGLISH OCR",
+      "text": "W15 ENGLISH OCR",
+      "returnCode": 0,
+      "stderrTail": "",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "traineddata": {
+        "bytes": 23466654,
+        "sha256": "daa0c97d651c19fba3b25e81317cd697e9908c8208090c94c3905381c23fc047",
+        "gzSha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468"
+      }
+    },
+    {
+      "language": "rus",
+      "expected": "МОСКВА ПАРИЖ АРЕНА",
+      "text": "МОСКВА ПАРИЖ АРЕНА",
+      "returnCode": 0,
+      "stderrTail": "",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "traineddata": {
+        "bytes": 19920885,
+        "sha256": "681be2c2bead1bc7bd235df88c44e8e60ae73ae866840c0ad4e3b4c247bd37c2",
+        "gzSha256": "63a48ae166be2bb9862839b6f75e11afbac5e3be5bd5fa9a155ea43d5cdf9575"
+      }
+    },
+    {
+      "language": "deu",
+      "expected": "DEUTSCHLAND BERLIN ARENA",
+      "text": "DEUTSCHLAND BERLIN ARENA",
+      "returnCode": 0,
+      "stderrTail": "",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "traineddata": {
+        "bytes": 15437534,
+        "sha256": "896b3b4956503ab9daa10285db330881b2d74b70d889b79262cc534b9ec699a4",
+        "gzSha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205"
+      }
+    },
+    {
+      "language": "fra",
+      "expected": "PARIS FRANCE ARENE",
+      "text": "PARIS FRANCE ARENE",
+      "returnCode": 0,
+      "stderrTail": "",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "traineddata": {
+        "bytes": 14213351,
+        "sha256": "eac01c1d72540d6090facb7b2f42dd0a2ee8fc57c5be1b20548ae668e2761913",
+        "gzSha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b"
+      }
+    },
+    {
+      "language": "dan",
+      "expected": "KOBENHAVN DANMARK ARENA",
+      "text": "KOBENHAVN DANMARK ARENA",
+      "returnCode": 0,
+      "stderrTail": "",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "traineddata": {
+        "bytes": 10578171,
+        "sha256": "222fb5ad1ab131f7e8901943d6e3a8e733af30db36c2ef21e4dafbdda1aa39ca",
+        "gzSha256": "352a350ea1006627695e096bf707f9ac01201e9c878b20a60e3fd16b3ecf7baf"
+      }
+    },
+    {
+      "language": "spa",
+      "expected": "MADRID ESPANA ARENA",
+      "text": "MADRID ESPAÑA ARENA",
+      "returnCode": 0,
+      "stderrTail": "",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "traineddata": {
+        "bytes": 18256019,
+        "sha256": "0b0fcbb4665189e01ab8019e591f014dd7260460de072543edd4b2cb4ede7c96",
+        "gzSha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6"
+      }
+    }
+  ],
+  "compactHits": 6,
+  "total": 6,
+  "limits": "Six clean synthetic single-line images and npm 4.0.0 models; no noisy multilingual scan, handwriting, layout/table fidelity, redaction or browser-worker claim."
+}

@@ -1,0 +1,279 @@
+[
+  {
+    "fixture": "publishable",
+    "nodes": 154,
+    "edges": 171,
+    "components": 1,
+    "note": "runtime authority, single component",
+    "engines": {
+      "dagre": {
+        "layout_ms": {
+          "median": 71.2,
+          "min": 58.4,
+          "max": 86.1
+        },
+        "crossings": 49,
+        "totalLen": 64354,
+        "overlaps": 0,
+        "width": 4970,
+        "height": 14912,
+        "area": 74112640,
+        "bands": 75,
+        "rowStats": {
+          "rows": 75,
+          "singleNodeRows": 31,
+          "rowsLe2": 65
+        },
+        "aspect": 0.33
+      },
+      "elk-mirrored": {
+        "layout_ms": {
+          "median": 274.7,
+          "min": 176.5,
+          "max": 381.8
+        },
+        "crossings": 30,
+        "totalLen": 68166,
+        "overlaps": 0,
+        "width": 3592,
+        "height": 15004,
+        "area": 53894368,
+        "bands": 75,
+        "rowStats": {
+          "rows": 75,
+          "singleNodeRows": 31,
+          "rowsLe2": 65
+        },
+        "aspect": 0.24
+      },
+      "elk-default": {
+        "layout_ms": {
+          "median": 152.7,
+          "min": 108,
+          "max": 174.8
+        },
+        "crossings": 30,
+        "totalLen": 53067,
+        "overlaps": 0,
+        "width": 3052,
+        "height": 10210,
+        "area": 31160920,
+        "bands": 75,
+        "rowStats": {
+          "rows": 75,
+          "singleNodeRows": 31,
+          "rowsLe2": 65
+        },
+        "aspect": 0.3
+      }
+    }
+  },
+  {
+    "fixture": "raw-full",
+    "nodes": 3056,
+    "edges": 1909,
+    "components": 1334,
+    "zeroDegree": 1005,
+    "note": "includes 1005 zero-degree nodes; component packing confounds bbox/bands",
+    "engines": {
+      "dagre": {
+        "layout_ms": {
+          "median": 3768.9,
+          "min": 3521.7,
+          "max": 3934.1
+        },
+        "crossings": 3300,
+        "totalLen": 6042516,
+        "overlaps": 0,
+        "width": 323112,
+        "height": 15512,
+        "area": 5012113344,
+        "bands": 78,
+        "rowStats": {
+          "rows": 78,
+          "singleNodeRows": 4,
+          "rowsLe2": 14
+        },
+        "aspect": 20.83
+      },
+      "elk-mirrored": {
+        "layout_ms": {
+          "median": 1710.1,
+          "min": 1613.9,
+          "max": 1879.4
+        },
+        "crossings": 1663,
+        "totalLen": 2446614,
+        "overlaps": 0,
+        "width": 45676,
+        "height": 22488,
+        "area": 1027161888,
+        "bands": 127,
+        "rowStats": {
+          "rows": 127,
+          "singleNodeRows": 18,
+          "rowsLe2": 38
+        },
+        "aspect": 2.03
+      },
+      "elk-default": {
+        "layout_ms": {
+          "median": 1558.7,
+          "min": 1491.8,
+          "max": 1580
+        },
+        "crossings": 1663,
+        "totalLen": 2057001,
+        "overlaps": 0,
+        "width": 37420,
+        "height": 17578,
+        "area": 657768760,
+        "bands": 146,
+        "rowStats": {
+          "rows": 146,
+          "singleNodeRows": 20,
+          "rowsLe2": 41
+        },
+        "aspect": 2.13
+      }
+    }
+  },
+  {
+    "fixture": "raw-connected",
+    "nodes": 2051,
+    "edges": 1909,
+    "components": 329,
+    "note": "zero-degree removed; cross-component edge pairs still contaminate crossings",
+    "engines": {
+      "dagre": {
+        "layout_ms": {
+          "median": 2473.6,
+          "min": 2368.2,
+          "max": 2583.9
+        },
+        "crossings": 3310,
+        "totalLen": 5397336,
+        "overlaps": 0,
+        "width": 104990,
+        "height": 15512,
+        "area": 1628604880,
+        "bands": 78,
+        "rowStats": {
+          "rows": 78,
+          "singleNodeRows": 4,
+          "rowsLe2": 14
+        },
+        "aspect": 6.77
+      },
+      "elk-mirrored": {
+        "layout_ms": {
+          "median": 1103.9,
+          "min": 1056.2,
+          "max": 1173.5
+        },
+        "crossings": 1663,
+        "totalLen": 2446614,
+        "overlaps": 0,
+        "width": 45100,
+        "height": 23760,
+        "area": 1071576000,
+        "bands": 125,
+        "rowStats": {
+          "rows": 125,
+          "singleNodeRows": 23,
+          "rowsLe2": 40
+        },
+        "aspect": 1.9
+      },
+      "elk-default": {
+        "layout_ms": {
+          "median": 1164.9,
+          "min": 1142.3,
+          "max": 1225.1
+        },
+        "crossings": 1663,
+        "totalLen": 2057001,
+        "overlaps": 0,
+        "width": 37326,
+        "height": 16918,
+        "area": 631487853,
+        "bands": 142,
+        "rowStats": {
+          "rows": 142,
+          "singleNodeRows": 20,
+          "rowsLe2": 41
+        },
+        "aspect": 2.21
+      }
+    }
+  },
+  {
+    "fixture": "raw-main-component",
+    "nodes": 1002,
+    "edges": 1148,
+    "components": 1,
+    "note": "clean within-component comparison",
+    "engines": {
+      "dagre": {
+        "layout_ms": {
+          "median": 2500,
+          "min": 2381.1,
+          "max": 2719
+        },
+        "crossings": 2266,
+        "totalLen": 3085356,
+        "overlaps": 0,
+        "width": 48260,
+        "height": 15512,
+        "area": 748609120,
+        "bands": 78,
+        "rowStats": {
+          "rows": 78,
+          "singleNodeRows": 7,
+          "rowsLe2": 23
+        },
+        "aspect": 3.11
+      },
+      "elk-mirrored": {
+        "layout_ms": {
+          "median": 824.3,
+          "min": 761.1,
+          "max": 898
+        },
+        "crossings": 1524,
+        "totalLen": 2184456,
+        "overlaps": 0,
+        "width": 44274,
+        "height": 16810,
+        "area": 744252483,
+        "bands": 78,
+        "rowStats": {
+          "rows": 78,
+          "singleNodeRows": 6,
+          "rowsLe2": 23
+        },
+        "aspect": 2.63
+      },
+      "elk-default": {
+        "layout_ms": {
+          "median": 801.4,
+          "min": 770,
+          "max": 876.8
+        },
+        "crossings": 1524,
+        "totalLen": 1854249,
+        "overlaps": 0,
+        "width": 37326,
+        "height": 13116,
+        "area": 489572921,
+        "bands": 78,
+        "rowStats": {
+          "rows": 78,
+          "singleNodeRows": 6,
+          "rowsLe2": 23
+        },
+        "aspect": 2.85
+      }
+    }
+  }
+]

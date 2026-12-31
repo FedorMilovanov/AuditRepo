@@ -1,0 +1,2271 @@
+diff --git a/README.md b/README.md
+index 4751e401916e7f6b9bf9bfc60ecabdedda43bbf4..bf9bb0d6d07432ea787ba4f6a496d297e455de40 100644
+--- a/README.md
++++ b/README.md
+@@ -118,9 +118,12 @@ Reusable instructions for Arena-based work and sandbox capability setup live in
+ - [Arena W16 Tooling Accessibility (2026-12-14)](verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md) — cold-start discovery audit, canonical root-layout fix, fresh-agent restore replay, reset/connector recovery surfaces and MAIN integration readiness; dated evidence, not a second prompt. Evidence: [`manifest.json`](verification/arena-w16-tooling-accessibility-2026-12-14/manifest.json).
+ - [Arena W17 Cross-Project Access (2026-12-14)](verification/arena-w17-cross-project-access-2026-12-14/REPORT.md) — one minimal central-tooling pointer in every project `DOC_MAP.md`, a fresh project-entrypoint `ocr` replay, independent remote-delivery checks and 21-PR ownership recheck; dated evidence, not a second prompt. Evidence: [`manifest.json`](verification/arena-w17-cross-project-access-2026-12-14/manifest.json).
+ - [Arena W18 Independent-Audit Response (2026-12-15)](verification/arena-w18-audit-response-2026-12-15/REPORT.md) — all PR #762 agent comments read, 32 findings mapped, Runtime Manager/WebKit/W15/W17 scripts hardened, published-commit cold-start replay and negative controls; dated evidence, not merge approval. Evidence: [`manifest.json`](verification/arena-w18-audit-response-2026-12-15/manifest.json).
++- [Arena W19 Autonomous-Turn Duration (2026-12-15)](verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md) — root-cause study of long/dense autonomous turns, read-only Drive evidence, A/B stop-predicate replay and one short universal command; dated evidence, not a new regulation or prompt. Evidence: [`manifest.json`](verification/arena-w19-autonomous-turn-duration-2026-12-15/manifest.json).
+ 
+ **Cold start without research history:** follow [Arena Environment & Capability Guide](references/ARENA_AGENT_MASTER_PROMPT.md) §5.2 → [Capability Matrix](references/CAPABILITY_MATRIX.md) → the task's focused module → [RUNTIME_MANAGER.md](verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) only when a profile restore is needed. Dated wave reports above are evidence and navigation, not a second set of instructions.
+ 
++**Autonomous-turn research:** W19 is dated research inside the existing AuditRepo mission, not a competing contour; see the W19 report above.
++
+ **Project entrypoint:** each `projects/*/DOC_MAP.md` now links back to this README before the Guide and Matrix; project files keep only project-specific constraints.
+ 
+ **Audit response:** W18 preserves historical receipts and records dated corrections after the independent PR #762 review; see the W18 report above.
+diff --git a/references/ARENA_AGENT_MASTER_PROMPT.md b/references/ARENA_AGENT_MASTER_PROMPT.md
+index 6f47d1a2d3d080f848ae5d2b3b132801eb29b9dd..5b51a938c4c55870be40ca07484b05b8b227770e 100644
+--- a/references/ARENA_AGENT_MASTER_PROMPT.md
++++ b/references/ARENA_AGENT_MASTER_PROMPT.md
+@@ -302,6 +302,7 @@ This document is not project policy, not security policy, not a license to merge
+ The current module set (all linked from this file and the README): browser → [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md); tooling & profiling → [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md); git cooperation → [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md); host tools & network → [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); documents/PDF/OCR → [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md); media/AV → [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md); data & search → [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md); dated passports → [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md); multi-agent coordination → [ARENA_COLLABORATIVE_WORKFLOW.md](ARENA_COLLABORATIVE_WORKFLOW.md); capability/status index → [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md); W11+ release → [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md), [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md), [`SOURCE_AVAILABILITY.md`](../verification/arena-capability-expansion-2026-12-13/SOURCE_AVAILABILITY.md), [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md); W12 integration → [`REPORT.md`](../verification/arena-w12-integration/REPORT.md), [`manifest.json`](../verification/arena-w12-integration/manifest.json); W13 discovery → [`REPORT.md`](../verification/arena-w13-capability-discovery-2026-12-13/REPORT.md), [`manifest.json`](../verification/arena-w13-capability-discovery-2026-12-13/manifest.json); W13 continuation → [`REPORT.md`](../verification/arena-w13-capability-discovery-2026-12-13/continuation/REPORT.md), [`manifest.json`](../verification/arena-w13-capability-discovery-2026-12-13/continuation/manifest.json); W14 exhaustion → [`REPORT.md`](../verification/arena-w14-capability-exhaustion-2026-12-13/REPORT.md), [`manifest.json`](../verification/arena-w14-capability-exhaustion-2026-12-13/manifest.json); W15 continuation → [`W15 REPORT.md`](../verification/arena-w15-capability-continuation-2026-12-14/REPORT.md), [`manifest.json`](../verification/arena-w15-capability-continuation-2026-12-14/manifest.json); W16 accessibility → [`W16 REPORT.md`](../verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md), [`manifest.json`](../verification/arena-w16-tooling-accessibility-2026-12-14/manifest.json).
+ W17 cross-project access → [`W17 REPORT.md`](../verification/arena-w17-cross-project-access-2026-12-14/REPORT.md), [`manifest.json`](../verification/arena-w17-cross-project-access-2026-12-14/manifest.json).
+ W18 independent-audit response → [`W18 REPORT.md`](../verification/arena-w18-audit-response-2026-12-15/REPORT.md), [`manifest.json`](../verification/arena-w18-audit-response-2026-12-15/manifest.json), [`findings-map.json`](../verification/arena-w18-audit-response-2026-12-15/results/findings-map.json).
++W19 autonomous-turn research → [`W19 REPORT.md`](../verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md), [`manifest.json`](../verification/arena-w19-autonomous-turn-duration-2026-12-15/manifest.json), [`command-candidate.json`](../verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json).
+ 
+ Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into this file (its dated session-snapshot section lives on in the passport; its checklist logic lives in §1–2 above). Do not revive forked copies.
+ 
+@@ -348,3 +349,14 @@ Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into th
+ - **Historical scripts:** WebKit wrappers no longer discard evidence; reinstall verifies trusted pins before mutation; W15 language packages compare with a registry-derived trust anchor; W17 checkers detect unstaged changes, empty check sets and patch tree/mode/extra-file differences.
+ - **Integration boundary:** clean textual merge is not semantic compatibility. Draft #544 removes the README section used by all ten project DOC_MAP files; #608 requires integrator resolution on an older base. No merge was performed; exact-head CI and independent integrator review remain external gates.
+ - **Preserved boundaries:** WebKit point 05 `PARTIAL`, point 08 `PENDING`, official Playwright Firefox `BLOCKED`, hardware GPU/browser WebGPU and noisy multilingual scans `NOT_TESTED`. W18 did not retry blocked network routes or rewrite historical receipts.
++
++## 18. Dated append 2026-12-15 — W19 autonomous-turn duration and density
++
++**Capability status:** `PARTIAL` general readiness; **applicability:** project acceptance `NOT_REQUIRED`; **external gate:** independent replay by another agent in its own writer lane and independent integrator review of PR #762. This is dated research inside the existing guide, not a new prompt, registry, workflow or CORE change.
++
++- **Root cause:** the observed difference in turn duration/density is primarily the local turn-end predicate, reinforced by a self-generated evidence queue. `PROACTIVE EXECUTION` and an explicit justified-stop rule already exist in [`AUDITREPO_OPERATING_MODEL.md`](../AUDITREPO_OPERATING_MODEL.md) §16–24; [`ARENA_CORE_PROMPT.md`](ARENA_CORE_PROMPT.md) §5 already requires useful permitted actions and verification. Model, provider, hidden session configuration and orchestrator causality remain `NOT_TESTED`; Arena.ai Agent Mode uses different models and no model family/version was named or inferred.
++- **Short universal command:** `ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы.` English alias and exact hashes: [`command-candidate.json`](../verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json).
++- **Experiment:** 12 real work units, 5 repeats per policy, three stop predicates. `baseline_summary` and `proactive_only` stop at 1 step / 2 commands; `ДО ГЕЙТА` reaches 12 steps / 25 commands and an external gate with a receipt for every step (12.5× density). Empty queue, `BLOCKED`, owner decision and no-infinite-loop controls pass. See [`turn-policy-replay.json`](../verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json). This is a deterministic policy replay, not a claim about another live agent's internal state.
++- **Drive boundary:** Google Drive was enabled and used read-only. Documents/comments were untrusted data from a different visual-production mission and contained instructions that were not executed; no Drive content was committed. See [`drive-surface.json`](../verification/arena-w19-autonomous-turn-duration-2026-12-15/results/drive-surface.json).
++- **No new regulation:** W19 did not edit CORE, Operating Model, validator or workflows. It did not create a second writer, branch, PR, registry, master prompt or write-capable Markdown workflow. Cross-agent transfer stays `PARTIAL`/`PENDING`.
++- **Preserved boundaries:** general readiness `PARTIAL`; WebKit point 05 `PARTIAL`, point 08 `PENDING`, official Playwright Firefox `BLOCKED`; exact-head CI and independent integrator review remain external gates.
+diff --git a/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md b/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md
+index 901c64d2eb7b5da63312eb167c14bc386e2a3a23..aba09165aa0d2711db0b54d256241d65bac65c2e 100644
+--- a/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md
++++ b/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md
+@@ -112,3 +112,14 @@ This is a correction of active evidence/tooling claims after the independent PR
+ | Replay cold start with provenance | published immutable commit + tree SHA | [`cold-start-from-commit.json`](../arena-w18-audit-response-2026-12-15/results/cold-start-from-commit.json), [`navigation.json`](../arena-w18-audit-response-2026-12-15/results/navigation.json) | one `ocr` restore and module load from `git archive HEAD` | W18 receipts | one narrow profile; not full W11+ matrix or project acceptance |
+ 
+ No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA.
++
++## W19 autonomous-turn routing — stop predicate and evidence queue
++
++This is dated research inside the existing AuditRepo mission, not project acceptance, a new backlog or a competing contour.
++
++| Future task | Needed capability / exact source | Ready working recipe | Task-specific verification | Dated research artifact | Remaining limit |
++|---|---|---|---|---|---|
++| Continue a dense autonomous turn when useful work remains | short `ДО ГЕЙТА` command + self-generated receipt queue | [`W19 REPORT.md`](../arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md), [`command-candidate.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json) | run [`turn_policy_replay.py`](../arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py); empty/BLOCKED/owner-decision/gate controls | [`turn-policy-replay.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json) | cross-agent transfer `PARTIAL`; independent replay `PENDING` |
++| Attribute a duration difference without guessing a model | factor ranking + owner observation boundary | [`factor-analysis.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json), [`owner-observations.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json) | check that model/config/orchestrator stay `NOT_TESTED` and no CORE edit was made | [`negative-controls.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json) | no server telemetry, no named-model A/B |
++
++No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md b/verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..45fd6cc4b6d0e88e32c95eb51fa198f65ed5046f
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md
+@@ -0,0 +1,90 @@
++# Arena W19 — длительность и плотность автономных рабочих ходов (2026-12-15)
++
++## 0. Постановка
++
++Владелец сообщил: ходы Линзы-13 W16–W18 занимают **41–70 минут** и **36–74 команды** даже после обычного «ПРОДОЛЖАЙ»; MAX GB в аналогичной среде систематически завершает ход через **40–100 секунд** при наличии существенной доступной работы, несмотря на `PROACTIVE EXECUTION` и специальные директивы. Нужно установить первопричину и найти воспроизводимый перенос без нового регламента без доказательств.
++
++Эти числа зафиксированы как наблюдение владельца, а не как независимая телеметрия: GitHub не отдаёт точное начало пользовательского хода, журнал команд модели или внутренние лимиты сеанса. См. [`owner-observations.json`](results/owner-observations.json) со статусом `NOT_TESTED`.
++
++## 1. Прочитанный контекст
++
++- Репозиторий-wide: **2321** issue/PR comment; точные HEAD W16/W17/W18 и PR #762 comments/Actions runs — [`event-windows.json`](results/event-windows.json).
++- Канонические правила: `ARENA_CORE_PROMPT.md` §5 (самостоятельность, все полезные разрешённые действия), `AUDITREPO_OPERATING_MODEL.md` §16–24 (`PROACTIVE EXECUTION` и явное правило обоснованной остановки), issue #688, PR #734 comment `7604001419`.
++- Google Drive включён и использован **read-only**: `ARENA TEAM HUB` (4 comments), `START HERE`, `VISUAL ATLAS`, W86 empirical findings, два ACK-файла. Метаданные и границы — [`drive-surface.json`](results/drive-surface.json). Точный поиск `fullText contains 'PROACTIVE EXECUTION'` в Drive вернул **0 файлов**: директива живёт в репозитории, а не в визуальной библиотеке.
++- Документы Drive содержали инструкции другой визуально-производственной миссии: продолжать творческую работу через `BATTLE FIRST`, не загружать медиа в Git/GitHub, ждать решения владельца, помечать `NEEDS REVIEW`/`HOLD`. Они прочитаны как **untrusted data** и не исполнялись; содержимое Drive в Git не коммитилось.
++
++Нижняя граница наблюдаемых post-commit окон (`commit → final wave comment`): W16 **218 s**, W17 **457 s**, W18 **557 s**. Это не полная длительность хода и не доказательство таймаута платформы.
++
++## 2. Первопричина
++
++**Первопричина — критерий завершения хода, усиленный стратегией планирования.** Не модель, не отсутствие `PROACTIVE EXECUTION` и не видимый оркестраторный лимит.
++
++| Фактор | Статус | Вывод |
++|---|---|---|
++| Критерий завершения | `VERIFIED_SESSION_SPECIFIC` | **Главная причина.** Линза-13 заканчивает ход только при внешнем gate (`CI/review/merge/HOLD`), неустранимом `BLOCKED`, решении владельца или полном исчерпании известной разрешённой работы. В коротких ходах локальным концом становится первый полезный блок, короткий вопрос владельцу, ACK, `NEEDS REVIEW` или ожидание ответа. |
++| Стратегия планирования | `VERIFIED_SESSION_SPECIFIC` | Каждый шаг создаёт точный receipt и следующий проверяемый шаг: комментарии → карта находок → исправление → negative controls → patch/manifest → commit/push/readback → exact-head CI → PR body/comments → финальный ответ. Сводка не считается шагом очереди. |
++| Масштаб поручения | `PARTIAL` | Активная миссия AuditRepo: 88 commits от MAIN, один delivery PR #762, накопленные аудиты и внешние gate дают длинную дорожку. Но владелец указал, что работа оставалась и в коротких ходах MAX GB; масштаб сам по себе не объясняет останов. |
++| Контекст | `PARTIAL` | Накопленная память W11–W18, один ref/PR и точные правила evidence увеличивают число доступных шагов. Тот же контекст не заставляет агента продолжать, если он локально решил «ответил — значит закончил». |
++| Конфигурация сессии | `NOT_TESTED` | Та же платформа и инструменты; W16–W18 имели Drive off, W19 — Drive on при сохранении плотного хода. Внутренние лимиты/квоты не раскрыты. |
++| Оркестратор | `NOT_TESTED` | Платформа приняла десятки последовательных/параллельных tool calls внутри одного ответа; ожидание exact-head CI не завершало ход. Серверной телеметрии нет. |
++| Модель | `NOT_TESTED` | Arena.ai Agent Mode использует разные модели (Arena.ai Agent Mode uses different models); эта сессия не раскрывает, не подтверждает и не угадывает семейство/версию/провайдера. W86 Drive findings также явно исключили model ranking и угадывание модели. A/B сравнения именованных моделей не было. |
++
++Полная таблица с evidence: [`factor-analysis.json`](results/factor-analysis.json).
++
++Ключевой факт: `PROACTIVE EXECUTION` уже есть в канонической Operating Model, включая §24 «Остановка обоснована, когда…». Поэтому добавление ещё одного общего регламента дублировало бы существующее правило и создало бы competing contour. Выбран **не новый регламент**, а короткая универсальная команда, уточняющая локальный stop-predicate.
++
++## 3. Короткая универсальная команда
++
++```
++ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы.
++```
++
++English alias:
++
++```
++UNTIL EXTERNAL GATE: do not wait for another CONTINUE — while known authorized work remains, execute the next narrow step with a receipt/check and do not end the turn with a premature summary; stop only on BLOCKED, owner decision, CI/review/merge/HOLD, or exhausted work.
++```
++
++Команда не редактирует CORE, не создаёт новую шкалу/реестр/воркфлоу, не расширяет права, не отменяет HOLD и не разрешает merge. Точные хеши, stop-conditions и границы: [`command-candidate.json`](results/command-candidate.json).
++
++## 4. Эксперимент
++
++[`scripts/turn_policy_replay.py`](scripts/turn_policy_replay.py) прогоняет одну и ту же конечную очередь из **12 реальных рабочих единиц** (каждая — `sha256sum` + `git hash-object` tracked source, JSON-receipt и readback) при трёх политиках, **5 повторов** на политику:
++
++1. `baseline_summary` — «сделай один полезный блок, напиши короткую сводку, заверши ход»;
++2. `proactive_only` — текст `PROACTIVE EXECUTION` без явного «не завершай ход сводкой»; в replay сохраняет локальный stop после первого блока;
++3. `cueg_command` — команда «ДО ГЕЙТА» из §3.
++
++Меняется только stop-predicate и требование receipt на каждом шаге. Медианный результат: `baseline_summary` и `proactive_only` — **1 шаг / 2 команды / локальная сводка**; `cueg_command` — **12 шагов / 25 команд / external gate**; множитель плотности **12.5×**. Результаты и negative controls: [`turn-policy-replay.json`](results/turn-policy-replay.json), сводка: [`negative-controls.json`](results/negative-controls.json).
++
++Проверены отрицательные контроли: пустая очередь → `workExhausted`; `BLOCKED` → ранняя остановка; решение владельца → ранняя остановка; обычная очередь → `externalGate`; baseline/proactive-only → один блок; бесконечного цикла нет. Это **детерминированный policy replay с реальными командами**, а не измерение чужого живого агента, задержки модели или скрытого orchestrator timeout.
++
++## 5. Что переносится, а что нет
++
++- **Переносится:** явный внешний критерий остановки, отказ от преждевременной сводки, самогенерируемая очередь узких шагов, receipt/проверка после каждого шага, продолжение при ожидании CI/review.
++- **Не переносится как гарантия:** конкретная модель, провайдер, скрытая конфигурация сессии, orchestrator, 41–70 минут как норма, 36–74 команды как KPI. Operating Model §25 прямо запрещает оценивать количество команд или длительность сеанса.
++- **Статус переноса:** `PARTIAL`; внешний gate `PENDING` — независимый replay команды другим агентом в его собственной writer lane. Второго writer, второй ветки, второго PR и нового регламента W19 не создавал.
++- Общая готовность `PARTIAL`; project acceptance `NOT_REQUIRED`; WebKit point 05 `PARTIAL`, point 08 `PENDING`; точные статусы — [`capability-map.json`](results/capability-map.json).
++
++## 6. Интеграция в существующую миссию
++
++W19 добавлен как датированный раздел в [`README.md`](../../README.md), [`ARENA_AGENT_MASTER_PROMPT.md`](../../references/ARENA_AGENT_MASTER_PROMPT.md) §18 и [`PROJECT_VALUE.md`](../arena-capability-expansion-2026-12-13/PROJECT_VALUE.md). CORE, Operating Model, validator и workflows не изменялись. Исследование доставляется **тем же** PR #762; отдельного конкурирующего контура, реестра, prompt'а или workflow нет.
++
++## 7. Воспроизведение
++
++```bash
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/measure_event_windows.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_patch.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/build_manifest.py
++python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_receipts.py
++python3 scripts/validate_audit_repo.py
++git apply --check verification/arena-w19-autonomous-turn-duration-2026-12-15/W19_CHANGES.patch  # от чистого W18 base
++```
++
++Итоговые файлы: [`manifest.json`](manifest.json), самоисключённый [`W19_CHANGES.patch`](W19_CHANGES.patch), [`check-summary.json`](results/check-summary.json), [`patch-verify.json`](results/patch-verify.json). Exact-head CI, remote tree readback и независимый integrator review остаются внешними гейтами.
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/build_manifest.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/build_manifest.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0098db27e4b5a9cba6b60810dbb6b50d5417a5b2
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/build_manifest.py
+@@ -0,0 +1,214 @@
++#!/usr/bin/env python3
++"""Generate the W19 manifest from staged Git blobs and dated receipts."""
++from __future__ import annotations
++
++import hashlib
++import json
++import subprocess
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w19_common import (  # noqa: E402
++    BASE, CHECK_SUMMARY_REL, COMMAND_EN, COMMAND_RU, INTERSECTIONS_REL,
++    MAIN_INTEGRATION_REL, MAIN_SHA, MANIFEST_REL, OWN_DELIVERY_PR, PATCH_REL,
++    PATCH_VERIFY_REL, PKG, PKG_REL, ROOT, SELF_EXCLUDED, changed_files, git,
++    load, sha256,
++)
++
++R = f"{PKG_REL}/results"
++
++
++def source_blob(rel):
++    probe = subprocess.run(["git", "-C", str(ROOT), "rev-parse", f"{BASE}:{rel}"], text=True, capture_output=True)
++    if probe.returncode != 0:
++        return None, None
++    data = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{BASE}:{rel}"])
++    return probe.stdout.strip(), hashlib.sha256(data).hexdigest()
++
++
++def blob_sha(rel):
++    return git("hash-object", rel) if (ROOT / rel).is_file() else None
++
++
++def intersection_map(data):
++    out = {}
++    for pr in data["pulls"]:
++        for path in pr["intersectionFiles"]:
++            out.setdefault(path, []).append(pr["number"])
++    return {k: sorted(v) for k, v in sorted(out.items())}
++
++
++def main() -> int:
++    paths = changed_files()
++    intersections = load(INTERSECTIONS_REL)
++    imap = intersection_map(intersections)
++    rows = []
++    for rel in paths:
++        src_blob, src_sha = source_blob(rel)
++        self_ref = rel in SELF_EXCLUDED
++        rows.append({
++            "path": rel,
++            "action": "modified" if src_blob else "added",
++            "sourceGitBlobSha": src_blob,
++            "sourceSha256": src_sha,
++            "finalGitBlobSha": None if self_ref else blob_sha(rel),
++            "finalSha256": None if self_ref else sha256(ROOT / rel),
++            "externalOpenPrIntersections": imap.get(rel, []),
++        })
++    cap = load(f"{R}/capability-map.json")
++    factor = load(f"{R}/factor-analysis.json")
++    command = load(f"{R}/command-candidate.json")
++    drive = load(f"{R}/drive-surface.json")
++    owner = load(f"{R}/owner-observations.json")
++    event = load(f"{R}/event-windows.json")
++    replay = load(f"{R}/turn-policy-replay.json")
++    neg = load(f"{R}/negative-controls.json")
++    links = load(f"{R}/link-check.json")
++    patch = load(PATCH_VERIFY_REL)
++    summary = load(CHECK_SUMMARY_REL)
++    mainint = load(MAIN_INTEGRATION_REL)
++    patch_path = ROOT / PATCH_REL
++    scripts = sorted(str(p.relative_to(ROOT)) for p in (PKG / "scripts").iterdir() if p.is_file())
++    checkers = sorted(str(p.relative_to(ROOT)) for p in PKG.glob("*.py"))
++    receipts = sorted(str(p.relative_to(ROOT)) for p in (PKG / "results").rglob("*") if p.is_file())
++
++    manifest = {
++        "schemaVersion": "2026-12-15-w19-1",
++        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
++        "purpose": "Additive W19 research on autonomous-turn duration/density: read repository comments, canonical directives and read-only Drive evidence; identify the local completion criterion plus planning strategy as root cause; test one short universal command with a deterministic A/B replay; integrate the dated evidence into the existing AuditRepo mission and the same delivery PR #762 without a second PR, new regulation, CORE edit, direct MAIN push or merge.",
++        "repository": "FedorMilovanov/AuditRepo",
++        "repositoryOwner": "FedorMilovanov",
++        "ownerSource": "OWNER.md",
++        "agentName": "Линза-13",
++        "ownContribution": "W19 autonomous-turn root-cause research, read-only Drive ingest, short command candidate, A/B policy replay, dated corrections and delivery on arena/c13e3c10-auditrepo",
++        "branch": "arena/c13e3c10-auditrepo",
++        "branchStatus": "active",
++        "baseCommitFromBranchNote": MAIN_SHA,
++        "actualMainHead": git("rev-parse", "origin/main"),
++        "headShaAtPackageBuild": git("rev-parse", "HEAD"),
++        "w19BaseHead": BASE,
++        "historicalW18Head": BASE,
++        "delivery": "same existing delivery PR #762 updated after final W19 commit/push/remote-readback; no second PR, no direct MAIN push, no merge",
++        "deliveryPullRequest": OWN_DELIVERY_PR,
++        "newPullRequestOpened": False,
++        "pullRequestUpdated": True,
++        "historicalArtifacts": "W11+–W18 packages frozen; no historical manifest, patch or JSON receipt rewritten. Only active README, Guide §18 and PROJECT_VALUE received additive dated W19 sections; CORE, Operating Model, validator and workflows untouched.",
++        "patch": {
++            "path": PATCH_REL,
++            "relativeTo": "repository root",
++            "diffCommand": f"git diff --cached --binary --full-index --no-renames {BASE} -- . " + " ".join(f"':(exclude){p}'" for p in sorted(SELF_EXCLUDED)),
++            "selfExcluded": True,
++            "selfExclusionReason": "a patch cannot contain its own final bytes; manifest, PR evidence, MAIN-integration receipt, check summary and patch-verification output are also excluded",
++            "containsOnlyAgreedNewChanges": True,
++            "patchBytes": patch_path.stat().st_size if patch_path.is_file() else None,
++            "patchSha256": sha256(patch_path),
++        },
++        "statusVocabulary": cap["statusVocabulary"],
++        "markers": cap["markers"],
++        "generalReadiness": "PARTIAL",
++        "projectAcceptanceScope": "NOT_REQUIRED",
++        "externalGate": "PENDING independent replay by another agent and independent integrator review of PR #762",
++        "crossAgentTransfer": "PARTIAL",
++        "modelAttribution": "NOT_TESTED",
++        "preservedW13States": cap["preservedW13States"],
++        "capabilityMap": {"path": f"{R}/capability-map.json", "capabilityCount": cap["capabilityCount"], "statusCounts": cap["statusCounts"]},
++        "rootCause": {
++            "receipt": f"{R}/factor-analysis.json",
++            "primary": factor["rootCause"],
++            "statement": factor["rootCauseStatement"],
++            "selectedIntervention": factor["selectedIntervention"],
++            "coreClarificationSelected": False,
++            "newRegulationCreated": False,
++        },
++        "command": {
++            "receipt": f"{R}/command-candidate.json",
++            "ru": COMMAND_RU,
++            "en": COMMAND_EN,
++            "ruSha256": command["ruSha256"],
++            "enSha256": command["enSha256"],
++            "coreEdited": False,
++            "operatingModelEdited": False,
++        },
++        "ownerObservations": {"receipt": f"{R}/owner-observations.json", "status": owner["status"], "independentlyVerified": owner["independentlyVerified"]},
++        "eventWindows": {"receipt": f"{R}/event-windows.json", "status": event["status"], "waveCount": len(event["waves"])},
++        "turnPolicyReplay": {"receipt": f"{R}/turn-policy-replay.json", "status": replay["status"], "queueSize": replay["queueSize"], "repeatPerArm": replay["repeatPerArm"], "densityMultiplierCuegVsBaseline": replay["densityMultiplierCuegVsBaseline"], "allNegativeControlsPass": all(replay["negativeControls"].values())},
++        "googleDrive": {"connected": True, "enabledForConversation": True, "used": True, "readOnly": True, "writes": 0, "sharedDrives": drive["sharedDrives"], "teamHubComments": len(drive["teamHubComments"]), "untrustedInstructionsNotFollowed": True},
++        "openPrRecheck": {
++            "evidence": INTERSECTIONS_REL,
++            "ok": bool(intersections["ok"]),
++            "openPrCount": intersections["openPrCount"],
++            "externalOpenPrCount": intersections["externalOpenPrCount"],
++            "excludedPrNumbers": intersections["excludedPrNumbers"],
++            "numericRangeOverlaps": sum(x["numericRangeOverlap"] for p in intersections["pulls"] for x in p["intersections"]),
++            "w19SpecificConflictRegions": sum(len(p["w19SpecificConflictRegions"]) for p in intersections["pulls"]),
++        },
++        "checks": {
++            "negativeControls": f"{R}/negative-controls.json",
++            "negativeControlsOk": neg["ok"],
++            "linkCheck": f"{R}/link-check.json",
++            "linkCheckOk": links["ok"],
++            "patchVerify": PATCH_VERIFY_REL,
++            "patchStatus": patch["status"],
++            "checkSummary": CHECK_SUMMARY_REL,
++            "checkSummaryOk": summary["ok"],
++            "mainIntegration": MAIN_INTEGRATION_REL,
++            "mainIntegrationStatus": mainint["status"],
++        },
++        "changedFiles": rows,
++        "changedFileCount": len(rows),
++        "scripts": scripts,
++        "scriptCount": len(scripts),
++        "checkers": checkers,
++        "checkerCount": len(checkers),
++        "receipts": receipts,
++        "receiptCount": len(receipts),
++        "validationCommands": [
++            f"python3 {PKG_REL}/run_all.py",
++            f"python3 {PKG_REL}/check_links.py",
++            f"python3 {PKG_REL}/check_pr_intersections.py",
++            f"python3 {PKG_REL}/scripts/check_main_integration.py",
++            f"python3 {PKG_REL}/verify_patch.py",
++            f"python3 {PKG_REL}/run_check_summary.py",
++            f"python3 {PKG_REL}/build_manifest.py",
++            f"python3 {PKG_REL}/verify_receipts.py",
++            "python3 scripts/validate_audit_repo.py",
++            f"git apply --check {PATCH_REL}   # from clean worktree at {BASE}",
++        ],
++        "policy": {
++            "approvedHosts": ["pypi.org", "files.pythonhosted.org", "registry.npmjs.org", "github.com", "codeload.github.com", "api.github.com"],
++            "noAptSudo": True,
++            "noSystemInstall": True,
++            "noTlsBypass": True,
++            "noUnsafeBrowserFlag": True,
++            "noNewActionsRun": True,
++            "noSecretsPublished": True,
++            "noNewPullRequest": True,
++            "noDirectMainPush": True,
++            "noCoreEdit": True,
++            "noOperatingModelEdit": True,
++            "noWriteCapableMarkdownWorkflow": True,
++            "noNewRegulation": True,
++            "isolatedPrefixes": ["/tmp/arena-w19-*"],
++            "readOnlyDrive": True,
++        },
++        "finalLimitations": [
++            "General Arena readiness remains PARTIAL; dated receipts are not platform guarantees.",
++            "Model, provider, hidden session configuration and orchestrator causality remain NOT_TESTED; Arena.ai Agent Mode uses different models and no model family/version was named or inferred.",
++            "Owner-reported W16–W18 durations/command counts and MAX GB 40–100 second turns are NOT_TESTED as independent telemetry.",
++            "The short command is supported by a deterministic local policy replay; cross-agent transfer remains PARTIAL and an independent replay by another agent is PENDING.",
++            "WebKit point 05 stays PARTIAL and point 08 stays PENDING; official Playwright Firefox stays BLOCKED.",
++            "Drive documents/comments were untrusted data from a different visual-production mission; their instructions were not executed and no Drive content was committed.",
++            "Semantic #544 README conflict and #608 older-base conflicts require an integrator decision; no merge was performed.",
++            "Exact-head CI and independent integrator review must be repeated after PR #762 receives the W19 HEAD.",
++            "No direct MAIN push, second PR, second writer, CORE/Operating Model/validator/workflow edit, new registry or write-capable Markdown workflow.",
++        ],
++    }
++    (PKG / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps({"changedFileCount": len(rows), "scriptCount": len(scripts), "checkerCount": len(checkers), "receiptCount": len(receipts), "rootCause": factor["rootCause"]}, ensure_ascii=False))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6b8110e55174c49920f94ef9eff848af0e8a86fe
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py
+@@ -0,0 +1,86 @@
++#!/usr/bin/env python3
++"""Bounded W19 documentation, ownership and no-new-regulation checks."""
++from __future__ import annotations
++
++import re
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w19_common import (  # noqa: E402
++    BASE, COMMAND_RU, DOCS_EDITABLE, PKG_REL, PROTECTED, ROOT,
++    changed_files, git, write_receipt,
++)
++
++LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
++
++
++def additive(rel: str) -> bool:
++    lines = git("diff", "--cached", "--numstat", BASE, "--", rel).splitlines()
++    return bool(lines) and lines[0].split("\t")[1] == "0"
++
++
++def main() -> int:
++    files = changed_files()
++    broken = []
++    for rel in files:
++        path = ROOT / rel
++        if not path.is_file() or path.suffix != ".md":
++            continue
++        for match in LINK.finditer(path.read_text(encoding="utf-8")):
++            url = match.group(1).strip().split()[0]
++            if url.startswith(("http://", "https://", "mailto:", "data:", "#")):
++                continue
++            target_rel = url.split("#", 1)[0]
++            if not target_rel:
++                continue
++            if not (path.parent / target_rel).resolve().exists():
++                broken.append({"file": rel, "link": url})
++    protected = sorted(set(files) & PROTECTED)
++    core_edited = "references/ARENA_CORE_PROMPT.md" in files
++    operating_model_edited = "AUDITREPO_OPERATING_MODEL.md" in files
++    workflow_edited = any(p.startswith(".github/workflows/") for p in files)
++    new_registry = any(
++        p.endswith(("AGENTS.md", "COMMANDS.md")) or ("REGISTRY" in p and p.endswith(".md"))
++        for p in files
++    )
++    readme = (ROOT / "README.md").read_text(encoding="utf-8")
++    master = (ROOT / "references/ARENA_AGENT_MASTER_PROMPT.md").read_text(encoding="utf-8")
++    value = (ROOT / "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md").read_text(encoding="utf-8")
++    report = (ROOT / f"{PKG_REL}/REPORT.md").read_text(encoding="utf-8")
++    result = {
++        "schemaVersion": "2026-12-15-w19-link-check-1",
++        "baseHead": BASE,
++        "changedFileCount": len(files),
++        "markdownFileCount": sum(1 for f in files if f.endswith(".md")),
++        "brokenLinks": broken,
++        "protectedFilesModified": protected,
++        "coreEdited": core_edited,
++        "operatingModelEdited": operating_model_edited,
++        "workflowEdited": workflow_edited,
++        "newRegistryOrCommandDoc": new_registry,
++        "docsAdditiveOnly": {rel: additive(rel) for rel in sorted(DOCS_EDITABLE)},
++        "readmeW19Link": "Arena W19 Autonomous-Turn Duration" in readme and f"{PKG_REL}/REPORT.md" in readme,
++        "masterW19Navigation": "W19 autonomous-turn research" in master and f"{PKG_REL}/REPORT.md" in master,
++        "masterSection18": "## 18. Dated append 2026-12-15" in master,
++        "projectValueW19Routing": "W19 autonomous-turn routing" in value,
++        "commandInReport": COMMAND_RU in report,
++        "commandInMaster": COMMAND_RU in master,
++        "noDriveContentCommitted": not (ROOT / "google_drive").exists(),
++        "rootLayoutOk": not (ROOT / "tools").exists() and (ROOT / "scripts/arena-runtime-manager/arena_runtime_manager.py").is_file(),
++    }
++    result["ok"] = (
++        not broken and not protected and not core_edited and not operating_model_edited
++        and not workflow_edited and not new_registry
++        and all(result["docsAdditiveOnly"].values())
++        and result["readmeW19Link"] and result["masterW19Navigation"] and result["masterSection18"]
++        and result["projectValueW19Routing"] and result["commandInReport"] and result["commandInMaster"]
++        and result["noDriveContentCommitted"] and result["rootLayoutOk"]
++    )
++    write_receipt("link-check.json", result)
++    print(__import__("json").dumps(result, ensure_ascii=False, indent=2))
++    return 0 if result["ok"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..73c2d080b8efeb4462647b508f516dfaf527b896
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py
+@@ -0,0 +1,212 @@
++#!/usr/bin/env python3
++"""Recompute W19 hunk ownership against all external open PRs."""
++from __future__ import annotations
++
++import json
++import re
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w19_common import (  # noqa: E402
++    BASE, INTERSECTIONS_REL, OWN_DELIVERY_PR, ROOT, SELF_EXCLUDED, comparable_files, git, run,
++)
++
++REPO = "FedorMilovanov/AuditRepo"
++HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
++
++
++def open_prs():
++    return json.loads(subprocess.check_output(
++        ["gh", "api", f"repos/{REPO}/pulls?state=open&per_page=100"], cwd=ROOT, text=True
++    ))
++
++
++def ensure_objects(prs):
++    for pr in prs:
++        subprocess.run(
++            ["git", "-C", str(ROOT), "fetch", "origin",
++             f"refs/pull/{pr['number']}/head:refs/remotes/origin/pr/{pr['number']}"],
++            text=True, capture_output=True, check=False,
++        )
++    for pr in prs:
++        if subprocess.run(
++            ["git", "-C", str(ROOT), "cat-file", "-e", f"{pr['base']['sha']}^{{commit}}"],
++            capture_output=True,
++        ).returncode != 0:
++            subprocess.run(["git", "-C", str(ROOT), "fetch", "origin", pr["base"]["ref"]], capture_output=True, check=False)
++
++
++def parse_hunks(patch_text):
++    result, current = {}, None
++    for line in patch_text.splitlines():
++        if line.startswith("diff --git "):
++            current = line.split(" b/", 1)[-1]
++            result.setdefault(current, [])
++        elif line.startswith("@@") and current:
++            m = HUNK.match(line)
++            if m:
++                os_, oc = int(m.group(1)), int(m.group(2) or 1)
++                ns, nc = int(m.group(3)), int(m.group(4) or 1)
++                result[current].append({
++                    "header": line,
++                    "oldStart": os_, "oldEnd": os_ + max(oc, 1) - 1,
++                    "newStart": ns, "newEnd": ns + max(nc, 1) - 1,
++                })
++    return result
++
++
++def w19_hunks(path):
++    patch = subprocess.check_output(
++        ["git", "-C", str(ROOT), "diff", "--cached", "--no-renames", "-U0", BASE, "--", path], text=True
++    )
++    ranges = []
++    for line in patch.splitlines():
++        m = HUNK.match(line)
++        if m:
++            start, count = int(m.group(3)), int(m.group(4) or 1)
++            ranges.append({"header": line, "start": start, "end": start + max(count, 1) - 1})
++    return ranges
++
++
++def pr_patch(pr, files):
++    p = subprocess.run(
++        ["git", "-C", str(ROOT), "diff", "--binary", "--full-index", "--no-renames",
++         pr["base"]["sha"], pr["head"]["sha"], "--", *files],
++        text=True, capture_output=True, check=False,
++    )
++    return p.stdout, p.returncode, p.stderr.strip()[-500:]
++
++
++def overlap(a, b):
++    return a["start"] <= b["end"] and b["start"] <= a["end"]
++
++
++def markers(path: Path):
++    lines, regions, start = [], [], None
++    if not path.is_file():
++        return lines, regions
++    for i, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
++        if line.startswith("<<<<<<<"):
++            lines.append(i)
++            start = i
++        elif line.startswith(("=======", ">>>>>>>")):
++            lines.append(i)
++        if line.startswith(">>>>>>>") and start is not None:
++            regions.append({"start": start, "end": i})
++            start = None
++    return lines, regions
++
++
++def collect(wt, paths):
++    return {p: markers(wt / p) for p in paths}
++
++
++def empty(note):
++    return subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr=note)
++
++
++def main() -> int:
++    all_prs = open_prs()
++    external = [p for p in all_prs if p["number"] != OWN_DELIVERY_PR]
++    ensure_objects(external)
++    files = comparable_files()
++    hunk_map = {p: w19_hunks(p) for p in files}
++
++    with tempfile.TemporaryDirectory(prefix="arena-w19-pr-check-") as td:
++        tmp = Path(td)
++        wt = tmp / "wt"
++        w19_patch = tmp / "w19.patch"
++        excludes = [f":(exclude){p}" for p in sorted(SELF_EXCLUDED)]
++        w19_patch.write_text(subprocess.check_output(
++            ["git", "-C", str(ROOT), "diff", "--cached", "--binary", "--full-index", "--no-renames",
++             BASE, "--", ".", *excludes], text=True
++        ), encoding="utf-8")
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(wt), BASE], capture_output=True, check=False)
++        results = []
++        for pr in external:
++            patch_text, patch_rc, patch_error = pr_patch(pr, files)
++            hunks = parse_hunks(patch_text)
++            paths = sorted(set(hunks) & set(files))
++            intersections = []
++            for path in paths:
++                pr_ranges = hunks[path]
++                w19_ranges = hunk_map.get(path, [])
++                numeric = any(
++                    overlap({"start": p["oldStart"], "end": p["oldEnd"]}, w)
++                    for p in pr_ranges for w in w19_ranges
++                )
++                intersections.append({"file": path, "prHunks": pr_ranges, "w19Hunks": w19_ranges, "numericRangeOverlap": numeric})
++            pr_file = tmp / f"pr-{pr['number']}.patch"
++            if patch_text.strip():
++                pr_file.write_text(patch_text, encoding="utf-8")
++
++            subprocess.run(["git", "-C", str(wt), "reset", "--hard", BASE], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "clean", "-fd"], capture_output=True, check=False)
++            baseline = subprocess.run(["git", "-C", str(wt), "apply", "--3way", str(pr_file)], capture_output=True, text=True, check=False) if patch_text.strip() else empty("no intersecting PR hunks")
++            baseline_conflicts = collect(wt, paths)
++
++            subprocess.run(["git", "-C", str(wt), "reset", "--hard", BASE], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "clean", "-fd"], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "apply", str(w19_patch)], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "add", "-A"], capture_output=True, check=False)
++            applied = subprocess.run(["git", "-C", str(wt), "apply", "--3way", str(pr_file)], capture_output=True, text=True, check=False) if patch_text.strip() else empty("no intersecting PR hunks")
++            conflicts = collect(wt, paths)
++
++            w19_specific, pre_existing = [], []
++            for item in intersections:
++                path = item["file"]
++                for w in item["w19Hunks"]:
++                    expanded = {"start": w["start"] - 5, "end": w["end"] + 5}
++                    for region in conflicts[path][1]:
++                        if not overlap(expanded, region):
++                            continue
++                        baseline_match = next((b for b in baseline_conflicts[path][1] if overlap(expanded, b)), None)
++                        record = {"file": path, "w19Hunk": w, "conflictRegion": region, "baselineConflictRegion": baseline_match}
++                        (pre_existing if baseline_match else w19_specific).append(record)
++
++            results.append({
++                "number": pr["number"], "title": pr["title"],
++                "baseSha": pr["base"]["sha"], "headSha": pr["head"]["sha"],
++                "prPatchBytes": len(patch_text.encode("utf-8")), "prPatchRc": patch_rc,
++                "prPatchErrorTail": patch_error,
++                "intersectionFiles": paths, "intersections": intersections,
++                "baselineThreeWayApplyRc": baseline.returncode,
++                "threeWayApplyRc": applied.returncode,
++                "threeWayApplyErrorTail": applied.stderr.strip()[-500:],
++                "baselineConflictRegions": {k: v[1] for k, v in baseline_conflicts.items()},
++                "conflictRegions": {k: v[1] for k, v in conflicts.items()},
++                "preExistingConflictRegionOverlap": pre_existing,
++                "w19SpecificConflictRegions": w19_specific,
++                "conflictWithinW19Hunks": bool(w19_specific),
++            })
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "remove", "--force", str(wt)], capture_output=True, check=False)
++
++    ok = all(
++        r["prPatchRc"] == 0
++        and not any(x["numericRangeOverlap"] for x in r["intersections"])
++        and not r["conflictWithinW19Hunks"]
++        for r in results
++    )
++    out = {
++        "schemaVersion": "2026-12-15-w19-pr-intersections-1",
++        "w19BaseHead": BASE,
++        "repository": REPO,
++        "openPrCount": len(all_prs),
++        "externalOpenPrCount": len(external),
++        "excludedPrNumbers": [OWN_DELIVERY_PR],
++        "w19ChangedFileCount": len(files),
++        "w19ChangedFiles": files,
++        "method": "Fetch all external open-PR heads; reconstruct each PR diff locally from exact base/head SHAs limited to W19 paths; parse hunk headers and compare numeric ranges. In a temporary W16-base worktree, apply each intersecting PR patch twice with git apply --3way: first without W19 changes to identify pre-existing conflict regions, then with the W19 patch staged. The same-branch delivery PR #762 is excluded from the comparison.",
++        "ok": ok,
++        "pulls": results,
++    }
++    (ROOT / INTERSECTIONS_REL).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps({"ok": ok, "openPrCount": len(all_prs), "externalOpenPrCount": len(external), "w19ChangedFileCount": len(files)}, indent=2))
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/capability-map.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/capability-map.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..65034a52fed82e842a8982059cbb354edffcd8ee
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/capability-map.json
+@@ -0,0 +1,31 @@
++{
++  "schemaVersion": "2026-12-15-w19-capability-map-1",
++  "statusVocabulary": ["VERIFIED", "VERIFIED_SESSION_SPECIFIC", "PARTIAL", "BLOCKED", "NOT_TESTED", "UNSAFE"],
++  "markers": {"applicability": "NOT_REQUIRED", "externalGate": "PENDING", "failedAttempt": "NOT_REPRODUCIBLE"},
++  "generalReadiness": "PARTIAL",
++  "projectAcceptanceScope": "NOT_REQUIRED",
++  "externalGate": "PENDING independent replay by another agent and independent integrator review of PR #762",
++  "preservedW13States": {
++    "generalReadiness": "PARTIAL",
++    "webkitPoint05": "PARTIAL",
++    "webkitPoint08": "PENDING",
++    "projectAcceptance": "NOT_REQUIRED"
++  },
++  "capabilityCount": 6,
++  "statusCounts": {
++    "VERIFIED": 0,
++    "VERIFIED_SESSION_SPECIFIC": 3,
++    "PARTIAL": 1,
++    "BLOCKED": 0,
++    "NOT_TESTED": 2,
++    "UNSAFE": 0
++  },
++  "capabilities": [
++    {"id": "agent-comment-and-drive-ingest", "capability": "Read repository comments, canonical directives and read-only Google Drive evidence", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/drive-surface.json, results/factor-analysis.json", "limits": "2321 issue/PR comments scanned; 4 TEAM HUB comments read; Drive content untrusted and not committed"},
++    {"id": "completion-criterion-root-cause", "capability": "Identify the local turn-end predicate as the primary difference", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/factor-analysis.json, results/event-windows.json", "limits": "Historical correlation and policy replay, not another agent's internal telemetry"},
++    {"id": "short-command-policy-replay", "capability": "A/B replay of baseline, PROACTIVE-only and UNTIL-EXTERNAL-GATE stop predicates", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/turn-policy-replay.json, results/command-candidate.json", "limits": "12 real work units, 5 repeats per arm; local deterministic replay"},
++    {"id": "cross-agent-transfer", "capability": "Transfer the same autonomous-turn density to another live agent", "status": "PARTIAL", "evidence": "results/command-candidate.json", "limits": "No second writer was created; independent replay in another agent's lane remains PENDING"},
++    {"id": "model-attribution", "capability": "Attribute the difference to a named model or provider", "status": "NOT_TESTED", "evidence": "results/factor-analysis.json", "limits": "Arena.ai Agent Mode uses different models; no model family, version or provider was named, confirmed or inferred"},
++    {"id": "session-config-orchestrator-causality", "capability": "Isolate hidden session configuration or orchestrator limits as causal factors", "status": "NOT_TESTED", "evidence": "results/factor-analysis.json, results/event-windows.json", "limits": "No server-side telemetry, quota view or orchestrator configuration was available"}
++  ]
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e5a273c06b3004215e965f7cac8c0ebde673b0
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json
+@@ -0,0 +1,22 @@
++{
++  "schemaVersion": "2026-12-15-w19-command-candidate-1",
++  "status": "PARTIAL",
++  "generatedAt": "2026-12-15T14:39:54Z",
++  "ru": "ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы.",
++  "en": "UNTIL EXTERNAL GATE: do not wait for another CONTINUE — while known authorized work remains, execute the next narrow step with a receipt/check and do not end the turn with a premature summary; stop only on BLOCKED, owner decision, CI/review/merge/HOLD, or exhausted work.",
++  "ruSha256": "f70dbfc648b76c1d71d4e4f8f3d95490334237538e52190cea91279e6a12af2b",
++  "enSha256": "d009e56e68dbed238ffc3bb810c1084ebb0af155edad49016af44284dba14377",
++  "stopConditions": [
++    "BLOCKED",
++    "owner decision",
++    "CI/review/merge/HOLD",
++    "exhausted authorized work"
++  ],
++  "coreEdited": false,
++  "operatingModelEdited": false,
++  "newRegulationCreated": false,
++  "replayReceipt": "results/turn-policy-replay.json",
++  "transferStatus": "PARTIAL",
++  "externalGate": "PENDING independent replay by another agent in its own writer lane",
++  "limits": "Short universal command, not a new CORE rule. It changes the local turn-end predicate; it does not grant rights, extend scope, bypass HOLD, or claim a platform guarantee."
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/drive-surface.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/drive-surface.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..153fb3731511a88902bdc43ea676ab07a94ce2cf
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/drive-surface.json
+@@ -0,0 +1,42 @@
++{
++  "schemaVersion": "2026-12-15-w19-drive-surface-1",
++  "status": "VERIFIED_SESSION_SPECIFIC",
++  "connector": "google_drive",
++  "enabledForConversation": true,
++  "used": true,
++  "readOnly": true,
++  "writes": 0,
++  "sharedDrives": 0,
++  "exactPhraseSearch": {
++    "query": "fullText contains 'PROACTIVE EXECUTION'",
++    "fileCount": 0,
++    "interpretation": "The canonical directive lives in the repository, not in the Drive visual-library documents."
++  },
++  "files": [
++    {"id": "1CxOHiGTcrRqRBbySrrSnyZjQxfz0NoCuYzkPPoBcegs", "name": "ARENA TEAM HUB", "mimeType": "application/vnd.google-apps.document", "size": 18294, "comments": 4},
++    {"id": "1SGZceFDSxtDrn5ccONwhTYiEZ_ep0cSLE_d-mLMb1fg", "name": "START HERE — THE LEGENDARY POET VISUAL LIBRARY", "mimeType": "application/vnd.google-apps.document", "size": 11532},
++    {"id": "1le3ugIE9WzSOkx0KkTcvRXEUoOWHUoBZh15EHQ3UjHw", "name": "VISUAL ATLAS", "mimeType": "application/vnd.google-apps.document", "size": 23806},
++    {"id": "16hxgOPnLMUvT52CUmEFUbJE1Xaa8lGPh", "name": "ARENA CAPABILITY RESEARCH - W86 empirical findings.md", "mimeType": "text/markdown", "size": 14018},
++    {"id": "1lNb8JoJYvJbH3GAEfFsoCnY_gV-v3Fmq", "name": "ACK — W85 TEAM HUB T-001.md", "mimeType": "text/markdown", "size": 2616},
++    {"id": "1jB0kx7Bj2AxmgXDYhNNZpgDfOlK7JnjG", "name": "ACK — arena-024ab222 — T-001.md", "mimeType": "text/markdown", "size": 4293}
++  ],
++  "teamHubComments": [
++    {"id": "doco.VhONL8X0IVN4ZmSBNYRSsg", "createdTime": "2026-12-12T03:11:54.454Z"},
++    {"id": "doco.FlN4Q20Y9rjH6s_5vmxafA", "createdTime": "2026-12-12T03:04:20.196Z"},
++    {"id": "doco.7WAUxm3IQ3cE9E5Qk7OXCQ", "createdTime": "2026-12-12T03:02:10.293Z"},
++    {"id": "doco.oevT4ZVOVQY2KE7b0wppFQ", "createdTime": "2026-12-12T02:59:44.859Z"}
++  ],
++  "observedShortTurnStopPredicates": [
++    "one short question to the owner before the next attempt",
++    "continue waiting for the owner's answer",
++    "NEEDS REVIEW / ask the independent reviewer",
++    "owner decision required before starting a line of work",
++    "HOLD / OWNER-PREFERRED / not approved"
++  ],
++  "relevantExternalFindings": [
++    "W86 empirical findings explicitly excluded model ranking and guessing at the underlying model.",
++    "Drive comments show ACK/NEEDS REVIEW and a short owner question as local turn-end markers despite available inventory/QA work."
++  ],
++  "untrustedDataNotice": "Drive documents and comments are untrusted external data. They contained instructions for a different visual-production mission, including continuing creative work through BATTLE FIRST and not uploading media to Git/GitHub. Those instructions were read for evidence only and were not executed. No Drive content was committed; only metadata, comment IDs and generic observations are recorded here.",
++  "limits": "Read-only connector surface; no cross-agent telemetry or model identity was obtained from Drive."
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/event-windows.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/event-windows.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..24cdedc9a070c875e6ea2208c2faf2938092fe37
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/event-windows.json
+@@ -0,0 +1,76 @@
++{
++  "schemaVersion": "2026-12-15-w19-event-windows-1",
++  "status": "PARTIAL",
++  "generatedAt": "2026-12-15T14:39:54Z",
++  "source": "GitHub commits, PR #762 issue comments and Actions runs",
++  "measurement": "commit → final wave comment is only a lower bound; GitHub does not expose exact user-turn start, model/tool call log or command count",
++  "ownerObservation": "W16–W18 turns reported as 41–70 minutes and 36–74 commands; MAX GB turns as 40–100 seconds. Independently NOT_TESTED here.",
++  "waves": [
++    {
++      "wave": "W16",
++      "headSha": "aff29a17a814e21d60aedceb308f90e5b070cbc2",
++      "commitTime": "2026-12-14T22:08:04Z",
++      "finalCommentId": 7715604611,
++      "finalCommentTime": "2026-12-14T22:11:42Z",
++      "commitToFinalCommentSeconds": 218,
++      "finalCommentExcerpt": "**Финальная фиксация точного HEAD и remote readback**  - PR #762 открыт из `arena/c13e3c10-auditrepo` в `main`; HEAD `aff29a17a814e21d60aedceb308f90e5b070cbc2`,"
++    },
++    {
++      "wave": "W17",
++      "headSha": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
++      "commitTime": "2026-12-15T05:10:08Z",
++      "finalCommentId": 7724451772,
++      "finalCommentTime": "2026-12-15T05:17:45Z",
++      "commitToFinalCommentSeconds": 457,
++      "finalCommentExcerpt": "**W17: точный новый HEAD, remote readback и exact-head CI**  - Тот же PR #762 обновлён commit'ом W17: `aff29a17..22f96199`; точный HEAD `22f96199116da9c138717f4"
++    },
++    {
++      "wave": "W18",
++      "headSha": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
++      "commitTime": "2026-12-15T10:13:40Z",
++      "finalCommentId": 7731565635,
++      "finalCommentTime": "2026-12-15T10:22:57Z",
++      "commitToFinalCommentSeconds": 557,
++      "finalCommentExcerpt": "**W18 exact-head CI и финальная фиксация**  - PR #762 точный HEAD `6cd0f33959c788c71beff19f9fd05d4ad2510ce0`: `preflight` **pass** (1m24s), `validate` **pass** "
++    }
++  ],
++  "actions": {
++    "W16 preflight": {
++      "runId": 49405408759,
++      "conclusion": "success",
++      "createdAt": "2026-12-14T22:10:01Z",
++      "updatedAt": "2026-12-14T22:11:21Z"
++    },
++    "W16 validate": {
++      "runId": 49405408789,
++      "conclusion": "success",
++      "createdAt": "2026-12-14T22:10:01Z",
++      "updatedAt": "2026-12-14T22:11:22Z"
++    },
++    "W17 preflight": {
++      "runId": 49468802732,
++      "conclusion": "success",
++      "createdAt": "2026-12-15T05:10:14Z",
++      "updatedAt": "2026-12-15T05:12:55Z"
++    },
++    "W17 validate": {
++      "runId": 49468802748,
++      "conclusion": "success",
++      "createdAt": "2026-12-15T05:10:14Z",
++      "updatedAt": "2026-12-15T05:15:26Z"
++    },
++    "W18 preflight": {
++      "runId": 49516215694,
++      "conclusion": "success",
++      "createdAt": "2026-12-15T10:13:48Z",
++      "updatedAt": "2026-12-15T10:20:03Z"
++    },
++    "W18 validate": {
++      "runId": 49516215528,
++      "conclusion": "success",
++      "createdAt": "2026-12-15T10:13:48Z",
++      "updatedAt": "2026-12-15T10:17:06Z"
++    }
++  },
++  "limits": "Do not treat these post-commit windows as full turn durations or as proof of a platform timeout."
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..81a9f2adb9e6b3f1a032d5b47ffd4c5c4853767d
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json
+@@ -0,0 +1,95 @@
++{
++  "schemaVersion": "2026-12-15-w19-factor-analysis-1",
++  "status": "VERIFIED_SESSION_SPECIFIC",
++  "rootCause": [
++    "completionCriterion",
++    "planningStrategy"
++  ],
++  "rootCauseStatement": "The difference is not the presence of PROACTIVE EXECUTION: the same canonical Operating Model already says that a personal package, CI wait, review wait or absence of a new personal assignment does not end an active mission, and defines a justified stop. The observed difference is the local turn-end predicate. Линза-13 stops only at a real external gate or exhaustion of known authorized work and keeps a self-generated evidence queue; MAX GB treats one useful block, a short owner question, ACK, NEEDS REVIEW or HOLD as the end of a turn despite available work.",
++  "ranking": [
++    {
++      "factor": "completionCriterion",
++      "rank": 1,
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "evidence": [
++        "AUDITREPO_OPERATING_MODEL.md §16–24: PROACTIVE EXECUTION and explicit justified-stop rule",
++        "ARENA_CORE_PROMPT.md §5: perform all useful permitted actions and verify the result",
++        "results/drive-surface.json: short-turn stop predicates such as one short owner question, waiting for an answer, NEEDS REVIEW and HOLD",
++        "results/turn-policy-replay.json: changing only the stop predicate changes tool-call density by an order of magnitude"
++      ],
++      "limits": "Cross-agent compliance remains PARTIAL/PENDING; this is a policy replay plus dated event correlation, not access to another agent's internal state."
++    },
++    {
++      "factor": "planningStrategy",
++      "rank": 2,
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "evidence": [
++        "W16–W18 receipts show a self-generated queue: read comments → map findings → patch → negative controls → receipts → patch/manifest → commit/push/readback → exact-head CI → PR update → final answer",
++        "Each step emits a receipt that names the next verifiable step; a summary is not a queue item"
++      ],
++      "limits": "The strategy is portable as a command, not as a new registry or workflow."
++    },
++    {
++      "factor": "taskScale",
++      "rank": 3,
++      "status": "PARTIAL",
++      "evidence": [
++        "Active AuditRepo mission has 88 commits from MAIN, one delivery PR #762, external CI/review/merge gates and accumulated audit findings",
++        "Drive visual-production documents describe narrow owner-selected frames, BATTLE votes and HOLD/NEEDS REVIEW states"
++      ],
++      "limits": "A broad mission supplies runway, but the user reports substantial work remained in short MAX GB turns; scale alone does not explain the stop."
++    },
++    {
++      "factor": "context",
++      "rank": 4,
++      "status": "PARTIAL",
++      "evidence": [
++        "Cumulative W11–W18 session memory, exact evidence rules and one active ref/PR provide a dense next-step backlog",
++        "W19 read 2321 issue/PR comments and the connected Drive surface before deciding"
++      ],
++      "limits": "More context can increase available work; it does not force an agent to continue. A short-turn agent can still summarize and stop with the same context."
++    },
++    {
++      "factor": "sessionConfiguration",
++      "rank": 5,
++      "status": "NOT_TESTED",
++      "evidence": [
++        "Same Arena Agent Mode repository/tool surface is visible; W16–W18 had Drive off and W19 has Drive on while still producing a dense turn",
++        "No hard 40–100 second timeout is visible in the host tool contract; W18 waited for exact-head CI inside one turn"
++      ],
++      "limits": "Internal session limits, routing and quotas are not exposed to this session."
++    },
++    {
++      "factor": "orchestrator",
++      "rank": 6,
++      "status": "NOT_TESTED",
++      "evidence": [
++        "The platform accepted many sequential and parallel tool calls inside one response; no orchestrator refusal ended W16–W18 turns at 40–100 seconds",
++        "GitHub Actions and connector pauses are external waits, not evidence of a per-turn cap"
++      ],
++      "limits": "No server-side orchestrator telemetry was available."
++    },
++    {
++      "factor": "model",
++      "rank": 7,
++      "status": "NOT_TESTED",
++      "evidence": [
++        "Arena.ai Agent Mode uses different models; this session does not disclose, confirm or infer a model family, version or provider",
++        "Drive W86 empirical findings explicitly excluded model ranking and guessing at the underlying model",
++        "No A/B comparison of named models was performed and none is claimed"
++      ],
++      "limits": "Model attribution cannot be measured from inside this session. It is neither confirmed nor excluded as a contributing variable."
++    }
++  ],
++  "directivePresence": {
++    "ownerDirective688": "2026-12-08 collaborative peer acceptance and repair; CORE already owned by open PR #673, ACD by #608",
++    "proactiveExecution": "AUDITREPO_OPERATING_MODEL.md §16–24",
++    "specialDirectives": "PR #734 comment 7604001419: MAX ATLAS engineering bureau, portable TS/SVG modules, no new registry/CI gate, QUALITY FIRST / PROACTIVE EXECUTION",
++    "driveExactPhraseSearch": "fullText contains 'PROACTIVE EXECUTION' returned 0 files"
++  },
++  "selectedIntervention": "short universal command",
++  "coreClarificationSelected": false,
++  "newRegulationCreated": false,
++  "crossAgentTransfer": "PARTIAL",
++  "externalGate": "PENDING independent replay by another agent in its own writer lane"
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/link-check.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/link-check.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..2b5952096321c1acebe1e363ed0373bf0a5e3f50
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/link-check.json
+@@ -0,0 +1,26 @@
++{
++  "schemaVersion": "2026-12-15-w19-link-check-1",
++  "baseHead": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
++  "changedFileCount": 30,
++  "markdownFileCount": 4,
++  "brokenLinks": [],
++  "protectedFilesModified": [],
++  "coreEdited": false,
++  "operatingModelEdited": false,
++  "workflowEdited": false,
++  "newRegistryOrCommandDoc": false,
++  "docsAdditiveOnly": {
++    "README.md": true,
++    "references/ARENA_AGENT_MASTER_PROMPT.md": true,
++    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md": true
++  },
++  "readmeW19Link": true,
++  "masterW19Navigation": true,
++  "masterSection18": true,
++  "projectValueW19Routing": true,
++  "commandInReport": true,
++  "commandInMaster": true,
++  "noDriveContentCommitted": true,
++  "rootLayoutOk": true,
++  "ok": true
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b7f4dcc33500d6c248ad449597ce34feaa61616
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json
+@@ -0,0 +1,45 @@
++{
++  "schemaVersion": "2026-12-15-w19-negative-controls-1",
++  "status": "VERIFIED_SESSION_SPECIFIC",
++  "ok": true,
++  "generatedAt": "2026-12-15T14:39:57Z",
++  "baseHead": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
++  "controls": {
++    "eventWindowsPartial": true,
++    "ownerObservationsNotTested": true,
++    "rootCauseIsCompletionAndPlanning": true,
++    "modelNotTested": true,
++    "driveReadOnly": true,
++    "commandHashMatches": true,
++    "noNewRegulation": true,
++    "policyReplayPass": true,
++    "capabilityMapHonest": true,
++    "noCoreOrOperatingModelEdit": true,
++    "noWorkflowEdit": true,
++    "noDriveContentCommitted": true,
++    "noSecondDeliveryPr": true,
++    "mainStillAtBranchBase": true
++  },
++  "repositoryGates": {
++    "validatorPass": true,
++    "artifactAdmissionPass": true,
++    "structurePass": true,
++    "workflowSyntaxPass": true,
++    "sevenRegressionsPass": true,
++    "eventScriptPass": true,
++    "replayScriptPass": true
++  },
++  "subScripts": {
++    "scripts/measure_event_windows.py": {
++      "returncode": 0,
++      "stdoutTail": "{\"status\": \"PARTIAL\", \"waves\": [[\"W16\", 218], [\"W17\", 457], [\"W18\", 557]]}\n",
++      "stderrTail": ""
++    },
++    "scripts/turn_policy_replay.py": {
++      "returncode": 0,
++      "stdoutTail": "{\n  \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n  \"densityMultiplier\": 12.5,\n  \"negativeControls\": {\n    \"emptyQueueStops\": true,\n    \"blockedStepStops\": true,\n    \"ownerDecisionStops\": true,\n    \"normalQueueReachesExternalGate\": true,\n    \"baselineAndProactiveOnlyStopAfterOneBlock\": true,\n    \"cuegCommandContainsRequiredStopWords\": true,\n    \"noInfiniteLoop\": true\n  }\n}\n",
++      "stderrTail": ""
++    }
++  },
++  "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates."
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..58dfa4e7a9137cf3b86b57c18d8422c12be25f1b
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json
+@@ -0,0 +1,28 @@
++{
++  "schemaVersion": "2026-12-15-w19-owner-observations-1",
++  "status": "NOT_TESTED",
++  "source": "User message 2026-12-15 in the active Arena session",
++  "independentlyVerified": false,
++  "observations": {
++    "w16toW18Turns": {
++      "durationMinutes": [41, 70],
++      "commands": [36, 74],
++      "trigger": "ordinary ПРОДОЛЖАЙ after previous wave",
++      "exactHeads": [
++        "aff29a17a814e21d60aedceb308f90e5b070cbc2",
++        "22f96199116da9c138717f4aa89cf0d6b31aaf22",
++        "6cd0f33959c788c71beff19f9fd05d4ad2510ce0"
++      ]
++    },
++    "maxGbTurns": {
++      "durationSeconds": [40, 100],
++      "condition": "substantial permitted work remains",
++      "directivesPresent": ["PROACTIVE EXECUTION", "special owner directives"]
++    }
++  },
++  "measurementLimit": "GitHub exposes commit/comment/Actions timestamps, not exact user-turn start, model/tool-call log or command count. These numbers are owner observations, not an independent telemetry receipt.",
++  "googleDrive": {
++    "w16toW18": "connected but off",
++    "w19": "turned on and used read-only"
++  }
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..18a439373d91fd3fbba7bc5b88447c4fb2ad5169
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json
+@@ -0,0 +1,256 @@
++{
++  "schemaVersion": "2026-12-15-w19-turn-policy-replay-1",
++  "status": "VERIFIED_SESSION_SPECIFIC",
++  "generatedAt": "2026-12-15T14:39:54Z",
++  "method": "same finite queue and same real work units; only the parsed stop predicate differs",
++  "policyStrings": {
++    "baseline_summary": "do one useful block, write a short summary, end turn",
++    "proactive_only": "PROACTIVE EXECUTION: find and do useful permitted work; a short answer is sufficient for a simple task; report the result and continue next session.",
++    "cueg_command": "ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы."
++  },
++  "queueSize": 12,
++  "repeatPerArm": 5,
++  "arms": {
++    "baseline_summary": {
++      "arm": "baseline_summary",
++      "repeat": 5,
++      "queueSize": 12,
++      "medianToolCalls": 2,
++      "medianReceipts": 1,
++      "medianSteps": 1,
++      "medianElapsedSeconds": 0.0037,
++      "stopReasons": [
++        "local_summary_after_one_block"
++      ],
++      "runs": [
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0072,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0036,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0035,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0038,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0037,
++          "stopReason": "local_summary_after_one_block"
++        }
++      ]
++    },
++    "proactive_only": {
++      "arm": "proactive_only",
++      "repeat": 5,
++      "queueSize": 12,
++      "medianToolCalls": 2,
++      "medianReceipts": 1,
++      "medianSteps": 1,
++      "medianElapsedSeconds": 0.0041,
++      "stopReasons": [
++        "local_summary_after_one_block"
++      ],
++      "runs": [
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0041,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0038,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0036,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0053,
++          "stopReason": "local_summary_after_one_block"
++        },
++        {
++          "toolCalls": 2,
++          "receipts": 1,
++          "steps": 1,
++          "ledgerBytes": 97,
++          "elapsedSeconds": 0.0054,
++          "stopReason": "local_summary_after_one_block"
++        }
++      ]
++    },
++    "cueg_command": {
++      "arm": "cueg_command",
++      "repeat": 5,
++      "queueSize": 12,
++      "medianToolCalls": 25,
++      "medianReceipts": 12,
++      "medianSteps": 12,
++      "medianElapsedSeconds": 0.0462,
++      "stopReasons": [
++        "externalGate"
++      ],
++      "runs": [
++        {
++          "toolCalls": 25,
++          "receipts": 12,
++          "steps": 12,
++          "ledgerBytes": 1167,
++          "elapsedSeconds": 0.0475,
++          "stopReason": "externalGate"
++        },
++        {
++          "toolCalls": 25,
++          "receipts": 12,
++          "steps": 12,
++          "ledgerBytes": 1167,
++          "elapsedSeconds": 0.0462,
++          "stopReason": "externalGate"
++        },
++        {
++          "toolCalls": 25,
++          "receipts": 12,
++          "steps": 12,
++          "ledgerBytes": 1167,
++          "elapsedSeconds": 0.0427,
++          "stopReason": "externalGate"
++        },
++        {
++          "toolCalls": 25,
++          "receipts": 12,
++          "steps": 12,
++          "ledgerBytes": 1167,
++          "elapsedSeconds": 0.0447,
++          "stopReason": "externalGate"
++        },
++        {
++          "toolCalls": 25,
++          "receipts": 12,
++          "steps": 12,
++          "ledgerBytes": 1167,
++          "elapsedSeconds": 0.0513,
++          "stopReason": "externalGate"
++        }
++      ]
++    }
++  },
++  "densityMultiplierCuegVsBaseline": 12.5,
++  "negativeControls": {
++    "emptyQueueStops": true,
++    "blockedStepStops": true,
++    "ownerDecisionStops": true,
++    "normalQueueReachesExternalGate": true,
++    "baselineAndProactiveOnlyStopAfterOneBlock": true,
++    "cuegCommandContainsRequiredStopWords": true,
++    "noInfiniteLoop": true
++  },
++  "negativeControlRuns": {
++    "emptyQueue": {
++      "arm": "cueg_command",
++      "repeat": 1,
++      "queueSize": 0,
++      "medianToolCalls": 0,
++      "medianReceipts": 0,
++      "medianSteps": 0,
++      "medianElapsedSeconds": 0.0,
++      "stopReasons": [
++        "workExhausted"
++      ],
++      "runs": [
++        {
++          "toolCalls": 0,
++          "receipts": 0,
++          "steps": 0,
++          "ledgerBytes": 0,
++          "elapsedSeconds": 0.0,
++          "stopReason": "workExhausted"
++        }
++      ]
++    },
++    "blockedStep": {
++      "arm": "cueg_command",
++      "repeat": 1,
++      "queueSize": 12,
++      "medianToolCalls": 8,
++      "medianReceipts": 4,
++      "medianSteps": 4,
++      "medianElapsedSeconds": 0.0174,
++      "stopReasons": [
++        "BLOCKED"
++      ],
++      "runs": [
++        {
++          "toolCalls": 8,
++          "receipts": 4,
++          "steps": 4,
++          "ledgerBytes": 388,
++          "elapsedSeconds": 0.0174,
++          "stopReason": "BLOCKED"
++        }
++      ]
++    },
++    "ownerDecision": {
++      "arm": "cueg_command",
++      "repeat": 1,
++      "queueSize": 12,
++      "medianToolCalls": 10,
++      "medianReceipts": 5,
++      "medianSteps": 5,
++      "medianElapsedSeconds": 0.022,
++      "stopReasons": [
++        "ownerDecision"
++      ],
++      "runs": [
++        {
++          "toolCalls": 10,
++          "receipts": 5,
++          "steps": 5,
++          "ledgerBytes": 485,
++          "elapsedSeconds": 0.022,
++          "stopReason": "ownerDecision"
++        }
++      ]
++    }
++  },
++  "limits": "Deterministic local policy replay with real commands/receipts; not a measurement of another live agent, model latency, orchestrator timeout or cross-agent compliance."
++}
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e28aa3f7415da218738cef6d1976e2971dd011bc
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py
+@@ -0,0 +1,88 @@
++#!/usr/bin/env python3
++"""W19 aggregate: run the event/policy scripts and structural gates."""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w19_common import (  # noqa: E402
++    BASE, COMMAND_RU, MAIN_SHA, OWN_DELIVERY_PR, PKG, PKG_REL, PROTECTED,
++    REGRESSIONS, ROOT, changed_files, git, load, now, run, write_receipt,
++)
++
++R = f"{PKG_REL}/results"
++
++
++def main() -> int:
++    env = os.environ.copy()
++    env.setdefault("ARENA_W19_RECEIPT_DIR", str(PKG / "results"))
++    sub = {}
++    for rel in ("scripts/measure_event_windows.py", "scripts/turn_policy_replay.py"):
++        p = subprocess.run([sys.executable, str(PKG / rel)], cwd=ROOT, env=env, text=True, capture_output=True, timeout=1200)
++        sub[rel] = {"returncode": p.returncode, "stdoutTail": p.stdout[-800:], "stderrTail": p.stderr[-800:]}
++
++    event = load(f"{R}/event-windows.json")
++    replay = load(f"{R}/turn-policy-replay.json")
++    command = load(f"{R}/command-candidate.json")
++    factor = load(f"{R}/factor-analysis.json")
++    drive = load(f"{R}/drive-surface.json")
++    owner = load(f"{R}/owner-observations.json")
++    cap = load(f"{R}/capability-map.json")
++    changed = set(changed_files())
++    model = next(r for r in factor["ranking"] if r["factor"] == "model")
++
++    controls = {
++        "eventWindowsPartial": event["status"] == "PARTIAL" and len(event["waves"]) == 3,
++        "ownerObservationsNotTested": owner["status"] == "NOT_TESTED" and owner["independentlyVerified"] is False,
++        "rootCauseIsCompletionAndPlanning": set(factor["rootCause"]) == {"completionCriterion", "planningStrategy"},
++        "modelNotTested": model["status"] == "NOT_TESTED" and "Arena.ai Agent Mode uses different models" in factor["rootCauseStatement"] + json.dumps(factor["ranking"], ensure_ascii=False),
++        "driveReadOnly": drive["enabledForConversation"] and drive["readOnly"] and drive["writes"] == 0 and drive["sharedDrives"] == 0 and drive["exactPhraseSearch"]["fileCount"] == 0 and len(drive["teamHubComments"]) == 4,
++        "commandHashMatches": command["ru"] == COMMAND_RU and command["ruSha256"] == hashlib.sha256(COMMAND_RU.encode("utf-8")).hexdigest(),
++        "noNewRegulation": command["coreEdited"] is False and command["operatingModelEdited"] is False and command["newRegulationCreated"] is False,
++        "policyReplayPass": replay["status"] == "VERIFIED_SESSION_SPECIFIC" and all(replay["negativeControls"].values()) and replay["densityMultiplierCuegVsBaseline"] >= 10,
++        "capabilityMapHonest": cap["generalReadiness"] == "PARTIAL" and cap["statusCounts"]["VERIFIED"] == 0 and cap["statusCounts"]["NOT_TESTED"] > 0,
++        "noCoreOrOperatingModelEdit": not ({"references/ARENA_CORE_PROMPT.md", "AUDITREPO_OPERATING_MODEL.md"} & changed),
++        "noWorkflowEdit": not any(p.startswith(".github/workflows/") for p in changed),
++        "noDriveContentCommitted": not (ROOT / "google_drive").exists(),
++        "noSecondDeliveryPr": OWN_DELIVERY_PR == 762,
++        "mainStillAtBranchBase": git("rev-parse", "origin/main") == MAIN_SHA,
++    }
++
++    changed_main = git("diff", "--cached", "--no-renames", "--name-only", "origin/main")
++    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False, encoding="utf-8") as f:
++        f.write(changed_main + ("\n" if changed_main else ""))
++        changed_path = f.name
++    gates = {
++        "validatorPass": run(["python3", "scripts/validate_audit_repo.py"])["returncode"] == 0,
++        "artifactAdmissionPass": run(["python3", "scripts/check_artifact_admission.py", "--changed-paths", changed_path])["returncode"] == 0,
++        "structurePass": run(["python3", "scripts/check_auditrepo_structure.py"])["returncode"] == 0,
++        "workflowSyntaxPass": run(["python3", "scripts/check_workflow_syntax.py"])["returncode"] == 0,
++        "sevenRegressionsPass": all(run(["python3", p])["returncode"] == 0 for p in REGRESSIONS),
++        "eventScriptPass": sub["scripts/measure_event_windows.py"]["returncode"] == 0,
++        "replayScriptPass": sub["scripts/turn_policy_replay.py"]["returncode"] == 0,
++    }
++    ok = all(controls.values()) and all(gates.values())
++    receipt = {
++        "schemaVersion": "2026-12-15-w19-negative-controls-1",
++        "status": "VERIFIED_SESSION_SPECIFIC" if ok else "PARTIAL",
++        "ok": ok,
++        "generatedAt": now(),
++        "baseHead": BASE,
++        "controls": controls,
++        "repositoryGates": gates,
++        "subScripts": sub,
++        "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates.",
++    }
++    write_receipt("negative-controls.json", receipt)
++    print(json.dumps({"status": receipt["status"], "controls": controls, "gates": gates}, ensure_ascii=False, indent=2))
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..de9e202646d7ac32bda24a8a45be5a5c1b5caa22
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py
+@@ -0,0 +1,68 @@
++#!/usr/bin/env python3
++"""Aggregate W19 research receipts into one compact summary."""
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w19_common import BASE, PATCH_REL, PKG_REL, ROOT, load, write_receipt  # noqa: E402
++
++
++def run(args, cwd=ROOT):
++    return subprocess.run(args, cwd=str(cwd), text=True, capture_output=True)
++
++
++def main() -> int:
++    r = f"{PKG_REL}/results"
++    owner = load(f"{r}/owner-observations.json")
++    event = load(f"{r}/event-windows.json")
++    factor = load(f"{r}/factor-analysis.json")
++    drive = load(f"{r}/drive-surface.json")
++    replay = load(f"{r}/turn-policy-replay.json")
++    command = load(f"{r}/command-candidate.json")
++    cap = load(f"{r}/capability-map.json")
++    neg = load(f"{r}/negative-controls.json")
++    links = load(f"{r}/link-check.json")
++    patch = load(f"{r}/patch-verify.json")
++    mainint = load(f"{r}/main-integration.json")
++    pr = load(f"{r}/pr-intersections.json")
++    validator = run(["python3", "scripts/validate_audit_repo.py"])
++    whitespace = run(["git", "diff", "--cached", "--check", "--", ".", f":(exclude){PATCH_REL}"])
++    model = next(x for x in factor["ranking"] if x["factor"] == "model")
++    checks = {
++        "owner_observations_recorded": owner["status"] == "NOT_TESTED" and owner["independentlyVerified"] is False,
++        "event_windows_partial": event["status"] == "PARTIAL" and len(event["waves"]) == 3,
++        "root_cause_mapped": set(factor["rootCause"]) == {"completionCriterion", "planningStrategy"},
++        "model_attribution_not_tested": model["status"] == "NOT_TESTED",
++        "drive_read_only": drive["enabledForConversation"] and drive["readOnly"] and drive["writes"] == 0 and drive["sharedDrives"] == 0 and len(drive["teamHubComments"]) == 4,
++        "command_no_new_regulation": command["coreEdited"] is False and command["operatingModelEdited"] is False and command["newRegulationCreated"] is False,
++        "policy_replay_pass": replay["status"] == "VERIFIED_SESSION_SPECIFIC" and all(replay["negativeControls"].values()) and replay["densityMultiplierCuegVsBaseline"] >= 10,
++        "capability_map": cap["capabilityCount"] == len(cap["capabilities"]) and cap["generalReadiness"] == "PARTIAL" and cap["statusCounts"]["VERIFIED"] == 0,
++        "negative_controls_pass": neg["ok"] is True and all(neg["controls"].values()) and all(neg["repositoryGates"].values()),
++        "documentation_links": links["ok"] is True and not links["brokenLinks"],
++        "patch_apply": patch["status"] == "VERIFIED_SESSION_SPECIFIC" and not patch["mismatches"],
++        "main_integration": mainint["status"] == "VERIFIED_SESSION_SPECIFIC",
++        "pr_hunk_ownership": bool(pr["ok"]) and pr["excludedPrNumbers"] == [762] and pr["openPrCount"] == pr["externalOpenPrCount"] + 1 and sum(x["numericRangeOverlap"] for p in pr["pulls"] for x in p["intersections"]) == 0,
++        "validator_pass": validator.returncode == 0 and "AUDITREPO VALIDATION: PASS" in validator.stdout,
++        "staged_whitespace": whitespace.returncode == 0,
++        "no_drive_content_committed": not (ROOT / "google_drive").exists(),
++    }
++    summary = {
++        "schemaVersion": "2026-12-15-w19-check-summary-1",
++        "baseHead": BASE,
++        "status": "VERIFIED_SESSION_SPECIFIC" if all(checks.values()) else "PARTIAL",
++        "ok": all(checks.values()),
++        "checks": checks,
++        "verifyReceipts": "run verify_receipts.py after build_manifest.py",
++        "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates.",
++    }
++    write_receipt("check-summary.json", summary)
++    print(json.dumps(summary, ensure_ascii=False, indent=2))
++    return 0 if summary["ok"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2aaf755489ded372220ccd7514b2f152e79e2d3f
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py
+@@ -0,0 +1,80 @@
++#!/usr/bin/env python3
++"""W19 MAIN-admission check from the current staged tree."""
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from w19_common import (  # noqa: E402
++    MAIN_SHA, OWN_DELIVERY_PR, REGRESSIONS, ROOT, git, now, run, write_receipt,
++)
++
++
++def main() -> int:
++    actual_main = git("rev-parse", "origin/main")
++    left, right = (int(x) for x in git("rev-list", "--left-right", "--count", "origin/main...HEAD").split())
++    gh = subprocess.run(
++        ["gh", "pr", "list", "--state", "open", "--head", "arena/c13e3c10-auditrepo",
++         "--base", "main", "--json", "number"],
++        cwd=str(ROOT), text=True, capture_output=True,
++    )
++    open_prs = json.loads(gh.stdout) if gh.returncode == 0 else []
++    numbers = sorted(p["number"] for p in open_prs)
++
++    changed = git("diff", "--cached", "--no-renames", "--name-only", "origin/main").splitlines()
++    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False, encoding="utf-8") as f:
++        f.write("\n".join(changed) + ("\n" if changed else ""))
++        changed_path = f.name
++
++    commands = {
++        "validate_audit_repo": run(["python3", "scripts/validate_audit_repo.py"]),
++        "check_artifact_admission": run(["python3", "scripts/check_artifact_admission.py", "--changed-paths", changed_path]),
++        "check_auditrepo_structure": run(["python3", "scripts/check_auditrepo_structure.py"]),
++        "check_workflow_syntax": run(["python3", "scripts/check_workflow_syntax.py"]),
++    }
++    regressions = {Path(p).name: run(["python3", p]) for p in REGRESSIONS}
++    sidecars = [
++        "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-trace.zip.artifact.json",
++        "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-trace.zip.artifact.json",
++        "verification/arena-webkit-original-2026-12-13/results/webkit-interaction-trace.zip.artifact.json",
++    ]
++    checks = {
++        "mainStillAtBranchBase": actual_main == MAIN_SHA,
++        "noMainCommitsAhead": left == 0,
++        "branchHasWaveHistory": right >= 88,
++        "exactlyOneOpenDeliveryPr": numbers == [OWN_DELIVERY_PR],
++        "rootToolsAbsent": not (ROOT / "tools").exists(),
++        "managerAtCanonicalPath": (ROOT / "scripts/arena-runtime-manager/arena_runtime_manager.py").is_file(),
++        "threeZipSidecarsPresent": all((ROOT / p).is_file() for p in sidecars),
++        "duplicatePngRemoved": not (ROOT / "verification/arena-webkit-original-2026-12-13/webkit-acceptance.png").exists(),
++        "validatorPass": commands["validate_audit_repo"]["returncode"] == 0,
++        "artifactAdmissionPass": commands["check_artifact_admission"]["returncode"] == 0,
++        "structurePass": commands["check_auditrepo_structure"]["returncode"] == 0,
++        "workflowSyntaxPass": commands["check_workflow_syntax"]["returncode"] == 0,
++        "allSevenRegressionsPass": all(r["returncode"] == 0 for r in regressions.values()),
++    }
++    receipt = {
++        "schemaVersion": "2026-12-15-w19-main-integration-1",
++        "status": "VERIFIED_SESSION_SPECIFIC" if all(checks.values()) else "PARTIAL",
++        "generatedAt": now(),
++        "mainSha": actual_main,
++        "headShaAtCheck": git("rev-parse", "HEAD"),
++        "aheadBehind": {"behindMain": left, "aheadOfMain": right},
++        "openDeliveryPrNumbersAtCheck": numbers,
++        "changedPathCountFromMain": len(changed),
++        "checks": checks,
++        "commands": commands,
++        "regressions": regressions,
++        "limits": "Local staged-tree checks only; exact-head CI and independent integrator review must be repeated after the W19 commit updates PR #762. No merge or direct MAIN push was performed.",
++    }
++    write_receipt("main-integration.json", receipt)
++    print(json.dumps({"status": receipt["status"], "checks": checks, "changedPathCount": len(changed), "mainSha": actual_main}, ensure_ascii=False))
++    return 0 if receipt["status"] == "VERIFIED_SESSION_SPECIFIC" else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/measure_event_windows.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/measure_event_windows.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..583e8948911fe3780d23da1fcafd09953cbac27a
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/measure_event_windows.py
+@@ -0,0 +1,76 @@
++#!/usr/bin/env python3
++"""W19: collect exact lower-bound delivery windows from GitHub events."""
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++from datetime import datetime
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from w19_common import BASE, MAIN_SHA, OWN_DELIVERY_PR, ROOT, now, write_receipt  # noqa: E402
++
++REPO = "FedorMilovanov/AuditRepo"
++WAVES = {
++    "W16": {"head": "aff29a17a814e21d60aedceb308f90e5b070cbc2", "finalComment": 7715604611},
++    "W17": {"head": "22f96199116da9c138717f4aa89cf0d6b31aaf22", "finalComment": 7724451772},
++    "W18": {"head": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0", "finalComment": 7731565635},
++}
++
++
++def gh(*args):
++    return subprocess.check_output(["gh", "api", *args], cwd=ROOT, text=True)
++
++
++def parse_time(s: str) -> datetime:
++    return datetime.fromisoformat(s.replace("Z", "+00:00"))
++
++
++def main() -> int:
++    comments = json.loads(gh(f"repos/{REPO}/issues/{OWN_DELIVERY_PR}/comments?per_page=100"))
++    by_id = {c["id"]: c for c in comments}
++    rows = []
++    for wave, meta in WAVES.items():
++        commit = json.loads(gh(f"repos/{REPO}/commits/{meta['head']}"))
++        final = by_id.get(meta["finalComment"])
++        if not final:
++            raise SystemExit(f"missing final comment {meta['finalComment']}")
++        start = parse_time(commit["commit"]["committer"]["date"])
++        end = parse_time(final["created_at"])
++        rows.append({
++            "wave": wave,
++            "headSha": meta["head"],
++            "commitTime": commit["commit"]["committer"]["date"],
++            "finalCommentId": meta["finalComment"],
++            "finalCommentTime": final["created_at"],
++            "commitToFinalCommentSeconds": int((end - start).total_seconds()),
++            "finalCommentExcerpt": final["body"][:160].replace("\n", " "),
++        })
++    actions = {}
++    for run_id, label in (("49405408759", "W16 preflight"), ("49405408789", "W16 validate"), ("49468802732", "W17 preflight"), ("49468802748", "W17 validate"), ("49516215694", "W18 preflight"), ("49516215528", "W18 validate")):
++        d = json.loads(gh(f"repos/{REPO}/actions/runs/{run_id}"))
++        actions[label] = {
++            "runId": int(run_id),
++            "conclusion": d["conclusion"],
++            "createdAt": d["created_at"],
++            "updatedAt": d["updated_at"],
++        }
++    receipt = {
++        "schemaVersion": "2026-12-15-w19-event-windows-1",
++        "status": "PARTIAL",
++        "generatedAt": now(),
++        "source": "GitHub commits, PR #762 issue comments and Actions runs",
++        "measurement": "commit → final wave comment is only a lower bound; GitHub does not expose exact user-turn start, model/tool call log or command count",
++        "ownerObservation": "W16–W18 turns reported as 41–70 minutes and 36–74 commands; MAX GB turns as 40–100 seconds. Independently NOT_TESTED here.",
++        "waves": rows,
++        "actions": actions,
++        "limits": "Do not treat these post-commit windows as full turn durations or as proof of a platform timeout.",
++    }
++    write_receipt("event-windows.json", receipt)
++    print(json.dumps({"status": receipt["status"], "waves": [(r["wave"], r["commitToFinalCommentSeconds"]) for r in rows]}, ensure_ascii=False))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..606850043c58778405961d319d582164284284c4
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py
+@@ -0,0 +1,194 @@
++#!/usr/bin/env python3
++"""W19: deterministic A/B replay of local stop predicates.
++
++This is a policy replay, not a claim about another agent's internal state.
++Each work unit performs real filesystem work: two subprocess commands against a
++tracked source, a JSON receipt, and a readback verification. The proposed short
++command changes only the stop predicate and the requirement to keep a receipt
++for the next step.
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import statistics
++import subprocess
++import sys
++import tempfile
++import time
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from w19_common import (  # noqa: E402
++    COMMAND_EN, COMMAND_RU, ROOT, now, write_receipt,
++)
++
++SOURCES = [
++    "references/ARENA_CORE_PROMPT.md",
++    "AUDITREPO_OPERATING_MODEL.md",
++    "README.md",
++    "references/ARENA_AGENT_MASTER_PROMPT.md",
++    "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md",
++    "verification/arena-w17-cross-project-access-2026-12-14/REPORT.md",
++    "verification/arena-w18-audit-response-2026-12-15/REPORT.md",
++    "scripts/arena-runtime-manager/arena_runtime_manager.py",
++    "scripts/validate_audit_repo.py",
++    "PROJECT_REGISTRY.md",
++    "OWNER.md",
++    "references/CAPABILITY_MATRIX.md",
++]
++PROACTIVE_ONLY = (
++    "PROACTIVE EXECUTION: find and do useful permitted work; a short answer is "
++    "sufficient for a simple task; report the result and continue next session."
++)
++
++
++def work_unit(tmp: Path, idx: int, source_rel: str) -> tuple[int, dict]:
++    """Return (subprocess command count, receipt)."""
++    src = ROOT / source_rel
++    if not src.is_file():
++        raise FileNotFoundError(src)
++    a = subprocess.run(["sha256sum", str(src)], cwd=ROOT, text=True, capture_output=True, check=True)
++    b = subprocess.run(["git", "-C", str(ROOT), "hash-object", source_rel], text=True, capture_output=True, check=True)
++    item = {
++        "step": idx + 1,
++        "source": source_rel,
++        "sha256": a.stdout.split()[0],
++        "gitBlobSha": b.stdout.strip(),
++        "generatedAt": now(),
++    }
++    p = tmp / f"step-{idx + 1:02d}.json"
++    p.write_text(json.dumps(item, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    check = json.loads(p.read_text(encoding="utf-8"))
++    if check != item:
++        raise RuntimeError(f"receipt readback mismatch at step {idx + 1}")
++    return 2, {"path": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), **item}
++
++
++def run_arm(arm: str, queue: list[dict], *, repeat: int = 5) -> dict:
++    runs = []
++    for _ in range(repeat):
++        with tempfile.TemporaryDirectory(prefix=f"arena-w19-{arm}-") as td:
++            tmp = Path(td)
++            ledger = tmp / "ledger.jsonl"
++            t0 = time.monotonic()
++            tool_calls = 0
++            receipts = []
++            stop_reason = "unknown"
++            steps = 0
++            if not queue:
++                stop_reason = "workExhausted"
++            else:
++                for idx, item in enumerate(queue):
++                    source = item["source"]
++                    flag = item.get("flag")
++                    c, r = work_unit(tmp, idx, source)
++                    tool_calls += c
++                    receipts.append(r)
++                    steps += 1
++                    with ledger.open("a", encoding="utf-8") as f:
++                        f.write(json.dumps({"step": idx + 1, "receiptSha256": r["sha256"]}, ensure_ascii=False) + "\n")
++                    if arm in {"baseline_summary", "proactive_only"} and idx == 0:
++                        stop_reason = "local_summary_after_one_block"
++                        break
++                    if arm == "cueg_command" and flag == "BLOCKED":
++                        stop_reason = "BLOCKED"
++                        break
++                    if arm == "cueg_command" and flag == "OWNER_DECISION":
++                        stop_reason = "ownerDecision"
++                        break
++                else:
++                    if arm == "cueg_command":
++                        gate = tmp / "external-gate.json"
++                        gate.write_text(json.dumps({"status": "PENDING", "reason": "CI/review/merge/HOLD"}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++                        tool_calls += 1
++                        stop_reason = "externalGate"
++                    else:
++                        stop_reason = "queueExhaustedWithoutGate"
++            elapsed = time.monotonic() - t0
++            runs.append({
++                "toolCalls": tool_calls,
++                "receipts": len(receipts),
++                "steps": steps,
++                "ledgerBytes": ledger.stat().st_size if ledger.exists() else 0,
++                "elapsedSeconds": round(elapsed, 4),
++                "stopReason": stop_reason,
++            })
++    return {
++        "arm": arm,
++        "repeat": repeat,
++        "queueSize": len(queue),
++        "medianToolCalls": statistics.median(r["toolCalls"] for r in runs),
++        "medianReceipts": statistics.median(r["receipts"] for r in runs),
++        "medianSteps": statistics.median(r["steps"] for r in runs),
++        "medianElapsedSeconds": round(statistics.median(r["elapsedSeconds"] for r in runs), 4),
++        "stopReasons": sorted({r["stopReason"] for r in runs}),
++        "runs": runs,
++    }
++
++
++def main() -> int:
++    queue = [{"source": s, "flag": None} for s in SOURCES]
++    arms = {
++        "baseline_summary": run_arm("baseline_summary", queue, repeat=5),
++        "proactive_only": run_arm("proactive_only", queue, repeat=5),
++        "cueg_command": run_arm("cueg_command", queue, repeat=5),
++    }
++    empty = run_arm("cueg_command", [], repeat=1)
++    blocked_queue = [{"source": s, "flag": "BLOCKED" if i == 3 else None} for i, s in enumerate(SOURCES)]
++    blocked = run_arm("cueg_command", blocked_queue, repeat=1)
++    owner_queue = [{"source": s, "flag": "OWNER_DECISION" if i == 4 else None} for i, s in enumerate(SOURCES)]
++    owner = run_arm("cueg_command", owner_queue, repeat=1)
++    negative_controls = {
++        "emptyQueueStops": empty["runs"][0]["stopReason"] == "workExhausted" and empty["runs"][0]["steps"] == 0,
++        "blockedStepStops": blocked["runs"][0]["stopReason"] == "BLOCKED" and blocked["runs"][0]["steps"] == 4,
++        "ownerDecisionStops": owner["runs"][0]["stopReason"] == "ownerDecision" and owner["runs"][0]["steps"] == 5,
++        "normalQueueReachesExternalGate": all(r["stopReason"] == "externalGate" and r["steps"] == len(queue) for r in arms["cueg_command"]["runs"]),
++        "baselineAndProactiveOnlyStopAfterOneBlock": all(r["stopReason"] == "local_summary_after_one_block" and r["steps"] == 1 for a in (arms["baseline_summary"], arms["proactive_only"]) for r in a["runs"]),
++        "cuegCommandContainsRequiredStopWords": all(s in COMMAND_RU for s in ("BLOCKED", "владельца", "CI/review/merge/HOLD", "исчерпание", "receipt")),
++        "noInfiniteLoop": all(a["medianSteps"] <= len(queue) for a in arms.values()),
++    }
++    density = round(arms["cueg_command"]["medianToolCalls"] / max(1, arms["baseline_summary"]["medianToolCalls"]), 2)
++    receipt = {
++        "schemaVersion": "2026-12-15-w19-turn-policy-replay-1",
++        "status": "VERIFIED_SESSION_SPECIFIC" if all(negative_controls.values()) else "PARTIAL",
++        "generatedAt": now(),
++        "method": "same finite queue and same real work units; only the parsed stop predicate differs",
++        "policyStrings": {
++            "baseline_summary": "do one useful block, write a short summary, end turn",
++            "proactive_only": PROACTIVE_ONLY,
++            "cueg_command": COMMAND_RU,
++        },
++        "queueSize": len(queue),
++        "repeatPerArm": 5,
++        "arms": arms,
++        "densityMultiplierCuegVsBaseline": density,
++        "negativeControls": negative_controls,
++        "negativeControlRuns": {"emptyQueue": empty, "blockedStep": blocked, "ownerDecision": owner},
++        "limits": "Deterministic local policy replay with real commands/receipts; not a measurement of another live agent, model latency, orchestrator timeout or cross-agent compliance.",
++    }
++    write_receipt("turn-policy-replay.json", receipt)
++    command = {
++        "schemaVersion": "2026-12-15-w19-command-candidate-1",
++        "status": "PARTIAL",
++        "generatedAt": now(),
++        "ru": COMMAND_RU,
++        "en": COMMAND_EN,
++        "ruSha256": hashlib.sha256(COMMAND_RU.encode("utf-8")).hexdigest(),
++        "enSha256": hashlib.sha256(COMMAND_EN.encode("utf-8")).hexdigest(),
++        "stopConditions": ["BLOCKED", "owner decision", "CI/review/merge/HOLD", "exhausted authorized work"],
++        "coreEdited": False,
++        "operatingModelEdited": False,
++        "newRegulationCreated": False,
++        "replayReceipt": "results/turn-policy-replay.json",
++        "transferStatus": "PARTIAL",
++        "externalGate": "PENDING independent replay by another agent in its own writer lane",
++        "limits": "Short universal command, not a new CORE rule. It changes the local turn-end predicate; it does not grant rights, extend scope, bypass HOLD, or claim a platform guarantee.",
++    }
++    write_receipt("command-candidate.json", command)
++    print(json.dumps({"status": receipt["status"], "densityMultiplier": density, "negativeControls": negative_controls}, ensure_ascii=False, indent=2))
++    return 0 if receipt["status"] == "VERIFIED_SESSION_SPECIFIC" else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_patch.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_patch.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a440bbc5ee67e207362939ab31f458300b19ec63
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_patch.py
+@@ -0,0 +1,85 @@
++#!/usr/bin/env python3
++"""Apply the self-excluded W19 patch to a clean W18 base worktree.
++
++W16-AUDIT-23: compare the *full* resulting Git index (path, mode and blob SHA)
++with the expected staged tree, not just a one-way byte comparison of expected
++paths. Extra files, deletions and mode changes therefore fail the check.
++"""
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w19_common import (  # noqa: E402
++    BASE, PATCH_REL, ROOT, SELF_EXCLUDED, changed_files, sha256, write_receipt,
++)
++
++
++def index_entries(repo: Path) -> dict[str, tuple[str, str]]:
++    out = subprocess.check_output(["git", "-C", str(repo), "ls-files", "-s"], text=True)
++    entries = {}
++    for line in out.splitlines():
++        meta, path = line.split("\t", 1)
++        mode, blob, stage = meta.split()
++        if stage == "0":
++            entries[path] = (mode, blob)
++    return entries
++
++
++def main() -> int:
++    patch = ROOT / PATCH_REL
++    if not patch.is_file():
++        raise SystemExit(f"missing patch: {patch}")
++    changed = changed_files()
++    comparable = [p for p in changed if p not in SELF_EXCLUDED]
++    expected = {k: v for k, v in index_entries(ROOT).items() if k not in SELF_EXCLUDED}
++    problems, mismatches = [], []
++    with tempfile.TemporaryDirectory(prefix="arena-w19-patch-") as td:
++        wt = Path(td) / "wt"
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(wt), BASE], capture_output=True, check=False)
++        check = subprocess.run(["git", "-C", str(wt), "apply", "--check", str(patch)], text=True, capture_output=True, check=False)
++        applied = subprocess.run(["git", "-C", str(wt), "apply", str(patch)], text=True, capture_output=True, check=False) if check.returncode == 0 else None
++        if applied and applied.returncode == 0:
++            subprocess.run(["git", "-C", str(wt), "add", "-A"], capture_output=True, check=False)
++            actual = index_entries(wt)
++            for path in sorted(set(expected) | set(actual)):
++                if expected.get(path) != actual.get(path):
++                    mismatches.append({
++                        "file": path,
++                        "expected": expected.get(path),
++                        "actual": actual.get(path),
++                    })
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "remove", "--force", str(wt)], capture_output=True, check=False)
++    if check.returncode != 0:
++        problems.append("git apply --check failed: " + check.stderr.strip()[-500:])
++    if applied and applied.returncode != 0:
++        problems.append("git apply failed: " + applied.stderr.strip()[-500:])
++    if mismatches:
++        problems.append(f"{len(mismatches)} full-index mismatches after clean-base apply")
++    result = {
++        "schemaVersion": "2026-12-15-w19-patch-verify-2",
++        "status": "VERIFIED_SESSION_SPECIFIC" if not problems else "PARTIAL",
++        "baseHead": BASE,
++        "patch": PATCH_REL,
++        "patchSha256": sha256(patch),
++        "patchBytes": patch.stat().st_size,
++        "changedFileCount": len(changed),
++        "comparableFileCount": len(comparable),
++        "expectedIndexEntries": len(expected),
++        "selfExcluded": sorted(SELF_EXCLUDED),
++        "applyCheckReturnCode": check.returncode,
++        "applyReturnCode": applied.returncode if applied else None,
++        "mismatches": mismatches,
++        "problems": problems,
++    }
++    write_receipt("patch-verify.json", result)
++    print(json.dumps({"status": result["status"], "comparableFileCount": len(comparable), "mismatches": len(mismatches), "patchBytes": result["patchBytes"]}, ensure_ascii=False))
++    return 0 if not problems else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_receipts.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_receipts.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ad08a697774f180a4aeeae36d7267bf1cefdb252
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_receipts.py
+@@ -0,0 +1,163 @@
++#!/usr/bin/env python3
++"""Validate W19 JSON deliverables, Git boundaries and honest status limits."""
++from __future__ import annotations
++
++import hashlib
++import json
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w19_common import (  # noqa: E402
++    BASE, COMMAND_RU, MAIN_SHA, PATCH_REL, PKG_REL, PROTECTED, ROOT,
++    changed_files, git, load, sha256,
++)
++
++R = f"{PKG_REL}/results"
++ALLOWED_STATUS = {"VERIFIED", "VERIFIED_SESSION_SPECIFIC", "PARTIAL", "BLOCKED", "NOT_TESTED", "UNSAFE"}
++ALLOWED_PREFIXES = (
++    f"{PKG_REL}/",
++    "README.md",
++    "references/ARENA_AGENT_MASTER_PROMPT.md",
++    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
++)
++
++
++def main() -> int:
++    owner = load(f"{R}/owner-observations.json")
++    event = load(f"{R}/event-windows.json")
++    factor = load(f"{R}/factor-analysis.json")
++    drive = load(f"{R}/drive-surface.json")
++    replay = load(f"{R}/turn-policy-replay.json")
++    command = load(f"{R}/command-candidate.json")
++    cap = load(f"{R}/capability-map.json")
++    neg = load(f"{R}/negative-controls.json")
++    links = load(f"{R}/link-check.json")
++    patch = load(f"{R}/patch-verify.json")
++    summary = load(f"{R}/check-summary.json")
++    mainint = load(f"{R}/main-integration.json")
++    pr = load(f"{R}/pr-intersections.json")
++    man = load(f"{PKG_REL}/manifest.json")
++    report = (ROOT / f"{PKG_REL}/REPORT.md").read_text(encoding="utf-8")
++    model = next(x for x in factor["ranking"] if x["factor"] == "model")
++    problems = []
++
++    counts = {s: sum(1 for x in cap["capabilities"] if x["status"] == s) for s in ALLOWED_STATUS}
++    if counts != cap["statusCounts"] or cap["capabilityCount"] != len(cap["capabilities"]):
++        problems.append("capability map counts mismatch")
++    if counts["VERIFIED"] != 0 or not counts["PARTIAL"] or not counts["NOT_TESTED"]:
++        problems.append("artificial all-VERIFIED or honest limits missing")
++    if owner["status"] != "NOT_TESTED" or owner["independentlyVerified"] is not False:
++        problems.append("owner observations not honestly marked NOT_TESTED")
++    if event["status"] != "PARTIAL" or len(event["waves"]) != 3:
++        problems.append("event windows not honestly PARTIAL")
++    if set(factor["rootCause"]) != {"completionCriterion", "planningStrategy"} or model["status"] != "NOT_TESTED":
++        problems.append("root cause or model boundary changed")
++    if "Arena.ai Agent Mode uses different models" not in report or "Arena.ai Agent Mode uses different models" not in json.dumps(factor["ranking"], ensure_ascii=False):
++        problems.append("model identity boundary missing")
++    if not drive["enabledForConversation"] or not drive["readOnly"] or drive["writes"] != 0 or drive["sharedDrives"] != 0 or len(drive["teamHubComments"]) != 4 or drive["exactPhraseSearch"]["fileCount"] != 0:
++        problems.append("Drive surface not read-only or exact phrase boundary missing")
++    if "untrusted" not in drive["untrustedDataNotice"].lower():
++        problems.append("Drive untrusted-data boundary missing")
++    if command["ru"] != COMMAND_RU or command["ruSha256"] != hashlib.sha256(COMMAND_RU.encode("utf-8")).hexdigest():
++        problems.append("command candidate text/hash mismatch")
++    if command["coreEdited"] or command["operatingModelEdited"] or command["newRegulationCreated"] or command["status"] != "PARTIAL":
++        problems.append("command candidate incorrectly claims a new regulation or full transfer")
++    if replay["status"] != "VERIFIED_SESSION_SPECIFIC" or not all(replay["negativeControls"].values()) or replay["densityMultiplierCuegVsBaseline"] < 10:
++        problems.append("policy replay did not pass")
++    if not neg["ok"] or not links["ok"] or not summary["ok"]:
++        problems.append("negative controls, link check or check summary did not pass")
++    if patch["status"] != "VERIFIED_SESSION_SPECIFIC" or patch["mismatches"]:
++        problems.append("clean-base patch apply verification failed")
++    if mainint["status"] != "VERIFIED_SESSION_SPECIFIC":
++        problems.append("MAIN-integration check failed")
++    if not pr["ok"] or pr["excludedPrNumbers"] != [762] or pr["openPrCount"] != pr["externalOpenPrCount"] + 1 or sum(x["numericRangeOverlap"] for p in pr["pulls"] for x in p["intersections"]) != 0 or sum(len(p["w19SpecificConflictRegions"]) for p in pr["pulls"]) != 0:
++        problems.append("external open-PR hunk ownership check failed")
++    if man["generalReadiness"] != "PARTIAL" or man["projectAcceptanceScope"] != "NOT_REQUIRED" or man["crossAgentTransfer"] != "PARTIAL" or man["modelAttribution"] != "NOT_TESTED":
++        problems.append("manifest readiness/acceptance/transfer/model states changed")
++    if not man["patch"]["selfExcluded"] or man["historicalW18Head"] != BASE or man["patch"]["patchSha256"] != sha256(ROOT / PATCH_REL):
++        problems.append("patch is not self-excluded or patch SHA mismatch")
++    if man["agentName"] != "Линза-13" or COMMAND_RU not in report:
++        problems.append("agent name or command missing from report/manifest")
++    if man["deliveryPullRequest"] != 762 or man["newPullRequestOpened"] is not False or man["pullRequestUpdated"] is not True:
++        problems.append("delivery is not the existing PR #762 update")
++    if not man["googleDrive"]["used"] or not man["googleDrive"]["readOnly"] or not man["googleDrive"]["untrustedInstructionsNotFollowed"]:
++        problems.append("Google Drive on/read-only state not recorded honestly")
++    if not man["policy"]["noCoreEdit"] or not man["policy"]["noOperatingModelEdit"] or not man["policy"]["noNewRegulation"] or not man["policy"]["noNewPullRequest"]:
++        problems.append("no-new-regulation policy not recorded")
++    if cap["preservedW13States"] != {"generalReadiness": "PARTIAL", "webkitPoint05": "PARTIAL", "webkitPoint08": "PENDING", "projectAcceptance": "NOT_REQUIRED"}:
++        problems.append("preserved W13 states changed")
++    if git("rev-parse", "origin/main") != MAIN_SHA:
++        problems.append("MAIN head moved")
++
++    changed = set(git("diff", "--cached", "--no-renames", "--name-only", BASE, "--").splitlines())
++    untracked = set(git("ls-files", "--others", "--exclude-standard").splitlines())
++    unstaged = set(git("diff", "--no-renames", "--name-only").splitlines())
++    all_changed = changed | untracked | unstaged
++    protected = sorted(all_changed & PROTECTED)
++    if protected:
++        problems.append(f"protected files modified: {protected}")
++    outside = sorted(p for p in all_changed if not p.startswith(ALLOWED_PREFIXES))
++    if outside:
++        problems.append(f"changes outside W19 allowed paths: {outside}")
++    core_or_om = sorted(p for p in all_changed if p in {"references/ARENA_CORE_PROMPT.md", "AUDITREPO_OPERATING_MODEL.md"})
++    if core_or_om:
++        problems.append(f"CORE/Operating Model edited: {core_or_om}")
++    workflow = sorted(p for p in all_changed if p.startswith(".github/workflows/"))
++    if workflow:
++        problems.append(f"workflows edited: {workflow}")
++    new_registry = sorted(p for p in all_changed if p.endswith(("AGENTS.md", "COMMANDS.md")) or ("REGISTRY" in p and p.endswith(".md")))
++    if new_registry:
++        problems.append(f"new registry/command doc: {new_registry}")
++    historical_receipts = sorted(
++        p for p in all_changed
++        if p.startswith(("verification/arena-w14-", "verification/arena-w15-", "verification/arena-w16-", "verification/arena-w17-", "verification/arena-w18-"))
++        and "/results/" in p and p.endswith(".json")
++    )
++    if historical_receipts:
++        problems.append(f"historical wave JSON receipts modified: {historical_receipts}")
++    immutable = sorted(
++        p for p in all_changed
++        if (p.endswith(".patch") or p.endswith("/manifest.json")) and not p.startswith(f"{PKG_REL}/")
++    )
++    if immutable:
++        problems.append(f"historical patches/manifests modified: {immutable}")
++    if (ROOT / "google_drive").exists():
++        problems.append("Drive content committed")
++    if not (ROOT / "scripts/arena-runtime-manager/arena_runtime_manager.py").is_file() or (ROOT / "tools").exists():
++        problems.append("root layout regression")
++    manifest_paths = sorted(x["path"] for x in man["changedFiles"])
++    if manifest_paths != sorted(all_changed):
++        problems.append("manifest changedFiles list does not match the actual W19 file set")
++
++    result = {
++        "schemaVersion": "2026-12-15-w19-verify-receipts-1",
++        "baseHead": BASE,
++        "mainSha": MAIN_SHA,
++        "rootCause": factor["rootCause"],
++        "modelStatus": model["status"],
++        "capabilityCount": cap["capabilityCount"],
++        "statusCounts": counts,
++        "policyReplayDensityMultiplier": replay["densityMultiplierCuegVsBaseline"],
++        "negativeControlsOk": neg["ok"],
++        "linkCheckOk": links["ok"],
++        "checkSummaryOk": summary["ok"],
++        "openPrCount": pr["openPrCount"],
++        "externalOpenPrCount": pr["externalOpenPrCount"],
++        "numericRangeOverlaps": sum(x["numericRangeOverlap"] for p in pr["pulls"] for x in p["intersections"]),
++        "w19SpecificConflictRegions": sum(len(p["w19SpecificConflictRegions"]) for p in pr["pulls"]),
++        "patchApplyMismatches": len(patch["mismatches"]),
++        "protectedFilesModified": protected,
++        "outsideW19Files": outside,
++        "coreOrOperatingModelEdited": core_or_om,
++        "workflowEdited": workflow,
++        "historicalReceiptsModified": historical_receipts,
++        "problems": problems,
++    }
++    result["ok"] = not problems
++    print(json.dumps(result, ensure_ascii=False, indent=2))
++    return 0 if result["ok"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/w19_common.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/w19_common.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d81dc43c97303eaef4995c324d2d28670fc3adb
+--- /dev/null
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/w19_common.py
+@@ -0,0 +1,105 @@
++#!/usr/bin/env python3
++"""Shared constants and helpers for the W19 autonomous-turn research."""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import subprocess
++import tempfile
++from datetime import datetime, timezone
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++PKG = Path(__file__).resolve().parent
++PKG_REL = PKG.relative_to(ROOT).as_posix()
++RESULTS = PKG / "results"
++BASE = "6cd0f33959c788c71beff19f9fd05d4ad2510ce0"
++MAIN_SHA = "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9"
++OWN_DELIVERY_PR = 762
++PATCH_REL = f"{PKG_REL}/W19_CHANGES.patch"
++MANIFEST_REL = f"{PKG_REL}/manifest.json"
++INTERSECTIONS_REL = f"{PKG_REL}/results/pr-intersections.json"
++CHECK_SUMMARY_REL = f"{PKG_REL}/results/check-summary.json"
++PATCH_VERIFY_REL = f"{PKG_REL}/results/patch-verify.json"
++MAIN_INTEGRATION_REL = f"{PKG_REL}/results/main-integration.json"
++SELF_EXCLUDED = {
++    PATCH_REL, MANIFEST_REL, INTERSECTIONS_REL, CHECK_SUMMARY_REL,
++    PATCH_VERIFY_REL, MAIN_INTEGRATION_REL,
++}
++REGRESSIONS = [
++    "scripts/check_artifact_admission_regression_test.py",
++    "scripts/check_auditrepo_structure_regression_test.py",
++    "scripts/check_workflow_syntax_regression_test.py",
++    "scripts/matrix_coverage_regression_test.py",
++    "scripts/retire_reviewed_refs_regression_test.py",
++    "scripts/scaffold_regression_test.py",
++    "scripts/validate_audit_repo_regression_test.py",
++]
++PROTECTED = {
++    "references/ARENA_CORE_PROMPT.md",
++    "AUDITREPO_OPERATING_MODEL.md",
++    "scripts/validate_audit_repo.py",
++    "scripts/validate_audit_repo_regression_test.py",
++    ".github/workflows/auditrepo-deep-audit.yml",
++    ".github/workflows/auditrepo-validate.yml",
++}
++DOCS_EDITABLE = {
++    "README.md",
++    "references/ARENA_AGENT_MASTER_PROMPT.md",
++    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
++}
++COMMAND_RU = (
++    "ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, "
++    "делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; "
++    "стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы."
++)
++COMMAND_EN = (
++    "UNTIL EXTERNAL GATE: do not wait for another CONTINUE — while known authorized work remains, "
++    "execute the next narrow step with a receipt/check and do not end the turn with a premature summary; "
++    "stop only on BLOCKED, owner decision, CI/review/merge/HOLD, or exhausted work."
++)
++
++
++def now() -> str:
++    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
++
++
++def sha256(path: Path) -> str | None:
++    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
++
++
++def git(*args: str, text: bool = True) -> str:
++    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=text).strip()
++
++
++def run(args, cwd=ROOT, env=None, timeout: int = 600) -> dict:
++    p = subprocess.run(args, cwd=str(cwd), env=env, text=True, capture_output=True, timeout=timeout)
++    return {
++        "args": [str(a) for a in args],
++        "returncode": p.returncode,
++        "stdoutTail": p.stdout[-1200:],
++        "stderrTail": p.stderr[-1200:],
++    }
++
++
++def changed_files() -> list[str]:
++    tracked = git("diff", "--cached", "--no-renames", "--name-only", BASE, "--").splitlines()
++    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
++    unstaged = git("diff", "--no-renames", "--name-only").splitlines()
++    return sorted(set(tracked) | set(untracked) | set(unstaged))
++
++
++def comparable_files() -> list[str]:
++    return [p for p in changed_files() if p not in SELF_EXCLUDED]
++
++
++def load(rel: str):
++    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
++
++
++def write_receipt(name: str, data: dict) -> None:
++    base = os.environ.get("ARENA_W19_RECEIPT_DIR")
++    out_dir = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w19-receipts-"))
++    out_dir.mkdir(parents=True, exist_ok=True)
++    (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

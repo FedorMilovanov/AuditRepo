@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="599 747.0 149.11 94.0" width="596.44" height="376.0">
+<rect x="599" y="747.0" width="149.11" height="94.0" fill="#fbf7ec"/>
+<text x="602" y="757.0" font-family="Georgia,serif" font-size="4" fill="#4a3520">baseline (l/r + one shift) — triangle — overlaps: 1</text>
+<circle cx="627" cy="784" r="1.2" fill="#8a3520"/>
+<rect x="635.0" y="777.0" width="32.2" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="651.1" y="785.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Гай</text>
+<circle cx="619" cy="792" r="1.2" fill="#8a3520"/>
+<rect x="627.0" y="797.0" width="64.4" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="659.2" y="805.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Гаваон</text>
+<circle cx="645" cy="789" r="1.2" fill="#8a3520"/>
+<rect x="653.0" y="794.0" width="75.1" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="690.6" y="802.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Иерихон</text>
+</svg>

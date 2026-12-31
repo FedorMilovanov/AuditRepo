@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-13T00:00:00Z",
+  "catalogVersion": "2026-12-13-w11-1",
+  "purpose": "P1 browser capability matrix for the W11+ dated expansion. Paths are session-specific and reconstructible.",
+  "fixture": {
+    "viewport": {"width": 800, "height": 600},
+    "title": "Arena W11+ browser matrix",
+    "expectedText": "Arena browser matrix ready",
+    "expectedButtonText": "clicked",
+    "inputValue": "runtime-42"
+  },
+  "runtimes": {
+    "chromium": {
+      "enabled": true,
+      "statusBeforeTest": "NOT_TESTED",
+      "prefix": "/tmp/arena-w11-browser-runtime",
+      "playwright": "playwright@1.64.1",
+      "package": "@sparticuz/chromium@153.0.0",
+      "expectedVersion": "153.0.8010.0",
+      "expectedUserAgentSubstring": "Chrome/153",
+      "safeArgs": ["--no-sandbox", "--disable-dev-shm-usage"],
+      "unsafeArgsExcluded": ["--disable-web-security", "--allow-running-insecure-content", "--disable-site-isolation-trials"],
+      "tmpDir": "/tmp/arena-w11-runtime-smoke/browsers/chromium-tmp"
+    },
+    "webkit": {
+      "enabled": true,
+      "statusBeforeTest": "NOT_TESTED",
+      "install": "/home/user/arena-webkit-clean3",
+      "playwright": "playwright@1.65.2",
+      "revision": "2388",
+      "expectedVersion": "27.2",
+      "expectedUserAgentSubstring": "Version/27.2 Safari/605.1.15",
+      "launcher": "/home/user/arena-webkit-clean3/launcher.sh",
+      "internalSandbox": "NOT ESTABLISHED",
+      "dangerousFlagExcluded": "WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1",
+      "env": {
+        "TMPDIR": "/home/user/arena-webkit-clean3/.cache/tmp",
+        "LD_LIBRARY_PATH": "/home/user/arena-webkit-clean3/libs/usr/lib/x86_64-linux-gnu:/home/user/arena-webkit-clean3/libs/lib/x86_64-linux-gnu:/home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/lib:/home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/sys/lib",
+        "WEBKIT_EXEC_PATH": "/home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/bin",
+        "WEBKIT_INJECTED_BUNDLE_PATH": "/home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/lib",
+        "WEBKIT_INSPECTOR_RESOURCES_PATH": "/home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/share",
+        "WEBKIT_FORCE_COMPLEX_TEXT": "1",
+        "GST_PLUGIN_PATH": "/home/user/arena-webkit-clean3/libs/usr/lib/x86_64-linux-gnu/gstreamer-1.0",
+        "GST_PLUGIN_SCANNER": "/home/user/arena-webkit-clean3/libs/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner",
+        "GST_REGISTRY": "/home/user/arena-webkit-clean3/.cache/gst-registry.bin",
+        "GIO_EXTRA_MODULES": "/home/user/arena-webkit-clean3/libs/usr/lib/x86_64-linux-gnu/gio/modules",
+        "GSETTINGS_SCHEMA_DIR": "/home/user/arena-webkit-clean3/libs/usr/share/glib-2.0/schemas",
+        "GDK_PIXBUF_MODULEDIR": "/home/user/arena-webkit-clean3/libs/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders",
+        "GDK_PIXBUF_MODULE_FILE": "/home/user/arena-webkit-clean3/libs/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache",
+        "XDG_DATA_DIRS": "/home/user/arena-webkit-clean3/libs/usr/share",
+        "XDG_CACHE_HOME": "/home/user/arena-webkit-clean3/.cache/xdg-cache",
+        "FONTCONFIG_PATH": "/home/user/arena-webkit-clean3/libs/etc/fonts",
+        "FONTCONFIG_FILE": "/home/user/arena-webkit-clean3/libs/etc/fonts/fonts.conf",
+        "LIBGL_ALWAYS_SOFTWARE": "1",
+        "LIBGL_DRIVERS_PATH": "/home/user/arena-webkit-clean3/libs/usr/lib/x86_64-linux-gnu/dri",
+        "__EGL_VENDOR_LIBRARY_DIRS": "/home/user/arena-webkit-clean3/libs/usr/share/glvnd/egl_vendor.d",
+        "EGL_PLATFORM": "surfaceless",
+        "XDG_RUNTIME_DIR": "/home/user/arena-webkit-clean3/.cache/xdg-runtime",
+        "PLAYWRIGHT_BROWSERS_PATH": "/home/user/arena-webkit-clean3/browsers",
+        "ARENA_WEBKIT_LIBS_ROOT": "/home/user/arena-webkit-clean3/libs",
+        "ARENA_WEBKIT_BROWSER_DIR": "/home/user/arena-webkit-clean3/browsers/webkit-2388",
+        "ARENA_WEBKIT_STATE_DIR": "/home/user/arena-webkit-clean3/.cache"
+      }
+    },
+    "firefox": {
+      "enabled": false,
+      "status": "BLOCKED",
+      "officialUrl": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip",
+      "expectedVersion": "159.0",
+      "revision": "1572",
+      "reason": "Official Playwright Firefox CDN is outside approved shell egress; no permitted immutable archive/SHA with Juggler was found.",
+      "vanillaBinary": {
+        "package": "firefox-binary@60.7.0",
+        "path": "/tmp/arena-w11-browser-runtime/node_modules/firefox-binary/firefox/firefox",
+        "status": "BLOCKED",
+        "reason": "Vanilla Firefox 60.7 ESR lacks Juggler and fails with missing GTK3/libdbus-glib-1.so.2/libXt.so.6; not an original Playwright Firefox substitute."
+      }
+    }
+  }
+}

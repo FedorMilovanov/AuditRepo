@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import argparse
 import os
 import sys
 import re
@@ -8,7 +9,6 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 ROOT = Path(os.environ.get('AUDITREPO_ROOT', DEFAULT_ROOT)).resolve()
 PROJECTS = ROOT / 'projects'
 STRICT_REPORT_CONTENT = os.environ.get('AUDITREPO_STRICT_REPORT_CONTENT') == '1'
-STRICT_MATRIX = os.environ.get('AUDITREPO_STRICT_MATRIX') == '1'
 CHANGED_PATHS_FILE = os.environ.get('AUDITREPO_CHANGED_PATHS_FILE', '').strip()
 ALLOWED_ROOT_MD = {
     'README.md',
@@ -180,7 +180,15 @@ def report_has_real_evidence(report_file):
     ))
 
 
-def validate_matrix_summary(proj, errors):
+# Only reconciliation drift is advisory on request. Unknown and structural
+# diagnostics always fail, including malformed IDs and missing state rows.
+MATRIX_DRIFT = (
+    'STATE-COUNT-MISMATCH:', 'SECTION-COUNT-MISMATCH:',
+    'CLOSED-IN-ACTIVE:', 'ACTIVE-MATRIX-CONTAINS-CLOSED:',
+)
+
+
+def validate_matrix_summary(proj, errors, advisories=None):
     """Validate compact active-work matrices; retain legacy counter compatibility."""
     matrix = proj / 'verified' / 'MASTER_BUG_MATRIX.md'
     if not matrix.is_file():
@@ -196,7 +204,11 @@ def validate_matrix_summary(proj, errors):
             from matrix_coverage_lib import parse_matrix, matrix_integrity_problems
             rows, _open_ids, _closed_rows = parse_matrix(text)
             for problem in matrix_integrity_problems(text, rows):
-                fail(f'{proj.name}: {problem}', errors)
+                message = f'{proj.name}: {problem}'
+                if advisories is not None and problem.startswith(MATRIX_DRIFT):
+                    advisories.append(message)
+                else:
+                    fail(message, errors)
         except (ImportError, ValueError) as exc:
             fail(f'{proj.name}: compact matrix validation failed: {exc}', errors)
         return
@@ -244,8 +256,14 @@ def validate_matrix_summary(proj, errors):
             )
 
 
+parser = argparse.ArgumentParser(description='Validate AuditRepo structure and evidence.', allow_abbrev=False)
+parser.add_argument(
+    '--matrix-advisory', action='store_true',
+    help='Report stale compact matrix counts and closed rows as warnings during local triage.',
+)
+args = parser.parse_args()
+advisories = [] if args.matrix_advisory else None
 errors = []
-matrix_warnings = []
 changed_paths = load_changed_paths()
 legacy_empty_reports = []
 
@@ -259,7 +277,19 @@ ALLOWED_ROOT_DIRS = {
 }
 ALLOWED_ROOT_FILES = {'.gitattributes', '.gitignore', '.gitleaksignore'}
 for p in ROOT.iterdir():
-    if p.is_dir():
+    if p.name == '.git' and p.is_symlink():
+        fail(f'unexpected root symbolic link: {p.name}', errors)
+    elif p.name == '.git' and p.is_file():
+        # A linked worktree has a .git pointer file instead of a directory.
+        # Accept only Git's explicit pointer format; do not relax other root files.
+        try:
+            pointer = p.read_text(encoding='utf-8')
+        except (OSError, UnicodeError):
+            fail(f'invalid .git worktree pointer: {p.name}', errors)
+        else:
+            if not pointer.startswith('gitdir: '):
+                fail(f'invalid .git worktree pointer: {p.name}', errors)
+    elif p.is_dir():
         if p.name not in ALLOWED_ROOT_DIRS:
             fail(f'unexpected root directory: {p.name}/ (внесите в ALLOWED_ROOT_DIRS осознанно или уберите в projects/<proj>/)', errors)
     elif p.suffix != '.md' and p.name not in ALLOWED_ROOT_FILES:
@@ -280,9 +310,7 @@ for proj in project_dirs():
     if not (proj / 'verified' / 'MASTER_BUG_MATRIX.md').is_file():
         fail(f'{proj.name}: missing verified/MASTER_BUG_MATRIX.md', errors)
 
-    # A matrix is a notebook, not a synchronized product ledger. Structural
-    # absence remains an error; reconciliation is advisory unless requested.
-    validate_matrix_summary(proj, errors if STRICT_MATRIX else matrix_warnings)
+    validate_matrix_summary(proj, errors, advisories)
 
     incoming = proj / 'incoming'
     for date_dir in incoming.glob('*/*'):
@@ -371,10 +399,9 @@ if legacy_empty_reports:
         print('-', shown)
     print('New or modified intake folders are blocking; historical debt remains visible for staged cleanup.')
 
-if matrix_warnings:
-    print(f'AUDITREPO MATRIX ADVISORY: {len(matrix_warnings)} finding(s); optional cleanup')
-    for warning in matrix_warnings:
-        print('-', warning)
+if advisories:
+    for message in advisories:
+        print(f'MATRIX ADVISORY: {message}')
 
 if errors:
     print('AUDITREPO VALIDATION: FAIL')
@@ -382,4 +409,7 @@ if errors:
         print('-', e)
     sys.exit(1)
 
-print('AUDITREPO VALIDATION: PASS')
+if args.matrix_advisory:
+    print(f'AUDITREPO LOCAL TRIAGE: PASS ({len(advisories)} matrix advisories)')
+else:
+    print('AUDITREPO VALIDATION: PASS')

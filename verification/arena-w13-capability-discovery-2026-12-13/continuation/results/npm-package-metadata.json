@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "2026-12-13-w13-cont-npm-metadata-1",
+  "allowedHost": "registry.npmjs.org",
+  "method": "read-only package metadata",
+  "packages": {
+    "native-dawn": {
+      "latest": "0.1.7",
+      "description": "Prebuilt Dawn WebGPU for Node.js and native code: shared library, C headers, and Node-API bindings",
+      "repository": {
+        "url": "git+https://github.com/monteslu/native-dawn.git",
+        "type": "git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/native-dawn/-/native-dawn-0.1.7.tgz",
+        "unpackedSize": 125550,
+        "shasum": "0f76cd238655a253a4f8d3785b22c37a2b4ce5d0"
+      },
+      "dependencies": [
+        "tar",
+        "@webgpu/types"
+      ],
+      "optionalDependencies": [],
+      "scripts": [
+        "test",
+        "build",
+        "test:c",
+        "install",
+        "test:types",
+        "test:window",
+        "test:android",
+        "test:package",
+        "test:win-host",
+        "package:binary"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "webgpu": {
+      "latest": "0.6.2",
+      "description": "WebGPU for node",
+      "repository": {
+        "url": "git+https://github.com/dawn-gpu/node-webgpu.git",
+        "type": "git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/webgpu/-/webgpu-0.6.2.tgz",
+        "unpackedSize": 137491009,
+        "shasum": "906627c2827af2b108763aa98043f762402655a0"
+      },
+      "dependencies": [
+        "debug",
+        "@webgpu/types"
+      ],
+      "optionalDependencies": [],
+      "scripts": [
+        "cts",
+        "test",
+        "build",
+        "update",
+        "compile",
+        "postinstall",
+        "check-tool-versions"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "@kmamal/gpu": {
+      "latest": "0.2.1",
+      "description": "WebGPU for Node.js via Google Dawn",
+      "repository": {
+        "url": "git+ssh://git@github.com/kmamal/gpu.git",
+        "type": "git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@kmamal/gpu/-/gpu-0.2.1.tgz",
+        "unpackedSize": 143516,
+        "shasum": "7f7e785cc29f5bba44bbd07652267e96d13cde7b"
+      },
+      "dependencies": [
+        "tar"
+      ],
+      "optionalDependencies": [],
+      "scripts": [
+        "make",
+        "build",
+        "clean",
+        "install",
+        "release",
+        "configure",
+        "download-dawn",
+        "upload-release",
+        "download-release",
+        "download-depot-tools"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "bun-webgpu": {
+      "latest": "0.1.7",
+      "description": "Native WebGPU implementation for Bun runtime",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/kommander/bun-webgpu.git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/bun-webgpu/-/bun-webgpu-0.1.7.tgz",
+        "unpackedSize": 430374,
+        "shasum": "9c15b4d6f33b2f5bbf8d42f4c36ba0d5ed4aa084"
+      },
+      "dependencies": [
+        "@webgpu/types"
+      ],
+      "optionalDependencies": [
+        "bun-webgpu-darwin-x64",
+        "bun-webgpu-darwin-arm64",
+        "bun-webgpu-linux-x64",
+        "bun-webgpu-win32-x64"
+      ],
+      "scripts": [],
+      "os": null,
+      "cpu": null
+    },
+    "vgpu": {
+      "latest": "0.6.0",
+      "description": "Public VGPU API entrypoint scaffold for browser, Node, mock, scene, and client typing surfaces.",
+      "repository": {
+        "url": "git+https://github.com/vercel-labs/vgpu.git",
+        "type": "git",
+        "directory": "packages/vgpu-api"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/vgpu/-/vgpu-0.6.0.tgz",
+        "unpackedSize": 8949900,
+        "shasum": "319f1d0995b55d1b670b27eb6f08a2a47b97d7c5"
+      },
+      "dependencies": [
+        "zod",
+        "pngjs",
+        "@vgpu/core",
+        "@vgpu/wgsl",
+        "pixelmatch",
+        "wgpu-matrix",
+        "@webgpu/types",
+        "@vgpu/wgsl-std",
+        "@vgpu/adapter-mock",
+        "@vgpu/adapter-node",
+        "@modelcontextprotocol/server"
+      ],
+      "optionalDependencies": [],
+      "scripts": [
+        "test",
+        "build"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "@vgpu/adapter-node": {
+      "latest": "0.6.0",
+      "description": "Node.js GPU adapter for vgpu, using Dawn-based WebGPU bindings.",
+      "repository": {
+        "url": "git+https://github.com/vercel-labs/vgpu.git",
+        "type": "git",
+        "directory": "packages/adapter-node"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@vgpu/adapter-node/-/adapter-node-0.6.0.tgz",
+        "unpackedSize": 114129,
+        "shasum": "2bc4ab130e7b3d518d108c982494175d408ba01f"
+      },
+      "dependencies": [
+        "webgpu",
+        "@vgpu/core"
+      ],
+      "optionalDependencies": [],
+      "scripts": [
+        "build",
+        "postinstall"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "djvu-rs": {
+      "latest": "0.46.0",
+      "description": "Open and render DjVu files in the browser or Node: pure-Rust WebAssembly, lazy HTTP Range loading, text layer, TypeScript types. MIT, no GPL.",
+      "repository": {
+        "url": "git+https://github.com/matyushkin/djvu-rs.git",
+        "type": "git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/djvu-rs/-/djvu-rs-0.46.0.tgz",
+        "unpackedSize": 1400370,
+        "shasum": "ca66253f62ba4e820e01ef2735119c198be521db"
+      },
+      "dependencies": [],
+      "optionalDependencies": [],
+      "scripts": [],
+      "os": null,
+      "cpu": null
+    },
+    "@embedpdf/pdfium": {
+      "latest": "2.15.1",
+      "description": "PDFium WebAssembly for the web platform. This package provides a powerful JavaScript interface to PDFium, enabling high-quality PDF rendering and manipulation directly in web applications.",
+      "repository": {
+        "url": "git+https://github.com/embedpdf/embed-pdf-viewer.git",
+        "type": "git",
+        "directory": "packages/pdfium"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@embedpdf/pdfium/-/pdfium-2.15.1.tgz",
+        "unpackedSize": 7554316,
+        "shasum": "ab110afd5d46ffd13ac5816bb78405d89df8854c"
+      },
+      "dependencies": [],
+      "optionalDependencies": [],
+      "scripts": [
+        "lint",
+        "wasm",
+        "build",
+        "clean",
+        "prewasm",
+        "lint:fix",
+        "wasm:dev",
+        "build:all",
+        "wasm:copy",
+        "wasm:build",
+        "build:watch"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "unpdf": {
+      "latest": "3.1.0",
+      "description": "PDF extraction and rendering across all JavaScript runtimes",
+      "repository": {
+        "url": "git+https://github.com/unjs/unpdf.git",
+        "type": "git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/unpdf/-/unpdf-3.1.0.tgz",
+        "unpackedSize": 2542804,
+        "shasum": "d5bfbb867560688211abb439036ab0bbc518d1e6"
+      },
+      "dependencies": [],
+      "optionalDependencies": [],
+      "scripts": [
+        "dev",
+        "lint",
+        "test",
+        "build",
+        "format",
+        "release",
+        "lint:fix",
+        "test:attw",
+        "test:types",
+        "build:pdfjs",
+        "format:check",
+        "test:types:dist"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "pandoc-wasm": {
+      "latest": "1.2.0",
+      "description": "Pandoc WASM binary wrapper for use in browsers and Node.js.",
+      "repository": {
+        "url": "git+https://github.com/pandoc/pandoc-wasm.git",
+        "type": "git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz",
+        "unpackedSize": 62557913,
+        "shasum": "46871f3a0ae076da1a9b20940b93a0cfdfb251fa"
+      },
+      "dependencies": [
+        "@bjorn3/browser_wasi_shim"
+      ],
+      "optionalDependencies": [],
+      "scripts": [
+        "test",
+        "prepare",
+        "setup-demo"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "golang": {
+      "latest": "0.1.5-stable",
+      "description": "GoLang Bridge for Node.js",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DakshMiglani/node-golang.git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/golang/-/golang-0.1.5-stable.tgz",
+        "unpackedSize": null,
+        "shasum": "74f34269dce049e5faa096bb6235c1f440d20d22"
+      },
+      "dependencies": [
+        "hasbin",
+        "shelljs",
+        "write"
+      ],
+      "optionalDependencies": [],
+      "scripts": [
+        "test"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "dotnet-2.0.0": {
+      "latest": "1.4.4",
+      "description": "Platform agnostic installation of .NET Core runtime 2.0.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fearthecowboy/dotnet.git"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/dotnet-2.0.0/-/dotnet-2.0.0-1.4.4.tgz",
+        "unpackedSize": null,
+        "shasum": "917a9d8f68542ac82187a8c23a7dd3325639749c"
+      },
+      "dependencies": [],
+      "optionalDependencies": [],
+      "scripts": [
+        "postinstall"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "@seanhogg/builderforce-webcontainers-dotnet": {
+      "latest": "2026.11.70",
+      "description": "The .NET runtime bundle (Mono browser-wasm, SDK 11.0.101) for @seanhogg/builderforce-webcontainers@2026.11.70: serve this directory and pass its URL as `dotnet.bundleUrl`.",
+      "repository": {
+        "url": "git+https://github.com/SeanHogg/builderforce-webcontainers.git",
+        "type": "git",
+        "directory": "packages/browser/dotnet-host"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@seanhogg/builderforce-webcontainers-dotnet/-/builderforce-webcontainers-dotnet-2026.11.70.tgz",
+        "unpackedSize": 150880017,
+        "shasum": "1155a741de81bc173bd4346c9883c328d2eacb04"
+      },
+      "dependencies": [],
+      "optionalDependencies": [],
+      "scripts": [],
+      "os": null,
+      "cpu": null
+    }
+  }
+}

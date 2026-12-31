@@ -33,7 +33,7 @@ jobs:
             --output-dir reports/crosswire-russynodal-custody
 
       - name: Verify tracked tree unchanged
-        run: git diff --exit-code
+        run: git diff HEAD --exit-code
 
       - name: Upload custody receipt
         if: always()
