@@ -1,0 +1,483 @@
+{
+ "kind": "g09-l1-jacob",
+ "center": {
+  "id": "israel--gen-25-26",
+  "x": 0,
+  "y": 636,
+  "label": "Иаков",
+  "subtitle": "Израиль"
+ },
+ "sons": [
+  {
+   "id": "reuben--gen-29-32",
+   "name": "Рувим",
+   "ref": "Быт 29:32",
+   "order": 1,
+   "x": 2.069653090559027e-14,
+   "y": 298,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Лия"
+  },
+  {
+   "id": "simeon--gen-29-33",
+   "name": "Симеон",
+   "ref": "Быт 29:33",
+   "order": 2,
+   "x": 168.99999999999997,
+   "y": 343.2834135208597,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Лия"
+  },
+  {
+   "id": "levi--gen-29-34",
+   "name": "Левий",
+   "ref": "Быт 29:34",
+   "order": 3,
+   "x": 292.71658647914023,
+   "y": 467,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": true,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Лия"
+  },
+  {
+   "id": "judah--gen-29-35",
+   "name": "Иуда",
+   "ref": "Быт 29:35",
+   "order": 4,
+   "x": 338,
+   "y": 636,
+   "w": 158,
+   "h": 62,
+   "messianic": true,
+   "priestly": false,
+   "fatherStatus": "editorially-reviewed",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Лия"
+  },
+  {
+   "id": "dan--gen-30-6",
+   "name": "Дан",
+   "ref": "Быт 30:6",
+   "order": 5,
+   "x": 292.7165864791403,
+   "y": 805,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "not-certified",
+   "motherLabel": "Валла"
+  },
+  {
+   "id": "naphtali--gen-30-8",
+   "name": "Неффалим",
+   "ref": "Быт 30:8",
+   "order": 6,
+   "x": 168.99999999999997,
+   "y": 928.7165864791402,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "not-certified",
+   "motherLabel": "Валла"
+  },
+  {
+   "id": "gad--gen-30-11",
+   "name": "Гад",
+   "ref": "Быт 30:11",
+   "order": 7,
+   "x": 2.069653090559027e-14,
+   "y": 974,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "not-certified",
+   "motherLabel": "Зелфа"
+  },
+  {
+   "id": "asher--gen-30-13",
+   "name": "Асир",
+   "ref": "Быт 30:13",
+   "order": 8,
+   "x": -169.00000000000009,
+   "y": 928.7165864791402,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "not-certified",
+   "motherLabel": "Зелфа"
+  },
+  {
+   "id": "issachar--gen-30-18",
+   "name": "Иссахар",
+   "ref": "Быт 30:18",
+   "order": 9,
+   "x": -292.71658647914023,
+   "y": 805.0000000000001,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Лия"
+  },
+  {
+   "id": "zebulun--gen-30-20",
+   "name": "Завулон",
+   "ref": "Быт 30:20",
+   "order": 10,
+   "x": -338,
+   "y": 636,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Лия"
+  },
+  {
+   "id": "joseph--gen-30-24",
+   "name": "Иосиф",
+   "ref": "Быт 30:24",
+   "order": 11,
+   "x": -292.71658647914023,
+   "y": 467,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Рахиль"
+  },
+  {
+   "id": "benjamin--gen-35-18",
+   "name": "Вениамин",
+   "ref": "Быт 35:18",
+   "order": 12,
+   "x": -169.00000000000014,
+   "y": 343.28341352085977,
+   "w": 158,
+   "h": 62,
+   "messianic": false,
+   "priestly": false,
+   "fatherStatus": "relation-level-review-pending",
+   "motherStatus": "editorially-reviewed",
+   "motherLabel": "Рахиль"
+  }
+ ],
+ "statusEdges": [
+  {
+   "from": "israel--gen-25-26",
+   "to": "reuben--gen-29-32",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "simeon--gen-29-33",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "levi--gen-29-34",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "judah--gen-29-35",
+   "status": "editorially-reviewed",
+   "style": "solid"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "dan--gen-30-6",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "naphtali--gen-30-8",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "gad--gen-30-11",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "asher--gen-30-13",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "issachar--gen-30-18",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "zebulun--gen-30-20",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "joseph--gen-30-24",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  },
+  {
+   "from": "israel--gen-25-26",
+   "to": "benjamin--gen-35-18",
+   "status": "relation-level-review-pending",
+   "style": "dashed"
+  }
+ ],
+ "motherLabels": [
+  {
+   "label": "Лия",
+   "sons": [
+    "reuben--gen-29-32",
+    "simeon--gen-29-33",
+    "levi--gen-29-34",
+    "judah--gen-29-35",
+    "issachar--gen-30-18",
+    "zebulun--gen-30-20"
+   ],
+   "layer": "certified-relation",
+   "style": "solid-label"
+  },
+  {
+   "label": "Валла",
+   "sons": [
+    "dan--gen-30-6",
+    "naphtali--gen-30-8"
+   ],
+   "layer": "scripture-text",
+   "style": "italic-unlinked",
+   "note": "Быт 30:3–13 · текст; сертифицированной связи нет; не ребро графа"
+  },
+  {
+   "label": "Зелфа",
+   "sons": [
+    "gad--gen-30-11",
+    "asher--gen-30-13"
+   ],
+   "layer": "scripture-text",
+   "style": "italic-unlinked",
+   "note": "Быт 30:3–13 · текст; сертифицированной связи нет; не ребро графа"
+  },
+  {
+   "label": "Рахиль",
+   "sons": [
+    "joseph--gen-30-24",
+    "benjamin--gen-35-18"
+   ],
+   "layer": "certified-relation",
+   "style": "solid-label"
+  }
+ ],
+ "notes": [
+  {
+   "text": "Через Иуду — Мессия (Быт 49:10)",
+   "kind": "messianic"
+  },
+  {
+   "text": "Левий — священство (Числ 3)",
+   "kind": "priestly"
+  }
+ ],
+ "preservedL0": [
+  {
+   "id": "adam--gen-2-19",
+   "x": -84,
+   "y": 6,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "noah--gen-5-29",
+   "x": -84,
+   "y": 128,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "shem--gen-5-32",
+   "x": -84,
+   "y": 244,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "abraham--gen-11-26",
+   "x": -84,
+   "y": 360,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "isaac--gen-17-19",
+   "x": -84,
+   "y": 482,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "judah--gen-29-35",
+   "x": -84,
+   "y": 720,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "david--rut-4-17",
+   "x": -84,
+   "y": 836,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "solomon--2sa-5-14",
+   "x": -84,
+   "y": 958,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "jesus--isa-7-14",
+   "x": -84,
+   "y": 1080,
+   "w": 168,
+   "h": 64
+  },
+  {
+   "id": "cluster--antediluvian-patriarchs",
+   "x": -510,
+   "y": 0,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--nations-of-noah",
+   "x": 300,
+   "y": 122,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--abraham-descendants",
+   "x": -510,
+   "y": 354,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--ishmaelites",
+   "x": 300,
+   "y": 354,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--esau-edom",
+   "x": 300,
+   "y": 476,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--tribes-12",
+   "x": -510,
+   "y": 598,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--levites",
+   "x": 300,
+   "y": 598,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--priests",
+   "x": -510,
+   "y": 830,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--house-of-david",
+   "x": 300,
+   "y": 830,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--return-from-exile",
+   "x": -510,
+   "y": 952,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--matthew-1",
+   "x": -510,
+   "y": 1074,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--luke-3",
+   "x": 300,
+   "y": 1074,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--lords-relatives",
+   "x": 560,
+   "y": 1174,
+   "w": 210,
+   "h": 76
+  },
+  {
+   "id": "cluster--disciples-apostles",
+   "x": -105,
+   "y": 1232,
+   "w": 210,
+   "h": 76
+  }
+ ]
+}
