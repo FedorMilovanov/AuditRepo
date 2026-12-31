@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "wave": 44,
+  "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "engine": "webkit",
+  "date": "2026-12-29",
+  "probe": "44g"
+ },
+ "blocks": {
+  "B_seriesSettingsNight": {
+   "route": "series",
+   "initial": {
+    "darkRoot": false,
+    "htmlClass": "",
+    "legacy": "light",
+    "canonical": "light"
+   },
+   "settingsBtn": {
+    "cx": 324,
+    "cy": 29
+   },
+   "nochBtn": {
+    "cx": 315.6640625,
+    "cy": 404.046875,
+    "w": 116.671875,
+    "hasPath": false,
+    "tag": "BUTTON"
+   },
+   "hit": {
+    "tag": "BUTTON",
+    "text": "Ночь"
+   },
+   "afterTap": {
+    "darkRoot": true,
+    "htmlClass": "gb-gill-toc-open dark",
+    "legacy": "dark",
+    "canonical": "dark"
+   },
+   "afterReload": {
+    "darkRoot": true,
+    "htmlClass": "dark",
+    "legacy": "dark",
+    "canonical": "dark"
+   }
+  }
+ }
+}

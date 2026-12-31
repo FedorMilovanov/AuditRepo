@@ -2,6 +2,8 @@
 
 # gb-is-my-strength / gospod-bog.ru
 
+Use the [current state table](verified/MASTER_BUG_MATRIX.md#current-state) for active counts. Dated wave notes describe their own revisions. Check the [closure ledger](verified/CLOSURE_LEDGER.md) before reopening older findings.
+
 AuditRepo project for `FedorMilovanov/gb-is-my-strength`.
 
 ## Start
@@ -13,8 +15,6 @@ AuditRepo project for `FedorMilovanov/gb-is-my-strength`.
 5. `incoming/`, `verification/`, `reverify/` — evidence and current-check material.
 6. `legacy/` — retired material available for later forensic lookup, not an active backlog.
 7. [Редакционный аудит E0–E7: единый вход](./verification/2026-11-11-editorial-evidence-decision-index.md) — архив, решения, калибровка 12 статей, handoff владельцам; **не второй backlog**.
-
-**Matrix status (2026-12-30 reconciliation, post wave-17):** **66 active units** — 42 direct + 3 improvements + 1 residual + 20 systems — at AuditRepo `78bcd7a` (PR #940 + #942 + #947: wave-42/64/65/16/17, cycle-28) / Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0`; section headers + state table + coverage recount agree (`validate_audit_repo.py` PASS, `check_matrix_coverage.py` PASS). Stale pre-wave-15 snapshot figures inside the matrix (67/68/66) are historical and are flagged in place. Open owner decisions: #922 (dirty/conflicting), stash@{0} WIP (superseded/legacy). See [`verified/MASTER_BUG_MATRIX.md`](./verified/MASTER_BUG_MATRIX.md) § Current state + [`verified/CLOSURE_LEDGER.md`](./verified/CLOSURE_LEDGER.md).
 
 General model: [`../../AUDITREPO_OPERATING_MODEL.md`](../../AUDITREPO_OPERATING_MODEL.md).
 
