@@ -1,10 +1,14 @@
 # MAX Multiagent Orchestrator Handoff — The Legendary Poet
 
-Date: 2026-12-02 (W137 controlling override; historical body originally dated 2026-08-12)
+## Starting a new session
 
-**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. For a fresh session, an ordinary owner assignment is sufficient; apply the common [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) principles and use this file as project context, preserving the current W137 authority. Do not copy the historical kickoff text as a separate prompt.
+Use the current owner assignment and [Arena Core](../../references/ARENA_CORE_PROMPT.md). Check [Product changes](https://github.com/FedorMilovanov/TheLegendaryPoet/pulls), [the QA issue](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/698) and the [active matrix](verified/MASTER_BUG_MATRIX.md) before choosing work. Verify the current writer and exact revision before editing. A previous assignment does not authorize parallel work, acceptance or release.
 
-## CURRENT HANDOFF OVERRIDE — W137 / MAX SOLO
+The [W17 handoff](https://github.com/FedorMilovanov/AuditRepo/blob/fdee86a81cc36bf5480b1d1d5a341adefdacb820/projects/the-legendary-poet/MAX_MULTIAGENT_ORCHESTRATOR_HANDOFF.md) and [its QA record](https://github.com/FedorMilovanov/AuditRepo/blob/fdee86a81cc36bf5480b1d1d5a341adefdacb820/projects/the-legendary-poet/verified/CLOSURE_LEDGER.md) describe the 16 December investigation. The local WebKit lifecycle patch described there requires a fresh check for an existing implementation and current test evidence before reuse. Preserve the native-paint checks and timeout boundary. Follow subsequent evidence in the [closure ledger](verified/CLOSURE_LEDGER.md).
+
+## Historical handoff — W137 / MAX SOLO (2 December 2026)
+
+The instructions and labels below describe the assignment at that date. Treat all earlier branch states, role assignments and prompts as historical.
 
 This section supersedes the historical source SHA, active-row counts, and worker-pool instructions below for the current assignment. The user explicitly appointed one **MAX SOLO**. Do not start parallel MAX instances, worker agents, duplicate implementations or speculative branches. Existing GitHub Actions are automated verification jobs, not editing agents. MAX is the sole coordinator and AuditRepo control-plane writer.
 

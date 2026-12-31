@@ -1042,3 +1042,6 @@ Closed history does not remain in the active engineering matrix. Detailed histor
 - Arithmetic: `5` active units (`3 P1 + 2 P2`, unchanged).
 - Evidence: `../verification/2026-12-30-wave19-tlp-main-267d40f6-deps-and-pr-reverify/REPORT.md` and `evidence/wave19-tlp-facts.json`.
 
+## 2026-12-16 — W17 QA investigation, reconciled 2027-01-01
+
+The [W17 record](https://github.com/FedorMilovanov/AuditRepo/blob/fdee86a81cc36bf5480b1d1d5a341adefdacb820/projects/the-legendary-poet/verified/CLOSURE_LEDGER.md) documents a locally tested WebKit process-lifecycle change. Its local tests do not establish hosted iPhone Safari acceptance. On 1 January [#698](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/698) was still open. Product PRs [#669](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/669), [#719](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/719) and [#725](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/725) had closed without merging. [#672](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/672) and [#727](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/727) were open at different heads from the original investigation. No queue or matrix change follows from this historical record.
