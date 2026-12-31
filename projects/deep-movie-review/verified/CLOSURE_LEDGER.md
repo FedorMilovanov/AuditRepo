@@ -25,3 +25,4 @@ Append compact verification/repair wave outcomes here.
 - Regression witness: `audit_wave18_dmr_facts.mjs` (`12/12` pure-Node lock/workflow tests PASS; both `npm audit` commands exit `1`).
 - Live evidence: not required (GitHub Actions CI checks observed via `gh`).
 - Detailed evidence: [`wave 18`](../verification/2026-12-30-wave18-dmr-main-3fe10a77-deps-and-pr-audit/REPORT.md).
+

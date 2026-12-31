@@ -1150,3 +1150,9 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **NO CLOSURE / NO NEW ADMISSION / NO ALIAS CHANGE**. AuditRepo self-matrix remains `0` active units and does not mirror GB rows.
 - Arithmetic: unchanged at **42 direct + 3 improvements + 1 residual + 20 systems = 66 active units**.
 - Evidence: `../verification/2026-12-30-wave18-gb-main-1577-program-census/REPORT.md` and `evidence/wave18-gb-program-census.json`.
+
+## 2027-01-01 — Glossary recovery and Abraham W13 at Product `432063d6`
+
+- Retired `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY` following [GB #2619](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2619). The shipped source bundle now recovers after temporary failures. The Chromium and WebKit checks ran against the integration tree with identical changed file contents. The earlier candidate-only decision ends here. No live deployment claim.
+- Corrected `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP`. Of the two `map.refreshLabels()` calls, only the artwork callback lacks the map binding. A separate place-button callback in the same outer scope loses access to `endJourney` and fails before opening Ur. Kept one owner and one row. The print and site-selector controls both worked. GB #2638 remains a draft.
+- Active 66 → 65. Direct 42 → 41. Improvements 3, residuals 1, systems 20, owner decisions 0. Added one retired ID. [Evidence, limits and reproduction](../verification/2027-01-01-glossary-and-avraam/REPORT.md).

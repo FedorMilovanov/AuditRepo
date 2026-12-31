@@ -16,3 +16,4 @@
 - **Result:** `0 -> 1` active unit (`BB-LOCK-PILLOW-ADVISORY-001`).
 - **Evidence:** `requirements.txt:6` and `constraints.txt:5` pin `Pillow==13.0.0` (`GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940`, `fixed_in: []`, `0` `ImageMath` calls across the repo); `pip-audit` already fails on `PR #213` (`52055268119`) while `security-audit.yml` lacks a `schedule` trigger. Local `check_supply_chain_policy.py`, `check_secrets.py`, `validate_1peter_release.py`, and `tests/js/{lifecycle,flow_guard}.test.js` pass (`0`).
 - **Detailed evidence:** [`wave 18`](../verification/2026-12-30-wave18-bb-main-cff0708e-security-audit/REPORT.md) and `evidence/wave18-bb-facts.json`.
+

@@ -128,3 +128,4 @@ Disposition: nine bounded roots retired, `MP3-REFACTOR-CANARY-001` remains as th
 - Regression witness: `audit_wave18_mp3_facts.py` confirms `filelock==4.2.5` (`30` advisories) + `Pillow==13.0.0` (`1` advisory), `0` `ImageMath` references across `.py` files, and `normalize_person_names('Р.Ч. Спрол') == 'Р. Ч. Спрол'`.
 - Live evidence: not required (GitHub Actions run metadata observed via `gh`).
 - Detailed evidence: [`wave 18`](../verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md).
+

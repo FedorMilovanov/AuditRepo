@@ -1,0 +1,46 @@
+{
+  "chromium": "158.0.8127.0",
+  "startup": [],
+  "palette": {
+    "palette": "B",
+    "dialog": false,
+    "panel": false,
+    "errors": [
+      {
+        "message": "map is not defined",
+        "frame": "at artwork.onchange (http://127.0.0.1/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js:4208:99)"
+      }
+    ]
+  },
+  "beforeprint": {
+    "palette": "F",
+    "dialog": false,
+    "panel": false,
+    "errors": []
+  },
+  "afterprint": {
+    "palette": "B",
+    "dialog": false,
+    "panel": false,
+    "errors": []
+  },
+  "restart": [],
+  "firstPlace": "Ур Халдейский",
+  "itineraryPlace": {
+    "palette": "H",
+    "dialog": false,
+    "panel": false,
+    "errors": [
+      {
+        "message": "endJourney is not defined",
+        "frame": "at btn.onclick (http://127.0.0.1/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js:4218:97)"
+      }
+    ]
+  },
+  "siteSelector": {
+    "palette": "H",
+    "dialog": false,
+    "panel": true,
+    "errors": []
+  }
+}
