@@ -1,0 +1,59 @@
+RECEIPT — MAPS label/marker baseline, 2026-12-10. Независимый запуск СОБСТВЕННОГО
+аудита Product на данных Product main 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5.
+
+Метод (read-only):
+- Инструмент: scripts/atlas-label-audit.js (blob 611c89b97da01865f843f5777ef11334b8cce58c),
+  скачан raw с main. Node-only, без браузера. Модель воспроизводит размещение
+  map-engine.js: подпись font-size 10, ширина ≈ len(name)*6+6, высота 14;
+  8 якорей labelAnchor + leader{dx,dy}; legacy авто-сдвиг; радиус маркера 8;
+  канонический canvas 1900×1430; safe area 24.
+- Данные: karty/<slug>/route.json для всех 11 маршрутов с main (blob SHA):
+  avraam 87c94acf…, early-church d4c14d82…, ishod d0b54d28…, maccabim 452f2313…,
+  melachim ce910507…, nachalo 7f85ef57…, pavel 468497c8…, revelation 6e271aa5…,
+  shoftim 277afb35…, shvatim 1004791e…, yeshua abbed9f1….
+- Запуск: node scripts/atlas-label-audit.js [--gate] [--pairs], exit code зафиксирован.
+
+РЕЗУЛЬТАТ (stdout, дословно):
+[atlas-label-audit] карт: 11; геометрических дефектов: 43
+  ✅ avraam: labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0
+  ⚠️ early-church: labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0
+  ✅ ishod: labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0
+  ⚠️ maccabim: labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0
+  ⚠️ melachim: labels=0, label→marker=0, marker↔marker=7, clipped=0, safe=0
+  ✅ nachalo: labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0
+  ✅ pavel: labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0
+  ✅ revelation: labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0
+  ⚠️ shoftim: labels=0, label→marker=0, marker↔marker=4, clipped=0, safe=0
+  ⚠️ shvatim: labels=0, label→marker=0, marker↔marker=1, clipped=0, safe=0
+  ⚠️ yeshua: labels=0, label→marker=0, marker↔marker=25, clipped=0, safe=0
+- node scripts/atlas-label-audit.js --gate  → exit 1 (гейт падает на main).
+- --pairs (все 43 пары): ранняя церковь — temple_early×solomons_porch 0,
+  jerusalem_upper×temple_early 1, jerusalem_upper×solomons_porch 1;
+  маккавеи — modiin×beth_horon 5.7, beth_horon×emmaus 11.4, modiin×emmaus 12.1;
+  царства — jerusalem_kings×gibeah 5.1, bethel_kings×mizpah_judah 5.1,
+  gibeah×mizpah_judah 8.1, shechem_kings×samaria 10.6, jerusalem_kings×mizpah_judah 13,
+  gibeah×bethel_kings 13, megiddo_kings×jezreel 15.5;
+  судьи — timnah×sorek 8.1, ophrah×harod 9.9, megiddo×ophrah 11.2, tabor×ophrah 14.1;
+  судьи(шватим) — ai×gibeon 11.3;
+  Иисус — 25 пар, из них jerusalem_temple×jerusalem_passion 0 и golgotha×tomb 0
+  (полное совпадение координат), остальные 1.4–13.6 (кластер Иерусалима/Вифании/Вифлеема).
+
+ВЫВОДЫ (только факты):
+1. label↔label = 0 на всех 11 картах: авторские якоря подписей в авторском
+   состоянии коллизий не дают (по модели самого инструмента).
+2. Все 43 дефекта — marker↔marker: маркеры ближе 16 юнитов (2 радиуса).
+   25 из них — yeshua, включая 2 пары с distance 0 (намеренно совпадающие
+   станции: храм×страстный путь, гроб×голгофа) — инструмент не различает
+   намеренную ко-локацию и дефект.
+3. --gate даёт exit 1 на main, но в .github/workflows нет workflow,
+   запускающего atlas-label-audit (проверено по списку workflow на main) —
+   инструмент локальный, гейт не в CI.
+4. Скрипт моделирует АВТОРСКОЕ состояние и не моделирует runtime-проход
+   declutterPlaceLabels() map-engine.js (зеркалирование на противоположную
+   сторону → скрытие; ранги focus/context/candidate/waypoint/annotation;
+   зарезервированные зоны контролов; GAP 3). Дивергенция «локальный контракт
+   против runtime» — предмет отдельной проверки, не доказанный дефект.
+
+ГРАНИЦЫ: геометрическая модель, не рендер (нет браузера, шрифтов, зума);
+marker↔marker ≠ перекрытие подписей; цифры воспроизводимы командами из
+REPORT.md §7.

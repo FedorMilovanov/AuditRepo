@@ -1,0 +1,63 @@
+RECEIPT — G09 Visual Loop re-verification on Product PR #2536 head `3160388aa2968dfa5eb05b6f6d980019f69a17c6`,
+2026-12-17 (cycle 6). Build: own `npm ci` + `strangler:build:production-like` in fresh shallow
+worktree; Node =22.24.0 (their astro7-satteri-contract requires >=22.23.4; sandbox default
+22.22.3 fails the contract — installed via npm `node` package). Build SUCCESS (115 pages,
+copy-legacy-to-dist 1087 files, all postbuild guards green). Probe: puppeteer-core26 +
+@sparticuz/chromium158 over local static dist, /rodosloviye/ (GenealogyTree mount).
+
+== HEADS UNDER TEST ==
+- `90c1e973` «stage-first G09 art direction, L0->L2 canvas/focus» (12-17 12:46)
+- `a138f61b` «deterministic instant scroll & reduced-motion» (12-17 18:26, fixes Step33 CI)
+- `3160388a` merge main (current head; CI 23 pass / 3 skip / 0 fail)
+Preceded by merge `c687bdd3` from main `e86fac1`.
+
+== 1) L0→L2 BLANK-SCENE REGRESSION (my ADDENDUM 5 witness) — FIXED ==
+Method (identical path to the original witness): spatial mode (`[data-genealogy-atlas-toggle]`)
+→ `[data-g09-spatial]` at `data-g09-level="l0"` → click the `[data-spatial-hit]` for
+«Ной (Быт 5:29)» (anchor id `noah` present among 10 anchors adam…jesus).
+- BEFORE (heads 63c03fcd/8d09404d, receipt visual-loop-tactile2536 ADDENDUM 5): level=l2 with
+  svgChildCount=2 empty shell, visibleHitCount=0, blank canvas (x-l0tol2-regression.jpg,
+  md5 7fb54c949ea2); root cause spatialScene pushPersonNav set l2 + clusterId null.
+- NOW (3160388): after click `data-g09-level="l2"` **and scene PERSISTS** —
+  `[data-spatial-hit]` 49 total / **49 visible** (was 0), visible texts 111, anchors intact;
+  detail drawer opens («← Назад», chip «Персона L2 · детали», right panel «Ной»: Допотопный
+  мир/Патриарх, Хронология АМ1056–2006, Значение, Семья Ламех/Хам/Иафет/Сем, Связи, Писание
+  Быт 5:29). Screenshot evidence/img/g09-l0tol2-fixed-1440.jpg — tree fully rendered behind
+  drawer, NO blank canvas. Console/page errors: 0.
+- Note: `data-g09-scene-level` stays "l0" while nav level = l2 (scene renders overview content
+  under the L2 drawer) — behavior, not blankness; matches «stage persists» fix intent.
+
+== 2) STAGE-FIRST ART DIRECTION (`90c1e973`) — PRESENT ==
+Screenshot evidence/img/g09-stage-first-l0-1440.jpg: stage-first chrome on /rodosloviye/
+spatial mode — topbar (← Назад / «Обзор L0 · ключевые узлы» / К Христу → / Эпохи / Навигатор /
+Мф/Лк / Тур / Классический граф), left epochs rail (Сотворение…Исполнение), right navigator
+(minimap 62%, поиск персоны, линии Все/Мессианская/Каинова/Прочие, быстрые переходы), center
+stage «От Адама до Иисуса Христа · обзорный масштаб L0 · 154 персоны в срезе» with legend
+(Мессианская линия/Патриархи/Мф1 по закону/Лука3/Народы-публичные/Перерыв поколений), full
+tree Адам→Иисус with tribe clusters. Canvas = hero (owner's stage-first order visibly applied).
+Theme toggle works (dark landing frame evidence/img/g09-dark-1440.jpg; html[data-theme=light]
+after toggle click — initial dark). Mobile 390: no page-level overflowX. Errors: 0.
+
+== 3) STRANGLER DIST: /karty/avraam/ serves W13, NOT legacy ==
+`copy-legacy-to-dist.js` reports Astro-owned legacy pages SKIPPED incl. `/karty/avraam/`;
+dist/karty/avraam/index.html = 109357 B, `data-atlas-edition="W13"`, «38 фотографий»
+(legacy 182430 B reference-only file not shipped at the route). Earlier open question
+(legacy vs Astro collision) RESOLVED: W13 wins in dist.
+
+== Limits / not recounted ==
+- Family relation-edge residual (cycle-5: 33 pairs, boxes.mjs lost with /tmp): NOT recounted
+  this cycle — needs box-level script rebuild.
+- Editorial A/B/C re-grade of ADDENDUM 5 fix-lists: not re-run (owner closed the art question
+  as «no further numeric gate rounds»); stage-first screenshot offered as visual evidence only.
+- Single run per viewport; local dist (matches production-like build), not the deployed host
+  (gospod-bog.ru outside sandbox egress; PARALLAX reports deployment 8632390485 @e86fac1).
+- Reduced-motion/instant-scroll fix (a138f61b) not separately exercised (CI Step33 = their gate).
+
+== Frame integrity note (self-annotating witness) ==
+Screenshots carry an in-page red banner injected before capture («WITNESS L0 stage-first
+@3160388 level=l0 hits=49 scroll=1802» / «WITNESS L2 fixed @3160388 level=l2 hitsVis=49
+drawer=9») so the frame itself records the measured state: evidence/img/g09-stage-first-l0-1440.jpg
+(md5 35b49cbac7dc3c877eb58697f7f502d6) and g09-l0tol2-fixed-1440.jpg (md5 60508a4fac6728aab0c75f9c87fca9fe).
+A red-marker control frame verified the screenshot pipeline (marker pixel (254,0,0) captured at
+scrollY=1802 with spatial fullscreen). g09-dark-1440.jpg = dark-theme landing after theme-toggle
+click (html data-theme observed) — theme control proof.

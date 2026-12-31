@@ -1,0 +1,460 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a",
+  "catalogVersion": "2026-12-13-w11-1",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-w13-runtime/node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
+    },
+    {
+      "after": "0o755",
+      "before": "0o644",
+      "path": "/tmp/arena-w13-runtime/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+    },
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-w13-runtime/node_modules/node-linux-x64/bin/node"
+    },
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-w13-runtime/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
+    }
+  ],
+  "generatedAt": "2026-12-14T09:48:31Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--prefix",
+        "/tmp/arena-w13-runtime",
+        "@sparticuz/chromium@153.0.0",
+        "playwright@1.64.1",
+        "playwright-core@1.65.2",
+        "@ffmpeg-installer/linux-x64@4.1.0",
+        "@ffprobe-installer/linux-x64@5.2.0",
+        "espeak-ng@1.0.2",
+        "pandoc-wasm@1.2.0",
+        "tesseract.js@5.1.1",
+        "@tesseract.js-data/eng@1.0.0",
+        "node-linux-x64@22.22.3"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 43 packages in 14s",
+      "stdoutSha256": "ae400804afadc5182c2f4794e54633b0a1db5bbea7d14d03e0777ec8fd964669"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "--target",
+        "/tmp/arena-w13-runtime/site-packages",
+        "--no-cache-dir",
+        "--disable-pip-version-check",
+        "--no-compile",
+        "--only-binary=:all:",
+        "imageio-ffmpeg==0.6.0",
+        "Pillow==11.3.0",
+        "pypdf==6.1.3",
+        "pypdfium2==5.0.0",
+        "reportlab==4.4.4",
+        "python-docx==1.2.0",
+        "openpyxl==3.1.5",
+        "python-pptx==1.0.2",
+        "lxml==6.0.2",
+        "typing_extensions==4.15.0",
+        "et_xmlfile==2.0.0",
+        "charset-normalizer==3.4.3",
+        "XlsxWriter==3.2.9"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "Collecting imageio-ffmpeg==0.6.0\n  Downloading imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl (29.5 MB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 29.5/29.5 MB 249.4 MB/s eta 0:00:00\nCollecting Pillow==11.3.0\n  Downloading pillow-11.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.6/6.6 MB 216.9 MB/s eta 0:00:00\nCollecting pypdf==6.1.3\n  Downloading pypdf-6.1.3-py3-none-any.whl (323 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 323.9/323.9 kB 399.7 MB/s eta 0:00:00\nCollecting pypdfium2==5.0.0\n  Downloading pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 3.0/3.0 MB 227.7 MB/s eta 0:00:00\nCollecting reportlab==4.4.4\n  Downloading reportlab-4.4.4-py3-none-any.whl (2.0 MB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.0/2.0 MB 301.1 MB/s eta 0:00:00\nCollecting python-docx==1.2.0\n  Downloading python_docx-1.2.0-py3-none-any.whl (252 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 253.0/253.0 kB 469.8 MB/s eta 0:00:00\nCollecting openpyxl==3.1.5\n  Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 250.9/250.9 kB 472.5 MB/s eta 0:00:00\nCollecting python-pptx==1.0.2\n  Downloading python_pptx-1.0.2-py3-none-any.whl (472 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 472.8/472.8 kB 351.8 MB/s eta 0:00:00\nCollecting lxml==6.0.2\n  Downloading lxml-6.0.2-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 5.2/5.2 MB 225.7 MB/s eta 0:00:00\nCollecting typing_extensions==4.15.0\n  Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 44.6/44.6 kB 348.2 MB/s eta 0:00:00\nCollecting et_xmlfile==2.0.0\n  Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)\nCollecting charset-normalizer==3.4.3\n  Downloading charset_normalizer-3.4.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (150 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 150.3/150.3 kB 280.4 MB/s eta 0:00:00\nCollecting XlsxWriter==3.2.9\n  Downloading xlsxwriter-3.2.9-py3-none-any.whl (175 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 175.3/175.3 kB 231.4 MB/s eta 0:00:00\nInstalling collected packages: XlsxWriter, typing_extensions, pypdfium2, pypdf, Pillow, lxml, imageio-ffmpeg, et_xmlfile, charset-normalizer, reportlab, python-pptx, python-docx, openpyxl\nSuccessfully installed Pillow-11.3.0 XlsxWriter-3.2.9 charset-normalizer-3.4.3 et_xmlfile-2.0.0 imageio-ffmpeg-0.6.0 lxml-6.0.2 openpyxl-3.1.5 pypdf-6.1.3 pypdfium2-5.0.0 python-docx-1.2.0 python-pptx-1.0.2 reportlab-4.4.4 typing_extensions-4.15.0",
+      "stdoutSha256": "926878c52d2512276412fe27377badbd29235eb28bfcdf754bc6d6810d07bc2a"
+    }
+  ],
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/arena-w13-runtime/package-lock.json",
+    "sha256": "0ac6476647637581e65e9134fbbbb5b3e261d7f425b63999c021c56e4b7561ea"
+  },
+  "pipListJson": [
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.3"
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0"
+    },
+    {
+      "name": "imageio-ffmpeg",
+      "version": "0.6.0"
+    },
+    {
+      "name": "lxml",
+      "version": "6.0.2"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5"
+    },
+    {
+      "name": "pillow",
+      "version": "11.3.0"
+    },
+    {
+      "name": "pypdf",
+      "version": "6.1.3"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.0.0"
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0"
+    },
+    {
+      "name": "python-pptx",
+      "version": "1.0.2"
+    },
+    {
+      "name": "reportlab",
+      "version": "4.4.4"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0"
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.2.9"
+    }
+  ],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/arena-w13-runtime",
+  "profiles": [
+    "chromium",
+    "webkit",
+    "media",
+    "documents",
+    "ocr",
+    "node-runtime"
+  ],
+  "requestedArtifactIds": [
+    "chromium-sparticuz",
+    "playwright-1641",
+    "webkit-2388-zip",
+    "webkit-debian12-libs",
+    "playwright-core-1652",
+    "ffmpeg-npm",
+    "ffprobe-npm",
+    "imageio-ffmpeg",
+    "pillow",
+    "espeak-ng",
+    "pypdf",
+    "pypdfium2",
+    "reportlab",
+    "python-docx",
+    "openpyxl",
+    "python-pptx",
+    "lxml",
+    "typing-extensions",
+    "et-xmlfile",
+    "charset-normalizer",
+    "xlsxwriter",
+    "pandoc-wasm",
+    "tesseract-js",
+    "tesseract-data-eng",
+    "node-linux-x64"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 69995309,
+      "actualSha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "expectedBytes": 69995309,
+      "expectedSha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "hashMatch": true,
+      "id": "chromium-sparticuz",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/chromium-sparticuz.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-153.0.0.tgz"
+    },
+    {
+      "actualBytes": 905535,
+      "actualSha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "expectedBytes": 905535,
+      "expectedSha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "hashMatch": true,
+      "id": "playwright-1641",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/playwright-1641.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/playwright/-/playwright-1.64.1.tgz"
+    },
+    {
+      "actualBytes": 3232971,
+      "actualSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "expectedBytes": 3232971,
+      "expectedSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "hashMatch": true,
+      "id": "playwright-core-1652",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/playwright-core-1652.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz"
+    },
+    {
+      "actualBytes": 23070854,
+      "actualSha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "expectedBytes": 23070854,
+      "expectedSha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "hashMatch": true,
+      "id": "ffmpeg-npm",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/ffmpeg-npm.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz"
+    },
+    {
+      "actualBytes": 28996468,
+      "actualSha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "expectedBytes": 28996468,
+      "expectedSha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "hashMatch": true,
+      "id": "ffprobe-npm",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/ffprobe-npm.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/-/linux-x64-5.2.0.tgz"
+    },
+    {
+      "actualBytes": 29498237,
+      "actualSha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "expectedBytes": 29498237,
+      "expectedSha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "hashMatch": true,
+      "id": "imageio-ffmpeg",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/a0/2d/43c8522a2038e9d0e7dbdf3a61195ecc31ca576fb1527a528c877e87d973/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl"
+    },
+    {
+      "actualBytes": 7641168,
+      "actualSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "expectedBytes": 7641168,
+      "expectedSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "hashMatch": true,
+      "id": "pillow",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "actualBytes": 9189030,
+      "actualSha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "expectedBytes": 9189030,
+      "expectedSha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "hashMatch": true,
+      "id": "espeak-ng",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/espeak-ng.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz"
+    },
+    {
+      "actualBytes": 323863,
+      "actualSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "expectedBytes": 323863,
+      "expectedSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "hashMatch": true,
+      "id": "pypdf",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/pypdf-6.1.3-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 2990851,
+      "actualSha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "expectedBytes": 2990851,
+      "expectedSha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "hashMatch": true,
+      "id": "pypdfium2",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/01/ed/e0cbbf7430d908108e135bd9fff8195876b3ed7402fbe2893b09e9f53b88/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "actualBytes": 1954981,
+      "actualSha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "expectedBytes": 1954981,
+      "expectedSha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "hashMatch": true,
+      "id": "reportlab",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/reportlab-4.4.4-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/57/66/e040586fe6f9ae7f3a6986186653791fb865947f0b745290ee4ab026b834/reportlab-4.4.4-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 252987,
+      "actualSha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "expectedBytes": 252987,
+      "expectedSha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "hashMatch": true,
+      "id": "python-docx",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/python_docx-1.2.0-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 250910,
+      "actualSha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "expectedBytes": 250910,
+      "expectedSha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "hashMatch": true,
+      "id": "openpyxl",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl"
+    },
+    {
+      "actualBytes": 472788,
+      "actualSha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "expectedBytes": 472788,
+      "expectedSha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "hashMatch": true,
+      "id": "python-pptx",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/python_pptx-1.0.2-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 5083152,
+      "actualSha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "expectedBytes": 5083152,
+      "expectedSha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "hashMatch": true,
+      "id": "lxml",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/ac/bd/f207f16abf9749d2037453d56b643a7471d8fde855a231a12d1e095c4f01/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "actualBytes": 44614,
+      "actualSha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "expectedBytes": 44614,
+      "expectedSha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "hashMatch": true,
+      "id": "typing-extensions",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/typing_extensions-4.15.0-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 18059,
+      "actualSha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "expectedBytes": 18059,
+      "expectedSha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "hashMatch": true,
+      "id": "et-xmlfile",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/et_xmlfile-2.0.0-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 53175,
+      "actualSha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "expectedBytes": 53175,
+      "expectedSha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "hashMatch": true,
+      "id": "charset-normalizer",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/charset_normalizer-3.4.3-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/8a/1f/f041989e93b001bc4e44bb1669ccdcf54d3f00e628229a85b08d330615c5/charset_normalizer-3.4.3-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 175315,
+      "actualSha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "expectedBytes": 175315,
+      "expectedSha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "hashMatch": true,
+      "id": "xlsxwriter",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/xlsxwriter-3.2.9-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/3a/0c/3662f4a66880196a590b202f0db82d919dd2f89e99a27fadef91c4a33d41/xlsxwriter-3.2.9-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 17115966,
+      "actualSha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "expectedBytes": 17115966,
+      "expectedSha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "hashMatch": true,
+      "id": "pandoc-wasm",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/pandoc-wasm.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz"
+    },
+    {
+      "actualBytes": 629862,
+      "actualSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "expectedBytes": 629862,
+      "expectedSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "hashMatch": true,
+      "id": "tesseract-js",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/tesseract-js.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz"
+    },
+    {
+      "actualBytes": 13839644,
+      "actualSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "expectedBytes": 13839644,
+      "expectedSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "hashMatch": true,
+      "id": "tesseract-data-eng",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/tesseract-data-eng.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz"
+    },
+    {
+      "actualBytes": 51563416,
+      "actualSha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "expectedBytes": 51563416,
+      "expectedSha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "hashMatch": true,
+      "id": "node-linux-x64",
+      "localVerifiedPath": "/tmp/arena-w13-runtime/verified-artifacts/node-linux-x64.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-22.22.3.tgz"
+    }
+  ]
+}

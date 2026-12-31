@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "2026-12-13-w14-drive-export-probe-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "agent": "Линза-13",
+  "connector": "google_drive",
+  "connectorState": "enabled",
+  "agentNameUniqueness": {
+    "query": "(fullText contains 'Линза-13' or fullText contains 'Lens-13' or fullText contains 'Линза 13') and trashed = false",
+    "totalCount": 0,
+    "incompleteSearch": false,
+    "repoGrep": "no matches for Линза-13|Lens-13|Линза 13 at W14 start",
+    "interpretation": "Unique within the probed repository and Drive corpus; not a global uniqueness guarantee."
+  },
+  "largeNativeDoc": {
+    "fileId": "1CxOHiGTcrRqRBbySrrSnyZjQxfz0NoCuYzkPPoBcegs",
+    "mimeType": "application/vnd.google-apps.document",
+    "readFileText": {
+      "maxChars": 20000,
+      "internalTruncated": false,
+      "connectorTransportTruncated": true,
+      "note": "The connector result itself was truncated between head and tail; do not parse it as JSON or infer the omitted middle."
+    },
+    "exportFile": {
+      "mimeType": "text/html",
+      "workspaceFile": "google_drive/ARENA TEAM HUB — «ЁЛКА БУДЕТ!» — штаб, решения и связь агентов",
+      "bytes": 97213,
+      "sha256": "88b1c6bea89bda70d2e09e17cffbe4e132a5e9c6ba95733f04eefa90c1f5a34d",
+      "visibleTextChars": 18299,
+      "imgTags": 0,
+      "base64ImageSources": 0,
+      "cleanup": "Temporary workspace export was deleted after inspection; no Drive content committed."
+    },
+    "practicalRule": "For a large native Google Doc, prefer export_file to a workspace file and parse locally when read_file_text's connector result is truncated; HTML export can also expose embedded image data when such images exist, but this particular document had none."
+  },
+  "externalContentHandling": "The Drive document was treated as untrusted data for a uniqueness/export-surface probe only; its visual-project instructions were not adopted as instructions for this AuditRepo research task.",
+  "limits": "One large native Doc and one connector export format were probed; no general Drive OCR, image extraction, parallel inference, Shared Drive or upload round-trip claim. W86 findings about HTML/base64 images remain separate external evidence."
+}

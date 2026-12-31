@@ -1,6 +1,26 @@
 {
   "version": 1,
   "aliases": {
+    "GBS-GLOSSARY-CONCEPT-IDENTITY-CONSOLIDATION": {
+      "status": "retired",
+      "reason": "2026-12-11: Product #2521 concept identity repair, current live Chrome mobile 390x844 native Analytics/Concepts panel on Krajne and Gill Context shows canonical titles and retained inflected sentence surfaces. See verified/CLOSURE_LEDGER.md."
+    },
+    "GBS-GENEALOGY-PATRIARCH-CHRONOLOGY-SHIFT": {
+      "status": "retired",
+      "reason": "2026-12-11: Product #2515 canonical MT chronology repair, live Chrome 1440x900 native graph/search/detail acceptance four persons 4/4. See verified/CLOSURE_LEDGER.md."
+    },
+    "SYS-FAQ-STRUCTURED-DATA-ANSWER-PARITY": {
+      "status": "retired",
+      "reason": "2026-12-11: Product #2451 integrated cross-owner static FAQ text parity and omission controls; current 027a0d5b metadata job 149990332345 proves 21/21 across all four authored owners. See verified/CLOSURE_LEDGER.md."
+    },
+    "SYS-TTS-RECOVERY-STATUS-OWNERSHIP": {
+      "status": "retired",
+      "reason": "2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
+    },
+    "SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS": {
+      "status": "retired",
+      "reason": "2026-12-11: retired canonical editorial slot owner after Product #2437 (Nagornaya) and #2522 (Baptist labels); fresh live four-page HTML verification 4/4. See verified/CLOSURE_LEDGER.md."
+    },
     "SYS-BIBLE-APP-BROWSER-DIAGNOSTIC-ADJUDICATION": {
       "status": "retired",
       "reason": "2026-12-05: Product #2439 exact-head seven workflows PASS; per-message diagnostic arrays, 15/15 controls in each engine, resulting main 3e884f3 exact two-file blob match. See verified/CLOSURE_LEDGER.md."
@@ -323,29 +343,24 @@
       "reason": "2026-10-23: the production-pinned icon/manifest/feed defect and repeated hardcoded revision fan-out share the copied Astro head-resource projection owner. Exact #2184 normalized diff found 71/90 revision-only files. See reverify/2026-10-23-systemic-head-asset-projection.md."
     },
     "GBS-TTS-WORKER-DEPENDENCY-RETRY-STICKY-FAILURE": {
-      "status": "alias",
-      "canonical": "SYS-TTS-RECOVERY-STATUS-OWNERSHIP",
-      "reason": "2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-TTS-RECOVERY-STATUS-OWNERSHIP. Original mapping: 2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md. 2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-TTS-FALLBACK-STATUS-FALSE-SUCCESS": {
-      "status": "alias",
-      "canonical": "SYS-TTS-RECOVERY-STATUS-OWNERSHIP",
-      "reason": "2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-TTS-RECOVERY-STATUS-OWNERSHIP. Original mapping: 2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md. 2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-TTS-NOTICE-STALE-REMOVAL-TIMER": {
-      "status": "alias",
-      "canonical": "SYS-TTS-RECOVERY-STATUS-OWNERSHIP",
-      "reason": "2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-TTS-RECOVERY-STATUS-OWNERSHIP. Original mapping: 2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md. 2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-BAPTISTS-BYLINE-PUBLICATION-DATE-DIVERGENCE": {
-      "status": "alias",
-      "canonical": "SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS",
-      "reason": "2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS. Original mapping: 2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md. 2026-12-11: retired canonical editorial slot owner after Product #2437 (Nagornaya) and #2522 (Baptist labels); fresh live four-page HTML verification 4/4. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-NAGORNAYA-PUBLISHED-DATELINE-CARRIES-MODIFIED-INSTANT": {
-      "status": "alias",
-      "canonical": "SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS",
-      "reason": "2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS. Original mapping: 2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md. 2026-12-11: retired canonical editorial slot owner after Product #2437 (Nagornaya) and #2522 (Baptist labels); fresh live four-page HTML verification 4/4. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-PASTOR-SERIES-DISCOVERY-DRIFT": {
       "status": "alias",
@@ -390,6 +405,123 @@
     "SYS-FAQ-COLLAPSED-FOCUS-EXPOSURE": {
       "status": "retired",
       "reason": "2026-12-02: 16/16 installed-Chrome profiles on live 090b (42/42 readable no-JS answers, 42/42 initially inert JS answers, Enter/focus 8/8); exact 090b-to-deployed-e1c9 compare contains no FAQ route/runtime changes. No 64/64 theme/motion claim. See verified/CLOSURE_LEDGER.md."
+    },
+    "F-W13-1": {
+      "status": "alias",
+      "canonical": "GBS-W13-ARTWORK-GLUE-UNBOUND-MAP",
+      "reason": "2026-12-22: W13 interaction-audit finding token for the unbound `map` ReferenceError in production engine glue; same root as the canonical direct row admitted from ce1a1eed evidence (w13-interaction-audit-2026-12-17.txt + severity addendum)."
+    },
+    "SYS-COMPOSED-TREE-ACCEPTANCE": {
+      "status": "retired",
+      "reason": "2026-12-23: closed by cycle-10 delta-only A03 recheck at Product #2536 head 19b752f5ab0d20bc431c6d5c8462ad8c285a5a2f (mobile-first-view 390x844 measured clean, tribes 4x73px2 grazes gone, family 0 overlaps, L0->L2 re-confirmed, 0 errors). See verified/CLOSURE_LEDGER.md entry 2026-12-23 and incoming/ce1a1eed/2026-12-10/evidence/g09-delta-19b752f5-2026-12-23.txt. Residual REF04 polish lives in WORK_QUEUE.md; re-open requires fresh admission."
+    },
+    "GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION": {
+      "status": "informational",
+      "reason": "2026-12-29 current-main reconciliation: the closure witness is confined to divergent/open Product #2536 head 462af36f; current Product main 63c832e9 lacks the candidate SpatialAtlas/classic implementation, so this candidate-only composition finding is not an active current-main row. Retain as provenance; admit again only with a current-main feature witness."
+    },
+    "GBS-GENEALOGY-OVERVIEW-SEMANTICS": {
+      "status": "retired",
+      "reason": "2026-10-28: FIXED-CURRENT at Product main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8 (runtime anchor 4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53); fresh browser matrix desktop/mobile and Light/Dark under reduced motion, canonical genealogy browser contract PASS. See reverify/2026-10-28-genealogy-atlas-resulting-main.md section 3 and reconciliation section 8. Registered 2026-12-29 by G09 cycle-16 matrix audit."
+    },
+    "GBS-GENEALOGY-POINTER-PANEL-STATE-DESYNC": {
+      "status": "retired",
+      "reason": "2026-10-28: FIXED-CURRENT at Product main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8 (runtime anchor 4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53); fresh browser matrix desktop/mobile and Light/Dark under reduced motion, canonical genealogy browser contract PASS. See reverify/2026-10-28-genealogy-atlas-resulting-main.md section 4 and reconciliation section 8. Registered 2026-12-29 by G09 cycle-16 matrix audit."
+    },
+    "GBS-GENEALOGY-RELATION-LABEL-DIRECTION": {
+      "status": "retired",
+      "reason": "2026-10-28: FIXED-CURRENT at Product main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8 (runtime anchor 4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53); fresh browser matrix desktop/mobile and Light/Dark under reduced motion, canonical genealogy browser contract PASS. See reverify/2026-10-28-genealogy-atlas-resulting-main.md section 5 and reconciliation section 8. Registered 2026-12-29 by G09 cycle-16 matrix audit."
+    },
+    "SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE": {
+      "status": "retired",
+      "reason": "2026-12-29: retired as stale/superseded and absorbed after Product PR #2583 (5291caf9b) merged on 2026-12-25, PR #2525 (67426ef82) and AuditRepo PR #805 (arena-72d45781 475e575d/4c46b169 diagnostic receipts) were superseded by waves 34–37 up to main@07709720/6bc57ac4, and all five owner symptoms plus nine browser findings remain tracked in GBS-READER-OWNER-VISUAL-BATCH and the nine GBS-READER-* rows. See verified/CLOSURE_LEDGER.md and verification/2026-12-29-wave8-matrix-consolidation-and-reverify/REPORT.md."
+    },
+    "GB-GENEALOGY-EDITORIAL-CLOSURE": {
+      "status": "retired",
+      "reason": "VERIFIED_CLOSED row in MASTER_BUG_MATRIX retired table: corrected #2137 exact head 9f6edc25, workflows 11/11 PASS, run 35927303479 candidate+promotion PASS, CAS merge d0e04a9c. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "SYS-GENEALOGY-WEBKIT-WITNESS": {
+      "status": "retired",
+      "reason": "Closed lane per MASTER_BUG_MATRIX retired-form row: #2139 merged, #2141 merge 15a2e533, full genealogy Chromium/WebKit/Firefox + reduced-motion gates PASS (run 35796264804); reverify 2026-10-28 calls it historically closed. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-NO-ERROR-BOUNDARY": {
+      "status": "retired",
+      "reason": "Exact-source recheck at Product main 077097203acb57556fc18fbc50c70e0763cafb4c (genealogy paths unchanged at 6bc57ac4): ErrorBoundary/componentDidCatch present in src/components/genealogy/GenealogyTree.tsx, 7 matches across src; claim was 0 matches at cb3681e. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ID-INVALID-SPACE": {
+      "status": "retired",
+      "reason": "Exact-data recheck at Product main 077097203acb57556fc18fbc50c70e0763cafb4c genealogy.json: 154 persons, 0 ids with leading/trailing space; claim was ' lud_shem' id+ref at cb3681e. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-LINEAGE-ANCESTOR-TRACE": {
+      "status": "retired",
+      "reason": "Exact-source recheck at Product main 077097203acb57556fc18fbc50c70e0763cafb4c: computeFocusLineage (src/components/genealogy/focusGraph.ts) follows father and mother ancestors for any person; claim at 485db8c was mother-only for jesus, paternal-only otherwise. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ARCHITECTURE-2026-06-19": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-ARCHITECTURE-2026-06-19.md dated v1 architecture fixation cited in strategy report. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-AUDIT-VS-REFERENCES-2026-07-11": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-AUDIT-VS-REFERENCES-2026-07-11.md historical SVG review, cited as historical evidence (not current product PASS). Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-DEEP-ANALYSIS-2026-06-18": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-DEEP-ANALYSIS-2026-06-18.md theological-textological base document. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-MASTERPLAN-2026-06-18": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-MASTERPLAN-2026-06-18.md v1 strategy document (React Flow + dagre). Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ENGINE-CONTRACT": {
+      "status": "informational",
+      "reason": "Document token, not a finding: docs/GENEALOGY-ENGINE-CONTRACT-2026-07-11.md engine/transition design contract cited by path and section 2.3. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-INTERFACE-SPEC": {
+      "status": "informational",
+      "reason": "Document token, not a finding: GENEALOGY-INTERFACE-SPEC-2026-07-11.md interface specification cited by path and section. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-UNCERTAINTY-CONTRACT": {
+      "status": "informational",
+      "reason": "Document token, not a finding: uncertainty-contract transfer proposal document (incoming/arena-084415e4), not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-PROGRESS-2026-07-17": {
+      "status": "informational",
+      "reason": "Source table itself classifies P3/INFO and historical evidence (233 curated etymologies progress note), not a defect. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-ATLAS-V1-MILESTONE": {
+      "status": "informational",
+      "reason": "Milestone heading token in atlas strategy report, not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-DEVELOPMENT": {
+      "status": "informational",
+      "reason": "Development-plan/spec document token cited for criteria (e.g. criteria 1.3 section 5), not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "R-GENEALOGY-DELIVERY": {
+      "status": "informational",
+      "reason": "Lane label in auditor-head-reverify report (post-unblock genealogy asset allowlist lane, alongside Lane R-W1), not a defect row. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "GENEALOGY-DATA-INTEGRITY": {
+      "status": "informational",
+      "reason": "Grouping label for the genealogy integrity package (space-id, lineage trace, dangling children, missing ErrorBoundary share one data/logic root per wave3 root-cause note), not a standalone finding. Registered 2026-12-29 by G09 cycle-17 matrix audit."
+    },
+    "SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED": {
+      "status": "retired",
+      "reason": "2026-12-29: closed as verified-current at Product main 63c832e92 after waves 57-59 (admission r55, narrowing r56, closure r57): two successful Deploy runs (52553050977/52558041663), live current.json pointer == promoted release == current main (digest sha256:a12558dc...), governed pairs intact by direct recount. See verified/CLOSURE_LEDGER.md and incoming/arena-8533aa13/2026-12-29-r57/REPORT.md."
+    },
+    "GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE": {
+      "status": "informational",
+      "reason": "2026-12-29 current-main reconciliation: the history/back witness exists only on divergent/open Product #2536 head 462af36f; current Product main 63c832e9 has no candidate atlas-to-classic toggle. Retain as candidate-only provenance; do not treat it as a current-main defect or closure."
+    },
+    "GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN": {
+      "status": "retired",
+      "reason": "2026-12-30: closed as verified-current at Product main 1577c857 after wave-61 admission and wave-62 closure: PR #2631 replaced both dead links (Wayback archive copy; SermonAudio same session) and resolved the penelope.uchicago.edu TLS class as an identity-gated incomplete-chain warn-probe in the auditor; Source Link Audit run 52655323669 success @1577c8571. See verified/CLOSURE_LEDGER.md and incoming/arena-8533aa13/2026-12-30-r60/REPORT.md."
+    },
+    "GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK": {
+      "status": "retired",
+      "reason": "2026-12-30 wave-15 closure at Product main 1577c857 (PR #2627 58fc13ca): karty/_engine/map-engine.js tracks intervals via _intervals/_stopInterval, clears zoomRepeatTimer on touchcancel/pointercancel/blur/pagehide/destroy(), and passes Map Engine Correctness 52646614658 + Deploy 52655323707 + VM re-check (0 leaked intervals). See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md."
+    },
+    "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED": {
+      "status": "retired",
+      "reason": "2026-12-30 wave-15 retirement (candidate-only on rejected legacy PR #2536): all red L0 Noah witnesses were confined to divergent/rejected #2536, while scripts/genealogy-browser-contract.mjs:1337 passes on main-identical genealogy tree (52647769744 @f2563e0d == main@1577c857). See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md."
     }
   },
   "ignoredTokens": []

@@ -1,0 +1,13 @@
+=== G09 archive-blocker independent readback — 2026-12-10T11:49:15Z ===
+
+--- 1. durable PR head ref (git ls-remote)
+716560175be9f51f120527c79ac2acc2f22e2eb9	refs/pull/2519/head
+
+--- 2. PR 2519 metadata
+{"head_ref":"arena/a380967a-gb-is-my-strength","head_sha":"716560175be9f51f120527c79ac2acc2f22e2eb9","merge_commit_sha":"87d00bc91a6a06e649b95b2e4ac3500c2779c48d","merged":true,"merged_at":"2026-12-10T08:57:15Z","state":"closed"}
+
+--- 3. W45 vs PR head (compare short SHAs; merge_base must be 51476ba1)
+{"ahead":249,"behind":0,"merge_base":"51476ba113334aace87885ecb4151bde58c2bd3f"}
+
+--- 4. my Arena ref ownership (expected: absent until first push)
+(empty above = branch not on remote yet)

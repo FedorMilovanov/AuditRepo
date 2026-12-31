@@ -1,0 +1,40 @@
+
+===== 2026-12-26T00:00:21Z id=8079605441 author=FedorMilovanov =====
+## MAX hosted-run reconciliation — 2026-12-26
+
+Exact-head Reader run `51865240248` is still reported `in_progress` on `3563d070c5b249b4181238dffb1c2fe787fef432`.
+
+Verified facts:
+- Workflow job `160349313058` has completed steps 1–9 (setup, exact checkout/identity, dependencies, syntax/source boundary, Library integration, reading progress, production-like build).
+- Step 10, **Shared series layout browser contract**, is still reported in progress; steps 11–29 have not started.
+- Workflow source sets `timeout-minutes: 120`; the run's last API update is `2026-12-25T23:44:04Z`. At the current check time, it has exceeded that configured timeout by a substantial margin.
+- Job-log retrieval returns `BlobNotFound`; there is no usable live log to diagnose the active step.
+- The shared series contract is intentionally broad: 18 viewport widths, three browser engines, all discovered series families and book landings, plus desktop ARGON ownership and mobile speed/Play/Learning interaction assertions. It is not safe to replace it with a narrower spot check.
+
+Disposition:
+- Treat this as a likely orphaned/stale Actions runner or delayed GitHub timeout event, **not** as a proven Reader source failure.
+- Do not launch a duplicate run or weaken the contract while GitHub still reports this run active.
+- Once GitHub moves it to a terminal state, inspect the final conclusion and evidence; then rerun only the failed job or the normal exact-head workflow as appropriate.
+- MAIN remains unchanged at `0c89d3e2764e07ad3c704a8a37c846dc2fad1b17`. PR remains Draft/HOLD; no merge or publication is authorized by this status note.
+
+No source, branch, or workflow configuration was changed.
+
+===== 2026-12-26T00:04:14Z id=8079680574 author=FedorMilovanov =====
+## Independent acceptance handoff — exact HEAD 3563d070
+
+Owner asked for practical assistance while GB MAX SOLO is quota-blocked. Generation 8 remains with the existing writer; no competing branch or source write.
+
+Two failed jobs share one confirmed stale selector: public-surface-browser-matrix (160349397194) and a4-paper (160349313986). The latter reports six Chromium failures at 320/360/375/390/414/430, all `Gill shelf must retain all four authored parts: 0 !== 4`. Canonical PDF 22 pages, physical URI 14/14, G3 finance 6/6, pagination and raster reports have no failures. Do not redesign print.
+
+Minimal proposed repair in `scripts/series-layout-browser-contract.mjs` line 226, exact blob `82bd640d5475d94aa00356049a70db50e4bc7b8e`: replace `shelf.locator('.shelf-card').count()` with `shelf.locator('.shelf-track > .gill-card').count()`. Exactly one occurrence; keep count=4 and all surrounding assertions. `GillPart2ArticleBody.astro` has four authored `.gill-card` children; `GillSeriesShelf.astro` wraps them in `.shelf-track`. This is source-verified, not yet browser-certified. Run both affected workflows after the authorized writer applies it.
+
+Other open causes: submenu desktop ownership expectation at 1121/1280 contradicts integrated rail; investigate Part I 1360 timeouts separately. W57 visual report external mc.yandex.com request should be classified narrowly, not suppress arbitrary network errors. Latest checks snapshot 53 success / 4 failure / 8 running / 3 skipped. Draft/HOLD remains; no merge or visual signoff.
+
+===== 2026-12-26T00:19:30Z id=8079971856 author=FedorMilovanov =====
+## Acceptance continuation — 3563d070
+
+53→57 successful checks; 8 failed, 3 skipped, 1 active at latest read. The stale shelf assertion also appears in Grok flag ON/OFF job 160349402863 and WebKit touch/scroll job 160349397507; one shared repair now covers four directly confirmed failed jobs.
+
+Submenu: exact blob 53c9291bfdf0c373eeac93bfd430bc6a344b225c, `scripts/gill-pre-v16-submenu-regression-audit.js` lines 203–206 and 256–258: both default desktop ownership and TOC selection still branch at 1360. Align both with integrated series rail from 1121, require visible `.gbs-rail[data-reader-integrated-rail="series"]`, zero visible duplicate outline, keep target integrity, actual click/hash/active/viewport checks and classic comparison separate. Part I 1360 timeouts remain unclassified; do not weaken assertions or increase timeout blindly.
+
+W57 exact report 64 scenes, findings [], sole failure `webkit-section-follow-gill` external XMLHttpRequest to mc.yandex.com. In `scripts/reader-w57-browser-visual-qa.mjs` blob f546bd7572e22ed9cb23a827b41e597c7b7dc504, add existing narrow `await context.route(/^https:\/\/mc\.yandex\.(?:ru|com)\//i,route=>route.fulfill({status:200,body:''}));` in scene() after context creation and before page creation/navigation. Same policy already exists in two other test groups. Preserve all pageerror assertions. No production changes or broad suppression. Source-verified proposals, not executed or certified; generation 8 untouched.

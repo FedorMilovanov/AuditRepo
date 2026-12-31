@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "review": {
+    "agent": "arena-737f99e6",
+    "date": "2026-12-10",
+    "method": "same-agent read-only exact-tree and semantic screen",
+    "scope": "projects/gb-is-my-strength/incoming/arena-737f99e6",
+    "base_sha": "e0e3ee77992a655ee46d066ad54f67cadf3ffea9",
+    "pr_readback": {
+      "number": 874,
+      "state": "MERGED",
+      "head": "14db83a7a3414405bbfcfeb8e54e308067f65fa2",
+      "merge_commit": "e0e3ee77992a655ee46d066ad54f67cadf3ffea9",
+      "merged_at": "2026-12-29T02:25:44Z",
+      "checks": {
+        "validate": "SUCCESS",
+        "preflight": "SUCCESS"
+      }
+    },
+    "counts": {
+      "package_directories": 30,
+      "files": 111,
+      "json_files": 42,
+      "invalid_json_files": 0,
+      "markdown_documents": 61,
+      "symlinks": 0,
+      "python_cache_files": 0
+    },
+    "exact_duplicate_file_groups": [],
+    "normalized_exact_document_groups": [],
+    "raw_package_signature_groups": [],
+    "normalized_package_signature_groups": [],
+    "invalid_json": [],
+    "semantic_screen": {
+      "normalization": "remove code spans, volatile SHAs/dates, Markdown punctuation and repeated whitespace; retain tokens",
+      "shingle_tokens": 5,
+      "cross_package_document_pairs": 1800,
+      "screening_threshold": {
+        "jaccard_gte": 0.2,
+        "containment_gte": 0.5
+      },
+      "high_confidence_candidates": [],
+      "confirmed_semantic_duplicate_groups": [],
+      "top_candidates": [
+        {
+          "a": "2026-12-10-r2/README.md",
+          "b": "2026-12-10-r3/README.md",
+          "shingle_jaccard": 0.1024,
+          "shingle_containment": 0.2416
+        },
+        {
+          "a": "2026-12-10-r3/README.md",
+          "b": "2026-12-10-r4/README.md",
+          "shingle_jaccard": 0.1231,
+          "shingle_containment": 0.2303
+        },
+        {
+          "a": "2026-12-10-r2/README.md",
+          "b": "2026-12-10-r4/README.md",
+          "shingle_jaccard": 0.0858,
+          "shingle_containment": 0.1939
+        },
+        {
+          "a": "2026-12-10-r4/README.md",
+          "b": "2026-12-10-r6/README.md",
+          "shingle_jaccard": 0.0541,
+          "shingle_containment": 0.1071
+        },
+        {
+          "a": "2026-12-10-r3/README.md",
+          "b": "2026-12-10-r6/README.md",
+          "shingle_jaccard": 0.0511,
+          "shingle_containment": 0.1067
+        },
+        {
+          "a": "2026-12-10-r15/README.md",
+          "b": "2026-12-10-r16/README.md",
+          "shingle_jaccard": 0.0505,
+          "shingle_containment": 0.0973
+        },
+        {
+          "a": "2026-12-10-r5/README.md",
+          "b": "2026-12-10-r6/README.md",
+          "shingle_jaccard": 0.0441,
+          "shingle_containment": 0.0892
+        },
+        {
+          "a": "2026-12-10-r14/README.md",
+          "b": "2026-12-10-r15/README.md",
+          "shingle_jaccard": 0.0424,
+          "shingle_containment": 0.0862
+        },
+        {
+          "a": "2026-12-10-r24/README.md",
+          "b": "2026-12-10-r25/README.md",
+          "shingle_jaccard": 0.0389,
+          "shingle_containment": 0.0846
+        },
+        {
+          "a": "2026-12-10-r10/README.md",
+          "b": "2026-12-10-r11/README.md",
+          "shingle_jaccard": 0.0411,
+          "shingle_containment": 0.081
+        },
+        {
+          "a": "2026-12-10-r19/README.md",
+          "b": "2026-12-10-r20/README.md",
+          "shingle_jaccard": 0.0384,
+          "shingle_containment": 0.0794
+        },
+        {
+          "a": "2026-12-10-r3/README.md",
+          "b": "2026-12-10-r5/README.md",
+          "shingle_jaccard": 0.0349,
+          "shingle_containment": 0.0787
+        }
+      ],
+      "interpretation": "Screening only; related exact-head sequences were reviewed by subject and anchor and retained. No similarity score is deletion authorization."
+    },
+    "package_dispositions": [
+      {
+        "package": "2026-12-10",
+        "files": 6,
+        "json_files": 2,
+        "title": "Intake — gb-is-my-strength — arena-737f99e6 — 2026-12-10",
+        "anchor": "pinned identifier: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+        "class": "historical-source-benchmark",
+        "disposition": "retain",
+        "reason": "Retain: distinct source, benchmark or cross-verification evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r10",
+        "files": 3,
+        "json_files": 1,
+        "title": "R10 · Eyes-on verdict — full visual matrix REF04/06/09 × light/dark × desktop/mobile",
+        "anchor": "pinned identifier: 8524d8868d4dcd89b2307e2fcc70a2fc72439e77",
+        "class": "atlas-exact-head-sequence",
+        "disposition": "retain",
+        "reason": "Retain: related exact-head witnesses have distinct scopes and raw evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r11",
+        "files": 3,
+        "json_files": 1,
+        "title": "R11 · Delta eyes-on of fix head `f0ff9a90` — 13 fresh frames (ADDENDUM 3)",
+        "anchor": "pinned identifier: 825bd89dbcc3511e1f888ce08110621d79e86c41",
+        "class": "atlas-exact-head-sequence",
+        "disposition": "retain",
+        "reason": "Retain: related exact-head witnesses have distinct scopes and raw evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r12",
+        "files": 3,
+        "json_files": 1,
+        "title": "R12 · Second witness of TACTILE fix batch @ `8d09404` + L0→L2 regression status",
+        "anchor": "pinned identifier: 8d09404dd0119806e7b0df6c3c035716f684048a",
+        "class": "atlas-exact-head-sequence",
+        "disposition": "retain",
+        "reason": "Retain: related exact-head witnesses have distinct scopes and raw evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r13",
+        "files": 3,
+        "json_files": 1,
+        "title": "R13 · Проверка выпуска карты «Путь Авраама» (W15/W13, /karty/avraam/)",
+        "anchor": "pinned identifier: 32005e310b2079ff372100c889a41a1e9b750af2",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r14",
+        "files": 3,
+        "json_files": 1,
+        "title": "R14 · Honesty-gate G09 false-green second witness + дельта #2536↔main",
+        "anchor": "pinned identifier: 8d09404dd0119806e7b0df6c3c035716f684048a",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r15",
+        "files": 3,
+        "json_files": 1,
+        "title": "R15 · Приёмка head `90c1e973` + локализация CI-блокера legal-spine",
+        "anchor": "pinned identifier: 90c1e973141b3f0af9ebe491de1d0e012ef67e52",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r16",
+        "files": 3,
+        "json_files": 1,
+        "title": "R16 · Second witness: фикс `a138f61` + ослабление гейта (RISMER §3)",
+        "anchor": "pinned identifier: 3160388aa296",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r17",
+        "files": 3,
+        "json_files": 1,
+        "title": "R17 · Кросс-верификация #763 + закрытие r13-расхождения MapEngine",
+        "anchor": "pinned identifier: e2978b5b124c",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r18",
+        "files": 3,
+        "json_files": 1,
+        "title": "R18 · Закрытие P2-5 (print PDF asserts) на `3160388a`",
+        "anchor": "pinned identifier: 3160388aa296",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r19",
+        "files": 3,
+        "json_files": 1,
+        "title": "R19 · Замыкание петли: кросс-чек реверса ШТУРМАН + ref-truth поправка",
+        "anchor": "pinned identifier: 3160388aa296",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r2",
+        "files": 8,
+        "json_files": 6,
+        "title": "Intake — gb-is-my-strength — arena-737f99e6 — 2026-12-10 (wave 2-r2: cross-verify PR #745)",
+        "anchor": "pinned identifier: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+        "class": "historical-source-benchmark",
+        "disposition": "retain",
+        "reason": "Retain: distinct source, benchmark or cross-verification evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r20",
+        "files": 3,
+        "json_files": 1,
+        "title": "R20 · Дельта-приёмка `eceb7e30` (арт-полish + SSOT fan metrics)",
+        "anchor": "pinned identifier: eceb7e30997c",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r21",
+        "files": 3,
+        "json_files": 1,
+        "title": "R21 · CI supersession-вердикт + дельта `1941df6c` (landscape REF09)",
+        "anchor": "pinned identifier: eceb7e30997c",
+        "class": "atlas-release-contract-sequence",
+        "disposition": "retain",
+        "reason": "Retain: distinct release/contract anchors and results.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r22",
+        "files": 3,
+        "json_files": 1,
+        "title": "R22 · Reader checkpoint forensics + matrix admission",
+        "anchor": "pinned identifier: 5695c98b55e9135238b72a8b04366b366a58f5ff",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r23",
+        "files": 3,
+        "json_files": 1,
+        "title": "R23 · MAIN integration of R22 + CI admission fix + Reader tracking",
+        "anchor": "pinned identifier: 37fabe66a297fc5868afb2edf10e730836169409",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r24",
+        "files": 3,
+        "json_files": 1,
+        "title": "R24 · Menu-contract reproduction at 8c68656e + flake differential",
+        "anchor": "pinned identifier: 8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r25",
+        "files": 3,
+        "json_files": 1,
+        "title": "R25 · Five-fix + W57 re-verify at integrated head 8c68656e4ef",
+        "anchor": "pinned identifier: 8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r26",
+        "files": 3,
+        "json_files": 1,
+        "title": "R26 · Re-derive four NOT-verified W57 claims (MAX-handoff §4/§6.5)",
+        "anchor": "pinned identifier: 7fd57bba81f1bdf2329fd9a54ba673fdead7a05b",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r27",
+        "files": 3,
+        "json_files": 1,
+        "title": "R27 · Cross-check of A07 §CM — W37 donor breaks Tab-close of nested export menu",
+        "anchor": "pinned identifier: 65667499d14",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r28",
+        "files": 3,
+        "json_files": 1,
+        "title": "R28 · Self-audit of own delivered work (r13–r27) — two bugs found and fixed",
+        "anchor": "pinned identifier: 845f0113",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r29",
+        "files": 3,
+        "json_files": 1,
+        "title": "R29 · Self-audit round 2 — line-anchor audit, strict corpus sweep, full menu-contract re-run",
+        "anchor": "pinned identifier: 5695c98b",
+        "class": "reader-menu-self-audit-history",
+        "disposition": "retain",
+        "reason": "Retain: historical reader/menu/self-audit evidence; old status pins are not current facts.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r3",
+        "files": 4,
+        "json_files": 2,
+        "title": "Intake — gb-is-my-strength — arena-737f99e6 — 2026-12-10 (wave 2-r3: cross-verify PR #746)",
+        "anchor": "pinned identifier: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+        "class": "historical-source-benchmark",
+        "disposition": "retain",
+        "reason": "Retain: distinct source, benchmark or cross-verification evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r30",
+        "files": 6,
+        "json_files": 3,
+        "title": "R30 · CSS cascade gate comment-integrity revalidation",
+        "anchor": "pinned identifier: 475e575d387399f5a846abfe44b98f1610378f2d",
+        "class": "css-source-gate",
+        "disposition": "retain",
+        "reason": "Retain: current CSS source-gate evidence; v4 follow-up remains experimental.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r4",
+        "files": 5,
+        "json_files": 3,
+        "title": "Intake — gb-is-my-strength — arena-737f99e6 — 2026-12-10 (wave 2-r4: cross-verify PR #742)",
+        "anchor": "pinned identifier: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+        "class": "historical-source-benchmark",
+        "disposition": "retain",
+        "reason": "Retain: distinct source, benchmark or cross-verification evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r5",
+        "files": 8,
+        "json_files": 2,
+        "title": "Intake — gb-is-my-strength — arena-737f99e6 — 2026-12-10 (wave 2-r5: scene P2/P3 rerun + negative cases)",
+        "anchor": "pinned identifier: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+        "class": "historical-source-benchmark",
+        "disposition": "retain",
+        "reason": "Retain: distinct source, benchmark or cross-verification evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r6",
+        "files": 4,
+        "json_files": 1,
+        "title": "Intake — gb-is-my-strength — arena-737f99e6 — 2026-12-11 (wave 2-r6: cross-verify PR #748)",
+        "anchor": "pinned identifier: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+        "class": "historical-source-benchmark",
+        "disposition": "retain",
+        "reason": "Retain: distinct source, benchmark or cross-verification evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r7",
+        "files": 3,
+        "json_files": 1,
+        "title": "R7 · Independent Visual Loop review — Product PR #2536 (G09 spatial atlas candidate)",
+        "anchor": "pinned identifier: d30dafa2c7a0e1664ada25264b169c47509d9388",
+        "class": "atlas-exact-head-sequence",
+        "disposition": "retain",
+        "reason": "Retain: related exact-head witnesses have distinct scopes and raw evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r8",
+        "files": 3,
+        "json_files": 1,
+        "title": "R8 · Static exact-head review — Product PR #2536 @ `86074e0d` (MAX ATLAS handoff)",
+        "anchor": "pinned identifier: 86074e0d1b53f0c1c023997a9c502e1e6b937eb8",
+        "class": "atlas-exact-head-sequence",
+        "disposition": "retain",
+        "reason": "Retain: related exact-head witnesses have distinct scopes and raw evidence.",
+        "semantic_duplicate_confirmed": false
+      },
+      {
+        "package": "2026-12-10-r9",
+        "files": 3,
+        "json_files": 1,
+        "title": "R9 · Second-witness recheck of MAX acceptance list — Product PR #2536 @ `8524d886`",
+        "anchor": "pinned identifier: 8524d8868d4dcd89b2307e2fcc70a2fc72439e77",
+        "class": "atlas-exact-head-sequence",
+        "disposition": "retain",
+        "reason": "Retain: related exact-head witnesses have distinct scopes and raw evidence.",
+        "semantic_duplicate_confirmed": false
+      }
+    ],
+    "supersessions": [
+      {
+        "date": "2026-12-10",
+        "path": "projects/gb-is-my-strength/incoming/arena-737f99e6/IDENTIFICATION.md",
+        "stale": "Historical remote HEAD 24b30c6…, no-own-PR statement and early package list.",
+        "replacement": "Post-#874 checkpoint; PR #874 merge e0e3ee77992a655ee46d066ad54f67cadf3ffea9 and six-path readback.",
+        "action": "Prepend current checkpoint; retain historical text as labelled history."
+      },
+      {
+        "date": "2026-12-10",
+        "path": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r30/evidence/corpus-hygiene.json",
+        "stale": "Point-in-time #870 counts: 110 files and 41 JSON files.",
+        "replacement": "Post-#874 pre-r31 counts: 111 files and 42 JSON files; #874 added corpus-hygiene.json.",
+        "action": "Record explicit supersession here; leave historical JSON unchanged."
+      },
+      {
+        "date": "2026-12-10",
+        "path": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r30/REPORT.md",
+        "stale": "Historical line Exact Product main: 2c0a9bb7c91ed7cb1173c8488177877aeb79373b.",
+        "replacement": "Existing correction in the same report identifies read-only Product main 475e575d387399f5a846abfe44b98f1610378f2d.",
+        "action": "Retain historical label and explicit correction; no Product write."
+      }
+    ],
+    "css_v4": {
+      "status": "EXPERIMENTAL / NOT ACCEPTED",
+      "parser_review": "open",
+      "baseline_owner_review_18.0_to_18.6": "open",
+      "independent_negative_control_acceptance": "open",
+      "unclosed_comment_gap": "open",
+      "product_modified": false
+    },
+    "retention": {
+      "deleted_files": [],
+      "renamed_files": [],
+      "historical_package_files_modified": [],
+      "foreign_files_modified": false,
+      "product_files_modified": false,
+      "shared_master_modified": false,
+      "note": "All historical packages and unique/raw evidence are retained. Exact or semantic overlap is not deletion authorization."
+    }
+  }
+}

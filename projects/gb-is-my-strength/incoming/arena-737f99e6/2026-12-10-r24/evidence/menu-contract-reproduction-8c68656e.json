@@ -1,0 +1,35 @@
+{
+  "wave": "r24",
+  "checkedAt": "2026-12-23T16:20:00Z",
+  "subject": "Full local reproduction of site-sections-menu workflow at 8c68656e4ef + flake differential across per-head runs",
+  "subject_head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d (#2583)",
+  "environment": {
+    "node": "22.23.4 via npm node-linux-x64 (engines >=22.23.4 honored)",
+    "clone": "blobless, exact checkout",
+    "npm_ci": "exit 0",
+    "browser_harness": "@sparticuz/chromium 158.0.8127.0 (npm tarball) + al2023.tar.br libs (libnss3/libnspr4) symlinked into ~/.cache/ms-playwright chromium-1234 + chromium_headless_shell-1234; LD_LIBRARY_PATH=/tmp/al2023-libs/lib; contract scripts byte-identical to head; webkit binary unavailable (CDN blocked) = harness limit"
+  },
+  "localStepResults": {
+    "sourceIdentityTest": "PASS",
+    "nodeCheck5files": "PASS",
+    "cacheBust": "PASS (asset revisions synchronized, 54 code-owned revision literals)",
+    "menuMarkersInline7": "PASS",
+    "build_strangler_production_like": "PASS (120 pages, postbuild drift 0, guards G-1..G-8 passed)",
+    "bibleAppEntrypoints": "PASS (19/19 href=/app/)",
+    "contract1_reader_controls_residual": "chromium leg PASS ('chromium menu focus and nested export PASS', 0 fails); then webkit launch = harness limit",
+    "contract2_menu_visual": "chromium leg completed ~224s with all assert.ok checks holding (check() throws immediately, so reaching webkit launch proves leg green); webkit launch = harness limit",
+    "contract3_menu_filter": "chromium leg all CHECK lines green, then webkit launch = harness limit"
+  },
+  "runsDifferential": [
+    {"head": "fc4b72ca3c1", "conclusion": "success", "note": "#2536 other branch, 15:39"},
+    {"head": "8c68656e4ef", "conclusion": "failure", "note": "attempt1 run 51309712469 created 10:29; attempt2 SUCCESS 2026-12-23T16:32:11Z (flake confirmed; webkit leg included and green)"},
+    {"head": "b9f10dd8ce7", "conclusion": "success", "note": "checkpoint+2 — SAME checkpoint content passed this check"},
+    {"head": "1fc27564c42", "conclusion": "success", "note": "checkpoint+1"},
+    {"head": "78a85d0dcd3", "conclusion": "success", "note": "pre-integration"}
+  ],
+  "soleDeltaGreenToRed": {"from": "b9f10dd8ce7", "to": "8c68656e4ef", "file": "scripts/reader-share-browser-outcome-contract.cjs", "inWorkflowSteps": false, "verdict": "cannot logically affect menu contract -> flake candidate"},
+  "otherWebkitChecksAtHead": "20 success (incl. Hermenevtika/Home Chromium WebKit, Reader controls Chromium+Firefox+WebKit, semantic projection) — webkit stack healthy at head",
+  "ciEvidenceUnreachable": {"jobLogs": "blob.core.windows.net EOF", "artifact17653552633": "same blob host EOF", "method": "switched to local reproduction per two-strike rule"},
+  "rowStatus": "GBS-READER-OWNER-VISUAL-BATCH stays OPEN on owner visual acceptance + five-fix re-verify at resulting head; menu-contract CI red CLEARED as flake (attempt2 success 16:32Z)",
+  "openItems": ["attempt2 recorded: run 51309712469 attempt2 success 16:32Z", "owner visual acceptance watch #2583", "five-fix re-verify on resulting head"]
+}

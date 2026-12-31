@@ -1,0 +1,78 @@
+G09 CYCLE-20 — INDEPENDENT VERIFICATION OF PRODUCT PR #2614 — 2026-12-29
+(AuditRepo ШТУРМАН, independent genealogy auditor; W1–W6 proportional)
+
+Target: Product PR #2614 head 4ac03bb4 (branch lane/genealogy-nahor-bethuel-20261228,
+base arena/42638379-gb-is-my-strength; body base 462af36f1739 = PR #2536 head).
+Rig: /tmp/g09b2614 depth-1 @4ac03bb4, production-like build PASS, server :4324.
+Probes: probe-c20.mjs, probe-c20b.mjs, probe-c20c.mjs, probe-c20d.mjs (this rig);
+probe-c20main.mjs on main rig /tmp/g09main @07709720 (unchanged genealogy paths
+at Product main 63c832e9 per GitHub compare 07709720...63c832e9: 14 commits,
+no genealogy component/data files). All runs exit 0, errors [].
+Product PR body states candidate a42b7729; live head is 4ac03bb4 (verified as-is).
+
+PR CLAIMS vs MEASURED:
+1. "155 персон" — CONFIRMED three ways: source publishable/persons.json = 155;
+   source genealogy.json = 155; runtime classic «Показано 5 из 155» (L0) →
+   «Показано 155 из 155» after search expansion; 155 canvas nodes.
+2. Nahor line restored (Фарра → Нахор → Вафуил) — CONFIRMED at source and runtime:
+   - Source genealogy.json: terah.children includes nahor_haran; nahor_haran
+     record exists (father terah, children [bethuel]); bethuel.father = nahor_haran
+     (previously wrong fatherhood removed). Dangling ref slots 59 (main @07709720,
+     cycle-17) → 58 here: exactly the restored nahor_haran identity.
+   - Runtime panels (click node after exact-name jump):
+     * Вафуил: «Родители — Нахор (брат Авраама), Отец; Дети — Лаван, Ревекка».
+     * Нахор (elder): father Серуг, child Фарра; disambiguation note present
+       («Среди его внуков тоже был Нахор»).
+     * Фарра: father Нахор (elder); children Авраам, Нахор (брат Авраама), Сарра.
+3. "На прежней геометрии main с этим набором при малой ширине терялся Ной" —
+   stacking rationale rests on #2536; on this rig @320×760 overview text
+   contains Адам/Ной/Авраам anchors (Noah present). Consistent.
+
+INHERITED #2536 BEHAVIOR RE-CONFIRMED ON #2614 (candidate lineage, not product main):
+- SEARCH-KEYBOARD (L277): active option fully visible (opt 377–422 in list
+  63–423, list scrollTop=8) — candidate-fixed behavior inherited.
+- SEARCH-TOUCH (L276): touch-drag scrolls (scrollTop 0→59 mid-drag), list
+  stays open, no selection — inherited.
+- PANEL (L279): node click opens .genealogy-details; focus «Закрыть панель»
+  rect 68–112 @1440×900 fully visible (panel top=60) — inherited. (Enter on
+  the focused node toggles the panel closed; measured, recorded in c20b.)
+- TOUR (L280): step controls in view @320×568 (350–394) and @667×375
+  (216–260) — inherited.
+- SPLIT (L282): dialog 266px @568×320 / 318px @667×375, «Давид» in view
+  (222–244 / 250–272) — inherited; identical numbers to #2536 rig.
+- EDGE-KEYBOARD (L278): PERSISTS — full-detail «Адам»: 326 tabbable,
+  adamIdx=171, edgesBefore=171 (one more edge than the 154-person set),
+  first edge aria «Edge from noah to shem» (English IDs, unlocalized).
+
+NEW OBSERVATIONS (precise scope, no overclaim):
+A. Exact-full-name search collapses the suggestion listbox on ALL rigs
+   (2614 candidate, #2536 rig c18-S4 anomaly, AND main rig @07709720 probed
+   this cycle: «Адам»→0 options, «Фарра»→0; prefixes «Ада»→3, «Фар»→2 work).
+   Typing the exact name still jumps/centers the canvas on the person
+   (verified: node in view, click opens correct panel), but ArrowDown/Enter
+   have no listbox to act on (aria-activedescendant=null). Pre-existing
+   product behavior on main; adjacent nuance to L277 (whose core defect —
+   active option hidden during prefix keyboard navigation — remains
+   main-PRESENT / candidate-FIXED per cycle-18). Not a #2614 regression.
+B. Prefix «Ваф» yields 0 suggestions on the #2614 rig (also exact «Вафуил»
+   collapses per A), although Вафуил IS present in source
+   data/genealogy/v2/search-index.json (["bethuel--gen-22-22","Вафуил",...])
+   and exact-name jump + panel work correctly. Suggestion surfacing for the
+   restored person lags the canvas/index: recorded as an anomaly for the
+   #2614 author; mechanism not determined this cycle (single clean run,
+   input value verified, errors []). Not admitted as a matrix row here.
+
+DISPOSITION: PR #2614 data claims independently confirmed on its live head;
+no new row admitted (A and B are notes; MASTER carve-out queued behind open
+AuditRepo PR #897 which also edits MASTER_BUG_MATRIX.md). All six cycle-18
+rows unchanged: still OPEN on product main (63c832e9 genealogy paths =
+07709720 witnessed); #2614 remains an unmerged stacked candidate on #2536.
+No Product PASS claimed (rig evidence only; head may move).
+
+FRAMES (evidence/img/, md5s):
+  g09-c20-s1-keyboard.png        031ecf9a0c971977cf5f18ac22094c14
+  g09-c20-s4-panel.png           5dc629cc5b3f41abbce91752364a5c5c
+  g09-c20-chain-bethuel.png      36581ed3134ea0c8d724e545cffde184
+  g09-c20-chain-terah.png        61aad15ef36d26db9045af2f7f75b4d4
+  g09-c20-tour-320x568.png       8fe01c87387346d139d65ae5be9d307c
+Reports: /tmp/g09b2614/c20{,b,c,d}-report.json, /tmp/g09/c20main-report.json.

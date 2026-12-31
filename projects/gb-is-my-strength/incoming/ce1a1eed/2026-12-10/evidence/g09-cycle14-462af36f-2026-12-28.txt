@@ -1,0 +1,82 @@
+G09 cycle-14 — corroborating camera/search witnesses at Product #2536 head
+462af36f17395d738391245877bba01a5eea9e38 (2026-12-28, ШТУРМАН independent
+audit lane; Product READ-ONLY; local built dist; probes c14/c14b/c14c,
+all segments exit 0, console/page errors [] after dedupe)
+========================================================================
+
+Anchor: same stable #2536 head as cycles 11-13. Product main has since
+advanced to 4c46b169 by other lanes; #2536 remains OPEN at 462af36f
+(behind; owner rebase = owner lane). Witnesses exact-head only. This
+cycle adds corroborating witnesses; it does NOT retest the history-back
+row (reconfirmed cycle-13) and claims no Product PASS.
+
+1) Wheel zoom round-trip (family scene, desktop)
+-------------------------------------------------
+Camera before: translate(529.00, 88.67) scale(0.6556).
+Wheel zoom-in at an offset pivot (+120/+80 from canvas centre):
+translate(507.05, 8.85) scale(0.7755). Wheel back out returns EXACTLY to
+translate(529.00, 88.67) scale(0.6556) — symmetric, no drift.
+Note: the element-under-pivot probe was inconclusive (hits a large
+container), so pivot-point invariance is NOT claimed; the exact
+round-trip is the witness.
+
+2) Overview canvas drag (real mouse)
+------------------------------------
+Drag +90/+40 px on the L0 canvas: translate(529.00, 88.67) ->
+(619.00, 128.67), scale unchanged 0.6556. Exact delta, no drift.
+(Probe-c14 originally aimed this at the tribes scene via an in-scene
+button that does not exist in the family scene; the segment therefore
+landed on the overview canvas. Recorded honestly as an overview-drag
+witness; tribes drag is covered in section 3.)
+
+3) Tribes scene via quick jump + drag (real mouse)
+--------------------------------------------------
+Right-rail quick jump «12 колен Израиля» switches to the radial tribes
+scene: camera translate(449.43, 443.26) scale(0.9042), scene label
+«12 колен Израиля» with «К имени на ветви» jump chrome. Visual read of
+the frame: Иаков (Израиль) centre, all twelve sons numbered 1-12 around
+the wheel (Рувим, Симеон, Левий, Иуда, Дан, Неффалим, Гад, Асир,
+Иссахар, Завулон, Иосиф, Вениамин), priestly-line and messianic-line
+side cards legible, no overlaps observed. Real drag +90/+40:
+(449.43, 443.26) -> (539.43, 483.26), scale held 0.9042.
+Frame: img/g14-tribes-462af36f.jpg.
+
+4) Jump-to-name rail search (branch scene)
+------------------------------------------
+Rail input (placeholder «Авраам, Иуда, Давид...») in the tribes scene:
+typing «Иаков» fills the input and opens a suggestion dropdown with two
+correctly disambiguated candidates: «Иаков Быт 25:26–49:33; Мф 1:2;
+Лк 3:34» and «Иаков (Мф) Мф 1:15–16». (The probe's exact-text «Назад»
+match missed the «← Назад» button, so this ran in-scene rather than on
+L0 — recorded as a branch-scene witness. L0/classic search behaviour is
+covered by cycle-13.)
+Frame: img/g14-jump-tribes-462af36f.jpg.
+
+5) Dark classic scene (visual)
+------------------------------
+«Классический граф» + dark: body background rgb(14, 17, 22), entry
+state «Показано 5 из 154» / «Обзор» with the thread Адам -> Ной ->
+Авраам -> Давид -> Иисус Христос, era list and families rail legible,
+minimap present. Dark rendering clean; no contrast defect observed.
+Frame: img/g14-classic-dark-462af36f.jpg.
+
+Harness discards (not product findings)
+---------------------------------------
+probe-c14 tail crashed on a puppeteer-core locator API misuse;
+probe-c14b used wrong exact labels («Племена Израиля», «Граф») and a
+placeholder selector set that missed the rail input. All three were
+harness-side only (errors [] in-page throughout); corrected labels ran
+in probe-c14c. No product behaviour changed between attempts.
+
+Verdict
+-------
+No new defects. Corroborating witnesses only: wheel round-trip exact,
+overview and tribes drags exact, quick-jump scene switch real,
+jump-to-name suggestions correct, dark classic legible. Matrix
+arithmetic unchanged (direct 38 / active 63); history-back row status
+unchanged (cycle-13 reconfirmation stands; not retested here).
+
+Frames (md5):
+- img/g14-tribes-462af36f.jpg md5 8fef00d1bc44505e5d00058cadf6401a
+- img/g14-classic-dark-462af36f.jpg md5 bd8a8556a99ee5dfd046a23994175bfe
+- img/g14-jump-tribes-462af36f.jpg md5 4b70514a2d5a93b13ce10b444086cb88

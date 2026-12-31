@@ -1,0 +1,68 @@
+[
+  {
+    "name": "nag",
+    "mode": "top-short",
+    "scroll": {
+      "top": 0,
+      "max": 424
+    },
+    "point": {
+      "x": 195,
+      "y": 327
+    },
+    "dy": 50,
+    "after": {
+      "visible": true,
+      "class": "btoc-overlay open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "btocPanel",
+      "path": "/nagornaya/chast-2/"
+    },
+    "errors": []
+  },
+  {
+    "name": "nag",
+    "mode": "top-long",
+    "scroll": {
+      "top": 0,
+      "max": 424
+    },
+    "point": {
+      "x": 195,
+      "y": 327
+    },
+    "dy": 150,
+    "after": {
+      "visible": false,
+      "class": "btoc-overlay",
+      "aria": "true",
+      "lock": null,
+      "focus": "barSectionBtn",
+      "path": "/nagornaya/chast-2/"
+    },
+    "errors": []
+  },
+  {
+    "name": "nag",
+    "mode": "scrolled-long",
+    "scroll": {
+      "top": 300,
+      "max": 424
+    },
+    "point": {
+      "x": 195,
+      "y": 327
+    },
+    "dy": 150,
+    "after": {
+      "visible": true,
+      "class": "btoc-overlay open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "btocPanel",
+      "path": "/nagornaya/chast-2/"
+    },
+    "errors": []
+  }
+]

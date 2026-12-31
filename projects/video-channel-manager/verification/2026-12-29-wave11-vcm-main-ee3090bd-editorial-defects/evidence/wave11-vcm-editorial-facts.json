@@ -1,0 +1,58 @@
+{
+  "vcmMain": {
+    "head": "ee3090bd375053e0ba29385415f2b85d82f8745f",
+    "headCommitterDate": "2026-12-29T20:13:44+03:00"
+  },
+  "fullerPlaceholder": {
+    "mediaFile": "content/telegram/lordchrist/historical-editorial/v1/v3/fuller-gospel-worthy/media/fuller-v3-gospel-worthy-1785-pr1.png",
+    "bytes": 15567,
+    "sha256": "12557f8948b8bdc6af436e3a8b3adddd45f7f7d2b67c5832e799cdf4686f72bb",
+    "postJsonImagesField": []
+  },
+  "scriptureRefsRenderingGap": {
+    "v3PostsDefiningScriptureRefs": [
+      {
+        "slug": "bunyan-bedford-prison",
+        "count": 3
+      },
+      {
+        "slug": "carey-enquiry-missions",
+        "count": 4
+      },
+      {
+        "slug": "fuller-gospel-worthy",
+        "count": 4
+      },
+      {
+        "slug": "judson-burmese-bible",
+        "count": 4
+      },
+      {
+        "slug": "sattler-schleitheim-1527",
+        "count": 4
+      },
+      {
+        "slug": "spurgeon-cholera-1854",
+        "count": 4
+      },
+      {
+        "slug": "spurgeon-down-grade-1887",
+        "count": 4
+      },
+      {
+        "slug": "stam-china-december-1934",
+        "count": 4
+      },
+      {
+        "slug": "tyndale-new-testament-1526",
+        "count": 4
+      }
+    ],
+    "archivalReleaseReferencesScriptureRefs": false,
+    "mediaReleaseReferencesScriptureRefs": false
+  },
+  "tyndaleUnbound83PercentClaim": {
+    "cycle202702Has83Percent": true,
+    "v3PostHas83Percent": true
+  }
+}

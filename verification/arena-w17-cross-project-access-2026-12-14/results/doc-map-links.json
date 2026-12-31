@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "2026-12-14-w17-doc-map-links-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-15T05:03:30Z",
+  "docMapCount": 10,
+  "expectedCentralLinks": [
+    "../../README.md",
+    "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+    "../../references/CAPABILITY_MATRIX.md"
+  ],
+  "rows": [
+    {
+      "file": "projects/auditrepo/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/bible-bot/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/code-audit/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/deep-movie-review/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/gb-is-my-strength/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/milovi-cake/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/milovi-school/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/mp3telegrambot/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/the-legendary-poet/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "file": "projects/video-channel-manager/DOC_MAP.md",
+      "checks": {
+        "markerPresent": true,
+        "threeExpectedLinks": true,
+        "allSectionLinksResolve": true,
+        "noRestoreCommandCopy": true,
+        "noStatusRegistryCopy": true
+      },
+      "links": [
+        {
+          "url": "../../README.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/README.md"
+        },
+        {
+          "url": "../../references/ARENA_AGENT_MASTER_PROMPT.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/ARENA_AGENT_MASTER_PROMPT.md"
+        },
+        {
+          "url": "../../references/CAPABILITY_MATRIX.md",
+          "exists": true,
+          "resolved": "/home/user/AuditRepo/references/CAPABILITY_MATRIX.md"
+        }
+      ]
+    }
+  ],
+  "ok": true,
+  "limits": "Static relative-link and boundary check on ten AuditRepo project DOC_MAP files; no project source repository, CI or acceptance gate was touched."
+}

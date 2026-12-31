@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-10  
 **Project:** `FedorMilovanov/video-channel-manager`  
-**Status:** `provenance closed; content screened; one precision correction awaits owner approval`  
-**Signal class:** historical / factual verification; no Product defect admitted
+**Status (W39 update):** `archive provenance closed; authorized correction verified; reply-update engineering certified; raw evidence retained locally; bounded live delta reviewed`  
+**Signal class:** historical / factual verification, with a subsequently fixed reply-update verification defect (see W33–W37 below).
 
 ## 1. Archive baseline
 
@@ -43,7 +43,7 @@ The exact local rows were matched through the VCM YouTube Data API client, accou
 | Archived text changed since snapshot | 3/107 |
 | Missing IDs / non-owner authors | **0** |
 
-The 107 rows comprise 100 previously unattributed, five receipt-ID/text-mismatch, and two owner-confirmed personal records. The API readback resolves the author ambiguity for all 107. The two personal records were also found by exact ID and owner author ID.
+The 107 rows comprise 100 previously unattributed, five receipt-ID/text-mismatch, and two owner-confirmed personal records. The API readback confirms the channel author identity for all 107, not which individual wrote the text. The two personal records were also found by exact ID and owner author ID.
 
 Local row-level evidence is retained in `data/reports/tlp-viewer-residual-reply-id-audit-w31-20261210.json`. It includes the source snapshot hash, parent IDs, reply IDs, author IDs, publication timestamps, and text hashes. The 88 short residual replies were all exact-text matches; the three text changes are in the 19 long residual replies.
 
@@ -79,7 +79,7 @@ Discrete factual or textual items among the candidates:
 - **Simonov, “Жди меня” — confirmed.** The poem was written in July–August 1941 and dedicated to Valentina Serova. [Staroe Radio — recording and poem note](https://staroeradio.ru/audio/10693).
 - **Block, “Скифы” — textually confirmed.** The poem ends with the call to a “братский пир труда и мира”; the scholarly text dates it to 30 January 1918. [Academic text and date](https://ilibrary.ru/text/1233/index.html).
 - **Acts 17:26–27 — reference correct.** The reply’s application is theological interpretation, not a claim of empirical proof.
-- **Mayakovsky / Esenin interval — precision discrepancy.** One short owner reply says Mayakovsky outlived Esenin by “five years”. Exact dates in another owner reply in this archive give 28 December 1925 to 14 April 1930: **4 years, 3 months, 17 days**. “Five years” is an imprecise rounding and conflicts with the exact arithmetic already used elsewhere. Suggested precise wording: “чуть более четырёх лет” or “4 года и почти 4 месяца”. No public edit was made; this one correction awaits owner approval.
+- **Mayakovsky / Esenin interval — precision discrepancy.** One short owner reply says Mayakovsky outlived Esenin by “five years”. Exact dates in another owner reply in this archive give 28 December 1925 to 14 April 1930: **4 years, 3 months, 17 days**. “Five years” is an imprecise rounding and conflicts with the exact arithmetic already used elsewhere. Suggested precise wording: “чуть более четырёх лет” or “4 года и почти 4 месяца”. At the W31 snapshot no public edit had been made. The later authorized correction is verified in W33 below.
 
 The remaining keyword candidates are literary interpretation, subjective response, or personal/production statements; they were not promoted to historical facts.
 
@@ -116,16 +116,54 @@ W29 screened the 32 exact-guarded historical replies of at least 160 characters 
 - **Residual author/ID uncertainty:** CLOSED — 107/107 exact IDs, 107/107 owner authors, 107/107 parent readbacks.
 - **Text reconciliation:** CLOSED — 104 exact text matches; three documented live text changes, all with exact IDs.
 - **Content screen:** CLOSED for the scoped historical archive — existing research records, W29’s 32 long-item screen, W31’s 71 short exact-guarded screen, and W31’s 107-row residual screen cover the archive. Personal, subjective, visual and creative-process items remain explicitly classified as such.
-- **Owner correction candidate:** reply ID `UgxPNsPVT-P6T8G2uex4AaABAg.AdZfSM9sD5gAdvyuQIq2fH` in video [`ZArgxRj7Vro`](https://www.youtube.com/watch?v=ZArgxRj7Vro), published 2026-12-02 20:59:46 UTC, was re-read through the YouTube API: exact parent verified, exact reply ID found, owner author, text unchanged. It says “five years”; the exact interval is 4 years, 3 months, 17 days. No public edit was made without approval.
-- **No missing reply IDs, no non-owner authors, no duplicate publication, no new provider writes, and no Product code change.**
-- **No MASTER update:** this is a historical archive-quality correction, not a current Product defect.
+- **Authorized date-precision correction:** CLOSED in W33, see below.
+- **Scope:** W31 historical evidence is immutable. No new provider writes were made during W31 itself. The later correction changed one existing reply only.
+- **Remaining limitations:** The 2 December retired operation has provider outcome unknown and must never be replayed. Content screening is not exhaustive independent factual or audio/visual certification, and the archive is not a current full-channel inventory.
 
-### Final remaining action
+### W33 — one authorized public correction completed
 
-The only public-content correction candidate is reply `UgxPNsPVT-P6T8G2uex4AaABAg.AdZfSM9sD5gAdvyuQIq2fH`. If the owner approves, replace “пять лет” with: “Маяковский пережил Есенина чуть более чем на четыре года — 4 года, 3 месяца и 17 дней.” Until then, no provider write is made.
+The existing reply in [video `ZArgxRj7Vro`](https://www.youtube.com/watch?v=ZArgxRj7Vro) was corrected in place to the exact interval of 4 years, 3 months and 17 days. No replacement reply or deletion. The independent direct API read and complete owner-reply map matched the frozen after-state. The original intent was reconciled with no second mutation; CLI exit 0 and durable receipt status `verified`. The initial immediate readback conflicted; its payload was not retained, so propagation delay is a plausible explanation, not a proven incident diagnosis.
 
-**W31 archive audit: closed with one owner-approved wording correction pending.**
+- VCM runtime: `9df7584463e27dd475697fe9df8ff12a469ede90`, 12/12 checks passed.
+- Plan SHA-256: `56c3cbd29ad8af631be8c5a2e1842d24908bc30e4deae36e342e9c9a91194d36`.
+- Verified after-text SHA-256: `11ea725f29a417c5205047dddbeb3a17d7078ef3c01b044088e50ac9d7d9ff35`.
+- [W33 operational closure](https://github.com/FedorMilovanov/AuditRepo/pull/731#issuecomment-7580065436).
 
-## 7. Durable evidence
+### W34–W37 — engineering follow-up completed
 
-The complete row-level source and verification material is preserved in [`2026-12-10-tlp-comment-archive-w31/evidence/README.md`](2026-12-10-tlp-comment-archive-w31/evidence/README.md) and the immutable [`W31 evidence bundle`](2026-12-10-tlp-comment-archive-w31/evidence/w31-evidence-bundle.zip). The bundle includes the 342-row source snapshot, all 235 exact guarded plan/receipt pairs, the 107 residual API readbacks, content-screen outputs, and a per-file SHA-256 manifest. Bundle SHA-256: `fb2f0d17d5ce68e488af43f95f6ea114685c1af7f28d624ba526758dcf4fee65`. No provider writes were made.
+[VCM PR #1226](https://github.com/FedorMilovanov/video-channel-manager/pull/1226) merged as `eb0a89892226c8568afdf9a552c0d9cfe9e856b9`. The existing bounded verifier now permits only the exact frozen before/after text and full owner map while waiting for agreement, never replaying PUT. Unexpected third text, identity mismatch or changed owner map remains fail-closed. Local targeted suite 144/144 passed, pre-merge 10/10 and post-merge 12/12 passed, and the tested and merged trees matched. No provider mutation was part of the engineering tests.
+
+## 7. Durable evidence and public-data minimization (W38)
+
+The original 476 source evidence files and one manifest remain in the byte-identical local VCM evidence ZIP. Its SHA-256 and ZIP integrity were independently rechecked. The public tree retains this aggregate report and the [evidence index](2026-12-10-tlp-comment-archive-w31/evidence/README.md), not the raw archive or its binary-admission sidecar. Public storage of complete viewer texts and operator plans was unnecessary for this audit.
+
+The original W31 ZIP SHA-256 is `fb2f0d17d5ce68e488af43f95f6ea114685c1af7f28d624ba526758dcf4fee65`, size 653539 bytes, 477 ZIP entries. A targeted pattern scan found no matches for email addresses, absolute Windows user paths, common OAuth/API/GitHub token formats or private-key headers. This limited scan does not establish that the bundle contains no personal or confidential material.
+
+**Historical exposure remains:** removal from the current public tree does not remove older Git commits, forks, caches, or copies. No history rewrite is authorized or attempted. A broader purge, if required, is a separate owner-coordinated decision.
+
+The 14 detailed research records and original retirement journal were not included in the W31 ZIP; those remain separate local VCM evidence. This report does not imply fresh verification of every item or current full-channel completeness.
+
+## 8. W39 — bounded live delta and editorial dispositions
+
+Read-only official API at 2026-12-10 11:17:19 UTC on certified VCM main `eb0a89892226c8568afdf9a552c0d9cfe9e856b9`. Compared the complete default visible top-level inventory with the W25 snapshot (2026-12-09 17:18 UTC), 11 pages in each case.
+
+| Metric | Result |
+|---|---:|
+| Previous top-level threads | 1064 |
+| Current top-level threads | 1071 |
+| New / missing threads | 7 / 0 |
+| Existing threads with a changed reply count | 1 |
+| New or changed thread contexts fully read | 8 |
+| New owner replies in these contexts | 0 |
+
+All seven new threads were viewer-authored and had no replies: two praise/thanks, one suggestion to continue performing classic and folk works, one negative aesthetic reaction, two political comments, and one literary quotation. The changed older thread contained the original owner reply and a new positive viewer acknowledgment. No mandatory factual correction or new publication was identified; routine responses, if desired, are separate editorial work. The bounded comparison cannot detect all count-neutral reply changes in otherwise unchanged threads; it is not proof of exhaustive current reply coverage.
+
+Three exact owner replies were independently read again:
+
+- W33 date correction: the live digest still equals `11ea725f29a417c5205047dddbeb3a17d7078ef3c01b044088e50ac9d7d9ff35`; no drift.
+- Pushkin / Isaiah and Ezekiel: the unattributed archived reply is unchanged. The actual wording refers to a seraph in Isaiah and generically to angels near God in Ezekiel; it does not explicitly identify Ezekiel's cherubim as seraphim. The distinction is a useful editorial precision note, not a proven factual defect requiring an edit. Preserve the existing reply.
+- Suno / Cover: the unattributed archived reply is unchanged. It expresses a personal creative experience but also overgeneralizes feature limitations, copyright flags and the causal relation to litigation. The documented evidence does not establish those blanket claims. A narrower clarification could be useful, but the reply is personal in tone and not proven agent-authored; no public mutation is authorized by the audit alone. Leave it unchanged unless the owner explicitly requests a correction of this exact reply.
+
+Local evidence: `tlp-viewer-w38-live-delta-20261210T111719Z.json`, SHA-256 `d692c10fb13cb4933498a241196b4a1ee91b518c051550890525349dd5385485`. No provider writes. Raw texts and viewer identities are not copied into new public evidence. Temporary isolated runtime removed; public UI rendering of W33 has not been separately established.
+
+The scoped engineering and archived-content audit has no outstanding authorized correction or code defect. The remaining discretionary choices are the Suno clarification, routine replies to new viewers, and whether to pursue historical Git exposure removal separately.

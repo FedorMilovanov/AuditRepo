@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "2026-12-16-w20e-pr761-preview-overlap-1",
+  "commentId": 7771261394,
+  "readFull": true,
+  "pr761Head": "e279d2166a0271e450dff65024ae8d2e79774d71",
+  "pr761CandidateBlob": "421b571b744a940516038481481c2c451eccdcd9",
+  "mainBaseBlob": "53c3c1288f41c4b8c4d6349eb6d6efd3db4f6885",
+  "preSyncW20EBlob": "cc5d61560de0f65625cdb488b1801cd596ffd294",
+  "status": "ONE_SHARED_FILE; UNIQUE PREVIEW GUIDANCE RETAINED ADDITIVELY",
+  "actualRelevantPatch": "PR #761 changes §9 prompt-authoring and introduces proportionate route/Preview guidance referring to VISUAL_LOOP_PROTOCOL.md §6; its remaining changed files include ARENA_CORE_PROMPT.md and VISUAL_LOOP_PROTOCOL.md and were not edited by this writer.",
+  "action": "Preserved #762 existing browser protocol and added a narrow proportionate Preview guidance paragraph in ARENA_BROWSER_READINESS.md; no blind replacement of the file/section and no edits to other PR #761 files.",
+  "postEditBlob": "3d995fc5232cbc5a58039110f21247babedec0e3",
+  "verifiedText": "For choosing/presenting local routes/pages/responsive views/concepts follow VISUAL_LOOP_PROTOCOL.md §6; prefer existing app/Preview and exact route(s), direct navigation for related pages, split independent concepts only when useful; no fixed server count/Preview gallery/extra infrastructure; exact owner route and internal-only Preview boundary."
+}

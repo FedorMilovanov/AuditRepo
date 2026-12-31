@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-12-29T10:33:44.801Z",
+  "gbMain": {
+    "headSha": "077097203acb57556fc18fbc50c70e0763cafb4c",
+    "atlasGatePassCount": 5,
+    "atlasGateFailCount": 6,
+    "atlasGateBySlug": [
+      {
+        "slug": "avraam",
+        "pass": true,
+        "exitCode": 0,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — avraam: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "early-church",
+        "pass": false,
+        "exitCode": 1,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — early-church: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0"
+      },
+      {
+        "slug": "ishod",
+        "pass": true,
+        "exitCode": 0,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — ishod: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "maccabim",
+        "pass": false,
+        "exitCode": 1,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — maccabim: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0"
+      },
+      {
+        "slug": "melachim",
+        "pass": false,
+        "exitCode": 1,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — melachim: invalid=0, labels=0, label→marker=0, marker↔marker=7, clipped=0, safe=0"
+      },
+      {
+        "slug": "nachalo",
+        "pass": true,
+        "exitCode": 0,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — nachalo: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "pavel",
+        "pass": true,
+        "exitCode": 0,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — pavel: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "revelation",
+        "pass": true,
+        "exitCode": 0,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — revelation: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "shoftim",
+        "pass": false,
+        "exitCode": 1,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — shoftim: invalid=0, labels=0, label→marker=0, marker↔marker=4, clipped=0, safe=0"
+      },
+      {
+        "slug": "shvatim",
+        "pass": false,
+        "exitCode": 1,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — shvatim: invalid=0, labels=0, label→marker=0, marker↔marker=1, clipped=0, safe=0"
+      },
+      {
+        "slug": "yeshua",
+        "pass": false,
+        "exitCode": 1,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — yeshua: invalid=0, labels=0, label→marker=0, marker↔marker=25, clipped=0, safe=0"
+      }
+    ],
+    "browserContractMountsAllRoutesOnIshod": true
+  },
+  "gbPr2622": {
+    "headSha": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+    "maxFixedMarkerUniqueLabels": 116,
+    "totalNotes": 116,
+    "remainingEndnoteBackLinksUniqueBeforePatch05": 115,
+    "duplicateBackLinksBeforePatch05": [
+      "Вернуться к пояснению"
+    ],
+    "patch05AppliedCleanly": true,
+    "endnoteBackLinksUniqueAfterPatch05": 116,
+    "doveBackLinksAfterPatch05": [
+      "Вернуться к пояснению переводчика к выражению «верно преподавали»",
+      "Вернуться к пояснению переводчика к термину «импликация»"
+    ],
+    "readerRailHrailHomeStillDisplayNone": true,
+    "wave36CoreSettingsOrFloatingClusterTouched": []
+  },
+  "gbPr2614": {
+    "headSha": "48e3e8a453b17d63be337562a444e6ad2c9fbaad",
+    "relativeStopStillParentOnly": true,
+    "detailPanelStillCutsRefsTo0": true,
+    "visitStopStillCapturesCameraZoom": true,
+    "milcahInPublishableCount": 0,
+    "patch04AppliedCleanly": true
+  },
+  "gbPr2615": {
+    "headSha": "c6d742ddc85a0fe63a26d09227f1461119b6cba6",
+    "hadKeepPagerFocusBeforePatch06": false,
+    "hadAnimatingWatchdogBeforePatch06": false,
+    "patch06AppliedCleanly": true
+  },
+  "tlp": {
+    "mainSha": "267d40f66cb54ec7e9374cb7e34d9604f9c83ee6",
+    "openPrs": [
+      {
+        "pr": 734,
+        "sha": "1ebc74ceb8a2789d207b0611d54ea5fac178dd36",
+        "fileCount": 13
+      },
+      {
+        "pr": 735,
+        "sha": "36f633b258a73dffa6647713286bd36cac51a225",
+        "fileCount": 33
+      },
+      {
+        "pr": 736,
+        "sha": "6de8eb67f9d071c27aa25dc899509369b6c1b696",
+        "fileCount": 31
+      }
+    ],
+    "overlapMatrix": [
+      {
+        "pair": "#734 x #735",
+        "sharedCount": 1,
+        "shared": [
+          "docs/merge-certification.json"
+        ]
+      },
+      {
+        "pair": "#734 x #736",
+        "sharedCount": 1,
+        "shared": [
+          "docs/merge-certification.json"
+        ]
+      },
+      {
+        "pair": "#735 x #736",
+        "sharedCount": 8,
+        "shared": [
+          "docs/merge-certification.json",
+          "public/discovery-manifest.json",
+          "qa/site-route-integrity.spec.mjs",
+          "src/App.tsx",
+          "src/components/Header.tsx",
+          "src/pages/RatingsPage.tsx",
+          "src/routes/routeModules.ts",
+          "src/utils/cn.ts"
+        ]
+      }
+    ],
+    "pr736Findings": {
+      "hasDiagnosticBypassQueryFlagInProdApp": true,
+      "loadInitialRouteSwallowsLoadDataRejection": true
+    }
+  }
+}

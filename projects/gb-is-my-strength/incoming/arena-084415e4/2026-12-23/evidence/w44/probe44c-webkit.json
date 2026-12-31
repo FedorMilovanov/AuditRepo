@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "wave": 44,
+  "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "engine": "webkit",
+  "date": "2026-12-29",
+  "probe": "44c"
+ },
+ "blocks": {
+  "C_mobilePill_light": {
+   "rows": [
+    {
+     "step": "initial",
+     "pill": [
+      {
+       "text": "1×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 21,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ]
+    },
+    {
+     "v": "1",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 21,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1"
+     ]
+    },
+    {
+     "v": "1.25",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1.25×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 35,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1.25"
+     ]
+    },
+    {
+     "v": "1.5",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1.5×",
+       "cx": 242.24,
+       "cy": 43.5,
+       "w": 29.48,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1.5"
+     ]
+    },
+    {
+     "v": "1.75",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1.75×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 35,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1.75"
+     ]
+    },
+    {
+     "v": "2",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "2×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 21,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "2"
+     ]
+    },
+    {
+     "v": "0.75",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "0.75×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 35,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "0.75"
+     ]
+    }
+   ]
+  },
+  "C_mobilePill_dark": {
+   "rows": [
+    {
+     "step": "initial",
+     "pill": [
+      {
+       "text": "1×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 21,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ]
+    },
+    {
+     "v": "1",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 21,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1"
+     ]
+    },
+    {
+     "v": "1.25",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1.25×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 35,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1.25"
+     ]
+    },
+    {
+     "v": "1.5",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1.5×",
+       "cx": 242.24,
+       "cy": 43.5,
+       "w": 29.48,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1.5"
+     ]
+    },
+    {
+     "v": "1.75",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "1.75×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 35,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "1.75"
+     ]
+    },
+    {
+     "v": "2",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "2×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 21,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "2"
+     ]
+    },
+    {
+     "v": "0.75",
+     "clicked": true,
+     "pill": [
+      {
+       "text": "0.75×",
+       "cx": 242,
+       "cy": 43.5,
+       "w": 35,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "cls": "reader-mobile-speed-chip"
+      }
+     ],
+     "checked": [
+      "0.75"
+     ]
+    }
+   ]
+  },
+  "B_settings_series": {
+   "route": "series",
+   "settingsBtn": {
+    "cx": 0,
+    "cy": 0,
+    "w": 0,
+    "label": "Настройки чтения"
+   }
+  },
+  "B_settings_rodosloviye": {
+   "route": "rodosloviye",
+   "settingsBtn": null
+  }
+ }
+}

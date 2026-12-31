@@ -1,0 +1,20 @@
+[
+  {
+    "mobile": true,
+    "text": "В Нортгемптоншире действовали ",
+    "href": "/articles/dzhon-gill-chast-1-chelovek/#main-content:~:text=%D0%92%20%D0%9D%D0%BE%D1%80%D1%82%D0%B3%D0%B5%D0%BC%D0%BF%D1%82%D0%BE%D0%BD%D1%88%D0%B8%D1%80%D0%B5%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D0%BB%D0%B8",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "scroll": 0,
+      "overlay": true
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "#main-content",
+      "scroll": 0,
+      "overlay": true,
+      "lock": "1",
+      "active": "<body class=\"gbs-world gb-cluster-series-active gb-cluster-single-active\" data-gbs2-series=\"dzhon-gill\" data-gbs2-done-min=\"28\" data-gbs2-part-min=\"32"
+    }
+  }
+]

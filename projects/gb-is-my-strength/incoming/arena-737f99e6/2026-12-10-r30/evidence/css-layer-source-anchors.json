@@ -1,0 +1,76 @@
+{
+  "product_repo": "FedorMilovanov/gb-is-my-strength",
+  "product_main": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "auditrepo_base": "30478b39db896bbd5e61fa168cde0ec22f2516f8",
+  "node": "v22.22.3",
+  "source_blobs": {
+    "scripts/css-layer-validator.js": "b4be42b05fad16aeb1430aaee45cf979ec65c095",
+    "scripts/css-layer-baselines-contract-test.js": "b94d025c62bf8558424c7dce08dd5502ff8a81e0",
+    "data/css-cascade-baselines.json": "570fb15c4e10003ea8c544ca7fe77ec767853ec9",
+    "css/site.css": "54e28afff99f4e8dba6a18daedf7b0b9ef29ba59",
+    "css/home.css": "3543fa5b8a03c89c89f2b1e22a5edb89012a456e",
+    "css/floating-cluster.css": "62d3b29e035c931240bc61e5b48a15d3e653a0f1",
+    "package.json": "b6eb6c2733d88b1416ec7e1003763942108d04df"
+  },
+  "merged_related_fix": {
+    "product_pr": 2574,
+    "merge_sha": "b17c05666f3c4479781d4f6b7f8e73eab228b5f7",
+    "title": "fix(css): enforce governed priority ceilings for every layer root"
+  },
+  "current_project_invocation": {
+    "command": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
+    "exit": 0,
+    "roots": {
+      "css/site.css": {
+        "exit": 0,
+        "important": 200,
+        "important_ceiling": 200,
+        "layered_pct": "18.0",
+        "layered_floor_pct": 18.0
+      },
+      "css/home.css": {
+        "exit": 0,
+        "important": 52,
+        "important_ceiling": 52,
+        "layered_pct": "35.3",
+        "layered_floor_pct": 35.3
+      },
+      "css/floating-cluster.css": {
+        "exit": 0,
+        "important": 523,
+        "important_ceiling": 524,
+        "layered_pct": "10.2",
+        "layered_floor_pct": 10.1
+      }
+    }
+  },
+  "current_contract_test": {
+    "command": "node scripts/css-layer-baselines-contract-test.js",
+    "exit": 0,
+    "result": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)"
+  },
+  "ownership_check": {
+    "open_product_pr_intersections_with_validator_baselines_or_contract_test": [],
+    "open_product_pr_intersections_with_package_json": [
+      2563,
+      2404,
+      2403
+    ],
+    "product_changes_made": false,
+    "auditrepo_shared_matrix_changes_made": false,
+    "note": "The open dependency PRs touch package.json only as context; this package changes none of those files. AuditRepo's shared matrix has concurrent open owners, so this package deliberately does not edit it."
+  },
+  "previous_product_anchor": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b",
+  "anchor_refresh": {
+    "reason": "Product main advanced through merged PR #2610 during the audit.",
+    "new_product_pr": 2610,
+    "relevant_blob_ids_unchanged": true,
+    "reproducer_rerun_on_new_head": true,
+    "result": "Same control, A/B, inverse and 15-group contract-test outcomes."
+  },
+  "independent_clone_verification": {
+    "method": "Separate blobless Git clone, then exact-SHA path checkout of the seven anchored files; no Product mutation.",
+    "source_sha": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "result": "PASS — reproducer matched all packaged control, A/B, inverse and contract-test outcomes."
+  }
+}

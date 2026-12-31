@@ -1,0 +1,632 @@
+[
+  {
+    "name": "home",
+    "width": 320,
+    "height": 640,
+    "status": 200,
+    "before": {
+      "path": "/",
+      "aria": "<button type=\"button\" data-action=\"open-search\" data-close-nav=\"\" aria-expanded=\"false\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" st",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "hMobileNavTitle",
+          "class": "h-mobile-nav open",
+          "rect": {
+            "x": 0,
+            "y": 62,
+            "width": 320,
+            "height": 554,
+            "top": 62,
+            "right": 320,
+            "bottom": 616,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": "false"
+    },
+    "after": {
+      "path": "/",
+      "active": "<button class=\"h-mobile-menu-btn\" id=\"hMobileMenuBtn\" type=\"button\" aria-label=\"Открыть меню\" aria-expanded=\"false\" aria-controls=\"hMobileNav\" data-gb",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "home",
+    "width": 390,
+    "height": 844,
+    "status": 200,
+    "before": {
+      "path": "/",
+      "aria": "<button type=\"button\" data-action=\"open-search\" data-close-nav=\"\" aria-expanded=\"false\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" st",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "hMobileNavTitle",
+          "class": "h-mobile-nav open",
+          "rect": {
+            "x": 0,
+            "y": 62,
+            "width": 390,
+            "height": 540,
+            "top": 62,
+            "right": 390,
+            "bottom": 602,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": "false"
+    },
+    "after": {
+      "path": "/",
+      "active": "<button class=\"h-mobile-menu-btn\" id=\"hMobileMenuBtn\" type=\"button\" aria-label=\"Открыть меню\" aria-expanded=\"false\" aria-controls=\"hMobileNav\" data-gb",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "home",
+    "width": 844,
+    "height": 390,
+    "status": 200,
+    "before": {
+      "path": "/",
+      "aria": "<button type=\"button\" data-action=\"open-search\" data-close-nav=\"\" aria-expanded=\"false\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" st",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "hMobileNavTitle",
+          "class": "h-mobile-nav open",
+          "rect": {
+            "x": 0,
+            "y": 66,
+            "width": 844,
+            "height": 324,
+            "top": 66,
+            "right": 844,
+            "bottom": 390,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": "false"
+    },
+    "after": {
+      "path": "/",
+      "active": "<button class=\"h-mobile-menu-btn\" id=\"hMobileMenuBtn\" type=\"button\" aria-label=\"Открыть меню\" aria-expanded=\"false\" aria-controls=\"hMobileNav\" data-gb",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "width": 320,
+    "height": 640,
+    "status": 200,
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "aria": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Часть I · Человек",
+          "class": "toc-sheet",
+          "rect": {
+            "x": 0,
+            "y": 96,
+            "width": 320,
+            "height": 544,
+            "top": 96,
+            "right": 320,
+            "bottom": 640,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "active": "<button type=\"button\" class=\"mobile-btoc-section\" id=\"mobPartTocBtn\" data-gb-activation-boundary=\"1\" aria-controls=\"partTocOverlay\" aria-expanded=\"fal",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "width": 390,
+    "height": 844,
+    "status": 200,
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "aria": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Часть I · Человек",
+          "class": "toc-sheet",
+          "rect": {
+            "x": 0,
+            "y": 126.609375,
+            "width": 390,
+            "height": 717.390625,
+            "top": 126.609375,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "active": "<button type=\"button\" class=\"mobile-btoc-section\" id=\"mobPartTocBtn\" data-gb-activation-boundary=\"1\" aria-controls=\"partTocOverlay\" aria-expanded=\"fal",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "width": 844,
+    "height": 390,
+    "status": 200,
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "aria": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Часть I · Человек",
+          "class": "toc-sheet",
+          "rect": {
+            "x": 0,
+            "y": 15.5,
+            "width": 844,
+            "height": 370.5,
+            "top": 15.5,
+            "right": 844,
+            "bottom": 386,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "active": "<button type=\"button\" class=\"mobile-btoc-section\" id=\"mobPartTocBtn\" data-gb-activation-boundary=\"1\" aria-controls=\"partTocOverlay\" aria-expanded=\"fal",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "hermenevtika",
+    "width": 320,
+    "height": 640,
+    "status": 200,
+    "before": {
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+      "aria": "<button class=\"hmsheet-close\" id=\"hmSheetClose\" type=\"button\" aria-label=\"Закрыть\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-w",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "hmSheetTitle",
+          "class": "hmsheet-panel",
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "width": 320,
+            "height": 512,
+            "top": 128,
+            "right": 320,
+            "bottom": 640,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+      "active": "<button class=\"hmbar-section\" id=\"hmSectionBtn\" type=\"button\" aria-controls=\"hmSheet\" aria-expanded=\"false\" aria-haspopup=\"dialog\"><span class=\"hmbar-",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "hermenevtika",
+    "width": 390,
+    "height": 844,
+    "status": 200,
+    "before": {
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+      "aria": "<button class=\"hmsheet-close\" id=\"hmSheetClose\" type=\"button\" aria-label=\"Закрыть\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-w",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "hmSheetTitle",
+          "class": "hmsheet-panel",
+          "rect": {
+            "x": 0,
+            "y": 168.8125,
+            "width": 390,
+            "height": 675.1875,
+            "top": 168.8125,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+      "active": "<button class=\"hmbar-section\" id=\"hmSectionBtn\" type=\"button\" aria-controls=\"hmSheet\" aria-expanded=\"false\" aria-haspopup=\"dialog\"><span class=\"hmbar-",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "hermenevtika",
+    "width": 844,
+    "height": 390,
+    "status": 200,
+    "before": {
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+      "aria": "<button class=\"hmsheet-close\" id=\"hmSheetClose\" type=\"button\" aria-label=\"Закрыть\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-w",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "hmSheetTitle",
+          "class": "hmsheet-panel",
+          "rect": {
+            "x": 0,
+            "y": 78,
+            "width": 844,
+            "height": 312,
+            "top": 78,
+            "right": 844,
+            "bottom": 390,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+      "active": "<button class=\"hmbar-section\" id=\"hmSectionBtn\" type=\"button\" aria-controls=\"hmSheet\" aria-expanded=\"false\" aria-haspopup=\"dialog\"><span class=\"hmbar-",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "width": 320,
+    "height": 640,
+    "status": 200,
+    "before": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "aria": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Глава I · Испорчено ли сердце?",
+          "class": "toc-sheet",
+          "rect": {
+            "x": 0,
+            "y": 96,
+            "width": 320,
+            "height": 544,
+            "top": 96,
+            "right": 320,
+            "bottom": 640,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "active": "<button type=\"button\" class=\"mobile-btoc-section\" id=\"mobPartTocBtn\" data-gb-activation-boundary=\"1\" aria-controls=\"partTocOverlay\" aria-expanded=\"fal",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "width": 390,
+    "height": 844,
+    "status": 200,
+    "before": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "aria": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Глава I · Испорчено ли сердце?",
+          "class": "toc-sheet",
+          "rect": {
+            "x": 0,
+            "y": 126.609375,
+            "width": 390,
+            "height": 717.390625,
+            "top": 126.609375,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "active": "<button type=\"button\" class=\"mobile-btoc-section\" id=\"mobPartTocBtn\" data-gb-activation-boundary=\"1\" aria-controls=\"partTocOverlay\" aria-expanded=\"fal",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "width": 844,
+    "height": 390,
+    "status": 200,
+    "before": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "aria": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Глава I · Испорчено ли сердце?",
+          "class": "toc-sheet",
+          "rect": {
+            "x": 0,
+            "y": 58.5,
+            "width": 844,
+            "height": 331.5,
+            "top": 58.5,
+            "right": 844,
+            "bottom": 390,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "active": "<button type=\"button\" class=\"mobile-btoc-section\" id=\"mobPartTocBtn\" data-gb-activation-boundary=\"1\" aria-controls=\"partTocOverlay\" aria-expanded=\"fal",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "nagornaya",
+    "width": 320,
+    "height": 640,
+    "status": 200,
+    "before": {
+      "path": "/nagornaya/chast-2/",
+      "aria": "<div class=\"btoc-panel\" id=\"btocPanel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"btocTitle\" tabindex=\"-1\"><div class=\"btoc-handle\"></div><div c",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "btocTitle",
+          "class": "btoc-panel",
+          "rect": {
+            "x": 0,
+            "y": 96,
+            "width": 320,
+            "height": 544,
+            "top": 96,
+            "right": 320,
+            "bottom": 640,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/nagornaya/chast-2/",
+      "active": "<button class=\"bar-section-btn\" id=\"barSectionBtn\" type=\"button\" aria-controls=\"btocPanel\" aria-expanded=\"false\" aria-haspopup=\"dialog\"><span class=\"s",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "nagornaya",
+    "width": 390,
+    "height": 844,
+    "status": 200,
+    "before": {
+      "path": "/nagornaya/chast-2/",
+      "aria": "<div class=\"btoc-panel\" id=\"btocPanel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"btocTitle\" tabindex=\"-1\"><div class=\"btoc-handle\"></div><div c",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "btocTitle",
+          "class": "btoc-panel",
+          "rect": {
+            "x": 0,
+            "y": 164,
+            "width": 390,
+            "height": 680,
+            "top": 164,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/nagornaya/chast-2/",
+      "active": "<button class=\"bar-section-btn\" id=\"barSectionBtn\" type=\"button\" aria-controls=\"btocPanel\" aria-expanded=\"false\" aria-haspopup=\"dialog\"><span class=\"s",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "nagornaya",
+    "width": 844,
+    "height": 390,
+    "status": 200,
+    "before": {
+      "path": "/nagornaya/chast-2/",
+      "aria": "<div class=\"btoc-panel\" id=\"btocPanel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"btocTitle\" tabindex=\"-1\"><div class=\"btoc-handle\"></div><div c",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "btocTitle",
+          "class": "btoc-panel",
+          "rect": {
+            "x": 0,
+            "y": 85.8125,
+            "width": 844,
+            "height": 304.1875,
+            "top": 85.8125,
+            "right": 844,
+            "bottom": 390,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/nagornaya/chast-2/",
+      "active": "<button class=\"bar-section-btn\" id=\"barSectionBtn\" type=\"button\" aria-controls=\"btocPanel\" aria-expanded=\"false\" aria-haspopup=\"dialog\"><span class=\"s",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "baptists",
+    "width": 320,
+    "height": 640,
+    "status": 200,
+    "before": {
+      "path": "/baptisty-rossii/",
+      "aria": "<button type=\"button\" class=\"gbs2-sheet-close\" data-gbs2-close=\"\" aria-label=\"Закрыть\">×</button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Книга Баптисты России",
+          "class": "gbs2-sheet-panel",
+          "rect": {
+            "x": 0,
+            "y": 89.609375,
+            "width": 320,
+            "height": 550.390625,
+            "top": 89.609375,
+            "right": 320,
+            "bottom": 640,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/baptisty-rossii/",
+      "active": "<button class=\"gbs2-bbar\" id=\"gbs2Bbar\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"gbs2Sheet\" aria-expanded=\"false\" title=\"Осталось ~1 мин в ",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "baptists",
+    "width": 390,
+    "height": 844,
+    "status": 200,
+    "before": {
+      "path": "/baptisty-rossii/",
+      "aria": "<button type=\"button\" class=\"gbs2-sheet-close\" data-gbs2-close=\"\" aria-label=\"Закрыть\">×</button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Книга Баптисты России",
+          "class": "gbs2-sheet-panel",
+          "rect": {
+            "x": 0,
+            "y": 118.171875,
+            "width": 390,
+            "height": 725.828125,
+            "top": 118.171875,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/baptisty-rossii/",
+      "active": "<button class=\"gbs2-bbar\" id=\"gbs2Bbar\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"gbs2Sheet\" aria-expanded=\"false\" title=\"Осталось ~1 мин в ",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "baptists",
+    "width": 844,
+    "height": 390,
+    "status": 200,
+    "before": {
+      "path": "/baptisty-rossii/",
+      "aria": "<button type=\"button\" class=\"gbs2-sheet-close\" data-gbs2-close=\"\" aria-label=\"Закрыть\">×</button>",
+      "locked": "1",
+      "dialogs": [
+        {
+          "label": "Книга Баптисты России",
+          "class": "gbs2-sheet-panel",
+          "rect": {
+            "x": 0,
+            "y": 54.609375,
+            "width": 844,
+            "height": 335.390625,
+            "top": 54.609375,
+            "right": 844,
+            "bottom": 390,
+            "left": 0
+          }
+        }
+      ],
+      "expanded": null
+    },
+    "after": {
+      "path": "/baptisty-rossii/",
+      "active": "<button class=\"gbs2-bbar\" id=\"gbs2Bbar\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"gbs2Sheet\" aria-expanded=\"false\" title=\"Осталось ~1 мин в ",
+      "locked": null,
+      "dialogs": 0
+    },
+    "errors": []
+  }
+]

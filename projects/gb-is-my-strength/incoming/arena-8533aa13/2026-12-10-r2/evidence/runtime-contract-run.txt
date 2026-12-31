@@ -1,0 +1,13 @@
+{
+  "status": "genealogy-publishable-runtime-parity-ok",
+  "persons": 154,
+  "materializedParentRelations": 170,
+  "reviewedChildrenIndexParentRelations": 12,
+  "evidenceOnlyParentRelations": 0,
+  "reciprocalSpouseRelations": 10,
+  "nonTopologicalLegalRelations": 1,
+  "runtimeRelationEvidence": 181,
+  "josephJesusTextualAssertions": 2,
+  "abrahamIsaacTextualAssertions": 2,
+  "adamSethTextualAssertions": 1
+}

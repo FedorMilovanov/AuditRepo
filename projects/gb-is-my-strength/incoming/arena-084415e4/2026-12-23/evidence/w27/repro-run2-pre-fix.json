@@ -1,0 +1,520 @@
+{
+ "generatedAt": "2026-12-23T16:42:40.644Z",
+ "base": "http://127.0.0.1:8788",
+ "anchor": "Product head 8c68656e4efcbb16e6cd952d4260f930e7a84f3d (PR #2583 candidate lane), strangler production-like build",
+ "engines": {
+  "chromium": {
+   "version": "153.0.8010.0",
+   "ran": true
+  },
+  "webkit": {
+   "version": "webkit-launcher /home/user/arena-webkit-clean3/launcher.sh",
+   "ran": true
+  }
+ },
+ "findings": {
+  "F1": {
+   "legs": []
+  },
+  "F2": {
+   "legs": [
+    {
+     "engine": "chromium",
+     "viewport": {
+      "width": 390,
+      "height": 600
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 34996,
+      "maxScroll": 37434,
+      "summary": {
+       "x": 50.6,
+       "y": 475.8,
+       "w": 288.8,
+       "h": 44
+      },
+      "bar": {
+       "y": 528,
+       "h": 72,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 48,
+       "y": 538,
+       "w": 190,
+       "h": 54
+      },
+      "hitAtSummaryCenter": "STRONG",
+      "hitIsBtoc": false,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": false,
+     "afterRealTap": {
+      "scrollY": 34996,
+      "quizOpen": true
+     },
+     "reproducedHijack": false
+    },
+    {
+     "engine": "chromium",
+     "viewport": {
+      "width": 390,
+      "height": 844
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 34752,
+      "maxScroll": 37190,
+      "summary": {
+       "x": 50.6,
+       "y": 719.8,
+       "w": 288.8,
+       "h": 44
+      },
+      "bar": {
+       "y": 772,
+       "h": 72,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 48,
+       "y": 782,
+       "w": 190,
+       "h": 54
+      },
+      "hitAtSummaryCenter": "STRONG",
+      "hitIsBtoc": false,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": false,
+     "afterRealTap": {
+      "scrollY": 34752,
+      "quizOpen": true
+     },
+     "reproducedHijack": false
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 390,
+      "height": 600
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 35214,
+      "maxScroll": 37676,
+      "summary": {
+       "x": 50.6,
+       "y": 475.8,
+       "w": 288.8,
+       "h": 44
+      },
+      "bar": {
+       "y": 528,
+       "h": 72,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 48,
+       "y": 538,
+       "w": 190,
+       "h": 54
+      },
+      "hitAtSummaryCenter": "STRONG",
+      "hitIsBtoc": false,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": false,
+     "afterRealTap": {
+      "scrollY": 35214,
+      "quizOpen": true
+     },
+     "reproducedHijack": false
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 390,
+      "height": 844
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 34970,
+      "maxScroll": 37432,
+      "summary": {
+       "x": 50.6,
+       "y": 719.8,
+       "w": 288.8,
+       "h": 44
+      },
+      "bar": {
+       "y": 772,
+       "h": 72,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 48,
+       "y": 782,
+       "w": 190,
+       "h": 54
+      },
+      "hitAtSummaryCenter": "STRONG",
+      "hitIsBtoc": false,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": false,
+     "afterRealTap": {
+      "scrollY": 34970,
+      "quizOpen": true
+     },
+     "reproducedHijack": false
+    }
+   ]
+  },
+  "F3": {
+   "legs": [
+    {
+     "engine": "chromium",
+     "route": "standalone-kak-hranit-serdce",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "error": "quiz summary not found on this route"
+    },
+    {
+     "engine": "chromium",
+     "route": "series-gill",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "clickProbe": {
+      "x": 682.9921875,
+      "y": 15508.828125,
+      "self": false,
+      "hitCls": null
+     },
+     "defaultState": {
+      "open": false,
+      "summaryY": 14443.8,
+      "innerRect": {
+       "y": 14487.8,
+       "bottom": 14858.6
+      },
+      "viewportH": 768,
+      "hideRight": true
+     },
+     "reproducedDownward": false,
+     "expandedState": {
+      "open": true,
+      "summaryY": 702,
+      "innerRect": {
+       "y": 410.2,
+       "bottom": 702
+      },
+      "hideRight": false
+     },
+     "upwardWhenExpanded": true
+    },
+    {
+     "engine": "webkit",
+     "route": "standalone-kak-hranit-serdce",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "error": "quiz summary not found on this route"
+    },
+    {
+     "engine": "webkit",
+     "route": "series-gill",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "clickProbe": {
+      "x": 682.9921875,
+      "y": 419.796875,
+      "self": true,
+      "hitCls": "gb-analytics-study__title gbr-marginalia"
+     },
+     "defaultState": {
+      "open": true,
+      "summaryY": 361.8,
+      "innerRect": {
+       "y": 405.8,
+       "bottom": 776.6
+      },
+      "viewportH": 768,
+      "hideRight": true
+     },
+     "reproducedDownward": true,
+     "expandedState": {
+      "open": false,
+      "summaryY": 702,
+      "innerRect": {
+       "y": 702,
+       "bottom": 1276.1
+      },
+      "hideRight": false
+     },
+     "upwardWhenExpanded": false
+    }
+   ]
+  },
+  "F4": {
+   "legs": []
+  },
+  "F5": {
+   "legs": [
+    {
+     "engine": "chromium",
+     "theme": "light",
+     "scenario": "F5 keyboard speed selection @390x844",
+     "afterEnterOnBadge": {
+      "activeCls": "reader-mobile-speed-badge mobile-spdbadge",
+      "activeIsBadge": true,
+      "railOpen": true
+     },
+     "arrowOnBadge": {
+      "activeTag": "BODY",
+      "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing",
+      "bodyFocused": true,
+      "checked": [
+       "1"
+      ]
+     },
+     "reproducedNoFocusIntoGroup": true,
+     "afterShiftTab": {
+      "activeCls": "mobile-speed reader-mobile-speed-rate",
+      "activeVal": "1",
+      "activeRole": "radio"
+     },
+     "afterEndKey": {
+      "activeVal": "2",
+      "checked": [
+       "2"
+      ],
+      "outline": "solid 2px",
+      "centerInRailBox": false,
+      "focusRect": {
+       "x": 313,
+       "y": 7
+      },
+      "railRect": {
+       "x": 88,
+       "right": 214
+      }
+     },
+     "reproducedInvisibleFocus": true,
+     "enterApplies": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     },
+     "tabFocusRings": {
+      "gterm": {
+       "which": "gterm",
+       "outlineStyle": "none",
+       "outlineWidth": "3px",
+       "outlineColor": "rgb(95, 35, 35)",
+       "text": "вечный совет искупления ⟦опред"
+      }
+     },
+     "reproducedInvisibleGtermFocus": true,
+     "reproducedInvisibleAnchorFocus": false
+    },
+    {
+     "engine": "chromium",
+     "theme": "dark",
+     "scenario": "F5 keyboard speed selection @390x844",
+     "afterEnterOnBadge": {
+      "activeCls": "reader-mobile-speed-badge mobile-spdbadge",
+      "activeIsBadge": true,
+      "railOpen": true
+     },
+     "arrowOnBadge": {
+      "activeTag": "BODY",
+      "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing",
+      "bodyFocused": true,
+      "checked": [
+       "1"
+      ]
+     },
+     "reproducedNoFocusIntoGroup": true,
+     "afterShiftTab": {
+      "activeCls": "mobile-speed reader-mobile-speed-rate",
+      "activeVal": "1",
+      "activeRole": "radio"
+     },
+     "afterEndKey": {
+      "activeVal": "2",
+      "checked": [
+       "2"
+      ],
+      "outline": "solid 2px",
+      "centerInRailBox": false,
+      "focusRect": {
+       "x": 313,
+       "y": 7
+      },
+      "railRect": {
+       "x": 88,
+       "right": 214
+      }
+     },
+     "reproducedInvisibleFocus": true,
+     "enterApplies": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     },
+     "tabFocusRings": {
+      "gterm": {
+       "which": "gterm",
+       "outlineStyle": "none",
+       "outlineWidth": "3px",
+       "outlineColor": "rgb(232, 184, 120)",
+       "text": "вечный совет искупления ⟦опред"
+      }
+     },
+     "reproducedInvisibleGtermFocus": true,
+     "reproducedInvisibleAnchorFocus": false
+    },
+    {
+     "engine": "webkit",
+     "theme": "light",
+     "scenario": "F5 keyboard speed selection @390x844",
+     "afterEnterOnBadge": {
+      "activeCls": "reader-mobile-speed-badge mobile-spdbadge",
+      "activeIsBadge": true,
+      "railOpen": true
+     },
+     "arrowOnBadge": {
+      "activeTag": "BODY",
+      "activeCls": "gbs-world",
+      "bodyFocused": true,
+      "checked": [
+       "1"
+      ]
+     },
+     "reproducedNoFocusIntoGroup": true,
+     "afterShiftTab": {
+      "activeCls": "mobile-speed reader-mobile-speed-rate",
+      "activeVal": "1",
+      "activeRole": "radio"
+     },
+     "afterEndKey": {
+      "activeVal": "2",
+      "checked": [
+       "2"
+      ],
+      "outline": "solid 2px",
+      "centerInRailBox": false,
+      "focusRect": {
+       "x": 313,
+       "y": 7
+      },
+      "railRect": {
+       "x": 88,
+       "right": 214
+      }
+     },
+     "reproducedInvisibleFocus": true,
+     "enterApplies": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     },
+     "tabFocusRings": {
+      "gterm": {
+       "which": "gterm",
+       "outlineStyle": "none",
+       "outlineWidth": "3px",
+       "outlineColor": "rgb(95, 35, 35)",
+       "text": "вечный совет искупления ⟦опред"
+      }
+     },
+     "reproducedInvisibleGtermFocus": true,
+     "reproducedInvisibleAnchorFocus": false
+    },
+    {
+     "engine": "webkit",
+     "theme": "dark",
+     "scenario": "F5 keyboard speed selection @390x844",
+     "afterEnterOnBadge": {
+      "activeCls": "reader-mobile-speed-badge mobile-spdbadge",
+      "activeIsBadge": true,
+      "railOpen": true
+     },
+     "arrowOnBadge": {
+      "activeTag": "BODY",
+      "activeCls": "gbs-world",
+      "bodyFocused": true,
+      "checked": [
+       "1"
+      ]
+     },
+     "reproducedNoFocusIntoGroup": true,
+     "afterShiftTab": {
+      "activeCls": "mobile-speed reader-mobile-speed-rate",
+      "activeVal": "1",
+      "activeRole": "radio"
+     },
+     "afterEndKey": {
+      "activeVal": "2",
+      "checked": [
+       "2"
+      ],
+      "outline": "solid 2px",
+      "centerInRailBox": false,
+      "focusRect": {
+       "x": 313,
+       "y": 7
+      },
+      "railRect": {
+       "x": 88,
+       "right": 214
+      }
+     },
+     "reproducedInvisibleFocus": true,
+     "enterApplies": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     },
+     "tabFocusRings": {
+      "gterm": {
+       "which": "gterm",
+       "outlineStyle": "none",
+       "outlineWidth": "3px",
+       "outlineColor": "rgb(232, 184, 120)",
+       "text": "вечный совет искупления ⟦опред"
+      }
+     },
+     "reproducedInvisibleGtermFocus": true,
+     "reproducedInvisibleAnchorFocus": false
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "F2": {
+   "legsRun": 4,
+   "reproducedIn": 0,
+   "allReproduced": false
+  },
+  "F3": {
+   "legsRun": 2,
+   "reproducedIn": 0,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRun": 4,
+   "reproducedIn": 4,
+   "allReproduced": true
+  }
+ }
+}

@@ -1,0 +1,185 @@
+From b7e0b86aa67d79a2a333591551434a03490f1995 Mon Sep 17 00:00:00 2001
+From: arena-8533aa13 <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 01:00:44 +0000
+Subject: [PATCH] fix(reader): unify Gill mobile Analytics label and W57
+ desktop rail across all widths
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Owner directive 2026-12-25: one approved Gill Mobile, one approved Desktop W57.
+
+M1: keep the visible «Аналитика» text label at 320–374px (compact scale instead
+    of the retired W125 icon-only fallback).
+M2: keep the «Сейчас читаете» kicker visible at 320–360px (compact 8px line
+    instead of a 1x1px screen-reader-only box).
+D1: restore the single W57 integrated rail from 1121px (undo the f762a5274
+    rollback of three min-width:1121px rules in reader_argon_first.css);
+    fold toggle and the browser visual QA contract follow the same boundary.
+MANIFEST.json: canonical sha256/bytes for reader_argon_first.css.
+
+Verified in Chromium 153 and WebKit 2388 at 18 widths: Analytics label visible
+320–430px, W57 rail 292–328px and no #npUOutline across 1121–1920px, mobile
+chrome absent on desktop, no horizontal overflow anywhere.
+---
+ css/floating-cluster.css                      | 22 +++++++++++--------
+ research/reader-w57-pilot/MANIFEST.json       |  8 +++----
+ .../assets/reader_argon_first.css             | 10 +++++----
+ scripts/reader-w57-browser-visual-qa.mjs      |  2 +-
+ .../_shared/ReaderIntegratedRailToggle.astro  |  2 +-
+ .../gill-series/GillSeriesMobileBar.astro     | 12 +++++-----
+ 6 files changed, 32 insertions(+), 24 deletions(-)
+
+diff --git a/css/floating-cluster.css b/css/floating-cluster.css
+index ba3ee38de..592f4c7d3 100644
+--- a/css/floating-cluster.css
++++ b/css/floating-cluster.css
+@@ -3683,18 +3683,22 @@ html.dark [data-gill-v16] .mobile-top-bar {
+    Seven bottom-bar slots require a 44px TOC hit target and 1px gaps to fit
+    between the existing 8px side paddings without overflow or overlap. */
+ @media (max-width: 360px) {
+-  /* P1b: 320–360 px — колонка подписи ~76 px. Кикер «Сейчас читаете» уходит
+-     в screen-reader-only, иначе он ломается по буквам («СЕЙЧАС ЧИТА / О»),
+-     а название части занимает всю ширину. */
++  /* Unified Gill mobile (owner 2026-12-25): the «Сейчас читаете» kicker stays
++     visible at 320–360 px instead of collapsing to a 1×1 px screen-reader-only
++     box. A compact type scale keeps it on one line above the part title. */
+   [data-gill-v16] .mobile-btoc-section__label {
+-    position: absolute !important;
+-    width: 1px !important;
+-    height: 1px !important;
++    display: block !important;
++    position: static !important;
++    width: auto !important;
++    height: auto !important;
+     padding: 0 !important;
+-    margin: -1px !important;
+-    overflow: hidden !important;
+-    clip-path: inset(50%) !important;
++    margin: 0 !important;
++    overflow: visible !important;
++    clip-path: none !important;
+     white-space: nowrap !important;
++    font-size: 8px !important;
++    letter-spacing: .02em !important;
++    line-height: 1.1 !important;
+   }
+   /* P1b: 320–360 px — колонка подписи ~76 px. */
+   [data-gill-v16] .mobile-top-bar { gap: 4px !important; }
+diff --git a/research/reader-w57-pilot/MANIFEST.json b/research/reader-w57-pilot/MANIFEST.json
+index 26396071b..efa40162c 100644
+--- a/research/reader-w57-pilot/MANIFEST.json
++++ b/research/reader-w57-pilot/MANIFEST.json
+@@ -1,5 +1,5 @@
+ {
+-  "source": "W57 preserved reading geometry and unified Analytics migration — 2026-11-23",
++  "source": "W57 preserved reading geometry and unified Analytics migration \u2014 2026-11-23",
+   "files": [
+     {
+       "name": "reader_universal_preview.css",
+@@ -8,8 +8,8 @@
+     },
+     {
+       "name": "reader_argon_first.css",
+-      "sha256": "c92df95aed119245ce2c5769c7afaeb9c1310cc217e46fee108d921b326472c7",
+-      "bytes": 155573
++      "sha256": "c25f9c90900446eae7aff85cd395b814c8e5215defc05ae47d8f81b393ee674b",
++      "bytes": 155725
+     },
+     {
+       "name": "reader_editorial_refinement.css",
+@@ -63,4 +63,4 @@
+     }
+   ],
+   "normalization": "SHA-256 and UTF-8 byte counts from exact pilot sources; W94a W57 note editor concurrency guard and checksum reconciled. Screenshot/browser QA and canonical Product port still release HOLD. W121 removes old Learning UI declarations; no authored content, approved geometry or notes storage changed. W268 reconciles the cumulative candidate preview and lazy annotation owner hashes; not visual acceptance or production approval."
+-}
+\ No newline at end of file
++}
+diff --git a/research/reader-w57-pilot/assets/reader_argon_first.css b/research/reader-w57-pilot/assets/reader_argon_first.css
+index 93bbc0ddd..4b2a927a4 100644
+--- a/research/reader-w57-pilot/assets/reader_argon_first.css
++++ b/research/reader-w57-pilot/assets/reader_argon_first.css
+@@ -591,8 +591,10 @@ body.np-u-preview.np-u-argon-shell .gbs2-world[data-gill-v16] article[data-reade
+ /* W29: Restore the REAL pre-ARGON Product series navigation, including its
+    Roman chapter cards, circular series progress and live section counter.
+    Scope this solely to pages that actually carry Product's native rail.
+-   Keep the frozen desktop breakpoint at the pre-W58 W57 baseline (1360px). */
+-@media screen and (min-width:1360px){
++   Unified Reader (owner 2026-12-25): one W57 desktop composition from 1121px;
++   the frozen 1360px split (rollback in f762a5274) is retired so the W57 rail is
++   the single left rail across the whole desktop range 1121–1920. */
++@media screen and (min-width:1121px){
+  body.np-u-preview.np-u-argon-shell.np-u-native-series-rail{
+   --np-u-left:clamp(292px,22vw,328px)!important;
+  }
+@@ -3016,7 +3018,7 @@ body.np-u-preview.np-u-w40-space main.np-u-reader-main{
+ /* Speed menu = exactly six native rates. Stop remains in Product DOM; the
+    main Product Play button controls Play/Pause and retains progress ring. */
+ body.np-u-preview .gb-ember-expand :is(.gb-ember-expand__stop,[data-fc-action="stop"]){display:none!important}
+-@media(min-width:1360px){
++@media(min-width:1121px){
+  body.np-u-preview.np-u-argon-shell.np-u-native-series-rail .gbs2-world>.gbs-rail.reader-integrated-rail--compact .reader-rail-compact-tools{
+   box-sizing:border-box!important;width:68px!important;min-width:68px!important;max-width:68px!important;align-items:center!important}
+  body.np-u-preview.np-u-argon-shell.np-u-native-series-rail .gbs2-world>.gbs-rail.reader-integrated-rail--compact .reader-rail-compact-tools>.gbs-theme-corner{
+@@ -3037,7 +3039,7 @@ body.np-u-preview .gb-ember-expand :is(.gb-ember-expand__stop,[data-fc-action="s
+ }
+ /* The real Product buttons were dark-on-light after reparenting into
+    the dark compact rail. Restore readable contrast without new buttons. */
+-@media(min-width:1360px){
++@media(min-width:1121px){
+  body.np-u-preview.np-u-argon-shell.np-u-native-series-rail .gbs2-world>.gbs-rail.reader-integrated-rail--compact
+  .reader-rail-compact-tools>.gbs-theme-corner > :is(button.gb-icon,button.gb-save){
+  color:#dfcbb0!important;background:transparent!important;opacity:1!important;
+diff --git a/scripts/reader-w57-browser-visual-qa.mjs b/scripts/reader-w57-browser-visual-qa.mjs
+index 7327dfe5e..f6cb35102 100644
+--- a/scripts/reader-w57-browser-visual-qa.mjs
++++ b/scripts/reader-w57-browser-visual-qa.mjs
+@@ -1220,7 +1220,7 @@ await d.context.close();
+   });
+   if(extra.item.geometry.overflow)REPORT.failures.push({name,reason:'horizontal overflow',geometry:extra.item.geometry});
+   if(width>=1121){
+-   const integrated=width>=1360;
++   const integrated=width>=1121;
+    assert.equal(extra.item.geometry.integratedSeriesRail,integrated,name+' integrated series rail breakpoint');
+    assert.equal(extra.item.geometry.outline,!integrated,name+' outline/native rail ownership');
+    extra.item.seriesChrome=integrated?await seriesChrome(extra.page):null;
+diff --git a/src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro b/src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro
+index 51fe0ab8a..9308a2165 100644
+--- a/src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro
++++ b/src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro
+@@ -50,7 +50,7 @@ const { controls } = Astro.props;
+       const slot = rail.querySelector<HTMLElement>('.reader-rail-compact-tools');
+       const cornerParent = corner?.parentNode;
+       const cornerNext = corner?.nextSibling;
+-      const desktop = window.matchMedia('(min-width:1360px)');
++      const desktop = window.matchMedia('(min-width:1121px)');
+       const readerDesktop = window.matchMedia('(min-width:1121px)');
+       const canFold = () => desktop.matches || (isSeries && readerDesktop.matches &&
+         document.body.classList.contains('np-u-native-series-rail'));
+diff --git a/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro b/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
+index 9a342c1a8..47e8e580a 100644
+--- a/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
++++ b/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
+@@ -484,12 +484,14 @@ const page = config.pages[pageId];
+   [data-gill-v16] .mobile-top-bar .mobile-top-slot .reader-mobile-menu-trigger span {
+     flex:0 0 auto;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;
+   }
+-  /* Historical W125 alignment: keep the full label on common phone widths;
+-     only the very narrow fallback switches to the icon-only control. */
++  /* Unified Gill mobile (owner 2026-12-25): the «Аналитика» text label stays
++     visible at every phone width, including 320–374 px. The historical W125
++     icon-only fallback is retired; the compact type scale keeps the full
++     label inside the existing 44px hitbox without overflow. */
+   @media(max-width:374px) {
+-    [data-gill-v16] .mobile-top-bar .mobile-top-slot .reader-mobile-menu-trigger span {
+-      display:none;
+-    }
++    [data-gill-v16] .mobile-top-bar .mobile-top-slot .reader-mobile-menu-trigger {gap:1px!important}
++    [data-gill-v16] .mobile-top-bar .mobile-top-slot .reader-mobile-menu-trigger svg {width:16px!important;min-width:16px!important;flex-basis:16px!important}
++    [data-gill-v16] .mobile-top-bar .mobile-top-slot .reader-mobile-menu-trigger span {font-size:10.5px;letter-spacing:0!important;display:block!important}
+   }
+   /* Original Gill #83439219: the rail occupies ONLY the central slot.
+      Back/Home stay visible, clickable, keyboard-focusable during the swap. */
+-- 
+2.39.5
+

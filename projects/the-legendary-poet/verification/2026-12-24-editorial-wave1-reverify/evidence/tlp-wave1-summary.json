@@ -1,0 +1,24 @@
+{
+  "repo": "FedorMilovanov/TheLegendaryPoet",
+  "head_commit": "941d945d7af3b004128d1768d016f9d85b7ab73f",
+  "inventory_counts": {
+    "poets": 16,
+    "published_essays": 13,
+    "poets_missing_testimonies": 6,
+    "poets_with_truncations": 3,
+    "poets_with_workflow_leaks": 5,
+    "poets_with_djvu_mirrors": 5
+  },
+  "candidate_counts": {
+    "total": 13,
+    "confirmed_current": 13,
+    "wave1": 8,
+    "broad_sweep": 5,
+    "by_disposition": {
+      "Admit (editorial)": 8,
+      "Hold for PR #672": 2,
+      "Hold for PR #676": 2,
+      "Optional": 1
+    }
+  }
+}

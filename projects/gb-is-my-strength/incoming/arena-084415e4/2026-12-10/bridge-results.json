@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "failed": [],
+  "computed": {
+    "publishable_persons": 154,
+    "publishable_relations": 181,
+    "raw_cluster_memberships": 2119,
+    "admitted_occurrences": 355,
+    "distinct_admitted_people": 143,
+    "multi_group_people": 121,
+    "empty_clusters": [
+      "disciples-apostles",
+      "ishmaelites",
+      "lords-relatives",
+      "return-from-exile"
+    ],
+    "outside_all_clusters": 11,
+    "outside_all_clusters_names": [
+      "Вафуил",
+      "Вирсавия",
+      "Ева",
+      "Лаван",
+      "Лия",
+      "Раав",
+      "Рахиль",
+      "Ревекка",
+      "Руфь",
+      "Фамарь",
+      "Ханаан"
+    ],
+    "outside_matriarchs_messianic": 8,
+    "nations_zero_admitted": 76,
+    "l0_mega_raw_counts": {
+      "antediluvian-patriarchs": 25,
+      "nations-of-noah": 63,
+      "abraham-descendants": 764,
+      "ishmaelites": 19,
+      "esau-edom": 17,
+      "tribes-12": 12,
+      "levites": 266,
+      "priests": 61,
+      "house-of-david": 173,
+      "return-from-exile": 583,
+      "matthew-1": 42,
+      "luke-3": 76,
+      "lords-relatives": 4,
+      "disciples-apostles": 14
+    },
+    "l0_mega_admitted_counts": {
+      "antediluvian-patriarchs": 14,
+      "nations-of-noah": 25,
+      "abraham-descendants": 102,
+      "ishmaelites": 0,
+      "esau-edom": 1,
+      "tribes-12": 12,
+      "levites": 10,
+      "priests": 3,
+      "house-of-david": 70,
+      "return-from-exile": 0,
+      "matthew-1": 42,
+      "luke-3": 76,
+      "lords-relatives": 0,
+      "disciples-apostles": 0
+    },
+    "l0_empty_clusters_still_placed": [
+      "disciples-apostles",
+      "ishmaelites",
+      "lords-relatives",
+      "return-from-exile"
+    ],
+    "ref09_present": 20,
+    "ref09_missing_ru": [
+      "Агарь",
+      "Измаил",
+      "Вилфа",
+      "Зелфа",
+      "Дина"
+    ],
+    "ref09_relations_total": 30,
+    "ref09_parent_reviewed": 14,
+    "ref09_parent_pending": 12,
+    "ref09_spouse_reviewed": 4,
+    "ref09_paternal_total": 15,
+    "ref09_paternal_reviewed": 3,
+    "ref09_maternal_reviewed": 11,
+    "jacob_sons_admitted": 12,
+    "jacob_fathers_reviewed": 1,
+    "jacob_fathers_pending": 11,
+    "jacob_mothers_leah": 6,
+    "jacob_mothers_rachel": 2,
+    "jacob_no_mother_edge": [
+      "Асир",
+      "Гад",
+      "Дан",
+      "Неффалим"
+    ],
+    "l1_embedded_mother_labels": {
+      "Лия": 6,
+      "Валла": 2,
+      "Зелфа": 2,
+      "Рахиль": 2
+    },
+    "l1_labels_absent_from_publishable_ru": [
+      "Валла",
+      "Зелфа"
+    ]
+  }
+}

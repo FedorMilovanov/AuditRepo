@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "2026-12-13-w14-tesseractjs-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "runtime": {
+    "node": "v22.22.3",
+    "package": "tesseract.js@7.0.0",
+    "topLevelCore": "tesseract.js-core@6.1.2",
+    "resolvedCore": "tesseract.js-core@7.0.0",
+    "language": "@tesseract.js-data/eng@1.0.0",
+    "simd": true,
+    "relaxedSimd": true
+  },
+  "paths": {
+    "image": "/tmp/arena-w14-replay/fixtures/pages/page-01.png",
+    "langPath": "/tmp/arena-w14-replay/npm7/node_modules/@tesseract.js-data/eng/4.0.0",
+    "corePath": "/tmp/arena-w14-replay/npm7/node_modules/tesseract.js/node_modules/tesseract.js-core",
+    "resolvedCorePkg": "/tmp/arena-w14-replay/npm7/node_modules/tesseract.js/node_modules/tesseract.js-core/package.json"
+  },
+  "localLanguageDataBytes": 10923060,
+  "expected": "ARENA W14 OCR 2026",
+  "text": "ARENA W14 OCR 2026 SYNTHETIC IMAGE ONLY PAGE 01",
+  "elapsedSeconds": 0.695,
+  "limits": "Node worker_threads + Emscripten WASM; offline local core and traineddata; no CDN, no browser worker, no layout/table export. Core selection depends on SIMD/relaxed-SIMD feature detection; pin the matching core package for the runtime."
+}

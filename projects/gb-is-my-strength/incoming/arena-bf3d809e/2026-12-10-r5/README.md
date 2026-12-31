@@ -1,5 +1,6 @@
 # Intake — G09 post-cutoff Product snapshot reconciliation — arena-bf3d809e — 2026-12-10-r5 (волна 6)
 
+- Evidence anchor: FedorMilovanov/gb-is-my-strength @ 5427d47bc345c7d4cdccd7a6f28f16ceceed89ef (ретроспективный срез от 23 декабря, после даты отсечения).
 - **Проект:** GB Biblical Atlas — GENEALOGY / G09
 - **Агент / ветка:** `arena-bf3d809e` / `arena/bf3d809e-auditrepo`
 - **Тип:** read-only retrospective source/data reconciliation; без Product/UI изменений.
