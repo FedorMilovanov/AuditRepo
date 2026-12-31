@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "2026-12-14-w16-cold-start-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-14T22:04:18Z",
+  "sourceStagedTreeSha": "be575bb0c73db3c4b539adbd2b4b8f6696aec019",
+  "sourceTree": "git archive of the staged index; no research history or /tmp prefix reused",
+  "entrypointRoute": [
+    "README.md",
+    "references/ARENA_AGENT_MASTER_PROMPT.md §5.2",
+    "references/CAPABILITY_MATRIX.md",
+    "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md"
+  ],
+  "checks": {
+    "readmeWaveLinksW11W16": true,
+    "readmeColdStartSentence": true,
+    "guideTaskRouting": true,
+    "guideW16Append": true,
+    "matrixSingleIndex": true,
+    "canonicalRestoreSource": true,
+    "rootToolsAbsent": true,
+    "managerAtCanonicalPath": true,
+    "catalogShaMatches": true,
+    "restoreVerified": true,
+    "restoredModuleLoads": true
+  },
+  "catalogPath": "scripts/arena-runtime-manager/runtime-catalog.json",
+  "catalogSha256": "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a",
+  "restoreProfile": "ocr",
+  "restoreReceiptStatus": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifactCount": 2,
+  "blockedArtifactCount": 0,
+  "installCommandReturnCodes": [
+    0
+  ],
+  "moduleLoadOutput": "tesseract-js-loaded",
+  "temporaryPrefix": "/tmp/arena-w16-cold-start-s3zxcupn/prefix",
+  "noOldTempPrefix": true,
+  "limits": "One narrow profile and one Node module-load smoke from a fresh tree; not the full W11+ matrix, general readiness or project acceptance.",
+  "commands": {
+    "restore": {
+      "args": [
+        "/usr/bin/python3",
+        "scripts/arena-runtime-manager/arena_runtime_manager.py",
+        "restore",
+        "--profiles",
+        "ocr",
+        "--prefix",
+        "/tmp/arena-w16-cold-start-s3zxcupn/prefix",
+        "--out",
+        "/tmp/arena-w16-cold-start-s3zxcupn/restore-receipt.json"
+      ],
+      "returncode": 0,
+      "stdoutTail": "{\n  \"ok\": true,\n  \"out\": \"/tmp/arena-w16-cold-start-s3zxcupn/restore-receipt.json\",\n  \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n  \"verified\": 2,\n  \"blocked\": 0,\n  \"commands\": [\n    0\n  ]\n}\n",
+      "stderrTail": ""
+    },
+    "moduleLoad": {
+      "args": [
+        "node",
+        "-e",
+        "require('tesseract.js'); console.log('tesseract-js-loaded')"
+      ],
+      "returncode": 0,
+      "stdoutTail": "tesseract-js-loaded\n",
+      "stderrTail": ""
+    }
+  }
+}

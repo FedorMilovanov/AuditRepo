@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2026-12-15-w20-check-summary-1",
+  "baseHead": "c47bf95ee1aec8851d2fa76f3a7b10ba31664128",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "all_narrow_code_controls_pass": true,
+    "all_repository_gates_pass": true,
+    "documentation_links_and_additive_corrections": true,
+    "patch_apply": true,
+    "main_integration": true,
+    "pr_hunk_ownership": true,
+    "real_agent_status_pending": true,
+    "policy_replay_only": true,
+    "w19_causality_corrected": true,
+    "w18_findings_addendum": true,
+    "full_main_integration_corrected": true,
+    "all_new_agent_comments_read": true,
+    "capability_map_honest": true,
+    "validator_pass": true,
+    "staged_whitespace": true,
+    "no_drive_content_committed": true
+  },
+  "verifyReceipts": "run verify_receipts.py after build_manifest.py",
+  "limits": "Local code controls, structural gates and additive dated corrections only. Real-agent empirical validation, exact-head CI and independent integrator review remain external/PENDING."
+}

@@ -1,0 +1,10 @@
+Wave63 evidence (ЛОЦМАН) — final paginated census @ Product main 1577c857191c0ca705576b20959d66cd4a7c59e0
+MAIN runs total=72 {'skipped': 37, 'success': 35} statuses={'completed': 72}
+MAIN checks total=89 {'skipped': 43, 'success': 46}
+failures: NONE (all completed; Deploy to GitHub Pages 52655323707 success, Source Link Audit 52655323669 success)
+
+PR #2536 head 462af36f1 runs total=32 {'failure': 1, 'cancelled': 1, 'success': 30}
+FAILRUN Shared Files Guard id52615661120 (Shared Files Guard — known cross-PR ownership blocker, AuditRepo #774 lineage)
+checks total=57 {'failure': 1, 'success': 51, 'cancelled': 1, 'skipped': 4}; FAILCHECK guard only
+
+live pointer (platform fetch): releaseSha==controlPlaneSha==1577c857191c0ca705576b20959d66cd4a7c59e0, run 52655323707-1, digest sha256:e5ca43d06b821800ee4f59d40b6bff2a806fcdba4b92456ca4d6def90182a6f7

@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-28T17:35:47.139Z",
+  "productMain": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "productPr2536": "462af36f17395d738391245877bba01a5eea9e38",
+  "checks": {
+    "GBS-W13-ARTWORK-GLUE-UNBOUND-MAP": {
+      "main475e575d": {
+        "file": "66c6ad36a9d15d33-map-engine.js",
+        "onchangeSnippet": "artwork.onchange=()=>{art(artwork.selectedIndex);map.refreshLabels()}",
+        "onchangeResult": {
+          "found": true,
+          "throwsReferenceError": true,
+          "error": "ReferenceError: map is not defined"
+        },
+        "afterprintSnippet": "window.addEventListener('afterprint',()=>{\n if(screenArt!==null)art(screenArt)\n screenArt=null;ruler();map.refreshLabels()\n})",
+        "afterprintResult": {
+          "found": true,
+          "throwsReferenceError": true,
+          "error": "ReferenceError: map is not defined"
+        }
+      },
+      "pr2536_462af36f": {
+        "file": "6f8cd126bad3ca8f-map-engine.js",
+        "onchangeSnippet": "artwork.onchange=()=>{art(artwork.selectedIndex);atlasMap?.refreshLabels()}",
+        "onchangeResult": {
+          "found": true,
+          "throwsReferenceError": false,
+          "refreshedCount": 1
+        },
+        "afterprintSnippet": "window.addEventListener('afterprint',()=>{\n if(screenArt!==null)art(screenArt)\n screenArt=null;ruler();map.refreshLabels()\n})",
+        "afterprintResult": {
+          "found": true,
+          "throwsReferenceError": true,
+          "error": "ReferenceError: map is not defined"
+        }
+      },
+      "finding": "PR #2536 fixed artwork.onchange (atlasMap?.refreshLabels()) at L4245, but afterprint at L5603 STILL calls unbound map.refreshLabels() and throws ReferenceError!"
+    },
+    "GBS-AVRAAM-PROFILE-SHORT-VIEWPORT-AXIS-SQUASH": {
+      "legacyAt106px": {
+        "yScaleRatio": 0.5327,
+        "visualFontHeightPx": 6.39,
+        "squashed": true
+      },
+      "adaptiveAt106px": {
+        "viewBox": "0 0 340 106",
+        "preserveAspectRatio": "xMidYMid meet",
+        "axisAspectRatio": 1,
+        "effectiveLabelHeightPx": 12,
+        "tickCount": 3,
+        "hasNonScalingStroke": true
+      },
+      "adaptiveAt199px": {
+        "viewBox": "0 0 520 199",
+        "tickCount": 5,
+        "axisAspectRatio": 1
+      }
+    },
+    "GBS-AVRAAM-MOBILE-JOURNEY-CAMERA-CANCELLED": {
+      "urCoords": {
+        "x": 1710,
+        "y": 897
+      },
+      "harranCoords": {
+        "x": 1003,
+        "y": 194
+      },
+      "legacyCancelledAt16msUrVisible": false,
+      "fixedRetargetedUrVisible": true,
+      "fixedRetargetedHarranVisible": true,
+      "resizeCount": 1
+    },
+    "GBS-AVRAAM-PHOTO-KEYBOARD-FOCUS-LOSS": {
+      "focusedAfterLoad": "me-photo-trigger-1",
+      "modalOpenFocused": "me-photo-modal-close",
+      "restoredFocus": "me-photo-trigger-1",
+      "neverDropsToBody": true
+    },
+    "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED": {
+      "mainHasNoahGuard": false,
+      "pr2536HasNoahGuard": true,
+      "renderCoreAll10StoryAnchorsPresent": true
+    },
+    "GBS-GENEALOGY-SPLIT-SHORT-VIEWPORT-CLIPPING": {
+      "splitFooterResetsMargin": false,
+      "globalFooterMarginTopPx": 10,
+      "estimatedColumnsHeightAt320hWithoutFixPx": 91,
+      "estimatedColumnsHeightAt320hWithFixPx": 220
+    }
+  }
+}

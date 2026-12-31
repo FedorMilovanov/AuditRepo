@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "2026-12-13-w12-2",
+  "w12BaseHead": "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e",
+  "repository": "FedorMilovanov/AuditRepo",
+  "openPrCount": 19,
+  "w12ChangedFileCount": 15,
+  "w12ChangedFiles": [
+    "README.md",
+    "references/ARENA_AGENT_MASTER_PROMPT.md",
+    "references/ARENA_BROWSER_READINESS.md",
+    "references/ARENA_DOCUMENTS_PDF_OCR.md",
+    "references/ARENA_ENVIRONMENT_PASSPORT.md",
+    "references/ARENA_HOST_TOOLS_NETWORK.md",
+    "references/ARENA_MEDIA_AV.md",
+    "references/ARENA_TOOLING_PROFILING.md",
+    "references/CAPABILITY_MATRIX.md",
+    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
+    "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
+    "verification/arena-w12-integration/REPORT.md",
+    "verification/arena-w12-integration/check_links.py",
+    "verification/arena-w12-integration/check_pr_intersections.py",
+    "verification/arena-w12-integration/manifest.json"
+  ],
+  "method": "Parse open-PR and W12 hunk headers; compare numeric ranges; apply each open-PR patch with git apply --3way to a temporary W12-base worktree and check conflict markers against W12 hunk ranges. PR hunk line numbers are relative to each PR's own base, so three-way application is authoritative.",
+  "ok": true,
+  "pulls": [
+    {
+      "number": 759,
+      "title": "GB Atlas · Авраам W15 — выпуск W13, досье и проверка совместимости с MAX ATLAS",
+      "headRef": "astro/gb-atlas-avraam-w04",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "ion...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 758,
+      "title": "docs(arena): introduce PROTOTYPE LOOP ORIGINAL as universal product development mode",
+      "headRef": "lane/prototype-loop-original-20261212",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "Applied patch to 'references/ARENA_CORE_PROMPT.md' cleanly.\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 757,
+      "title": "ce1a1eed: G09 Visual Loop addendum 4 — W453 fix head 63c03fcd re-verification (continuation of merged #748)",
+      "headRef": "arena/ce1a1eed-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "dence/img/tactile/x-l0tol2-regression.jpg: patch does not apply\nFalling back to direct application...\nerror: cannot apply binary patch to 'projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/tactile/x-tr-d.jpg' without full index line\nerror: projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/img/tactile/x-tr-d.jpg: patch does not apply\nApplied patch to 'projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/visual-loop-tactile2536-2026-12-11.txt' cleanly.",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 747,
+      "title": "policy(audit): make matrix reconciliation optional and non-blocking",
+      "headRef": "lane/audit-notebook-advisory-20261210",
+      "baseRef": "main",
+      "intersectionFiles": [
+        "README.md"
+      ],
+      "intersections": [
+        {
+          "file": "README.md",
+          "prHunks": [
+            {
+              "header": "@@ -30,7 +30,7 @@ It may contain more than defects. Verified necessary work includes:",
+              "oldStart": 30,
+              "oldEnd": 36,
+              "newStart": 30,
+              "newEnd": 36
+            },
+            {
+              "header": "@@ -82,7 +82,7 @@ AuditRepo/",
+              "oldStart": 82,
+              "oldEnd": 88,
+              "newStart": 82,
+              "newEnd": 88
+            }
+          ],
+          "w12Hunks": [
+            {
+              "header": "@@ -113,0 +114 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 114,
+              "end": 114
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "Applied patch to '.github/workflows/auditrepo-deep-audit.yml' cleanly.\nApplied patch to '.github/workflows/auditrepo-validate.yml' cleanly.\nApplied patch to 'AUDITREPO_OPERATING_MODEL.md' cleanly.\nApplied patch to 'CONTRIBUTING.md' cleanly.\nerror: README.md: does not match index\nApplied patch to 'scripts/validate_audit_repo.py' cleanly.\nApplied patch to 'scripts/validate_audit_repo_regression_test.py' cleanly.",
+      "conflictMarkerLines": {
+        "README.md": []
+      },
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 746,
+      "title": "docs(gb): reverify GENEALOGY and MAPS source evidence",
+      "headRef": "arena/0f6c1b22-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "Falling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 745,
+      "title": "research(g09): add reproducible Dagre vs d3-dag comparison",
+      "headRef": "arena/b9a71559-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "/arena-b9a71559/2026-12-10/evidence/pr742-chromium/smoke.png: patch does not apply\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 744,
+      "title": "docs(research): deliver biblical atlas architecture notes",
+      "headRef": "arena/25e30f8e-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "Falling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 741,
+      "title": "G09 research package: coordinator-claim verification (15/15 MATCH), archive-blocker narrowing, gold candidates (VT API morph, mating-unit layout)",
+      "headRef": "arena/08a46aa2-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "vt-svg-g-mid.png' without full index line\nerror: projects/gb-is-my-strength/incoming/arena-08a46aa2/2026-12-10/evidence/vt-svg-g-mid.png: patch does not apply\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 739,
+      "title": "incoming(arena-8533aa13): GB atlas waves 1–7 — archaeology, chronology reverify, G09 data map, gold, anchored-expansion lab (H1–H7)",
+      "headRef": "arena/8533aa13-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "ion...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 738,
+      "title": "docs(gb): atlas wave 1 — REF04/06/09, July geometry archaeology, W45 landed proof, gold research",
+      "headRef": "arena/bf3d809e-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "ef09-original.webp' without full index line\nerror: projects/gb-is-my-strength/prototype/g09-vertical-slice/reference/ref09-original.webp: patch does not apply\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 737,
+      "title": "docs(gb): REF06/09 data-bridge verification and July L0/L1 geometry classification",
+      "headRef": "arena/084415e4-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "ion...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 736,
+      "title": "audit(gb): G09 genealogy atlas — layout model is the root, not the renderer",
+      "headRef": "arena/0d90a7bb-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "oming/arena-0d90a7bb/2026-12-10/renders/scene-layout-lineage-column.png: patch does not apply\nFalling back to direct application...\nFalling back to direct application...\nerror: cannot apply binary patch to 'projects/gb-is-my-strength/incoming/arena-0d90a7bb/2026-12-10/renders/scene-layout-mobile-column.png' without full index line\nerror: projects/gb-is-my-strength/incoming/arena-0d90a7bb/2026-12-10/renders/scene-layout-mobile-column.png: patch does not apply\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 734,
+      "title": "docs(gb): Spatial Atlas QUALITY FIRST — engine research and reuse plan",
+      "headRef": "docs/gb-spatial-atlas-quality-first-20261210",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "Falling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 613,
+      "title": "audit(gb-is-my-strength): wave 8 intake (slot 8)",
+      "headRef": "arena/d27f8683-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "'projects/gb-is-my-strength/incoming/arena-agent/2026-12-01/proposals/ledger-wording.md' cleanly.\nU projects/gb-is-my-strength/incoming/arena-agent/2026-12-01/README.md\nU projects/gb-is-my-strength/incoming/arena-agent/2026-12-01/REPORT.md\nU projects/gb-is-my-strength/incoming/arena-agent/2026-12-01/artifacts/measure-output.json\nU projects/gb-is-my-strength/incoming/arena-agent/2026-12-01/comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK.md\nwarning: 1 line adds whitespace errors.",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 608,
+      "title": "audit(gb-is-my-strength): Факел-8 — источники и поверхности (2026-12-01)",
+      "headRef": "arena/731624f9-auditrepo",
+      "baseRef": "main",
+      "intersectionFiles": [
+        "references/ARENA_DOCUMENTS_PDF_OCR.md",
+        "references/ARENA_HOST_TOOLS_NETWORK.md",
+        "references/CAPABILITY_MATRIX.md"
+      ],
+      "intersections": [
+        {
+          "file": "references/ARENA_DOCUMENTS_PDF_OCR.md",
+          "prHunks": [
+            {
+              "header": "@@ -2,7 +2,7 @@",
+              "oldStart": 2,
+              "oldEnd": 8,
+              "newStart": 2,
+              "newEnd": 8
+            },
+            {
+              "header": "@@ -50,6 +50,7 @@ A black rectangle drawn over PDF text is **not** redaction: the text layer still",
+              "oldStart": 50,
+              "oldEnd": 55,
+              "newStart": 50,
+              "newEnd": 56
+            }
+          ],
+          "w12Hunks": [
+            {
+              "header": "@@ -65,0 +66,47 @@ Everything ran offline or on npm/PyPI against your own temporary fixtures. Nothi",
+              "start": 66,
+              "end": 112
+            }
+          ],
+          "numericRangeOverlap": false
+        },
+        {
+          "file": "references/ARENA_HOST_TOOLS_NETWORK.md",
+          "prHunks": [
+            {
+              "header": "@@ -7,7 +7,7 @@",
+              "oldStart": 7,
+              "oldEnd": 13,
+              "newStart": 7,
+              "newEnd": 13
+            }
+          ],
+          "w12Hunks": [
+            {
+              "header": "@@ -67,0 +68,23 @@ All rows above are `SESSION-SPECIFIC` observations unless tagged `release-audit`",
+              "start": 68,
+              "end": 90
+            }
+          ],
+          "numericRangeOverlap": false
+        },
+        {
+          "file": "references/CAPABILITY_MATRIX.md",
+          "prHunks": [
+            {
+              "header": "@@ -37,6 +37,7 @@",
+              "oldStart": 37,
+              "oldEnd": 42,
+              "newStart": 37,
+              "newEnd": 43
+            },
+            {
+              "header": "@@ -94,7 +95,7 @@",
+              "oldStart": 94,
+              "oldEnd": 100,
+              "newStart": 95,
+              "newEnd": 101
+            }
+          ],
+          "w12Hunks": [
+            {
+              "header": "@@ -164,0 +165,24 @@ Canonical report: [`CAPABILITY_REPORT.md`](../verification/arena-capability-expa",
+              "start": 165,
+              "end": 188
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": " with conflicts.\nPerforming three-way merge...\nApplied patch to 'projects/gb-is-my-strength/incoming/fakel-8/2026-12-01/evidence/surface-coverage.md' cleanly.\nApplied patch to 'references/ARENA_COLLABORATIVE_WORKFLOW.md' with conflicts.\nerror: references/ARENA_DOCUMENTS_PDF_OCR.md: does not match index\nApplied patch to 'references/ARENA_GIT_WORKFLOW.md' with conflicts.\nerror: references/ARENA_HOST_TOOLS_NETWORK.md: does not match index\nerror: references/CAPABILITY_MATRIX.md: does not match index",
+      "conflictMarkerLines": {
+        "references/ARENA_DOCUMENTS_PDF_OCR.md": [],
+        "references/ARENA_HOST_TOOLS_NETWORK.md": [],
+        "references/CAPABILITY_MATRIX.md": []
+      },
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 545,
+      "title": "prototype(gb): Premium 3D Library V5 — source, cabinet, levels, real-browser evidence",
+      "headRef": "lane/gb-premium-3d-library-lab-20261108",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "ion...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 544,
+      "title": "docs(audit): distinguish development department from audit work queue",
+      "headRef": "lane/development-department-index-20261108",
+      "baseRef": "main",
+      "intersectionFiles": [
+        "README.md"
+      ],
+      "intersections": [
+        {
+          "file": "README.md",
+          "prHunks": [
+            {
+              "header": "@@ -94,6 +94,10 @@ AuditRepo also should not create a control-plane transaction larger than the pro",
+              "oldStart": 94,
+              "oldEnd": 99,
+              "newStart": 94,
+              "newEnd": 103
+            }
+          ],
+          "w12Hunks": [
+            {
+              "header": "@@ -113,0 +114 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 114,
+              "end": 114
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "lab/screenshots/43-mobile-edition-card.png: patch does not apply\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...\nApplied patch to 'references/PROTOTYPE_LAB.md' cleanly.\nFalling back to direct application...\nFalling back to direct application...\nFalling back to direct application...",
+      "conflictMarkerLines": {
+        "README.md": []
+      },
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 543,
+      "title": "prototype(horeb): Moses from Nile to Horeb + 42-dossier archive (Draft)",
+      "headRef": "lane/horeb-3d-lab-20261108",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 128,
+      "threeWayApplyErrorTail": "error: No valid patches in input (allow with \"--allow-empty\")",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    },
+    {
+      "number": 538,
+      "title": "prototype(gb): preserve Arena Names of God A/B original workspaces",
+      "headRef": "lane/imena-boga-arena-reference-20261107",
+      "baseRef": "main",
+      "intersectionFiles": [],
+      "intersections": [],
+      "threeWayApplyRc": 128,
+      "threeWayApplyErrorTail": "error: No valid patches in input (allow with \"--allow-empty\")",
+      "conflictMarkerLines": {},
+      "conflictWithinW12Hunks": false
+    }
+  ]
+}

@@ -219,7 +219,7 @@ jobs:
           PY
 
       - name: Verify clean tracked tree
-        run: git diff --exit-code
+        run: git diff HEAD --exit-code
 
       - name: Upload retirement and deep-audit evidence
         if: always()

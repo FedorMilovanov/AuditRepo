@@ -1,0 +1,12 @@
+Command:
+  git ls-remote https://github.com/FedorMilovanov/gb-is-my-strength.git refs/heads/main refs/pull/2583/head refs/pull/2525/head
+
+Observed source refs:
+4c46b1693e19cc81ee27bc84f00524d5fe154745	refs/heads/main
+ec9202c5d135af91f5be4508de53130d78e6c2b9	refs/pull/2525/head
+5291caf9b76a8ff94021127a8ea02ed3c3e5388e	refs/pull/2583/head
+
+Interpretation:
+- Product main at capture is exactly 4c46b1693e19cc81ee27bc84f00524d5fe154745.
+- The PR refs are recorded only as surrounding provenance; neither is used as the build source.
+- No Product checkout, source file, PR, release, deployment, or Product repository metadata was modified.

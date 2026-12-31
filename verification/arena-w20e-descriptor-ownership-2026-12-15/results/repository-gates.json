@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "2026-12-15-w20e-repository-gates-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "gates": {
+    "validatorPass": true,
+    "artifactAdmissionPass": true,
+    "structurePass": true,
+    "workflowSyntaxPass": true,
+    "sevenRootRegressionsPass": true,
+    "w20dSupersededSixTestsPass": true,
+    "w20eDescriptorOwnershipTwoTestsPass": true,
+    "stagedWhitespacePass": true
+  },
+  "details": {
+    "commands": {
+      "validator": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/validate_audit_repo.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO VALIDATION: PASS\n",
+        "stderrTail": ""
+      },
+      "artifactAdmission": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/check_artifact_admission.py",
+          "--changed-paths",
+          "/tmp/tmpn7o0k0qx.txt"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION: PASS\n",
+        "stderrTail": ""
+      },
+      "structure": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/check_auditrepo_structure.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO STRUCTURE CHECK: PASS\n",
+        "stderrTail": ""
+      },
+      "workflowSyntax": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/check_workflow_syntax.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT: PASS (6 workflows; PyYAML 6.0.3 checksum verified)\n",
+        "stderrTail": ""
+      }
+    },
+    "regressions": {
+      "check_artifact_admission_regression_test.py": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/check_artifact_admission_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION REGRESSION: PASS\n",
+        "stderrTail": "fatal: bad object ffffffffffffffffffffffffffffffffffffffff\n"
+      },
+      "check_auditrepo_structure_regression_test.py": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/check_auditrepo_structure_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO STRUCTURE REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "check_workflow_syntax_regression_test.py": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/check_workflow_syntax_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "matrix_coverage_regression_test.py": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/matrix_coverage_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "matrix coverage regression tests: PASS\n",
+        "stderrTail": ""
+      },
+      "retire_reviewed_refs_regression_test.py": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/retire_reviewed_refs_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO REF RETIREMENT REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "scaffold_regression_test.py": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/scaffold_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "Created project scaffold: /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project\nCreated:\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/evidence/\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/artifacts/\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/README.md\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/REPORT.md\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/commands.log\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/comment-on-OTHER-AGENT-BUG-ID.md  ← SAMPLE\n  /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/proposal-TARGET-BUG-ID.md        ← SAMPLE\n/tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/reverify/CURRENT_HEAD_REVERIFY_2026-08-06_1e57c6b.md\n/tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nAUDITREPO SCAFFOLD REGRESSION: PASS\n",
+        "stderrTail": "en: '.'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-02-31'\nERROR: date must use zero-padded YYYY-MM-DD format: '2026-8-6'\nERROR: date must be a real YYYY-MM-DD value: 'not-a-date'\nERROR: project not found: /tmp/auditrepo-scaffold-8um6jwqq/projects/no-such-project\nERROR: retirement review already exists and will not be overwritten: /tmp/auditrepo-scaffold-8um6jwqq/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-13-99'\nERROR: project not found: /tmp/auditrepo-scaffold-8um6jwqq/projects/no-such-project\n"
+      },
+      "validate_audit_repo_regression_test.py": {
+        "args": [
+          "/usr/bin/python3",
+          "scripts/validate_audit_repo_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO VALIDATOR REGRESSION: PASS\n",
+        "stderrTail": ""
+      }
+    },
+    "w20dRegression": {
+      "args": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "verification/arena-w20d-cleanup-identity-2026-12-15/scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": "test_empty_replacement_is_not_deleted (test_cleanup_identity.CleanupIdentityRegression.test_empty_replacement_is_not_deleted) ... ok\ntest_ordinary_reservation_creates_no_pathname_artifact (test_cleanup_identity.CleanupIdentityRegression.test_ordinary_reservation_creates_no_pathname_artifact) ... ok\ntest_source_uses_single_descriptor_owner (test_cleanup_identity.CleanupIdentityRegression.test_source_uses_single_descriptor_owner) ... ok\ntest_successful_receipt_is_preserved (test_cleanup_identity.CleanupIdentityRegression.test_successful_receipt_is_preserved) ... ok\ntest_symlink_replacement_is_not_deleted (test_cleanup_identity.CleanupIdentityRegression.test_symlink_replacement_is_not_deleted) ... ok\ntest_write_refuses_replacement_without_deleting_it (test_cleanup_identity.CleanupIdentityRegression.test_write_refuses_replacement_without_deleting_it) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.226s\n\nOK\n"
+    },
+    "w20eRegression": {
+      "args": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": "test_refusal_does_not_close_reused_unrelated_fd (test_descriptor_ownership.DescriptorOwnershipRegression.test_refusal_does_not_close_reused_unrelated_fd) ... ok\ntest_success_does_not_close_reused_unrelated_fd (test_descriptor_ownership.DescriptorOwnershipRegression.test_success_does_not_close_reused_unrelated_fd) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.087s\n\nOK\n"
+    },
+    "whitespace": {
+      "args": [
+        "git",
+        "-C",
+        "/home/user/AuditRepo",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":(exclude)verification/arena-w20e-descriptor-ownership-2026-12-15/W20E_CHANGES.patch"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    "changedPathCountFromMain": 522
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "review": {
+    "agent": "arena-737f99e6",
+    "date": "2026-12-10",
+    "method": "same-agent isolated source-gate parser review",
+    "auditrepo_base": "13da592e8ec17838eef0bc4c0beb00f7721c1fd6",
+    "product": {
+      "repo": "FedorMilovanov/gb-is-my-strength",
+      "commit": "475e575d387399f5a846abfe44b98f1610378f2d",
+      "read_only": true,
+      "anchor_blob_ids": {
+        "scripts/css-layer-validator.js": "b4be42b05fad16aeb1430aaee45cf979ec65c095",
+        "scripts/css-layer-baselines-contract-test.js": "b94d025c62bf8558424c7dce08dd5502ff8a81e0",
+        "data/css-cascade-baselines.json": "570fb15c4e10003ea8c544ca7fe77ec767853ec9",
+        "css/site.css": "54e28afff99f4e8dba6a18daedf7b0b9ef29ba59",
+        "css/home.css": "3543fa5b8a03c89c89f2b1e22a5edb89012a456e",
+        "css/floating-cluster.css": "62d3b29e035c931240bc61e5b48a15d3e653a0f1",
+        "package.json": "b6eb6c2733d88b1416ec7e1003763942108d04df"
+      },
+      "anchor_blob_ids_match_recorded": true,
+      "source_sha256": {
+        "scripts/css-layer-validator.js": "a134d0d8006208b63613da22467d462f26ef51e85b5c3f46c304968d875e7d46",
+        "scripts/css-layer-baselines-contract-test.js": "8511820bff7f90d9345468c84dd6f7bdc19fc7d1eadd00dc00363dc053d49161",
+        "data/css-cascade-baselines.json": "ee7f097502e80467d34a955d73e474d3a9c964b1873cb8f0b205868181c56d11"
+      }
+    },
+    "candidate": {
+      "validator_sha256": "eecd2027d03f3fd95908932dcc50cc91d8b79c14e9dc2756de47ff1e58b40d0c",
+      "recorded_v4_validator_sha256": "eecd2027d03f3fd95908932dcc50cc91d8b79c14e9dc2756de47ff1e58b40d0c",
+      "byte_identical_to_recorded_v4_validator": true,
+      "construction": "Exact Product archive; recorded v4 stripCssComments function; validator css read normalized through stripCssComments. No Product mutation.",
+      "recorded_transformation_reference": "projects/gb-is-my-strength/reverify/css-comment-fix-experiment.json#v4_strip_function",
+      "baselines_sha256_used": "ee7f097502e80467d34a955d73e474d3a9c964b1873cb8f0b205868181c56d11",
+      "contract_test_sha256_used": "8511820bff7f90d9345468c84dd6f7bdc19fc7d1eadd00dc00363dc053d49161",
+      "full_candidate_recovered": false,
+      "note": "Only the validator bytes are asserted to match historical v4. Baselines and contract-test recovery are not claimed; real-root runs use the original baselines and explicit probe limits."
+    },
+    "original_contract_test": {
+      "command": "node scripts/css-layer-baselines-contract-test.js",
+      "exit": 0,
+      "result": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)"
+    },
+    "real_roots": {
+      "original": {
+        "site": {
+          "exit": 0,
+          "important": "200",
+          "layered_pct": "18.0"
+        },
+        "home": {
+          "exit": 0,
+          "important": "52",
+          "layered_pct": "35.3"
+        },
+        "floating_cluster": {
+          "exit": 0,
+          "important": "523",
+          "layered_pct": "10.2"
+        },
+        "project_fanout_exit": 0
+      },
+      "v4_scanner_probe": {
+        "site": {
+          "exit": 0,
+          "important": "197",
+          "layered_pct": "19.0"
+        },
+        "home": {
+          "exit": 0,
+          "important": "52",
+          "layered_pct": "36.2"
+        },
+        "floating_cluster": {
+          "exit": 0,
+          "important": "518",
+          "layered_pct": "10.1"
+        },
+        "project_fanout_exit": 0
+      }
+    },
+    "parser_probes": [
+      {
+        "name": "comment_braces",
+        "fixture_sha256": "70653f77e8a07bdc31dce60bb2d72a7c1d72aeccc40b30bec8e5d6efb3129ccb",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n/* } { @layer fake{} !important */\n.b { color: blue; }\n",
+        "floor": 0,
+        "ceiling": 1000,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/comment_braces.css ═══\n\n── ERRORS ──\n❌ Unbalanced brace at position 59: closing brace without opening\n❌ @layer fake used but not declared in order (at pos 63)\n── WARNINGS ──\n⚠️  Only 41.4% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 2\nℹ️  !important count: 1\nℹ️  !important ceiling 1000: OK (using 1)\nℹ️  Layered: 46 chars (41.4%)\nℹ️  Unlayered: 65 chars (58.6%)\nℹ️  Layered ratchet floor 0%: OK (measured 41.4%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 2 error(s)\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/comment_braces.css ═══\n\n── WARNINGS ──\n⚠️  Only 43.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (43.6%)\nℹ️  Unlayered: 44 chars (56.4%)\nℹ️  Layered ratchet floor 0%: OK (measured 43.6%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "comment_important",
+        "fixture_sha256": "adec9641b20e988c2d2ab6d1f9435dbd94cc14a90c1568172e70ee301815bdd0",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n/* !important */\n.b { color: blue; }\n",
+        "floor": 0,
+        "ceiling": 0,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/comment_important.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 36.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (36.6%)\nℹ️  Unlayered: 59 chars (63.4%)\nℹ️  Layered ratchet floor 0%: OK (measured 36.6%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/comment_important.css ═══\n\n── WARNINGS ──\n⚠️  Only 43.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 0: OK (using 0)\nℹ️  Layered: 34 chars (43.6%)\nℹ️  Unlayered: 44 chars (56.4%)\nℹ️  Layered ratchet floor 0%: OK (measured 43.6%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "actual_important",
+        "fixture_sha256": "7a755c0d3a7d3690bf77a546dc718689be3b6fbaa016c37440f8cbd6c12ca008",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { color: blue !important; }\n",
+        "floor": 0,
+        "ceiling": 0,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/actual_important.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 39.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (39.1%)\nℹ️  Unlayered: 53 chars (60.9%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.1%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/actual_important.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 39.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (39.1%)\nℹ️  Unlayered: 53 chars (60.9%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.1%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "unclosed_comment",
+        "fixture_sha256": "c0e62e3dbbc70c060815f0f483afe7689a6d481573ec58c7a5db8fbea922012f",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n/* unclosed comment\n.b { color: blue; }\n",
+        "floor": 0,
+        "ceiling": 1000,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/unclosed_comment.css ═══\n\n── WARNINGS ──\n⚠️  Only 35.4% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (35.4%)\nℹ️  Unlayered: 62 chars (64.6%)\nℹ️  Layered ratchet floor 0%: OK (measured 35.4%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/unclosed_comment.css ═══\n\n── WARNINGS ──\n⚠️  Only 35.4% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (35.4%)\nℹ️  Unlayered: 62 chars (64.6%)\nℹ️  Layered ratchet floor 0%: OK (measured 35.4%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "brace_in_string",
+        "fixture_sha256": "ec85076915cca7a165c9ab169e252671752cd52356b5b95a1c7ccc79807b6767",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"}\"; }\n",
+        "floor": 0,
+        "ceiling": 1000,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/brace_in_string.css ═══\n\n── ERRORS ──\n❌ Unbalanced brace at position 75: closing brace without opening\n── WARNINGS ──\n⚠️  Only 44.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (44.2%)\nℹ️  Unlayered: 43 chars (55.8%)\nℹ️  Layered ratchet floor 0%: OK (measured 44.2%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/brace_in_string.css ═══\n\n── ERRORS ──\n❌ Unbalanced brace at position 75: closing brace without opening\n── WARNINGS ──\n⚠️  Only 44.2% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (44.2%)\nℹ️  Unlayered: 43 chars (55.8%)\nℹ️  Layered ratchet floor 0%: OK (measured 44.2%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "fake_layer_in_string",
+        "fixture_sha256": "2124afa7e55a93e99efe1615bba1d828de9168031fab686bacc759e632994787",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"@layer fake{}\"; }\n",
+        "floor": 0,
+        "ceiling": 1000,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/fake_layer_in_string.css ═══\n\n── ERRORS ──\n❌ @layer fake used but not declared in order (at pos 71)\n── WARNINGS ──\n⚠️  Only 51.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 2\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 46 chars (51.7%)\nℹ️  Unlayered: 43 chars (48.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 51.7%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/fake_layer_in_string.css ═══\n\n── ERRORS ──\n❌ @layer fake used but not declared in order (at pos 71)\n── WARNINGS ──\n⚠️  Only 51.7% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 2\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 46 chars (51.7%)\nℹ️  Unlayered: 43 chars (48.3%)\nℹ️  Layered ratchet floor 0%: OK (measured 51.7%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "string_comment",
+        "fixture_sha256": "09e8ba9ff388129c61e16d3a4138319551ed83606a9082cdfa4d529d1728e669",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"/*\" + \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" + \"*/\"; }\n",
+        "floor": 40,
+        "ceiling": 1000,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/string_comment.css ═══\n\n── ERRORS ──\n❌ Layered coverage 2.6% is under the ratchet floor 40% (governed by data/css-cascade-baselines.json; raising the floor is welcome, lowering it is a reviewed baseline edit)\n── WARNINGS ──\n⚠️  Only 2.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (2.6%)\nℹ️  Unlayered: 1256 chars (97.4%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/string_comment.css ═══\n\n── ERRORS ──\n❌ Layered coverage 2.6% is under the ratchet floor 40% (governed by data/css-cascade-baselines.json; raising the floor is welcome, lowering it is a reviewed baseline edit)\n── WARNINGS ──\n⚠️  Only 2.6% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (2.6%)\nℹ️  Unlayered: 1256 chars (97.4%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "important_in_string",
+        "fixture_sha256": "7fef8e2b2da0e09d3550e311878df27d5d6d4f68c0884a51280f193e5348dc27",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"!important\"; }\n",
+        "floor": 0,
+        "ceiling": 0,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/important_in_string.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 39.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (39.5%)\nℹ️  Unlayered: 52 chars (60.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.5%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 1,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/important_in_string.css ═══\n\n── ERRORS ──\n❌ !important count 1 exceeds ceiling 0\n── WARNINGS ──\n⚠️  Only 39.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 1\nℹ️  Layered: 34 chars (39.5%)\nℹ️  Unlayered: 52 chars (60.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.5%)\nℹ️  @media queries: 0\n\n❌ VALIDATION FAILED — 1 error(s)\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "unclosed_string",
+        "fixture_sha256": "da2733ab026468f3b4d2b21fa80fffd5132f60c32be10b6673b32855a4546c13",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"unterminated; }\n",
+        "floor": 0,
+        "ceiling": 1000,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/unclosed_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 39.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (39.1%)\nℹ️  Unlayered: 53 chars (60.9%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.1%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/unclosed_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 39.1% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (39.1%)\nℹ️  Unlayered: 53 chars (60.9%)\nℹ️  Layered ratchet floor 0%: OK (measured 39.1%)\nℹ️  @media queries: 0\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "fake_media_in_string",
+        "fixture_sha256": "60ef45feb9e34a09eb78b03fce7625cb2c02bc5b879fc1fb92598f46e3b2a447",
+        "fixture": "@layer reset, base;\n@layer reset { .a { color: red; } }\n.b { content: \"@media\"; }\n",
+        "floor": 0,
+        "ceiling": 1000,
+        "command_template": "node scripts/css-layer-validator.js <fixture.css> --single --floor=<floor> --ceiling=<ceiling>",
+        "runs": {
+          "original": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/fake_media_in_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 41.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (41.5%)\nℹ️  Unlayered: 48 chars (58.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 41.5%)\nℹ️  @media queries: 1\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          },
+          "v4_scanner_probe": {
+            "exit": 0,
+            "stdout": "\n═══ CSS @layer Validator: /tmp/r35-css-fixtures/fake_media_in_string.css ═══\n\n── WARNINGS ──\n⚠️  Only 41.5% of CSS is in @layer blocks (target: ≥80%)\n── INFO ──\nℹ️  Brace balance: OK\nℹ️  Declared layer order: reset → base\nℹ️  Layer blocks found: 1\nℹ️  !important count: 0\nℹ️  !important ceiling 1000: OK (using 0)\nℹ️  Layered: 34 chars (41.5%)\nℹ️  Unlayered: 48 chars (58.5%)\nℹ️  Layered ratchet floor 0%: OK (measured 41.5%)\nℹ️  @media queries: 1\n\n✅ VALIDATION PASSED\n",
+            "stderr": ""
+          }
+        }
+      }
+    ],
+    "findings": [
+      {
+        "case": "unclosed_comment",
+        "observed": "original exit 0; exact v4 validator exit 0",
+        "assessment": "invalid input exits 0; the fail-closed requirement is not met."
+      },
+      {
+        "case": "unclosed_string",
+        "observed": "original exit 0; exact v4 validator exit 0",
+        "assessment": "invalid input exits 0; the fail-closed requirement is not met."
+      },
+      {
+        "case": "brace_in_string",
+        "observed": "original exit 1; exact v4 validator exit 1",
+        "assessment": "a brace inside a valid CSS string is counted as structure; observed exit 1 is a parser negative witness."
+      },
+      {
+        "case": "fake_layer_in_string",
+        "observed": "original exit 1; exact v4 validator exit 1",
+        "assessment": "a string-only @layer token is parsed as layer syntax; observed exit 1 is a parser negative witness."
+      },
+      {
+        "case": "important_in_string",
+        "observed": "original exit 1 at ceiling 0; exact v4 validator exit 1 at ceiling 0",
+        "assessment": "a string-only priority token is counted; observed exit 1 at ceiling 0 is a parser negative witness."
+      },
+      {
+        "case": "fake_media_in_string",
+        "observed": "both exit 0; both report @media queries: 1",
+        "assessment": "informational metric error: an @media token inside a string is counted."
+      },
+      {
+        "case": "comment_braces_and_comment_important",
+        "observed": "original exit 1; exact v4 validator exit 0 for both closed-comment witnesses",
+        "assessment": "closed-comment normalization works for these witnesses, but does not offset the parser blockers."
+      },
+      {
+        "case": "actual_important",
+        "observed": "original exit 1; exact v4 validator exit 1 at ceiling 0",
+        "assessment": "negative control retained: a real priority still exceeds the ceiling."
+      },
+      {
+        "case": "string_comment",
+        "observed": "original exit 1 at floor 40; exact v4 validator exit 1 at floor 40",
+        "assessment": "comment-like string content is preserved and the below-floor result is retained."
+      }
+    ],
+    "disposition": {
+      "status": "EXPERIMENTAL / NOT ACCEPTED",
+      "parser_review": "completed_same_agent_with_negative_findings",
+      "v4_accepted": false,
+      "owner_baseline_review_18.0_to_18.6": "open",
+      "independent_negative_control_acceptance": "open",
+      "required_before_product_work": [
+        "complete string-aware structural parsing and fail-closed unclosed comment/string handling",
+        "add the new string and unclosed-token regressions",
+        "review the 18.0 to 18.6 baseline migration with the owner",
+        "obtain independent negative-control acceptance on the exact final Product head"
+      ],
+      "product_files_modified": false,
+      "shared_master_modified": false,
+      "foreign_research_modified": false
+    },
+    "limitations": [
+      "Synthetic source-gate probes only; no browser, build, live-site, visual, or production acceptance.",
+      "Same-agent reproducibility is not independent-reviewer acceptance.",
+      "The 18.0 to 18.6 floor is not approved or applied by this review.",
+      "No full historical v4 contract-test/baselines reconstruction or full-candidate PASS is claimed.",
+      "Product and shared MASTER were not edited; historical evidence was not overwritten."
+    ]
+  }
+}

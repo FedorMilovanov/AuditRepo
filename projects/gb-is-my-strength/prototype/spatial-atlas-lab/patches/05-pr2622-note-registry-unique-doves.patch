@@ -1,0 +1,21 @@
+diff --git a/scripts/lib/note-registry.mjs b/scripts/lib/note-registry.mjs
+index b2d63d4..d1be1e3 100644
+--- a/scripts/lib/note-registry.mjs
++++ b/scripts/lib/note-registry.mjs
+@@ -257,7 +257,7 @@ function buildEndnotes(route, notes) {
+     `    <li id="${note.endnoteId}" data-note-id="${note.id}" data-note-ordinal="${note.ordinal}">`
+       + `<span class="gb-note-endnotes__ordinal">${note.visibleOrdinal === null ? 'Пояснение.' : `${note.visibleOrdinal}.`}</span> `
+       + `<span class="gb-note-endnotes__content">${note.html}</span> `
+-      + `<a class="gb-note-endnotes__back" href="#${note.refId}" aria-label="${note.visibleOrdinal === null ? 'Вернуться к пояснению' : `Вернуться к отметке ${note.visibleOrdinal}`}">↩</a>`
++      + `<a class="gb-note-endnotes__back" href="#${note.refId}" aria-label="${note.visibleOrdinal === null ? (/^Пояснение/u.test(note.markerLabel) ? `Вернуться к ${note.markerLabel.replace(/^Пояснение/u, 'пояснению')}` : `Вернуться к: ${note.markerLabel}`) : `Вернуться к отметке ${note.visibleOrdinal}`}">↩</a>`
+       + '</li>'
+   )).join('\n');
+   return `${GENERATED_START}\n<section class="gb-note-endnotes" data-note-registry-endnotes data-speakable data-pagefind-body data-print-policy="include" aria-labelledby="${headingId}">\n  <h2 id="${headingId}" aria-label="Примечания">Примечания</h2>\n  <ol role="list">\n${items}\n  </ol>\n</section>\n${GENERATED_END}`;
+@@ -367,6 +367,7 @@ export function collectAndProjectHtml(inputHtml, route, options = {}) {
+       authoredVisibleOrdinal: numericLabel(markerText),
+       renumberedFrom,
+       markerText,
++      markerLabel,
+       text: noteText,
+       html: noteHtml,
+       headingIdentity,

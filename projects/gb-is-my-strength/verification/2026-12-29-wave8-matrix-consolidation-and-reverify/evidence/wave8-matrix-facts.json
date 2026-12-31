@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-29T12:05:25.033Z",
+  "gbMain": {
+    "head": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+    "subject": "Merge pull request #2625 from FedorMilovanov/arena/b7e9221c-gb-is-my-strength"
+  },
+  "atlasGate": {
+    "totalMaps": 11,
+    "passCount": 5,
+    "failCount": 6,
+    "totalMarkerCollisions": 43,
+    "totalDotOverlapsInG2Output": 11,
+    "results": [
+      {
+        "slug": "avraam",
+        "ok": true,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — avraam: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "early-church",
+        "ok": false,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — early-church: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0"
+      },
+      {
+        "slug": "ishod",
+        "ok": true,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — ishod: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "maccabim",
+        "ok": false,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — maccabim: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0"
+      },
+      {
+        "slug": "melachim",
+        "ok": false,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — melachim: invalid=0, labels=0, label→marker=0, marker↔marker=7, clipped=0, safe=0"
+      },
+      {
+        "slug": "nachalo",
+        "ok": true,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — nachalo: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "pavel",
+        "ok": true,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — pavel: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "revelation",
+        "ok": true,
+        "g2Line": "✅ G2 подписи карты: 0 коллизий — revelation: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0"
+      },
+      {
+        "slug": "shoftim",
+        "ok": false,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — shoftim: invalid=0, labels=0, label→marker=0, marker↔marker=4, clipped=0, safe=0"
+      },
+      {
+        "slug": "shvatim",
+        "ok": false,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — shvatim: invalid=0, labels=0, label→marker=0, marker↔marker=1, clipped=0, safe=0"
+      },
+      {
+        "slug": "yeshua",
+        "ok": false,
+        "g2Line": "❌ G2 подписи карты: 0 коллизий — yeshua: invalid=0, labels=0, label→marker=0, marker↔marker=25, clipped=0, safe=0"
+      }
+    ],
+    "syntaxCheckOnlyInWorkflows": [
+      "map-archaeology-source-registry.yml"
+    ],
+    "liveMapExecInWorkflows": []
+  },
+  "mapCopyIntegrity": {
+    "ok": true,
+    "filesChecked": 11,
+    "totalFindings": 28,
+    "avraamLegacyDebtBreakdown": {
+      "english-editorial-leak": 4,
+      "latin-acute-in-cyrillic": 22,
+      "cjk-ideograph": 1,
+      "repeated-cyrillic-word": 1
+    }
+  },
+  "journalDiotrophes": {
+    "paigePattersonHasSourcesLink": true
+  },
+  "publicationScaffoldLeaks": {
+    "srcFilesWithInternalMarkersCount": 44,
+    "doctrinalAuthorityFiles": [
+      "src/content/articles/kogda-chelovek-uhodit-ot-very.mdx",
+      "src/content/articles/otstuplenie-chto-govorit-bibliya.mdx",
+      "src/content/articles/petr-i-iuda-padenie-ili-otstuplenie.mdx"
+    ],
+    "sampleFiles": [
+      "src/components/article-pilots/kak-hranit/KakHranitBody.astro",
+      "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+      "src/components/article-pilots/myslennaya/MyslennayaBody.astro",
+      "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro",
+      "src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro",
+      "src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro",
+      "src/components/article-pilots/religioznoe/ReligioznoeBody.astro",
+      "src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro",
+      "src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro",
+      "src/components/article-pilots/serdce-iduh/SerdceIDuhBody.astro"
+    ]
+  },
+  "hermenevtika": {
+    "numberedMarkersCount": 114,
+    "maxMarker": 114,
+    "bareIbidIds": [
+      32,
+      39,
+      52,
+      60,
+      104
+    ],
+    "bareSurnameOnlyIds": [
+      72,
+      75,
+      76,
+      78,
+      82,
+      105,
+      106
+    ]
+  },
+  "preservedMainDefectsSpotCheck": {
+    "gillSettingsFontStep13pxWithoutMinBox": true,
+    "mapEngineResizeCancelsRaf": true
+  }
+}

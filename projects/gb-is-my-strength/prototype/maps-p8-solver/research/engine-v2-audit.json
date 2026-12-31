@@ -1,0 +1,91 @@
+{
+  "audit": "engine-v2",
+  "ts": "2026-12-15T09:50:09.758Z",
+  "agg": {
+    "places": 144,
+    "v2Pairs": 37,
+    "v2Hidden": 28,
+    "legacyPairs": 65,
+    "p8Pairs": 0,
+    "p8Leaders": 23,
+    "maps": {
+      "avraam": {
+        "places": 22,
+        "v2Pairs": 2,
+        "v2Hidden": 2,
+        "legacyPairs": 3,
+        "p8Leaders": 1
+      },
+      "ishod": {
+        "places": 11,
+        "v2Pairs": 1,
+        "v2Hidden": 1,
+        "legacyPairs": 0,
+        "p8Leaders": 0
+      },
+      "pavel": {
+        "places": 10,
+        "v2Pairs": 1,
+        "v2Hidden": 1,
+        "legacyPairs": 1,
+        "p8Leaders": 0
+      },
+      "revelation": {
+        "places": 7,
+        "v2Pairs": 1,
+        "v2Hidden": 1,
+        "legacyPairs": 2,
+        "p8Leaders": 1
+      },
+      "melachim": {
+        "places": 17,
+        "v2Pairs": 5,
+        "v2Hidden": 4,
+        "legacyPairs": 9,
+        "p8Leaders": 2
+      },
+      "shvatim": {
+        "places": 18,
+        "v2Pairs": 8,
+        "v2Hidden": 5,
+        "legacyPairs": 4,
+        "p8Leaders": 2
+      },
+      "yeshua": {
+        "places": 15,
+        "v2Pairs": 11,
+        "v2Hidden": 8,
+        "legacyPairs": 31,
+        "p8Leaders": 8
+      },
+      "shoftim": {
+        "places": 12,
+        "v2Pairs": 5,
+        "v2Hidden": 4,
+        "legacyPairs": 6,
+        "p8Leaders": 3
+      },
+      "maccabim": {
+        "places": 12,
+        "v2Pairs": 1,
+        "v2Hidden": 1,
+        "legacyPairs": 4,
+        "p8Leaders": 2
+      },
+      "early-church": {
+        "places": 11,
+        "v2Pairs": 2,
+        "v2Hidden": 1,
+        "legacyPairs": 4,
+        "p8Leaders": 3
+      },
+      "nachalo": {
+        "places": 9,
+        "v2Pairs": 0,
+        "v2Hidden": 0,
+        "legacyPairs": 1,
+        "p8Leaders": 1
+      }
+    }
+  }
+}

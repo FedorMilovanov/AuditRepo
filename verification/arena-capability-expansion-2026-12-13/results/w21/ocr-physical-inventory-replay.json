@@ -1,0 +1,410 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "01e54fac8c64f8ac85d53aeec98dd074f27f0cb99d8ab246a5effa9e78091213",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [
+    {
+      "bytes": 13839644,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "@tesseract.js-data/eng",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "1.0.0"
+      },
+      "path": "node_modules/@tesseract.js-data/eng",
+      "sha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "url": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz"
+    },
+    {
+      "bytes": 43502,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "bmp-js",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "0.1.0"
+      },
+      "path": "node_modules/bmp-js",
+      "sha256": "2fcd95c52df269b230ee622cbae00ed1d576b6bbc15af7042ce7ca7600efdd89",
+      "url": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz"
+    },
+    {
+      "bytes": 8152,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "idb-keyval",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "6.3.0"
+      },
+      "path": "node_modules/idb-keyval",
+      "sha256": "ad954ae198923389ec250e730ba776d4eccc4d4c9acf6fd5a7114c0c80c43112",
+      "url": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz"
+    },
+    {
+      "bytes": 1799,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "is-electron",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "2.2.2"
+      },
+      "path": "node_modules/is-electron",
+      "sha256": "e3491fc018fc80fc20bf2dc198983c6283e3be203461de5f312149353cc5944a",
+      "url": "https://registry.npmjs.org/is-electron/-/is-electron-2.2.2.tgz"
+    },
+    {
+      "bytes": 2466,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "is-url",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "1.2.4"
+      },
+      "path": "node_modules/is-url",
+      "sha256": "405c35f4f482de299df33c8d0169f454f77e92be69cd8a6521c64977bf2398f9",
+      "url": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz"
+    },
+    {
+      "bytes": 44644,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "node-fetch",
+        "optional": {},
+        "peers": {
+          "encoding": "^0.1.0"
+        },
+        "requires": {
+          "whatwg-url": "^5.0.0"
+        },
+        "version": "2.7.0"
+      },
+      "path": "node_modules/node-fetch",
+      "sha256": "a70348669b01db602faf140e984e61b01c4380f9b4bf5e460b7960902412832b",
+      "url": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz"
+    },
+    {
+      "bytes": 1947,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "opencollective-postinstall",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "2.0.3"
+      },
+      "path": "node_modules/opencollective-postinstall",
+      "sha256": "865d0227a25d1f944edfc4fa7d32eebd8ebdbd70c1ac2f64363e5bb16dd1bf35",
+      "url": "https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz"
+    },
+    {
+      "bytes": 8520,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "regenerator-runtime",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "0.13.11"
+      },
+      "path": "node_modules/regenerator-runtime",
+      "sha256": "96a0a849ceb83d2cd717d775dc60ddb7c2384564f76a75d0d1e6849af04c2b8c",
+      "url": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz"
+    },
+    {
+      "bytes": 629862,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "tesseract.js",
+        "optional": {},
+        "peers": {},
+        "requires": {
+          "bmp-js": "^0.1.0",
+          "idb-keyval": "^6.2.0",
+          "is-electron": "^2.2.2",
+          "is-url": "^1.2.4",
+          "node-fetch": "^2.6.9",
+          "opencollective-postinstall": "^2.0.3",
+          "regenerator-runtime": "^0.13.3",
+          "tesseract.js-core": "^5.1.1",
+          "wasm-feature-detect": "^1.2.11",
+          "zlibjs": "^0.3.1"
+        },
+        "version": "5.1.1"
+      },
+      "path": "node_modules/tesseract.js",
+      "sha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz"
+    },
+    {
+      "bytes": 11318242,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "tesseract.js-core",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "5.1.1"
+      },
+      "path": "node_modules/tesseract.js-core",
+      "sha256": "8c1c83c01ecbfcaeb62a5a2d1023ea98162cad082aa47b9c2c39c129847dba8a",
+      "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-5.1.1.tgz"
+    },
+    {
+      "bytes": 64681,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "tr46",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "0.0.3"
+      },
+      "path": "node_modules/tr46",
+      "sha256": "164ae1eb32cea353551bbc7f9358dcaae4ffabbe65ec37a92ca464a9570a2a0a",
+      "url": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz"
+    },
+    {
+      "bytes": 8426,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "wasm-feature-detect",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "1.10.1"
+      },
+      "path": "node_modules/wasm-feature-detect",
+      "sha256": "59b5b70799e6f82c0822ceec9d8aee4a9efd5687bc50b2be77cea1a950e780a5",
+      "url": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.10.1.tgz"
+    },
+    {
+      "bytes": 4727,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "webidl-conversions",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "3.0.1"
+      },
+      "path": "node_modules/webidl-conversions",
+      "sha256": "e4dfc34b40947c2cf0038cd95fa6de21f4dac93224a7ad8e169205f5c2e22da8",
+      "url": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz"
+    },
+    {
+      "bytes": 11073,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "whatwg-url",
+        "optional": {},
+        "peers": {},
+        "requires": {
+          "tr46": "~0.0.3",
+          "webidl-conversions": "^3.0.0"
+        },
+        "version": "5.0.0"
+      },
+      "path": "node_modules/whatwg-url",
+      "sha256": "b09dc471f573a876eeac3902b8c1da62af5cdbbca2c6fba4a06f119f89cb7ed3",
+      "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz"
+    },
+    {
+      "bytes": 1119325,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "zlibjs",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "0.3.1"
+      },
+      "path": "node_modules/zlibjs",
+      "sha256": "f0f47a703ce0ec4f254c1ae5da122cb02cc8048088d8064eb793a1c60d78521b",
+      "url": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz"
+    }
+  ],
+  "dependencyClosure": "VERIFIED_SESSION_SPECIFIC",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [],
+  "generatedAt": "2026-12-17T11:49:17Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/w21-w29-ocr-18855/npm-cache",
+        "--userconfig",
+        "/tmp/w21-w29-ocr-18855/npm-user.npmrc",
+        "--globalconfig",
+        "/tmp/w21-w29-ocr-18855/npm-global.npmrc"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 15 packages in 1s",
+      "stdoutSha256": "b70bbb7125dae0ff93af25e897764945669e9df0d1da8d2954b166c60f35fba8"
+    }
+  ],
+  "installSourceBinding": "all selected npm/PyPI archives verified by SHA-256/size and package identity before local-only install",
+  "installedClosureComparison": {
+    "match": true,
+    "npm": {
+      "expected": 15,
+      "observed": {
+        "node_modules/@tesseract.js-data/eng": {
+          "name": "@tesseract.js-data/eng",
+          "version": "1.0.0"
+        },
+        "node_modules/bmp-js": {
+          "name": "bmp-js",
+          "version": "0.1.0"
+        },
+        "node_modules/idb-keyval": {
+          "name": "idb-keyval",
+          "version": "6.3.0"
+        },
+        "node_modules/is-electron": {
+          "name": "is-electron",
+          "version": "2.2.2"
+        },
+        "node_modules/is-url": {
+          "name": "is-url",
+          "version": "1.2.4"
+        },
+        "node_modules/node-fetch": {
+          "name": "node-fetch",
+          "version": "2.7.0"
+        },
+        "node_modules/opencollective-postinstall": {
+          "name": "opencollective-postinstall",
+          "version": "2.0.3"
+        },
+        "node_modules/regenerator-runtime": {
+          "name": "regenerator-runtime",
+          "version": "0.13.11"
+        },
+        "node_modules/tesseract.js": {
+          "name": "tesseract.js",
+          "version": "5.1.1"
+        },
+        "node_modules/tesseract.js-core": {
+          "name": "tesseract.js-core",
+          "version": "5.1.1"
+        },
+        "node_modules/tr46": {
+          "name": "tr46",
+          "version": "0.0.3"
+        },
+        "node_modules/wasm-feature-detect": {
+          "name": "wasm-feature-detect",
+          "version": "1.10.1"
+        },
+        "node_modules/webidl-conversions": {
+          "name": "webidl-conversions",
+          "version": "3.0.1"
+        },
+        "node_modules/whatwg-url": {
+          "name": "whatwg-url",
+          "version": "5.0.0"
+        },
+        "node_modules/zlibjs": {
+          "name": "zlibjs",
+          "version": "0.3.1"
+        }
+      }
+    },
+    "pypi": {
+      "expected": {},
+      "observed": {}
+    }
+  },
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/w21-w29-ocr-18855/package-lock.json",
+    "sha256": "9b8f659c1a735d23465de3c167f2e9ee39c73424120f2bc44cf8227e31d028db"
+  },
+  "pipListJson": [],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/w21-w29-ocr-18855",
+  "profiles": [
+    "ocr"
+  ],
+  "requestedArtifactIds": [
+    "tesseract-js",
+    "tesseract-data-eng"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 629862,
+      "actualSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "expectedBytes": 629862,
+      "expectedSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "hashMatch": true,
+      "id": "tesseract-js",
+      "localVerifiedPath": "/tmp/w21-w29-ocr-18855/verified-artifacts/tesseract-js.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz"
+    },
+    {
+      "actualBytes": 13839644,
+      "actualSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "expectedBytes": 13839644,
+      "expectedSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "hashMatch": true,
+      "id": "tesseract-data-eng",
+      "localVerifiedPath": "/tmp/w21-w29-ocr-18855/verified-artifacts/tesseract-data-eng.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz"
+    }
+  ]
+}

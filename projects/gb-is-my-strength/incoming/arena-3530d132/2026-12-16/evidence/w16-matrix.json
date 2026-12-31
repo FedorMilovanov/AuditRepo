@@ -1,0 +1,3002 @@
+[
+  {
+    "name": "baptist",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 48,
+          "w": 568,
+          "h": 272,
+          "client": 271,
+          "scroll": 299,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 260,
+          "y": 49,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 77,
+          "w": 568,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 156.484375,
+          "w": 568,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 194.671875,
+          "w": 568,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 252.671875,
+          "w": 568,
+          "h": 16,
+          "client": 16,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 268.671875,
+          "w": 568,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"true\" aria-controls=\"gbat-part-region-origins-and-first-brotherhood\"><span class=\"gbat-",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 48,
+          "w": 568,
+          "h": 272,
+          "client": 271,
+          "scroll": 299,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 260,
+          "y": 49,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 77,
+          "w": 568,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 156.484375,
+          "w": 568,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 194.671875,
+          "w": 568,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 252.671875,
+          "w": 568,
+          "h": 16,
+          "client": 16,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 268.671875,
+          "w": 568,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"true\" aria-controls=\"gbat-part-region-origins-and-first-brotherhood\"><span class=\"gbat-",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 56.25,
+          "w": 667,
+          "h": 318.75,
+          "client": 318,
+          "scroll": 318,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 309.5,
+          "y": 57.25,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 85.25,
+          "w": 667,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 164.734375,
+          "w": 667,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 202.921875,
+          "w": 667,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 260.921875,
+          "w": 667,
+          "h": 35.078125,
+          "client": 35,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 296,
+          "w": 667,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-t\">Рождение братства</span>",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 56.25,
+          "w": 667,
+          "h": 318.75,
+          "client": 318,
+          "scroll": 318,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 309.5,
+          "y": 57.25,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 85.25,
+          "w": 667,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 164.734375,
+          "w": 667,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 202.921875,
+          "w": 667,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 260.921875,
+          "w": 667,
+          "h": 35.078125,
+          "client": 35,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 296,
+          "w": 667,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-t\">Рождение братства</span>",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 844,
+    "h": 390,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 58.5,
+          "w": 844,
+          "h": 331.5,
+          "client": 331,
+          "scroll": 331,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 59.5,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 87.5,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 166.984375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 205.171875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 263.171875,
+          "w": 844,
+          "h": 47.828125,
+          "client": 48,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 311,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-t\">Рождение братства</span>",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 844,
+    "h": 390,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 58.5,
+          "w": 844,
+          "h": 331.5,
+          "client": 331,
+          "scroll": 331,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 59.5,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 87.5,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 166.984375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 205.171875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 263.171875,
+          "w": 844,
+          "h": 47.828125,
+          "client": 48,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 311,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-t\">Рождение братства</span>",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 844,
+    "h": 500,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 75,
+          "w": 844,
+          "h": 425,
+          "client": 424,
+          "scroll": 424,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 76,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 104,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 183.484375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 221.671875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 279.671875,
+          "w": 844,
+          "h": 141.328125,
+          "client": 141,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 421,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<a class=\"gbat-sub gbat-sat active\" href=\"/baptisty-rossii/noch-na-kure/\" aria-current=\"page\"><span class=\"gbat-satmark\" aria-hidden=\"true\">",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 844,
+    "h": 500,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 75,
+          "w": 844,
+          "h": 425,
+          "client": 424,
+          "scroll": 424,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 76,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 104,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 183.484375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 221.671875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 279.671875,
+          "w": 844,
+          "h": 141.328125,
+          "client": 141,
+          "scroll": 702,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 421,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<a class=\"gbat-sub gbat-sat active\" href=\"/baptisty-rossii/noch-na-kure/\" aria-current=\"page\"><span class=\"gbat-satmark\" aria-hidden=\"true\">",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "w": 390,
+          "h": 717.390625,
+          "client": 716,
+          "scroll": 716,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 171,
+          "y": 127.609375,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 155.609375,
+          "w": 390,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 235.09375,
+          "w": 390,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 273.28125,
+          "w": 390,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 331.28125,
+          "w": 390,
+          "h": 433.71875,
+          "client": 434,
+          "scroll": 760,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 765,
+          "w": 390,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<a class=\"gbat-sub h3\" href=\"#the-baptism\"><span class=\"gbat-dot\"></span><span>Что произошло на Куре</span></a>",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "baptist",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "w": 390,
+          "h": 717.390625,
+          "client": 716,
+          "scroll": 716,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 171,
+          "y": 127.609375,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 155.609375,
+          "w": 390,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 235.09375,
+          "w": 390,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 273.28125,
+          "w": 390,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 331.28125,
+          "w": 390,
+          "h": 433.71875,
+          "client": 434,
+          "scroll": 760,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 765,
+          "w": 390,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<a class=\"gbat-sub h3\" href=\"#the-baptism\"><span class=\"gbat-dot\"></span><span>Что произошло на Куре</span></a>",
+      "reader": "series",
+      "path": "/baptisty-rossii/noch-na-kure/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 48,
+          "w": 568,
+          "h": 272,
+          "client": 271,
+          "scroll": 299,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 260,
+          "y": 49,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 77,
+          "w": 568,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 156.484375,
+          "w": 568,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 194.671875,
+          "w": 568,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 252.671875,
+          "w": 568,
+          "h": 16,
+          "client": 16,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 268.671875,
+          "w": 568,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 48,
+          "w": 568,
+          "h": 272,
+          "client": 271,
+          "scroll": 299,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 260,
+          "y": 49,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 77,
+          "w": 568,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 156.484375,
+          "w": 568,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 194.671875,
+          "w": 568,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 252.671875,
+          "w": 568,
+          "h": 16,
+          "client": 16,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 268.671875,
+          "w": 568,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 56.25,
+          "w": 667,
+          "h": 318.75,
+          "client": 318,
+          "scroll": 318,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 309.5,
+          "y": 57.25,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 85.25,
+          "w": 667,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 164.734375,
+          "w": 667,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 202.921875,
+          "w": 667,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 260.921875,
+          "w": 667,
+          "h": 35.078125,
+          "client": 35,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 296,
+          "w": 667,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 56.25,
+          "w": 667,
+          "h": 318.75,
+          "client": 318,
+          "scroll": 318,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 309.5,
+          "y": 57.25,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 85.25,
+          "w": 667,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 164.734375,
+          "w": 667,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 202.921875,
+          "w": 667,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 260.921875,
+          "w": 667,
+          "h": 35.078125,
+          "client": 35,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 296,
+          "w": 667,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 844,
+    "h": 390,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 58.5,
+          "w": 844,
+          "h": 331.5,
+          "client": 331,
+          "scroll": 331,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 59.5,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 87.5,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 166.984375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 205.171875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 263.171875,
+          "w": 844,
+          "h": 47.828125,
+          "client": 48,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 311,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 844,
+    "h": 390,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 58.5,
+          "w": 844,
+          "h": 331.5,
+          "client": 331,
+          "scroll": 331,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 59.5,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 87.5,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 166.984375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 205.171875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 263.171875,
+          "w": 844,
+          "h": 47.828125,
+          "client": 48,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 311,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 844,
+    "h": 500,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 75,
+          "w": 844,
+          "h": 425,
+          "client": 424,
+          "scroll": 424,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 76,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 104,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 183.484375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 221.671875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 279.671875,
+          "w": 844,
+          "h": 141.328125,
+          "client": 141,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 421,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 844,
+    "h": 500,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 75,
+          "w": 844,
+          "h": 425,
+          "client": 424,
+          "scroll": 424,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 76,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 104,
+          "w": 844,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 183.484375,
+          "w": 844,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 221.671875,
+          "w": 844,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 279.671875,
+          "w": 844,
+          "h": 141.328125,
+          "client": 141,
+          "scroll": 1178,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 421,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-prolog\"><span class=\"gbat-num gbat-num--label\"><",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "w": 390,
+          "h": 717.390625,
+          "client": 716,
+          "scroll": 716,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 171,
+          "y": 127.609375,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 155.609375,
+          "w": 390,
+          "h": 98.734375,
+          "client": 98,
+          "scroll": 98,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 254.34375,
+          "w": 390,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 292.53125,
+          "w": 390,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 350.53125,
+          "w": 390,
+          "h": 414.46875,
+          "client": 414,
+          "scroll": 1255,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 765,
+          "w": 390,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span>Исторический фон: почему Иеремия говорит так резко</span>",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "w": 390,
+          "h": 717.390625,
+          "client": 716,
+          "scroll": 716,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 171,
+          "y": 127.609375,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 155.609375,
+          "w": 390,
+          "h": 98.734375,
+          "client": 98,
+          "scroll": 98,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 254.34375,
+          "w": 390,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 292.53125,
+          "w": 390,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 350.53125,
+          "w": 390,
+          "h": 414.46875,
+          "client": 414,
+          "scroll": 1255,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 765,
+          "w": 390,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span>Исторический фон: почему Иеремия говорит так резко</span>",
+      "reader": "series",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 12,
+          "w": 568,
+          "h": 304,
+          "client": 303,
+          "scroll": 303,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 0,
+          "y": 18,
+          "w": 44,
+          "h": 44,
+          "client": 44,
+          "scroll": 44,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 44,
+          "y": 13,
+          "w": 399.046875,
+          "h": 54,
+          "client": 54,
+          "scroll": 54,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 443.046875,
+          "y": 18.5,
+          "w": 124.953125,
+          "h": 43,
+          "client": 43,
+          "scroll": 43,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 67,
+          "w": 568,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 120,
+          "w": 568,
+          "h": 117,
+          "client": 117,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 237,
+          "w": 568,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-s\">Контекст</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 12,
+          "w": 568,
+          "h": 304,
+          "client": 303,
+          "scroll": 303,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 0,
+          "y": 18,
+          "w": 44,
+          "h": 44,
+          "client": 44,
+          "scroll": 44,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 44,
+          "y": 13,
+          "w": 399.046875,
+          "h": 54,
+          "client": 54,
+          "scroll": 54,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 443.046875,
+          "y": 18.5,
+          "w": 124.953125,
+          "h": 43,
+          "client": 43,
+          "scroll": 43,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 67,
+          "w": 568,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 120,
+          "w": 568,
+          "h": 117,
+          "client": 117,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 237,
+          "w": 568,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-s\">Контекст</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 14.75,
+          "w": 667,
+          "h": 356.25,
+          "client": 355,
+          "scroll": 355,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 0,
+          "y": 20.75,
+          "w": 44,
+          "h": 44,
+          "client": 44,
+          "scroll": 44,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 44,
+          "y": 15.75,
+          "w": 476.265625,
+          "h": 54,
+          "client": 54,
+          "scroll": 54,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 520.265625,
+          "y": 29,
+          "w": 146.734375,
+          "h": 27.5,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 69.75,
+          "w": 667,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 122.75,
+          "w": 667,
+          "h": 169.25,
+          "client": 169,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 292,
+          "w": 667,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-context\"><span class=\"gbat-num gbat-num--label\">",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 14.75,
+          "w": 667,
+          "h": 356.25,
+          "client": 355,
+          "scroll": 355,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 0,
+          "y": 20.75,
+          "w": 44,
+          "h": 44,
+          "client": 44,
+          "scroll": 44,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 44,
+          "y": 15.75,
+          "w": 476.265625,
+          "h": 54,
+          "client": 54,
+          "scroll": 54,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 520.265625,
+          "y": 29,
+          "w": 146.734375,
+          "h": 27.5,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 69.75,
+          "w": 667,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 122.75,
+          "w": 667,
+          "h": 169.25,
+          "client": 169,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 292,
+          "w": 667,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<button class=\"gbat-hd\" type=\"button\" aria-expanded=\"false\" aria-controls=\"gbat-part-region-context\"><span class=\"gbat-num gbat-num--label\">",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 844,
+    "h": 390,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 15.5,
+          "w": 844,
+          "h": 370.5,
+          "client": 370,
+          "scroll": 370,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 16.5,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 44.5,
+          "w": 844,
+          "h": 61.484375,
+          "client": 60,
+          "scroll": 60,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 105.984375,
+          "w": 844,
+          "h": 27.1875,
+          "client": 27,
+          "scroll": 27,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 133.171875,
+          "w": 844,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 186.171875,
+          "w": 844,
+          "h": 120.828125,
+          "client": 121,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 307,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-s\">Контекст</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 844,
+    "h": 390,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 15.5,
+          "w": 844,
+          "h": 370.5,
+          "client": 370,
+          "scroll": 370,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 16.5,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 44.5,
+          "w": 844,
+          "h": 61.484375,
+          "client": 60,
+          "scroll": 60,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 105.984375,
+          "w": 844,
+          "h": 27.1875,
+          "client": 27,
+          "scroll": 27,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 133.171875,
+          "w": 844,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 186.171875,
+          "w": 844,
+          "h": 120.828125,
+          "client": 121,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 307,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-s\">Контекст</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 844,
+    "h": 500,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 21,
+          "w": 844,
+          "h": 475,
+          "client": 474,
+          "scroll": 474,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 22,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 50,
+          "w": 844,
+          "h": 61.484375,
+          "client": 60,
+          "scroll": 60,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 111.484375,
+          "w": 844,
+          "h": 27.1875,
+          "client": 27,
+          "scroll": 27,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 138.671875,
+          "w": 844,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 191.671875,
+          "w": 844,
+          "h": 225.328125,
+          "client": 225,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 417,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-t\">Человек</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 844,
+    "h": 500,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 21,
+          "w": 844,
+          "h": 475,
+          "client": 474,
+          "scroll": 474,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 398,
+          "y": 22,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 50,
+          "w": 844,
+          "h": 61.484375,
+          "client": 60,
+          "scroll": 60,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 111.484375,
+          "w": 844,
+          "h": 27.1875,
+          "client": 27,
+          "scroll": 27,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 138.671875,
+          "w": 844,
+          "h": 53,
+          "client": 52,
+          "scroll": 52,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 191.671875,
+          "w": 844,
+          "h": 225.328125,
+          "client": 225,
+          "scroll": 990,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 417,
+          "w": 844,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span class=\"gbat-t\">Человек</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "w": 390,
+          "h": 717.390625,
+          "client": 716,
+          "scroll": 716,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 171,
+          "y": 127.609375,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 155.609375,
+          "w": 390,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 235.09375,
+          "w": 390,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 273.28125,
+          "w": 390,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 331.28125,
+          "w": 390,
+          "h": 433.71875,
+          "client": 434,
+          "scroll": 1119,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 765,
+          "w": 390,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span>Самообразование вне университетской траектории</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "data": {
+      "els": {
+        ".toc-sheet": {
+          "x": 0,
+          "y": 126.609375,
+          "w": 390,
+          "h": 717.390625,
+          "client": 716,
+          "scroll": 716,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "hidden",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__handle": {
+          "x": 171,
+          "y": 127.609375,
+          "w": 48,
+          "h": 28,
+          "client": 28,
+          "scroll": 28,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".toc-sheet__head": {
+          "x": 0,
+          "y": 155.609375,
+          "w": 390,
+          "h": 79.484375,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        },
+        ".toc-sheet__reading-progress": {
+          "x": 0,
+          "y": 235.09375,
+          "w": 390,
+          "h": 38.1875,
+          "client": 38,
+          "scroll": 38,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        ".gbr-marginalia-tabs": {
+          "x": 0,
+          "y": 273.28125,
+          "w": 390,
+          "h": 58,
+          "client": 57,
+          "scroll": 57,
+          "scrollTop": 0,
+          "display": "flex",
+          "overflow": "visible",
+          "flexShrink": "0"
+        },
+        "#gbs2PartToc": {
+          "x": 0,
+          "y": 331.28125,
+          "w": 390,
+          "h": 433.71875,
+          "client": 434,
+          "scroll": 1119,
+          "scrollTop": 0,
+          "display": "block",
+          "overflow": "auto",
+          "flexShrink": "1"
+        },
+        ".gbat-foot": {
+          "x": 0,
+          "y": 765,
+          "w": 390,
+          "h": 79,
+          "client": 78,
+          "scroll": 78,
+          "scrollTop": 0,
+          "display": "grid",
+          "overflow": "visible",
+          "flexShrink": "1"
+        }
+      },
+      "hit": true,
+      "hitElem": "<span>Самообразование вне университетской траектории</span>",
+      "reader": "series",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "scroll": 100,
+    "errors": []
+  }
+]

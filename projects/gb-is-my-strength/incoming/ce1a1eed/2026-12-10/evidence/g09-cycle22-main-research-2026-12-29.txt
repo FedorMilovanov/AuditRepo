@@ -1,0 +1,41 @@
+G09 CYCLE-22 — CURRENT-MAIN RESEARCH SWEEP (Product main 63c832e9) — 2026-12-29
+(AuditRepo ШТУРМАН; genealogy lane research wave, errors [] all runs)
+
+Rig: /tmp/g09main rebuilt @Product main 63c832e926de6eacf8ea929f5be7c4dacd225cb5
+(genealogy paths identical to 07709720 per GitHub compare; site css/js changed).
+Probes: probe-c22.mjs, probe-c22b.mjs (first c22b iteration crashed on a probe
+method error — puppeteer evaluate closure — rewritten and rerun; discarded).
+
+RESULTS ON CURRENT PRODUCT MAIN:
+A. LINEAGE FILTERS — honest, no defect. «Показано N из M» == DOM node count in
+   every state: Все → 154/154, Мессианская → 112/112, Каинова → 2/2,
+   Прочие → 39/39. (Каинова narrowing to 2 nodes is drastic but consistent.)
+B. KINship FINDER «Как связаны два человека?» — ABSENT on main: Adam panel
+   full text (431 chars) has no such control; panel offers spouse/children/
+   relation buttons only. Present on #2536/#2614 candidates → candidate-only
+   feature delta, not a main defect. Recorded for delta-reverify scoping.
+C. TOUR (desktop 1440×950): opens and walks correctly (Шаг 1→4 из 75 via
+   «Следующий»); chrome has prev/next, «Подробнее» and × close. MINOR NOTE:
+   Escape does NOT close the tour (focus stays on «Следующий») although
+   Escape closes detail panels — convention inconsistency, exit via × works.
+   Appended as a clause to L280; no new row (proportional).
+D. ZOOM CONTROLS: mouse click «+» (aria «Приблизить») scale 1→1.2; keyboard
+   Enter on focused «+» also zooms (0.0393→0.0471 overview scale). No defect.
+   (First mouse attempt missed below-fold coords — probe method, discarded.)
+E. KEYBOARD BUDGET after exact-name auto-jump (context for L277/L278): typing
+   «Фарра» → aria-activedescendant=null, 0 options (unique-result auto-jump
+   semantics, cycle-20 addendum). Tab walk from search: first focusable edge
+   at stop #8 (aria «Edge from adam to cain»); Фарра node focused at stop
+   #202. Quantifies the post-jump keyboard path cost on product main.
+
+DISPOSITION: no new rows, no closures. MASTER delta = c22 BQ + appends to
+L277 (auto-jump semantics), L278 (171 edges on #2614 candidate + 202-tab
+budget), L280 (tour Escape clause). All rows stay OPEN; arithmetic unchanged.
+#2536/#2614/#2615 still OPEN candidates; #897 (AuditRepo) still open —
+MASTER appends are surgical and sequenced by sync-merge at PR time.
+
+FRAMES (evidence/img/, md5s):
+  (filters frame identical to c21 after-click frame — not duplicated; see g09-c21-after-click.png md5 6c418d68615f48904b10b293a5bf71e4)
+  g09-c22-tour.png      b64d1f78cd851e449391fa686a52fda9
+  g09-c22-panel-adam.png 130fe6e126fea88975d4b7c178fc8903
+Reports: /tmp/g09/c22-report.json, /tmp/g09/c22b-report.json.

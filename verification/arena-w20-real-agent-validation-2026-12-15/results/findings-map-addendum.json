@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "2026-12-15-w20-findings-map-addendum-1",
+  "historicalFindingsMap": "verification/arena-w18-audit-response-2026-12-15/results/findings-map.json",
+  "historicalReceiptPreserved": true,
+  "newFindings": [
+    {"id": "W16-AUDIT-24", "severity": "P3", "status": "FIXED", "response": "W17 DOC_MAP link checker strips HTML comments before collecting visible links; negative control uses comment-only links."},
+    {"id": "W16-AUDIT-25", "severity": "P2", "status": "FIXED", "response": "ci_evidence.recovery_conclusion derives run id, branch, conclusion and failing check count from the selected run; no hardcoded failed MAIN sentence."},
+    {"id": "W16-AUDIT-26", "severity": "P1", "status": "FIXED", "response": "native_build_test.py uses one exclusive run directory plus mkstemp files in /tmp and that directory; cleanup removes only owned objects; preexisting sentinel and parallel controls pass."},
+    {"id": "W16-AUDIT-27", "severity": "P1", "status": "PARTIAL", "response": "W13 dependency_recovery.py, four fixed-/tmp smoke scripts and run_media_graphics.sh are retired fail-closed; active RUNTIME_MANAGER and W13 report contain dated retirement corrections. Historical receipts preserved; replay itself remains unavailable, not certified."},
+    {"id": "W16-AUDIT-28", "severity": "P2", "status": "PARTIAL", "response": "dependency_recovery.final_status requires uvBinary and successful uv-version/offline-install/import commands; active replay is retired, so live full replay remains NOT_TESTED."}
+  ],
+  "statusCorrections": [
+    {"id": "W16-AUDIT-01", "independentStatus": "FIXED", "scope": "real ocr restore and one-artifact SHA negative control"},
+    {"id": "W16-AUDIT-02", "independentStatus": "FIXED", "scope": "missing WebKit special artifacts negative control"},
+    {"id": "W16-AUDIT-04 / W16-IA-009", "independentStatus": "PARTIAL", "w20Response": "semantic decoded-Git-blob payload is compared for every observation; real two-response blob probe returns VERIFIED_SESSION_SPECIFIC"},
+    {"id": "W16-AUDIT-06 / W16-IA-002", "independentStatus": "PARTIAL", "w20Response": "fresh_private_dir checks original path chain before resolve, rejects dangling/prefix/parent symlinks, requires nonexistent prefix and exclusive owner marker"},
+    {"id": "W16-AUDIT-07", "independentStatus": "FIXED", "scope": "stale non-empty prefix negative control"},
+    {"id": "W16-AUDIT-09", "independentStatus": "FIXED", "scope": "six synthetic wrong-identity tarballs rejected"},
+    {"id": "W16-AUDIT-14", "independentStatus": "PARTIAL", "w20Response": "reinstall.sh checks lexical symlink components of original TARGET/MATERIAL before realpath -m"},
+    {"id": "W16-AUDIT-16", "independentStatus": "PARTIAL", "w20Response": "cmd_smoke requires an exclusive fresh results directory and per-run mtime provenance for every expected receipt"},
+    {"id": "W16-AUDIT-18", "independentStatus": "PARTIAL", "w20Response": "build_catalog.assert_allowed requires https and allowlisted host before opener.open(); hop-by-hop control preserved"},
+    {"id": "W16-AUDIT-19", "independentStatus": "FIXED", "scope": "ordinary child process namespace comparison"},
+    {"id": "W16-AUDIT-20", "independentStatus": "PARTIAL", "w20Response": "sandbox-run.sh creates/passes/verifies/removes a unique host marker and checks reverse invisibility; real bwrap/browser E2E remains NOT_TESTED in this session"},
+    {"id": "W16-AUDIT-22", "independentStatus": "PARTIAL", "w20Response": "W17 run_check_summary.receipt_provenance validates exact schema, source anchors and required check IDs"},
+    {"id": "W16-AUDIT-23", "independentStatus": "FIXED", "scope": "extra-file and mode-change patch controls"}
+  ],
+  "statusCounts": {"FIXED": 9, "PARTIAL": 9},
+  "limits": "Additive correction only; original W18 findings-map.json is not rewritten. PARTIAL means a narrow verified correction or retired unsafe replay, not full W18 acceptance."
+}

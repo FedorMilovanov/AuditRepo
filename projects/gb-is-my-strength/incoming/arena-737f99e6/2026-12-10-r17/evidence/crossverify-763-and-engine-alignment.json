@@ -1,0 +1,32 @@
+{
+  "wave": "r17",
+  "checkedAt": "2026-12-17T19:55:00Z",
+  "subject": "Cross-verification of arena-f2bcb980 package PR #763 + closure of r13 MapEngine divergence + persistence of contract inventory gap",
+  "refs": {
+    "auditRepoPR763": {"head": "e2978b5b124c", "updated": "2026-12-17T19:23", "lane": "arena-f2bcb980 (АСТРОЛЯБИЯ-SVG)"},
+    "productMain": "b17c05666f3c (engine checked at this tip via contents?ref=main)",
+    "g09PR2536": {"head": "3160388aa296", "ci": "26 total / 0 fail / 0 pending"},
+    "engineBumpCommit": "7de3dfafc06a #2570 merged 2026-12-15T14:06 — feat(atlas): integrate owner-selected Avraam W13 and its prerequisites"
+  },
+  "crossVerify763": [
+    {"claim": "l0DirectPersonPreservesOverview gate added (MAX ATLAS invariant)", "verdict": "CONFIRMED", "evidence": "verify_lab.mjs:77-79 computes l0AfterDirectPersonClick.marks === l0Marks && ... ; asserted at :325 === true; reported at :189"},
+    {"claim": "collapsed decorative fan-stub lines and count-only dots removed from render-core/sceneBuilder.ts", "verdict": "CONFIRMED", "evidence": "grep fan-stub|fanStub in sceneBuilder.ts @e2978b5b = 0 matches; counters l0CollapsedFanStubs/l0CollapsedDots present in verify_lab.mjs:189"},
+    {"claim": "l0Marks counted via #scene-root locator", "verdict": "CONFIRMED", "evidence": "verify_lab.mjs:62 locator count over rect/path/circle/line/text/ellipse"},
+    {"claim": "W13 live verification (771 marks, 25 labels 0 overlaps, 8 styles, 0 errors, 5-page PDF)", "verdict": "TAKEN AS THEIRS (honest boundary stated)", "evidence": "their REPORT explicitly declares verificationMode: local-source-harness (strips Astro frontmatter, injects test script, loopback HTTP) — not live host; complements my r13 static+eyeball; no contradiction found"},
+    {"claim": "#2536 row in their delta table", "verdict": "STALE (minor)", "evidence": "their table shows head 90c1e9731; actual current head 3160388aa296 (their W22 refresh ran before the 18:26 heads)"}
+  ],
+  "r13DivergenceClosure": {
+    "r13Finding": "canonical karty/_engine/map-engine.js = 0.60.0 buildDate 2026-09-15 vs edition bundle = 0.61.0 buildDate 2026-12-05 (r13 @2026-12-15T10:00)",
+    "currentCanonical": "map-engine.js v0.61.0, version:'0.61.0', buildDate:'2026-12-05', size 255179 B (was 243915)",
+    "resolution": "bumped by #2570 merge 7de3dfafc06a at 2026-12-15T14:06 — AFTER my r13 fetch (10:00) the same day; canonical now matches edition bundle version+buildDate",
+    "verdict": "OPEN ITEM CLOSED — edition/canonical version divergence resolved; aligns with #763 claim 'MapEngine 0.61.0 locked across 6 consumers (#2568 contract)'"
+  },
+  "contractGapPersists": {
+    "r13Proposal": "register public/ edition snapshots in version-sync contract inventory",
+    "currentContract": "scripts/map-engine-version-sync-contract.mjs @main: CONSUMERS list (:86) + SCAN_ROOTS = ['scripts', '.github/workflows', 'src/components/karty'] (:143) — public/ NOT scanned",
+    "verdict": "GAP STILL OPEN (lower risk now that versions align, but drift detection for public/karty/avraam/atlas-w13/ snapshots remains manual per avraam-release.md)",
+    "routing": "kept in package for integrator — no matrix edit"
+  },
+  "colleagueOpenItemsRecorded": ["W13 photo provenance: 38/38 dispositions (11 conflicts, 12 partial, 1 permission gap, 1 archival, 13 matches); 3 source-to-visible-credit contradictions (kadesh ×2, lahairoi); 2 innerHTML caption sinks in 66c6ad36a9d15d33-map-engine.js → post-release MAX ATLAS/ASTRO task", "karty/shvatim/route.json: Наффтали (regions) vs Неффалим (places) drift", "10/10 non-avraam (10/11 overall) route.json have 0 stages[].paths", "their #2536 row stale vs 3160388a"],
+  "status": {"g09": "head 3160388a CI 26/0, RISMER re-acceptance pending, owner art pass pending", "myMandate": "unchanged; 14th platform reset recovered this wave (cfb7ff6→2f714c7)"}
+}

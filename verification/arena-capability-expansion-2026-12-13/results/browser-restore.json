@@ -1,0 +1,142 @@
+{
+  "blockedArtifacts": [
+    {
+      "id": "firefox-1572-official",
+      "reason": "host cdn.playwright.dev outside approved egress",
+      "status": "BLOCKED"
+    }
+  ],
+  "catalogSha256": "42095bae51ab5113b9ee06a84042d33a2c4a5f771f164425ae0405449ad6f26f",
+  "catalogVersion": "2026-12-13-w11-1",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-w11-browser-runtime/node_modules/firefox-binary/firefox/firefox"
+    },
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-w11-browser-runtime/node_modules/firefox-binary/firefox/firefox-bin"
+    }
+  ],
+  "generatedAt": "2026-12-13T21:52:36Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--prefix",
+        "/tmp/arena-w11-browser-runtime",
+        "@sparticuz/chromium@153.0.0",
+        "playwright@1.64.1",
+        "playwright-core@1.65.2",
+        "firefox-binary@60.7.0"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 23 packages in 4s",
+      "stdoutSha256": "d4ffd29c4041b56a1830e8e1ebf2bd787be7da875addf5b9e2a0e2945a03e654"
+    }
+  ],
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/arena-w11-browser-runtime/package-lock.json",
+    "sha256": "d83a5b3c9076654b0c5087321fb7a7c5e2c7f12033dcb9448d3a3f37b420c649"
+  },
+  "pipListJson": [],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/arena-w11-browser-runtime",
+  "profiles": [
+    "chromium",
+    "webkit",
+    "firefox",
+    "firefox-alt"
+  ],
+  "requestedArtifactIds": [
+    "chromium-sparticuz",
+    "playwright-1641",
+    "webkit-2388-zip",
+    "webkit-debian12-libs",
+    "playwright-core-1652",
+    "firefox-1572-official",
+    "firefox-binary"
+  ],
+  "status": "PARTIAL",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 69995309,
+      "actualSha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "expectedBytes": 69995309,
+      "expectedSha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "hashMatch": true,
+      "id": "chromium-sparticuz",
+      "localVerifiedPath": "/tmp/arena-w11-browser-runtime/verified-artifacts/chromium-sparticuz.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-153.0.0.tgz"
+    },
+    {
+      "actualBytes": 905535,
+      "actualSha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "expectedBytes": 905535,
+      "expectedSha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "hashMatch": true,
+      "id": "playwright-1641",
+      "localVerifiedPath": "/tmp/arena-w11-browser-runtime/verified-artifacts/playwright-1641.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/playwright/-/playwright-1.64.1.tgz"
+    },
+    {
+      "actualBytes": 3232971,
+      "actualSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "expectedBytes": 3232971,
+      "expectedSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "hashMatch": true,
+      "id": "playwright-core-1652",
+      "localVerifiedPath": "/tmp/arena-w11-browser-runtime/verified-artifacts/playwright-core-1652.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz"
+    },
+    {
+      "id": "firefox-1572-official",
+      "reason": "host cdn.playwright.dev outside approved egress",
+      "status": "BLOCKED"
+    },
+    {
+      "actualBytes": 58366720,
+      "actualSha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "expectedBytes": 58366720,
+      "expectedSha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "hashMatch": true,
+      "id": "firefox-binary",
+      "localVerifiedPath": "/tmp/arena-w11-browser-runtime/verified-artifacts/firefox-binary.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/firefox-binary/-/firefox-binary-60.7.0.tgz"
+    }
+  ]
+}

@@ -1,0 +1,1376 @@
+{
+ "meta": {
+  "wave": 44,
+  "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "engine": "webkit",
+  "date": "2026-12-29",
+  "probe": "44b"
+ },
+ "blocks": {
+  "A_expandedOcclusion": [
+   {
+    "vp": {
+     "width": 1366,
+     "height": 768
+    },
+    "theme": "light",
+    "candidates": [
+     {
+      "label": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "w": 0,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "label": "Свернуть панель «Аналитика»",
+      "w": 0,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "label": "Развернуть «Аналитика»",
+      "w": 44,
+      "x": 1256,
+      "y": 24
+     }
+    ],
+    "chosen": {
+     "cx": 1277.703125,
+     "cy": 46,
+     "w": 44,
+     "label": "Развернуть «Аналитика»"
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "label": "Развернуть «Аналитика»",
+     "cls": ""
+    },
+    "afterParent": "npUResearch",
+    "audit": {
+     "measured": true,
+     "open": true,
+     "candidates": 180,
+     "overlapCount": 0,
+     "parent": "npUResearch",
+     "bodyPosition": "static",
+     "bodyRect": {
+      "w": 277,
+      "h": 292
+     }
+    }
+   },
+   {
+    "vp": {
+     "width": 1366,
+     "height": 768
+    },
+    "theme": "dark",
+    "candidates": [
+     {
+      "label": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "w": 0,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "label": "Свернуть панель «Аналитика»",
+      "w": 0,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "label": "Развернуть «Аналитика»",
+      "w": 44,
+      "x": 1256,
+      "y": 24
+     }
+    ],
+    "chosen": {
+     "cx": 1277.703125,
+     "cy": 46,
+     "w": 44,
+     "label": "Развернуть «Аналитика»"
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "label": "Развернуть «Аналитика»",
+     "cls": ""
+    },
+    "afterParent": "npUResearch",
+    "audit": {
+     "measured": true,
+     "open": true,
+     "candidates": 180,
+     "overlapCount": 0,
+     "parent": "npUResearch",
+     "bodyPosition": "static",
+     "bodyRect": {
+      "w": 277,
+      "h": 292
+     }
+    }
+   },
+   {
+    "vp": {
+     "width": 1121,
+     "height": 768
+    },
+    "theme": "light",
+    "candidates": [
+     {
+      "label": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "w": 0,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "label": "Свернуть панель «Аналитика»",
+      "w": 0,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "label": "Развернуть «Аналитика»",
+      "w": 44,
+      "x": 1023,
+      "y": 24
+     }
+    ],
+    "chosen": {
+     "cx": 1044.953125,
+     "cy": 46,
+     "w": 44,
+     "label": "Развернуть «Аналитика»"
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "label": "Развернуть «Аналитика»",
+     "cls": ""
+    },
+    "afterParent": "npUResearch",
+    "audit": {
+     "measured": true,
+     "open": true,
+     "candidates": 180,
+     "overlapCount": 0,
+     "parent": "npUResearch",
+     "bodyPosition": "static",
+     "bodyRect": {
+      "w": 246,
+      "h": 292
+     }
+    }
+   }
+  ],
+  "C_desktopLight": {
+   "theme": "light",
+   "rows": [
+    {
+     "step": "initial",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 1300.8,
+       "w": 21.81,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ]
+    },
+    {
+     "v": "1",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": true
+     },
+     "method": "keyboard-enter",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 1300.8,
+       "w": 21.81,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1"
+     ]
+    },
+    {
+     "v": "1.25",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "1.25×",
+       "cx": 1300.83,
+       "w": 37.75,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1.25"
+     ]
+    },
+    {
+     "v": "1.5",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "1.5×",
+       "cx": 1300.46,
+       "w": 31.48,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1.5"
+     ]
+    },
+    {
+     "v": "1.75",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "1.75×",
+       "cx": 1300.83,
+       "w": 37.75,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1.75"
+     ]
+    },
+    {
+     "v": "2",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "2×",
+       "cx": 1300.8,
+       "w": 21.81,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "2"
+     ]
+    },
+    {
+     "v": "0.75",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "0.75×",
+       "cx": 1300.83,
+       "w": 37.75,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "0.75"
+     ]
+    }
+   ]
+  },
+  "C_desktopDark": {
+   "theme": "dark",
+   "rows": [
+    {
+     "step": "initial",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 1300.8,
+       "w": 21.81,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ]
+    },
+    {
+     "v": "1",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": true
+     },
+     "method": "keyboard-enter",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 1300.8,
+       "w": 21.81,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1"
+     ]
+    },
+    {
+     "v": "1.25",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "1.25×",
+       "cx": 1300.83,
+       "w": 37.75,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1.25"
+     ]
+    },
+    {
+     "v": "1.5",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "1.5×",
+       "cx": 1300.46,
+       "w": 31.48,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1.5"
+     ]
+    },
+    {
+     "v": "1.75",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "1.75×",
+       "cx": 1300.83,
+       "w": 37.75,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "1.75"
+     ]
+    },
+    {
+     "v": "2",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "2×",
+       "cx": 1300.8,
+       "w": 21.81,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "2"
+     ]
+    },
+    {
+     "v": "0.75",
+     "focus": {
+      "found": true,
+      "tag": "BUTTON",
+      "active": false
+     },
+     "method": "evaluate-click(focus-failed)",
+     "badgeCands": [
+      {
+       "text": "0.75×",
+       "cx": 1300.83,
+       "w": 37.75,
+       "h": 15,
+       "fontSize": "9px",
+       "fontWeight": "700",
+       "fvn": "lining-nums tabular-nums",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge is-bump < gbs-rail-playwrap < gbs-theme-corner np-u-product- < gbs-world gb-cluster-series-ac"
+      }
+     ],
+     "checked": [
+      "0.75"
+     ]
+    }
+   ]
+  },
+  "C_mobileLight": {
+   "theme": "light",
+   "rows": [
+    {
+     "step": "initial",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world gbs2-tbhidden"
+      }
+     ]
+    },
+    {
+     "v": "1",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1"
+     ]
+    },
+    {
+     "v": "1.25",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1.25×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1.25"
+     ]
+    },
+    {
+     "v": "1.5",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1.5×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1.5"
+     ]
+    },
+    {
+     "v": "1.75",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1.75×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1.75"
+     ]
+    },
+    {
+     "v": "2",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "2×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "2"
+     ]
+    },
+    {
+     "v": "0.75",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "0.75×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "0.75"
+     ]
+    }
+   ]
+  },
+  "C_mobileDark": {
+   "theme": "dark",
+   "rows": [
+    {
+     "step": "initial",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world gbs2-tbhidden"
+      }
+     ]
+    },
+    {
+     "v": "1",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1"
+     ]
+    },
+    {
+     "v": "1.25",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1.25×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1.25"
+     ]
+    },
+    {
+     "v": "1.5",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1.5×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1.5"
+     ]
+    },
+    {
+     "v": "1.75",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "1.75×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "1.75"
+     ]
+    },
+    {
+     "v": "2",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "2×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "2"
+     ]
+    },
+    {
+     "v": "0.75",
+     "info": {
+      "found": true,
+      "cx": 0,
+      "cy": 0,
+      "w": 0,
+      "railFound": true
+     },
+     "method": "evaluate-click(zero-rect)",
+     "badgeCands": [
+      {
+       "text": "0.75×",
+       "cx": 0,
+       "w": 0,
+       "h": 0,
+       "fontSize": "8px",
+       "fontWeight": "800",
+       "fvn": "normal",
+       "display": "grid",
+       "chain": "gbs-rail-spdbadge < gbs-rail-playwrap < gbs-theme-corner < gbs2-world"
+      }
+     ],
+     "checked": [
+      "0.75"
+     ]
+    }
+   ]
+  },
+  "B_seriesThemeHunt": {
+   "initialDump": [
+    {
+     "lbl": "Настройки чтения: тема, шрифт и вид текста",
+     "cls": "reader-mobile-action gb-icon reader",
+     "w": 44,
+     "x": 302,
+     "y": 7,
+     "hasPath": true,
+     "fcTheme": false
+    }
+   ],
+   "allTopButtons": [
+    {
+     "lbl": "Предыдущая карточка",
+     "cls": "",
+     "cx": 285,
+     "cy": 709,
+     "w": 32
+    },
+    {
+     "lbl": "Следующая карточка",
+     "cls": "",
+     "cx": 319,
+     "cy": 709,
+     "w": 32
+    },
+    {
+     "lbl": "Назад",
+     "cls": "gb-icon",
+     "cx": 22,
+     "cy": 29,
+     "w": 44
+    },
+    {
+     "lbl": "Открыть раздел «Аналитика»: определения ",
+     "cls": "reader-mobile-menu-trigger",
+     "cx": 129,
+     "cy": 29,
+     "w": 82
+    },
+    {
+     "lbl": "Выбрать скорость, сейчас 1×",
+     "cls": "reader-mobile-speed-badge mobile-sp",
+     "cx": 192,
+     "cy": 29,
+     "w": 44
+    },
+    {
+     "lbl": "Озвучка",
+     "cls": "gb-ember mobile-top-ember reader-mo",
+     "cx": 236,
+     "cy": 29,
+     "w": 44
+    },
+    {
+     "lbl": "Поиск по сайту",
+     "cls": "gb-icon reader-mobile-top-search",
+     "cx": 280,
+     "cy": 29,
+     "w": 44
+    },
+    {
+     "lbl": "Настройки чтения: тема, шрифт и вид текс",
+     "cls": "reader-mobile-action gb-icon reader",
+     "cx": 324,
+     "cy": 29,
+     "w": 44
+    },
+    {
+     "lbl": "Добавить в Избранное",
+     "cls": "gb-save mobile-top-save",
+     "cx": 368,
+     "cy": 29,
+     "w": 44
+    }
+   ],
+   "afterMenuThemeish": [
+    {
+     "lbl": "Настройки чтения: тема, шрифт и вид текста",
+     "cls": "reader-mobile-action gb-icon reader",
+     "w": 44,
+     "x": 302,
+     "y": 7,
+     "hasPath": true,
+     "fcTheme": false
+    }
+   ],
+   "afterMenuAllLabels": [
+    "Предыдущая карточка",
+    "Следующая карточка",
+    "D.D. ⟦определение: D.D. — Doctor of Divinity,",
+    "Источник даты рождения",
+    "Particular BaptistИсторическая кальвинистская",
+    "Художественная реконструкция ремесленного Кет",
+    "баптистскойПредставитель протестантской тради",
+    "providential narrative ⟦определение: Провиден",
+    "гебраистовСпециалист по древнееврейскому язык",
+    "Художественная реконструкция крещения верующе",
+    "Русский переводБыл ли крещён Христос, чтоб ос",
+    "Художественная реконструкция района Хорслидау",
+    "ХорслидаунИсторический район Саутварка в южно",
+    "Художественная реконструкция баптистской кафе",
+    "Картер-ЛейнАдрес и церковная локация, связанн",
+    "Схема пасторской преемственности и богословск",
+    "Кеннингтон-КоммонИсторический лондонский пуст",
+    "баптистскихПредставитель протестантской тради",
+    "закрытое причастиеПрактика допускать к Вечере",
+    "Strict BaptistБаптисты, подчёркивавшие закрыт",
+    "Художественная реконструкция погребальной про",
+    "Грейсчёрч-стритGracechurch Street — улица и с",
+    "Particular BaptistИсторическая кальвинистская",
+    "возрождённогоСверхъестественное действие Духа",
+    "КеттерингНебольшой рыночный город в Нортгемпт",
+    "ХорслидаунИсторический район Саутварка в южно",
+    "Gin CrazeСоциальный кризис Лондона XVIII века",
+    "Кеннингтон-КоммонИсторический лондонский пуст",
+    "диссентеровАнглийский протестант, сознательно",
+    "Test ActsАнглийский закон, связывавший доступ"
+   ],
+   "settingsBtn": {
+    "lbl": "Настройки чтения: тема, шрифт и вид текс",
+    "cls": "reader-mobile-action gb-icon reader",
+    "cx": 324,
+    "cy": 29,
+    "w": 44
+   },
+   "afterSettingsThemeish": [
+    {
+     "lbl": "Настройки чтения: тема, шрифт и вид текста",
+     "cls": "reader-mobile-action gb-icon reader",
+     "w": 44,
+     "x": 302,
+     "y": 7,
+     "hasPath": true,
+     "fcTheme": false
+    }
+   ],
+   "afterSettingsAll": [
+    {
+     "lbl": "Предыдущая карточка",
+     "cls": "",
+     "w": 32,
+     "x": 269,
+     "y": 693,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Следующая карточка",
+     "cls": "",
+     "w": 32,
+     "x": 303,
+     "y": 693,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "D.D. ⟦определение: D.D. — Doctor of Divinity,",
+     "cls": "gterm",
+     "w": 54,
+     "x": 222,
+     "y": 1385,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Источник даты рождения",
+     "cls": "fn-marker fn-marker--dove",
+     "w": 3,
+     "x": 263,
+     "y": 2417,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Particular BaptistИсторическая кальвинистская",
+     "cls": "gterm",
+     "w": 282,
+     "x": 40,
+     "y": 2531,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Художественная реконструкция ремесленного Кет",
+     "cls": "",
+     "w": 309,
+     "x": 41,
+     "y": 2783,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "баптистскойПредставитель протестантской тради",
+     "cls": "gterm",
+     "w": 100,
+     "x": 228,
+     "y": 3468,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "providential narrative ⟦определение: Провиден",
+     "cls": "gterm",
+     "w": 163,
+     "x": 40,
+     "y": 5022,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "гебраистовСпециалист по древнееврейскому язык",
+     "cls": "gterm",
+     "w": 88,
+     "x": 144,
+     "y": 6038,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Художественная реконструкция крещения верующе",
+     "cls": "",
+     "w": 309,
+     "x": 41,
+     "y": 7981,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Русский переводБыл ли крещён Христос, чтоб ос",
+     "cls": "flip-card gill-hymn-card",
+     "w": 314,
+     "x": 38,
+     "y": 9155,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Художественная реконструкция района Хорслидау",
+     "cls": "",
+     "w": 309,
+     "x": 41,
+     "y": 11289,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "ХорслидаунИсторический район Саутварка в южно",
+     "cls": "gterm",
+     "w": 98,
+     "x": 204,
+     "y": 12159,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Художественная реконструкция баптистской кафе",
+     "cls": "",
+     "w": 309,
+     "x": 41,
+     "y": 12691,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Картер-ЛейнАдрес и церковная локация, связанн",
+     "cls": "gterm",
+     "w": 104,
+     "x": 40,
+     "y": 13073,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Схема пасторской преемственности и богословск",
+     "cls": "",
+     "w": 309,
+     "x": 41,
+     "y": 13531,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Кеннингтон-КоммонИсторический лондонский пуст",
+     "cls": "gterm",
+     "w": 166,
+     "x": 40,
+     "y": 14145,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "баптистскихПредставитель протестантской тради",
+     "cls": "gterm",
+     "w": 99,
+     "x": 176,
+     "y": 18415,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "закрытое причастиеПрактика допускать к Вечере",
+     "cls": "gterm",
+     "w": 262,
+     "x": 40,
+     "y": 21712,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Strict BaptistБаптисты, подчёркивавшие закрыт",
+     "cls": "gterm",
+     "w": 100,
+     "x": 178,
+     "y": 22527,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Художественная реконструкция погребальной про",
+     "cls": "",
+     "w": 309,
+     "x": 41,
+     "y": 23805,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Грейсчёрч-стритGracechurch Street — улица и с",
+     "cls": "gterm",
+     "w": 122,
+     "x": 40,
+     "y": 25269,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Particular BaptistИсторическая кальвинистская",
+     "cls": "gterm",
+     "w": 131,
+     "x": 40,
+     "y": 28695,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "возрождённогоСверхъестественное действие Духа",
+     "cls": "gterm",
+     "w": 122,
+     "x": 40,
+     "y": 29702,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "КеттерингНебольшой рыночный город в Нортгемпт",
+     "cls": "gterm",
+     "w": 82,
+     "x": 40,
+     "y": 29927,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "ХорслидаунИсторический район Саутварка в южно",
+     "cls": "gterm",
+     "w": 95,
+     "x": 193,
+     "y": 29953,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Gin CrazeСоциальный кризис Лондона XVIII века",
+     "cls": "gterm",
+     "w": 76,
+     "x": 40,
+     "y": 30182,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Кеннингтон-КоммонИсторический лондонский пуст",
+     "cls": "gterm",
+     "w": 289,
+     "x": 40,
+     "y": 30436,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "диссентеровАнглийский протестант, сознательно",
+     "cls": "gterm",
+     "w": 101,
+     "x": 210,
+     "y": 30613,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Test ActsАнглийский закон, связывавший доступ",
+     "cls": "gterm",
+     "w": 70,
+     "x": 225,
+     "y": 30716,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Bunhill FieldsЗнаменитое лондонское кладбище ",
+     "cls": "gterm",
+     "w": 101,
+     "x": 149,
+     "y": 30972,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Предсказал, что мальчик станет епископом Англ",
+     "cls": "",
+     "w": 263,
+     "x": 64,
+     "y": 35966,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Сказал, что ребёнок «Учёным станет, и всему м",
+     "cls": "",
+     "w": 263,
+     "x": 64,
+     "y": 36055,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Пророчествовал, что Гилл переживёт всех своих",
+     "cls": "",
+     "w": 263,
+     "x": 64,
+     "y": 36145,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Предрёк ему мученическую смерть за веру в Лон",
+     "cls": "",
+     "w": 263,
+     "x": 64,
+     "y": 36235,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Назад",
+     "cls": "gb-icon",
+     "w": 44,
+     "x": 0,
+     "y": 7,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Открыть раздел «Аналитика»: определения и кон",
+     "cls": "reader-mobile-menu-trigger",
+     "w": 82,
+     "x": 88,
+     "y": 7,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Выбрать скорость, сейчас 1×",
+     "cls": "reader-mobile-speed-badge mobile-sp",
+     "w": 44,
+     "x": 170,
+     "y": 7,
+     "hasPath": false,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Озвучка",
+     "cls": "gb-ember mobile-top-ember reader-mo",
+     "w": 44,
+     "x": 214,
+     "y": 7,
+     "hasPath": true,
+     "fcTheme": false
+    },
+    {
+     "lbl": "Поиск по сайту",
+     "cls": "gb-icon reader-mobile-top-search",
+     "w": 44,
+     "x": 258,
+     "y": 7,
+     "hasPath": true,
+     "fcTheme": false
+    }
+   ],
+   "fcThemeAfterSettings": null
+  }
+ }
+}

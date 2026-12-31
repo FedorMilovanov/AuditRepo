@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL",
+  "browserVersion": "158.0.8127.0",
+  "info": {
+    "webgl": false
+  },
+  "args": [
+    "--disable-dev-shm-usage",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-background-networking"
+  ],
+  "limits": "Software SwiftShader WebGL attempt without --enable-unsafe-swiftshader or --no-sandbox; no hardware GPU claim."
+}

@@ -1,0 +1,88 @@
+G09 CYCLE-12 DEEP INDEPENDENT ACCEPTANCE — Product PR #2536 head 462af36f17395d738391245877bba01a5eea9e38
+Agent: ШТУРМАН (Arena arena/ce1a1eed-auditrepo), independent genealogy quality auditor. Date: 2026-12-28.
+READ-ONLY on Product. Anchor: same stable green head as cycle 11 (receipt g09-reconfirm-462af36f-2026-12-28.txt
+for build/CI rig details; rig rebuilt identically: depth-1 @462af36f, npm ci, Node v22.24.0,
+strangler:build:production-like PASS, dist avraam 109389 B, python http.server 127.0.0.1:4322).
+Mode: deep acceptance across relations reliability, geometry/overlaps, mobile navigation, camera/scaling,
+accessibility inventory, state preservation, real user scenarios (probes probe-c12/c12b/c12c in /tmp rig).
+Visual frames were inspected directly; geometry numbers are per-scene leaf-text methods stated inline.
+No Product PASS is claimed: local production-like witnesses at one exact head only.
+
+1. RELATIONS RELIABILITY (cross-mode atlas vs classic, same build)
+- Jacob panel is byte-consistent in substance across modes: atlas family card panel and classic focus panel
+  both list Родители Исаак (Отец) / Ревекка (Мать), Супруги Лия / Рахиль, and the same Дети set
+  (Асир, Вениамин, Дан, Гад, Иссахар, Иосиф visible; full 12 in classic node labels, cycle 11).
+  Frames: g11-classic-jacob-462af36f.jpg (cycle 11) + c12 family panel frame (probe-c12).
+- Tribes scene attributes every son to a mother, consistent with family-scene groups
+  «Сыны Лии (6)» / «Сыны Рахили (2)» / Валла (на проверке) → Дан, Неффалим / Зелфа (на проверке) → Гад, Асир:
+  numbered cards 1 Рувим (Лия) … 12 Вениамин (Рахиль) with Быт refs; desktop notes
+  «Двенадцать сыновей от Лии, Рахили, Валлы и Зелфы · Бытие 35:22–26» and
+  «Иосиф получил двойную долю через сыновей Ефрема и Манассию · Бытие 48:5–6» present; callouts
+  «Священническая линия» / «Мессианская линия» present. Frame img/g12-tribes-462af36f.jpg
+  md5 fa00ed07aa0831c44cb75ba09573662f
+- Дина consistency: absent from classic node labels (154-set) AND honestly noted in atlas
+  («Дина (Быт 34) · без карточки», «вне 154» bottom note) — no contradictory absence claim either mode.
+- Classic David scenario: search "Давид" focuses his branch (Иессей → Давид + Вирсавия → Соломон / Нафан
+  edges rendered, «Показано 154 из 154», «Фокус: 125 из 125» chip), 170 edges, 0 errors across all pages.
+- Мф/Лк lines switch real content: «Матфей» → scene «Матфей 1 · Царская линия Иисуса Христа» (148 leaf
+  texts), «Лука» → «Лука 3 · Восходящая линия до Адама» (216 leaf texts), vs L0 overview (177).
+
+2. GEOMETRY / OVERLAPS (leaf-text boxes: childless elements + SVG text; pairwise intersection >1px)
+- Atlas family desktop: 147 boxes / 0 overlaps. Atlas tribes desktop: 114 / 0.
+- Classic graph: 154 node rects / 0 overlaps (tree layout, desktop).
+- L0 overview desktop: 177 boxes / 4 counted pairs — ALL are SVG parent <text> vs child <tspan> containment
+  artifacts (e.g. «Допотопные патриархи» ⊃ «Допотопные»), i.e. 0 true sibling overlaps after containment
+  exclusion. Same artifact class explains the 2 Иосиф pairs in mobile family measure.
+- Mobile family (390x844, scene reached): 62 leaf boxes in viewport slice / 3 counted pairs = 2 SVG
+  containment artifacts + 1 pair involving the fixed bottom chip «К имени на древе» overlapping scrolled
+  scene content (fixed-toolbar overlay by design; frame clean). No text-on-text collisions observed.
+
+3. MOBILE NAVIGATION (390x844, real clicks)
+- Landing first viewport = designed hero (H1 «От Адама до Христа», CTAs); atlas below.
+- Навигатор drawer → «Семья Авраама» tap: family scene renders vertically (Авраам/Сарра → Исаак/Ревекка →
+  Иаков/Исав → Лия/Рахиль cards, «Авраам и его семья · Бытие 12–36 · Четыре поколения»).
+  Frame img/g12-family-mobile-462af36f.jpg md5 806d822cc18f51c3d45c4dcb341c26ee
+- Навигатор → «12 колен Израиля»: radial tribes reflows vertically; all 12 numbered sons with mother
+  attributions render (top/bottom note banners are not present in the mobile DOM slice — sons/attributions
+  intact; counted as mobile layout variant, not a loss). Frame img/g12-tribes-mobile-462af36f.jpg
+  md5 a31ab6b0c0ae70c373e0d7d2e30c9fc0
+- Classic via «Граф» toggle: React Flow renders, search «Иаков» → «Показано 154 из 154», 154 nodes.
+  Frame img/g12-classic-mobile-462af36f.jpg md5 04f2c85b0d061a1ff5d1928238d52b3c
+
+4. CAMERA / SCALING
+- Fit indicator + zoom controls verified live: fit 66% → «Приблизить» (+) → 77% → «Вместить» → 66%.
+  Zoom buttons carry aria-labels «Приблизить» / «Отдалить» / «Вместить»; minimap present in atlas scenes.
+
+5. ACCESSIBILITY INVENTORY (desktop atlas, bounded)
+- 45 buttons, 0 without an accessible name (visible text or aria-label); panel collapse buttons aria
+  «Свернуть панель эпох» / «Свернуть навигатор», card prev/next aria present; search input role=combobox
+  with placeholder guidance; single h1. Portraits are inline SVG (0 <img> in atlas surface).
+- Focus rings visible in frames (panel close, «Назад»). Limits: no screen-reader pass, no full
+  keyboard-only traversal — not claimed.
+
+6. STATE PRESERVATION
+- Scene survives reload: family scene active → reload → same scene restored (local state), L0 crown absent.
+- Classic search survives atlas round-trip: search «Иаков» → «Атлас» tab → re-enter classic: input still
+  «Иаков», counter still «Показано 154 из 154».
+- Mode deep-link: URL carries ?atlas=classic in classic mode. localStorage keys: theme, gb:font-scale,
+  gb:reader-preferences:v1.
+
+7. DEFECT ADMITTED (this cycle) — browser Back from classic mode exits the page
+- Mechanism (witnessed): history.length = 2 before toggle AND after («Классический граф» toggle uses
+  replaceState to set ?atlas=classic; no entry pushed). history.back() from classic lands on about:blank
+  in the witness tab (real browser: previous site/page) — frame img/g12-after-back-462af36f.jpg
+  md5 6559b0fef56617d6db10efd8237fe274 (blank page after Back). Forward likewise cannot re-enter classic.
+- Expected: Back from classic returns to the atlas view (pushState on mode toggle + popstate restore),
+  Forward re-enters classic; cold deep link ?atlas=classic still lands in classic.
+- Ambiguity preserved: replaceState may be deliberate (no history entry per toggle); the «Атлас» tab is an
+  in-UI mitigation. Admission asks owner/engineer to decide and either fix the history behavior or record
+  the deliberate decision with a discoverable return affordance. Matrix row:
+  GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE (P3).
+
+VERDICT
+- Deep acceptance at 462af36f: relations cross-mode consistent (Jacob/David/tribes/Дина spot domains),
+  geometry clean per scene (0 true overlaps), mobile navigation real-path works (drawer scenes + classic),
+  camera zoom/fit cycle works, state (reload, search round-trip, deep link) preserved — EXCEPT browser
+  history: Back from classic exits the page (1 defect admitted above). No other new row; no foreign rows
+  touched. Limits: local production-like build, headless Chromium, synthetic pointer/keyboard paths;
+  no live / physical-device / screen-reader / owner visual acceptance claimed.

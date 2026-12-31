@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "2026-12-14-w15-language-ocr-tesseractjs-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "runtime": {
+    "node": "v22.22.3",
+    "tesseractJs": "5.1.1",
+    "resolvedCore": "5.1.1",
+    "resolvedCorePackage": "/tmp/arena-w15-replay/npm/node_modules/tesseract.js-core/package.json"
+  },
+  "rows": [
+    {
+      "language": "eng",
+      "expected": "W15 ENGLISH OCR",
+      "text": "W15 ENGLISH OCR",
+      "localLanguageDataBytes": 10923060,
+      "langPath": "/tmp/arena-w15-replay/npm/node_modules/@tesseract.js-data/eng/4.0.0",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "elapsedSeconds": 0.582
+    },
+    {
+      "language": "rus",
+      "expected": "МОСКВА ПАРИЖ АРЕНА",
+      "text": "МОСКВА ПАРИЖ АРЕНА",
+      "localLanguageDataBytes": 8634337,
+      "langPath": "/tmp/arena-w15-replay/npm/node_modules/@tesseract.js-data/rus/4.0.0",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "elapsedSeconds": 0.496
+    },
+    {
+      "language": "deu",
+      "expected": "DEUTSCHLAND BERLIN ARENA",
+      "text": "DEUTSCHLAND BERLIN ARENA",
+      "localLanguageDataBytes": 7101284,
+      "langPath": "/tmp/arena-w15-replay/npm/node_modules/@tesseract.js-data/deu/4.0.0",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "elapsedSeconds": 0.619
+    },
+    {
+      "language": "fra",
+      "expected": "PARIS FRANCE ARENE",
+      "text": "PARIS FRANCE ARENE",
+      "localLanguageDataBytes": 6279601,
+      "langPath": "/tmp/arena-w15-replay/npm/node_modules/@tesseract.js-data/fra/4.0.0",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "elapsedSeconds": 0.549
+    },
+    {
+      "language": "dan",
+      "expected": "KOBENHAVN DANMARK ARENA",
+      "text": "KOBENHAVN DANMARK ARENA",
+      "localLanguageDataBytes": 4756145,
+      "langPath": "/tmp/arena-w15-replay/npm/node_modules/@tesseract.js-data/dan/4.0.0",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "elapsedSeconds": 0.536
+    },
+    {
+      "language": "spa",
+      "expected": "MADRID ESPANA ARENA",
+      "text": "MADRID ESPAÑA ARENA",
+      "localLanguageDataBytes": 8362819,
+      "langPath": "/tmp/arena-w15-replay/npm/node_modules/@tesseract.js-data/spa/4.0.0",
+      "exactDiacriticStrippedHit": true,
+      "compactHit": true,
+      "elapsedSeconds": 0.543
+    }
+  ],
+  "compactHits": 6,
+  "total": 6,
+  "elapsedSeconds": 3.328,
+  "limits": "Six clean synthetic single-line images and local npm 4.0.0 models; no CDN, browser worker, noisy scan, handwriting, layout/table fidelity, redaction or general multilingual accuracy claim."
+}
