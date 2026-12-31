@@ -1,0 +1,94 @@
+diff --git a/scripts/reader-projection-browser-contract.mjs b/scripts/reader-projection-browser-contract.mjs
+index e81606b..e498be2 100644
+--- a/scripts/reader-projection-browser-contract.mjs
++++ b/scripts/reader-projection-browser-contract.mjs
+@@ -481,27 +481,76 @@ async function runSummaryPublicationCase(browser, origin, checks) {
+         const api = GBReaderProjection;
+         const card = document.querySelector('.summary-card[data-gb-summary-owner="1"]');
+         const list = card.querySelector('.summary-card__body');
++        const panel = list.parentElement;
+         const root = api.getRoot();
++        const button = card.querySelector('.gb-summary-toggle');
++        const attrs = ['hidden', 'data-reader-exclude', 'data-search-policy', 'data-print-policy', 'data-no-speech'];
++        const previous = attrs.map(name => [name, panel.getAttribute(name)]);
++        const screen = () => [card.dataset.gbSummaryOpen, panel.getAttribute('aria-hidden'), panel.inert, button.getAttribute('aria-expanded')];
++        const closedScreen = JSON.stringify(['false', 'true', true, 'false']);
++        const beforeScreen = screen();
+         const fixture = document.createElement('li');
+         fixture.innerHTML = '<p id="summary-projection-positive">SUMMARY_POSITIVE <span hidden>SUMMARY_INLINE_HIDDEN</span><span data-search-policy="exclude">SUMMARY_INLINE_SEARCH</span></p>' +
+-          '<p id="summary-projection-hidden" hidden>SUMMARY_HIDDEN</p><p id="summary-projection-aria" aria-hidden="true">SUMMARY_ARIA</p>' +
++          '<p id="summary-projection-hidden" hidden>SUMMARY_HIDDEN</p><p id="summary-projection-aria" aria-hidden="true" data-print-policy="include">SUMMARY_ARIA</p>' +
+           '<p id="summary-projection-reader" data-reader-exclude>SUMMARY_READER</p><p id="summary-projection-search" data-search-policy="exclude">SUMMARY_SEARCH_ONLY_EXCLUDE</p>' +
+           '<p id="summary-projection-print" data-print-policy="exclude">SUMMARY_PRINT_ONLY_EXCLUDE</p><div class="quiz-wrapper"><p id="summary-projection-quiz">SUMMARY_QUIZ</p></div>';
+-        list.append(fixture);
+         const fake = document.createElement('section');
+         fake.innerHTML = '<div class="gb-summary-motion" aria-hidden="true" inert><p id="summary-projection-fake">SUMMARY_FAKE</p></div>';
+-        root.append(fake); api.refresh();
+-        const print = api.getPrintNodes().filter(e => fixture.contains(e) || fake.contains(e)).map(e => e.id);
+-        const search = api.getSearchText();
+-        const tts = api.getTtsSegments().some(s => fixture.contains(s.element) || fake.contains(s.element));
+-        const result = { print, searchPositive: search.includes('SUMMARY_POSITIVE'),
+-          searchPrintOnly: search.includes('SUMMARY_PRINT_ONLY_EXCLUDE'),
+-          searchLeak: /SUMMARY_(?:INLINE_HIDDEN|INLINE_SEARCH|HIDDEN|ARIA|READER|SEARCH_ONLY_EXCLUDE|QUIZ|FAKE)/.test(search), tts };
+-        fixture.remove(); fake.remove(); api.refresh(); return result;
++        const restore = () => previous.forEach(([name, value]) => value === null ? panel.removeAttribute(name) : panel.setAttribute(name, value));
++        const capture = () => {
++          api.refresh();
++          const print = api.getPrintNodes().filter(e => fixture.contains(e) || fake.contains(e)).map(e => e.id);
++          const search = api.getSearchText();
++          const tts = api.getTtsSegments().some(s => fixture.contains(s.element) || fake.contains(s.element));
++          return { print, searchPositive: search.includes('SUMMARY_POSITIVE'),
++            searchPrintOnly: search.includes('SUMMARY_PRINT_ONLY_EXCLUDE'),
++            searchLeak: /SUMMARY_(?:INLINE_HIDDEN|INLINE_SEARCH|HIDDEN|ARIA|READER|SEARCH_ONLY_EXCLUDE|QUIZ|FAKE)/.test(search),
++            tts, noSpeech: panel.hasAttribute('data-no-speech'), closed: JSON.stringify(screen()) === closedScreen };
++        };
++        const states = {};
++        // Each override is tested on the same closed, genuinely owned panel;
++        // refresh() materializes data-no-speech from data-reader-exclude.
++        // Restore authored AND derived attributes between independent fixtures.
++        try {
++          list.append(fixture); root.append(fake);
++          for (const [name, attr, value] of [
++            ['normal', null, null], ['hidden', 'hidden', ''],
++            ['reader-exclude', 'data-reader-exclude', ''],
++            ['search-exclude', 'data-search-policy', 'exclude'],
++            ['print-exclude', 'data-print-policy', 'exclude'],
++            ['no-speech', 'data-no-speech', ''],
++          ]) {
++            restore();
++            if (attr) panel.setAttribute(attr, value);
++            states[name] = capture();
++          }
++          restore();
++          states.restored = capture();
++        } finally {
++          restore(); fixture.remove(); fake.remove(); api.refresh();
++        }
++        return { states, unmodified: previous.every(([, value]) => value === null),
++          closedBefore: JSON.stringify(beforeScreen) === closedScreen,
++          closedAfter: JSON.stringify(screen()) === closedScreen,
++          attrsRestored: previous.every(([name, value]) => panel.getAttribute(name) === value),
++          noFixtureLeak: !/SUMMARY_(?:POSITIVE|INLINE_HIDDEN|INLINE_SEARCH|HIDDEN|ARIA|READER|SEARCH_ONLY_EXCLUDE|PRINT_ONLY_EXCLUDE|QUIZ|FAKE)/.test(api.getSearchText()) };
+       });
+-      record(checks, 'summary-publication-negative-' + id, 'print-search', 'nested and unrelated hidden/excluded controls never admitted by fold exception',
+-        JSON.stringify(negative.print) === JSON.stringify(['summary-projection-positive','summary-projection-search']) &&
+-        negative.searchPositive && negative.searchPrintOnly && !negative.searchLeak && !negative.tts, negative);
++      const permittedPrint = ['summary-projection-positive','summary-projection-search'];
++      const statePass = (state, print, search) => state?.closed === true &&
++        JSON.stringify(state.print) === JSON.stringify(print ? permittedPrint : []) &&
++        state.searchPositive === search && state.searchPrintOnly === search && !state.searchLeak && !state.tts;
++      for (const [name, print, search] of [
++        ['normal', true, true], ['hidden', false, false], ['reader-exclude', false, false],
++        ['search-exclude', true, false], ['print-exclude', false, true], ['no-speech', false, false],
++      ]) {
++        record(checks, 'summary-publication-' + (name === 'normal' ? 'negative-' : 'precedence-' + name + '-') + id,
++          'print-search', 'owned fold respects nested/fake exclusions and explicit panel policy: ' + name,
++          negative.unmodified && negative.closedBefore && statePass(negative.states[name], print, search) &&
++          negative.states[name].noSpeech === (name === 'reader-exclude' || name === 'no-speech'), negative.states[name]);
++      }
++      record(checks, 'summary-publication-precedence-restored-' + id, 'print-search', 'restore exact panel policy; remove diagnostic fixtures; preserve closed disclosure',
++        negative.attrsRestored && negative.closedAfter && negative.noFixtureLeak && statePass(negative.states.restored, true, true) &&
++        !negative.states.restored.noSpeech, negative);
+     } finally { await context.close(); }
+   }
+ }
