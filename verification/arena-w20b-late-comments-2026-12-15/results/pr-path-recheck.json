@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "2026-12-15-w20b-pr-path-recheck-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "generatedAt": "2026-12-15T16:41:12Z",
+  "openPrCount": 22,
+  "externalOpenPrCount": 21,
+  "excludedPrNumbers": [
+    762
+  ],
+  "w20bChangedFileCount": 14,
+  "intersections": [],
+  "method": "GitHub REST file lists for every external open PR; path-level recheck only. W20 retained the full hunk/3-way check from W19 base; W20B adds no README/CORE/workflow change.",
+  "limits": "Path overlap is not semantic compatibility; independent integrator review and merge remain external."
+}

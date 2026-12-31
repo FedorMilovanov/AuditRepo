@@ -1,0 +1,850 @@
+{
+  "generatedAt": "2026-12-29T02:06:42.295Z",
+  "pr2623Head": "775d5a8620e582a58056238cc5602b55d24660d9",
+  "pr2623ScriptMatrix": [
+    {
+      "cmd": "node scripts/atlas-placement-consistency.js --check",
+      "exitCode": 0,
+      "durationMs": 54.6,
+      "summaryLine": " | ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)"
+    },
+    {
+      "cmd": "node scripts/atlas-placement-invariant-contract.mjs",
+      "exitCode": 0,
+      "durationMs": 436.33,
+      "summaryLine": "   single-map размещений проверено: 113 (жёсткий инвариант) |    multi-map размещений проверено:  14 (мягкий инвариант)"
+    },
+    {
+      "cmd": "node scripts/atlas-gate-g2-contract.mjs",
+      "exitCode": 0,
+      "durationMs": 85.76,
+      "summaryLine": "   положительный контроль: issueCount=0 |    отрицательный контроль: issueCount=1, markerPairs=1"
+    },
+    {
+      "cmd": "node scripts/atlas-label-audit-model-contract.mjs",
+      "exitCode": 0,
+      "durationMs": 58.9,
+      "summaryLine": "   engine: base dot 4.8 · active 7 · badge 8 · ring 12 (visible only when active) · hit 22 |    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash"
+    },
+    {
+      "cmd": "node scripts/atlas-marker-pile-audit.mjs --check",
+      "exitCode": 0,
+      "durationMs": 55.64,
+      "summaryLine": " | ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)"
+    },
+    {
+      "cmd": "node scripts/atlas-marker-pile-contract.mjs",
+      "exitCode": 0,
+      "durationMs": 64.4,
+      "summaryLine": "   пар проверено: 43; все INTENTIONAL (прямоугольники подписей не пересекаются) |    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26"
+    },
+    {
+      "cmd": "node scripts/atlas-labels-freshness-check.mjs",
+      "exitCode": 0,
+      "durationMs": 111.94,
+      "summaryLine": "✅ ATLAS LABELS FRESHNESS: производная совпадает с генератором; визуальное качество не проверялось"
+    },
+    {
+      "cmd": "node scripts/atlas-labels-freshness-contract.mjs",
+      "exitCode": 0,
+      "durationMs": 508.65,
+      "summaryLine": "✅ ATLAS LABELS FRESHNESS CONTRACT: свежая производная проходит; устаревшая и изменённый источник блокируются; исходные файлы не меняются"
+    },
+    {
+      "cmd": "node scripts/atlas-inventory-write-guard-contract.mjs",
+      "exitCode": 0,
+      "durationMs": 683.92,
+      "summaryLine": "   запись только с --write; прогон без флагов эталон не меняет |    и не может «вылечить» красный G6"
+    },
+    {
+      "cmd": "node scripts/atlas-inventory.js --check",
+      "exitCode": 0,
+      "durationMs": 60.59,
+      "summaryLine": "[atlas-inventory] карт: 11; мест: 144; режим: read-only (запись эталона — только --write) | ✅ ATLAS INVENTORY CHECK: контент-паритет соблюдён (11/11 карт)"
+    },
+    {
+      "cmd": "node scripts/atlas-data-check.js",
+      "exitCode": 0,
+      "durationMs": 127.05,
+      "summaryLine": "✅ ATLAS DATA CHECK: 123 мест + 14 эпох + 3 дорог + 77 персон + 40 событий + 66 книг валидны; покрытие карт полное (144 вхождений в 11 картах)"
+    },
+    {
+      "cmd": "node scripts/atlas-label-audit.js",
+      "exitCode": 0,
+      "durationMs": 64.81,
+      "summaryLine": "  ⚠️ shvatim: invalid=0, labels=0, label→marker=0, marker↔marker=1 (dot 0), clipped=0, safe=0 |   ⚠️ yeshua: invalid=0, labels=0, label→marker=0, marker↔marker=25 (dot 19), clipped=0, safe=0"
+    }
+  ],
+  "pr2623GateBySlug": [
+    {
+      "slug": "avraam",
+      "pass": true,
+      "exitCode": 0,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 22 мест",
+        "✅ G2 подписи карты: 0 коллизий — avraam: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "early-church",
+      "pass": false,
+      "exitCode": 1,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 11 мест",
+        "❌ G2 подписи карты: 0 коллизий — early-church: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "ishod",
+      "pass": true,
+      "exitCode": 0,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 11 мест",
+        "✅ G2 подписи карты: 0 коллизий — ishod: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "maccabim",
+      "pass": false,
+      "exitCode": 1,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 12 мест",
+        "❌ G2 подписи карты: 0 коллизий — maccabim: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "melachim",
+      "pass": false,
+      "exitCode": 1,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 17 мест",
+        "❌ G2 подписи карты: 0 коллизий — melachim: invalid=0, labels=0, label→marker=0, marker↔marker=7, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "nachalo",
+      "pass": true,
+      "exitCode": 0,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 9 мест",
+        "✅ G2 подписи карты: 0 коллизий — nachalo: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "pavel",
+      "pass": true,
+      "exitCode": 0,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 10 мест",
+        "✅ G2 подписи карты: 0 коллизий — pavel: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "revelation",
+      "pass": true,
+      "exitCode": 0,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 7 мест",
+        "✅ G2 подписи карты: 0 коллизий — revelation: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "shoftim",
+      "pass": false,
+      "exitCode": 1,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 12 мест",
+        "❌ G2 подписи карты: 0 коллизий — shoftim: invalid=0, labels=0, label→marker=0, marker↔marker=4, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "shvatim",
+      "pass": false,
+      "exitCode": 1,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 18 мест",
+        "❌ G2 подписи карты: 0 коллизий — shvatim: invalid=0, labels=0, label→marker=0, marker↔marker=1, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    },
+    {
+      "slug": "yeshua",
+      "pass": false,
+      "exitCode": 1,
+      "lines": [
+        "✅ G1 route.json валиден (MapEngine.validateRoute) — 15 мест",
+        "❌ G2 подписи карты: 0 коллизий — yeshua: invalid=0, labels=0, label→marker=0, marker↔marker=25, clipped=0, safe=0",
+        "✅ G5a координаты route↔реестр — ✅ ATLAS PLACEMENT CONSISTENCY: дрейфа нет (127 размещений)",
+        "✅ G5a-инвариант деривации —    multi-map размещений проверено:  14 (мягкий инвариант)",
+        "✅ G2-контракт решения —    отрицательный контроль: issueCount=1, markerPairs=1",
+        "✅ G2-контракт модели —    audit:  MARKER_R=8 · DOT_R=4.8 · classification dot-overlap / decoration-clash",
+        "✅ G2 куча маркеров — ✅ ATLAS MARKER PILE: неосознанных куч нет (43 осознанных)",
+        "✅ G2-контракт кучи —    движок: resolveTapTarget:2399 + pileTapState cycle-tap, MARKER_TAP_RADIUS=26",
+        "  G3 мобильный контракт (390×844: полноэкран, таргеты ≥44px)",
+        "  G5 3-секундный тест истории с обзора (1280×900)"
+      ]
+    }
+  ],
+  "pr2623GatePassCount": 5,
+  "pr2623GateFailCount": 6,
+  "markerCollisionsSummary": {
+    "totalNearCollisionsUnder18Svg": 45,
+    "totalDotOverlapsUnder9_6Svg": 27,
+    "zeroOffsetSameAnchorNoLeaderCount": 4,
+    "zeroOffsetPairs": [
+      {
+        "slug": "melachim",
+        "a": "shechem_kings",
+        "b": "samaria",
+        "distSvg": 10.63,
+        "dotOverlap": false,
+        "aAnchor": null,
+        "bAnchor": null,
+        "aLeader": false,
+        "bLeader": false,
+        "sameAnchorNoLeaderZeroOffset": true
+      },
+      {
+        "slug": "melachim",
+        "a": "megiddo_kings",
+        "b": "jezreel",
+        "distSvg": 15.52,
+        "dotOverlap": false,
+        "aAnchor": null,
+        "bAnchor": null,
+        "aLeader": false,
+        "bLeader": false,
+        "sameAnchorNoLeaderZeroOffset": true
+      },
+      {
+        "slug": "shoftim",
+        "a": "timnah",
+        "b": "sorek",
+        "distSvg": 8.06,
+        "dotOverlap": true,
+        "aAnchor": null,
+        "bAnchor": null,
+        "aLeader": false,
+        "bLeader": false,
+        "sameAnchorNoLeaderZeroOffset": true
+      },
+      {
+        "slug": "yeshua",
+        "a": "nazareth",
+        "b": "nain",
+        "distSvg": 10.3,
+        "dotOverlap": false,
+        "aAnchor": null,
+        "bAnchor": null,
+        "aLeader": false,
+        "bLeader": false,
+        "sameAnchorNoLeaderZeroOffset": true
+      }
+    ]
+  },
+  "screenSpaceVsSvgAuditByMap": [
+    {
+      "slug": "avraam",
+      "placesCount": 22,
+      "nearCollisions": 0,
+      "dotOverlaps": 0,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 42.9,
+      "screenSpaceLabelOverlapsIfReadable10px": 7
+    },
+    {
+      "slug": "early-church",
+      "placesCount": 11,
+      "nearCollisions": 3,
+      "dotOverlaps": 3,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 49.8,
+      "screenSpaceLabelOverlapsIfReadable10px": 7
+    },
+    {
+      "slug": "ishod",
+      "placesCount": 11,
+      "nearCollisions": 0,
+      "dotOverlaps": 0,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 37.1,
+      "screenSpaceLabelOverlapsIfReadable10px": 1
+    },
+    {
+      "slug": "maccabim",
+      "placesCount": 12,
+      "nearCollisions": 3,
+      "dotOverlaps": 1,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 33.4,
+      "screenSpaceLabelOverlapsIfReadable10px": 7
+    },
+    {
+      "slug": "melachim",
+      "placesCount": 17,
+      "nearCollisions": 7,
+      "dotOverlaps": 3,
+      "unseparatedZeroOffsetPairs": 2,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 29.5,
+      "screenSpaceLabelOverlapsIfReadable10px": 15
+    },
+    {
+      "slug": "nachalo",
+      "placesCount": 9,
+      "nearCollisions": 0,
+      "dotOverlaps": 0,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 42,
+      "screenSpaceLabelOverlapsIfReadable10px": 2
+    },
+    {
+      "slug": "pavel",
+      "placesCount": 10,
+      "nearCollisions": 0,
+      "dotOverlaps": 0,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 35.1,
+      "screenSpaceLabelOverlapsIfReadable10px": 1
+    },
+    {
+      "slug": "revelation",
+      "placesCount": 7,
+      "nearCollisions": 0,
+      "dotOverlaps": 0,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 29.7,
+      "screenSpaceLabelOverlapsIfReadable10px": 3
+    },
+    {
+      "slug": "shoftim",
+      "placesCount": 12,
+      "nearCollisions": 5,
+      "dotOverlaps": 1,
+      "unseparatedZeroOffsetPairs": 1,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 33,
+      "screenSpaceLabelOverlapsIfReadable10px": 12
+    },
+    {
+      "slug": "shvatim",
+      "placesCount": 18,
+      "nearCollisions": 1,
+      "dotOverlaps": 0,
+      "unseparatedZeroOffsetPairs": 0,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 34.4,
+      "screenSpaceLabelOverlapsIfReadable10px": 14
+    },
+    {
+      "slug": "yeshua",
+      "placesCount": 15,
+      "nearCollisions": 26,
+      "dotOverlaps": 19,
+      "unseparatedZeroOffsetPairs": 1,
+      "fontPxDesktopOverview": 6.29,
+      "fontPxMobileOverview": 2.05,
+      "avgLabelPxDesktop": 49.3,
+      "screenSpaceLabelOverlapsIfReadable10px": 42
+    }
+  ],
+  "browserContractGap": {
+    "workflowTriggersOnlyMarkerPlacementBrowserTest": true,
+    "atlasGateConfirmsStaticContractsNotInCiYet": true,
+    "fixtureMountsOtherRoutesOntoIshod": true,
+    "nativePagesTested": [
+      "avraam",
+      "ishod"
+    ],
+    "fixtureMountedRoutesCount": 9,
+    "checksLabelsOrDeclutterInBrowser": true
+  },
+  "levant10PlacesAudit": [
+    {
+      "id": "benjamin",
+      "name": "Вениамин",
+      "canonical": {
+        "x": 624,
+        "y": 812
+      },
+      "labelsLevantEntry": null,
+      "avraamLegacy": null,
+      "avraamW13": null,
+      "deltaCanonVsW13SvgUnits": null,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 32.956,
+        "lon": 34.554
+      }
+    },
+    {
+      "id": "carmel",
+      "name": "Кармил",
+      "canonical": {
+        "x": 606,
+        "y": 688
+      },
+      "labelsLevantEntry": {
+        "x": 571.59,
+        "y": 678,
+        "anchor": "n",
+        "zbucket": "mid"
+      },
+      "avraamLegacy": null,
+      "avraamW13": null,
+      "deltaCanonVsW13SvgUnits": null,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 34.215,
+        "lon": 34.336
+      }
+    },
+    {
+      "id": "ephraim",
+      "name": "Ефрем",
+      "canonical": {
+        "x": 601,
+        "y": 760
+      },
+      "labelsLevantEntry": null,
+      "avraamLegacy": null,
+      "avraamW13": null,
+      "deltaCanonVsW13SvgUnits": null,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 33.484,
+        "lon": 34.275
+      }
+    },
+    {
+      "id": "kishon",
+      "name": "Поток Киссон",
+      "canonical": {
+        "x": 600,
+        "y": 687
+      },
+      "labelsLevantEntry": null,
+      "avraamLegacy": null,
+      "avraamW13": null,
+      "deltaCanonVsW13SvgUnits": null,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 34.225,
+        "lon": 34.263
+      }
+    },
+    {
+      "id": "lahairoi",
+      "name": "Беэр-лахай-рои",
+      "canonical": {
+        "x": 524,
+        "y": 924
+      },
+      "labelsLevantEntry": {
+        "x": 357.9799999999999,
+        "y": 916.56,
+        "anchor": "nw",
+        "zbucket": "close"
+      },
+      "avraamLegacy": {
+        "x": 524,
+        "y": 924
+      },
+      "avraamW13": {
+        "x": 605.7970739130437,
+        "y": 1035.4767965340004
+      },
+      "deltaCanonVsW13SvgUnits": 138.27,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 31.819,
+        "lon": 33.343
+      }
+    },
+    {
+      "id": "manasseh-n",
+      "name": "Манассия (запад)",
+      "canonical": {
+        "x": 610,
+        "y": 726
+      },
+      "labelsLevantEntry": null,
+      "avraamLegacy": null,
+      "avraamW13": null,
+      "deltaCanonVsW13SvgUnits": null,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 33.829,
+        "lon": 34.384
+      }
+    },
+    {
+      "id": "naphtali",
+      "name": "Неффалим",
+      "canonical": {
+        "x": 640,
+        "y": 628
+      },
+      "labelsLevantEntry": null,
+      "avraamLegacy": null,
+      "avraamW13": null,
+      "deltaCanonVsW13SvgUnits": null,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 34.824,
+        "lon": 34.747
+      }
+    },
+    {
+      "id": "reuben",
+      "name": "Рувим",
+      "canonical": {
+        "x": 679,
+        "y": 822
+      },
+      "labelsLevantEntry": null,
+      "avraamLegacy": null,
+      "avraamW13": null,
+      "deltaCanonVsW13SvgUnits": null,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 32.855,
+        "lon": 35.219
+      }
+    },
+    {
+      "id": "sodom",
+      "name": "Содом и Гоморра",
+      "canonical": {
+        "x": 658,
+        "y": 866
+      },
+      "labelsLevantEntry": {
+        "x": 681.6799999999998,
+        "y": 851.85,
+        "anchor": "e",
+        "zbucket": "close"
+      },
+      "avraamLegacy": {
+        "x": 658,
+        "y": 866
+      },
+      "avraamW13": {
+        "x": 697.9792913043482,
+        "y": 984.1595022437508
+      },
+      "deltaCanonVsW13SvgUnits": 124.74,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 32.408,
+        "lon": 34.965
+      }
+    },
+    {
+      "id": "zoar",
+      "name": "Цоар",
+      "canonical": {
+        "x": 652,
+        "y": 893
+      },
+      "labelsLevantEntry": {
+        "x": 599.32,
+        "y": 901.25,
+        "anchor": "w",
+        "zbucket": "close"
+      },
+      "avraamLegacy": {
+        "x": 652,
+        "y": 893
+      },
+      "avraamW13": {
+        "x": 701.1542739130433,
+        "y": 1001.0606505538659
+      },
+      "deltaCanonVsW13SvgUnits": 118.71,
+      "w13ImpliedLatLonAtCanon": {
+        "lat": 32.134,
+        "lon": 34.893
+      }
+    }
+  ],
+  "avraamFrameComparison": [
+    {
+      "id": "ur",
+      "legacy": {
+        "x": 1710,
+        "y": 897,
+        "impliedW13": {
+          "lat": 32.093,
+          "lon": 47.7
+        }
+      },
+      "w13": {
+        "x": 1578.1932,
+        "y": 1008.4167959159349,
+        "impliedW13": {
+          "lat": 30.962,
+          "lon": 46.104
+        }
+      },
+      "deltaSvg": 172.59
+    },
+    {
+      "id": "harran",
+      "legacy": {
+        "x": 1003,
+        "y": 194,
+        "impliedW13": {
+          "lat": 39.23,
+          "lon": 39.142
+        }
+      },
+      "w13": {
+        "x": 994.0120956521739,
+        "y": 427.0504293054713,
+        "impliedW13": {
+          "lat": 36.864,
+          "lon": 39.033
+        }
+      },
+      "deltaSvg": 233.22
+    },
+    {
+      "id": "shechem",
+      "legacy": {
+        "x": 628,
+        "y": 748,
+        "impliedW13": {
+          "lat": 33.606,
+          "lon": 34.602
+        }
+      },
+      "w13": {
+        "x": 684.160591304348,
+        "y": 885.1555095484784,
+        "impliedW13": {
+          "lat": 32.214,
+          "lon": 35.282
+        }
+      },
+      "deltaSvg": 148.21
+    },
+    {
+      "id": "hebron",
+      "legacy": {
+        "x": 610,
+        "y": 829,
+        "impliedW13": {
+          "lat": 32.784,
+          "lon": 34.384
+        }
+      },
+      "w13": {
+        "x": 669.5712347826087,
+        "y": 949.8771186883193,
+        "impliedW13": {
+          "lat": 31.557,
+          "lon": 35.105
+        }
+      },
+      "deltaSvg": 134.76
+    },
+    {
+      "id": "beersheba",
+      "legacy": {
+        "x": 584,
+        "y": 864,
+        "impliedW13": {
+          "lat": 32.428,
+          "lon": 34.069
+        }
+      },
+      "w13": {
+        "x": 647.720986956522,
+        "y": 980.590665592905,
+        "impliedW13": {
+          "lat": 31.245,
+          "lon": 34.841
+        }
+      },
+      "deltaSvg": 132.87
+    },
+    {
+      "id": "lahairoi",
+      "legacy": {
+        "x": 524,
+        "y": 924,
+        "impliedW13": {
+          "lat": 31.819,
+          "lon": 33.343
+        }
+      },
+      "w13": {
+        "x": 605.7970739130437,
+        "y": 1035.4767965340004,
+        "impliedW13": {
+          "lat": 30.688,
+          "lon": 34.333
+        }
+      },
+      "deltaSvg": 138.27
+    },
+    {
+      "id": "sodom",
+      "legacy": {
+        "x": 658,
+        "y": 866,
+        "impliedW13": {
+          "lat": 32.408,
+          "lon": 34.965
+        }
+      },
+      "w13": {
+        "x": 697.9792913043482,
+        "y": 984.1595022437508,
+        "impliedW13": {
+          "lat": 31.208,
+          "lon": 35.449
+        }
+      },
+      "deltaSvg": 124.74
+    },
+    {
+      "id": "zoar",
+      "legacy": {
+        "x": 652,
+        "y": 893,
+        "impliedW13": {
+          "lat": 32.134,
+          "lon": 34.893
+        }
+      },
+      "w13": {
+        "x": 701.1542739130433,
+        "y": 1001.0606505538659,
+        "impliedW13": {
+          "lat": 31.037,
+          "lon": 35.488
+        }
+      },
+      "deltaSvg": 118.71
+    }
+  ],
+  "patch04Verification": {
+    "gitApplyCheck": true,
+    "gitApplySuccess": true,
+    "l0CandidateCount": 10,
+    "l0NavigableBefore": 6,
+    "l0NavigableAfter": 10,
+    "josephToJesusBefore": -1,
+    "josephToJesusAfter": 1,
+    "jesusUpToJosephBefore": -1,
+    "jesusUpToJosephAfter": 0,
+    "multiRefEdgesPreserved": true
+  },
+  "patch05Verification": {
+    "gitApplyCheck": true,
+    "gitApplySuccess": true,
+    "totalNotes": 116,
+    "uniqueMarkerLabelsBefore": 115,
+    "uniqueMarkerLabelsAfter": 116,
+    "uniqueBackLinkLabelsBefore": 115,
+    "uniqueBackLinkLabelsAfter": 116,
+    "doveVisibleOrdinalsKeptNull": true,
+    "doveLabelsAfter": [
+      "Пояснение переводчика 1",
+      "Пояснение переводчика 2"
+    ],
+    "doveBackLabelsAfter": [
+      "Вернуться к пояснению 1",
+      "Вернуться к пояснению 2"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "2026-12-13-w14-scan-fixtures-1",
+  "syntheticScan": true,
+  "fontPath": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "fontKind": "system-dejavu",
+  "pageCount": 4,
+  "mergedPdf": "/tmp/arena-w14-replay/fixtures/scanned.pdf",
+  "mergedPdfSha256": "a3b9d8d3630968bbb952872a8ee0c45dbcec6fb9ec010d1c39e7e2a4ff6dc5f5",
+  "mergedPdfBytes": 137453,
+  "pypdfExtractedChars": 0,
+  "pypdfExtractedText": "",
+  "expectedPhrases": [
+    "ARENA W14 OCR 2026",
+    "CLEAN PREFIX REPLAY 42",
+    "SCANNED PAGE THREE",
+    "LOCAL DJVU OCR ROUTE"
+  ],
+  "textLayerAbsent": true,
+  "pages": [
+    {
+      "page": 1,
+      "phrase": "ARENA W14 OCR 2026",
+      "png": "/tmp/arena-w14-replay/fixtures/pages/page-01.png",
+      "pngSha256": "c954b3a08b6a139f4f1e17a83201bbdf5b7ba8d99ebb70870cbf109e2405299b",
+      "pngBytes": 28125,
+      "pdf": "/tmp/arena-w14-replay/fixtures/pages/page-01.pdf",
+      "pdfSha256": "dfe0c207c60485960cacabd4ac7e84e2c4905f10b43580d5cb92245553eb4232"
+    },
+    {
+      "page": 2,
+      "phrase": "CLEAN PREFIX REPLAY 42",
+      "png": "/tmp/arena-w14-replay/fixtures/pages/page-02.png",
+      "pngSha256": "0b09ebe62ca2b6c45970e3ebdeeac94dc056eedcb53d0a7c73102e68d2c04a98",
+      "pngBytes": 26540,
+      "pdf": "/tmp/arena-w14-replay/fixtures/pages/page-02.pdf",
+      "pdfSha256": "4015afa7cae3a7e5f49e4cd4159ceeb5b43b634586e41a8a1ad6cdd49200949e"
+    },
+    {
+      "page": 3,
+      "phrase": "SCANNED PAGE THREE",
+      "png": "/tmp/arena-w14-replay/fixtures/pages/page-03.png",
+      "pngSha256": "eaa89a1c43582c3b202a2f63defccdd64f152aa00b9c17f4c2804b19286081d5",
+      "pngBytes": 26263,
+      "pdf": "/tmp/arena-w14-replay/fixtures/pages/page-03.pdf",
+      "pdfSha256": "8fdd84594e27023c36a0bd93819af9661956450c66c18228d40fa3e551f2f402"
+    },
+    {
+      "page": 4,
+      "phrase": "LOCAL DJVU OCR ROUTE",
+      "png": "/tmp/arena-w14-replay/fixtures/pages/page-04.png",
+      "pngSha256": "79093c35ea834308702ffbf5c182cde1109a865f0ca6a9ecf5bea7e4cc12d53a",
+      "pngBytes": 25505,
+      "pdf": "/tmp/arena-w14-replay/fixtures/pages/page-04.pdf",
+      "pdfSha256": "2e4b2655c7d161103372576146c7eedaa96878a2e127ac9c175b73678f4049f4"
+    }
+  ]
+}

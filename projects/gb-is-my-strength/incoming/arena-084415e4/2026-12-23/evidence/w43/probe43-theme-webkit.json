@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "wave": 43,
+  "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "engine": "webkit",
+  "date": "2026-12-29",
+  "purpose": "SVG-detach theme-toggle witness for GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE (wave-64/65 row)"
+ },
+ "routes": [
+  {
+   "route": "rodosloviye",
+   "initial": {
+    "darkRoot": false,
+    "htmlClass": "",
+    "legacyTheme": "light",
+    "canonicalTheme": "light",
+    "canonErr": null
+   },
+   "locate": {
+    "found": true,
+    "visible": true,
+    "btnRect": {
+     "x": 328,
+     "y": 22,
+     "w": 44,
+     "h": 44
+    },
+    "pathRect": {
+     "x": 342,
+     "y": 36,
+     "w": 16,
+     "h": 16
+    },
+    "svgRect": {
+     "x": 339,
+     "y": 33,
+     "w": 22,
+     "h": 22
+    },
+    "pathConnected": true,
+    "btnLabel": "Переключить тему"
+   },
+   "pathTap": {
+    "center": {
+     "x": 350,
+     "y": 44
+    },
+    "hit": {
+     "tag": "path",
+     "cls": "",
+     "inThemeBtn": true,
+     "isPath": true
+    },
+    "after": {
+     "darkRoot": true,
+     "htmlClass": "dark",
+     "legacyTheme": "dark",
+     "canonicalTheme": "light",
+     "canonErr": null
+    },
+    "afterReload": {
+     "darkRoot": false,
+     "htmlClass": "",
+     "legacyTheme": "light",
+     "canonicalTheme": "light",
+     "canonErr": null
+    }
+   },
+   "edgeControl": {
+    "locate": {
+     "found": true,
+     "visible": true,
+     "btnRect": {
+      "x": 328,
+      "y": 22,
+      "w": 44,
+      "h": 44
+     },
+     "pathRect": {
+      "x": 342,
+      "y": 36,
+      "w": 16,
+      "h": 16
+     },
+     "svgRect": {
+      "x": 339,
+      "y": 33,
+      "w": 22,
+      "h": 22
+     },
+     "pathConnected": true,
+     "btnLabel": "Переключить тему"
+    },
+    "point": {
+     "x": 330,
+     "y": 24,
+     "hit": {
+      "tag": "BUTTON",
+      "cls": "gb-fc-btn gb-fc-theme",
+      "inThemeBtn": true,
+      "isPath": false
+     }
+    },
+    "after": {
+     "darkRoot": true,
+     "htmlClass": "dark",
+     "legacyTheme": "dark",
+     "canonicalTheme": "dark",
+     "canonErr": null
+    },
+    "afterReload": {
+     "darkRoot": true,
+     "htmlClass": "dark",
+     "legacyTheme": "dark",
+     "canonicalTheme": "dark",
+     "canonErr": null
+    }
+   },
+   "keyboardControl": {
+    "focused": true,
+    "after": {
+     "darkRoot": true,
+     "htmlClass": "dark",
+     "legacyTheme": "dark",
+     "canonicalTheme": "dark",
+     "canonErr": null
+    },
+    "afterReload": {
+     "darkRoot": true,
+     "htmlClass": "dark",
+     "legacyTheme": "dark",
+     "canonicalTheme": "dark",
+     "canonErr": null
+    }
+   }
+  },
+  {
+   "route": "series-gill",
+   "initial": {
+    "darkRoot": false,
+    "htmlClass": "",
+    "legacyTheme": "light",
+    "canonicalTheme": "light",
+    "canonErr": null
+   },
+   "locate": {
+    "found": false
+   }
+  }
+ ]
+}

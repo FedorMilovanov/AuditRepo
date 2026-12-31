@@ -3,9 +3,12 @@
   "checks": [
     {
       "surface": "genealogy-desktop",
-      "l0Marks": 392,
-      "minimapPopulated": 102,
-      "l0FanMarks": 472,
+      "l0Marks": 202,
+      "l0CollapsedFanStubs": 0,
+      "l0CollapsedDots": 0,
+      "l0DirectPersonPreservesOverview": true,
+      "minimapPopulated": 62,
+      "l0FanMarks": 326,
       "fanMembersBeforeMore": 31,
       "fanMoreCount": 2,
       "fanMembersAfterMore": 51,
@@ -54,6 +57,13 @@
       "saCount": 54,
       "greedyCount": 48,
       "renderedScreenLabelOverlapsAtSa": 0,
+      "w13Check": {
+        "present": true,
+        "markers": 18,
+        "contextMarkers": 2,
+        "stages": 8,
+        "hudText": "ASTRO W13 (W13): 22 мест (19 route + 3 context) · 38 фото · 5 сюжетов · 8 стилей A–H · geometryPending\n           MapEngine 0.61.0 · ane-core-study: uncalibrated · Рельеф: Mapzen/USGS/NOAA WebP"
+      },
       "pihahirothPointCount": 0,
       "corridorCount": 3,
       "shvatimRegionCount": 13,

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "2026-12-15-w20c-owner-instructions-1",
+  "authorization": "Current user message explicitly required reading and incorporating all new 15 December 2026 owner instructions; GitHub comments were read as owner directives in that bounded scope.",
+  "readFully": true,
+  "repositoryWideIssueCommentCountSince2026-12-15": 98,
+  "ownerDirectiveCount": 9,
+  "ownerDirectives": [
+    {
+      "id": 7730581771,
+      "createdAt": "2026-12-15T09:48:02Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/742#issuecomment-7730581771",
+      "lane": "G09/REF09",
+      "decision": "Read-only current-card clarification; TACTILE #2536 remains reference material, no Product transplant."
+    },
+    {
+      "id": 7730614344,
+      "createdAt": "2026-12-15T09:49:17Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/734#issuecomment-7730614344",
+      "lane": "G09/MapEngine",
+      "decision": "Read-only W13 re-anchor; old Product main 03a4b617 and PR #2570 candidate are not current release witnesses."
+    },
+    {
+      "id": 7730913728,
+      "createdAt": "2026-12-15T10:00:19Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/734#issuecomment-7730913728",
+      "lane": "r13 visual verification",
+      "decision": "Verification-only release check; owner/MAX ATLAS retain art and edition-policy decisions."
+    },
+    {
+      "id": 7740526746,
+      "createdAt": "2026-12-15T15:40:49Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7740526746",
+      "lane": "assistant remediation",
+      "decision": "Assistant prepares narrow remediation on its own branch and requests serialization before integration; Writer Lease #762 unchanged."
+    },
+    {
+      "id": 7740866904,
+      "createdAt": "2026-12-15T15:51:49Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/763#issuecomment-7740866904",
+      "lane": "PR #763",
+      "decision": "Other-lane owner routing: update only #763 evidence, separate ASTRO W13/candidate/production MAIN, add photo-provenance finding, no new PR or GB Product edit."
+    },
+    {
+      "id": 7740868168,
+      "createdAt": "2026-12-15T15:51:51Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7740868168",
+      "lane": "PR #762 + assistant",
+      "decision": "Bounded remediation continuation; priority W16-AUDIT-26/27, then 03/04/06/14/18/20/22, then W19 methodology; one writer per file, assistant independent controls, no second PR, no direct push of WIP into #762, integration only after Writer Lease serialization."
+    },
+    {
+      "id": 7740869418,
+      "createdAt": "2026-12-15T15:51:54Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/issues/609#issuecomment-7740869418",
+      "lane": "RESEARCHER + HELPER via #609",
+      "decision": "Other-lane read-only W13 photo-provenance ledger; do not modify Product, route, registry, generated assets, CI or production; do not create a new PR."
+    },
+    {
+      "id": 7741671098,
+      "createdAt": "2026-12-15T16:18:05Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7741671098",
+      "lane": "assistant handoff",
+      "decision": "WIP branch arena/01fd2e2e-auditrepo at 9512486 not ready for integration; one expected failure remains for W13 fixed-results writes; needs serialized ownership review."
+    },
+    {
+      "id": 7742443304,
+      "createdAt": "2026-12-15T16:43:55Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7742443304",
+      "lane": "W20B self-report",
+      "decision": "Historical W20B delivery comment; W20C must supersede the narrow W13 retirement claim after serialized integration."
+    }
+  ],
+  "relatedDiscussions": [
+    {
+      "ref": "PR #762",
+      "role": "this writer lane",
+      "read": "all 67 issue comments, 9 reviews, 10 review comments"
+    },
+    {
+      "ref": "PR #763",
+      "role": "other writer lane",
+      "read": "body, 3 comments, 22-file list, exact-head CI success"
+    },
+    {
+      "ref": "issue #609",
+      "role": "shared handoff / other research lane",
+      "read": "body and 445-comment archive boundary; new owner routing read fully"
+    },
+    {
+      "ref": "issue #688",
+      "role": "closed owner directive",
+      "read": "body"
+    },
+    {
+      "ref": "GB#2570 comment 7737454524",
+      "role": "photo-provenance source",
+      "read": "full body; three credit contradictions and 0/36 registry coverage gap"
+    },
+    {
+      "ref": "GB product PR #2570",
+      "role": "release fact",
+      "read": "merged at 14:06:58Z, merge commit equals current GB MAIN 7de3dfaf"
+    },
+    {
+      "ref": "GB deployment run 49558808964",
+      "role": "release witness",
+      "read": "success on 7de3dfaf"
+    },
+    {
+      "ref": "assistant WIP tests",
+      "role": "independent controls",
+      "read": "test_arena_remediation_wip.py, 382 lines"
+    },
+    {
+      "ref": "PR #764",
+      "role": "other writer lane",
+      "read": "body, zero comments, exact-head CI success; PR merged into MAIN at 17:41:30Z after reading"
+    }
+  ],
+  "acceptanceConstraints": [
+    "No duplicate PRs, branches, matrices or tasks.",
+    "Do not violate another executor's Writer Lease.",
+    "Do not bypass protective gates or declare PASS without exact-HEAD evidence.",
+    "Continue real work and close root causes; do not stop at reading or retelling.",
+    "At external CI/another executor waits, switch to independent authorized work.",
+    "Do not publish intermediate comments for reporting.",
+    "Historical receipts remain immutable; new results are dated and separate.",
+    "CORE, Operating Model, validator and workflows remain untouched.",
+    "Product repository remains read-only for this audit mission."
+  ],
+  "systemBoundary": "Arena session remains pinned to arena/c13e3c10-auditrepo / PR #762; another branch was fetched read-only but never checked out, committed or pushed.",
+  "lateIndependentControlsRead": true,
+  "lateIndependentControlIds": [
+    7743329859,
+    7743347221,
+    7743372676
+  ],
+  "lateIndependentControls": [
+    {
+      "id": 7743329859,
+      "createdAt": "2026-12-15T17:13:31Z",
+      "finding": "W20B W13 retirement guard was CLI-only; importing four smoke scripts could still reach destructive top-level shutil.rmtree(WORK).",
+      "criterion": "unconditional import/CLI fail-closed guard plus import negative controls and sentinel preservation"
+    },
+    {
+      "id": 7743347221,
+      "createdAt": "2026-12-15T17:14:06Z",
+      "finding": "check_cold_start.reserve_output closed the descriptor; write_receipt_safely reopened the path, allowing replacement/symlink redirection.",
+      "criterion": "retain open descriptor or verify object identity without following symlinks before writing; test reserved-path replacement and positive case"
+    },
+    {
+      "id": 7743372676,
+      "createdAt": "2026-12-15T17:14:58Z",
+      "finding": "validate_real_agent_submission counted self-declared digests as verified and ignored localRecompute BLOCKED.",
+      "criterion": "separate self-declaration from independent recompute, account for source availability and keep missing telemetry NOT_TESTED/PARTIAL"
+    }
+  ]
+}

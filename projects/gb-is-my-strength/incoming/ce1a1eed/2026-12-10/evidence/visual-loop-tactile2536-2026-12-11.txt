@@ -234,3 +234,106 @@ family path suspects now replaced by chrome×node pairs. P1 legal/landscape/
 fan-feature closed by my witnesses. Art/visual verdict still owner-only;
 eyeball of JPEGs still blocked by the session viewer glitch — numbers from
 live DOM; frames md5-saved (13 new: w-*.jpg + w-landscape-844x390.jpg).
+
+== ADDENDUM 4 (2026-12-12 03:00) — W453 fix head `63c03fcd10475f20b7d857cf005c208b58b8e469` ==
+Commit: «resolve W453 visual loop overlaps, REF09 mobile layout, and F-C2
+theme chrome clearance». Worktree + dev :4322 on 63c03fcd.
+
+**F-C2: CLOSED** — explicit CSS reserves a top-right corridor for the shared
+floating theme/search cluster when spatial atlas is mounted
+(`body:has([data-g09-spatial]) #gbFloatingControls`, comment says "F-C2
+zero-overlap"): box matrix reports **0 overlaps in every non-family scene**
+(desktop 80 boxes, dark, mobile; tribes desktop 68 / mobile 23 → 0).
+
+**My fan-leaf crowding (18×456): CLOSED** — l0-desktop box overlaps 19 → **0**
+(boxes still 80 = the leaves remain interactive targets, now non-overlapping).
+
+**L0 anchor text regression (×4): CLOSED** — text-leaf overlaps 4 → **0**
+(leaves 106→154, hits 49; light AND dark).
+
+**Control×scene dead-zones (tribes 6 / family chrome pairs): CLOSED on tribes**
+(0/0 desktop+mobile). Family chrome pairs gone too — see residual below.
+
+**Still CLOSED from prior rounds (re-witnessed):** legal-final click+Escape
+(hit=true, role=button, elementFromPoint→segment, inspector «Юридическая
+родительская связь» opens, Escape closes; rect 84×40); landscape 844×390
+(5/5 in-view ≥36px, min 53; my empty-rect drag pans 42.3 → −197.7).
+
+**Full matrix on 63c03fcd (all 200 / 0 err / 0 ovf):** L0 d/dark 0 text
+(154 leaves), L0 mobile 0 (28), tribes d 0 (119), family d 0 (99), family
+mobile light/dark 0 (43 — REF09 mobile layout changed, leaves 50→43), dark
+htmlDark=true in both dark cells.
+
+**RESIDUAL (only remaining box class): l1-family 33 pairs — relation-edge hit
+bands**, e.g. «Основание связи: Иаков → Иосиф» × «Основание связи: Иаков →
+Вениамин» 26 095 px², «Супружеская связь: Иаков — Лия» × «…— Рахиль» 19 711,
+«Основание связи: Иаков → Иуда» × «Супружеская связь…» — wide edge-selection
+bands cross each other in the dense family graph (count unchanged 33 vs prior
+head, composition now labeled edge buttons instead of raw path/⚭). Impact:
+edge-click ambiguity at crossings (last-hit wins); needs either narrower
+bands, z-priority, or an honest "dense region — use inspector list" affordance.
+Frames: evidence/img/tactile/x-*.jpg (7, md5-unique) + w-landscape-844x390-63c03fcd.jpg.
+Limits unchanged: 1 run/cell; numbers from live DOM (viewer glitch persists).
+
+== ADDENDUM 5 (2026-12-12 morning) — ART-DIRECTION A/B/C (owner call) + L0→L2 regression witness ==
+Viewer channel RESTORED this session: all A-side originals (webp) and C-side
+frames (jpg) eyeballed directly — the long-standing viewer-glitch limit is
+lifted for these reads. Head: src-identical 63c03fcd == 8d09404d (delta =
+merge of main@517289d1a CI files only; corridor CSS unchanged).
+
+**ART-DIRECTION COMPARISON (A = REF originals /tmp/refs, C = 63c03fcd frames):**
+
+REF04 «От Адама до Иисуса Христа» vs C-L0 (x-l0-d):
+- MATCH: epoch rail (left) + navigator (right) + legend + warm parchment;
+  spine-with-side-clusters skeleton; honest «+N · всего M» labels.
+- GAPS: (1) A's editorial display serif title + crown ornament centered → C has
+  small left-aligned topbar title, no ornament; (2) A's gold icon-medallion
+  anchors give the spine hierarchy → C anchors are tiny circles, spine reads
+  thin at 55% fit; (3) A's symmetric decorative dot-fans create rhythm → C's
+  labeled leaf-cards are honest but read as flowchart (owner's exact words
+  confirmed by my own eyes); (4) C's two sidebars dominate while A gives the
+  center ~70% white card field; (5) secondary labels (refs, «в срезе») are
+  micro-type at fit zoom.
+- ART FIXES: editorial title band; fit 65–75% with detail labels at zoom≥0.8;
+  icon medallions on spine anchors; slim right rail on L0.
+
+REF06 «12 Колен Израилявых — РАСШИРЕННЫЙ ВИД» vs C-tribes (x-tr-d):
+- MATCH: best of three — Jacob medallion + numbered 1–12 cards + spokes +
+  Священническая/Мессианская callouts with lineage chain + legend. Skeleton = A.
+- GAPS: (1) A's Jacob PORTRAIT medallion = human focal point → C ladder icon;
+  (2) A's large numbered color medallions → C tiny badges on cards; (3) A's
+  tribe round icons → C small chips; (4) A's editorial title banner + top note
+  (Быт 35:22–26) + bottom note (Иосиф double-portion) → C has none; (5) C's
+  radial occupies ~55% of canvas with empty margins (my eyes confirm MAX's
+  «visually undersized»); (6) A's callout cards have icon blocks → C compact.
+- ART FIXES: portrait/medallion focal, number medallions, note banners,
+  scale radial to ~75% of canvas.
+
+REF09 «Авраам и его семья» vs C-family (x-fa-d):
+- MATCH: generation hierarchy preserved, honest missing-person footnote,
+  person cards with role+ref, dashed secondary links, legend.
+- GAPS: (1) A's PORTRAITS on every card (identity) → C icon-only; (2) A's
+  editorial sidebar title + breadcrumb → C topbar chip; (3) A's generation
+  chip-rows («Сыны Лии: Рувим…Завулон») → C flat card row without group
+  headers; (4) A's journey map → C navigator (no map); (5) C composition
+  left-shifted, empty right third; spouse markers weaker than A's ◇ badges.
+- ART FIXES: initial-medallions or portrait slots, generation group headers,
+  center the composition, spouse markers.
+
+Mobile L0 (x-l0-m): vertical compact stack, full-width cards, «8 поколений»
+pills — honest independent mobile adaptation (not scaled desktop) ✓.
+
+VERDICT (owner's question closed): structural fidelity to REF04/06/09 is GOOD
+and improving scene by scene; the remaining distance is the EDITORIAL/ART
+layer — typography hierarchy, medallions/portraits as focal weight, note
+banners, canvas dominance — exactly the four concrete fix-lists above. No
+further numeric gate rounds needed for the art question.
+
+**FUNCTIONAL REGRESSION WITNESS (MAX 03:40 source finding, my live proof):**
+Direct L0 → person «Ной (Быт 5:29)» click → level=l2, details drawer opens
+correctly (Ной, chronology, family), BUT the SVG scene is LOST:
+`[data-g09-spatial]` container persists (level=l2) with **svgChildCount=2
+(empty shell), visibleHitCount=0**; screenshot `x-l0tol2-regression.jpg`
+(md5 7fb54c949ea2) shows a fully blank canvas under «Персона L2 · детали».
+Reproduced once, deterministic per source (spatialScene pushPersonNav sets
+level l2 + clusterId null from L0; L1/L2 branches require resolved cluster).

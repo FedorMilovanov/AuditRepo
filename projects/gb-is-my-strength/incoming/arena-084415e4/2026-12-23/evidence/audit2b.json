@@ -1,0 +1,2024 @@
+{
+ "generatedAt": "2026-12-23T15:38:17.571Z",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "mobile": [
+  {
+   "theme": "light",
+   "dom": {
+    "badgeChain": [
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "text": "1×",
+      "role": null,
+      "aria": "Выбрать скорость, сейчас 1×",
+      "checked": null,
+      "pe": "auto",
+      "cursor": "pointer"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "reader-mobile-play-group mobile-playwrap",
+      "text": "1×",
+      "role": null,
+      "aria": null,
+      "checked": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "HEADER",
+      "cls": "mobile-top-bar",
+      "text": "Аналитикаfunction e(){document.querySelectorAll(`[",
+      "role": null,
+      "aria": null,
+      "checked": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "SECTION",
+      "cls": "mobile-chrome",
+      "text": "Аналитикаfunction e(){document.querySelectorAll(`[",
+      "role": null,
+      "aria": "Мобильная навигация страницы",
+      "checked": null,
+      "pe": "auto",
+      "cursor": "auto"
+     }
+    ],
+    "chip": {
+     "tag": "SPAN",
+     "cls": "reader-mobile-speed-chip",
+     "text": "1×",
+     "role": null,
+     "aria": null,
+     "checked": null,
+     "pe": "none",
+     "cursor": "default"
+    },
+    "chipHTML": "<span class=\"reader-mobile-speed-chip\" aria-hidden=\"true\">1×</span>",
+    "rate": {
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "text": "0.75×",
+     "role": "radio",
+     "aria": null,
+     "checked": "false",
+     "pe": "none",
+     "cursor": "pointer"
+    },
+    "rateHTML": "<button type=\"button\" class=\"mobile-speed reader-mobile-speed-rate\" role=\"radio\" data-speed=\"0.75\" aria-checked=\"false\" tabindex=\"-1\">0.75×</button>",
+    "play": {
+     "tag": "BUTTON",
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "text": "",
+     "role": null,
+     "aria": "Озвучка",
+     "checked": null,
+     "pe": "auto",
+     "cursor": "pointer"
+    },
+    "badgeHTML": "<button type=\"button\" class=\"reader-mobile-speed-badge mobile-spdbadge\" id=\"mobSpdBadge\" aria-controls=\"mobileSpeedrail\" aria-expanded=\"false\" aria-label=\"Выбрать скорость, сейчас 1×\"><span class=\"reader-mobile-speed-chip\" aria-hidden=\"true\">1×</span></button>"
+   },
+   "hitTestBadge": {
+    "tag": "BUTTON",
+    "cls": "reader-mobile-speed-badge mobile-spdbadge"
+   },
+   "panel": [
+    {
+     "value": "0.75",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 83,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "hitIsSelf": true,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 129,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "hitIsSelf": true,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1.25",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 175,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "hitIsSelf": true,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1.5",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 221,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "hitIsSelf": false,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1.75",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 267,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "hitIsSelf": false,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "2",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 313,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "hitIsSelf": false,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    }
+   ],
+   "panelContainerHTML": null,
+   "iteration": [
+    {
+     "selected": "initial",
+     "state": {
+      "chipText": "1×",
+      "chip": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1",
+       "1"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "1.25",
+     "state": {
+      "chipText": "1.25×",
+      "chip": {
+       "x": 224.5,
+       "y": 36,
+       "w": 35,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1.25",
+       "1.25"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "2",
+     "state": {
+      "chipText": "1.25×",
+      "chip": {
+       "x": 224.5,
+       "y": 36,
+       "w": 35,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1.25",
+       "1.25"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "1.5",
+     "state": {
+      "chipText": "1.25×",
+      "chip": {
+       "x": 224.5,
+       "y": 36,
+       "w": 35,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1.25",
+       "1.25"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "1",
+     "error": "option not visible"
+    }
+   ]
+  },
+  {
+   "theme": "dark",
+   "dom": {
+    "badgeChain": [
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "text": "1×",
+      "role": null,
+      "aria": "Выбрать скорость, сейчас 1×",
+      "checked": null,
+      "pe": "auto",
+      "cursor": "pointer"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "reader-mobile-play-group mobile-playwrap",
+      "text": "1×",
+      "role": null,
+      "aria": null,
+      "checked": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "HEADER",
+      "cls": "mobile-top-bar",
+      "text": "Аналитикаfunction e(){document.querySelectorAll(`[",
+      "role": null,
+      "aria": null,
+      "checked": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "SECTION",
+      "cls": "mobile-chrome",
+      "text": "Аналитикаfunction e(){document.querySelectorAll(`[",
+      "role": null,
+      "aria": "Мобильная навигация страницы",
+      "checked": null,
+      "pe": "auto",
+      "cursor": "auto"
+     }
+    ],
+    "chip": {
+     "tag": "SPAN",
+     "cls": "reader-mobile-speed-chip",
+     "text": "1×",
+     "role": null,
+     "aria": null,
+     "checked": null,
+     "pe": "none",
+     "cursor": "default"
+    },
+    "chipHTML": "<span class=\"reader-mobile-speed-chip\" aria-hidden=\"true\">1×</span>",
+    "rate": {
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "text": "0.75×",
+     "role": "radio",
+     "aria": null,
+     "checked": "false",
+     "pe": "none",
+     "cursor": "pointer"
+    },
+    "rateHTML": "<button type=\"button\" class=\"mobile-speed reader-mobile-speed-rate\" role=\"radio\" data-speed=\"0.75\" aria-checked=\"false\" tabindex=\"-1\">0.75×</button>",
+    "play": {
+     "tag": "BUTTON",
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "text": "",
+     "role": null,
+     "aria": "Озвучка",
+     "checked": null,
+     "pe": "auto",
+     "cursor": "pointer"
+    },
+    "badgeHTML": "<button type=\"button\" class=\"reader-mobile-speed-badge mobile-spdbadge\" id=\"mobSpdBadge\" aria-controls=\"mobileSpeedrail\" aria-expanded=\"false\" aria-label=\"Выбрать скорость, сейчас 1×\"><span class=\"reader-mobile-speed-chip\" aria-hidden=\"true\">1×</span></button>"
+   },
+   "hitTestBadge": {
+    "tag": "BUTTON",
+    "cls": "reader-mobile-speed-badge mobile-spdbadge"
+   },
+   "panel": [
+    {
+     "value": "0.75",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 83,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "hitIsSelf": true,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 129,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "hitIsSelf": true,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1.25",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 175,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "hitIsSelf": true,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1.5",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 221,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "hitIsSelf": false,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "1.75",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 267,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "hitIsSelf": false,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    },
+    {
+     "value": "2",
+     "tag": "BUTTON",
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "rect": {
+      "x": 313,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "hitIsSelf": false,
+     "clickAncestor": {
+      "tag": "BUTTON",
+      "cls": "mobile-speed reader-mobile-speed-rate"
+     },
+     "pe": "auto"
+    }
+   ],
+   "panelContainerHTML": null,
+   "iteration": [
+    {
+     "selected": "initial",
+     "state": {
+      "chipText": "1×",
+      "chip": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1",
+       "1"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "1.25",
+     "state": {
+      "chipText": "1.25×",
+      "chip": {
+       "x": 224.5,
+       "y": 36,
+       "w": 35,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1.25",
+       "1.25"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "2",
+     "state": {
+      "chipText": "1.25×",
+      "chip": {
+       "x": 224.5,
+       "y": 36,
+       "w": 35,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1.25",
+       "1.25"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "1.5",
+     "state": {
+      "chipText": "1.25×",
+      "chip": {
+       "x": 224.5,
+       "y": 36,
+       "w": 35,
+       "h": 15
+      },
+      "badge": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "settings": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "bookmark": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "checked": [
+       "1.25",
+       "1.25"
+      ],
+      "rateEcho": "0.75×"
+     }
+    },
+    {
+     "selected": "1",
+     "error": "option not visible"
+    }
+   ]
+  }
+ ],
+ "desktop": [
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "light",
+   "dom": {
+    "badgeChain": [
+     {
+      "tag": "SPAN",
+      "cls": "gbs-rail-spdbadge",
+      "text": "1×",
+      "role": null,
+      "aria": null,
+      "pe": "none",
+      "cursor": "auto"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "gbs-rail-playwrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■function e(){doc",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "DIV",
+      "cls": "gbs-theme-corner np-u-product-native-floating",
+      "text": "ТемаПоиск0.75×1×1.25×1.5×1.75×2×■functio",
+      "role": "complementary",
+      "aria": "Быстрые действия",
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "BODY",
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shel",
+      "text": "Перейти к содержимомуРазделы сайтаБыстро",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "HTML",
+      "cls": "",
+      "text": "(function (window, document) {\n  'use st",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     }
+    ],
+    "badgeHTML": "<span class=\"gbs-rail-spdbadge\" id=\"gbsRailSpdBadge\" aria-hidden=\"true\">1×</span>",
+    "railHTMLHead": "<div class=\"gbs-theme-corner np-u-product-native-floating\" data-fc-root=\"\" data-fc-variant=\"gill\" data-fc-mode=\"series-rich\" role=\"complementary\" aria-label=\"Быстрые действия\" data-np-pilot-docked=\"true\" data-np-u-native-floating=\"1\"><!-- «Наверх» — cluster-правила (floating-cluster.css «Скрытие старых\n       controls») прячут legacy #back-to-top, когда кластер активен, поэтому\n       scroll-top обязан жить в самом кластере. Контроллер уже диспетчерит\n       data-fc-action=\"scroll-top\" → scrollTop(). --><button class=\"gb-icon gb-theme-toggle\" data-fc-action=\"theme\" aria-label=\"Тема\" aria-pressed=\"false\" id=\"gbFcTheme\" title=\"Переключить тему\"><span class=\"theme-icon-sun\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4.5\"></circle><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"></path></svg></span><span class=\"theme-icon-moon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"></path></svg></span><span class=\"np-u-global-action-label\">Тема</span></button><button class=\"gb-icon\" data-fc-action=\"search\" aria-label=\"Поиск\" data-tip=\"Поиск\" id=\"gbFcSearch\" title=\"Поиск по сайту\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" ",
+    "railControls": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon gb-theme-toggle",
+      "aria": "Тема",
+      "text": "Тема"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Поиск",
+      "text": "Поиск"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember gbs-rail-ember",
+      "aria": "Озвучка",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 0.75×",
+      "text": "0.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "aria": "Скорость 1×",
+      "text": "1×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.25×",
+      "text": "1.25×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.5×",
+      "text": "1.5×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.75×",
+      "text": "1.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 2×",
+      "text": "2×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn gb-ember-expand__stop",
+      "aria": "Остановить озвучку",
+      "text": "■"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save",
+      "aria": "Добавить в Избранное",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Наверх",
+      "text": ""
+     }
+    ]
+   },
+   "clickTarget": {
+    "target": {
+     "tag": "SPAN",
+     "cls": "gbs-rail-spdbadge",
+     "aria": null
+    },
+    "x": 1300.703125,
+    "y": 221.5,
+    "hitTag": "DIV",
+    "hitCls": "gbs2-world"
+   },
+   "afterClick": {
+    "options": [
+     {
+      "value": "0.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 143,
+      "text": "0.75×"
+     },
+     {
+      "value": "1",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "x": 1231.9,
+      "y": 169,
+      "text": "1×"
+     },
+     {
+      "value": "1.25",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 195,
+      "text": "1.25×"
+     },
+     {
+      "value": "1.5",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 221,
+      "text": "1.5×"
+     },
+     {
+      "value": "1.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 247,
+      "text": "1.75×"
+     },
+     {
+      "value": "2",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 273,
+      "text": "2×"
+     }
+    ],
+    "visibleSpeedish": [
+     {
+      "cls": "gb-ember-wrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■"
+     },
+     {
+      "cls": "gb-ember gbs-rail-ember",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     }
+    ]
+   },
+   "iteration": [
+    {
+     "selected": "1.25",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "2",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "1",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "dark",
+   "dom": {
+    "badgeChain": [
+     {
+      "tag": "SPAN",
+      "cls": "gbs-rail-spdbadge",
+      "text": "1×",
+      "role": null,
+      "aria": null,
+      "pe": "none",
+      "cursor": "auto"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "gbs-rail-playwrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■function e(){doc",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "DIV",
+      "cls": "gbs-theme-corner np-u-product-native-floating",
+      "text": "ТемаПоиск0.75×1×1.25×1.5×1.75×2×■functio",
+      "role": "complementary",
+      "aria": "Быстрые действия",
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "BODY",
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shel",
+      "text": "Перейти к содержимомуРазделы сайтаБыстро",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "HTML",
+      "cls": "dark",
+      "text": "(function (window, document) {\n  'use st",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     }
+    ],
+    "badgeHTML": "<span class=\"gbs-rail-spdbadge\" id=\"gbsRailSpdBadge\" aria-hidden=\"true\">1×</span>",
+    "railHTMLHead": "<div class=\"gbs-theme-corner np-u-product-native-floating\" data-fc-root=\"\" data-fc-variant=\"gill\" data-fc-mode=\"series-rich\" role=\"complementary\" aria-label=\"Быстрые действия\" data-np-pilot-docked=\"true\" data-np-u-native-floating=\"1\"><!-- «Наверх» — cluster-правила (floating-cluster.css «Скрытие старых\n       controls») прячут legacy #back-to-top, когда кластер активен, поэтому\n       scroll-top обязан жить в самом кластере. Контроллер уже диспетчерит\n       data-fc-action=\"scroll-top\" → scrollTop(). --><button class=\"gb-icon gb-theme-toggle\" data-fc-action=\"theme\" aria-label=\"Тема\" aria-pressed=\"true\" id=\"gbFcTheme\" title=\"Переключить тему\"><span class=\"theme-icon-sun\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4.5\"></circle><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"></path></svg></span><span class=\"theme-icon-moon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"></path></svg></span><span class=\"np-u-global-action-label\">Тема</span></button><button class=\"gb-icon\" data-fc-action=\"search\" aria-label=\"Поиск\" data-tip=\"Поиск\" id=\"gbFcSearch\" title=\"Поиск по сайту\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" s",
+    "railControls": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon gb-theme-toggle",
+      "aria": "Тема",
+      "text": "Тема"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Поиск",
+      "text": "Поиск"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember gbs-rail-ember",
+      "aria": "Озвучка",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 0.75×",
+      "text": "0.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "aria": "Скорость 1×",
+      "text": "1×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.25×",
+      "text": "1.25×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.5×",
+      "text": "1.5×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.75×",
+      "text": "1.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 2×",
+      "text": "2×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn gb-ember-expand__stop",
+      "aria": "Остановить озвучку",
+      "text": "■"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save",
+      "aria": "Добавить в Избранное",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Наверх",
+      "text": ""
+     }
+    ]
+   },
+   "clickTarget": {
+    "target": {
+     "tag": "SPAN",
+     "cls": "gbs-rail-spdbadge",
+     "aria": null
+    },
+    "x": 1300.703125,
+    "y": 221.5,
+    "hitTag": "DIV",
+    "hitCls": "gbs2-world"
+   },
+   "afterClick": {
+    "options": [
+     {
+      "value": "0.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 143,
+      "text": "0.75×"
+     },
+     {
+      "value": "1",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "x": 1231.9,
+      "y": 169,
+      "text": "1×"
+     },
+     {
+      "value": "1.25",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 195,
+      "text": "1.25×"
+     },
+     {
+      "value": "1.5",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 221,
+      "text": "1.5×"
+     },
+     {
+      "value": "1.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 247,
+      "text": "1.75×"
+     },
+     {
+      "value": "2",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1231.9,
+      "y": 273,
+      "text": "2×"
+     }
+    ],
+    "visibleSpeedish": [
+     {
+      "cls": "gb-ember-wrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■"
+     },
+     {
+      "cls": "gb-ember gbs-rail-ember",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     }
+    ]
+   },
+   "iteration": [
+    {
+     "selected": "1.25",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "2",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "1",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "light",
+   "dom": {
+    "badgeChain": [
+     {
+      "tag": "SPAN",
+      "cls": "gbs-rail-spdbadge",
+      "text": "1×",
+      "role": null,
+      "aria": null,
+      "pe": "none",
+      "cursor": "auto"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "gb-ember-playwrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■function e(){doc",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "DIV",
+      "cls": "gb-floater gb-floater--article np-u-native-legacy-float",
+      "text": "ТемаПоиск0.75×1×1.25×1.5×1.75×2×■functio",
+      "role": "complementary",
+      "aria": "Быстрые действия",
+      "pe": "none",
+      "cursor": "auto"
+     },
+     {
+      "tag": "BODY",
+      "cls": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac",
+      "text": "Страница проекта Господь Бог — Сила Моя.",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "HTML",
+      "cls": "",
+      "text": "(function (window, document) {\n  'use st",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     }
+    ],
+    "badgeHTML": "<span class=\"gbs-rail-spdbadge\" aria-hidden=\"true\">1×</span>",
+    "railHTMLHead": "<div id=\"gbFloatingControls\" class=\"gb-floater gb-floater--article np-u-native-legacy-float\" data-fc-root=\"\" data-fc-variant=\"article\" data-fc-mode=\"single\" role=\"complementary\" aria-label=\"Быстрые действия\" data-np-u-native-floating=\"1\"><!-- 1. Theme toggle --><!-- ⚙ Настройки чтения (одиночная статья). Нейтральная кнопка: страница\n       сама привязывает её к своему листу настроек (ReaderSettings шлёт\n       событие 'hm:open-settings'). НЕ связана с Gill-листом серий. --><button type=\"button\" class=\"gb-icon\" id=\"gbFcSettings\" aria-label=\"Настройки чтения\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-reader-bound=\"1\" aria-controls=\"hmSettings\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"></path><circle cx=\"16\" cy=\"7\" r=\"2\"></circle><circle cx=\"8\" cy=\"17\" r=\"2\"></circle></svg></button><!-- 2. Search --><!-- 3. Play — canonical bloom-pill panel (initPlayExpand), same as Gill\n       desktop corner. Wrapped span + .gbs-rail-spdbadge give a persistent\n       speed indicator via the SAME generic hook Gill's badge uses\n       (ember.parentNode.querySelector('.gbs-rail-spdbadge') in\n       floating-cluster-controller.js) — CSS for it here is unscoped, so it\n       inherits the page's own day/night tokens instead of Gill's palette. --><button type=\"button\" class=\"gb-icon gb-theme-toggle\" id=\"gbFcTheme\" data-fc-action=\"theme\" aria-label=\"Тема",
+    "railControls": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Настройки чтения",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon gb-theme-toggle",
+      "aria": "Тема",
+      "text": "Тема"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Поиск",
+      "text": "Поиск"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember",
+      "aria": "Озвучка",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 0.75×",
+      "text": "0.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "aria": "Скорость 1×",
+      "text": "1×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.25×",
+      "text": "1.25×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.5×",
+      "text": "1.5×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.75×",
+      "text": "1.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 2×",
+      "text": "2×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn gb-ember-expand__stop",
+      "aria": "Остановить озвучку",
+      "text": "■"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save",
+      "aria": "Добавить в Избранное",
+      "text": ""
+     }
+    ]
+   },
+   "clickTarget": {
+    "target": {
+     "tag": "SPAN",
+     "cls": "gbs-rail-spdbadge",
+     "aria": null
+    },
+    "x": 1294.046875,
+    "y": 225.1999969482422,
+    "hitTag": "SPAN",
+    "hitCls": "gb-ember-playwrap"
+   },
+   "afterClick": {
+    "options": [
+     {
+      "value": "0.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 143,
+      "text": "0.75×"
+     },
+     {
+      "value": "1",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "x": 1235.9,
+      "y": 169,
+      "text": "1×"
+     },
+     {
+      "value": "1.25",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 195,
+      "text": "1.25×"
+     },
+     {
+      "value": "1.5",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 221,
+      "text": "1.5×"
+     },
+     {
+      "value": "1.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 247,
+      "text": "1.75×"
+     },
+     {
+      "value": "2",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 273,
+      "text": "2×"
+     }
+    ],
+    "visibleSpeedish": [
+     {
+      "cls": "gb-ember-playwrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■function e(){doc"
+     },
+     {
+      "cls": "gb-ember-wrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■"
+     },
+     {
+      "cls": "gb-ember",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     }
+    ]
+   },
+   "iteration": [
+    {
+     "selected": "1.25",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "2",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "1",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "dark",
+   "dom": {
+    "badgeChain": [
+     {
+      "tag": "SPAN",
+      "cls": "gbs-rail-spdbadge",
+      "text": "1×",
+      "role": null,
+      "aria": null,
+      "pe": "none",
+      "cursor": "auto"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "gb-ember-playwrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■function e(){doc",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "DIV",
+      "cls": "gb-floater gb-floater--article np-u-native-legacy-float",
+      "text": "ТемаПоиск0.75×1×1.25×1.5×1.75×2×■functio",
+      "role": "complementary",
+      "aria": "Быстрые действия",
+      "pe": "none",
+      "cursor": "auto"
+     },
+     {
+      "tag": "BODY",
+      "cls": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legac",
+      "text": "Страница проекта Господь Бог — Сила Моя.",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     },
+     {
+      "tag": "HTML",
+      "cls": "dark",
+      "text": "(function (window, document) {\n  'use st",
+      "role": null,
+      "aria": null,
+      "pe": "auto",
+      "cursor": "auto"
+     }
+    ],
+    "badgeHTML": "<span class=\"gbs-rail-spdbadge\" aria-hidden=\"true\">1×</span>",
+    "railHTMLHead": "<div id=\"gbFloatingControls\" class=\"gb-floater gb-floater--article np-u-native-legacy-float\" data-fc-root=\"\" data-fc-variant=\"article\" data-fc-mode=\"single\" role=\"complementary\" aria-label=\"Быстрые действия\" data-np-u-native-floating=\"1\"><!-- 1. Theme toggle --><!-- ⚙ Настройки чтения (одиночная статья). Нейтральная кнопка: страница\n       сама привязывает её к своему листу настроек (ReaderSettings шлёт\n       событие 'hm:open-settings'). НЕ связана с Gill-листом серий. --><button type=\"button\" class=\"gb-icon\" id=\"gbFcSettings\" aria-label=\"Настройки чтения\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-reader-bound=\"1\" aria-controls=\"hmSettings\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"></path><circle cx=\"16\" cy=\"7\" r=\"2\"></circle><circle cx=\"8\" cy=\"17\" r=\"2\"></circle></svg></button><!-- 2. Search --><!-- 3. Play — canonical bloom-pill panel (initPlayExpand), same as Gill\n       desktop corner. Wrapped span + .gbs-rail-spdbadge give a persistent\n       speed indicator via the SAME generic hook Gill's badge uses\n       (ember.parentNode.querySelector('.gbs-rail-spdbadge') in\n       floating-cluster-controller.js) — CSS for it here is unscoped, so it\n       inherits the page's own day/night tokens instead of Gill's palette. --><button type=\"button\" class=\"gb-icon gb-theme-toggle\" id=\"gbFcTheme\" data-fc-action=\"theme\" aria-label=\"Тема",
+    "railControls": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Настройки чтения",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon gb-theme-toggle",
+      "aria": "Тема",
+      "text": "Тема"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Поиск",
+      "text": "Поиск"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember",
+      "aria": "Озвучка",
+      "text": ""
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 0.75×",
+      "text": "0.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "aria": "Скорость 1×",
+      "text": "1×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.25×",
+      "text": "1.25×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.5×",
+      "text": "1.5×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 1.75×",
+      "text": "1.75×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "aria": "Скорость 2×",
+      "text": "2×"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn gb-ember-expand__stop",
+      "aria": "Остановить озвучку",
+      "text": "■"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save",
+      "aria": "Добавить в Избранное",
+      "text": ""
+     }
+    ]
+   },
+   "clickTarget": {
+    "target": {
+     "tag": "SPAN",
+     "cls": "gbs-rail-spdbadge",
+     "aria": null
+    },
+    "x": 1294.046875,
+    "y": 225.1999969482422,
+    "hitTag": "SPAN",
+    "hitCls": "gb-ember-playwrap"
+   },
+   "afterClick": {
+    "options": [
+     {
+      "value": "0.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 143,
+      "text": "0.75×"
+     },
+     {
+      "value": "1",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn is-active",
+      "x": 1235.9,
+      "y": 169,
+      "text": "1×"
+     },
+     {
+      "value": "1.25",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 195,
+      "text": "1.25×"
+     },
+     {
+      "value": "1.5",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 221,
+      "text": "1.5×"
+     },
+     {
+      "value": "1.75",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 247,
+      "text": "1.75×"
+     },
+     {
+      "value": "2",
+      "tag": "BUTTON",
+      "cls": "gb-ember-expand__btn",
+      "x": 1235.9,
+      "y": 273,
+      "text": "2×"
+     }
+    ],
+    "visibleSpeedish": [
+     {
+      "cls": "gb-ember-playwrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■function e(){doc"
+     },
+     {
+      "cls": "gb-ember-wrap",
+      "text": "0.75×1×1.25×1.5×1.75×2×■"
+     },
+     {
+      "cls": "gb-ember",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+     }
+    ]
+   },
+   "iteration": [
+    {
+     "selected": "1.25",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "2",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    },
+    {
+     "selected": "1",
+     "state": {
+      "badgeText": "1×",
+      "badgeRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "playRect": null,
+      "checked": [
+       "1",
+       "1"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "quizBottom": [
+  {
+   "name": "d1366x768",
+   "gapBeforeOpen": 0,
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 362.4,
+    "y": -1957.7,
+    "w": 641.2,
+    "h": 370.8
+   },
+   "summaryRect": {
+    "y": -2001.7,
+    "h": 44
+   },
+   "quizBelowSummary": true,
+   "lastPText": "Порядок чтения, а не хронология событий.",
+   "lastPRect": {
+    "y": 441.4,
+    "bottom": 470.2
+   },
+   "lastPAboveQuiz": false,
+   "overlaps": 0,
+   "bottomGap": 0,
+   "quizFullyVisible": false,
+   "quizInnerTopPx": -1957.7,
+   "viewportH": 768
+  },
+  {
+   "name": "d1366x500",
+   "gapBeforeOpen": 0,
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 362.4,
+    "y": -2225,
+    "w": 641.2,
+    "h": 370.8
+   },
+   "summaryRect": {
+    "y": -2269,
+    "h": 44
+   },
+   "quizBelowSummary": true,
+   "lastPText": "Порядок чтения, а не хронология событий.",
+   "lastPRect": {
+    "y": 174,
+    "bottom": 202.8
+   },
+   "lastPAboveQuiz": false,
+   "overlaps": 0,
+   "bottomGap": 0,
+   "quizFullyVisible": false,
+   "quizInnerTopPx": -2225,
+   "viewportH": 500
+  },
+  {
+   "name": "m390x600",
+   "gapBeforeOpen": 0,
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 50.6,
+    "y": -2494.3,
+    "w": 288.8,
+    "h": 590.1
+   },
+   "summaryRect": {
+    "y": -2538.3,
+    "h": 44
+   },
+   "quizBelowSummary": true,
+   "lastPText": "Порядок чтения, а не хронология событий.",
+   "lastPRect": {
+    "y": 289.6,
+    "bottom": 307
+   },
+   "lastPAboveQuiz": false,
+   "overlaps": 0,
+   "bottomGap": 0,
+   "quizFullyVisible": false,
+   "quizInnerTopPx": -2494.3,
+   "viewportH": 600
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "verification/arena-webkit-original-2026-12-13/results/webkit-interaction-trace.zip",
+  "sha256": "8bb5393d0f03215d7364cc24ff17c5a1e61ae3a6cf85fcd0f42e5eb9ba8eccfd",
+  "sizeBytes": 35760,
+  "purpose": "Original WebKit interaction trace archive; dated strict re-audit evidence",
+  "provenance": "Original Playwright WebKit 2388/27.2 strict re-audit, interaction trace ZIP generated in the 2026-12-13 session",
+  "retention": "Permanent Git-tracked evidence; retain with the dated wave package."
+}

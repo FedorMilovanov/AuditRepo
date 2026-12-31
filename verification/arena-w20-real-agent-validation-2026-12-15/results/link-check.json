@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "2026-12-15-w20-link-check-1",
+  "baseHead": "c47bf95ee1aec8851d2fa76f3a7b10ba31664128",
+  "changedFileCount": 45,
+  "markdownFileCount": 9,
+  "brokenLinks": [],
+  "protectedFilesModified": [],
+  "coreEdited": false,
+  "operatingModelEdited": false,
+  "workflowEdited": false,
+  "newRegistryOrCommandDoc": false,
+  "docsAdditiveOnly": {
+    "README.md": true,
+    "references/ARENA_AGENT_MASTER_PROMPT.md": true,
+    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md": true,
+    "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md": true,
+    "verification/arena-w13-capability-discovery-2026-12-13/REPORT.md": true,
+    "verification/arena-w18-audit-response-2026-12-15/REPORT.md": true,
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md": true
+  },
+  "readmeW20Link": true,
+  "masterSection19": true,
+  "projectValueW20Routing": true,
+  "runtimeW20Retirement": true,
+  "w13W20Retirement": true,
+  "w18W20Correction": true,
+  "w19W20Correction": true,
+  "commandInReport": true,
+  "protocolInReport": true,
+  "noDriveContentCommitted": true,
+  "rootLayoutOk": true,
+  "ok": true
+}

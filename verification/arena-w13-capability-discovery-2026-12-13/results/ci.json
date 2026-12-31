@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "2026-12-13-w13-ci-metadata",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "method": "gh api read-only; no new workflow, run, artifact download or log download",
+  "repository": "FedorMilovanov/AuditRepo",
+  "latestRuns": [
+    {
+      "id": 49150321359,
+      "name": "AuditRepo Deep Audit",
+      "headBranch": "main",
+      "headSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+      "conclusion": "failure",
+      "createdAt": "2026-12-13T19:00:01Z",
+      "updatedAt": "2026-12-13T19:02:46Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359"
+    },
+    {
+      "id": 49146367240,
+      "name": "TMP WebKit mirror fetch",
+      "headBranch": "arena/c13e3c10-auditrepo",
+      "headSha": "caa1c60d41e3c14580305a3e6797f1d1979780d8",
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:22:16Z",
+      "updatedAt": "2026-12-13T18:24:30Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49146367240"
+    },
+    {
+      "id": 49145203694,
+      "name": "TMP WebKit mirror fetch",
+      "headBranch": "arena/c13e3c10-auditrepo",
+      "headSha": "02ecfd78781ba946893ba275b4873177e9757ef3",
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:11:25Z",
+      "updatedAt": "2026-12-13T18:12:39Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49145203694"
+    },
+    {
+      "id": 49144528473,
+      "name": "TMP WebKit mirror fetch",
+      "headBranch": "arena/c13e3c10-auditrepo",
+      "headSha": "5a44b03c1326ba1023ade2298765d52624197cdf",
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:05:09Z",
+      "updatedAt": "2026-12-13T18:06:15Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49144528473"
+    },
+    {
+      "id": 49143760577,
+      "name": "TMP WebKit mirror fetch",
+      "headBranch": "arena/c13e3c10-auditrepo",
+      "headSha": "05d28ed31ed65da4021e45b4a280c2cece37c539",
+      "conclusion": "success",
+      "createdAt": "2026-12-13T17:58:04Z",
+      "updatedAt": "2026-12-13T17:59:24Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49143760577"
+    }
+  ],
+  "latestRunJobs": [
+    {
+      "id": 151195521649,
+      "name": "matrix-evidence-coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T19:00:03Z",
+      "completedAt": "2026-12-13T19:00:26Z"
+    },
+    {
+      "id": 151195521895,
+      "name": "repository-history-forensic",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-13T19:00:04Z",
+      "completedAt": "2026-12-13T19:02:45Z"
+    }
+  ],
+  "latestRunArtifacts": [
+    {
+      "id": 16691582363,
+      "name": "auditrepo-history-forensic-49150321359",
+      "sizeInBytes": 47346,
+      "expired": false
+    },
+    {
+      "id": 16691527246,
+      "name": "deep-matrix-coverage-49150321359",
+      "sizeInBytes": 3597769,
+      "expired": false
+    }
+  ],
+  "workflows": [
+    {
+      "id": 325905026,
+      "name": "Atlas A11y Closure Materialize",
+      "state": "active",
+      "path": ".github/workflows/.tmp-atlas-a11y-closure-materialize-20260803.yml"
+    },
+    {
+      "id": 326097365,
+      "name": "Temporary Atlas accessibility closure",
+      "state": "active",
+      "path": ".github/workflows/.tmp-close-atlas-a11y-20260803.yml"
+    },
+    {
+      "id": 325466823,
+      "name": "One-time matrix reconciliation",
+      "state": "active",
+      "path": ".github/workflows/_matrix-reconcile-once.yml"
+    },
+    {
+      "id": 318523044,
+      "name": "Temp apply duplicate resolution",
+      "state": "active",
+      "path": ".github/workflows/_temp-apply-duplicate-resolution.yml"
+    },
+    {
+      "id": 318518719,
+      "name": "Temp apply matrix normalization",
+      "state": "active",
+      "path": ".github/workflows/_temp-apply-matrix-normalization.yml"
+    },
+    {
+      "id": 318512817,
+      "name": "Temp archive superseded intake",
+      "state": "active",
+      "path": ".github/workflows/_temp-archive-superseded-intake.yml"
+    },
+    {
+      "id": 320390319,
+      "name": "TEMP Block Matrix Evidence Integrity",
+      "state": "active",
+      "path": ".github/workflows/_temp-block-matrix-evidence-integrity.yml"
+    },
+    {
+      "id": 318530948,
+      "name": "Temp coverage semantics analysis",
+      "state": "active",
+      "path": ".github/workflows/_temp-coverage-semantics-analysis.yml"
+    },
+    {
+      "id": 318562611,
+      "name": "Temp current source debt audit",
+      "state": "active",
+      "path": ".github/workflows/_temp-current-source-debt-audit.yml"
+    },
+    {
+      "id": 318503071,
+      "name": "Temp current truth inventory",
+      "state": "active",
+      "path": ".github/workflows/_temp-current-truth-inventory.yml"
+    },
+    {
+      "id": 320488517,
+      "name": "TEMP Fix 9407cc92 Stale Production Row",
+      "state": "active",
+      "path": ".github/workflows/_temp-fix-9407cc92-stale-production-row.yml"
+    },
+    {
+      "id": 320384631,
+      "name": "TEMP Fix Matrix Statistics dab31616",
+      "state": "active",
+      "path": ".github/workflows/_temp-fix-matrix-statistics-dab31616.yml"
+    },
+    {
+      "id": 317058417,
+      "name": "TEMP gb SSOT 1a66bd8",
+      "state": "active",
+      "path": ".github/workflows/_temp-gb-ssot-1a66bd8.yml"
+    },
+    {
+      "id": 317045082,
+      "name": "TEMP gb SSOT patcher",
+      "state": "active",
+      "path": ".github/workflows/_temp-gb-ssot-patcher.yml"
+    },
+    {
+      "id": 318566198,
+      "name": "Temp map mobile HTTP witness",
+      "state": "active",
+      "path": ".github/workflows/_temp-map-mobile-http-witness.yml"
+    },
+    {
+      "id": 320469932,
+      "name": "TEMP Materialize 31758828 Homepage Reconciliation",
+      "state": "active",
+      "path": ".github/workflows/_temp-materialize-31758828-home.yml"
+    },
+    {
+      "id": 320466523,
+      "name": "TEMP Materialize 6c005e49 Source-Link Reconciliation",
+      "state": "active",
+      "path": ".github/workflows/_temp-materialize-6c005e49-source-links.yml"
+    },
+    {
+      "id": 320426705,
+      "name": "Temporary SSOT Materializer — 733ba309",
+      "state": "active",
+      "path": ".github/workflows/_temp-materialize-733ba309.yml"
+    },
+    {
+      "id": 320441083,
+      "name": "Temporary SSOT Materializer — 7b462b96",
+      "state": "active",
+      "path": ".github/workflows/_temp-materialize-7b462b96.yml"
+    },
+    {
+      "id": 320487120,
+      "name": "TEMP Materialize 9407cc92 Genesis Provenance Reconciliation",
+      "state": "active",
+      "path": ".github/workflows/_temp-materialize-9407cc92.yml"
+    }
+  ],
+  "headCommitCheckRuns": [
+    {
+      "id": 151195521895,
+      "name": "repository-history-forensic",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 151195521649,
+      "name": "matrix-evidence-coverage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150554624832,
+      "name": "preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150554624678,
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "limits": [
+    "Raw job log bytes and artifact bytes remain BLOCKED by the approved egress/route policy; only metadata was read.",
+    "This is repository CI metadata, not W11+/W12/W13 capability validation and not whole-environment readiness.",
+    "No new Actions workflow or run was created; no authentication token is published."
+  ]
+}

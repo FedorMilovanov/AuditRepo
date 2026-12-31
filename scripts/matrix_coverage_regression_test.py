@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import tempfile
 
 import matrix_coverage_contexts
 from matrix_coverage_lib import (
     build_report,
     coverage_projects_for_changed_paths,
+    matrix_coverage_triggered,
 )
 
 MATRIX = """# MASTER
@@ -98,7 +100,20 @@ def expect_value_error(project: pathlib.Path, needle: str) -> None:
         raise AssertionError(f"expected ValueError containing {needle!r}")
 
 
+def assert_validate_workflow_uses_shared_coverage_trigger() -> None:
+    workflow = (
+        pathlib.Path(__file__).resolve().parent.parent
+        / ".github" / "workflows" / "auditrepo-validate.yml"
+    )
+    text = workflow.read_text(encoding="utf-8")
+    if "matrix_coverage_triggered(changed)" not in text:
+        raise AssertionError(
+            "AuditRepo Validate must use the canonical matrix coverage trigger"
+        )
+
+
 def main() -> int:
+    assert_validate_workflow_uses_shared_coverage_trigger()
     entries = {
         "ALIAS-ONE": {
             "status": "alias",
@@ -249,6 +264,80 @@ def main() -> int:
         assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 1
 
     with tempfile.TemporaryDirectory() as temp:
+        symlink_reference = (
+            MATRIX.replace(
+                "| `OPEN-ONE` | current defect | verification/current.md |",
+                "| `OPEN-ONE` | current defect | verification/current.md |\n"
+                "| `SYMLINK-ONE` | linked evidence is not a direct witness | verification/linked.md |",
+            )
+            .replace("## CURRENT DEFECTS — 1", "## CURRENT DEFECTS — 2")
+            .replace("| Active work units | **4** |", "| Active work units | **5** |")
+            .replace("| Direct current defects | **1** |", "| Direct current defects | **2** |")
+        )
+        project = write_project(pathlib.Path(temp), entries, matrix=symlink_reference)
+        external = pathlib.Path(temp) / "external-evidence.md"
+        external.write_text("A file outside the project corpus.\n", encoding="utf-8")
+        (project / "verification" / "linked.md").symlink_to(external)
+        report = build_report(project)
+        assert report["problemKinds"]["BROKEN-EVIDENCE-PATH"] == 1
+        assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 1
+        assert "SYMLINK-ONE" not in report["directWitnessedIds"]
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        current = project / "verification" / "current.md"
+        current.unlink()
+        external = pathlib.Path(temp) / "outside-witness.md"
+        external.write_text(
+            "`OPEN-ONE` `IMPROVE-ONE` `RESIDUAL-ONE` `SYS-ROOT-ONE`\n",
+            encoding="utf-8",
+        )
+        current.symlink_to(external)
+        report = build_report(project)
+        assert report["problemKinds"]["BROKEN-EVIDENCE-PATH"] == 4
+        assert report["problemKinds"]["ORPHAN-ACTIVE-WORK"] == 4
+        assert report["directWitnessedIds"] == []
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        matrix = project / "verified" / "MASTER_BUG_MATRIX.md"
+        target = pathlib.Path(temp) / "outside-matrix.md"
+        target.write_text(matrix.read_text(encoding="utf-8"), encoding="utf-8")
+        matrix.unlink()
+        matrix.symlink_to(target)
+        expect_value_error(project, "matrix must be a regular file")
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+        target = pathlib.Path(temp) / "outside-registry.json"
+        target.write_text(registry.read_text(encoding="utf-8"), encoding="utf-8")
+        registry.unlink()
+        registry.symlink_to(target)
+        expect_value_error(project, "alias registry must be a regular file")
+
+    with tempfile.TemporaryDirectory() as temp:
+        malformed_evidence_matrix = (
+            MATRIX.replace("## CURRENT DEFECTS — 1", "## CURRENT DEFECTS — 2")
+            .replace("| Active work units | **4** |", "| Active work units | **5** |")
+            .replace("| Direct current defects | **1** |", "| Direct current defects | **2** |")
+            .replace(
+                "| `OPEN-ONE` | current defect | verification/current.md |",
+                "| `OPEN-ONE` | current defect | verification/current.md |\n"
+                "| `ORPHAN-ONE` | has no evidence path |  |",
+            )
+        )
+        project = write_project(pathlib.Path(temp), entries, matrix=malformed_evidence_matrix)
+        evidence = project / "verification" / "current.md"
+        # Ignoring a bad byte can synthesize a valid ID (ORPHAN- + 0xff + ONE)
+        # and falsely satisfy evidence ownership for an active matrix row.
+        evidence.write_bytes(b"# ORPHAN-\xffONE\n")
+        expect_value_error(project, "evidence Markdown must be valid UTF-8")
+        evidence.write_text("# ORPHAN-ONE\n", encoding="utf-8")
+        valid_report = build_report(project)
+        assert valid_report["problems"] == 0
+
+    with tempfile.TemporaryDirectory() as temp:
         direct_witness = (
             MATRIX.replace(
                 "| `OPEN-ONE` | current defect | verification/current.md |",
@@ -277,6 +366,75 @@ def main() -> int:
         project = write_project(pathlib.Path(temp), entries, matrix=bad_state_count)
         report = build_report(project)
         assert report["problemKinds"]["STATE-COUNT-MISMATCH"] == 1
+
+    # Summary labels are part of the compact-matrix contract, not merely
+    # independent values: last-row-wins used to let duplicate labels hide
+    # stale or conflicting counts. Exercise every canonical state field in
+    # adjacent, separated, and both conflicting-order forms (28 cases), then
+    # all-seven and two-label combinations (2 more cases).
+    state_labels = (
+        "Active work units",
+        "Direct current defects",
+        "Verified necessary improvements",
+        "Narrowed residuals",
+        "System verification lanes",
+        "Owner decisions",
+        "Closed/stale/duplicate/absorbed rows in MASTER",
+    )
+    state_rows = {
+        line.split("|")[1].strip(): line
+        for line in MATRIX.splitlines()
+        if line.startswith("| ") and line.split("|")[1].strip() in state_labels
+    }
+    assert set(state_rows) == set(state_labels)
+    duplicate_state_cases: list[tuple[str, str, str]] = []
+    for label in state_labels:
+        row = state_rows[label]
+        count_match = re.search(r"\*\*(\d+)\*\*", row)
+        assert count_match, (label, row)
+        wrong_row = row.replace(f"**{count_match.group(1)}**", "**999**", 1)
+        duplicate_state_cases.extend(
+            [
+                (label, "adjacent-identical", MATRIX.replace(row, f"{row}\n{row}", 1)),
+                (label, "separated-identical", MATRIX.replace(row, f"{row}\n\n{row}", 1)),
+                (label, "conflict-before-valid", MATRIX.replace(row, f"{wrong_row}\n{row}", 1)),
+                (label, "valid-before-conflict", MATRIX.replace(row, f"{row}\n{wrong_row}", 1)),
+            ]
+        )
+    all_summary_rows_duplicated = MATRIX
+    for row in state_rows.values():
+        all_summary_rows_duplicated = all_summary_rows_duplicated.replace(
+            row, f"{row}\n{row}", 1
+        )
+    duplicate_state_cases.append(
+        ("all state labels", "all-seven-identical", all_summary_rows_duplicated)
+    )
+    two_conflicts = MATRIX
+    for label in state_labels[:2]:
+        row = state_rows[label]
+        count_match = re.search(r"\*\*(\d+)\*\*", row)
+        assert count_match, (label, row)
+        wrong_row = row.replace(f"**{count_match.group(1)}**", "**999**", 1)
+        two_conflicts = two_conflicts.replace(row, f"{wrong_row}\n{row}", 1)
+    duplicate_state_cases.append(
+        ("two state labels", "multiple-conflict-before-valid", two_conflicts)
+    )
+    assert len(duplicate_state_cases) == 30
+    for label, case, matrix in duplicate_state_cases:
+        with tempfile.TemporaryDirectory() as temp:
+            project = write_project(pathlib.Path(temp), entries, matrix=matrix)
+            report = build_report(project)
+            if case == "all-seven-identical":
+                expected_duplicates = 7
+            elif label == "two state labels":
+                expected_duplicates = 2
+            else:
+                expected_duplicates = 1
+            assert report["problemKinds"].get("STATE-ROW-DUPLICATE") == expected_duplicates, (
+                label,
+                case,
+                report["diagnostics"],
+            )
 
     with tempfile.TemporaryDirectory() as temp:
         missing_state = MATRIX.replace("| System verification lanes | **1** |\n", "")
@@ -325,6 +483,24 @@ def main() -> int:
         )
         expect_value_error(project, "duplicate JSON key")
 
+    for invalid_version in (True, 1.0, "1"):
+        with tempfile.TemporaryDirectory() as temp:
+            project = write_project(pathlib.Path(temp), entries)
+            registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+            data = json.loads(registry.read_text(encoding="utf-8"))
+            data["version"] = invalid_version
+            registry.write_text(json.dumps(data), encoding="utf-8")
+            expect_value_error(project, "expected integer version 1")
+
+    with tempfile.TemporaryDirectory() as temp:
+        project = write_project(pathlib.Path(temp), entries)
+        registry = project / "verified" / "MATRIX_ID_ALIASES.json"
+        registry.write_text(
+            '{"version":0,"version":1,"aliases":{},"ignoredTokens":[]}\n',
+            encoding="utf-8",
+        )
+        expect_value_error(project, "duplicate JSON key")
+
     # The CI coverage scope must follow the corpora that actually changed.
     # A corrupted matrix, alias registry or evidence corpus in any project
     # must resolve to that project, never silently to the default corpus.
@@ -349,6 +525,10 @@ def main() -> int:
         assert resolve("scripts/matrix_coverage_lib.py") == ["gb-is-my-strength"]
         assert resolve("scripts/matrix_coverage_regression_test.py") == ["gb-is-my-strength"]
         assert resolve(".github/workflows/auditrepo-deep-audit.yml") == ["gb-is-my-strength"]
+        validate_workflow = ".github/workflows/auditrepo-validate.yml"
+        assert matrix_coverage_triggered([validate_workflow])
+        assert resolve(validate_workflow) == ["gb-is-my-strength"]
+        assert not matrix_coverage_triggered(["scripts/validate_audit_repo.py"])
         assert resolve(
             "scripts/matrix_coverage_contexts.py",
             "projects/project/reverify/current.md",

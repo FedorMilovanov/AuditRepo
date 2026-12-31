@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "record_type": "read-only current Product main Atlas executable recheck",
+  "audit_repo_main_sha": "c2da9a3d9beaba4fd66b5fb5614fab75013b5b19",
+  "product_main_sha": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+  "source_integrity": {
+    "product_archive": "git archive of origin/main; no Product files modified",
+    "node": "v22.22.3",
+    "browser_executable": null,
+    "browser_runtime_claimed": false
+  },
+  "commands": {
+    "atlas_gate": "node scripts/atlas-gate.js <slug>",
+    "marker_pile_gate": "node scripts/atlas-marker-pile-audit.mjs --check",
+    "source_contract": "node scripts/atlas-gate-enrich-contract-test.js"
+  },
+  "maps": [
+    {
+      "slug": "avraam",
+      "places": 22,
+      "gate_exit_code": 0,
+      "gate_pass": true,
+      "g1_places_reported": 22,
+      "g2_summary": "avraam: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 0,
+      "dot_overlap_pairs": 0,
+      "decoration_clash_pairs": 0,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 0,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": []
+    },
+    {
+      "slug": "early-church",
+      "places": 11,
+      "gate_exit_code": 1,
+      "gate_pass": false,
+      "g1_places_reported": 11,
+      "g2_summary": "early-church: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 3,
+      "dot_overlap_pairs": 3,
+      "decoration_clash_pairs": 0,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 3,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": [
+        {
+          "a": "temple_early",
+          "b": "solomons_porch",
+          "distance": 0,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_upper",
+          "b": "temple_early",
+          "distance": 1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_upper",
+          "b": "solomons_porch",
+          "distance": 1,
+          "kind": "dot-overlap"
+        }
+      ]
+    },
+    {
+      "slug": "ishod",
+      "places": 11,
+      "gate_exit_code": 0,
+      "gate_pass": true,
+      "g1_places_reported": 11,
+      "g2_summary": "ishod: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 0,
+      "dot_overlap_pairs": 0,
+      "decoration_clash_pairs": 0,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 0,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": []
+    },
+    {
+      "slug": "maccabim",
+      "places": 12,
+      "gate_exit_code": 1,
+      "gate_pass": false,
+      "g1_places_reported": 12,
+      "g2_summary": "maccabim: invalid=0, labels=0, label→marker=0, marker↔marker=3, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 3,
+      "dot_overlap_pairs": 1,
+      "decoration_clash_pairs": 2,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 3,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": [
+        {
+          "a": "modiin",
+          "b": "beth_horon",
+          "distance": 5.7,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "beth_horon",
+          "b": "emmaus",
+          "distance": 11.4,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "modiin",
+          "b": "emmaus",
+          "distance": 12.1,
+          "kind": "decoration-clash"
+        }
+      ]
+    },
+    {
+      "slug": "melachim",
+      "places": 17,
+      "gate_exit_code": 1,
+      "gate_pass": false,
+      "g1_places_reported": 17,
+      "g2_summary": "melachim: invalid=0, labels=0, label→marker=0, marker↔marker=7, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 7,
+      "dot_overlap_pairs": 3,
+      "decoration_clash_pairs": 4,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 7,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [
+        {
+          "a": "shechem_kings",
+          "b": "samaria",
+          "distance": 10.6,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "megiddo_kings",
+          "b": "jezreel",
+          "distance": 15.5,
+          "kind": "decoration-clash"
+        }
+      ],
+      "marker_pair_details": [
+        {
+          "a": "jerusalem_kings",
+          "b": "gibeah",
+          "distance": 5.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethel_kings",
+          "b": "mizpah_judah",
+          "distance": 5.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "gibeah",
+          "b": "mizpah_judah",
+          "distance": 8.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "shechem_kings",
+          "b": "samaria",
+          "distance": 10.6,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "jerusalem_kings",
+          "b": "mizpah_judah",
+          "distance": 13,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "gibeah",
+          "b": "bethel_kings",
+          "distance": 13,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "megiddo_kings",
+          "b": "jezreel",
+          "distance": 15.5,
+          "kind": "decoration-clash"
+        }
+      ]
+    },
+    {
+      "slug": "nachalo",
+      "places": 9,
+      "gate_exit_code": 0,
+      "gate_pass": true,
+      "g1_places_reported": 9,
+      "g2_summary": "nachalo: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 0,
+      "dot_overlap_pairs": 0,
+      "decoration_clash_pairs": 0,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 0,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": []
+    },
+    {
+      "slug": "pavel",
+      "places": 10,
+      "gate_exit_code": 0,
+      "gate_pass": true,
+      "g1_places_reported": 10,
+      "g2_summary": "pavel: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 0,
+      "dot_overlap_pairs": 0,
+      "decoration_clash_pairs": 0,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 0,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": []
+    },
+    {
+      "slug": "revelation",
+      "places": 7,
+      "gate_exit_code": 0,
+      "gate_pass": true,
+      "g1_places_reported": 7,
+      "g2_summary": "revelation: invalid=0, labels=0, label→marker=0, marker↔marker=0, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 0,
+      "dot_overlap_pairs": 0,
+      "decoration_clash_pairs": 0,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 0,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": []
+    },
+    {
+      "slug": "shoftim",
+      "places": 12,
+      "gate_exit_code": 1,
+      "gate_pass": false,
+      "g1_places_reported": 12,
+      "g2_summary": "shoftim: invalid=0, labels=0, label→marker=0, marker↔marker=4, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 4,
+      "dot_overlap_pairs": 1,
+      "decoration_clash_pairs": 3,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 4,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [
+        {
+          "a": "timnah",
+          "b": "sorek",
+          "distance": 8.1,
+          "kind": "dot-overlap"
+        }
+      ],
+      "marker_pair_details": [
+        {
+          "a": "timnah",
+          "b": "sorek",
+          "distance": 8.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "ophrah",
+          "b": "harod",
+          "distance": 9.9,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "megiddo",
+          "b": "ophrah",
+          "distance": 11.2,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "tabor",
+          "b": "ophrah",
+          "distance": 14.1,
+          "kind": "decoration-clash"
+        }
+      ]
+    },
+    {
+      "slug": "shvatim",
+      "places": 18,
+      "gate_exit_code": 1,
+      "gate_pass": false,
+      "g1_places_reported": 18,
+      "g2_summary": "shvatim: invalid=0, labels=0, label→marker=0, marker↔marker=1, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 1,
+      "dot_overlap_pairs": 0,
+      "decoration_clash_pairs": 1,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 1,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [],
+      "marker_pair_details": [
+        {
+          "a": "ai",
+          "b": "gibeon",
+          "distance": 11.3,
+          "kind": "decoration-clash"
+        }
+      ]
+    },
+    {
+      "slug": "yeshua",
+      "places": 15,
+      "gate_exit_code": 1,
+      "gate_pass": false,
+      "g1_places_reported": 15,
+      "g2_summary": "yeshua: invalid=0, labels=0, label→marker=0, marker↔marker=25, clipped=0, safe=0",
+      "invalid": [],
+      "label_label_collisions": 0,
+      "label_marker_collisions": 0,
+      "marker_pairs": 25,
+      "dot_overlap_pairs": 19,
+      "decoration_clash_pairs": 6,
+      "clipped_labels": 0,
+      "safe_area_hits": 0,
+      "marker_pile_intentional_pairs": 25,
+      "marker_pile_unintentional_pairs": 0,
+      "marker_pairs_without_explicit_anchor_or_leader": [
+        {
+          "a": "nazareth",
+          "b": "nain",
+          "distance": 10.3,
+          "kind": "decoration-clash"
+        }
+      ],
+      "marker_pair_details": [
+        {
+          "a": "jerusalem_temple",
+          "b": "jerusalem_passion",
+          "distance": 0,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "golgotha",
+          "b": "tomb",
+          "distance": 0,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_temple",
+          "b": "golgotha",
+          "distance": 1.4,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_temple",
+          "b": "tomb",
+          "distance": 1.4,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_passion",
+          "b": "golgotha",
+          "distance": 1.4,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_passion",
+          "b": "tomb",
+          "distance": 1.4,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_temple",
+          "b": "gethsemane",
+          "distance": 3.6,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_passion",
+          "b": "gethsemane",
+          "distance": 3.6,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "gethsemane",
+          "b": "golgotha",
+          "distance": 4.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "gethsemane",
+          "b": "tomb",
+          "distance": 4.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethany",
+          "b": "gethsemane",
+          "distance": 4.5,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "capernaum",
+          "b": "mount_beatitudes",
+          "distance": 5,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "jerusalem_temple",
+          "b": "bethany",
+          "distance": 5.4,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethany",
+          "b": "jerusalem_passion",
+          "distance": 5.4,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethany",
+          "b": "golgotha",
+          "distance": 6.7,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethany",
+          "b": "tomb",
+          "distance": 6.7,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethlehem",
+          "b": "jerusalem_temple",
+          "distance": 9.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethlehem",
+          "b": "jerusalem_passion",
+          "distance": 9.1,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethlehem",
+          "b": "bethany",
+          "distance": 9.2,
+          "kind": "dot-overlap"
+        },
+        {
+          "a": "bethlehem",
+          "b": "golgotha",
+          "distance": 10,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "bethlehem",
+          "b": "tomb",
+          "distance": 10,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "nazareth",
+          "b": "nain",
+          "distance": 10.3,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "jordan_baptism",
+          "b": "jericho",
+          "distance": 11.2,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "bethlehem",
+          "b": "gethsemane",
+          "distance": 11.7,
+          "kind": "decoration-clash"
+        },
+        {
+          "a": "capernaum",
+          "b": "sea_galilee",
+          "distance": 13.6,
+          "kind": "decoration-clash"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "maps": 11,
+    "gate_passes": 5,
+    "gate_failures": 6,
+    "marker_pairs": 43,
+    "dot_overlap_pairs": 27,
+    "decoration_clash_pairs": 16,
+    "marker_pile_intentional_pairs": 43,
+    "marker_pile_unintentional_pairs": 0,
+    "label_label_collisions": 0,
+    "label_marker_collisions": 0,
+    "clipped_labels": 0,
+    "safe_area_hits": 0
+  },
+  "marker_pile_gate": {
+    "exit_code": 0,
+    "pass": true,
+    "intentional_pairs_reported": 43,
+    "unintentional_pairs_reported": 0
+  },
+  "workflow_census": {
+    "workflow": ".github/workflows/map-archaeology-source-registry.yml",
+    "live_gate_execution_lines": [],
+    "atlas_gate_syntax_only_lines": [
+      {
+        "line": 74,
+        "text": "node --check scripts/atlas-gate.js"
+      }
+    ],
+    "enrichment_contract_lines": [
+      {
+        "line": 18,
+        "text": "- 'scripts/atlas-gate-enrich-contract-test.js'"
+      },
+      {
+        "line": 39,
+        "text": "- 'scripts/atlas-gate-enrich-contract-test.js'"
+      },
+      {
+        "line": 77,
+        "text": "node --check scripts/atlas-gate-enrich-contract-test.js"
+      },
+      {
+        "line": 102,
+        "text": "run: node scripts/atlas-gate-enrich-contract-test.js"
+      }
+    ],
+    "live_gate_execution_wired": false,
+    "browser_contract_source_mounts_shared_ishod_fixture": true,
+    "browser_contract_source_loops_all_route_fixtures": true,
+    "browser_runtime_executed_by_this_audit": false,
+    "browser_contract_source_basis": "ROUTES is dynamically discovered from every karty/<slug>/route.json; each fixture is mounted on the shared /karty/ishod/ host. This is source-scope evidence, not a browser run."
+  },
+  "source_checks": {
+    "scripts/atlas-gate.js": {
+      "exit_code": 0,
+      "pass": true
+    },
+    "scripts/atlas-gate-enrich-contract-test.js": {
+      "exit_code": 0,
+      "pass": true
+    },
+    "scripts/atlas-gate-enrich-contract-test.js:execution": {
+      "exit_code": 0,
+      "pass": true,
+      "output_tail": [
+        "✅ atlas-enrich leaves previous draft byte-identical and cleans .tmp-* on write/rename failure",
+        "✅ atlas-enrich leaves stale previously-enriched draft byte-identical when new unmapped place appears",
+        "",
+        "✅ atlas-gate-enrich-contract-test: 12/12 PASS"
+      ]
+    }
+  },
+  "disposition": {
+    "canonical_row": "GBS-ATLAS-LABEL-MARKER-COLLISIONS-AND-GATE-UNWIRED",
+    "result": "reconfirmed-open-and-narrowed",
+    "reason": "Fresh current-main execution reproduces six G2 reds and 43 marker pairs / 27 dot-overlap pairs; the independent marker-pile gate classifies all 43 close pairs as intentional with zero unintentional piles. This separates an unresolved structural G2 policy/allowlist and CI-wiring gap from an unproven claim that all 43 pairs are visual defects.",
+    "browser_or_owner_acceptance": "not claimed; no browser executable is installed and no owner visual acceptance was performed"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "9913925ac35a1a6de9297344bd73c2286c2966e5811ba4bfde820eee672a7dcd",
+  "catalogVersion": "2026-12-16-w21-2",
+  "generatedAt": "2026-12-16T20:26:47Z",
+  "installCommands": [],
+  "limits": "No installer was invoked and no install-prefix mutation beyond verification was performed.",
+  "prefix": "/tmp/w21-manager-webkit-749",
+  "profiles": [
+    "webkit"
+  ],
+  "reason": "integrity failure or required artifact has no verified direct restore route",
+  "requestedArtifactIds": [
+    "webkit-2388-zip",
+    "webkit-debian12-libs",
+    "playwright-core-1652"
+  ],
+  "status": "PARTIAL",
+  "unknownArtifactIds": [],
+  "unresolvedRequiredArtifacts": [
+    "webkit-2388-zip",
+    "webkit-debian12-libs"
+  ],
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 3232971,
+      "actualSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "expectedBytes": 3232971,
+      "expectedSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "hashMatch": true,
+      "id": "playwright-core-1652",
+      "localVerifiedPath": "/tmp/w21-manager-webkit-749/verified-artifacts/playwright-core-1652.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz"
+    }
+  ]
+}

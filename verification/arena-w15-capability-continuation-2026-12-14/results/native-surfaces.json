@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "2026-12-14-w15-native-surfaces-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "prefix": "/tmp/arena-w15-replay",
+  "checks": {
+    "wasi": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "wasmtimeVersion": "51.0.0",
+      "zigVersion": "0.17.1",
+      "target": "wasm32-wasi",
+      "wasmBytes": 965611,
+      "wasmSha256": "825b9f2e665f2e78f56a7ca0554d956ba0c29a1221a47d9e7d5360139b8a2384",
+      "stdout": "wasi-read=w15-ok\n",
+      "wasiApis": [
+        "Linker.define_wasi",
+        "WasiConfig.argv/env/stdin_file/stdout_file",
+        "WasiConfig.preopen_dir",
+        "Store.set_wasi"
+      ],
+      "limits": "WASI preview1 file/argv/env/stdin/stdout surface; no sockets, subprocesses or general native ABI claim."
+    },
+    "cross": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "zigVersion": "0.17.1",
+      "objects": [
+        {
+          "target": "aarch64-linux-gnu",
+          "bytes": 3416,
+          "sha256": "0fd16849f9e6dbd02748d21ac79c3dd83f7286c4be9f47060522f1fac53d2384",
+          "headerHex": "7f454c46020101000000000000000000"
+        },
+        {
+          "target": "x86_64-linux-gnu",
+          "bytes": 3072,
+          "sha256": "71482b6d342b34d5094bff9049ab0e585111633c6b635850400e798bd3e71150",
+          "headerHex": "7f454c46020101000000000000000000"
+        },
+        {
+          "target": "x86_64-windows-gnu",
+          "bytes": 10299,
+          "sha256": "ca6db9d08cf06001963c8ac4195948bbe186775ae34aef59d7959996b0189cbd",
+          "headerHex": "64860900000000006f26000017000000"
+        },
+        {
+          "target": "x86_64-macos-gnu",
+          "bytes": 2384,
+          "sha256": "a58f7f83fd38836aac45e2ed351c83c82406fce9cd2167c36f7c003ce4949c3e",
+          "headerHex": "cffaedfe070000010300000001000000"
+        },
+        {
+          "target": "wasm32-wasi",
+          "bytes": 1301,
+          "sha256": "4e2fc6c4382071f954382cb1f3a5982a9e802de495bb072dc9787d4a6b83d934",
+          "headerHex": "0061736d01000000018d808080000260"
+        }
+      ],
+      "interpretation": "Cross-target object emission is compile-only: ELF, Mach-O, COFF-like and WASM headers are distinct. No linker/sysroot, executable or runtime compatibility claim."
+    },
+    "chromium": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "browserVersion": "158.0.8127.0",
+      "title": "W15 portable Chromium",
+      "text": "W15 portable Chromium OK",
+      "args": [
+        "--disable-dev-shm-usage",
+        "--disable-gpu",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-extensions",
+        "--disable-background-networking"
+      ],
+      "limits": "No unsafe flags, no hardware GPU claim, no general browser readiness claim."
+    },
+    "webgl": {
+      "status": "PARTIAL",
+      "browserVersion": "158.0.8127.0",
+      "info": {
+        "webgl": false
+      },
+      "args": [
+        "--disable-dev-shm-usage",
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-extensions",
+        "--disable-background-networking"
+      ],
+      "limits": "Software SwiftShader WebGL attempt without --enable-unsafe-swiftshader or --no-sandbox; no hardware GPU claim."
+    }
+  },
+  "interpretation": "Core WASI, cross-target object emission and portable Chromium launch are session-specific verified; software WebGL is recorded separately and must not be promoted to a hardware/browser-GPU claim."
+}

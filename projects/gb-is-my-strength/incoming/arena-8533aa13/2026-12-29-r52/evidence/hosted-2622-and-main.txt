@@ -1,0 +1,13 @@
+PR #2622 head f8daa4e08bc3558ec3a19b828666c795e41150b1 — snapshot in-flight (wave54)
+runs total=31 by_conclusion={'success': 24, None: 5, 'failure': 2} by_status={'completed': 26, 'in_progress': 5}
+FAILRUN Site Sections Menu Contract attempt1 id52424276961
+FAILRUN Print Paper Contract attempt1 id52424276890
+checks total=44 by_conclusion={None: 5, 'success': 33, 'failure': 3, 'skipped': 3}
+FAILCHECK a4-paper | title= | summary=
+FAILCHECK Chromium + WebKit full-site menu contract | title= | summary=
+FAILCHECK public-surface-browser-matrix | title= | summary=
+
+Product MAIN 4c46b1693e19cc81ee27bc84f00524d5fe154745 (wave54 recount)
+runs total=105 by_conclusion={None: 1, 'skipped': 82, 'success': 21, 'cancelled': 1} by_status={'queued': 1, 'completed': 104}
+DEPLOY completed/cancelled attempt1 id52384233755 created=2026-12-28T20:58:26Z updated=2026-12-28T21:58:27Z
+checks total=120 by_conclusion={None: 1, 'skipped': 94, 'success': 24, 'cancelled': 1}

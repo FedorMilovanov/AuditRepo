@@ -1,0 +1,95 @@
+[
+  {
+    "width": 320,
+    "settings": {
+      "sm": {
+        "w": 20.98,
+        "h": 13,
+        "display": "block"
+      },
+      "lg": {
+        "w": 33.89,
+        "h": 21,
+        "display": "block"
+      },
+      "handle": {
+        "w": 48,
+        "h": 3.77,
+        "display": "block"
+      }
+    },
+    "seriesHandle": {
+      "w": 48,
+      "h": 5,
+      "display": "block"
+    },
+    "partHandle": {
+      "w": 48,
+      "h": 28,
+      "display": "block"
+    },
+    "pageErrors": []
+  },
+  {
+    "width": 390,
+    "settings": {
+      "sm": {
+        "w": 20.98,
+        "h": 13,
+        "display": "block"
+      },
+      "lg": {
+        "w": 33.89,
+        "h": 21,
+        "display": "block"
+      },
+      "handle": {
+        "w": 48,
+        "h": 3.77,
+        "display": "block"
+      }
+    },
+    "seriesHandle": {
+      "w": 48,
+      "h": 5,
+      "display": "block"
+    },
+    "partHandle": {
+      "w": 48,
+      "h": 28,
+      "display": "block"
+    },
+    "pageErrors": []
+  },
+  {
+    "width": 430,
+    "settings": {
+      "sm": {
+        "w": 20.98,
+        "h": 13,
+        "display": "block"
+      },
+      "lg": {
+        "w": 33.89,
+        "h": 21,
+        "display": "block"
+      },
+      "handle": {
+        "w": 48,
+        "h": 3.77,
+        "display": "block"
+      }
+    },
+    "seriesHandle": {
+      "w": 48,
+      "h": 5,
+      "display": "block"
+    },
+    "partHandle": {
+      "w": 48,
+      "h": 28,
+      "display": "block"
+    },
+    "pageErrors": []
+  }
+]

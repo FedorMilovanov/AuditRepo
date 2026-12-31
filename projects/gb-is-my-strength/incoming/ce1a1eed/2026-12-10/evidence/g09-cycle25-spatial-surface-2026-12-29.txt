@@ -1,0 +1,28 @@
+G09 CYCLE-25 — SPATIAL SURFACE SPOT-CHECK ON #2614 @43fa248f — 2026-12-29
+(AuditRepo ШТУРМАН; rig :4324 rebuilt @43fa248f, errors [] all runs)
+
+Context: new-head delta (4ac03bb4→43fa248f) reworked the spatial atlas
+(star labels/indexing, landscape pan). Independent spot-checks:
+
+1. SPATIAL PAN (touch): @390×844 touch emulation, CDP touch-drag
+   (6 steps, −108px x / −48px y from center): screenshot hash changes
+   (563261969d → c9ff14ed4b) and the rail cards shift left/offscreen
+   (frame g09-c25-spatial-pan.png) — pan effective on the world layer.
+   Note: spatial view is NOT react-flow (no .react-flow__viewport);
+   container-rect tracking was inconclusive, frame-hash + visual used.
+2. WHEEL ZOOM after pan (same touch-emulated page): frame unchanged
+   (hash identical) — recorded as NOT VERIFIED in this context (mouse
+   wheel under touch emulation may be ignored); no zoom defect claimed.
+3. LABELS/ANCHORS: page text at 390×844 contains Адам/Ной/Авраам/Давид/
+   Иисус before and after pan; 46 svg layers, 48 text elements present.
+4. SPLIT recheck @667×375 on 43fa248f: dialog 318px, «Давид» rect
+   250–272 in view — identical to 4ac03bb4/#2536 rigs (no regression).
+
+DISPOSITION: spatial pan witness recorded (BQ); no row/status change.
+Zoom-on-spatial remains author-contract territory (MAX report) pending a
+desktop-context probe if the lane needs it.
+
+FRAMES (evidence/img/, md5):
+  g09-c25-spatial-pan.png c9ff14ed4bcc0586aeda9c0156d15bc0
+Reports: /tmp/g09b2614/c25-report.json, c25b-report.json (null-measure
+discard), c25c-report.json.

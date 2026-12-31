@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "2026-12-14-w15-capability-map-1",
+  "agent": "Линза-13",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "continuationBaseHead": "c9354a4309f0e7368c7305a7f550e6e7b3793d24",
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "markers": {
+    "NOT_REQUIRED": "applicability only",
+    "PENDING": "external owner/second-agent/integrator gate",
+    "NOT_REPRODUCIBLE": "failed or contradicted attempt, never automatically BLOCKED"
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING for independent WebKit point 08",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityCount": 21,
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 14,
+    "PARTIAL": 3,
+    "BLOCKED": 1,
+    "NOT_TESTED": 3,
+    "UNSAFE": 0
+  },
+  "capabilities": [
+    {
+      "id": "clean-prefix-rebuild",
+      "area": "Reproducibility",
+      "capability": "Fresh W15 clean prefix from approved hosts",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "scripts/rebuild_clean_prefix.sh /tmp/arena-w15-clean-replay",
+      "result": "6 pinned wheels, 14 npm tarballs, no old /tmp prefix read",
+      "limits": "same session/sandbox; connector calls not automated",
+      "evidence": ["results/clean-rebuild.json"]
+    },
+    {
+      "id": "clean-replay",
+      "area": "Reproducibility",
+      "capability": "End-to-end W15 replay after reset",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "scripts/run_all.sh /tmp/arena-w15-clean-replay",
+      "result": "25/25 checks passed; run_all rc=0",
+      "limits": "session-specific approved-host versions; general readiness PARTIAL",
+      "evidence": ["results/clean-replay.json"]
+    },
+    {
+      "id": "npm-language-packages",
+      "area": "Documents",
+      "capability": "Six pinned multilingual traineddata packages",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "npm pack @tesseract.js-data/{eng,rus,deu,fra,dan,spa}@1.0.0 --ignore-scripts",
+      "result": "6/6 packages; two gzip model variants each; SHA-256/CRC verified",
+      "limits": "availability and packaging, not accuracy by itself",
+      "evidence": ["results/language-packages.json"]
+    },
+    {
+      "id": "tesseract-cli-six-languages",
+      "area": "Documents",
+      "capability": "Portable Tesseract 5.5.2 CLI with six npm language models",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "tesseract image.png stdout -l <lang> --psm 6",
+      "result": "6/6 compact phrase hits; --list-langs includes six languages",
+      "limits": "clean synthetic single-line images; no noisy scan/layout/redaction claim",
+      "evidence": ["results/language-fixtures.json", "results/language-ocr-cli.json"]
+    },
+    {
+      "id": "tesseractjs-wasm-six-languages",
+      "area": "Documents",
+      "capability": "Offline Node/WASM OCR with six local language packages",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "createWorker(lang, OEM.LSTM_ONLY, {langPath, corePath, cacheMethod:'none', gzip:true})",
+      "result": "6/6 compact phrase hits with tesseract.js 5.1.1 and core 5.1.1",
+      "limits": "no CDN/browser worker; clean synthetic fixtures only",
+      "evidence": ["results/language-ocr-tesseractjs.json"]
+    },
+    {
+      "id": "drive-getfile-checksum",
+      "area": "Connectors",
+      "capability": "Google Drive get_file metadata and checksums",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "get_file with input.file_id/fields/supports_all_drives",
+      "result": "size, md5, sha256 and modifiedTime returned; earlier malformed calls were schema errors",
+      "limits": "one stored Markdown file; connector content untrusted",
+      "evidence": ["results/drive-surfaces.json"]
+    },
+    {
+      "id": "drive-download-exact-bytes",
+      "area": "Connectors",
+      "capability": "Google Drive download_file exact stored bytes",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "download_file stored Markdown; sha256sum local copy",
+      "result": "14,018 bytes; SHA-256 matched get_file exactly",
+      "limits": "temporary workspace copy deleted before staging; no raw Drive content committed",
+      "evidence": ["results/drive-surfaces.json"]
+    },
+    {
+      "id": "drive-readfiletext-stored-pdf",
+      "area": "Connectors",
+      "capability": "Connector text extraction from a stored PDF",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "read_file_text with maxChars=2000 on a stored PDF",
+      "result": "extraction_status:success, Russian text prefix, truncated:true",
+      "limits": "connector extraction is not raw local PDF processing; omitted remainder unknown",
+      "evidence": ["results/drive-surfaces.json"]
+    },
+    {
+      "id": "drive-export-pdf-pypdf",
+      "area": "Documents",
+      "capability": "Native Doc PDF export parsed with pypdf",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "export_file application/pdf; PdfReader(...).pages[i].extract_text()",
+      "result": "135,228 bytes, 7 pages, 18,582 text chars, three expected terms",
+      "limits": "one native Doc; successive exports overwrite the same workspace path",
+      "evidence": ["results/drive-surfaces.json", "results/drive-export-parse.json"]
+    },
+    {
+      "id": "drive-export-docx-stdlib",
+      "area": "Documents",
+      "capability": "Native Doc DOCX export parsed with stdlib ZIP/XML",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "zipfile.ZipFile('word/document.xml') + xml.etree.ElementTree",
+      "result": "19,182 bytes, 9 ZIP entries, 130,853 XML bytes, three expected terms",
+      "limits": "no python-docx needed; embedded images/objects not inferred",
+      "evidence": ["results/drive-surfaces.json", "results/drive-export-parse.json"]
+    },
+    {
+      "id": "wasi-file-stdio",
+      "area": "Tooling",
+      "capability": "Wasmtime 51 WASI argv/env/preopen/stdin/stdout",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "zig cc -target wasm32-wasi; WasiConfig property setters; Store.set_wasi",
+      "result": "wasi-read=w15-ok\\n from a preopened file/stdin to redirected stdout",
+      "limits": "no sockets, subprocesses or general native ABI claim",
+      "evidence": ["results/native-surfaces.json"]
+    },
+    {
+      "id": "zig-cross-objects",
+      "area": "Tooling",
+      "capability": "Zig 0.17.1 cross-target object emission",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "zig cc -target <triple> -c w15_cross.c -o object",
+      "result": "five targets with distinct ELF, Mach-O, COFF-like and WASM headers",
+      "limits": "compile-only; no linker/sysroot, executable or runtime compatibility claim",
+      "evidence": ["results/native-surfaces.json"]
+    },
+    {
+      "id": "portable-chromium-launch",
+      "area": "Browser",
+      "capability": "Chromium launched from full npm binary and playwright-core",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "brotli-decode @sparticuz/chromium bin archives; chromium.launch({executablePath})",
+      "result": "Chromium 158.0.8127.0; real page title/text and screenshot; navigator.gpu=false",
+      "limits": "conservative flags only; not Firefox/WebKit, hardware GPU or general readiness",
+      "evidence": ["results/chromium-launch-clean.json", "results/native-surfaces.json"]
+    },
+    {
+      "id": "npm-package-provenance",
+      "area": "Network",
+      "capability": "Registry metadata and tarball-content provenance",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "registry.npmjs.org metadata + npm pack --ignore-scripts + tar -tzf",
+      "result": "full Chromium has bin/*.br; -min has no bin; Firefox stubs have no bundled binary; two 404s",
+      "limits": "404 is not proof of absence; no blocked CDN/Mozilla/release host retried",
+      "evidence": ["results/package-provenance.json"]
+    },
+    {
+      "id": "portable-chromium-webgl",
+      "area": "Browser",
+      "capability": "Software WebGL without unsafe browser flags",
+      "status": "PARTIAL",
+      "command": "SwiftShader ANGLE flags without --no-sandbox/--enable-unsafe-swiftshader",
+      "result": "webgl:false in W15",
+      "limits": "not browser WebGPU or hardware GPU; W14 Node Dawn Vulkan route is separate",
+      "evidence": ["results/chromium-webgl.json"]
+    },
+    {
+      "id": "general-browser-readiness",
+      "area": "Browser",
+      "capability": "General browser readiness",
+      "status": "PARTIAL",
+      "command": "W13/W14 baselines plus W15 Chromium probe",
+      "result": "no promotion to VERIFIED; WebKit point 05 PARTIAL, point 08 PENDING",
+      "limits": "no Firefox/WebKit, hardware GPU, device or screen-reader claim",
+      "evidence": ["results/capability-map.json"]
+    },
+    {
+      "id": "general-dotnet-sdk",
+      "area": "Tooling",
+      "capability": "General .NET SDK, NuGet and culture-sensitive readiness",
+      "status": "PARTIAL",
+      "command": "W14 CoreCLR baseline; W15 did not retest",
+      "result": "basic CoreCLR hosting remained session-specific",
+      "limits": "no SDK/compiler, NuGet restore or culture data; invariant globalization required",
+      "evidence": ["results/capability-map.json"]
+    },
+    {
+      "id": "firefox-runtime-recovery",
+      "area": "Browser",
+      "capability": "Official/portable Firefox runtime recovery",
+      "status": "BLOCKED",
+      "command": "npm metadata and install-script inspection",
+      "result": "launcher stubs and blocked external hosts; @sparticuz/firefox and firefox-bin 404",
+      "limits": "no new blocked download attempted; third-party routes unconfirmed",
+      "evidence": ["results/package-provenance.json"]
+    },
+    {
+      "id": "hardware-gpu-browser-webgpu",
+      "area": "Browser",
+      "capability": "Hardware GPU and browser WebGPU",
+      "status": "NOT_TESTED",
+      "command": "no /dev/dri; no browser navigator.gpu",
+      "result": "not accepted in W15",
+      "limits": "software Vulkan/WASM routes are not hardware GPU or browser WebGPU",
+      "evidence": ["results/capability-map.json"]
+    },
+    {
+      "id": "noisy-multilingual-scan-ocr",
+      "area": "Documents",
+      "capability": "Noisy multilingual scans, handwriting and layout/table OCR",
+      "status": "NOT_TESTED",
+      "command": "clean synthetic fixtures only",
+      "result": "not accepted in W15",
+      "limits": "no redaction, layout fidelity or general DjVu OCR claim",
+      "evidence": ["results/language-ocr-cli.json", "results/language-ocr-tesseractjs.json"]
+    },
+    {
+      "id": "general-drive-ocr",
+      "area": "Connectors",
+      "capability": "General Google Drive OCR and parallel inference",
+      "status": "NOT_TESTED",
+      "command": "read-only connector surfaces only",
+      "result": "not accepted in W15",
+      "limits": "one Doc/PDF/Markdown probed; no upload/write/permission change",
+      "evidence": ["results/drive-surfaces.json"]
+    }
+  ]
+}

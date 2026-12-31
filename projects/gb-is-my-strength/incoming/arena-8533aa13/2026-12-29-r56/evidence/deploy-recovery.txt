@@ -1,0 +1,16 @@
+Deploy recovery evidence — wave58 (ЛОЦМАН, 2026-12-29)
+--- successful deploy runs @63c832e92 ---
+run 52553050977 head=63c832e92 completed/success attempt=1 created=2026-12-29T15:30:50Z
+ jobs=2 failures=0
+run 52558041663 head=63c832e92 completed/success attempt=1 created=2026-12-29T15:57:29Z
+ jobs=2 failures=0
+--- github-pages deployments (latest 3) ---
+deployment 8935275636 env=github-pages sha=63c832e92 created=2026-12-29T15:56:37Z
+deployment 8930405092 env=github-pages sha=6bc57ac44 created=2026-12-29T12:21:00Z
+deployment 8922400312 env=github-pages sha=077097203 created=2026-12-29T05:07:07Z
+--- governed @63c832e926de6eacf8ea929f5be7c4dacd225cb5 (direct recount) ---
+ css bytes 245545 md5[:8]=9719796a ; sw literal css/floating-cluster.css?v=9719796a
+ argon df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816 (155948B) == MANIFEST
+ preview 705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df (156584B) == MANIFEST
+--- live fetch ---
+curl https://gospod-bog.ru/deployments/current.json -> HTTP 000 (TCP connect 185.199.111.153:443 then stall; observer egress)

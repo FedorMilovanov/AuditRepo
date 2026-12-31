@@ -1,0 +1,26 @@
+{
+  "wave": "r28",
+  "checkedAt": "2026-12-24T01:10:00Z",
+  "subject": "Self-audit of own delivered work r13-r27: primary-source re-verification of risky claims + machine checks + two concrete fixes",
+  "auditRepoMain": "845f0113",
+  "bugsFoundAndFixed": [
+    {"id": "B1", "file": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r13/evidence/avraam-w13-release-checks.json", "defect": "invalid JSON — extra } at line 53 prematurely closed claimsFromEvidenceJson after baseline8Viewports (braces 13 open / 14 close); json.load failed with 'Extra data line 53'", "fix": "removed the premature closing brace; json.load OK; all 12 claimsFromEvidenceJson keys inside parent; braces 13/13"},
+    {"id": "B2", "files": ["2026-12-10/README.md", "2026-12-10-r2/README.md", "2026-12-10-r3/README.md", "2026-12-10-r4/README.md"], "defect": "Identity block agent line lacked the **СВИДЕТЕЛЬ** callsign (r5/r6/r7+ had it)", "fix": "normalized to '- Agent: **СВИДЕТЕЛЬ**, ARENA ID `arena-737f99e6` …'; rescan: all 28 intake folders carry the callsign"}
+  ],
+  "reVerifiedNoChange": [
+    {"claim": "r24 sole-delta b9f10dd8..8c68656e = unrelated share-outcome test file", "method": "GitHub compare API", "result": "ahead=1, single file scripts/reader-share-browser-outcome-contract.cjs (+6/-2) — VERIFIED at primary source (previously asserted without compare)"},
+    {"claim": "r25 six marker groups at 8c68656e4ef", "result": "re-grep: :961/:2473 (17 widths incl 401), GillAnalyticsStudy:84-85, series-quiz:243/:282/:288, floating-cluster:4754/:4759, argon:2652/:2843, play-size:43/:61/:64, w57-qa:114/:217/:272/:274/:357 — all present"},
+    {"claim": "r26 useNativeSeriesRail anchor", "result": "rup.js:1009 + :1013 — VERIFIED"},
+    {"claim": "r27 contract lines :221-222", "result": "exact grep: press(key)=:221, waitForFunction=:222 (A07 cited :222 — both correct)"},
+    {"claim": "r27 donor carrier hash", "result": "re-decode: 1217 bytes sha256 8f7b1229f9ac4e8e… — VERIFIED"},
+    {"claim": "r27 results JSON Tab original hmSheetClose vs donor A", "result": "re-read — VERIFIED"},
+    {"claim": "matrix arithmetic consistency", "result": "current sections 30+3+1+21=55; G09 cycle-10 note documents systems 22->21 and active 56->55 — my r23-era 56 was correct then; my row contains no totals (only dated historical paragraphs)"},
+    {"claim": "row GBS-READER-OWNER-VISUAL-BATCH internal consistency", "result": "x2 mentions (admission paragraph 12-22 + row), updates 15:36/16:32/17:50 present, 4 pipes (standard 34/37), stays OPEN / ONLY remaining boundary present, no contradictions"},
+    {"claim": "mojibake/typo scan across own packages + reverify doc", "result": "0 unintended hits (r27 fixes hold; r28 line-26 quotes are intentional)"},
+    {"claim": "evidence JSON validity", "result": "34 OK / 1 BAD before fix -> 35/35 after B1 fix"}
+  ],
+  "validator": "AUDITREPO VALIDATION PASS on current main (pre-edit) and on changed paths (post-edit, at delivery)",
+  "freshPins": {"pr2583": {"head": "8c68656e4ef", "ci": "21 success / 2 skipped / 0 fail", "owner_visual_acceptance": "NOT recorded (newest comment 2026-12-22T12:42Z) -> row stays OPEN unchanged"}, "pr2536": {"head": "056f3d5feb9", "updated": "2026-12-24T01:01:01Z", "draft": false, "note": "other lane, observation only"}},
+  "honestLimits": ["r24 local-replay receipts (identity/build/entrypoints/chromium legs) are historical — tmp destroyed, not re-run this pass; flake conclusion independently re-grounded via compare API + attempt2", "fixes touch only own files; no foreign file, no matrix row, no arithmetic, no Product mutation, no CI trigger"],
+  "rowStatus": "GBS-READER-OWNER-VISUAL-BATCH: no errors found in row text -> no row edit this wave; stays OPEN on owner visual acceptance only (3 of 4 conditions)"
+}

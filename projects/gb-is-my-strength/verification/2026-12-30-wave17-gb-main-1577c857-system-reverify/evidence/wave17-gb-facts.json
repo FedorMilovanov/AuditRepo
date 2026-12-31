@@ -1,0 +1,37 @@
+{
+  "generatedAtUtc": "2026-12-30T09:55:07.489Z",
+  "product": "FedorMilovanov/gb-is-my-strength",
+  "mainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "tooltipOwner": {
+    "version": 23,
+    "owner": "article-inline-tooltip",
+    "selector": ".gterm, .fn-marker, .bref[data-ref]",
+    "legacyTooltipControllersCount": 0,
+    "usesBodyPortalAppend": true,
+    "hasSetTipInert": true,
+    "hasOpenerTabBridge": true,
+    "hasLockedMobileTabCycle": true
+  },
+  "strategicMap": {
+    "antisovetovMapTriggerCount": 37,
+    "antisovetovUniqueTipIds": 34,
+    "antisovetovMinMaxTipId": [
+      1,
+      44
+    ],
+    "runtimeLineCount": 192,
+    "siteCssFnMarkerZeroMinSizes": true,
+    "siteCssFnMarkerAfter44px": true
+  },
+  "printExclusionAndAtomicity": {
+    "teenCorrectionBoundaryHasPrintInclude": true,
+    "apostasyCorrectionBoundaryHasPrintInclude": true,
+    "readerExportCssHidesExplicitExclude": true,
+    "readerExportCssCollapsesNoimgHeroBox": true,
+    "readerExportCssClearsNoimgPseudo": true,
+    "readerExportCssExposesEditorialDisclosures": true,
+    "readerProjectionExplicitPrintPolicyOptIn": true,
+    "printPaginationGeometryVersion": 3,
+    "siteCssNextCardBreakAvoidCount": 40
+  }
+}

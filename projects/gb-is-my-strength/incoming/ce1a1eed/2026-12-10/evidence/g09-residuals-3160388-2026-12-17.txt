@@ -1,0 +1,87 @@
+G09 RESIDUALS RE-CHECK @ #2536 head 3160388a (2026-12-17, cycle 7)
+=====================================================================
+Auditor: ШТУРМАН (AuditRepo). Method: fresh production-like dist build of
+3160388a (same rig as g09-reverify receipt), puppeteer-core26 + chromium158,
+1440x1010, live DOM box-matrix (getBoundingClientRect pairwise), 1 run/state.
+Scope: the two OPEN residuals from visual-loop-tactile2536-2026-12-11.txt
+(ADDENDUM 5): (R1) l1-family 33 relation-edge pairs (line ~267), (R2) art
+fix-lists REF04/06/09 (lines ~278-315). Page errors: 0 across all probes.
+
+R1. FAMILY EDGE-BAND RESIDUAL (was: 33 pairs, e.g. 26 095 px²)
+----------------------------------------------------------------
+Entry: atlas toggle -> quick-transition «Семья Авраама» -> level=l1,
+scene=l1, 32 visible [data-spatial-hit] elements:
+  - 7 labeled edge knobs «Основание связи: X -> Y» (host <g> = 17x17 px),
+  - 4 «⚭» spouse knobs (18x18),
+  - 9 person cards (171x77: Авраам/Сарра/Исаак/Ревекка/Вафуил/Иаков/Исав/Лия/Рахиль),
+  - 12 son cards (121x44: Рувим..Асир).
+Box-matrix results at 3160388a:
+  - default state: **0 overlapping pairs** (all 32, edge+cards),
+  - after zoom-in to fit 151%: 0 pairs,
+  - after hover over 4 edge knobs: phrase elements collapse to 0 visible
+    (knob hides its label on hover) - no band expansion observed,
+  - after clicking a «⚭» spouse knob: 32 hits, 0 pairs, 0 wide edge hits,
+  - svg <title> inventory in family: only 8 total (1 doc + 7 edge labels,
+    ALL Abraham-line: Авраам/Сарра->Исаак, Вафуил->Ревекка, Исаак/Ревекка->
+    Иаков, Исаак/Ревекка->Исав). The residual's Jacob-line labels
+    («Иаков -> Иосиф», «Иаков -> Вениамин», «Супружеская связь: Иаков — Лия»)
+    are ABSENT entirely - no such titles, no wide stroke paths
+    (stroke-width scan empty).
+  - «Классический граф» mode (family): [data-g09-spatial] unmounts, 0
+    spatial-hits, 0 phrase-labelled elements; frame shows plain cards +
+    thin/dashed edges - no wide bands eyeballed (frame F5).
+VERDICT R1: **NOT REPRODUCIBLE at 3160388a.** The wide crossing band class
+(33 pairs / 26 095 px²) does not exist in default, zoomed, hover, spouse-
+selected, or classic states that I could exercise. Edge affordances are now
+compact 17x17 labeled knobs with 0 overlaps. Either fixed between 63c03fcd
+and 3160388a (delta spans main merges + #2536 chain) or reachable only via
+an original-probe state I cannot reconstruct (tactile rig wiped). Recommend:
+close as resolved-with-delta OR ask TACTILE for the original repro recipe
+for a final confirm. LIMIT: original probe code unavailable; my recount
+approximates its box-matrix logic on visible rects.
+
+R2. ART FIX-LISTS SPOT RE-GRADE (state at 3160388a; commit attribution
+---------------------------------------------------------------------
+not isolated - delta spans main + #2536):
+REF04 (L0 overview):
+  [x] Editorial centered title: SVG <text> «От Адама до Иисуса Христа»
+      26px Lora 700, cx=701 vs viewport center 720 (near-centered), y=90;
+      plus topbar STRONG 15px. Old gap was "small left-aligned topbar title,
+      no ornament" -> title band NOW present; ◆ ornament dots visible under
+      canvas title (eyeball W1/F2).
+  [ ] Fit 62% (navigator readout) vs fix-list target 65-75% -> NOT met.
+  [ ] Slim right rail: navigator panel width 242 px -> NOT met.
+  [~] Anchor medallions: L0 fan-leaf cards measured text-only
+      (rect+2 texts, e.g. Адам 148x66); spine-person circle glyphs visible
+      (eyeball W1) but small vs REF gold medallions -> partial.
+  [x] Detail labels present at fit 62%: 35 label elements («в срезе»/«Быт»/«Мф»/«Лк»)
+      - even below the 0.8 zoom threshold of the fix-list.
+REF09 (family «Авраам и его семья») - SUBSTANTIALLY ADDRESSED (frame F2):
+  [x] Editorial centered title «Авраам и его семья / Бытие 12–36 · полные
+      12 сыновей Иакова с реальной доказательностью» + ◆ ornament.
+  [x] Generation group headers: «Сыны Лии (6)», «Сыны Рахиль (2)»,
+      «Валла (v2-draft) → 2 сына», «Зелфа (v2-draft) → 2 сына» (was: flat row).
+  [x] All 12 sons present as icon cards (was: 4 + footnote).
+  [x] Honest v2-draft/missing-person copy: «Дина (Быт 34) — вне 154-среза»
+      + bottom note listing Агарь→Измаил, Хеттура, Дина, Валла, Зелфа.
+  [~] Icons on every card (circle glyphs) - portraits still absent (REF had
+      portraits) -> partial.
+  [x] Composition balanced (content x~260..1160 of 1440; was left-shifted
+      with empty right third).
+REF06 (tribes): NOT re-measured this cycle (limit).
+
+NEW OBSERVATION (cross-view inconsistency):
+  «Классический граф» family view (frame F5) still shows the OLD layout -
+  4 son cards (Иуда/Левий/Иосиф/Вениамин) + footnote «Асир, Иссахар,
+  Завулон и Дина … пока отсутствуют …» - while the ATLAS family view at the
+  same head displays all 12 sons with group headers and a rewritten footnote
+  («Дина … вне 154-среза»). Classic mode is either a deliberately narrower
+  "certified slice" view (its copy says «здесь не отображаются») or stale
+  relative to the atlas scene. Needs owner clarification; no crash/err impact
+  (0 errors), presentation-consistency only.
+
+EVIDENCE: evidence/img/g09-family-art-3160388.jpg (md5 8f3f10e69221…,
+atlas family: title+group headers+12 sons) and evidence/img/g09-classic-family-3160388.jpg
+(md5 f3a15255f607…, classic family: 4 sons+old footnote). All numbers from
+live DOM; 1 run/state; classic-mode share-panel anomaly in one probe run
+(unrelated button path) ignored - not reproduced in screenshot run.
