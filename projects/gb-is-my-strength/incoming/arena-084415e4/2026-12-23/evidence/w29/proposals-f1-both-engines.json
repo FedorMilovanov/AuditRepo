@@ -1,0 +1,60 @@
+{
+ "passed": 0,
+ "failed": 6,
+ "results": [
+  {
+   "engine": "chromium",
+   "width": 320,
+   "visibleCount": 1,
+   "clipped": true,
+   "mask": true,
+   "badTaps": [],
+   "ok": false
+  },
+  {
+   "engine": "chromium",
+   "width": 375,
+   "visibleCount": 3,
+   "clipped": true,
+   "mask": true,
+   "badTaps": [],
+   "ok": false
+  },
+  {
+   "engine": "chromium",
+   "width": 390,
+   "visibleCount": 3,
+   "clipped": true,
+   "mask": true,
+   "badTaps": [],
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "width": 320,
+   "visibleCount": 1,
+   "clipped": true,
+   "mask": true,
+   "badTaps": [],
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "width": 375,
+   "visibleCount": 3,
+   "clipped": true,
+   "mask": true,
+   "badTaps": [],
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "width": 390,
+   "visibleCount": 3,
+   "clipped": true,
+   "mask": true,
+   "badTaps": [],
+   "ok": false
+  }
+ ]
+}

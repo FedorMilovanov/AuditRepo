@@ -1,0 +1,136 @@
+{
+ "generatedAt": "2026-12-23T16:49:53.651Z",
+ "base": "http://127.0.0.1:8788",
+ "anchor": "Product head 8c68656e4efcbb16e6cd952d4260f930e7a84f3d (PR #2583 candidate lane), strangler production-like build",
+ "engines": {
+  "chromium": {
+   "version": "153.0.8010.0",
+   "ran": true
+  },
+  "webkit": {
+   "version": "webkit-launcher /home/user/arena-webkit-clean3/launcher.sh",
+   "ran": true
+  }
+ },
+ "findings": {
+  "F1": {
+   "legs": []
+  },
+  "F2": {
+   "legs": []
+  },
+  "F3": {
+   "legs": [
+    {
+     "engine": "chromium",
+     "route": "standalone-kak-hranit-serdce",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "error": "quiz summary not found on this route"
+    },
+    {
+     "engine": "chromium",
+     "route": "series-gill",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "clickProbe": {
+      "x": 682.9921875,
+      "y": 384.171875,
+      "self": true,
+      "hitCls": "gb-analytics-study__title gbr-marginalia",
+      "rectY": 362.2,
+      "scrollY": 24905
+     },
+     "defaultState": {
+      "open": true,
+      "summaryY": 362.2,
+      "innerRect": {
+       "y": 406.2,
+       "bottom": 777
+      },
+      "viewportH": 768,
+      "hideRight": true
+     },
+     "reproducedDownward": true,
+     "expandedState": {
+      "open": true,
+      "summaryY": 702,
+      "innerRect": {
+       "y": 410.2,
+       "bottom": 702
+      },
+      "hideRight": false
+     },
+     "upwardWhenExpanded": true
+    },
+    {
+     "engine": "webkit",
+     "route": "standalone-kak-hranit-serdce",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "error": "quiz summary not found on this route"
+    },
+    {
+     "engine": "webkit",
+     "route": "series-gill",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "clickProbe": {
+      "x": 682.9921875,
+      "y": 384.796875,
+      "self": true,
+      "hitCls": "gb-analytics-study__title gbr-marginalia",
+      "rectY": 362.8,
+      "scrollY": 24850
+     },
+     "defaultState": {
+      "open": true,
+      "summaryY": 362.8,
+      "innerRect": {
+       "y": 406.8,
+       "bottom": 777.6
+      },
+      "viewportH": 768,
+      "hideRight": true
+     },
+     "reproducedDownward": true,
+     "expandedState": {
+      "open": true,
+      "summaryY": 702,
+      "innerRect": {
+       "y": 410.2,
+       "bottom": 702
+      },
+      "hideRight": false
+     },
+     "upwardWhenExpanded": true
+    }
+   ]
+  },
+  "F4": {
+   "legs": []
+  },
+  "F5": {
+   "legs": []
+  }
+ },
+ "verdict": {
+  "F3": {
+   "legsRun": 2,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ }
+}

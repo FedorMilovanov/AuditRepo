@@ -1,0 +1,19 @@
+wave50 post-merge stability snapshot — arena-8533aa13 recount 2026-12-26 evening
+
+main=67426ef82a6058baed056f3bee00da08af93f7d5 date=2026-12-26T18:55:36Z
+PR2525 state=closed merged=true merged_at=2026-12-26T18:55:36Z comments=222 updated=2026-12-26T20:40:31Z
+#2604 [closed] comments=1 updated=2026-12-25T22:37:22Z
+#2605 [open] comments=1 updated=2026-12-25T22:47:09Z
+
+lane/system-reader-selection-safety-20261210 exists?
+{"message":"Branch not found","documentation_url":"https://docs.github.com/rest/branches/branches#get-a-branch","status":"404"}gh: Branch not found (HTTP 404)
+
+latest main runs:
+ 2026-12-26T20:56:21Z 67426ef82 CI Failure Diagnostics completed/skipped
+ 2026-12-26T20:50:10Z 67426ef82 CI Failure Diagnostics completed/skipped
+ 2026-12-26T20:47:31Z 67426ef82 CI Failure Diagnostics completed/skipped
+
+evidence-branch head=1fa284fd2 2026-12-26T00:34:29Z
+
+open PR #2575 (separate gill-settings lane) updated:
+ 2026-12-26T19:15:53Z draft=true head=6abbf00f3

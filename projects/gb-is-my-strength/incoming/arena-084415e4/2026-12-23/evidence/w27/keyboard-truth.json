@@ -1,0 +1,634 @@
+{
+ "generatedAt": "2026-12-23T16:34:47.283Z",
+ "purpose": "W27 F5 keyboard truth: ARIA radiogroup path incl. Shift+Tab, arrows on chips, clipped-focus visibility",
+ "chromium": {
+  "engine": "chromium",
+  "cases": [
+   {
+    "theme": "light",
+    "tabPressesToBadge": null,
+    "badgeFocusState": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(122, 46, 46)",
+     "rect": {
+      "x": 64,
+      "y": 784.9,
+      "w": 135,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterEnter": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(122, 46, 46)",
+     "rect": {
+      "x": 64,
+      "y": 784.9,
+      "w": 135,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterShiftTab": {
+     "cls": "fn-marker fn-marker--dove is-open",
+     "val": null,
+     "role": "button",
+     "tabindex": "0",
+     "outline": "solid 1px rgb(95, 35, 35)",
+     "rect": {
+      "x": 184,
+      "y": 2398.6,
+      "w": 2.7,
+      "h": 0
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "arrowSeq": [
+     {
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-ac",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(26, 26, 26)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 54540.3
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     },
+     {
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-ac",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(26, 26, 26)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 27985.1
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     },
+     {
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-ac",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(26, 26, 26)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 70561
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     }
+    ],
+    "afterEnterSelect": {
+     "chipText": "1×",
+     "badgeAria": "Выбрать скорость, сейчас 1×",
+     "checked": [
+      "1"
+     ],
+     "railOpen": false,
+     "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing"
+    },
+    "afterEndKey": {
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "val": "2",
+     "role": "radio",
+     "tabindex": "0",
+     "outline": "solid 2px rgb(116, 78, 38)",
+     "rect": {
+      "x": 313,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "2"
+     ],
+     "chipText": "2×"
+    },
+    "afterEndSelect": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×"
+    },
+    "f2": {
+     "barCls": "mobile-bottom-bar",
+     "barRect": {
+      "y": 772,
+      "h": 72
+     },
+     "barPos": "fixed",
+     "bodyPadBottom": "0px",
+     "articlePadBottom": "0px",
+     "mainPadBottom": "0px",
+     "scrollPaddingBottom": "80px"
+    }
+   },
+   {
+    "theme": "dark",
+    "tabPressesToBadge": null,
+    "badgeFocusState": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(212, 165, 116)",
+     "rect": {
+      "x": 64,
+      "y": 784.9,
+      "w": 135,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterEnter": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(212, 165, 116)",
+     "rect": {
+      "x": 64,
+      "y": 784.9,
+      "w": 135,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterShiftTab": {
+     "cls": "fn-marker fn-marker--dove is-open",
+     "val": null,
+     "role": "button",
+     "tabindex": "0",
+     "outline": "solid 1px rgb(232, 184, 120)",
+     "rect": {
+      "x": 184,
+      "y": 2397.6,
+      "w": 2.7,
+      "h": 0
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "arrowSeq": [
+     {
+      "cls": "gbs-world",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(230, 225, 215)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 54566.7
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     },
+     {
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-ac",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(230, 225, 215)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 54540.3
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     },
+     {
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-ac",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(230, 225, 215)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 27985.1
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     }
+    ],
+    "afterEnterSelect": {
+     "chipText": "1×",
+     "badgeAria": "Выбрать скорость, сейчас 1×",
+     "checked": [
+      "1"
+     ],
+     "railOpen": false,
+     "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing"
+    },
+    "afterEndKey": {
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "val": "2",
+     "role": "radio",
+     "tabindex": "0",
+     "outline": "solid 2px rgb(255, 248, 239)",
+     "rect": {
+      "x": 313,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "2"
+     ],
+     "chipText": "2×"
+    },
+    "afterEndSelect": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×"
+    },
+    "f2": {
+     "barCls": "mobile-bottom-bar",
+     "barRect": {
+      "y": 772,
+      "h": 72
+     },
+     "barPos": "fixed",
+     "bodyPadBottom": "0px",
+     "articlePadBottom": "0px",
+     "mainPadBottom": "0px",
+     "scrollPaddingBottom": "80px"
+    }
+   }
+  ]
+ },
+ "webkit": {
+  "engine": "webkit",
+  "cases": [
+   {
+    "theme": "light",
+    "tabPressesToBadge": null,
+    "badgeFocusState": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(122, 46, 46)",
+     "rect": {
+      "x": 64.6,
+      "y": 784.9,
+      "w": 133.8,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterEnter": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(122, 46, 46)",
+     "rect": {
+      "x": 64.6,
+      "y": 784.9,
+      "w": 133.8,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterShiftTab": {
+     "cls": "fn-marker fn-marker--dove is-open",
+     "val": null,
+     "role": "button",
+     "tabindex": "0",
+     "outline": "solid 1px rgb(95, 35, 35)",
+     "rect": {
+      "x": 262.7,
+      "y": 2399.3,
+      "w": 2.7,
+      "h": 0
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "arrowSeq": [
+     {
+      "cls": "gbs-world",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(26, 26, 26)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 54669.4
+      },
+      "centerInRailBox": null,
+      "checked": []
+     },
+     {
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-ac",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(26, 26, 26)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 54867
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     },
+     {
+      "cls": "gbs-world",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(26, 26, 26)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 28226.3
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ]
+     }
+    ],
+    "afterEnterSelect": {
+     "chipText": "1×",
+     "badgeAria": "Выбрать скорость, сейчас 1×",
+     "checked": [
+      "1"
+     ],
+     "railOpen": false,
+     "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing"
+    },
+    "afterEndKey": {
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "val": "2",
+     "role": "radio",
+     "tabindex": "0",
+     "outline": "solid 2px rgb(116, 78, 38)",
+     "rect": {
+      "x": 313,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "2"
+     ],
+     "chipText": "2×"
+    },
+    "afterEndSelect": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×"
+    },
+    "f2": {
+     "barCls": "mobile-bottom-bar",
+     "barRect": {
+      "y": 772,
+      "h": 72
+     },
+     "barPos": "fixed",
+     "bodyPadBottom": "0px",
+     "articlePadBottom": "0px",
+     "mainPadBottom": "0px",
+     "scrollPaddingBottom": "80px"
+    }
+   },
+   {
+    "theme": "dark",
+    "tabPressesToBadge": null,
+    "badgeFocusState": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(212, 165, 116)",
+     "rect": {
+      "x": 64.6,
+      "y": 784.9,
+      "w": 133.8,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterEnter": {
+     "cls": "",
+     "val": null,
+     "role": null,
+     "tabindex": null,
+     "outline": "solid 2px rgb(212, 165, 116)",
+     "rect": {
+      "x": 64.6,
+      "y": 784.9,
+      "w": 133.8,
+      "h": 20
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "afterShiftTab": {
+     "cls": "fn-marker fn-marker--dove is-open",
+     "val": null,
+     "role": "button",
+     "tabindex": "0",
+     "outline": "solid 1px rgb(232, 184, 120)",
+     "rect": {
+      "x": 262.7,
+      "y": 2398.3,
+      "w": 2.7,
+      "h": 0
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "1"
+     ],
+     "chipText": "1×"
+    },
+    "arrowSeq": [
+     {
+      "cls": "gbs-world",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(230, 225, 215)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 54669.4
+      },
+      "centerInRailBox": null,
+      "checked": []
+     },
+     {
+      "cls": "gbs-world gb-cluster-series-active gb-cluster-single-ac",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(230, 225, 215)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 54867
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ],
+      "chipText": "1×"
+     },
+     {
+      "cls": "gbs-world",
+      "val": null,
+      "role": null,
+      "tabindex": null,
+      "outline": "none 3px rgb(230, 225, 215)",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 28226.3
+      },
+      "centerInRailBox": false,
+      "checked": [
+       "1"
+      ]
+     }
+    ],
+    "afterEnterSelect": {
+     "chipText": "1×",
+     "badgeAria": "Выбрать скорость, сейчас 1×",
+     "checked": [
+      "1"
+     ],
+     "railOpen": false,
+     "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing"
+    },
+    "afterEndKey": {
+     "cls": "mobile-speed reader-mobile-speed-rate",
+     "val": "2",
+     "role": "radio",
+     "tabindex": "0",
+     "outline": "solid 2px rgb(255, 248, 239)",
+     "rect": {
+      "x": 313,
+      "y": 7,
+      "w": 44,
+      "h": 44
+     },
+     "centerInRailBox": false,
+     "checked": [
+      "2"
+     ],
+     "chipText": "2×"
+    },
+    "afterEndSelect": {
+     "chipText": "2×",
+     "badgeAria": "Выбрать скорость, сейчас 2×"
+    },
+    "f2": {
+     "barCls": "mobile-bottom-bar",
+     "barRect": {
+      "y": 772,
+      "h": 72
+     },
+     "barPos": "fixed",
+     "bodyPadBottom": "0px",
+     "articlePadBottom": "0px",
+     "mainPadBottom": "0px",
+     "scrollPaddingBottom": "80px"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "wave": 41,
+ "productAnchorNew": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+ "productAnchorPrev": "226411435dc5343749f000c1eb2e98833df13a8f",
+ "auditRepoMain": "e35baea795ba (PR #928 wave14 cross-project admissions); matrix 68 units (#924/#925 admissions stand; wave-40 brackets intact x10 verified at reset)",
+ "compare_22641143_to_1577c857": {
+  "ahead_by": 15,
+  "files_changed": 11,
+  "contents": "karty map-engine timer/observer destroy-path cleanup (#2627), source-link audit hardening (#2631: 4 red URLs closed, TLS-chains warn), scripture index regen, lawson sourceRegistry, 1 MDX link wording, 2 workflows",
+  "reader_path_files_changed": 0,
+  "mechanism_blobs": {
+   "GillAnalyticsStudy.astro": "IDENTICAL e6a57e95ec61",
+   "speedSlot.ts": "IDENTICAL 40c0bb24d204",
+   "reader-controls-a11y.js": "IDENTICAL 5901e4ec786f",
+   "article-quiz.js": "IDENTICAL 00a2082b4ce5",
+   "css/floating-cluster.css": "IDENTICAL d2c3f45a2cb1",
+   "css/site.css": "IDENTICAL d30519c5c218"
+  }
+ },
+ "genealogy_actualization": {
+  "auditrepo_side": "ШТУРМАН cycles 24/25 evidence landed (#925/#926, incoming/ce1a1eed + matrix row-text); #928 wave14 admitted cross-project exact-head defects (gb source-link locations @22641143 among them). Matrix genealogy rows remain active (68 units; retired-registry 92 unchanged this wave) — no structural change to Reader rows; wave-40 brackets intact verified.",
+  "product_side": "karty/_engine/map-engine.js timer cleanup (genealogy-adjacent atlas surface) — outside Reader harness scope; noted, not re-verified (owner lanes' CI contracts cover it).",
+  "user_note": "owner reports genealogy-section refactor with legacy retirement in progress/underway by owning lanes; current MAIN readback shows evidence-cycle continuity rather than a completed mass retirement — this wave records the observed state without inventing events."
+ },
+ "candidate_PR2622_MAX_SOLO": {
+  "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1 (UNCHANGED)",
+  "state": "OPEN draft; BEHIND (mergeable recomputed UNKNOWN at query time, then MERGEABLE in w40 — recheck cheap); hosted 43S/3sk/0F unchanged at same head",
+  "delta_overlap": "exactly 1 file again: data/scripture-search-index.json (regenerated in this delta too); zero mechanism overlap",
+  "disposition": "unchanged: canFold article-branch drift + merge-triggered W57 re-witness pending IF merged. No row changes."
+ },
+ "scoped_verification": "F2/F3 not re-run (zero-path delta + blob identity + wave-40 full results stand); F1/F4/F5 + HEADER-LABEL re-run both engines. See wrapper scope_decision.",
+ "rows": "No row closed, no row upgraded. Arithmetic 68 stands on colleagues; counts unchanged by this wave."
+}

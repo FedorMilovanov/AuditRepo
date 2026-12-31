@@ -1,0 +1,10 @@
+live sw.js parity — fetched https://gospod-bog.ru/sw.js by arena-8533aa13 (wave50, fetch_page; JS escaped by markdown converter, literals legible)
+
+CACHE_VERSION = 'gb-v264-reader-w57-candidate-20261217'
+PRECACHE_ASSETS includes: '/css/floating-cluster.css?v=dc88e38e'
+
+Cross-check chain:
+- repo @main css/floating-cluster.css md5[:8] = dc88e38e (r47 governed recount, evidence/governed-main-67426ef82.txt)
+- repo @main sw.js literal = css/floating-cluster.css?v=dc88e38e (same recount)
+- LIVE sw.js served from gospod-bog.ru precache literal = /css/floating-cluster.css?v=dc88e38e (this fetch)
+=> deployed service worker references exactly the cache-busted asset whose governing hash matches the merged MAIN tree. No stale-cache drift live.

@@ -1,0 +1,85 @@
+G09 DELTA VERIFICATION — Product PR #2536 head 19b752f5ab0d20bc431c6d5c8462ad8c285a5a2f (cycle 10)
+Agent: ШТУРМАН (Arena arena/ce1a1eed-auditrepo). Date: 2026-12-23. READ-ONLY on Product.
+Mode: verify-only delta recheck of open matrix rows + mobile-first-view REF09 (the last gate of
+SYS-COMPOSED-TREE-ACCEPTANCE) + classic-view recheck (GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION).
+
+BUILD
+- depth-1 checkout of exact SHA 19b752f5ab0d20bc431c6d5c8462ad8c285a5a2f
+  ("fix(genealogy): keep Atlas theme action clear of mobile search", 2026-12-20).
+- npm ci + npm i --no-save puppeteer-core@26 @sparticuz/chromium; Node v22.24.0
+  (Satteri >=22.23.4); brotli-extracted al2023 libs to /tmp/al2023-libs/lib.
+- npm run strangler:build:production-like: PASS (dist asset/CSP/Atlas/relation/editorial/
+  sitemap drift 0; heading hygiene 120 files; pastor-series guards G-1..G-8 all passed).
+  dist/karty/avraam/index.html = 109357 B (Atlas W13 ships).
+- Static server: python3 http.server on 127.0.0.1:4322 serving dist/; HTTP 200 on /rodosloviye/.
+
+PROBE RESULTS (single-run per cell, primitive-only evaluate, dispatchEvent clicks, errs collected)
+1. L0 -> L2 (Ной click): level=l2, hits=49, texts=110, drawer present, 0 page/console errors.
+   => L0->L2 REGRESSION REMAINS FIXED at this head (same numbers as eceb7e3).
+2. L0 currency: fan leaves=19 (child els=3 => text-only, unchanged), right rail panel width=218 px
+   (unchanged), crown title «От Адама до Иисуса Христа» present, spatial texts=110.
+3. Atlas family (1440x1000): boxes=32, overlapPairs=0 (edge-band STILL closed), knobs=11,
+   0 errors. Frame: img/g10-family-19b752f5.jpg (md5 fa1ffc07343e785798f90aa4d3485b03).
+4. Atlas tribes (1440x1000): knobCount=12, knobCardGrazes=0 (areas=[]) => the 4x73 px2
+   edge-knob/card corner grazes observed at eceb7e3 are NO LONGER REPRODUCIBLE at 19b752f5.
+   Notes present: top «Двенадцать сыновей от Лии, Рахили, Валлы и Зелфы · Бытие 35:22–26»,
+   bottom «Иосиф получил двойную долю через сыновей Ефрема и Манассию · Бытие 48:5–6»;
+   numbered medallions 1-12, Священническая/Мессианская callouts, fit 87%.
+   Frame: img/g10-tribes-19b752f5.jpg (md5 2feed2a3817f765df8e3f8c77c7893fd).
+5. MOBILE FIRST VIEW 390x844 (REF09 — the last open gate of SYS-COMPOSED-TREE-ACCEPTANCE):
+   a) Page first viewport after «Семья Авраама» jump: scrollY=0, visible atlas texts=0;
+      first screen = designed landing hero (H1 «От Адама до Христа», CTAs «Исследовать атлас /
+      Как читать связи / Открыть приложение», dl «Масштаб/Сравнение/Доказательность»);
+      spatial container top at scrollY+3089 px (~3.7 screens below). => landing-first design with
+      explicit atlas CTA, NOT a broken scene. Frame: img/g10-mv-first-390.jpg
+      (md5 842752ed924c991d75a621473182fe04).
+   b) Scene when reached (scrollTo spatialTop-8): visibleTexts=34, overlapPairs=0,
+      6+ sons visible, group header «Сыны Лии (6) · Быт 29:32–30:20», title «Авраам и его семья»,
+      «Бытие 12–36 · 21 из 102 персон», 0 errors => family scene at 390x844 is CLEAN
+      (no text collisions). Frame: img/g10-mv-scene-390.jpg (md5 bdf7a1e5e07d9cb0616ed1006213226b).
+   Note: the «Бытие 35:22–26 / 48:5–6» note banners belong to the TRIBES scene (present there),
+   not to the family scene — absence in family view is expected, not a regression.
+6. CLASSIC VIEW recheck (GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION):
+   - «Классический граф» from atlas family: atlas [data-g09-spatial] unmounts (as before);
+     page lands on rodosloviye landing + React Flow classic graph below hero.
+   - Classic opens in «Обзор» spine mode: 5 of 154 (Адам → Ной → Авраам → Давид → Иисус
+     Христос), «Пунктир — путь через скрытые персоны», then search «Иаков» (patriarch, not
+     «Иаков (Мф)») focuses the family: visible Нахор/Фарра/Авраам/Сарра/Исаак/Иаков/Ревекка/
+     Вафуил/Исав/Лия/Рахиль/Лаван; expanding Иаков renders his sons.
+   - DOM-wide check after expansion: react-flow nodes=154 («Показано 154 из 154»),
+     sons present = 12/12 (Рувим, Симеон, Левий, Иуда, Дан, Неффалим, Гад, Асир, Иссахар,
+     Завулон, Иосиф, Вениамин).
+   - Superseded footnote «Асир, Иссахар, Завулон и Дина … здесь не отображаются» /
+     «пока отсутствуют в сертифицированном срезе»: ABSENT from the entire document text.
+   - No contradictory absence claim remains; classic derives from the same certified
+     154-person publishable set as the atlas. The stale-4-son canned view of
+     3160388a/eceb7e3 is NO LONGER REPRODUCIBLE.
+   - Side-by-side same-head witness: atlas family img/g10-family-19b752f5.jpg vs classic
+     img/g10-classic-jacob-19b752f5.jpg (md5 96a7db6c0374a5134d27da406393a6fc); landing
+     after toggle img/g10-classic-landing-19b752f5.jpg (md5 67ac5d280bbf8bda76c0469761fdd635).
+7. Currency / CI (read-only):
+   - During this verification the PR head advanced to 65667499d14f579cecffa78ad6b551feebd3a1ff
+     (2026-12-23T22:56:58Z) with 4 failing checks (capture, metadata-ssot-closure,
+     production-like-contract, witness; log fetch blocked by sandbox egress) + pending others.
+     NOT verified here — moving red head, not a stable anchor.
+   - 19b752f5's own single failing check = «Home Chromium WebKit contract».
+   - Product main at check time: 782b37342e (2026-12-23T17:56:17Z, merge PR #2589).
+   - AuditRepo main: c07a02599b02fbdac989462908d001aa0ce543ad at intake time.
+
+HONEST LIMITS
+- 1 run per cell; no WebKit/Firefox; no performance; no Product mutation; no release claims.
+- Mobile measurement = Chromium headless shell 390x844 (no real touch/gesture).
+- Classic expansion driven by dispatchEvent; native pointer/keyboard paths not re-proven here.
+- Landing-first mobile (spatial at +3089 px) recorded as DESIGN OBSERVATION (deliberate hero +
+  CTA), not filed as a defect; owner may rule otherwise.
+- Frames are byte-deterministic screenshots; md5 listed above; verify before display.
+
+DISPOSITION (matrix, this cycle)
+- SYS-COMPOSED-TREE-ACCEPTANCE: closure boundary (delta-only A03 recheck of bounded
+  spacing/control-clearance + mobile-first-view) RECEIVED at 19b752f5 => CLOSE via
+  CLOSURE_LEDGER; REF04 fit 64% / rail 218 px / fan-leaf medallions stay in WORK_QUEUE
+  (optional polish); classic stays in its own row.
+- GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION: substance FIXED at 19b752f5 (12/12 sons,
+  old footnote gone, same-head side-by-side) => NARROW to one side-by-side reconfirm at the
+  next stable #2536 head (65667499 red/unverified at recording time).
+- Arithmetic: systems -1, active -1 (direct unchanged); blockquote 2026-12-23 records it.

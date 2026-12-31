@@ -165,6 +165,21 @@ def main() -> int:
         require(valid.returncode == 0, 'real observation failed validator', valid)
         require('AUDITREPO VALIDATION: PASS' in valid.stdout, 'PASS marker missing', valid)
 
+        # Git worktrees use a .git pointer file rather than a .git directory.
+        # Accept only the explicit pointer format and retain a malformed-input
+        # negative control so this does not become a general root-file bypass.
+        write(root / '.git', 'gitdir: /tmp/auditrepo-validator-worktree\n')
+        worktree = run_validator(root)
+        require(worktree.returncode == 0, 'valid git worktree pointer rejected', worktree)
+        write(root / '.git', 'not a git pointer\n')
+        malformed_worktree = run_validator(root)
+        require(malformed_worktree.returncode == 1, 'malformed .git pointer unexpectedly passed', malformed_worktree)
+        require(
+            'invalid .git worktree pointer: .git' in malformed_worktree.stdout,
+            'malformed .git pointer failure was not specific', malformed_worktree,
+        )
+        (root / '.git').unlink()
+
         # Explicitly selected changed-path admission must not downgrade to
         # historical compatibility on a missing or malformed manifest.
         manifest = root / 'scripts' / 'fixture-changed-paths.txt'

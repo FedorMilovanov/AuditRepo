@@ -2,7 +2,7 @@
 
 ## Identity
 - Project: gb-is-my-strength (GB BIBLICAL ATLAS mission: GENEALOGY + MAPS)
-- Agent: `arena-737f99e6` — Arena-сессия на ветке `arena/737f99e6-auditrepo` AuditRepo
+- Agent: **СВИДЕТЕЛЬ**, ARENA ID `arena-737f99e6` — Arena-сессия на ветке `arena/737f99e6-auditrepo` AuditRepo
   (ownership проверен: локальный HEAD = base `cfb7ff60f796b066618474b1385512efdbe4d34b` из branch-note;
   remote ref создаётся первым push этой сессии)
 - Date: 2026-12-10

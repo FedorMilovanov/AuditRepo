@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "project": "gb-is-my-strength",
+  "sourceRepository": "FedorMilovanov/gb-is-my-strength",
+  "auditRepoIntake": "arena-72d45781/2026-12-10-r2",
+  "captureDate": "2026-12-10",
+  "reportType": [
+    "exact-source-build-revalidation",
+    "production-like-dist-build",
+    "pagefind-index-build"
+  ],
+  "source": {
+    "productSha": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
+    "sourceRefAtCapture": "refs/heads/main",
+    "archiveUrl": "https://codeload.github.com/FedorMilovanov/gb-is-my-strength/tar.gz/4c46b1693e19cc81ee27bc84f00524d5fe154745",
+    "archiveSha256": "bf82eb2acaf2e744d55beba2b7266ae557a512a1d42c4858cf4bc3fe13ce3020",
+    "exactArchiveBuild": true,
+    "syntheticSnapshotUsedAsBuildSource": false,
+    "productCheckoutModified": false
+  },
+  "build": {
+    "receipt": "evidence/exact-build.json",
+    "buildSourceKind": "exact-codeload-commit-archive",
+    "buildRoot": "/tmp/product-current-4c46e169",
+    "technicalBuildInstant": "2026-12-10T00:00:00.000Z",
+    "technicalBuildInstantNote": "Explicit build metadata for a gitless archive build; it is not source identity.",
+    "astroCheck": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "hints": 7
+    },
+    "productionLikeBuild": {
+      "status": "PASS",
+      "pages": 115,
+      "copiedLegacyFiles": 1088,
+      "distFiles": 1561,
+      "htmlFiles": 120
+    },
+    "pagefind": {
+      "status": "PASS",
+      "version": "1.5.2",
+      "indexedPages": 106,
+      "indexedWords": 29396
+    }
+  },
+  "toolchain": {
+    "node": "v22.23.4",
+    "npm": "10.9.8",
+    "astro": "7.4.12",
+    "nodeRuntimePackage": "node-linux-x64@22.23.4",
+    "nodeRuntimePackageSha256": "863007afa4c3b4dbfb01f599d74a21830d71ee1ac5a913b5e15e8906a9882340"
+  },
+  "runtime": {
+    "status": "NOT_RUN",
+    "reason": "The sandbox had no launchable browser executable after the exact build. No CDN-derived, synthetic, or historical browser result was substituted.",
+    "reader": "NOT_RUN",
+    "searchScripture": "NOT_RUN",
+    "chromium": "NOT_RUN",
+    "webkit": "NOT_RUN",
+    "live": "NOT_CLAIMED",
+    "ownerVisual": "NOT_CLAIMED",
+    "print": "NOT_CLAIMED",
+    "accessibility": "NOT_CLAIMED",
+    "crossEngine": "NOT_CLAIMED"
+  },
+  "claimBoundary": {
+    "currentProductMainBuildProvenance": true,
+    "currentProductMainRuntimeAcceptance": false,
+    "readerAcceptance": false,
+    "searchScriptureAcceptance": false,
+    "ownerVisualAcceptance": false,
+    "liveIdentity": false,
+    "historicalReleasePromotionAuthorized": false,
+    "productEditsAuthorized": false,
+    "prior475e575dPackageRemainsHistorical": true,
+    "readerMatrixDisposition": "OPEN/HOLD"
+  },
+  "evidenceFiles": {
+    "headReadback": "evidence/product-main-head.txt",
+    "buildReceipt": "evidence/exact-build.json"
+  }
+}

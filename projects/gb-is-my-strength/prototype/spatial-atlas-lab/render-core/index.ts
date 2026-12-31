@@ -27,3 +27,67 @@ export {
   renderSceneBodyMarkup,
   renderFullSvgDocument,
 } from './svgRenderer.ts';
+export {
+  placeAtlasLabelsSA,
+  verifyLabelNoOverlap,
+  filterLabelsForZoomWidth,
+} from './cartoPflp.ts';
+export type {
+  ZoomBucket,
+  CartoPlaceInput,
+  CartoRouteInput,
+  GreedyLabelSeed,
+  PlacedCartoLabel,
+  SaPflpOptions,
+  SaPflpResult,
+} from './cartoPflp.ts';
+export {
+  extractSvgPathBounds,
+  clampCartoViewBox,
+  resizePreservingCenter,
+  evaluateStageFocusViewBox,
+  computeStageFocusViewBox,
+  formatPhysicalDistance,
+  beginCameraAnimation,
+  stepCameraAnimation,
+  retargetCameraAnimationOnResize,
+  isWorldPointVisible,
+  createInitialPhotoTriggerState,
+  advancePhotoTriggerState,
+} from './cartoCamera.ts';
+export type {
+  CoordinateSpaceSpec,
+  ViewBoxTuple,
+  BoundsTuple,
+  SvgPathBoundsResult,
+  StageFocusEvaluation,
+  ContainerRect,
+  CameraAnimationState,
+  PhotoLoadStatus,
+  PhotoTriggerState,
+  PhotoTriggerEvent,
+} from './cartoCamera.ts';
+export {
+  measureLegacyProfileSquash,
+  buildAdaptiveTerrainProfile,
+  renderAdaptiveTerrainProfileSvg,
+} from './profileSvg.ts';
+export type {
+  TerrainSample,
+  AdaptiveProfileOptions,
+  AdaptiveProfileTick,
+  AdaptiveProfilePoint,
+  AdaptiveProfileLayout,
+} from './profileSvg.ts';
+export {
+  computeGenealogyCameraTarget,
+  rankSceneNodesByEvidence,
+  findRelativeStopIndex,
+} from './genealogyCamera.ts';
+export type {
+  CameraTargetMode,
+  CameraTargetResult,
+  RankedSceneNode,
+  SceneRankTier,
+  KinshipRelationLite,
+} from './genealogyCamera.ts';

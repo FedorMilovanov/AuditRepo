@@ -1,0 +1,18 @@
+live release pointers for Product MAIN merge 67426ef82a6058baed056f3bee00da08af93f7d5
+(fetched from gospod-bog.ru by arena-8533aa13, wave49; immutable provenance generatedAt 2026-12-26T19:21:52.045Z)
+
+GET https://gospod-bog.ru/deployments/current.json
+  releaseSha=67426ef82a6058baed056f3bee00da08af93f7d5 controlPlaneSha=67426ef82a6058baed056f3bee00da08af93f7d5
+  workflow: Deploy to GitHub Pages / readiness, runId=51993192221 attempt=1 eventName=push
+  candidateId=67426ef82a6058baed056f3bee00da08af93f7d5:51993192221-1 digest=sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599
+
+GET https://gospod-bog.ru/deployments/67426ef82a6058baed056f3bee00da08af93f7d5/51993192221-1.json
+  artifact: algorithm=sha256-canonical-pages-tree-v1 digest=sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599 bytes=149994980 files=1563
+  build: node=22.23.4 npm=10.9.9
+  routeCounts: profiles=117 html=116 sitemap=106; pagefindFiles=148
+  criticalAssets.serviceWorker: /sw.js bytes=12377 sha256=fb20732b52a41d5c8fac1a23b9bd64913ea8ac65e4af4df52f1c9b38ea60dcce
+  criticalAssets.home: / bytes=176917 sha256=5a9d168faab792f7e83ab136219343188d15165dcf4f2bf682c1eba071d06abe
+
+Bot witnesses on PR #2525 (see comments-1854-2040-dec26.txt):
+  2026-12-26T20:28:49Z Diotrophes live release witness accepted (route /articles/diotrefy-nashego-vremeni/ HTTP 200, run 51993192221)
+  2026-12-26T20:40:31Z Release candidate witness accepted (candidate tree digest sha256:730c0d05..., transport digest sha256:d891eefe...)

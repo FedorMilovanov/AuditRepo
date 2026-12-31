@@ -44,7 +44,7 @@
   },
   "claimsFromEvidenceJson": {
     "dossier": {"expected": 324, "actual": 324, "contrastMin": 11.378, "contrastInvalid": 0, "failures": 0, "verdict": "CONFIRMED"},
-    "baseline8Viewports": ["desktop-1920x1080", "desktop-1440x900", "desktop-1366x768", "tablet-1024x768", "mobile-430x932", "mobile-390x844", "mobile-360x800", "mobile-360x740"], "allFatalNull": true, "verdict": "CONFIRMED («восемь размеров карты» = 8 baseline viewports; 6 with screenshots)"},
+    "baseline8Viewports": ["desktop-1920x1080", "desktop-1440x900", "desktop-1366x768", "tablet-1024x768", "mobile-430x932", "mobile-390x844", "mobile-360x800", "mobile-360x740"], "allFatalNull": true, "verdict": "CONFIRMED («восемь размеров карты» = 8 baseline viewports; 6 with screenshots)",
     "search": "chromium scope + overlay-order ×4 all success (schemaVersion 2)", "verdict": "CONFIRMED",
     "publicationAudit": "PASS", "verdict": "CONFIRMED",
     "staticProjectionWitness": 5, "scriptureReferences": 1389, "astroPages": 113, "assetsVerified": 33,
