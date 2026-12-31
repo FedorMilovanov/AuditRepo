@@ -9,7 +9,7 @@ VCM-QUOTE-ADMISSION, VCM-EXECUTOR-CI, VCM-SLOT-DEADMAN, VCM-SCHEDULE-DELIVERY. A
 
 ## Outcome and recovery — active-work
 
-VCM-OUTCOME, VCM-INTENT, VCM-RETRY. Exceptions alone do not prove provider absence. Preserve intent, record verified results and reconcile uncertain ones. Scope stops to actual dependencies. Recheck on transport, state or recovery changes. [W02 experiments](../verification/2026-12-12-astro-delivery.md).
+VCM-INTENT, VCM-RETRY. Exceptions alone do not prove provider absence. Preserve intent, record verified results and reconcile uncertain ones. Scope stops to actual dependencies. Recheck on transport, state or recovery changes. [W02 experiments](../verification/2026-12-12-astro-delivery.md).
 
 ## Content acceptance and visible delivery — active-work
 
