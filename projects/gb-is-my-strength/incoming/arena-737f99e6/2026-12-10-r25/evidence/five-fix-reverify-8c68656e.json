@@ -1,0 +1,20 @@
+{
+  "wave": "r25",
+  "checkedAt": "2026-12-23T17:50:00Z",
+  "subject": "Five-fix + W57 re-verify at integrated head 8c68656e4ef (closure boundary step for GBS-READER-OWNER-VISUAL-BATCH)",
+  "subject_head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d (#2583)",
+  "method": "fresh blobless clone, git ls-tree path discovery, git grep <sha> per file, fresh check-runs API read",
+  "fixes": [
+    {"id": 1, "name": "last-letter Analytics tap not stolen by speed", "markers": ["scripts/reader-controls-a11y-browser-contract.mjs:961 gill-analytics-tap-* record", "scripts/reader-controls-a11y-browser-contract.mjs:2473 widths 17 incl 401 (320,375,390,400,401,405,410,414,419,420,430,439,440,480,500,526,768)"], "status": "PASS"},
+    {"id": 2, "name": "quiz dock + scrollable last card", "markers": ["src/components/article-pilots/gill-series/GillAnalyticsStudy.astro:84 --study-limit:min(56dvh,480px,...)", "GillAnalyticsStudy.astro:85 flex-direction:column-reverse", "scripts/series-quiz-source-handoff-browser-contract.mjs:243 checkLastCard()", ":282 900px docked", ":288 viewport 1440x500"], "status": "PASS"},
+    {"id": 3, "name": "dark Play breath pulse removed", "markers": ["css/floating-cluster.css:4754 @keyframes gbEmberBreath", ":4759 :where(html:not(.dark)) .gb-ember[data-state=playing] animation gate", "gbEmberBreathDark token ABSENT at head (pre-checkpoint live at 78a85d0d:4754 keyframes + :4759 html.dark rule)"], "status": "PASS", "note": "correct fix marker is token removal + non-dark gate; r22 'gated' wording means exactly this"},
+    {"id": 4, "name": "lining figures for rate glyphs", "markers": ["research/reader-w57-pilot/assets/reader_argon_first.css:2652 lining-nums tabular-nums", ":2843 same (exact r22 anchors)"], "status": "PASS"},
+    {"id": 5, "name": "rate-badge layout stability", "markers": ["scripts/reader-play-size-consistency-browser-contract.cjs:43 rateHit elementFromPoint", ":61 rateWidth width>=375&&<=460?28:44", ":64 badge width/height/rateHit asserts"], "status": "PASS"},
+    {"id": "w57", "name": "W57 unified rail", "markers": ["scripts/reader-w57-browser-visual-qa.mjs:114 pilotExpected=width>=1121", ":217/:274 rail width>=290 must not cover paper", ":272 widths 1359,1360,1121", ":357 no W57 JS below 1121 guard"], "status": "PASS"}
+  ],
+  "ciAtHead": {"total": 24, "success": 21, "skipped": 2, "fail": 0, "menuContract": "success (attempt2 of run 51309712469)", "readerControls": "success (Chromium+Firefox+WebKit)", "semanticProjection": "success", "browserContract": "success", "homeChromiumWebKit": "success"},
+  "colleagueCrossCheck": {"agent": "CONTOUR-08 arena-08a46aa2 package 2026-12-23", "claim": "Home Chromium WebKit contract SUCCESS at fc4b72ca3", "verdict": "independently confirmed by own check-runs read"},
+  "statusChangesObserved": {"pr2536": {"head": "d1cc9758988", "isDraft": false, "ci": "32 success / 4 skipped / 1 cancelled / 1 in_progress at read", "note": "standing order said stays DRAFT; owner opened it — fact recorded, no intervention (Product READ-ONLY)"}, "pr2583": {"head": "8c68656e4ef", "draft": true, "ci": "21 success / 2 skipped / 0 fail"}},
+  "recovery": "18th platform reset: HEAD at base cfb7ff6 with broken snapshot (40 files = main content, 1388 files missing, pure deletions verified via numstat) -> git reset --hard origin/main -> ae8b47f clean, nothing lost",
+  "rowStatus": "GBS-READER-OWNER-VISUAL-BATCH: integration DONE (r23), CI on exact tree DONE green (r24 flake cleared), five-fix+W57 re-verify DONE (r25) -> remaining boundary = owner visual acceptance ONLY; stays OPEN, closure by code/green-CI forbidden"
+}

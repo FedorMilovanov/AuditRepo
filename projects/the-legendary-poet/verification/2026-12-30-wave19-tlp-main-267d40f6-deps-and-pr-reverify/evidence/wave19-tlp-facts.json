@@ -1,0 +1,64 @@
+{
+  "repo": "FedorMilovanov/TheLegendaryPoet",
+  "headSha": "267d40f66cb54ec7e9374cb7e34d9604f9c83ee6",
+  "auditedAtUtc": "2026-12-30T10:53:22.801Z",
+  "hasNpmAuditScript": false,
+  "viteDevDependency": "7.3.7",
+  "lockedPins": {
+    "node_modules/semver": {
+      "version": "6.3.1",
+      "dev": true
+    },
+    "node_modules/vite": {
+      "version": "7.3.7",
+      "dev": true
+    }
+  },
+  "npmAuditExitCode": 1,
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 1,
+      "total": 2
+    },
+    "dependencies": {
+      "prod": 82,
+      "dev": 166,
+      "optional": 82,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 247
+    }
+  },
+  "vulnerabilities": {
+    "semver": {
+      "severity": "moderate",
+      "range": "6.0.0 - 6.3.1",
+      "via": [
+        {
+          "name": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "range": ">=6.0.0 <6.3.2"
+        }
+      ]
+    },
+    "vite": {
+      "severity": "critical",
+      "range": "7.0.0 - 7.3.7",
+      "via": [
+        {
+          "name": "vite",
+          "title": "Vite: Network-exposed development server permits remote code execution",
+          "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+          "severity": "critical",
+          "range": ">=7.0.0 <7.3.8"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+Deploy to GitHub Pages on Product main — wave57 evidence (ЛОЦМАН, 2026-12-29)
+run_id head_sha status conclusion created_at failing_check
+52272290174 fcf0510df completed failure 2026-12-28T10:05:53Z
+52287415286 2c0a9bb7c completed failure 2026-12-28T11:40:41Z
+52339319830 475e575d3 completed failure 2026-12-28T16:41:31Z
+52384233755 4c46b1693 completed cancelled 2026-12-28T20:58:26Z
+52445982225 2d3ea41d4 completed failure 2026-12-29T04:05:21Z
+52450994680 077097203 completed failure 2026-12-29T04:44:29Z
+52513883625 6bc57ac44 completed failure 2026-12-29T11:47:00Z
+--- failing checks (completed failures) ---
+run 52272290174:
+  FAILJOB Promote exact readiness candidate
+run 52287415286:
+  FAILJOB Promote exact readiness candidate
+run 52339319830:
+  FAILJOB Promote exact readiness candidate
+run 52445982225:
+  FAILJOB Promote exact readiness candidate
+run 52450994680:
+  FAILJOB Promote exact readiness candidate
+--- last successful deploy before stall: 51993192221 @67426ef82 (live pointer, verified fetch 2026-12-28) ---
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}51993192221 67426ef82 completed success

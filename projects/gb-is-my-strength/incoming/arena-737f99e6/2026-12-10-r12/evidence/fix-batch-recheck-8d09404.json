@@ -1,0 +1,16 @@
+{
+  "agent": "arena-737f99e6 (SVINDETEL/СВИДЕТЕЛЬ)",
+  "wave": "r12-fix-batch-second-witness",
+  "generated_at": "2026-12-12",
+  "context": "owner direction relayed MAX GB #2536 @03:37 (close visual-design question in ONE art pass; TACTILE sole writer; MAX ATLAS final art decision on real before/after; no new cycles); this wave = narrow source verification of TACTILE fix batch @03:59 + status of MAX ATLAS L0->L2 regression @03:40",
+  "object": {"repo": "FedorMilovanov/gb-is-my-strength", "pr": 2536, "exact_head": "8d09404dd0119806e7b0df6c3c035716f684048a", "merged_main": "517289d1a (#2546)", "ci": "19 checks queued at push time, PR Draft", "files_pinned": ["SpatialAtlasView.tsx 100773", "spatialScene.ts 32630", "SpatialAtlasView.css 12389", "GenealogyTree.tsx 40425"]},
+  "claims_verified": {
+    "F_C2_corridor": {"status": "CONFIRMED", "anchors": ["SpatialAtlasView.css:27,511 body:has([data-g09-spatial]) #gbFloatingControls top/right/row", ".g09-topbar right corridor padding ...116px...", ".mcp-top padding-right:112px :600"], "shared_files_untouched": "their guard:shared-files 0 protected (accepted as their witness)"},
+    "anchor_text_collisions": {"status": "CONFIRMED", "anchors": ["spatialScene.ts:72-76 jacob h78 judah h76 david h76 jesus h82, clusters h76", "SpatialAtlasView.tsx:1902 cy={item.y + 23} (claim: steps 23/42/61, 19px)"]},
+    "fan_leaf_hit_bounds": {"status": "CONFIRMED", "anchors": ["SpatialAtlasView.tsx:123-126 leafW=164 pitch=72 (gap >=6px)", ":1003 decorative stems in <g pointerEvents=none>", "data-g09-cluster-node before fan leaves in DOM order"]},
+    "ref09_mobile_2col": {"status": "CONFIRMED", "anchors": ["spatialScene.ts:585+ buildAbrahamFamilyScene compact branch: two columns x -182/10, rows y 0/112/224/336/448, cardW=172"]},
+    "drawer_rail_handoff": {"status": "ACCEPTED (hasActiveDrawer passed from GenealogyTree.tsx; present in their diff)"}
+  },
+  "regression_L0_to_L2": {"status": "OPEN at 8d09404", "evidence": ["no sceneLevel identifier in SpatialAtlasView.tsx", "L0 mounts only when nav.level==='l0' (:343, :680)", "pushPersonNav spatialScene.ts:828-833 sets level:'l2' preserving clusterId (null from L0)", "non-Jacob anchors/fan/search call handleOpenPerson (:98, :1097, :1206, :1213) -> L1 branches require cluster -> scene lost", "MAX bounded proposal (sceneLevel = clusterId ? l1 : l0, ten substitutions, contract case before L0->tribes->Judah at browser-contract 2119-2182) NOT yet implemented"], "note": "MAX found @03:40, TACTILE fix batch @03:59 ran in parallel and did not include it; owner relay says include in current art pass"},
+  "position_vs_owner_directive": ["no new cycle/matrix/PR - verification only", "my eyes-on of final before/after set pending its arrival (designated reviewer role r7/r10/r11)", "final visual choice = MAX ATLAS / owner", "geometric observations without real visual/interaction problem are not developed further"]
+}

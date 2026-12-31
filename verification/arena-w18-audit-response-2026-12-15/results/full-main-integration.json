@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "2026-12-15-w18-full-main-integration-1",
+  "status": "PARTIAL",
+  "generatedAt": "2026-12-15T10:08:38Z",
+  "headSha": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+  "mainSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "commitCountFromMain": 87,
+  "changedPathCountFromMain": 367,
+  "openPrCount": 22,
+  "externalOpenPrCount": 21,
+  "excludedPrNumbers": [
+    762
+  ],
+  "mergeTreeResults": [
+    {
+      "number": 763,
+      "headSha": "a7d79c36582e6623c8f59a00a22240c6fe77a3cb",
+      "returnCode": 0,
+      "conflictLines": [],
+      "clean": true
+    },
+    {
+      "number": 761,
+      "headSha": "e279d2166a0271e450dff65024ae8d2e79774d71",
+      "returnCode": 0,
+      "conflictLines": [],
+      "clean": true
+    },
+    {
+      "number": 759,
+      "headSha": "32005e310b2079ff372100c889a41a1e9b750af2",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 758,
+      "headSha": "6cf886cde7703e372b35bceb195d17c084a1e48d",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 757,
+      "headSha": "de34b627eb3f77569da967220b169607b4acccfe",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 747,
+      "headSha": "4c97b9c952a139ddf0e5431704f90dbf80114668",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 746,
+      "headSha": "d2b38136ac56876b9467ada85961ba45ec55910b",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 745,
+      "headSha": "df8279cebd787569ce8a2c8a3c9bc43906c81482",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 744,
+      "headSha": "1837bbe3c0eca2883c501c7aafed1309af0bf55e",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 741,
+      "headSha": "b20ab77e419d3410d9508808323be8f0acd3e02e",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 739,
+      "headSha": "411ed274155cfdb789c364d785d4c4e274baf17e",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 738,
+      "headSha": "87036cfd096ab9b25082f074660b8b8e8af524c2",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 737,
+      "headSha": "61e2bc8193774aaa470f57884ef6c8ed95e1c124",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 736,
+      "headSha": "c60004c9cbab8740b26ff18c4f3aecf658d1f804",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 734,
+      "headSha": "e1dcb5a049436613a570997362c42b69cef984be",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 613,
+      "headSha": "cc345a85e44f4c2aedfb48743333e5554ac506a9",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 608,
+      "headSha": "b0e09962dada180a2416d974a1cc6cd0844949cd",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 545,
+      "headSha": "bcd6d6277a2a4893e1a5e9b971b692d4ff3685e4",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 544,
+      "headSha": "603dd7b7dcd5182a66a0f4cb3522aa2cc7be8e87",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 543,
+      "headSha": "7f7f684334a1fe6e2a7f27e126105c74c2ea1291",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    },
+    {
+      "number": 538,
+      "headSha": "78f3c256b30a293e20bb3f582a25a7931d057254",
+      "returnCode": 128,
+      "conflictLines": [],
+      "clean": false
+    }
+  ],
+  "semanticBoundary": "Clean textual merge is not semantic compatibility. Draft #544 removes the README 'Arena environment readiness' section that all ten project DOC_MAP files now reference; #608 has older-base conflicts that require an integrator decision. No merge performed.",
+  "limits": "Structural merge-tree check only; exact-head CI and independent integrator review remain external gates."
+}

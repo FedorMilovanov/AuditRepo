@@ -4,6 +4,8 @@
 
 Registry хранит только стабильную ориентацию. Текущие source HEAD, deploy SHA, counts, открытые PR и выбранные repair lanes живут в соответствующих source-репозиториях и project-scoped документах, а не дублируются здесь.
 
+Для многоразовых инструкций и инструментов Arena начните с [README.md](README.md) → [Environment & Capability Guide](references/ARENA_AGENT_MASTER_PROMPT.md) §5.2 → [Capability Matrix](references/CAPABILITY_MATRIX.md). W17 добавил такие же минимальные ссылки в каждый `projects/*/DOC_MAP.md`; полные инструкции в проекты не копируются.
+
 ## Projects
 
 | Project folder | Source repo | Status | Start here |
@@ -18,6 +20,10 @@ Registry хранит только стабильную ориентацию. Т
 | `projects/bible-bot/` | `FedorMilovanov/bible-bot` | **active** | [`DOC_MAP.md`](projects/bible-bot/DOC_MAP.md) |
 | `projects/deep-movie-review/` | `FedorMilovanov/DeepMovieReview` | **active** | [DOC_MAP.md](projects/deep-movie-review/DOC_MAP.md) · [MASTER BUG MATRIX](projects/deep-movie-review/verified/MASTER_BUG_MATRIX.md) |
 | `projects/code-audit/` | `3stoneBrother/code-audit` | `paused` | [`DOC_MAP.md`](projects/code-audit/DOC_MAP.md) |
+
+## Cross-cutting product audit
+
+- [OpenAI product audit and support cases](projects/openai-audit/DOC_MAP.md) — public-safe evidence navigation; external product, not an engineering repair lane. Instant autonomy remains in PromptRepo.
 
 ## Status glossary
 

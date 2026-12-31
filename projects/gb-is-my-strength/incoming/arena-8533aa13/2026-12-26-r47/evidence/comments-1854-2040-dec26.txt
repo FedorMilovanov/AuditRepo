@@ -1,0 +1,323 @@
+
+===== 2026-12-26T18:54:51Z id=8100735947 author=FedorMilovanov =====
+## Reader Unification • приёмка #2525 • 26.12.2026
+Проверенный HEAD `ec9202c5d135af91f5be4508de53130d78e6c2b9`, base main `0c89d3e2764e07ad3c704a8a37c846dc2fad1b17`. Активный Writer Lease 8, `chatgpt-max-gb-solo-reader-20261226`. Snapshot и assert-live прошли на этом HEAD. Владелец разрешил штатный merge после приёмки. Более ранние таблицы в описании PR относятся к прежним сборкам.
+
+### Что исправлено
+Предок `7f42656f` вернул Save наверх с 364 px, но ещё прятал подпись на 320–339 px. Общая панель резервирует место для текста рядом со встроенной SVG. Замер проверяет границы, одну строку и нажатие по последней букве. Исправлены выход иконки при 375 px, фокус скорости, позиционирование источников после первой отрисовки и активный пункт оглавления у линии чтения. Проверки учитывают реальную полку из четырёх карточек, переход 1120/1121 и однократное начальное состояние скорости без повторной записи из iframe. Для Еф. 6:4 сохранена неразрывная цитата. Генератор обновил два контекста в поиске без изменения ссылок и якорей.
+
+### Реальный dist
+Windows, Node 22.23.4, npm 10.9.9, Playwright 1.62.1. `npm run strangler:build:production-like`, source, cache-bust, проверка 127 цитат в исходниках и dist, индекс 1 398 ссылок / 3 573 вхождения прошли. Проверки доступности 633/633, mobile canonical 102/102, скорости 52/52, фокуса SSR 74 маршрута × 2 браузера, share/print 82/82 (системный диалог заменён заглушкой), real assets 180/180, W57 64 сцены и 30 кадров без ошибок. Library, проекции, две вкладки, quiz, print/pdf и автономные ресурсы проверены.
+
+- Chromium, 80 маршрутов по 390 и 1440 px, 160/160, из них 69 проверок навигации. 68 страниц серий используют общую верхнюю панель с Аналитикой и боковую панель на desktop. Шесть отдельных материалов имеют собственный вход в оглавление и поиск, ещё 60/60 сценариев Chromium и WebKit. Главная книги о баптистах и пять частей Нагорной проповеди учтены отдельно. Эти шесть исключений не выдаются за копии стандартной панели.
+- На примере одной статьи WebKit, Firefox и Chromium прошли 145 ширин каждый от 320 до 460 включительно плюс 480, 500, 526, 768. Положительный зазор от SVG минимум 1 px, высота и ширина цели ≥44 px, попадание по концу текста, без выхода за экран. В WebKit при 390 px кнопка 82×44, правая граница SVG 107.80, левая граница подписи 111.80 px.
+- Отдельный Windows-тест поиска сообщил ERR_CERT_AUTHORITY_INVALID при внешнем запросе. Проверку TLS не отключали. [Hosted runtime на этом SHA](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51928379984/job/160551558294) прошёл. Известная проблема малых целей внутри настроек воспроизведена также в подростковой серии и ведётся в существующем #2575. Она не относится к кнопке Аналитики.
+
+### Сохранённые кадры
+WebKit 26.5, DPR 1, default (светлая), начало статьи, scrollY 0, выдвижная панель закрыта. Каталог Windows `C:\Users\Fedor\Documents\GB-Reader-2525-20261226\ec9202c5d`. Метаданные и замеры в webkit.json, routes.json, standalone.json, sweep-{webkit,chromium,firefox}.json.
+
+- `webkit-gill-390x844.png` • /articles/dzhon-gill-chast-2-uchenyi/ • 390×844, мобильная панель с Save сверху. SHA-256 `7134c8826ac5eb2e82553b54a06477c5b50a464ac110c7f9e9a49c0f78a67f9e`.
+- `webkit-w57-1440x900.png` • /articles/dzhon-gill-chast-2-uchenyi/?reader-pilot=1&paper=space • 1440×900, тёмное оглавление шириной 316.8 px слева, светлый лист, справа колонка действий. SHA-256 `29ad640ea96546356531a753c3102e98c9546a4192f015a824c62e1ff140618a`.
+
+[Канон](https://github.com/FedorMilovanov/gb-is-my-strength/blob/2bccf8fda6a6e57167f891b8bb8d2aad092dd840/research/reader-w57-pilot/references/gill-owner-accepted-comparison-2026-12-20.png) проверен по SHA-256 `d905adde6aebc3550b64f8d211178001f060d8cfeff0337a32d6b427b493d999`. Сверены только правые панели. Совпадает композиция верхней и нижней полосы, обложки и заголовка на mobile, тёмного оглавления, листа и инструментов на desktop. Сравнение визуальное. Ширина исходного mobile неизвестна, 320–339 проверены функционально без заявления о визуальном одобрении. В [предыдущих материалах](https://github.com/FedorMilovanov/gb-is-my-strength/tree/a0e3d8c1201b64035623caedae6215e86532163a/audit/evidence/reader-unified-2026-12-25/) с поправкой `94b6f476` на 369 px растр менялся в 1/6 при стабильной геометрии. В текущем измерении 6/6 с одним хешем, гарантий побайтного повторения нет.
+
+### GitHub
+Перед переводом из Draft 70 SUCCESS, 4 SKIPPED (автоправки), 0 ошибок, открытых review threads 0. Оба guard, metadata и [Candidate Merge Gate](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51928379865/job/160565356904) прошли. Дополнительные архивы Actions на этом SHA — [W57](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51928379717/artifacts/17904942055), [контракты Reader](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51928379982/artifacts/17906544343), [mobile](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51928379982/artifacts/17905814644). Это приёмка исходного кандидата. Развёртывание сайта проверяется отдельно.
+
+
+===== 2026-12-26T20:28:49Z id=8102553312 author=github-actions[bot] =====
+<!-- diotrophes-live-release-witness:67426ef82a6058baed056f3bee00da08af93f7d5:67426ef82a6058baed056f3bee00da08af93f7d5:51993192221:1:17933946722 -->
+## Diotrophes live release witness accepted
+
+- **Release SHA:** `67426ef82a6058baed056f3bee00da08af93f7d5`
+- **Control-plane SHA:** `67426ef82a6058baed056f3bee00da08af93f7d5`
+- **Deploy run:** [51993192221 · attempt 1](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221)
+- **Candidate tree digest:** `sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599`
+- **Route:** `/articles/diotrefy-nashego-vremeni/`
+- **HTTP/status:** `200`
+- **Route bytes/SHA-256:** `371256` / `sha256:2496a5fcba0dbf3c30252c6e752705ad327071fa6da427582605d3485bdb66ba`
+- **Publication/source authority:** `true` / `148`
+- **Source links:** `{"base":39,"supplement":32,"total":71,"unique":68,"shared":[{"href":"https://www.childabuseroyalcommission.gov.au/case-studies/case-study-18-australian-christian-churches","base":1,"supplement":1,"total":2},{"href":"https://www.childabuseroyalcommission.gov.au/media-releases/findings-released-australian-christian-churches-and-affiliated-pentecostal-churches","base":1,"supplement":1,"total":2},{"href":"https://www.churchofengland.org/media/press-releases/concerns-substantiated-mike-pilavachi-investigation","base":1,"supplement":1,"total":2}],"stale":[],"canonicalBase":{"https://www.gov.uk/government/publications/independent-inquiry-into-child-sexual-abuse-child-protection-in-religious-organisations-and-settings":1},"historicJourney":{"baseDisabled":true,"supplementDisabled":true}}`
+- **Evidence artifact:** [ID 17933946722](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51999928023/artifacts/17933946722)
+- **Evidence artifact digest:** `sha256:fccf7aaca87324c90dcaca164c6556be151c4fe90ae9da58c5cf0b22a6053573`
+
+The capability verifier consumed the exact-run generic live PASS report, observed the same immutable pointer before and after the route read, and verified the public Diotrophes HTML without rebuilding or publishing any bytes.
+
+<details><summary>Machine envelope</summary>
+
+```json
+{
+  "schemaVersion": 1,
+  "kind": "diotrophes-live-release-extension",
+  "liveBaseUrl": "https://gospod-bog.ru",
+  "repository": "FedorMilovanov/gb-is-my-strength",
+  "releaseSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+  "controlPlaneSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+  "workflowRunId": 51993192221,
+  "workflowRunAttempt": 1,
+  "producer": {
+    "runId": 51993192221,
+    "runAttempt": 1
+  },
+  "transportArtifact": {
+    "id": 17930831907,
+    "digest": "sha256:d891eefef3f30463c21dbaabe4f7fb0c3cbf6f4ac216e9ddc26194e2ffa37038"
+  },
+  "genericEvidenceArtifact": {
+    "id": 17932241923,
+    "digest": "sha256:8df5a81020e414e738aab0ec142a5ecfca03cdcae0cdc9ad20323a0163b3d704"
+  },
+  "candidateId": "67426ef82a6058baed056f3bee00da08af93f7d5:51993192221-1",
+  "candidateDigest": "sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599",
+  "route": "/articles/diotrefy-nashego-vremeni/",
+  "startedAt": "2026-12-26T20:28:44.600Z",
+  "result": "PASS",
+  "evidence": {
+    "pointer": {
+      "path": "/deployments/current.json",
+      "immutablePath": "/deployments/67426ef82a6058baed056f3bee00da08af93f7d5/51993192221-1.json",
+      "releaseSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+      "controlPlaneSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+      "workflowRunId": 51993192221,
+      "workflowRunAttempt": 1,
+      "candidateId": "67426ef82a6058baed056f3bee00da08af93f7d5:51993192221-1",
+      "candidateDigest": "sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599",
+      "stableAcrossRouteRead": true
+    },
+    "route": {
+      "url": "https://gospod-bog.ru/articles/diotrefy-nashego-vremeni/?diotrophes_release_contract=67426ef82a60-51993192221-1798316924600-route",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 371256,
+      "sha256": "sha256:2496a5fcba0dbf3c30252c6e752705ad327071fa6da427582605d3485bdb66ba",
+      "title": "Диотрефы нашего времени: власть, подотчётность и верность | Господь Бог",
+      "h1": "Диотрефы нашего времени",
+      "publicationMarker": "true",
+      "sourceAuthority": "148",
+      "canonical": "https://gospod-bog.ru/articles/diotrefy-nashego-vremeni/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "sourceLinks": {
+        "base": 39,
+        "supplement": 32,
+        "total": 71,
+        "unique": 68,
+        "shared": [
+          {
+            "href": "https://www.childabuseroyalcommission.gov.au/case-studies/case-study-18-australian-christian-churches",
+            "base": 1,
+            "supplement": 1,
+            "total": 2
+          },
+          {
+            "href": "https://www.childabuseroyalcommission.gov.au/media-releases/findings-released-australian-christian-churches-and-affiliated-pentecostal-churches",
+            "base": 1,
+            "supplement": 1,
+            "total": 2
+          },
+          {
+            "href": "https://www.churchofengland.org/media/press-releases/concerns-substantiated-mike-pilavachi-investigation",
+            "base": 1,
+            "supplement": 1,
+            "total": 2
+          }
+        ],
+        "stale": [],
+        "canonicalBase": {
+          "https://www.gov.uk/government/publications/independent-inquiry-into-child-sexual-abuse-child-protection-in-religious-organisations-and-settings": 1
+        },
+        "historicJourney": {
+          "baseDisabled": true,
+          "supplementDisabled": true
+        }
+      },
+      "faithfulSections": true,
+      "draftLeak": false
+    }
+  },
+  "finishedAt": "2026-12-26T20:28:45.189Z"
+}
+```
+</details>
+
+===== 2026-12-26T20:40:31Z id=8102779117 author=github-actions[bot] =====
+<!-- deployment-release-witness:67426ef82a6058baed056f3bee00da08af93f7d5:67426ef82a6058baed056f3bee00da08af93f7d5:51993192221:1:17930831907:17932241923:17932386439 -->
+## Release candidate witness accepted
+
+- **Release SHA:** `67426ef82a6058baed056f3bee00da08af93f7d5`
+- **Control-plane SHA:** `67426ef82a6058baed056f3bee00da08af93f7d5`
+- **Deploy run:** [51993192221 · attempt 1](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221)
+- **Candidate ID:** `67426ef82a6058baed056f3bee00da08af93f7d5:51993192221-1`
+- **Candidate tree digest:** `sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599`
+- **Candidate artifact:** [pages-release-candidate-51993192221-1 · ID 17930831907](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221/artifacts/17930831907)
+- **Candidate transport digest:** `sha256:d891eefef3f30463c21dbaabe4f7fb0c3cbf6f4ac216e9ddc26194e2ffa37038`
+- **Generic live witness:** [release-live-deployment-51993192221-1 · ID 17932241923](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221/artifacts/17932241923)
+- **TTS extension witness:** [tts-live-deployment-51993192221-1 · ID 17932386439](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221/artifacts/17932386439)
+- **Current pointer:** https://gospod-bog.ru/deployments/current.json
+- **Run provenance:** https://gospod-bog.ru/deployments/67426ef82a6058baed056f3bee00da08af93f7d5/51993192221-1.json
+
+The trusted control-plane run built one exact release candidate, published the same candidate bytes, and produced generic and TTS live PASS reports bound to both the release SHA and control-plane SHA. Artifact transport identity remains bound to the control-plane workflow run.
+
+<details><summary>Machine envelope</summary>
+
+```json
+{
+  "schemaVersion": 3,
+  "kind": "deployment-release-witness",
+  "repository": "FedorMilovanov/gb-is-my-strength",
+  "releaseSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+  "controlPlaneSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+  "deploy": {
+    "workflow": "Deploy to GitHub Pages",
+    "controlPlaneSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+    "runId": 51993192221,
+    "runAttempt": 1,
+    "event": "push",
+    "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221"
+  },
+  "releaseCandidate": {
+    "releaseSha": "67426ef82a6058baed056f3bee00da08af93f7d5",
+    "producer": {
+      "runId": 51993192221,
+      "runAttempt": 1
+    },
+    "candidateId": "67426ef82a6058baed056f3bee00da08af93f7d5:51993192221-1",
+    "digest": "sha256:730c0d0535fef868e9952c489777041570b541ddf561cb745ecc7f6ec9e2e599",
+    "bytes": 149994980,
+    "files": 1563,
+    "immutablePath": "/deployments/67426ef82a6058baed056f3bee00da08af93f7d5/51993192221-1.json",
+    "transportArtifact": {
+      "id": 17930831907,
+      "name": "pages-release-candidate-51993192221-1",
+      "digest": "sha256:d891eefef3f30463c21dbaabe4f7fb0c3cbf6f4ac216e9ddc26194e2ffa37038",
+      "bytes": 150354798,
+      "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221/artifacts/17930831907",
+      "expiresAt": "2027-01-25T19:21:53Z"
+    }
+  },
+  "liveWitnessArtifact": {
+    "id": 17932241923,
+    "name": "release-live-deployment-51993192221-1",
+    "digest": "sha256:8df5a81020e414e738aab0ec142a5ecfca03cdcae0cdc9ad20323a0163b3d704",
+    "bytes": 1616,
+    "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221/artifacts/17932241923",
+    "expiresAt": "2027-01-25T19:51:49Z"
+  },
+  "live": {
+    "currentPointer": "https://gospod-bog.ru/deployments/current.json",
+    "runProvenance": "https://gospod-bog.ru/deployments/67426ef82a6058baed056f3bee00da08af93f7d5/51993192221-1.json"
+  },
+  "build": {
+    "node": "22.23.4",
+    "npm": "10.9.9",
+    "packageLockDigest": "sha256:5fa7defa3c535c0d9a9f9d8d6f86575298dfa2a83fddd03a162550e121964cf8",
+    "routeRegistryDigest": "sha256:7f1e7301bf062b94406e442cdeacdc2a2de5096132cdbebbe3dff6736dab65e8",
+    "routeCounts": {
+      "profiles": 117,
+      "html": 116,
+      "sitemap": 106
+    },
+    "pagefindDigest": "sha256:1b9e23e9d558bd745f82f8c0d8abdf1edfdaf3211c978e0d95bb4e5b5614d152",
+    "pagefindFiles": 148,
+    "sitemapDigest": "sha256:873f1fed1ed1002fb8ee8d57af6deae725df357af1fb91ceffb5ce193e3c2371",
+    "feedDigest": "sha256:159c8649184f93cfd80f5885b486c7f4a9b1622a8fa8d886d2b51c7f884b5e2a"
+  },
+  "criticalAssets": {
+    "home": {
+      "path": "/",
+      "url": "https://gospod-bog.ru/?release_contract=67426ef82a60-67426ef82a60-1-critical-home-1798314709375",
+      "bytes": 176917,
+      "sha256": "sha256:5a9d168faab792f7e83ab136219343188d15165dcf4f2bf682c1eba071d06abe"
+    },
+    "sitemap": {
+      "path": "/sitemap.xml",
+      "url": "https://gospod-bog.ru/sitemap.xml?release_contract=67426ef82a60-67426ef82a60-1-critical-sitemap-1798314709400",
+      "bytes": 42075,
+      "sha256": "sha256:873f1fed1ed1002fb8ee8d57af6deae725df357af1fb91ceffb5ce193e3c2371"
+    },
+    "feed": {
+      "path": "/feed.xml",
+      "url": "https://gospod-bog.ru/feed.xml?release_contract=67426ef82a60-67426ef82a60-1-critical-feed-1798314709541",
+      "bytes": 69397,
+      "sha256": "sha256:159c8649184f93cfd80f5885b486c7f4a9b1622a8fa8d886d2b51c7f884b5e2a"
+    },
+    "pagefind": {
+      "path": "/pagefind/pagefind.js",
+      "url": "https://gospod-bog.ru/pagefind/pagefind.js?release_contract=67426ef82a60-67426ef82a60-1-critical-pagefind-1798314709658",
+      "bytes": 45555,
+      "sha256": "sha256:252d272bd34d483d19a752060f6a065114d15ab12c42d8f905ca565e2768a009"
+    },
+    "serviceWorker": {
+      "path": "/sw.js",
+      "url": "https://gospod-bog.ru/sw.js?release_contract=67426ef82a60-67426ef82a60-1-critical-serviceWorker-1798314709781",
+      "bytes": 12377,
+      "sha256": "sha256:fb20732b52a41d5c8fac1a23b9bd64913ea8ac65e4af4df52f1c9b38ea60dcce"
+    }
+  },
+  "extensions": {
+    "tts": {
+      "result": "PASS",
+      "witnessArtifact": {
+        "id": 17932386439,
+        "name": "tts-live-deployment-51993192221-1",
+        "digest": "sha256:8a4d16789aeae3e56202bbc0bd5dcf44e10e97c50ebfb112eee30a27da71f3cb",
+        "bytes": 1785,
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221/artifacts/17932386439",
+        "expiresAt": "2027-01-25T19:51:52Z"
+      },
+      "routes": [
+        "/articles/dzhon-gill-chast-1-chelovek/",
+        "/articles/20-antisovetov-pastoru/"
+      ],
+      "assets": {
+        "controller": {
+          "path": "/js/floating-cluster-controller.js?v=20080229",
+          "revision": "20080229",
+          "sha256": "1741474ed5718809924088abf5078f7cdf00e9f73d48bc0f7e41d297f744232e"
+        },
+        "engine": {
+          "path": "/js/vosk-tts-engine.js?v=868168e5",
+          "revision": "868168e5",
+          "sha256": "394aa0a79c046466e33379d4a227ec539568e0cb66cb56885f716dd8fd1d8a82"
+        },
+        "worker": {
+          "path": "/js/vosk-tts-worker.js?v=4acb3d42",
+          "revision": "4acb3d42",
+          "sha256": "af4708675cd3cf08374f675cd2cb9ea2716880cce95db7ee32b2255f5d442af8"
+        },
+        "noticeCss": {
+          "path": "/css/tts-download-notice.css?v=a72ba924",
+          "revision": "a72ba924",
+          "sha256": "a00e2b067e0ff874bd36c8caefca9236274c6ce32e9fb549432869b0ee669256"
+        },
+        "serviceWorker": {
+          "url": "https://gospod-bog.ru/sw.js?tts_deploy_contract=67426ef82a60-67426ef82a60-1-service-worker-1798314712820",
+          "revision": "80e3fb10",
+          "sha256": "fb20732b52a41d5c8fac1a23b9bd64913ea8ac65e4af4df52f1c9b38ea60dcce",
+          "lazyTtsPrecache": false
+        }
+      },
+      "legacyLiveEvidence": {
+        "legacy-bibliography": {
+          "path": "/nagornaya/istochniki/",
+          "url": "https://gospod-bog.ru/nagornaya/istochniki/?tts_deploy_contract=67426ef82a60-67426ef82a60-1-legacy-bibliography-1798314711510",
+          "bytes": 88784,
+          "sha256": "sha256:85d916d3eacb3fc123b025d745fbbb9d1a945074587dc43a5010743d091928d4"
+        },
+        "legacy-findings": {
+          "path": "/nagornaya/nakhodki/",
+          "url": "https://gospod-bog.ru/nagornaya/nakhodki/?tts_deploy_contract=67426ef82a60-67426ef82a60-1-legacy-findings-1798314711679",
+          "bytes": 66619,
+          "sha256": "sha256:112ed4e69fdac0646e7705e5f85723880b6704da7f69b55acb06f6103d0eddb7"
+        },
+        "legacy-runtime": {
+          "path": "/js/site.js?v=a5a89e28",
+          "url": "https://gospod-bog.ru/js/site.js?v=a5a89e28&tts_deploy_contract=67426ef82a60-67426ef82a60-1-legacy-runtime-1798314711833",
+          "bytes": 174264,
+          "sha256": "sha256:84ebae8f1cdd9a96827808c75ea2ffd0b489cc387ca714cad1b4d10ea7169552"
+        }
+      }
+    }
+  }
+}
+```
+</details>

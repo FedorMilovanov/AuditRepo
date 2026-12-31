@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-30T00:20:14.523121+00:00",
+  "product_repo": "FedorMilovanov/mp3telegrambot",
+  "product_head_sha": "ff6c731b11cbe18a410e5e8b7958305d398b26be",
+  "dependency_audit": {
+    "workflow": ".github/workflows/dependency-audit.yml",
+    "tool": "tools/audit_requirements_lock.py",
+    "failed_scheduled_runs_on_head": [
+      52532405849,
+      52315079004
+    ],
+    "failed_step": "Fail on known vulnerabilities in the resolved lock",
+    "requirements_lock_filelock": [
+      {
+        "line": 26,
+        "text": "filelock==4.2.5"
+      }
+    ],
+    "requirements_txt_filelock_floor": [],
+    "open_fix_pr": 501
+  },
+  "sproul_canonical_name": {
+    "live_normalize_person_names": {
+      "Р.Ч. Спрол": "Р. Ч. Спрол",
+      "Р. Ч. Спрол": "Р. Ч. Спроул",
+      "Спрол": "Спрол",
+      "R.C. Sproul": "Р. Ч. Спроул"
+    },
+    "bug_reproduced_no_space_initials": true,
+    "bug_reproduced_bare_surname": true,
+    "person_names_replacement_line": 11,
+    "person_names_initials_polish_line": 107,
+    "prompts_stale_sprol_count": 6,
+    "prompts_stale_sprol_lines": [
+      {
+        "line": 2336,
+        "text": "Б.Б. Варфилд, Луис Беркхоф, Герман Бавинк, Герхардус Вос, Р.Ч. Спрол, Джон Фрейм,"
+      },
+      {
+        "line": 2373,
+        "text": "- Тема оправдания → 1689 гл.11, Каноны Дорта гл.1, Тридентский (как антитеза), Спрол Faith Alone"
+      },
+      {
+        "line": 2375,
+        "text": "- Тема святости → Гейдельбергский В.1, 1689 гл.13, Краткий кат. В.35, Спрол Holiness of God"
+      },
+      {
+        "line": 2377,
+        "text": "- Тема избрания → Каноны Дорта гл.1, 1689 гл.3, Спрол Chosen by God, Мюррей"
+      },
+      {
+        "line": 2380,
+        "text": "- Тема экуменизма/католицизма → ECT, Тридентский, Кембриджская декларация, Спрол Are We Together"
+      },
+      {
+        "line": 2504,
+        "text": "5. Правильные русские имена авторов: R.C. Sproul = Р.Ч. Спрол, Paul Washer = Пол Вошер,"
+      }
+    ],
+    "open_fix_pr": 500
+  }
+}

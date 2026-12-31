@@ -1,0 +1,90 @@
+diff --git a/css/floating-cluster.css b/css/floating-cluster.css
+index 12c3e4030..4de989e29 100644
+--- a/css/floating-cluster.css
++++ b/css/floating-cluster.css
+@@ -1540,7 +1540,13 @@ html.dark [data-gill-v16] .toc-sheet{background:var(--gb-surface);border-color:v
+   [data-gill-v16] .toc-overlay:not(.gill-settings-overlay) .toc-sheet__handle{display:none}
+ }
+ 
+-[data-gill-v16] .toc-sheet__handle{width:40px;height:4px;border-radius:99px;background:var(--gb-border-strong);margin:8px auto 4px;opacity:.5}
++[data-gill-v16] .toc-overlay:not(.gill-settings-overlay) .toc-sheet__handle{width:40px;height:4px;border-radius:99px;background:var(--gb-border-strong);margin:8px auto 4px;opacity:.5}
++/* Settings sheet handle: layered and declaration-only; base and mobile pill rules
++   are scoped to :not(.gill-settings-overlay) so nothing unlayered competes. */
++@layer components {
++  [data-gill-v16] .gill-settings-overlay .toc-sheet__handle{display:block;flex:0 0 28px;width:48px;height:28px;margin:0 auto;background:transparent;opacity:.5}
++  [data-gill-v16] .gill-settings-overlay .toc-sheet__handle::before{content:'';display:block;width:40px;height:4px;margin:auto;border-radius:4px;background:var(--gill-mobile-bar-gold, #a78252)}
++}
+ [data-gill-v16] .toc-sheet__head{padding:14px 22px 12px;border-bottom:1px solid var(--gb-border);position:relative}
+ [data-gill-v16] .toc-sheet__head .lab{font-family:var(--gb-font-sans);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--gb-accent);margin-bottom:4px}
+ [data-gill-v16] .toc-sheet__head h3{font-family:var(--gb-font-serif);font-size:18px;margin:0;line-height:1.25;color:var(--gb-text);font-weight:600}
+@@ -3609,7 +3615,7 @@ html.dark [data-gill-v16] .mobile-top-bar {
+   html.dark [data-gill-v16] .toc-sheet {
+     background: #111720 !important;
+   }
+-  [data-gill-v16] .toc-sheet__handle {
++  [data-gill-v16] .toc-overlay:not(.gill-settings-overlay) .toc-sheet__handle {
+     appearance: none !important;
+     -webkit-appearance: none !important;
+     display: block !important;
+@@ -4217,7 +4223,7 @@ html.dark [data-gill-v16] .mobile-top-bar {
+      buttons either side of a detached dot row. */
+   [data-gill-v16] .font-track {
+     display: flex; align-items: center; justify-content: space-between;
+-    gap: 8px; height: 40px; padding: 0 14px;
++    gap: 8px; height: 48px; padding: 0 14px;
+     border: 1px solid var(--gb-border); border-radius: 9px;
+     background: transparent;
+   }
+@@ -4225,6 +4231,8 @@ html.dark [data-gill-v16] .mobile-top-bar {
+     flex: 0 0 auto; border: 0; background: transparent; padding: 0;
+     color: var(--gb-text); font-family: var(--gb-font-serif); font-weight: 700; cursor: pointer;
+     line-height: 1;
++    min-width: 44px; min-height: 44px;
++    display: inline-flex; align-items: center; justify-content: center;
+   }
+   [data-gill-v16] .font-step--sm { font-size: 13px; color: var(--gb-text-muted); }
+   [data-gill-v16] .font-step--lg { font-size: 21px; }
+@@ -4689,7 +4697,7 @@ html.dark [data-gill-v16] .mobile-top-bar {
+   }
+   [data-gill-v16] .gill-settings-overlay .font-track {
+     display: flex; align-items: center; justify-content: space-between;
+-    gap: 8px; height: 40px; padding: 0 14px;
++    gap: 8px; height: 48px; padding: 0 14px;
+     border: 1px solid var(--gb-border); border-radius: 9px;
+     background: transparent;
+   }
+@@ -4697,6 +4705,8 @@ html.dark [data-gill-v16] .mobile-top-bar {
+     flex: 0 0 auto; border: 0; background: transparent; padding: 0;
+     color: var(--gb-text); font-family: var(--gb-font-serif); font-weight: 700; cursor: pointer;
+     line-height: 1;
++    min-width: 44px; min-height: 44px;
++    display: inline-flex; align-items: center; justify-content: center;
+   }
+   [data-gill-v16] .gill-settings-overlay .font-step--sm { font-size: 13px; color: var(--gb-text-muted); }
+   [data-gill-v16] .gill-settings-overlay .font-step--lg { font-size: 21px; }
+diff --git a/src/lib/asset-version.js b/src/lib/asset-version.js
+index 32502bb65..3b250cbcb 100644
+--- a/src/lib/asset-version.js
++++ b/src/lib/asset-version.js
+@@ -5,7 +5,7 @@
+ export const ASSET_VERSIONS = {
+   'css/command-palette.css': '3b88813f',
+   'css/enhancements-runtime.css': 'd195a91d',
+-  'css/floating-cluster.css': 'c6b46f62',
++  'css/floating-cluster.css': 'ef65a8d2',
+   'css/highlights-runtime.css': '99e2937d',
+   'css/home.css': '4a2fa9a3',
+   'css/mobile-hotfix.css': '9cfd6aee',
+diff --git a/sw.js b/sw.js
+index b7ee6fb51..9d62dd885 100644
+--- a/sw.js
++++ b/sw.js
+@@ -22,7 +22,7 @@ const PRECACHE_ASSETS = [
+   '/css/command-palette.css?v=3b88813f',
+   '/css/mobile-hotfix.css?v=9cfd6aee',
+   '/css/nagornaya-mobile-toc.css?v=623e0845',
+-  '/css/floating-cluster.css?v=c6b46f62',
++  '/css/floating-cluster.css?v=ef65a8d2',
+   '/css/series-samizdat.css?v=6d9658bd',
+   '/css/reader-preferences.css?v=731a0689',
+   '/css/enhancements-runtime.css?v=d195a91d',

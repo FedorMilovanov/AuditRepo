@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-29T20:08:15.800Z",
+  "gbMain": {
+    "head": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+    "subject": "Merge #2616: restore service worker promotion and integrate Reader fixes"
+  },
+  "promotionAndSw": {
+    "swVersion": "gb-v265-production-recovery-20261227",
+    "baselineExpected": "gb-v265-production-recovery-20261227",
+    "offlineMatrixCacheVersion": "gb-v265-production-recovery-20261227",
+    "versionsMatch": true,
+    "swPairsChecked": 36,
+    "swPairMismatchesWithAssetVersion": 0,
+    "releasePipelineContractTestPassed": true
+  },
+  "gillSettingsTouchFix": {
+    "fontStepMin44x44": true,
+    "settingsHandleFlex28": true,
+    "fontTrack48px": true,
+    "selectionShareCoarse44x44": true
+  },
+  "summaryMicroheading": {
+    "siteCssSummaryHeadingToken12px": true,
+    "srcFilesWithSummaryCardHead": 67,
+    "srcFilesWithLiteralSummaryCardMissingHeadCount": 12,
+    "srcFilesWithLiteralSummaryCardMissingHead": [
+      "src/components/article-pilots/diotrophes/DiotrophesDraft.astro",
+      "src/components/article-pilots/diotrophes/FaithfulWitnessSupplement.astro",
+      "src/content/articles/dva-sezda-1884.mdx",
+      "src/content/articles/goneniya-i-sovest.mdx",
+      "src/content/articles/iniciativnaya-gruppa.mdx",
+      "src/content/articles/noch-na-kure.mdx",
+      "src/content/articles/peterburgskaya-liniya.mdx",
+      "src/content/articles/podpolnaya-pechat.mdx",
+      "src/content/articles/sovetskaya-noch.mdx",
+      "src/content/articles/spravochnik.mdx",
+      "src/content/articles/vsehib-1944.mdx",
+      "src/content/articles/yuzhnaya-shtunda.mdx"
+    ]
+  },
+  "cssCascadeGovernance": [
+    {
+      "file": "css/home.css",
+      "layeredPct": 35.3,
+      "ratchetFloorPct": 35.3,
+      "importantCount": 52,
+      "importantCeiling": 52,
+      "passed": true
+    },
+    {
+      "file": "css/floating-cluster.css",
+      "layeredPct": 10.4,
+      "ratchetFloorPct": 10.1,
+      "importantCount": 523,
+      "importantCeiling": 524,
+      "passed": true
+    },
+    {
+      "file": "css/site.css",
+      "layeredPct": 18,
+      "ratchetFloorPct": 18,
+      "importantCount": 200,
+      "importantCeiling": 200,
+      "passed": true
+    }
+  ]
+}

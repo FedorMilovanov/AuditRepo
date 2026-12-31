@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "2026-12-13-w13-native",
+  "status": "PARTIAL",
+  "workDir": "/tmp/arena-w13-smoke/native",
+  "pythonPath": "/tmp/arena-w13-runtime/site-packages-w13:/tmp/arena-w13-runtime/site-packages",
+  "binPath": "/tmp/arena-w13-runtime/site-packages-w13/bin:/tmp/arena-w13-runtime/site-packages-w13/cmake/data/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games",
+  "capabilities": {
+    "c": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "compiler": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "sourceSha256": "0ca66ed73aa0433c5cb18d4e08ba98cb9b11d0dbb430a468e2dec20d3569ba1a",
+      "binarySha256": "84a38aa366d4352c640695868562317704fa41d551323897e32718ecfdadc93f",
+      "stdout": "c ok 3.0",
+      "linksLibm": false
+    },
+    "cpp": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "sourceSha256": "b039eea181a70ed94949037a62838ac2ac017fc9cadb9644e545b58ebaed520b",
+      "binarySha256": "72c8f44908413950ee627ed1a018b227be4050b1a27ba429e63c4982f04afb0c",
+      "stdout": "cpp ok 5"
+    },
+    "zig": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "version": "0.17.1",
+      "binaryPath": "/tmp/arena-w13-runtime/site-packages-w13/ziglang/zig",
+      "binarySha256": "58959f01285c05a74276f09327b551d42ed6006bf325a78dc661a024e314987b",
+      "sourceSha256": "36c07a5c3ad535600c2806ea68d790a5ac0614fbff0a0bf9e62f9d2fd9a9709f",
+      "outputSha256": "1d45023b12c30b2ed2d7e6da65c0c1993fa4462594ce300c22c4efd81d43bfcb",
+      "stdout": "",
+      "stderr": "zig ok 5",
+      "ccCompatibilityBinarySha256": "c202782482b09d5fdf39279134b63227fed803f41ece987c572b8645235546f1"
+    },
+    "wasmNode": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "runtime": "Node.js built-in WebAssembly",
+      "stdout": "{\"ok\":true,\"runtime\":\"node\",\"instance\":true}",
+      "node": "v22.22.3"
+    },
+    "wasmWasmtime": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "runtime": "wasmtime 51.0.0 PyPI wheel",
+      "stdout": "{\"ok\": true, \"runtime\": \"wasmtime-py\", \"add\": 5}"
+    },
+    "nodeApi": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "headers": "/tmp/arena-w13-runtime/node_modules/node-linux-x64/include/node",
+      "nodeVersion": "v22.22.3",
+      "sourceSha256": "2f8a3895da74c83573b5efd4843c07af34072490db0fd9b5e7ac0706c855504b",
+      "addonSha256": "fbcd20b064bb416adec971e12efb7b1bc4632b48fd2af3a0996f5530966d3206",
+      "stdout": "{\"add\":5}"
+    },
+    "pythonCExtension": {
+      "status": "BLOCKED",
+      "pythonInclude": "/usr/include/python3.11",
+      "pythonHeaderExists": false,
+      "sourceSha256": "fcc7e94106b1adaf0629e90e59a953495e696243f41c71dfcd90f16e8012a528",
+      "compileRc": 1,
+      "compileStderrTail": "/tmp/arena-w13-smoke/native/pyext.c:1:10: fatal error: Python.h: No such file or directory\n    1 | #include <Python.h>\n      |          ^~~~~~~~~~\ncompilation terminated."
+    },
+    "cmakeNinja": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "cmake": "cmake version 4.5.1",
+      "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+      "configureStdoutTail": "Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (0.2s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/arena-w13-smoke/native/cmake-project/build",
+      "buildStdoutTail": "[1/2] Building C object CMakeFiles/w13.dir/main.c.o\n[2/2] Linking C executable w13",
+      "binarySha256": "e40994e0ab862d5e69a95ecc67452e87280ca5dd765bb273a0df7aafcb88f606",
+      "stdout": "cmake ninja ok"
+    },
+    "meson": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "meson": "1.12.1",
+      "setupStdoutTail": "st machine: cc (gcc 12.2.0 \"cc (Debian 12.2.0-14+deb12u1) 12.2.0\")\nC linker for the host machine: cc ld.bfd 2.40\nHost machine cpu family: x86_64\nHost machine cpu: x86_64\nBuild targets in project: 1\n\nFound ninja-1.13.2.git.kitware.jobserver-pipe-1 at /tmp/arena-w13-runtime/site-packages-w13/bin/ninja",
+      "compileStdoutTail": "tory `/tmp/arena-w13-smoke/native/meson-project/build'\n[1/2] Compiling C object w13.p/main.c.o\n[2/2] Linking target w13\nINFO: autodetecting backend as ninja\nINFO: calculating backend command to run: /tmp/arena-w13-runtime/site-packages-w13/bin/ninja -C /tmp/arena-w13-smoke/native/meson-project/build",
+      "binarySha256": "f72afb68ef13b15c6adbb8cd6fdf7b2f06dfc279e875d0a008bf3fafb18c9f98",
+      "stdout": "meson ok"
+    },
+    "profilers": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "pythonStdout": "{\"cProfileLines\": 9, \"tracemallocPeak\": 32776, \"psutilCpuTimes\": \"pcputimes(user=0.05, system=0.0, children_user=0.0, children_system=0.0, iowait=0.0)\", \"psutilRss\": 15003648}",
+      "nodeStdout": "node sum 499999500000",
+      "nodeCpuProfileCount": 1,
+      "nodeCpuProfileSha256": "f8283b41cbc9b6137f39dd7f96992f6b88e56447fffd37a14e3df28f0753bb72"
+    },
+    "rust": {
+      "status": "NOT_TESTED",
+      "reason": "rustc/cargo absent from PATH; no approved portable Rust toolchain was restored or smoke-tested in this pass."
+    },
+    "go": {
+      "status": "NOT_TESTED",
+      "reason": "go absent from PATH; npm 'golang' wrapper metadata exists but is not a proven portable toolchain and was not installed."
+    },
+    "javaJvm": {
+      "status": "NOT_TESTED",
+      "reason": "java/javac absent from PATH; no approved portable JDK was restored or smoke-tested."
+    },
+    "dotnet": {
+      "status": "NOT_TESTED",
+      "reason": "dotnet absent from PATH; no approved portable .NET SDK was restored or smoke-tested."
+    },
+    "debuggers": {
+      "status": "NOT_TESTED",
+      "reason": "gdb/lldb/valgrind/perf/strace absent from PATH; no portable debugger/profiler restoration was attempted."
+    },
+    "aptSystemInstall": {
+      "status": "UNSAFE",
+      "reason": "User is in sudo group, but system installation is outside the agreed isolated-prefix policy and was not attempted."
+    },
+    "officialPlaywrightFirefox": {
+      "status": "BLOCKED",
+      "reason": "Official r1572/159.0 ZIP remains on blocked CDN; W11+ vanilla Firefox negative control is not a substitute."
+    }
+  },
+  "limits": [
+    "System package installation (apt/sudo) is UNSAFE for this task and was not attempted.",
+    "Rust/Go/JVM/.NET portable toolchains were not proven from approved sources in this pass; absence of a PATH binary is not a BLOCKED verdict.",
+    "Python C extension remains BLOCKED by missing CPython development headers; this is a concrete compile failure, not a guess.",
+    "All positive results are session-specific; /tmp artifacts are reconstructible, not durable."
+  ],
+  "summary": {
+    "total": 17,
+    "verifiedSessionSpecific": 9,
+    "partial": 0,
+    "blocked": 2,
+    "notTested": 5,
+    "unsafe": 1
+  }
+}

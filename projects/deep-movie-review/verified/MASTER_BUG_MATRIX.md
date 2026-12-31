@@ -1,26 +1,31 @@
 # MASTER BUG MATRIX — MOVIE (DeepMovieReview)
 
-Рабочая матрица текущих подтверждённых задач. Контрпримеры W01 воспроизведены на кандидате `34daf42a174e0e5bccaf9e90be41262a026207b6`. Для валидатора статьи также подтверждено побайтовое совпадение с main `6edf0d4a2052202238e9779010a1452893c24b39`. Синтетические материалы устанавливают поведение проверок. Фактическое присутствие недоказанного вывода в опубликованном «Шоу Трумана» ими не установлено.
+Рабочая матрица текущих подтверждённых задач. Исторические контрпримеры W01 воспроизведены на кандидате `34daf42a174e0e5bccaf9e90be41262a026207b6`; актуальный срез перепроверен на текущем **`main@3fe10a77fac158440652f0cd7a3960dca8fb4a06`** (после слияния `#160` @`c54249a`, `#182` @`8abd563` и `#181` @`3fe10a77`). Синтетические материалы устанавливают поведение проверок. Фактическое присутствие недоказанного вывода в опубликованном «Шоу Трумана» ими не установлено.
+
+> **2026-12-30 wave-18 dependency & PR-gate audit (`3fe10a77`):** **ADMIT `+1 direct`: `MOVIE-DEPS-AUDIT`** — `.github/workflows/ci.yml:67,70` (`app-shell`) enforces `npm audit --audit-level=info` and `npm audit --omit=dev --audit-level=info`, and both fail on `main@3fe10a77` (`11 moderate` overall: `semver@6.3.1` + 2×`7.8.5` `GHSA-rfgr-cjwv-66j6` incl. prod optional `sharp/node_modules/semver` failing `--omit=dev`, plus `package.json` `"overrides": { "minimatch": "11.0.10" }` `GHSA-p9q2-3w37-w9wr` across `eslint`/`typescript-eslint`). Already blocks `PR #186` (`MOVIE-PDF`), `PR #188`, and `PR #177`; open `PR #187`/`#189` patch only `semver` while keeping `overrides.minimatch: "11.0.10"` (and fail `Native iOS Safari`). Arithmetic: **5 active units (`4` direct + `0` improvements + `0` residual + `1` system)**. Evidence: `../verification/2026-12-30-wave18-dmr-main-3fe10a77-deps-and-pr-audit/REPORT.md` and `evidence/wave18-dmr-facts.json`.
+
+> **2026-12-29 wave-2 main reconciliation (`3fe10a77`, PRs `#160`/`#182`/`#181`):** `PR #160` (`c54249a`) интегрирован в `main`, `Production` deployment `8423335994` (`2026-12-09T21:26:21Z`) соответствует `3fe10a77`. `MOVIE-EVIDENCE` **сужен** (`film-article-integrity.ts:294-335` уже запрещает `absentFromMaster` без `absenceBasis`/`absenceOf` и запрещает `frame-sweep` для звука; остаётся контур `evidence-reliability.ts` с удалением `unrecorded` и безподписностью); `MOVIE-READER` и `MOVIE-PDF` **подтверждены на `3fe10a77`** (решение `MOVIE-PDF` открыто в `PR #186`); `MOVIE-INTEGRATION` обновлён с учётом слияния `#160` и перенесён на открытые ветки после `3fe10a77` (`#176..#187`). Арифметика сохранена: **4 активные единицы (`3` direct + `0` improvements + `0` residual + `1` system)**. Свидетельство: `../verification/2026-12-29-wave2-dmr-main-3fe10a77-matrix-reverify/REPORT.md` и `evidence/wave2-dmr-facts.json`.
 
 ## Current state
 
 | Field | Value |
 |---|---|
-| Active work units | **4** |
-| Direct current defects | **3** |
+| Active work units | **5** |
+| Direct current defects | **4** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **0** |
 | System verification lanes | **1** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 3
+## CURRENT DEFECTS — 4
 
 | ID | Фундаментальная причина и граница | Владелец и доказательство |
 |---|---|---|
-| MOVIE-EVIDENCE | Два потребителя трактуют редакционные метаданные как положительное свидетельство. Проверенная поправка проходит без опоры, а удаление описания пробела повышает уверенность. FAIL на уровне article-gate и расчёта confidence. | verified-source 34daf42a, verified-runtime (W01). AXIOM, независимая проверка совместимости PROVENANCE. [Два опыта в #156](https://github.com/FedorMilovanov/DeepMovieReview/pull/156#issuecomment-7506050627) |
-| MOVIE-READER | Общий reader получает измерения и выбирает иллюстрации за пределами пакета текущего фильма. Подтверждены ложный отказ валидатора для второго фильма и подстановка чужой иллюстрации при совпадении локальных ID. | verified-source 34daf42a. PROVENANCE + LOGOS проверяют границу пакета с AXIOM и владельцем reader. Интеграция у MAX. [Опыты в #153](https://github.com/FedorMilovanov/DeepMovieReview/pull/153#issuecomment-7506066722) |
-| MOVIE-PDF | Инспектор принимает количество файлов и согласованность текста без проверки взаимно однозначного соответствия вариантов независимому ожиданию. FAIL потребителя артефактов. Ошибка штатного генератора этими данными не установлена. | verified-artifact 34daf42a. Владелец reading-quality, независимая приёмка SEXTANT. [Опыт с PDF в #174](https://github.com/FedorMilovanov/DeepMovieReview/pull/174#issuecomment-7506053688) |
+| MOVIE-EVIDENCE | **NARROWED (`3fe10a77`):** в `film-article-integrity.ts:294-335` уже убран прежний пропуск `absentFromMaster` без опоры (`cited` принимает только `evidence`/`measurement`, обязательны `absenceBasis` и `absenceOf`, запрещён `frame-sweep` для звука); однако в `evidence-reliability.ts:103-169` удаление `unrecorded` по-прежнему повышает уверенность (`MEDIUM→HIGH`) без подписанного ledger и без учёта `observations`. | verified-source 3fe10a77 (`#160` merged) + W01 (`34daf42a`). AXIOM, независимая проверка совместимости PROVENANCE. [Два опыта в #156](https://github.com/FedorMilovanov/DeepMovieReview/pull/156#issuecomment-7506050627) · [W2](../verification/2026-12-29-wave2-dmr-main-3fe10a77-matrix-reverify/REPORT.md) |
+| MOVIE-READER | **CONFIRMED (`3fe10a77`):** общий reader по-прежнему получает `articleMeasuredValues: trumanMeasuredDigitStrings` глобально без `slug` (`film-registry.ts:19`, `film-package-integrity.ts:981,1005`) и выбирает `<OpeningKnowledgeDiagram />` по голому `block.id === "truman-article-method-3"` (`article-view.tsx:427`). | verified-source 3fe10a77 (`#160` merged) + W01. PROVENANCE + LOGOS проверяют границу пакета с AXIOM и владельцем reader. [Опыты в #153](https://github.com/FedorMilovanov/DeepMovieReview/pull/153#issuecomment-7506066722) · [W2](../verification/2026-12-29-wave2-dmr-main-3fe10a77-matrix-reverify/REPORT.md) |
+| MOVIE-PDF | **CONFIRMED (`3fe10a77`; fix candidate open in `PR #186`, blocked by `app-shell` + `Native iOS Safari`):** `scripts/inspect-reading-pdf.py:87,170` до сих пор принимает количество файлов (`17`) и `matrixTextHashes` (`8`) без независимой сверки ключей `(file, level, javascript)`. | verified-source 3fe10a77 + W01 (`34daf42a`). Владелец reading-quality, независимая приёмка SEXTANT. [Опыт с PDF в #174](https://github.com/FedorMilovanov/DeepMovieReview/pull/174#issuecomment-7506053688) · [W2](../verification/2026-12-29-wave2-dmr-main-3fe10a77-matrix-reverify/REPORT.md) |
+| MOVIE-DEPS-AUDIT | **OPEN (`3fe10a77`; blocks `app-shell` CI):** `.github/workflows/ci.yml:67,70` запускает `npm audit --audit-level=info` и `--omit=dev --audit-level=info`, которые падают на точном `main@3fe10a77` с **11 moderate advisories**: `semver@6.3.1` + 2×`7.8.5` (`GHSA-rfgr-cjwv-66j6`, включая prod optional `sharp/node_modules/semver`, из-за чего падает даже `--omit=dev`) и вручную закреплённый `"overrides": { "minimatch": "11.0.10" }` в `package.json` (`GHSA-p9q2-3w37-w9wr` через `eslint`/`typescript-eslint`). Уже блокирует `PR #186`, `PR #188` и `PR #177`; открытые `PR #187`/`#189` обновляют только `semver`, оставляя `minimatch@11.0.10`. | verified-source & `npm audit` @`3fe10a77`. Обновить `semver` (`6.3.2`/`7.8.6`) и снять/обновить `overrides.minimatch` (`>=11.0.25`), доказав `npm audit --audit-level=info` = 0 и зелёный `app-shell` на resulting `main`. [W18](../verification/2026-12-30-wave18-dmr-main-3fe10a77-deps-and-pr-audit/REPORT.md) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
@@ -30,7 +35,7 @@
 
 | ID | Подтверждённая задача | Граница приёмки |
 |---|---|---|
-| MOVIE-INTEGRATION | На снимке W01 #160 конфликтует с main после #173. У production и кандидата разные деревья. Результаты CI доноров, публикация патча автором и наличие preview по отдельности не устанавливают свойства итогового дерева. | verified-lifecycle 34daf42a. MAX ведёт существующий #160. Требуются проверяемое родство, сохранение обеих сторон изменений и применимая приёмка фактического кандидата. После штатного выпуска — сверка production. [Сведения W01](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7506090632) · [Распределение работы действующим владельцем](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7506503901) |
+| MOVIE-INTEGRATION | **NARROWED (`3fe10a77`; updated W18):** `PR #160` (`c54249a`) и последующие `#182`/`#181` уже смержены в `main`, и `Production` deployment `8423335994` (`2026-12-09`) соответствует `3fe10a77`. Текущий интеграционный контур смещён на открытые пост-`3fe10a77` ветки (`#176`, `#178`, `#179`, `#183`, `#184`, `#186`, `#187`, `#188`, `#189`): в CI на `#186`/`#187`/`#188`/`#189` стабильно падает `Native iOS Safari`, на `#186`/`#188`/`#177` дополнительно падает `app-shell` (`MOVIE-DEPS-AUDIT`), а на `#189` также `Actual AT (windows-2022)`. | verified-lifecycle 3fe10a77 (`#160` merged). Требуются проверяемое родство, прохождение применимых CI-гейтов на фактическом дереве кандидата и сверка `Production` после выпуска. [Сведения W01](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7506090632) · [W2](../verification/2026-12-29-wave2-dmr-main-3fe10a77-matrix-reverify/REPORT.md) · [W18](../verification/2026-12-30-wave18-dmr-main-3fe10a77-deps-and-pr-audit/REPORT.md) |
 
 ## OWNER DECISIONS — 0
 
