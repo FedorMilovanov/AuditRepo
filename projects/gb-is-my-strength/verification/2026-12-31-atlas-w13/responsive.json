@@ -1,0 +1,1019 @@
+{
+  "browser": "Chromium 151.0.7922.34",
+  "units": "CSS px. Boxes are rounded [x,y,width,height]. Raw subpixel rectangles supply the baseline comparison.",
+  "navigation": {
+    "sizes": 190,
+    "before": {
+      "corrected": false,
+      "issues": 25,
+      "examples": [
+        [
+          340,
+          320,
+          [
+            "artwork:32.8x44",
+            "sequence:32.8x44",
+            "profile:32.8x44",
+            "area:32.8x44",
+            "sites:32.8x44",
+            "begin:32.8x44"
+          ]
+        ],
+        [
+          360,
+          320,
+          [
+            "artwork:36.2x44",
+            "sequence:36.2x44",
+            "profile:36.2x44",
+            "area:36.2x44",
+            "sites:36.2x44",
+            "begin:36.2x44"
+          ]
+        ],
+        [
+          375,
+          320,
+          [
+            "artwork:38.7x44",
+            "sequence:38.7x44",
+            "profile:38.7x44",
+            "area:38.7x44",
+            "sites:38.7x44",
+            "begin:38.7x44"
+          ]
+        ]
+      ]
+    },
+    "afterE286": {
+      "issues": 0,
+      "examples": []
+    },
+    "after295b": {
+      "issues": 0,
+      "examples": []
+    }
+  },
+  "overviews": [
+    {
+      "commit": "26fe1dc4b48ea5409669ee7b1ef686a1c056e624",
+      "labels": [
+        {
+          "width": 360,
+          "height": 740,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                302,
+                431,
+                29,
+                19
+              ],
+              "decision": "hidden",
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                416,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                389,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                302,
+                461,
+                29,
+                19
+              ],
+              "decision": "hidden",
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                446,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                419,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                787,
+                525,
+                33,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                820,
+                482,
+                54,
+                22
+              ],
+              "decision": "hidden",
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                790,
+                461,
+                62,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "note": "Original leader behavior before waypoint placement"
+    },
+    {
+      "commit": "4b4e6ce2afba1f6102d79089a9007410dbfd493b",
+      "labels": [
+        {
+          "width": 360,
+          "height": 740,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                302,
+                431,
+                29,
+                19
+              ],
+              "decision": "hidden",
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                416,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                389,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                302,
+                461,
+                29,
+                19
+              ],
+              "decision": "hidden",
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                446,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                419,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                779,
+                506,
+                33,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                826,
+                503,
+                54,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                790,
+                461,
+                62,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "e2869858c5828b82cdeea3e177d8a46d10e7370c",
+      "labels": [
+        {
+          "width": 360,
+          "height": 740,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                225,
+                491,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                416,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                389,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                225,
+                521,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                446,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                419,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                779,
+                506,
+                33,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                826,
+                503,
+                54,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                790,
+                461,
+                62,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                275,
+                436,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                263,
+                442,
+                48,
+                19
+              ],
+              "decision": "hidden",
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                174,
+                435,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 321,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                276,
+                436,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                263,
+                442,
+                47,
+                19
+              ],
+              "decision": "hidden",
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                175,
+                435,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 340,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                292,
+                419,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                278,
+                444,
+                47,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                189,
+                437,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 350,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                217,
+                520,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                286,
+                445,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                282,
+                418,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "295bf9ed11040f5dbb921728c76170a95ce76a10",
+      "rootTree": "33a93b458c4efefe6c5e455d75e2c6d8c2e949ba",
+      "labels": [
+        {
+          "width": 320,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                275,
+                396,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                262,
+                422,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                174,
+                435,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 321,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                276,
+                396,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                262,
+                423,
+                47,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                175,
+                435,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 340,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                292,
+                419,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                278,
+                444,
+                47,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                189,
+                437,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 350,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                217,
+                520,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                286,
+                445,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                282,
+                418,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 740,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                225,
+                491,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                416,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                389,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                225,
+                521,
+                29,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                294,
+                446,
+                48,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                290,
+                419,
+                55,
+                19
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "data": [
+            {
+              "name": "Урук",
+              "box": [
+                779,
+                506,
+                33,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Ниппур",
+              "box": [
+                826,
+                503,
+                54,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            },
+            {
+              "name": "Вавилон",
+              "box": [
+                790,
+                461,
+                62,
+                22
+              ],
+              "opacity": "1",
+              "visible": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "supplementary": {
+    "browser": "Chromium 149.0.7827.0",
+    "viewportHeight": 800,
+    "scope": "Isolated web edition with the shared engine, markup, fonts, SVG and JSON. No external photos or site shell. All three labels present and no intersecting visible SVG text boxes in the overview.",
+    "commit": "295bf9ed11040f5dbb921728c76170a95ce76a10",
+    "widths": [
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      335,
+      340,
+      350,
+      359,
+      360,
+      361,
+      375,
+      380,
+      390,
+      400,
+      410,
+      430,
+      460,
+      480,
+      500,
+      520,
+      560,
+      561,
+      600,
+      700,
+      768,
+      800,
+      900,
+      960,
+      980,
+      1023,
+      1024,
+      1025,
+      1100,
+      1150,
+      1170,
+      1200,
+      1280,
+      1300,
+      1600
+    ]
+  },
+  "finalOverviewBaseline": {
+    "commit": "295bf9ed11040f5dbb921728c76170a95ce76a10",
+    "capturedAt": "2026-12-31T19:54:59.956Z",
+    "test": "scripts/avraam-reference-baseline.mjs",
+    "columns": [
+      "viewport",
+      "state",
+      "offscreenLabels",
+      "labelOverlaps",
+      "controlsUnder44",
+      "verificationFailures",
+      "consoleErrors",
+      "failedRequests"
+    ],
+    "rows": [
+      [
+        "desktop-1920x1080",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "desktop-1440x900",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "desktop-1366x768",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "tablet-1024x768",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "mobile-430x932",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "mobile-390x844",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "mobile-360x800",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "mobile-360x740",
+        "captured",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}
