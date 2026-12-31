@@ -1,0 +1,78 @@
+G09 CYCLE-13 REAL-PATH WAVE — Product PR #2536 head 462af36f17395d738391245877bba01a5eea9e38
+Agent: ШТУРМАН (Arena arena/ce1a1eed-auditrepo), independent genealogy quality auditor. Date: 2026-12-28.
+READ-ONLY on Product. Same rig/anchor as cycles 11-12 (depth-1 @462af36f, production-like build PASS,
+dist avraam 109389 B, python http.server 127.0.0.1:4322, puppeteer-core + @sparticuz/chromium).
+Context: Product main advanced to 4c46b1693e19 by other lanes while #2536 stayed OPEN at 462af36f
+(mergeable but state=behind; rebase is the owner lane). All witnesses are exact-head on 462af36f.
+Mode: real input paths only this cycle — OS-level mouse (page.mouse), touchscreen taps, keyboard.type/Tab,
+wheel, drag pans, media emulation (probes probe-c13/c13b/c13c/c13d). No dispatchEvent-only shortcuts for
+the headline interactions. No Product PASS claimed (local exact-head witnesses).
+
+1. REAL MOUSE — ATLAS
+- "Семья Авраама102" real mouse click at button center (1339,697) switches to family scene.
+- Jacob card real mouse click at card center (596,258) opens the relations panel
+  (Родители Исаак/Ревекка, Супруги Лия/Рахиль, Дети list) — same substance as classic panel (cycle 12 §1).
+  Escape closes the panel (verified: heading gone after Esc).
+  Frame img/g13-jacob-panel-462af36f.jpg md5 (see file list in §8)
+- Canvas drag pan: scene transform translate(529.00,108.82) scale(0.9150) -> translate(669.00,178.82)
+  after a (+140,+70) mouse drag — exact delta, scale unchanged.
+- Wheel zoom: fit indicator 92% -> 108% after wheel deltaY=-300 over canvas center.
+- Era rail: real click on «III Патриархи» lands on the L0 overview already framed to the patriarchs span
+  (sample texts = overview chrome «От Адама до Иисуса Христа / Обзор древа»).
+- «К Христу →» real click: Иисус anchor leaf becomes viewport-visible.
+- Minimap: precise frame identified (179x92 svg in right rail, hint «Мини-карта · тяните рамку»);
+  drag (+55,+25) pans camera translate(529.00,88.76) -> (136.50,-190.33), scale unchanged.
+  (Two earlier minimap attempts missed the frame element geometry and are discarded as method artifacts.)
+
+2. KEYBOARD
+- Tab traversal from page top does not reach the classic search combobox within 40 tabs (focus still in
+  landing chrome links) — DOM-order observation, not claimed as defect: the input sits after the landing
+  header/nav in tab order.
+- Once focused (real mouse click into the combobox: activeElement role=combobox confirmed),
+  keyboard.type("Иуда") auto-applies the first match: counter «Показано 154 из 154», input value «Иуда»;
+  ArrowDown+Enter are then no-ops (result already applied; aria-expanded stays "false" — observation).
+- No-match search ("ZZZZ" via input): counter resets to overview «Показано 5 из 154», 154 nodes intact,
+  0 options, 0 errors — graceful degradation.
+
+3. TOUR
+- «Тур» real click opens the guided tour overlay: «Адам · Шаг 1 из 75» with prev/next (aria «Следующий»)
+  and «Подробнее»; next advances to «Шаг 2 из 75». Esc exits without errors.
+  Frame img/g13-tour-462af36f.jpg
+
+4. THEME (dark)
+- Header toggle (38x38, aria «Переключить тему», title «Светлая / тёмная тема (D)») flips:
+  localStorage theme light->dark, <html class="dark">, body bg rgb(253,252,249)->rgb(14,17,22),
+  spatial bg -> rgb(16,33,36). Keyboard "d" does the same. (A second 0x0 display:none toggle duplicate
+  exists in the template; clicking its coordinates is a no-op — not a defect.)
+- Dark family scene renders clean: all cards/groups/notes legible on dark, fit 92%.
+  Frame img/g13-family-dark-462af36f.jpg
+
+5. REDUCED MOTION
+- prefers-reduced-motion: reduce emulated: family scene switch works, 0 page/console errors.
+
+6. TOUCH (390x844, touchscreen.tap at element centers, hasTouch emulation)
+- Tap «Навигатор» (248,561) opens drawer; tap «Семья Авраама» renders family scene (headers present).
+  Frame img/g13-family-touch-462af36f.jpg
+- Tap «Граф» -> classic renders; tap search input + type «Иаков» -> «Показано 154 из 154».
+- Touch targets (measured rects, mobile): Навигатор/Эпохи/Мф-Лк/Тур/Граф 120x44, «← Назад» 59x44 —
+  all key controls 44px high. Bottom jump bar label is scene-scoped: «К имени на древе» (L0) vs
+  «К имени на ветви» (branch scenes) — by-design variant seen in frames.
+
+7. HISTORY-BACK ROW RECONFIRM (still open)
+- Same sequence as cycle 12 §7 rerun this cycle: toggle to classic (?atlas=classic, history.length
+  unchanged), history.back() -> about:blank (no spatial, no flow). Row
+  GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE remains valid and open at this head; no fix present.
+
+8. FRAMES (md5 over delivered JPG q88)
+- img/g13-jacob-panel-462af36f.jpg md5 5b4ec21d5cc12737fe7f46cc6b60164d (real mouse Jacob panel, desktop)
+- img/g13-tour-462af36f.jpg md5 d218a5a0f109c1f4e239d6e7504963ee (tour step 1 overlay on L0 overview)
+- img/g13-family-touch-462af36f.jpg md5 146a029acb67aae8776f8a6dc12e0906 (mobile family scene after touchscreen taps)
+- img/g13-family-dark-462af36f.jpg md5 07d36dfd761458723011c9e8e6a57fde (dark-theme family scene)
+
+VERDICT
+- Real-path wave at 462af36f: mouse, touch, keyboard (post-focus), wheel, drag, minimap, tour, era/Christ
+  navigation, dark theme (+D key), reduced motion — all functional with 0 page errors across segments.
+  No new defect admitted; the one open row (history-back) reconfirmed reproducing. Arithmetic unchanged
+  (direct 38 / active 63 as of cycle 12). Witness-only package: no foreign rows touched.
+- Limits: headless Chromium, emulated touch/viewports; no physical device, screen reader, live or
+  owner visual acceptance claimed. Product READ-ONLY throughout.

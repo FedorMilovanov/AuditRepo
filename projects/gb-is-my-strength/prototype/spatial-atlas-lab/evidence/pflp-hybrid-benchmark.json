@@ -1,0 +1,334 @@
+{
+  "productRepoHead": "verified-local",
+  "generatedAt": "2026-12-28T17:34:23.686Z",
+  "totals": {
+    "places": 144,
+    "baselineOverlaps": 22,
+    "p8Overlaps": 0,
+    "p8Leaders": 37,
+    "p8TimeMs": 11.46,
+    "saDefaultPlaced": 144,
+    "saDefaultOverlaps": 0,
+    "saDefaultLeaders": 41,
+    "saDefaultTimeMs": 117,
+    "saHybridPlaced": 144,
+    "saHybridOverlaps": 0,
+    "saHybridLeaders": 33,
+    "saHybridLeaderLen": 1868.7,
+    "saHybridTimeMs": 159.57
+  },
+  "d12JerusalemCluster": {
+    "places": 8,
+    "baselineOverlaps": 28,
+    "saDefault": {
+      "placed": 8,
+      "overlaps": 0,
+      "unresolved": 0
+    },
+    "saHybrid": {
+      "placed": 8,
+      "overlaps": 0,
+      "leaders": 5,
+      "totalLeaderLen": 257.3
+    }
+  },
+  "routes": [
+    {
+      "mapId": "avraam",
+      "places": 22,
+      "baselineOverlaps": 1,
+      "p8": {
+        "placed": 22,
+        "overlaps": 0,
+        "leaders": 3,
+        "totalLeaderLen": 46,
+        "ms": 6.46
+      },
+      "saDefault": {
+        "placed": 22,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 9,
+        "ms": 47.52
+      },
+      "saHybrid": {
+        "placed": 22,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 9,
+        "totalLeaderLen": 590.1,
+        "ms": 39.99
+      }
+    },
+    {
+      "mapId": "early-church",
+      "places": 11,
+      "baselineOverlaps": 1,
+      "p8": {
+        "placed": 11,
+        "overlaps": 0,
+        "leaders": 2,
+        "totalLeaderLen": 40,
+        "ms": 0.36
+      },
+      "saDefault": {
+        "placed": 11,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 2,
+        "ms": 6.49
+      },
+      "saHybrid": {
+        "placed": 11,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 2,
+        "totalLeaderLen": 63.7,
+        "ms": 10.07
+      }
+    },
+    {
+      "mapId": "ishod",
+      "places": 11,
+      "baselineOverlaps": 0,
+      "p8": {
+        "placed": 11,
+        "overlaps": 0,
+        "leaders": 1,
+        "totalLeaderLen": 10,
+        "ms": 0.29
+      },
+      "saDefault": {
+        "placed": 11,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0,
+        "ms": 6.66
+      },
+      "saHybrid": {
+        "placed": 11,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0,
+        "totalLeaderLen": 0,
+        "ms": 10.57
+      }
+    },
+    {
+      "mapId": "maccabim",
+      "places": 12,
+      "baselineOverlaps": 0,
+      "p8": {
+        "placed": 12,
+        "overlaps": 0,
+        "leaders": 3,
+        "totalLeaderLen": 65.5,
+        "ms": 0.38
+      },
+      "saDefault": {
+        "placed": 12,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 4,
+        "ms": 6.09
+      },
+      "saHybrid": {
+        "placed": 12,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 3,
+        "totalLeaderLen": 206.4,
+        "ms": 9.06
+      }
+    },
+    {
+      "mapId": "melachim",
+      "places": 17,
+      "baselineOverlaps": 2,
+      "p8": {
+        "placed": 17,
+        "overlaps": 0,
+        "leaders": 6,
+        "totalLeaderLen": 166.5,
+        "ms": 1.04
+      },
+      "saDefault": {
+        "placed": 17,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 8,
+        "ms": 8.97
+      },
+      "saHybrid": {
+        "placed": 17,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 6,
+        "totalLeaderLen": 342.3,
+        "ms": 15.36
+      }
+    },
+    {
+      "mapId": "nachalo",
+      "places": 9,
+      "baselineOverlaps": 1,
+      "p8": {
+        "placed": 9,
+        "overlaps": 0,
+        "leaders": 1,
+        "totalLeaderLen": 10,
+        "ms": 0.1
+      },
+      "saDefault": {
+        "placed": 9,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0,
+        "ms": 3.42
+      },
+      "saHybrid": {
+        "placed": 9,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0,
+        "totalLeaderLen": 0,
+        "ms": 7.13
+      }
+    },
+    {
+      "mapId": "pavel",
+      "places": 10,
+      "baselineOverlaps": 0,
+      "p8": {
+        "placed": 10,
+        "overlaps": 0,
+        "leaders": 0,
+        "totalLeaderLen": 0,
+        "ms": 0.11
+      },
+      "saDefault": {
+        "placed": 10,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 1,
+        "ms": 3.84
+      },
+      "saHybrid": {
+        "placed": 10,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 1,
+        "totalLeaderLen": 23.8,
+        "ms": 8.97
+      }
+    },
+    {
+      "mapId": "revelation",
+      "places": 7,
+      "baselineOverlaps": 0,
+      "p8": {
+        "placed": 7,
+        "overlaps": 0,
+        "leaders": 3,
+        "totalLeaderLen": 30,
+        "ms": 1.41
+      },
+      "saDefault": {
+        "placed": 7,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0,
+        "ms": 7.97
+      },
+      "saHybrid": {
+        "placed": 7,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0,
+        "totalLeaderLen": 0,
+        "ms": 9.49
+      }
+    },
+    {
+      "mapId": "shoftim",
+      "places": 12,
+      "baselineOverlaps": 3,
+      "p8": {
+        "placed": 12,
+        "overlaps": 0,
+        "leaders": 4,
+        "totalLeaderLen": 85,
+        "ms": 0.19
+      },
+      "saDefault": {
+        "placed": 12,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 3,
+        "ms": 6.49
+      },
+      "saHybrid": {
+        "placed": 12,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 3,
+        "totalLeaderLen": 108.2,
+        "ms": 14.24
+      }
+    },
+    {
+      "mapId": "shvatim",
+      "places": 18,
+      "baselineOverlaps": 1,
+      "p8": {
+        "placed": 18,
+        "overlaps": 0,
+        "leaders": 5,
+        "totalLeaderLen": 273,
+        "ms": 0.39
+      },
+      "saDefault": {
+        "placed": 18,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 6,
+        "ms": 11.2
+      },
+      "saHybrid": {
+        "placed": 18,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 5,
+        "totalLeaderLen": 283.4,
+        "ms": 19.38
+      }
+    },
+    {
+      "mapId": "yeshua",
+      "places": 15,
+      "baselineOverlaps": 13,
+      "p8": {
+        "placed": 15,
+        "overlaps": 0,
+        "leaders": 9,
+        "totalLeaderLen": 389,
+        "ms": 0.72
+      },
+      "saDefault": {
+        "placed": 15,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 8,
+        "ms": 8.35
+      },
+      "saHybrid": {
+        "placed": 15,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 4,
+        "totalLeaderLen": 250.8,
+        "ms": 15.3
+      }
+    }
+  ]
+}

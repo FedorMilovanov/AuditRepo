@@ -54,3 +54,14 @@ Append compact verification/repair wave outcomes here.
 ## 2026-12-12 — ASTRO W10
 
 - [Независимая проверка](../verification/2026-12-12-astro-delivery.md#w10) по [запросу MAX](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7647018042). MAIN f07fbff8 содержит #1239. Девять активных строк сохранены. Ожидается push CI, исправления #1240 и #1242, синхронизация #1241 и #1238. Проверки кандидатов не подтверждают публичную доставку.
+
+## 2026-12-29 — Wave 9 `main@8d39e3c7` matrix reconciliation & `VCM-OUTCOME` repository closure
+
+- Scope: `VCM-OUTCOME` (repository implementation closure) and snapshot synchronization of `VCM-RETRY`, `VCM-QUOTE-ADMISSION`, `VCM-INTENT`, `VCM-PRESENTATION`, `VCM-SLOT-DEADMAN` (`9 -> 8` active units: `4 direct + 3 improvements + 0 residual + 1 system`).
+- Signal class: Product / control-plane; verified-source (`8d39e3c744e4478ed5a2fa6be557149cc03f19ca`) + hosted CI (`main@8d39e3c7`).
+- Exact anchor: [Product merge `8d39e3c7`](https://github.com/FedorMilovanov/video-channel-manager/commit/8d39e3c744e4478ed5a2fa6be557149cc03f19ca) (`PR #1488`).
+- Result: `VCM-OUTCOME` closed for repository implementation; stale unmerged candidate refs `#1238`, `#1240`, `#1242` (`CLOSED`) removed from active rows and re-anchored to current `main@8d39e3c7` mechanisms.
+- Source-repo evidence: `#1239` (`f07fbff8`) merged on `main`; exact-head `main@8d39e3c7` hosted runs `CI` (`52512888631`), `Slot alert acceptance` (`52512888596`), `Quote workflow_dispatch / publish-batch` (`52518575033`), `HymnsForGod scheduled hymn-study poster` (`52518088753`), and `Quiz workflow_dispatch / publish-exact-slot` (`52517205220`) all `success`. Source inspection confirms `consistent_success`/`consistent_rejection` in `telegram_transport.py`, `provider_invoked` + `_write_atomic_outcome` in `telegram_multichannel_cli.py`, `sent.get("ok") is not True or "error_code" in sent` in `lordchrist_charnock_reschedule.py:1573`, isolated `lordchrist-quote-v6-admission-${{ github.run_id }}` concurrency in `.github/workflows/lordchrist-quote-v6-publisher.yml`, `_retry_history` in `lordchrist_quote_v6_publisher.py`, and `_bound_schedule` in `lordchrist_telegraph_backlog.py`.
+- Live evidence: live public delivery confirmation is not claimed by this closure and remains explicitly owned by `VCM-SCHEDULE-DELIVERY`.
+- Detailed evidence: [`../verification/2026-12-29-wave9-vcm-main-8d39e3c7-matrix-reverify/REPORT.md`](../verification/2026-12-29-wave9-vcm-main-8d39e3c7-matrix-reverify/REPORT.md) and [`evidence/wave9-vcm-facts.json`](../verification/2026-12-29-wave9-vcm-main-8d39e3c7-matrix-reverify/evidence/wave9-vcm-facts.json).
+

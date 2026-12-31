@@ -1,0 +1,11 @@
+===== 2026-12-27T00:04:04Z id=8107020121 author=FedorMilovanov =====
+### Проверка публикации
+
+[Deploy Pages](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51993192221/job/160766073039) для merge `67426ef82a6058baed056f3bee00da08af93f7d5` завершён успешно, включая проверки живого сайта и TTS. Дополнительно сверены публичные байты с принятым dist на `ec9202c5d`.
+
+| Ресурс | SHA-256, HTTP 200 |
+| --- | --- |
+| `css/floating-cluster.css?v=dc88e38e` | `e536b5ef821764662e38cc57c166cc81825c78a1fb1a9efc19bc329715beb4bf` |
+| `js/floating-cluster-controller.js?v=20080229` | `1741474ed5718809924088abf5078f7cdf00e9f73d48bc0f7e41d297f744232e` |
+
+Обе ревизии подключены в HTML на [Гилле](https://gospod-bog.ru/articles/dzhon-gill-chast-2-uchenyi/), [истории баптистов](https://gospod-bog.ru/baptisty-rossii/sovetskaya-noch/) и [герменевтике](https://gospod-bog.ru/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/). Маршруты ответили HTTP 200. Зафиксировано в `deployment-67426ef/live.json` рядом с [основным отчётом](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-8100735947). Проверка относится к этому выпуску до отдельных #2561 и #2575.

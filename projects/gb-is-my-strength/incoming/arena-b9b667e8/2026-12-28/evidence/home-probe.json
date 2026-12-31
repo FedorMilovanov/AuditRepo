@@ -1,0 +1,3241 @@
+{
+  "browser": "Chromium 153 via @sparticuz/chromium",
+  "rows": [
+    {
+      "width": 320,
+      "theme": "light",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 320,
+        "viewport": 320,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 156,
+          "h": 28,
+          "right": 168,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 320,
+          "h": 44,
+          "right": 320,
+          "bottom": 52.5
+        },
+        "brandClient": 156,
+        "brandScroll": 156,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 176,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 308,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 176,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 220,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 220,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 264,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 264,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 308,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": {
+        "opened": "true",
+        "closed": "false",
+        "focus": "hMobileMenuBtn"
+      },
+      "errors": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 320,
+        "viewport": 320,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 9.625,
+          "w": 156,
+          "h": 41.75,
+          "right": 168,
+          "bottom": 51.375
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 320,
+          "h": 44,
+          "right": 320,
+          "bottom": 52.5
+        },
+        "brandClient": 156,
+        "brandScroll": 156,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 13.625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 30.5
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 13.625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 30.5
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 12,
+              "y": 30.5,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 83.90625,
+              "bottom": 47.375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 176,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 308,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 176,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 220,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 220,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 264,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 264,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 308,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 320,
+        "viewport": 320,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 156,
+          "h": 28,
+          "right": 168,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 320,
+          "h": 44,
+          "right": 320,
+          "bottom": 52.5
+        },
+        "brandClient": 156,
+        "brandScroll": 156,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 176,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 308,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 176,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 220,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 220,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 264,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 264,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 308,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": {
+        "opened": "true",
+        "closed": "false",
+        "focus": "hMobileMenuBtn"
+      },
+      "errors": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 320,
+        "viewport": 320,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 9.625,
+          "w": 156,
+          "h": 41.75,
+          "right": 168,
+          "bottom": 51.375
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 320,
+          "h": 44,
+          "right": 320,
+          "bottom": 52.5
+        },
+        "brandClient": 156,
+        "brandScroll": 156,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 13.625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 30.5
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 13.625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 30.5
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 12,
+              "y": 30.5,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 83.90625,
+              "bottom": 47.375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 176,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 308,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 176,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 220,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 220,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 264,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 264,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 308,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 328,
+      "theme": "light",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 328,
+        "viewport": 328,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 164,
+          "h": 28,
+          "right": 176,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 328,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "brandClient": 164,
+        "brandScroll": 164,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 184,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 316,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 184,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 228,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 228,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 272,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 272,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 316,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 328,
+      "theme": "light",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 328,
+        "viewport": 328,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 9.625,
+          "w": 164,
+          "h": 41.75,
+          "right": 176,
+          "bottom": 51.375
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 328,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "brandClient": 164,
+        "brandScroll": 164,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 13.625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 30.5
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 13.625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 30.5
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 12,
+              "y": 30.5,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 83.90625,
+              "bottom": 47.375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 184,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 316,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 184,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 228,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 228,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 272,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 272,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 316,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 328,
+      "theme": "dark",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 328,
+        "viewport": 328,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 164,
+          "h": 28,
+          "right": 176,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 328,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "brandClient": 164,
+        "brandScroll": 164,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 184,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 316,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 184,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 228,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 228,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 272,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 272,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 316,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 328,
+      "theme": "dark",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 328,
+        "viewport": 328,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 9.625,
+          "w": 164,
+          "h": 41.75,
+          "right": 176,
+          "bottom": 51.375
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 328,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "brandClient": 164,
+        "brandScroll": 164,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 13.625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 30.5
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 13.625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 30.5
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 12,
+              "y": 30.5,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 83.90625,
+              "bottom": 47.375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 184,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 316,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 184,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 228,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 228,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 272,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 272,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 316,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 340,
+      "theme": "light",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 340,
+        "viewport": 340,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 176,
+          "h": 28,
+          "right": 188,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 340,
+          "h": 44,
+          "right": 340,
+          "bottom": 52.5
+        },
+        "brandClient": 176,
+        "brandScroll": 176,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 196,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 196,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 240,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 240,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 284,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 284,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 328,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 340,
+      "theme": "light",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 340,
+        "viewport": 340,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 9.625,
+          "w": 176,
+          "h": 41.75,
+          "right": 188,
+          "bottom": 51.375
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 340,
+          "h": 44,
+          "right": 340,
+          "bottom": 52.5
+        },
+        "brandClient": 176,
+        "brandScroll": 176,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 13.625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 30.5
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 13.625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 30.5
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 12,
+              "y": 30.5,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 83.90625,
+              "bottom": 47.375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 196,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 196,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 240,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 240,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 284,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 284,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 328,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 340,
+      "theme": "dark",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 340,
+        "viewport": 340,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 176,
+          "h": 28,
+          "right": 188,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 340,
+          "h": 44,
+          "right": 340,
+          "bottom": 52.5
+        },
+        "brandClient": 176,
+        "brandScroll": 176,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 196,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 196,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 240,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 240,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 284,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 284,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 328,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 340,
+      "theme": "dark",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 340,
+        "viewport": 340,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 9.625,
+          "w": 176,
+          "h": 41.75,
+          "right": 188,
+          "bottom": 51.375
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 340,
+          "h": 44,
+          "right": 340,
+          "bottom": 52.5
+        },
+        "brandClient": 176,
+        "brandScroll": 176,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 13.625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 30.5
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 13.625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 30.5
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 12,
+              "y": 30.5,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 83.90625,
+              "bottom": 47.375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 196,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 328,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 196,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 240,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 240,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 284,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 284,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 328,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 360,
+        "viewport": 360,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 196,
+          "h": 28,
+          "right": 208,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 360,
+          "h": 44,
+          "right": 360,
+          "bottom": 52.5
+        },
+        "brandClient": 196,
+        "brandScroll": 196,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 216,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 348,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 216,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 260,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 260,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 304,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 304,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 348,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 360,
+        "viewport": 360,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 196,
+          "h": 28,
+          "right": 208,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 360,
+          "h": 44,
+          "right": 360,
+          "bottom": 52.5
+        },
+        "brandClient": 196,
+        "brandScroll": 196,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 122.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 194.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 216,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 348,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 216,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 260,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 260,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 304,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 304,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 348,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 360,
+        "viewport": 360,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 196,
+          "h": 28,
+          "right": 208,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 360,
+          "h": 44,
+          "right": 360,
+          "bottom": 52.5
+        },
+        "brandClient": 196,
+        "brandScroll": 196,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 86.916015625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 102.255859375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 216,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 348,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 216,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 260,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 260,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 304,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 304,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 348,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 360,
+        "viewport": 360,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 196,
+          "h": 28,
+          "right": 208,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 360,
+          "h": 44,
+          "right": 360,
+          "bottom": 52.5
+        },
+        "brandClient": 196,
+        "brandScroll": 196,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 104.478515625,
+              "y": 22.0625,
+              "w": 15.33984375,
+              "h": 16.875,
+              "right": 119.818359375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 122.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 194.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 216,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 348,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 216,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 260,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 260,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 304,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 304,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 348,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 380,
+      "theme": "light",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 380,
+        "viewport": 380,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 216,
+          "h": 28,
+          "right": 228,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 380,
+          "h": 44,
+          "right": 380,
+          "bottom": 52.5
+        },
+        "brandClient": 216,
+        "brandScroll": 216,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 84.359375,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 104.8125,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 236,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 368,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 236,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 280,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 280,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 324,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 324,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 368,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 380,
+      "theme": "light",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 380,
+        "viewport": 380,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 216,
+          "h": 28,
+          "right": 228,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 380,
+          "h": 44,
+          "right": 380,
+          "bottom": 52.5
+        },
+        "brandClient": 216,
+        "brandScroll": 216,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 101.921875,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 122.375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 122.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 194.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 236,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 368,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 236,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 280,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 280,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 324,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 324,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 368,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 380,
+      "theme": "dark",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 380,
+        "viewport": 380,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 216,
+          "h": 28,
+          "right": 228,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 380,
+          "h": 44,
+          "right": 380,
+          "bottom": 52.5
+        },
+        "brandClient": 216,
+        "brandScroll": 216,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 84.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 84.359375,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 104.8125,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 104.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 162.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 236,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 368,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 236,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 280,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 280,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 324,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 324,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 368,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 380,
+      "theme": "dark",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 380,
+        "viewport": 380,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 12,
+          "y": 16.5,
+          "w": 216,
+          "h": 28,
+          "right": 228,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 380,
+          "h": 44,
+          "right": 380,
+          "bottom": 52.5
+        },
+        "brandClient": 216,
+        "brandScroll": 216,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 12,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 101.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 101.921875,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 122.375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 122.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 194.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 236,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 368,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 236,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 280,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 280,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 324,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 324,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 368,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 381,
+      "theme": "light",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 381,
+        "viewport": 381,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 201,
+          "h": 28,
+          "right": 221,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 381,
+          "h": 44,
+          "right": 381,
+          "bottom": 52.5
+        },
+        "brandClient": 201,
+        "brandScroll": 201,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 92.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 96.359375,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 116.8125,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 120.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 178.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 229,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 361,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 229,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 273,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 273,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 317,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 317,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 361,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 381,
+      "theme": "light",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 381,
+        "viewport": 381,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 201,
+          "h": 28,
+          "right": 221,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 381,
+          "h": 44,
+          "right": 381,
+          "bottom": 52.5
+        },
+        "brandClient": 201,
+        "brandScroll": 201,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 109.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 113.921875,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 134.375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 138.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 210.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 229,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 361,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 229,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 273,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 273,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 317,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 317,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 361,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 381,
+      "theme": "dark",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 381,
+        "viewport": 381,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 201,
+          "h": 28,
+          "right": 221,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 381,
+          "h": 44,
+          "right": 381,
+          "bottom": 52.5
+        },
+        "brandClient": 201,
+        "brandScroll": 201,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 92.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 96.359375,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 116.8125,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 120.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 178.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 229,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 361,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 229,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 273,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 273,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 317,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 317,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 361,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 381,
+      "theme": "dark",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 381,
+        "viewport": 381,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 201,
+          "h": 28,
+          "right": 221,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 381,
+          "h": 44,
+          "right": 381,
+          "bottom": 52.5
+        },
+        "brandClient": 201,
+        "brandScroll": 201,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 109.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 113.921875,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 134.375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 138.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 210.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 229,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 361,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 229,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 273,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 273,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 317,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 317,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 361,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 390,
+        "viewport": 390,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 210,
+          "h": 28,
+          "right": 230,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 390,
+          "h": 44,
+          "right": 390,
+          "bottom": 52.5
+        },
+        "brandClient": 210,
+        "brandScroll": 210,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 92.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 96.359375,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 116.8125,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 120.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 178.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 238,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 370,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 238,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 282,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 282,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 326,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 326,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 370,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": {
+        "opened": "true",
+        "closed": "false",
+        "focus": "hMobileMenuBtn"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "",
+        "theme": "light",
+        "docW": 390,
+        "viewport": 390,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 210,
+          "h": 28,
+          "right": 230,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 390,
+          "h": 44,
+          "right": 390,
+          "bottom": 52.5
+        },
+        "brandClient": 210,
+        "brandScroll": 210,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 109.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 113.921875,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 134.375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 138.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 210.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 238,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 370,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 238,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 282,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 282,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 326,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 326,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 370,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "fonts": "normal",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 390,
+        "viewport": 390,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 210,
+          "h": 28,
+          "right": 230,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 390,
+          "h": 44,
+          "right": 390,
+          "bottom": 52.5
+        },
+        "brandClient": 210,
+        "brandScroll": 210,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 72.359375,
+              "h": 16.875,
+              "right": 92.359375,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 96.359375,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 116.8125,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 120.8125,
+              "y": 22.0625,
+              "w": 57.359375,
+              "h": 16.875,
+              "right": 178.171875,
+              "bottom": 38.9375
+            },
+            "client": 57,
+            "scroll": 57,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 238,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 370,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 238,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 282,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 282,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 326,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 326,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 370,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": {
+        "opened": "true",
+        "closed": "false",
+        "focus": "hMobileMenuBtn"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "fonts": "blocked",
+      "status": 200,
+      "pass": true,
+      "state": {
+        "htmlClass": "dark",
+        "theme": "dark",
+        "docW": 390,
+        "viewport": 390,
+        "text": "Господь Бог — Сила Моя",
+        "brand": {
+          "x": 20,
+          "y": 16.5,
+          "w": 210,
+          "h": 28,
+          "right": 230,
+          "bottom": 44.5
+        },
+        "inner": {
+          "x": 0,
+          "y": 8.5,
+          "w": 390,
+          "h": 44,
+          "right": 390,
+          "bottom": 52.5
+        },
+        "brandClient": 210,
+        "brandScroll": 210,
+        "parts": [
+          {
+            "text": "Господь Бог",
+            "box": {
+              "x": 20,
+              "y": 22.0625,
+              "w": 89.921875,
+              "h": 16.875,
+              "right": 109.921875,
+              "bottom": 38.9375
+            },
+            "client": 90,
+            "scroll": 90,
+            "display": "block"
+          },
+          {
+            "text": " — ",
+            "box": {
+              "x": 113.921875,
+              "y": 22.0625,
+              "w": 20.453125,
+              "h": 16.875,
+              "right": 134.375,
+              "bottom": 38.9375
+            },
+            "client": 20,
+            "scroll": 20,
+            "display": "block"
+          },
+          {
+            "text": "Сила Моя",
+            "box": {
+              "x": 138.375,
+              "y": 22.0625,
+              "w": 71.90625,
+              "h": 16.875,
+              "right": 210.28125,
+              "bottom": 38.9375
+            },
+            "client": 72,
+            "scroll": 72,
+            "display": "block"
+          }
+        ],
+        "controls": {
+          "x": 238,
+          "y": 8.5,
+          "w": 132,
+          "h": 44,
+          "right": 370,
+          "bottom": 52.5
+        },
+        "buttons": [
+          {
+            "id": "gbSearchBtn",
+            "x": 238,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 282,
+            "bottom": 52.5
+          },
+          {
+            "id": "themeToggle",
+            "x": 282,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 326,
+            "bottom": 52.5
+          },
+          {
+            "id": "hMobileMenuBtn",
+            "x": 326,
+            "y": 8.5,
+            "w": 44,
+            "h": 44,
+            "right": 370,
+            "bottom": 52.5
+          }
+        ]
+      },
+      "menu": null,
+      "errors": []
+    }
+  ]
+}

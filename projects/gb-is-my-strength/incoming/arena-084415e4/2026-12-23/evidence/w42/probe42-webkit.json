@@ -1,0 +1,211 @@
+{
+ "meta": {
+  "wave": 42,
+  "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "engine": "webkit",
+  "date": "2026-12-29",
+  "purpose": "closure-grade witnesses for OCCLUSION + DARK-GEOMETRY retirement decision"
+ },
+ "cells": [
+  {
+   "vp": {
+    "width": 1366,
+    "height": 768
+   },
+   "theme": "light",
+   "expanded": "clicked-expand",
+   "opened": "clicked-summary",
+   "audit": {
+    "hostFound": true,
+    "open": true,
+    "position": "static",
+    "boxShadow": "none",
+    "hostParent": "quizPlaceholder",
+    "summaryRect": {
+     "x": 362,
+     "y": 25212,
+     "w": 641,
+     "h": 44
+    },
+    "bodyRect": {
+     "x": 362,
+     "y": 25256,
+     "w": 641,
+     "h": 371
+    },
+    "bodyPosition": "static",
+    "bodyBoxShadow": "none"
+   },
+   "overlaps": {
+    "measured": true,
+    "candidates": 182,
+    "overlapCount": 0,
+    "hits": [],
+    "bodyViewportRect": {
+     "y": -1957,
+     "h": 371
+    }
+   }
+  },
+  {
+   "vp": {
+    "width": 1366,
+    "height": 768
+   },
+   "theme": "dark",
+   "expanded": "clicked-expand",
+   "opened": "clicked-summary",
+   "audit": {
+    "hostFound": true,
+    "open": true,
+    "position": "static",
+    "boxShadow": "none",
+    "hostParent": "quizPlaceholder",
+    "summaryRect": {
+     "x": 362,
+     "y": 25212,
+     "w": 641,
+     "h": 44
+    },
+    "bodyRect": {
+     "x": 362,
+     "y": 25256,
+     "w": 641,
+     "h": 371
+    },
+    "bodyPosition": "static",
+    "bodyBoxShadow": "none"
+   },
+   "overlaps": {
+    "measured": true,
+    "candidates": 182,
+    "overlapCount": 0,
+    "hits": [],
+    "bodyViewportRect": {
+     "y": -1957,
+     "h": 371
+    }
+   },
+   "dark": {
+    "badge": {
+     "boxShadow": "none",
+     "color": "rgb(255, 248, 239)",
+     "backgroundColor": "rgb(137, 60, 70)",
+     "fontSize": "9px",
+     "fontWeight": "700",
+     "fontVariantNumeric": "lining-nums tabular-nums",
+     "text": "1×"
+    },
+    "play": {
+     "boxShadow": "none",
+     "color": "rgb(238, 208, 147)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontVariantNumeric": "normal",
+     "text": ""
+    }
+   }
+  },
+  {
+   "vp": {
+    "width": 390,
+    "height": 600
+   },
+   "theme": "light",
+   "expanded": "no-expand-btn",
+   "opened": "clicked-summary",
+   "audit": {
+    "hostFound": true,
+    "open": true,
+    "position": "static",
+    "boxShadow": "none",
+    "hostParent": "quizPlaceholder",
+    "summaryRect": {
+     "x": 51,
+     "y": 35690,
+     "w": 289,
+     "h": 44
+    },
+    "bodyRect": {
+     "x": 51,
+     "y": 35734,
+     "w": 289,
+     "h": 590
+    },
+    "bodyPosition": "static",
+    "bodyBoxShadow": "none"
+   },
+   "overlaps": {
+    "measured": true,
+    "candidates": 181,
+    "overlapCount": 0,
+    "hits": [],
+    "bodyViewportRect": {
+     "y": -2518,
+     "h": 590
+    }
+   }
+  },
+  {
+   "vp": {
+    "width": 390,
+    "height": 600
+   },
+   "theme": "dark",
+   "expanded": "no-expand-btn",
+   "opened": "clicked-summary",
+   "audit": {
+    "hostFound": true,
+    "open": true,
+    "position": "static",
+    "boxShadow": "none",
+    "hostParent": "quizPlaceholder",
+    "summaryRect": {
+     "x": 51,
+     "y": 35690,
+     "w": 289,
+     "h": 44
+    },
+    "bodyRect": {
+     "x": 51,
+     "y": 35734,
+     "w": 289,
+     "h": 590
+    },
+    "bodyPosition": "static",
+    "bodyBoxShadow": "none"
+   },
+   "overlaps": {
+    "measured": true,
+    "candidates": 181,
+    "overlapCount": 0,
+    "hits": [],
+    "bodyViewportRect": {
+     "y": -2518,
+     "h": 590
+    }
+   },
+   "dark": {
+    "badge": {
+     "boxShadow": "none",
+     "color": "rgb(14, 17, 22)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "fontSize": "8px",
+     "fontWeight": "800",
+     "fontVariantNumeric": "normal",
+     "text": "1×"
+    },
+    "play": {
+     "boxShadow": "none",
+     "color": "rgb(238, 208, 147)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontVariantNumeric": "normal",
+     "text": ""
+    }
+   }
+  }
+ ]
+}

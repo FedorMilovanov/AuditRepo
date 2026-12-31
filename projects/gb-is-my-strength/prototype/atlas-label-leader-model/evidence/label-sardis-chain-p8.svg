@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1164.985 453.0 158.02999999999997 93.0" width="632.1199999999999" height="372.0">
+<rect x="1164.985" y="453.0" width="158.02999999999997" height="93.0" fill="#fbf7ec"/>
+<text x="1167.985" y="463.0" font-family="Georgia,serif" font-size="4" fill="#4a3520">P-8 (8 anchors + leaders) — sardis-chain — overlaps: 0</text>
+<circle cx="1213" cy="490" r="1.2" fill="#8a3520"/>
+<rect x="1221.0" y="483.0" width="64.4" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="1253.2" y="491.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Сардис</text>
+<circle cx="1244" cy="501" r="1.2" fill="#8a3520"/>
+<line x1="1244" y1="501" x2="1244.0" y2="509.0" stroke="#8a6a3f" stroke-width="0.35"/>
+<rect x="1185.0" y="502.0" width="118.0" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="1244.0" y="510.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Филадельфия</text>
+</svg>

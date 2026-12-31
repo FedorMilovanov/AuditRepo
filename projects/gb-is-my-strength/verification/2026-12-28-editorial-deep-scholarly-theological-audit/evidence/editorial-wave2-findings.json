@@ -1,0 +1,707 @@
+{
+  "productCommitHint": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "hermenevtika": {
+    "file": "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro",
+    "words": 11385,
+    "swallowedProseFootnotesCount": 7,
+    "swallowedProseFootnotes": [
+      {
+        "line": 147,
+        "footnote": "72",
+        "chars": 185,
+        "excerpt": "Carson. Он поддерживает то, что имели в виду человеческие авторы Писания. Тем самым Луки 24:24–26 лучше поддерживает грамматико-историческую герменевтику, в отличие от христоцентричной."
+      },
+      {
+        "line": 148,
+        "footnote": "75",
+        "chars": 905,
+        "excerpt": "O’Brien; Bruce; Lincoln. Однако это не та же идея, что предлагает христоцентричный подход. Резюме не утверждает, что все линии аргументации являются тем же самым, что и главный пункт. Оно только показывает, как все отлич"
+      },
+      {
+        "line": 152,
+        "footnote": "76",
+        "chars": 220,
+        "excerpt": "Thomas; Moo. Такой язык указывает на то, что апостолы желали быть последовательными со значением Ветхого Завета. Они утверждали, что их аргументы были легитимными выводами, которые гармонировали с тем, что было написано."
+      },
+      {
+        "line": 153,
+        "footnote": "78",
+        "chars": 334,
+        "excerpt": "Bauckham. Соответственно, не похоже, чтобы апостолы верили, что божественный замысел несет более полное значение, чем то, что сказал человеческий автор. Таким образом, вводные формулы апостолов указывают не на более глуб"
+      },
+      {
+        "line": 158,
+        "footnote": "82",
+        "chars": 476,
+        "excerpt": "Thomas. В этих случаях использование соответствует первоначальному (человеческому) замыслу Ветхого Завета. Более того, апостолы порой даже группируют ветхозаветные тексты, которые прежде уже связали сами пророки (ср. Рим"
+      },
+      {
+        "line": 174,
+        "footnote": "105",
+        "chars": 194,
+        "excerpt": "Clowney; Murray. Их собственные слова указывают, что фокус христоцентричной герменевтики может в конечном итоге привести к обеднённой Христологии, полной противоположности тому, чего они желают."
+      },
+      {
+        "line": 178,
+        "footnote": "106",
+        "chars": 567,
+        "excerpt": "Longman. Вместо этого, Ветхий Завет — это документ, который обсуждает Христа. Так что можно проповедовать Христа, основываясь на замысле пророков. Во-вторых, факт, что пророки говорят о Христе конкретными способами, демо"
+      }
+    ],
+    "unresolvedSurnameOnlyFootnotes": [
+      {
+        "line": 144,
+        "footnote": "66",
+        "text": "Clowney; Johnson."
+      },
+      {
+        "line": 145,
+        "footnote": "68",
+        "text": "Thiselton."
+      },
+      {
+        "line": 145,
+        "footnote": "69",
+        "text": "Harris; Martin."
+      },
+      {
+        "line": 145,
+        "footnote": "70",
+        "text": "Bruce; O’Brien."
+      },
+      {
+        "line": 147,
+        "footnote": "71",
+        "text": "Marshall; Green."
+      },
+      {
+        "line": 148,
+        "footnote": "73",
+        "text": "Goldsworthy."
+      },
+      {
+        "line": 148,
+        "footnote": "74",
+        "text": "O’Brien."
+      },
+      {
+        "line": 154,
+        "footnote": "79",
+        "text": "Waltke."
+      },
+      {
+        "line": 158,
+        "footnote": "81",
+        "text": "Beale."
+      },
+      {
+        "line": 171,
+        "footnote": "96",
+        "text": "Murray; Greidanus."
+      },
+      {
+        "line": 171,
+        "footnote": "97",
+        "text": "Chapell."
+      },
+      {
+        "line": 172,
+        "footnote": "101",
+        "text": "Greidanus; Chapell; Johnson."
+      },
+      {
+        "line": 172,
+        "footnote": "102",
+        "text": "Johnson; Goldsworthy."
+      }
+    ],
+    "luke2427TextMismatch": [
+      "«во всем Писании сказанное о Нем »"
+    ]
+  },
+  "antisovetov": {
+    "file": "src/components/article-pilots/antisovetov/AntisovetovBody.astro",
+    "words": 15481,
+    "paragraphs": 215,
+    "duplicatedMirrorRefCount": 3,
+    "duplicatedMirrorRefs": [
+      {
+        "paragraphIndex": 83,
+        "text": "Той же техникой могут пользоваться и прихожане — подробнее об этом в блоке «Двустороннее зеркало» выше."
+      },
+      {
+        "paragraphIndex": 110,
+        "text": "Той же техникой могут пользоваться и прихожане — подробнее об этом в блоке «Двустороннее зеркало» выше."
+      },
+      {
+        "paragraphIndex": 115,
+        "text": "Той же техникой могут пользоваться и прихожане — подробнее об этом в блоке «Двустороннее зеркало» выше."
+      }
+    ],
+    "neProstoCount": 9,
+    "etoNeCount": 21
+  },
+  "heartSeries": {
+    "totalParts": 24,
+    "dubinkaHeadingParts": 21,
+    "vyhodHeadingParts": 20,
+    "sourcesHeadingParts": 22,
+    "partsWithLeakedPromptMarkers": 23,
+    "osvobozhdennoeEternalStruggleBug": true,
+    "osvobozhdennoeAugustineOrderBug": true,
+    "parts": [
+      {
+        "dir": "chto-bibliya-nazyvaet-serdcem",
+        "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+        "words": 4052,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.74,
+        "leakedPromptMarkers": [
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "kak-hranit",
+        "file": "src/components/article-pilots/kak-hranit/KakHranitBody.astro",
+        "words": 2049,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.49,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "search_run"
+        ]
+      },
+      {
+        "dir": "kak-menyaetsya",
+        "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+        "words": 2339,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.43,
+        "leakedPromptMarkers": [
+          "level_a",
+          "search_run",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "krajne",
+        "file": "src/components/article-pilots/krajne/KrajneBody.astro",
+        "words": 10114,
+        "hasDubinkaHeading": false,
+        "hasVyhodHeading": false,
+        "hasSourcesHeading": false,
+        "antithesisPer1k": 0.89,
+        "leakedPromptMarkers": []
+      },
+      {
+        "dir": "myslennaya",
+        "file": "src/components/article-pilots/myslennaya/MyslennayaBody.astro",
+        "words": 2456,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.81,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "search_run",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "ne-v-odinochku",
+        "file": "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro",
+        "words": 2019,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.5,
+        "leakedPromptMarkers": [
+          "no_locator_guard"
+        ]
+      },
+      {
+        "dir": "novoe-serdce",
+        "file": "src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro",
+        "words": 3234,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.31,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "osvobozhdennoe",
+        "file": "src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro",
+        "words": 1854,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 1.62,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "religioznoe",
+        "file": "src/components/article-pilots/religioznoe/ReligioznoeBody.astro",
+        "words": 1939,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.52,
+        "leakedPromptMarkers": [
+          "search_run",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "rimlyanam7",
+        "file": "src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro",
+        "words": 4246,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": false,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 1.18,
+        "leakedPromptMarkers": [
+          "no_locator_guard"
+        ]
+      },
+      {
+        "dir": "serdce-hrista",
+        "file": "src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro",
+        "words": 5869,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.85,
+        "leakedPromptMarkers": [
+          "search_run",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "serdce-iduh",
+        "file": "src/components/article-pilots/serdce-iduh/SerdceIDuhBody.astro",
+        "words": 4245,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.47,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "serdce-iskushenie",
+        "file": "src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro",
+        "words": 2341,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 1.71,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "search_run",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "serdce-skorb",
+        "file": "src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro",
+        "words": 2305,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.43,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "serdce-sokrovishche",
+        "file": "src/components/article-pilots/serdce-sokrovishche/SerdceSokrovishcheBody.astro",
+        "words": 1982,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.5,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "search_run"
+        ]
+      },
+      {
+        "dir": "serdce-spravochnik",
+        "file": "src/components/article-pilots/serdce-spravochnik/SerdceSpravochnikBody.astro",
+        "words": 2268,
+        "hasDubinkaHeading": false,
+        "hasVyhodHeading": false,
+        "hasSourcesHeading": false,
+        "antithesisPer1k": 0.44,
+        "leakedPromptMarkers": [
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "serdce-telo",
+        "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+        "words": 2064,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.0,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "search_run"
+        ]
+      },
+      {
+        "dir": "serdce-yazyk",
+        "file": "src/components/article-pilots/serdce-yazyk/SerdceYazykBody.astro",
+        "words": 2366,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 2.11,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "search_run"
+        ]
+      },
+      {
+        "dir": "skrytye-idoly",
+        "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+        "words": 2406,
+        "hasDubinkaHeading": false,
+        "hasVyhodHeading": false,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 1.66,
+        "leakedPromptMarkers": [
+          "search_run",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "sovest",
+        "file": "src/components/article-pilots/sovest/SovestBody.astro",
+        "words": 2971,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 1.01,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "starye-dorozhki",
+        "file": "src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro",
+        "words": 2758,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 1.09,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "strah-bozhij",
+        "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+        "words": 1830,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.55,
+        "leakedPromptMarkers": [
+          "level_a",
+          "search_run",
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "svoboda-vo-hriste",
+        "file": "src/components/article-pilots/svoboda-vo-hriste/SvobodaVoHristeBody.astro",
+        "words": 1934,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.52,
+        "leakedPromptMarkers": [
+          "no_confident_claim"
+        ]
+      },
+      {
+        "dir": "tma-na-serdce",
+        "file": "src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro",
+        "words": 4249,
+        "hasDubinkaHeading": true,
+        "hasVyhodHeading": true,
+        "hasSourcesHeading": true,
+        "antithesisPer1k": 0.0,
+        "leakedPromptMarkers": [
+          "no_locator_guard",
+          "no_confident_claim"
+        ]
+      }
+    ]
+  },
+  "allLeakedPromptFilesCount": 50,
+  "allLeakedPromptFiles": {
+    "src/components/article-pilots/_shared/StandaloneArticleFooter.astro": [
+      "level_a"
+    ],
+    "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro": [
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/kak-hranit/KakHranitBody.astro": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro": [
+      "level_a",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/myslennaya/MyslennayaBody.astro": [
+      "no_locator_guard",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro": [
+      "no_locator_guard"
+    ],
+    "src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/religioznoe/ReligioznoeBody.astro": [
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro": [
+      "no_locator_guard"
+    ],
+    "src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro": [
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/serdce-iduh/SerdceIDuhBody.astro": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro": [
+      "no_locator_guard",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/serdce-sokrovishche/SerdceSokrovishcheBody.astro": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/components/article-pilots/serdce-spravochnik/SerdceSpravochnikBody.astro": [
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/components/article-pilots/serdce-yazyk/SerdceYazykBody.astro": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro": [
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/sovest/SovestBody.astro": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro": [
+      "level_a",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/svoboda-vo-hriste/SvobodaVoHristeBody.astro": [
+      "no_confident_claim"
+    ],
+    "src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/components/reader-platform/ReaderActionsRuntime.astro": [
+      "level_a"
+    ],
+    "src/components/ui/floating-cluster/SingleArticleCluster.astro": [
+      "level_a"
+    ],
+    "src/content/articles/chto-bibliya-nazyvaet-serdcem.mdx": [
+      "no_confident_claim"
+    ],
+    "src/content/articles/kak-hranit-serdce.mdx": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/content/articles/kak-menyaetsya-serdce.mdx": [
+      "level_a",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/content/articles/myslennaya-zhizn-serdca.mdx": [
+      "no_locator_guard",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/content/articles/novoe-serdce.mdx": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/content/articles/osvobozhdennoe-serdce.mdx": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/content/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx": [
+      "tgc_rule"
+    ],
+    "src/content/articles/religioznoe-serdce.mdx": [
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/content/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy.mdx": [
+      "no_locator_guard"
+    ],
+    "src/content/articles/serdce-hrista-k-nemoshchnym.mdx": [
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/content/articles/serdce-i-duh.mdx": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/content/articles/serdce-i-iskushenie.mdx": [
+      "no_locator_guard",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/content/articles/serdce-i-sokrovishche.mdx": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/content/articles/serdce-i-telo.mdx": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/content/articles/serdce-i-yazyk.mdx": [
+      "no_locator_guard",
+      "search_run"
+    ],
+    "src/content/articles/serdce-ne-v-odinochku.mdx": [
+      "no_locator_guard"
+    ],
+    "src/content/articles/serdce-pod-skorbyu.mdx": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/content/articles/serdce-spravochnik.mdx": [
+      "no_confident_claim"
+    ],
+    "src/content/articles/skrytye-idoly-serdca.mdx": [
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/content/articles/sovest-vnutrenniy-sud.mdx": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/content/articles/starye-dorozhki-serdca.mdx": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ],
+    "src/content/articles/strah-bozhij-rabskij-ili-synovnij.mdx": [
+      "level_a",
+      "search_run",
+      "no_confident_claim"
+    ],
+    "src/content/articles/svoboda-vo-hriste.mdx": [
+      "no_confident_claim"
+    ],
+    "src/content/articles/tma-na-serdce.mdx": [
+      "no_locator_guard",
+      "no_confident_claim"
+    ]
+  },
+  "apostasySeries": [
+    {
+      "file": "src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx",
+      "words": 2559,
+      "paragraphs": 113,
+      "shortParagraphsLe20Words": 71,
+      "shortParagraphPct": 62.8,
+      "hasProfessionCalque": true
+    },
+    {
+      "file": "src/content/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx",
+      "words": 2788,
+      "paragraphs": 137,
+      "shortParagraphsLe20Words": 89,
+      "shortParagraphPct": 65.0,
+      "hasProfessionCalque": false
+    },
+    {
+      "file": "src/content/articles/anatomiya-padeniya-pyat-stadiy.mdx",
+      "words": 2299,
+      "paragraphs": 79,
+      "shortParagraphsLe20Words": 41,
+      "shortParagraphPct": 51.9,
+      "hasProfessionCalque": false
+    },
+    {
+      "file": "src/content/articles/petr-i-iuda-padenie-ili-otstuplenie.mdx",
+      "words": 3147,
+      "paragraphs": 141,
+      "shortParagraphsLe20Words": 76,
+      "shortParagraphPct": 53.9,
+      "hasProfessionCalque": false
+    },
+    {
+      "file": "src/content/articles/otstuplenie-chto-govorit-bibliya.mdx",
+      "words": 3720,
+      "paragraphs": 134,
+      "shortParagraphsLe20Words": 66,
+      "shortParagraphPct": 49.3,
+      "hasProfessionCalque": false
+    }
+  ],
+  "positiveControl": {
+    "file": "src/components/baptisty-rossii/BaptistyRossiiDvaSezda1884Body.astro",
+    "words": 2674,
+    "leakedPromptMarkers": []
+  }
+}

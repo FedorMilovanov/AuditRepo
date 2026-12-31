@@ -44,11 +44,22 @@ jobs:
           printf 'Captured %s changed paths\n' "$(wc -l < "${changed_file}")"
           echo "AUDITREPO_CHANGED_PATHS_FILE=${changed_file}" >> "${GITHUB_ENV}"
 
-          if grep -Eq '^projects/[^/_][^/]*/verified/(MASTER_BUG_MATRIX\.md|MATRIX_ID_ALIASES\.json)$|^projects/[^/_][^/]*/(reverify|verification|incoming|working|legacy|archive)/|^scripts/(check_matrix_coverage|matrix_coverage_)|^\.github/workflows/auditrepo-deep-audit\.yml$' "${changed_file}"; then
-            echo "RUN_MATRIX_COVERAGE=1" >> "${GITHUB_ENV}"
-          else
-            echo "RUN_MATRIX_COVERAGE=0" >> "${GITHUB_ENV}"
-          fi
+          matrix_coverage_triggered="$(python3 - "${changed_file}" <<'PY'
+          import sys
+
+          sys.path.insert(0, 'scripts')
+          from matrix_coverage_lib import matrix_coverage_triggered
+
+          with open(sys.argv[1], encoding='utf-8') as source:
+              changed = [line.rstrip('\n') for line in source if line.rstrip('\n')]
+          print('1' if matrix_coverage_triggered(changed) else '0')
+          PY
+          )"
+          case "${matrix_coverage_triggered}" in
+            1) echo "RUN_MATRIX_COVERAGE=1" >> "${GITHUB_ENV}" ;;
+            0) echo "RUN_MATRIX_COVERAGE=0" >> "${GITHUB_ENV}" ;;
+            *) echo "Unexpected matrix coverage trigger result: ${matrix_coverage_triggered}" >&2; exit 1 ;;
+          esac
 
           if grep -Eq '^references/ref-retirement/results/|^scripts/repository_history_forensic_audit(_regression_test)?\.mjs$|^projects/gb-is-my-strength/verified/closed-unmerged-pr-dispositions\.json$' "${changed_file}"; then
             echo "RUN_REF_FORENSIC=1" >> "${GITHUB_ENV}"
@@ -208,7 +219,7 @@ jobs:
           retention-days: 14
 
       - name: Verify clean tracked tree
-        run: git diff --exit-code
+        run: git diff HEAD --exit-code
 
 # Full matrix/evidence coverage and repository-history forensic are intentionally
 # periodic/manual in auditrepo-deep-audit.yml. Ordinary documentation and intake

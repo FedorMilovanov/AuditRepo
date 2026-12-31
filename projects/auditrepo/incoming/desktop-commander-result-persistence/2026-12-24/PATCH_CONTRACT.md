@@ -46,6 +46,7 @@
 - TypeScript build succeeds.
 - `npm run test:transport:telemetry` passes.
 - `node test/test-remote-transport.js` passes.
+- `node test/test-transport-tool-call-telemetry.js` passes with separate expected and recorded payload snapshots.
 - Full coverage suite passes on Windows and Ubuntu, plus official upstream CI.
 - Maintainer confirms or documents hosted terminal-state / RLS / timeout semantics.
 - Windows validation confirms no tool re-execution and no completed-to-failed overwrite.

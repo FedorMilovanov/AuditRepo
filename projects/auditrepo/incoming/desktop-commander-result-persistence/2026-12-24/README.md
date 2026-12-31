@@ -2,7 +2,7 @@
 
 | project | source_repo | agent | date | audited_anchor |
 |---|---|---|---|---|
-| Desktop Commander result persistence | wonderwhy-er/DesktopCommanderMCP | GPT-6.2 / Reliability Max | 2026-12-24 | PR #1176 head 178002243c56c276ee33453742f9055dc001a13c |
+| Desktop Commander result persistence | wonderwhy-er/DesktopCommanderMCP | GPT-6.2 / Reliability Max | 2026-12-24 | PR #1176 head 1368f51219701955bf082d62798b54eaf0025637 |
 
 ## Identity
 
@@ -10,15 +10,19 @@ This intake records the investigation, implementation proposal, and validation s
 
 ## Source commit
 
-Candidate source commit: `178002243c56c276ee33453742f9055dc001a13c`.
+Candidate source commit: `1368f51219701955bf082d62798b54eaf0025637`.
 
-Latest implementation head includes the HTTP 413 deterministic fallback, log/telemetry privacy hardening, and assertions that both text-only fallback payloads omit the original result.
+The candidate includes the HTTP 413 deterministic fallback, log/telemetry privacy hardening, and assertions that both text-only fallback payloads omit the original result.
 
-Audited anchor: upstream PR #1176 head `178002243c56c276ee33453742f9055dc001a13c`.
+Audited anchor: upstream PR #1176 head `1368f51219701955bf082d62798b54eaf0025637`.
 
 Upstream PR: https://github.com/wonderwhy-er/DesktopCommanderMCP/pull/1176
 
 Owner fork: https://github.com/FedorMilovanov/DesktopCommanderMCP/tree/fix/ambiguous-result-persistence-20261224
+
+## Recheck on 2027-01-01
+
+[Upstream #1176](https://github.com/wonderwhy-er/DesktopCommanderMCP/pull/1176) remains a draft. The five patch files match the fork validation checkout. Three focused regressions passed on each platform. Both full-suite jobs failed. [Job evidence and limits](REPORT.md#github-full-coverage) distinguish those results from approval and deployment. [AuditRepo #817](https://github.com/FedorMilovanov/AuditRepo/issues/817) remains open.
 
 ## Scope
 

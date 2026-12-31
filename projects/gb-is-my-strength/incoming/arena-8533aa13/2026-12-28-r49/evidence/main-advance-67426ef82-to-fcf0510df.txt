@@ -1,0 +1,151 @@
+compare 67426ef82a6058baed056f3bee00da08af93f7d5...fcf0510df8879084c94413bb751f53517d509964 (wave51)
+status=ahead ahead=89 behind=0 total_commits=89 files=56
+
+COMMITS:
+bce3bbb27 2026-12-12T20:57:30Z feat(analytics): gate Metrika behind site-wide consent
+8a7554bdb 2026-12-12T21:18:59Z fix(analytics): keep consent prompt non-blocking
+d7d0118c1 2026-12-12T21:29:49Z fix(audit): allow governed consent runtime
+9fc7e5157 2026-12-12T21:57:02Z fix(analytics): scope tracker removal to its pixel
+8e3cf16fc 2026-12-13T05:59:19Z test(analytics): run consent network contract in CI
+54eed5283 2026-12-13T06:00:43Z test(analytics): cover Astro navigation pageview dedup
+41cbaf1ff 2026-12-13T06:03:54Z test(analytics): assert minimized TTS failure telemetry
+fa11faddd 2026-12-13T06:07:22Z test(analytics): add mobile consent viewport coverage
+3310eb741 2026-12-13T07:16:33Z fix consent settings interaction and browser contract
+039144fc4 2026-12-13T07:42:11Z test consent hit targets on Enoch and Gill routes
+aa4fd8dec 2026-12-13T11:31:41Z fix reader illustration reset on real pointer movement
+8a2cb1889 2026-12-13T12:34:20Z fix(consent): preserve focus ownership and teardown provider
+6b5abbf0f 2026-12-13T12:41:02Z test(consent): verify real provider teardown lifecycle
+2ece06428 2026-12-13T12:48:35Z fix(consent): preserve app-shell layout and single owner
+c58fecb90 2026-12-13T12:49:02Z fix(consent): close event gate before provider teardown
+db226247d 2026-12-13T13:04:22Z fix(consent): honor hidden state on settings control
+e07c5df28 2026-12-14T05:18:19Z test(consent): add hosted acceptance and W60 regression coverage
+34da6b78b 2026-12-14T05:48:04Z test(home): measure clear scroll-top lifecycle cycles
+698b63cc9 2026-12-14T06:15:57Z ci: surface browser acceptance failure traces
+a26495c06 2026-12-14T06:42:41Z fix(consent): explicitly exclude runtime title anchors
+8112a48cc 2026-12-14T07:03:04Z fix(browser): exclude consent heading from legacy permalinks
+491f85f79 2026-12-14T11:05:48Z test(consent): target live quiz route and trace metrika requests
+797b6eb5c 2026-12-14T11:16:23Z test(browser): seed consent and exercise quiz summary
+31a818d51 2026-12-14T11:26:07Z test(home): isolate consent-gated metrika pixel fixture
+d4dd5f3c0 2026-12-14T11:35:46Z test(consent): wait for quiz runtime before opening
+2f7c90516 2026-12-14T11:41:11Z test(consent): keep Gill quiz in its mobile reader surface
+716723c4b 2026-12-14T11:47:58Z test(consent): report quiz runtime placement on setup failure
+a63e3e6a1 2026-12-14T11:58:50Z test(consent): restart quiz before post-revoke answer check
+8137b6dd6 2026-12-14T12:10:12Z test(consent): isolate hit counts between consent scenarios
+da313025f 2026-12-14T14:24:15Z fix(consent): mount consent outside route layout grids
+ff63c7d29 2026-12-14T14:40:32Z fix(consent): preserve Atlas viewport under in-flow notice
+e5b4d42dc 2026-12-14T15:06:52Z test(home): classify geometry blockers by effective hitability
+09866573c 2026-12-14T16:06:11Z test(home): keep fading controls out of clear geometry
+010091dd1 2026-12-14T16:07:41Z test(consent): assert focus after durable choices
+978aac7bd 2026-12-14T17:27:20Z test(consent): bound reader cold-start request wait
+c3a98fe5d 2026-12-14T17:30:22Z fix(consent): ignore session storage revocation events
+ef915ad85 2026-12-14T17:40:26Z test(consent): isolate session storage negative control
+fb2f642e2 2026-12-14T18:12:53Z test(consent): use explicit session clear witness
+208134495 2026-12-14T19:15:36Z test(consent): arm iframe load before navigation
+13499eef0 2026-12-14T20:12:46Z test(consent): diagnose missing reader request gate
+412927c72 2026-12-15T03:59:27Z fix(consent): split sessionStorage iframe handshake out of async page.evaluate
+912e2a55d 2026-12-15T05:05:08Z test(consent): isolate delayed Reader route from service worker
+060b14c4e 2026-12-15T05:28:04Z test(consent): capture reader cold-start gate state before trace truncation
+0a0da39be 2026-12-15T05:28:04Z fix(assets): sync stale code-owned revision literals for consent runtime
+15686fff8 2026-12-15T07:32:22Z fix(consent): zero-shift decided-state chip + compact Atlas manage overlay
+f0036e7b4 2026-12-15T07:34:36Z fix(assets): sync governed revision literals after consent runtime edit
+ac900cb6c 2026-12-15T08:59:53Z Merge remote-tracking branch 'origin/main' into arena/595dce92-gb-is-my-strength
+a97ad778f 2026-12-15T09:47:26Z fix(interactive-audit): settle consent UX out of the design audit; ignore screenshot viewport collapse
+f712e972b 2026-12-15T10:01:14Z ci(consent): annotate the actual assertion before the diagnostic blobs
+1b0210832 2026-12-15T10:08:03Z fix(consent): block service workers in the reader cold-start gate context
+d7f345c95 2026-12-15T12:48:01Z fix(ci): register consent-lineage legacy dependency candidates in inventory ledger
+dbce4f52b 2026-12-15T14:30:38Z merge: integrate main (7de3dfafc, #2570 Avraam W13) into consent lane
+d36f13973 2026-12-15T15:17:16Z fix(consent): exempt the Avraam dossier stage from in-flow consent projection
+15b466b9a 2026-12-17T19:47:13Z Merge remote-tracking branch 'origin/main' into arena/595dce92-gb-is-my-strength
+172c2f2b1 2026-12-20T13:07:31Z merge(consent): consolidate browser and runtime fixes into canonical #2561
+29de38be8 2026-12-20T17:41:44Z test(consent): pass the 5s Webvisor and iframe deadlines as Playwright options
+3fcf4e5e2 2026-12-20T17:45:30Z test(home): require every consented Metrika script to use the lifecycle fixture
+6685a32e7 2026-12-21T05:34:53Z fix(consent): keep choices visible without displacing mobile reading
+f92717f3b 2026-12-23T18:57:54Z fix(editorial): valid slide roles and a real archive heading in the updates surfaces
+709f2b05e 2026-12-23T18:58:37Z audit(A07 w82): record the full-site sweep and the editorial semantics fix
+6a42abbe6 2026-12-23T22:31:27Z fix(editorial): keep the archive filter row legible on phones
+91786f822 2026-12-23T22:31:51Z docs(audit): round 83 — archive chip row overflow evidence (§CP)
+602918ad8 2026-12-23T22:41:33Z fix(audit): cover noscript and readable form labels in Unicode guard
+6ad78e9b9 2026-12-23T22:45:31Z docs(audit): §CP.4 — first complete CLS baseline, reader TOC shift attributed to #2580
+a57ff8a2a 2026-12-23T23:57:36Z fix(glossary): retry after transient data load failure
+a569dc62b 2026-12-24T00:27:50Z fix(izbrannoe): stop the legacy home bundle from forking the site header
+993b2c312 2026-12-24T00:27:57Z docs(audit): §CQ — /izbrannoe/ header forked by legacy home.css
+c4827a35d 2026-12-24T00:40:40Z fix(glossary): reject empty dictionary responses before caching
+6df7c6248 2026-12-24T01:00:01Z test(glossary): cover invalid recovery payloads
+37192eb22 2026-12-24T08:06:24Z fix(header): keep the theme, menu and search controls legible on a dark bar
+6cd5549a0 2026-12-24T08:06:26Z docs(audit): §CR — header controls were invisible on the dark bar
+6b357a4e7 2026-12-26T19:10:39Z Merge unified Reader into consent lane and reconcile shared asset revisions
+9b16acd82 2026-12-26T19:17:32Z Limit opt-in analytics to the canonical HTTPS origin and isolate browser fixtures
+b53e5a696 2026-12-26T19:24:51Z Serve loopback fixtures independently of closing browser contexts
+01dda685e 2026-12-27T00:29:30Z feat(analytics): gate Metrika behind site-wide consent
+515384221 2026-12-27T00:31:36Z Merge current MAIN into candidate #2594
+28d4e8f44 2026-12-27T00:32:17Z Merge current MAIN into editorial updates candidate #2592
+8483c40a8 2026-12-27T00:39:54Z Merge current MAIN into glossary recovery candidate #2598
+0ff8cb471 2026-12-27T21:40:25Z Keep editorial summary print and search projections stable across screen folds
+b52713ce7 2026-12-27T23:27:20Z Merge pull request #2609 from FedorMilovanov/lane/system-reader-summary-projection-20261228
+124236bad 2026-12-27T23:43:04Z Merge branch 'main' into lane/system-unicode-readable-surfaces-20261224
+53e968361 2026-12-27T23:43:05Z Merge branch 'main' into arena/ac9548a2-gb-is-my-strength
+1b028b691 2026-12-27T23:43:07Z Merge branch 'main' into arena/31ad8897-gb-is-my-strength
+8d88d3849 2026-12-28T01:00:14Z Merge pull request #2592 from FedorMilovanov/arena/31ad8897-gb-is-my-strength
+c7f903457 2026-12-28T01:00:22Z Merge branch 'main' into arena/ac9548a2-gb-is-my-strength
+18845fbde 2026-12-28T01:00:23Z Merge branch 'main' into lane/system-unicode-readable-surfaces-20261224
+fc872aa77 2026-12-28T09:15:24Z Merge pull request #2598 from FedorMilovanov/arena/ac9548a2-gb-is-my-strength
+968d91021 2026-12-28T09:15:30Z Merge branch 'main' into lane/system-unicode-readable-surfaces-20261224
+fcf0510df 2026-12-28T10:05:49Z Merge pull request #2594 from FedorMilovanov/lane/system-unicode-readable-surfaces-20261224
+
+FILES:
+added .github/workflows/home-scroll-lifecycle-browser-contract.yml +69/-0
+added .github/workflows/site-consent-browser-contract.yml +79/-0
+modified 404.html +1/-1
+modified audit/arena-cohort/2026-12-05/A07-SIFT.md +205/-0
+added audit/arena-cohort/2026-12-05/w82/README.md +39/-0
+added audit/arena-cohort/2026-12-05/w82/axe-sweep.mjs +76/-0
+added audit/arena-cohort/2026-12-05/w82/deeplink-probe.mjs +91/-0
+added audit/arena-cohort/2026-12-05/w82/headings-probe.mjs +20/-0
+added audit/arena-cohort/2026-12-05/w82/integrity-probe.mjs +87/-0
+added audit/arena-cohort/2026-12-05/w82/touch-probe.mjs +70/-0
+added audit/arena-cohort/2026-12-05/w82/w82-axe-summary.json +256/-0
+added audit/arena-cohort/2026-12-05/w82/w82-probe-results.json +698/-0
+added audit/arena-cohort/2026-12-05/w83/chip-edge-probe.mjs +77/-0
+modified data/legacy-reference-ledger/manifest.json +17/-1
+added docs/BROWSER-READINESS-HOSTED-CI.md +35/-0
+added docs/DEPENDENCY-AUDIT-2026-12-14.md +19/-0
+modified js/enhancements.js +1/-1
+modified js/floating-cluster-controller.js +3/-2
+modified js/glossary.js +1/-1
+added js/site-consent.js +383/-0
+modified js/site.js +1/-1
+modified scripts/article-capability-owner-contract.mjs +1/-0
+modified scripts/astro-cache-bust-postbuild.js +83/-0
+modified scripts/atlas-browser-contract.mjs +8/-0
+modified scripts/audit-pro.js +1/-0
+modified scripts/cache-bust-assets.js +1/-0
+modified scripts/editorial-updates-browser-smoke.mjs +149/-1
+added scripts/emitted-retired-code-guard-test.cjs +19/-0
+modified scripts/glossary-runtime-browser-test.js +58/-0
+modified scripts/header-cluster-browser-contract.mjs +232/-1
+modified scripts/home-ambient-cls-contract.mjs +5/-0
+modified scripts/home-browser-contract.mjs +41/-4
+modified scripts/home-browser-lifecycle-contract.mjs +143/-39
+modified scripts/home-design-audit-pro.mjs +14/-0
+modified scripts/home-progressive-enhancement-browser-test.js +104/-33
+modified scripts/home-responsive-evidence-contract.mjs +5/-1
+added scripts/lib/emitted-retired-code-guard.cjs +20/-0
+added scripts/lib/home-scroll-top-diagnostic.js +98/-0
+modified scripts/lib/metrika-fixture-core.mjs +28/-0
+modified scripts/lib/mixed-script-tokens.js +23/-2
+modified scripts/reader-projection-browser-contract.mjs +124/-0
+modified scripts/reader-projection-source-contract.mjs +1/-0
+added scripts/site-consent-browser-contract.mjs +953/-0
+modified scripts/tts-reader-runtime-browser-test.js +7/-4
+modified scripts/tts-route-crawl-browser-test.js +11/-0
+modified src/components/article-pilots/novoe-serdce/NovoeSerdceLivingIllustration.astro +9/-13
+modified src/components/home/HomeSections/Updates.astro +49/-13
+modified src/components/home/HomeVisualAuditFixes.astro +6/-0
+modified src/components/ui/Header.astro +40/-6
+modified src/lib/asset-version.js +5/-4
+modified src/pages/izbrannoe/index.astro +22/-10
+modified src/pages/updates/index.astro +46/-13
+modified src/runtime/article-heading-anchors.js +1/-1
+modified src/runtime/reader-projection.js +49/-11
+modified src/runtime/reader-tts.js +5/-2
+modified sw.js +4/-3

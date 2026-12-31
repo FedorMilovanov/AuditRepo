@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 2,
+ "kind": "aggregation-wrapper (NOT a harness output; produced by wave-36 doc step)",
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "productAnchor": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
+ "pairingNote": "Engines were run in separate harness invocations (single-process dual-launch breaks Chromium context creation under playwright-core 1.62.1 + Chromium 158: Emulation.setAuthCredentials protocol error, reproduced 3x); WebKit requires bundled playwright 1.65.2 (repo-pinned install), Chromium requires playwright-core 1.62.1 + sparticuz Chromium 158. Each invocation receipt is self-describing (enginesRan/coverageNote).",
+ "chromium": {
+  "version": "158.0.8127.0",
+  "invocation": "harness36.mjs (playwright-core 1.62.1), FINDINGS=all, exit 1 (by design: F3/F4 predicates)",
+  "verdict": {
+   "F1": {
+    "legsRecorded": 4,
+    "legsRun": 4,
+    "legsErrored": 0,
+    "reproducedIn": 4,
+    "allReproduced": true,
+    "enginesRan": [
+     "chromium"
+    ]
+   },
+   "F2": {
+    "legsRecorded": 4,
+    "legsRun": 4,
+    "legsErrored": 0,
+    "reproducedIn": 4,
+    "allReproduced": true,
+    "enginesRan": [
+     "chromium"
+    ]
+   },
+   "F3": {
+    "legsRecorded": 4,
+    "legsRun": 4,
+    "legsErrored": 1,
+    "reproducedIn": 3,
+    "allReproduced": false,
+    "enginesRan": [
+     "chromium"
+    ],
+    "warnings": [
+     "1 leg(s) errored — counted as NOT reproduced (see legs[].error)"
+    ]
+   },
+   "F4": {
+    "legsRecorded": 10,
+    "legsRun": 10,
+    "legsErrored": 0,
+    "reproducedIn": 6,
+    "allReproduced": false,
+    "enginesRan": [
+     "chromium"
+    ]
+   },
+   "F5": {
+    "legsRecorded": 2,
+    "legsRun": 2,
+    "legsErrored": 0,
+    "reproducedIn": 2,
+    "allReproduced": true,
+    "enginesRan": [
+     "chromium"
+    ]
+   },
+   "coverageNote": "WebKit NOT RUN (no launcher) — results are Chromium-only"
+  }
+ },
+ "webkit": {
+  "version": "27.2 (repo-pinned Debian-12 build via launcher.sh; playwright bundled 1.65.2)",
+  "invocations": "harness36w.mjs FINDINGS=F1,F2,F3 exit 1; FINDINGS=F4,F5 exit 1 (by design)",
+  "verdict": {
+   "F1": {
+    "legsRecorded": 4,
+    "legsRun": 4,
+    "legsErrored": 0,
+    "reproducedIn": 4,
+    "allReproduced": true,
+    "enginesRan": [
+     "webkit"
+    ]
+   },
+   "F2": {
+    "legsRecorded": 4,
+    "legsRun": 4,
+    "legsErrored": 0,
+    "reproducedIn": 4,
+    "allReproduced": true,
+    "enginesRan": [
+     "webkit"
+    ]
+   },
+   "F3": {
+    "legsRecorded": 4,
+    "legsRun": 4,
+    "legsErrored": 1,
+    "reproducedIn": 3,
+    "allReproduced": false,
+    "enginesRan": [
+     "webkit"
+    ],
+    "warnings": [
+     "1 leg(s) errored — counted as NOT reproduced (see legs[].error)"
+    ]
+   },
+   "F4": {
+    "legsRecorded": 10,
+    "legsRun": 10,
+    "legsErrored": 0,
+    "reproducedIn": 6,
+    "allReproduced": false,
+    "enginesRan": [
+     "webkit"
+    ]
+   },
+   "F5": {
+    "legsRecorded": 2,
+    "legsRun": 2,
+    "legsErrored": 0,
+    "reproducedIn": 2,
+    "allReproduced": true,
+    "enginesRan": [
+     "webkit"
+    ]
+   }
+  }
+ },
+ "sourceWitness": "see w36-source-witness.json"
+}

@@ -1,0 +1,51 @@
+{
+  "gbMain": {
+    "head": "1577c857191c0ca705576b20959d66cd4a7c59e0"
+  },
+  "sourceIdentity": {
+    "karty/_engine/map-engine.js": {
+      "gitBlob": "84ac02fa26adb0e5f693bb96cefdac2dfbd54aed",
+      "sha256": "d8d9e09a8ea9a5e52e6889446efd22470b3e01bafaab599d6f0a1f1d759bc365"
+    },
+    "js/glossary.js": {
+      "gitBlob": "da4b0365948d563234e37fb643a094911f01d21c",
+      "sha256": "82e2c1bb3fee341eb0b88727eae8d0ff76d49c1d800ace903380e86db70c624e"
+    }
+  },
+  "mapEngineIntervalLeaks": {
+    "intervalsBeforeInteraction": [
+      150
+    ],
+    "intervalsDuringHold": [
+      150,
+      120
+    ],
+    "intervalsAfterTouchCancel": [
+      150
+    ],
+    "intervalsAfterDestroy": [],
+    "leakedProgressInterval150msAfterDestroy": false,
+    "leakedZoomRepeat120msAfterTouchCancel": false,
+    "leakedZoomRepeat120msAfterDestroy": false,
+    "zoomTickExecutedAfterDestroy": false
+  },
+  "glossaryNetworkFailureNoRecovery": {
+    "afterFailureFetchCount": 2,
+    "runtimeAfterFailure": {
+      "hasDict": false,
+      "promiseCleared": true,
+      "windowOnlineListeners": 0,
+      "documentVisibilityListeners": 0,
+      "documentListenersRegistered": [
+        "gb:quiz-rendered"
+      ]
+    },
+    "fetchCountAfterOnlineEvent": 2,
+    "autoRetriedOnOnline": false
+  },
+  "limitations": [
+    "Deterministic Node VM DOM/timer/fetch stubs; not a browser or physical-device witness.",
+    "No production build or live deployed UI test.",
+    "No bounded-retry-after-connectivity-restoration behavior is claimed for Product main."
+  ]
+}
