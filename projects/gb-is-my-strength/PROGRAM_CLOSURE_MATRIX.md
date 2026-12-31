@@ -281,3 +281,52 @@ The project is only “under zero” in the broad owner sense when all of the fo
 *current Product main has terminal required CI* — the release workflow fails on `main`; and *live
 `releaseSha` equals the intended release main SHA* — live is `d0e04a9c...` while `main` is
 `d586aa63...`. The release path is blocked by `SYS-STRICT-NATIVE-PUBLICATION-COMPLETION`.
+
+## 2026-12-23 addendum — independent relation-evidence closure
+
+Source GB MAIN: `782b37342e8d74b29e00889e046c4c0148c2371d`. The 106 relation records previously marked `relation-level-review-pending` were individually assessed in [the dated re-verification report](reverify/2026-12-23-genealogy-relation-evidence-closure.md).
+
+Result: **102 VERIFIED, 2 PARTIALLY_VERIFIED, 1 DISPUTED, 1 UNVERIFIED, 0 SOURCE_UNAVAILABLE**. The batch comprises 59 Luke 3 textual-genealogy edges, 46 other parent edges, and one spouse edge. All 106 were assessed; this does not change product JSON or automatically promote `refsStatus`.
+
+Four additional textual assertions remain unmatched outside the 106: Joseph/Jesus legal-parent assertions in Matthew and Luke, Heli→Joseph in Luke 3:23, and Cainan→Shelah in the LXX/Luke sequence. The MT Arphaxad→Shelah edge and the LXX Cainan insertion must remain separately represented. Product-level genealogy certification therefore remains OPEN.
+
+## 2026-12-24 continuation — evidence updates
+
+- Independently reviewed the remaining 47 non-Luke relation records against the primary biblical text: **43 VERIFIED, 2 PARTIALLY_VERIFIED, 1 DISPUTED, 1 UNVERIFIED**. The detailed 47-row matrix is in the existing dated re-verification report under the continuation section.
+- Terah→Sarah remains DISPUTED after comparing the literal half-sister reading, Rashi's niece/granddaughter interpretation, and Ibn Ezra's rhetorical-excuse interpretation. Rahab–Salmon remains UNVERIFIED as a spouse edge: Matthew 1:5 establishes parentage of Boaz, not marriage.
+- Four Luke 3 name-sensitive edges were separately resolved as textual-sequence edges; manuscript spellings and competing readings must remain metadata. The transcription site is a secondary collation, not direct folio autopsy.
+- Fontaine's 1992 collective critical edition is bibliographically identified (Cerf, ISBN 2-204-04330-3 / 9782204043304); Cerf lists 704 pages and out-of-stock, while Persée and Namur library catalogue list 695 pages. Namur catalogue lists a physical reading-room copy as available. Page pointers are 266, 267–268 and 273–275 in the Hymnology Archive; a Lutheran summary gives the hymn text as 272–275, so the exact start page remains to be checked in the volume. Full text and critical apparatus were not obtained/read.
+- Vatican Reg. lat. 11 IIIF manifest is accessible and identifies fol. 233r as canvas p0475, date string 'sec. VIII med.'. Düsseldorf B-3 catalogue records and digital page are located; direct folio images were not read. The manuscript seven-stanza Düsseldorf recension (Veni–Praesepe) is not the modern Liturgia Horarum seven-stanza text (six body stanzas plus Sit Christe doxology, omitting Egressus). An older 1892 claim that Intende is unattested before the 14th c. is superseded by the later Reg. lat. 11 identification. No final seven/eight-stanza choice is made.
+- PHOS-001 public video exists at OIe6sNb79Vc; live description still contains the stale full-text P.Lond. 2037B claim. MAIN's ledger is stale on publication status; PR #680 correctly records YouTube publication but remains unmerged. W40 correction is not live.
+- Atlas PR #2536 exact HEAD efd98e64d36c6214913de711099218a7c4844002 is checked out by GitHub Actions. A Chromium spatial-only sub-contract passed L0/L1/L2, app Back/focus restoration, browser Back/Forward for L0/L1 cluster navigation and reload restoration; screenshots include desktop L0 with Noah visible, 12-tribe L1 and Judah L2. The overall harness later failed a separate legal-relation negative-witness assertion (actual 0, expected 1), not the spatial sub-contract. A clean rerun excluding that unrelated phase is queued. System-browser Back from L2 remains untested. No release or merge.
+
+### Atlas artifact readback — subsequent checkpoint
+
+Atlas exact HEAD `efd98e64d36c6214913de711099218a7c4844002`: runtime run 51440526285 completed PASS (artifact 17709212824, interactive-audit/result.json). Specialized spatial artifact result.json is FAIL at runNegativeWitnesses, line 211: chromium legal-relation mutation was not rejected (exit 0 instead of 1). Negative worker result.json reports success with empty results and negativeWitnesses arrays; this is not evidence of mutation rejection. Source lines 176–220 define the 20px fixture and expected 44px guard. Separate candidate run 51440526304 fails initial L0 anchor visibility (Noah missing); Avraam run 51440526412 captured 8/8 viewports with four verification failures. Overall Atlas acceptance remains OPEN; no independent local browser run performed. Next: investigate empty worker execution and rerun full L0/L1/L2 and Back/Forward on exact HEAD.
+
+
+## 2026-12-24 W14 — Noah anchor-preservation recovery candidate
+
+Independent Wave-30 correction is now incorporated from AuditRepo PR #806: `projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-24-r28/REPORT.md`. It reproduces the original Noah disappearance 4/4 at 320×760 on Product heads `65667499d1` and `24b01f3896`, in Chromium 153 and WebKit 27.2. The precise trigger is the complete theme-lifecycle screenshot/scroll sequence: page scrollY 0→3429; genealogy canvas height 438→384; ResizeObserver refit changes scale 0.0252924→0.0216438; L0 projection suppresses Noah and app status falls from 5/154 to 4/154. This supersedes any earlier "not reproduced" verdict.
+
+Recovery PR #2597 (`recovery/noah-anchor-preservation-w14-v2`) is an isolated Draft candidate. Product code changes reflow mandatory L0 anchors only and make `fitOverview()` fit the same projected positions; L1/L2 retain original Dagre positions. Exact candidate head: `47518655b92bcf3849e55cfca657a6754f514425`. Local Windows semantic regression on Node 22.23.4: PASS; real 154-person graph; five anchors preserved; negative co-located Noah/Adam fixture PASS; L1=101 and L2=154; source Dagre coordinates unchanged. Production-like build and Pagefind local build: PASS. A first exact-head CI run passed build, Pagefind and homepage contract but stopped in the newly added genealogy diagnostic due to a test-harness ReferenceError (`browserName` out of scope); corrected to use `screenshotPrefix` in the candidate head above.
+
+**Certification remains OPEN.** Exact-head Actions reruns 51474581366 (Runtime Interactive Audit), 51474581368 (Genealogy Publishable Projection), 51474581452 (Glossary), and 51474581453 (Metadata) were still queued at the latest readback; repository Actions queue is congested by unrelated Arena branch workflows. A local Chromium/WebKit contract attempt is underway on Windows using the isolated candidate worktree; no browser PASS is claimed yet. Required final evidence: 320×760 plus 390×844 and 1440×1000; full light→dark→light screenshot/scroll/refit lifecycle; all five L0 anchors visible after each state; L0→Noah L2→Overview L0→zoom L1; Atlas Back/Forward. Keep PR #2597 Draft until Chromium and WebKit pass. Product MAIN, production and owner PR #2536 remain untouched; no merge or release.
+
+
+### W14 browser round 2 — Chromium PASS; WebKit harness selector corrected
+
+Windows Playwright run on the isolated recovery worktree (candidate application changes present; Node 22.23.4):
+
+- Chromium ReactFlow genealogy contract: 320×760, 390×844, 1440×1000 all report expected=154, initial=5, fit=5; PASS.
+- Chromium spatial Atlas desktop/mobile/landscape vertical slice: PASS; PDF print witness 4 pages / 436,504 bytes.
+- WebKit ReactFlow genealogy contract: 320×760 PASS (expected=154, initial=5, fit=5). At 390×844 the test stopped in `assertDepartmentShell` before genealogy assertions: global `getByRole('link', {name:'Как читать связи'})` matched both the department hero CTA and the loading-atlas fallback CTA in WebKit. This is a test locator ambiguity, not evidence of Noah regression.
+- Corrected the methodology locator to scope it to the department hero region `getByLabel('От Адама до Христа')` in candidate commit `552860971618d5a86ef03480483941e6c57ebde3`. Exact-head CI set triggered: Runtime Interactive Audit `51477076276`, Genealogy Publishable Projection `51477076271`, Metadata `51477076266`, Glossary `51477076258`; at latest readback jobs remained queued/pending amid 44 queued repository jobs.
+- A second local WebKit-only run for 390×844 and 1440×1000 is running against the isolated candidate source copy with the scoped locator. Exact-head worktree at commit `552860971...` is being rebuilt and certified separately; no full WebKit PASS is claimed yet.
+
+No application-code changes were made to address the selector ambiguity. Keep PR #2597 Draft until the corrected WebKit matrix and exact-head CI complete.
+
+
+### W14 correction — WebKit rerun launch did not start
+
+Correction to the previous status sentence: the attempted second local WebKit-only rerun (390×844 and 1440×1000) did **not** produce a process or log. Remote Desktop Commander returned a device timeout before process creation; a subsequent file check confirmed `w14-webkit-local-final.log` does not exist. Therefore no post-fix WebKit result is available for those two viewports. The only local WebKit evidence remains 320×760 PASS before the methodology-locator correction. Exact-head Actions for commit `552860971618d5a86ef03480483941e6c57ebde3` are still queued/pending. Keep the release blocker open.
