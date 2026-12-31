@@ -74,10 +74,19 @@ PROJECT_COVERAGE_TRIGGER_RE = re.compile(
 # Coverage-engine changes are regression-tested against the canonical corpus.
 COVERAGE_ENGINE_TRIGGER_RE = re.compile(
     r"^scripts/(?:check_matrix_coverage|matrix_coverage_)"
-    r"|^\.github/workflows/auditrepo-deep-audit\.yml$"
+    r"|^\.github/workflows/auditrepo-(?:deep-audit|validate)\.yml$"
 )
 DEFAULT_COVERAGE_PROJECT = "gb-is-my-strength"
 SAFE_PROJECT_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+
+def matrix_coverage_triggered(changed_paths: Iterable[str]) -> bool:
+    """Return whether a change affects a governed matrix corpus or its gate."""
+    for raw in changed_paths:
+        path = str(raw).strip().replace("\\", "/")
+        if PROJECT_COVERAGE_TRIGGER_RE.match(path) or COVERAGE_ENGINE_TRIGGER_RE.match(path):
+            return True
+    return False
 
 
 def coverage_projects_for_changed_paths(
@@ -225,7 +234,7 @@ def matrix_integrity_problems(
     actual_counts: collections.Counter[str] = collections.Counter()
     declared_section_counts: dict[str, int] = {}
     seen_sections: set[str] = set()
-    state_rows: dict[str, tuple[int, str]] = {}
+    state_rows: dict[str, list[tuple[int, str]]] = collections.defaultdict(list)
     compact_schema = any(marker in matrix.upper() for marker in ACTIVE_SECTION_MARKERS)
 
     for line_no, line in enumerate(matrix.splitlines(), 1):
@@ -245,7 +254,7 @@ def matrix_integrity_problems(
         cells = parse_table_cells(line)
         if section == "Current state" and cells and cells[0] not in HEADER_IDS:
             if len(cells) >= 2:
-                state_rows[cells[0].strip()] = (line_no, cells[1].strip())
+                state_rows[cells[0].strip()].append((line_no, cells[1].strip()))
             continue
 
         kind = section_kind(section)
@@ -296,20 +305,25 @@ def matrix_integrity_problems(
             "Closed/stale/duplicate/absorbed rows in MASTER": 0,
         }
         for label, expected in expected_state.items():
-            entry = state_rows.get(label)
-            if not entry:
+            entries = state_rows.get(label, [])
+            if not entries:
                 problems.append(f"STATE-ROW-MISSING: Current state row {label!r} is absent")
                 continue
-            line_no, value = entry
-            parsed = _clean_count_value(value)
-            if parsed is None:
+            if len(entries) > 1:
+                lines = ", ".join(str(line_no) for line_no, _ in entries)
                 problems.append(
-                    f"STATE-VALUE-INVALID: Current state row {label!r} at line {line_no} has non-numeric value {value!r}"
+                    f"STATE-ROW-DUPLICATE: Current state row {label!r} appears {len(entries)} times at lines {lines}"
                 )
-            elif parsed != expected:
-                problems.append(
-                    f"STATE-COUNT-MISMATCH: Current state row {label!r} declares {parsed} but matrix contains {expected}"
-                )
+            for line_no, value in entries:
+                parsed = _clean_count_value(value)
+                if parsed is None:
+                    problems.append(
+                        f"STATE-VALUE-INVALID: Current state row {label!r} at line {line_no} has non-numeric value {value!r}"
+                    )
+                elif parsed != expected:
+                    problems.append(
+                        f"STATE-COUNT-MISMATCH: Current state row {label!r} declares {parsed} but matrix contains {expected}"
+                    )
 
     return problems
 

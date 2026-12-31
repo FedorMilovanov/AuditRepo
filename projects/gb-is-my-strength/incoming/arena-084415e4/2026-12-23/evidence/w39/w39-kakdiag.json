@@ -1,0 +1,74 @@
+{
+ "meta": {
+  "wave": 39,
+  "productAnchor": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+  "date": "2026-12-29",
+  "purpose": "committed time-series receipt for kak study-host settled absence (answers PR #897 review of wave-37 item 8 wording); two separate per-engine invocations merged"
+ },
+ "runs": {
+  "chromium": [
+   {
+    "atMsAfterNetworkidle": 0,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 1000,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 2500,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 5000,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 8000,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   }
+  ],
+  "webkit": [
+   {
+    "atMsAfterNetworkidle": 0,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 1000,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 2500,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 5000,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   },
+   {
+    "atMsAfterNetworkidle": 8000,
+    "present": false,
+    "quizLaunch": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr"
+   }
+  ]
+ }
+}

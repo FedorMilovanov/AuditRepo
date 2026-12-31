@@ -1,0 +1,73 @@
+{
+  "repo": "FedorMilovanov/bible-bot",
+  "headSha": "cff0708e7136c2a12c00112d6c1e68977c5c4ca9",
+  "auditedAtUtc": "2026-12-30T10:24:21.219413+00:00",
+  "constrainedPackagesCount": 29,
+  "pillowInRequirements": [
+    "Pillow==13.0.0"
+  ],
+  "pillowInConstraints": [
+    "Pillow==13.0.0"
+  ],
+  "securityAuditWorkflowTriggers": {
+    "hasPushMain": true,
+    "hasPullRequest": true,
+    "hasSchedule": false,
+    "auditsRequirementsTxt": true
+  },
+  "pypiVulnerabilities": {
+    "Pillow==13.0.0": [
+      {
+        "id": "GHSA-rr9w-vmjp-9cg9",
+        "aliases": [
+          "CVE-2026-137940"
+        ],
+        "fixed_in": [],
+        "link": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9",
+        "summary": "### Summary\nImageMath's integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide e"
+      }
+    ]
+  },
+  "imageMathReferencesCount": 0,
+  "imageMathReferences": [],
+  "pilUsages": [
+    "utils.py:281:from PIL import ImageFont",
+    "utils.py:309:from PIL import Image, ImageDraw, ImageFont",
+    "utils.py:372:Генерирует PNG-картинку с результатами через Pillow.",
+    "utils.py:373:Возвращает bytes или None при ошибке / отсутствии Pillow.",
+    "utils.py:376:from PIL import Image, ImageDraw, ImageFont",
+    "utils.py:378:logger.warning(\"Pillow not installed — skipping image generation\")",
+    "utils.py:421:# Убираем эмодзи для Pillow (они не рендерятся)",
+    "utils.py:509:Возвращает io.BytesIO или None при ошибке / отсутствии Pillow.",
+    "utils.py:512:from PIL import Image, ImageDraw, ImageFont",
+    "utils.py:514:logger.warning(\"Pillow not installed — skipping GIF generation\")",
+    "utils.py:558:# Убираем эмодзи из ранга — Pillow их не рендерит",
+    "utils.py:676:optimize=False,   # optimize=True иногда ломает анимацию в Pillow"
+  ],
+  "localChecks": {
+    "supplyChain": {
+      "cmd": "python3 scripts/check_supply_chain_policy.py",
+      "exitCode": 0,
+      "stdout": "supply-chain-policy-ok",
+      "stderr": ""
+    },
+    "secrets": {
+      "cmd": "python3 scripts/check_secrets.py",
+      "exitCode": 0,
+      "stdout": "Tracked-tree secret guard: no obvious committed credentials found.",
+      "stderr": ""
+    },
+    "validate1Peter": {
+      "cmd": "python3 scripts/validate_1peter_release.py --report /tmp/bb-wave18-release.json",
+      "exitCode": 0,
+      "stdout": "{\"catalog_policy_equal\": true, \"chapter4_competitive\": 0, \"chapter5_competitive\": 0, \"counts\": {\"chapter1\": 330, \"chapter2\": 78, \"chapter3_competitive\": 12, \"chapter3_learning\": 165, \"chapter4_reviewed\": 52, \"chapter5_reviewed\": 72}, \"identity_registry_depth_upgrade\": false, \"research_authority_digest_sha256\": \"1f444991ecc2f180abdbe0f459148ba8dbf0a5045b1d8888e462683c78366c7d\", \"research_authority_sha\": \"0142430af8ba80f28e0fd9cde669d32611a1d2af\", \"research_release_repository_sha\": \"8d6e5bc3f303d0a6a2d1a15969e042907f3387db\", \"status\": \"PASS\"}",
+      "stderr": ""
+    },
+    "jsLifecycleAndFlowGuard": {
+      "cmd": "node --test tests/js/lifecycle.test.js tests/js/flow_guard.test.js",
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# Subtest: starting a new flow invalidates the previous generation\nok 1 - starting a new flow invalidates the previous generation\n  ---\n  duration_ms: 1.139413\n  type: 'test'\n  ...\n# Subtest: invalidating a flow cancels its delayed transition\nok 2 - invalidating a flow cancels its delayed transition\n  ---\n  duration_ms: 0.195319\n  type: 'test'\n  ...\n# Subtest: only the latest scheduled transition can fire\nok 3 - only the latest scheduled transition can fire\n  ---\n  duration_ms: 0.668584\n  type: 'test'\n  ...\n# Subtest: visible active unanswered quiz resyncs from server after resume\nok 4 - visible active unanswered quiz resyncs from server after resume\n  ---\n  duration_ms: 2.278507\n  type: 'test'\n  ...\n# Subtest: hidden or non-answerable quiz does not trigger resume resync\nok 5 - hidden or non-answerable quiz does not trigger resume resync\n  ---\n  duration_ms: 1.332386\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 110.399193",
+      "stderr": ""
+    }
+  }
+}

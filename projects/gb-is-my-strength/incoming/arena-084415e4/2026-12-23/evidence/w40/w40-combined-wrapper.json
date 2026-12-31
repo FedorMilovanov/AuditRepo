@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "wave": 40,
+ "productAnchor": "226411435dc5343749f000c1eb2e98833df13a8f",
+ "auditRepoMainBase": "4956112eeb6c (PR #919); matrix 66 units (colleague #918 reconciliation accepted)",
+ "method": "separate per-engine harness invocations; WebKit split F1-F3/F4-F5 with CHROMIUM_BIN=/nonexistent-w40 (recorded in receipts). Chromium playwright-core 1.62.1 + sparticuz 158.0.8127.0; WebKit bundled playwright 1.65.2 + repo-pinned 27.2.",
+ "exitCodes": {
+  "chromium": 1,
+  "webkit-a": 1,
+  "webkit-b": 1,
+  "note": "1 by design (F3 kak counted-error + F4 control predicate false-by-design); fifth consecutive anchor with this shape; no crashes."
+ },
+ "chromium": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F2": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F3": {
+   "legsRecorded": 4,
+   "legsErrored": 1,
+   "reproducedIn": 3,
+   "allReproduced": false
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "webkit": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F2": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F3": {
+   "legsRecorded": 4,
+   "legsErrored": 1,
+   "reproducedIn": 3,
+   "allReproduced": false
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "f4paperSamples": {
+  "chromium": [
+   {
+    "route": "kod-da-vinchi",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.92
+   },
+   {
+    "route": "kod-da-vinchi",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1294.05,
+    "rateGroupVsPlayCenterDelta": -53.85
+   }
+  ],
+  "webkit": [
+   {
+    "route": "kod-da-vinchi",
+    "theme": "light",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -52.22
+   },
+   {
+    "route": "kod-da-vinchi",
+    "theme": "dark",
+    "fontSize": "8px",
+    "fontWeight": "800",
+    "badgeCenterX": 1293.96,
+    "rateGroupVsPlayCenterDelta": -53.84
+   }
+  ]
+ },
+ "focusableMainNote": "Delta made article-pilot <main id=main-content tabindex=-1> (skip-link programmatic focus; -1 = out of sequential tab order). F5 Shift+Tab walk reproduced identically (2/2 both engines) — no interference measured.",
+ "headerLabelProbe": {
+  "chromium": "8/8 PASS",
+  "webkit": "8/8 PASS",
+  "note": "fifth consecutive anchor; owner acceptance remains sole boundary"
+ },
+ "combinedReading": "F1 4/4, F2 4/4, F3 3/4 (kak premise, studyHostPresent=false), F4 paper 6/6, F5 2/2 — both engines @22641143."
+}
