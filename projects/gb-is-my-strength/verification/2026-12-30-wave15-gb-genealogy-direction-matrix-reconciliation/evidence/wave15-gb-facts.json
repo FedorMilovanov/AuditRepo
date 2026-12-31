@@ -1,0 +1,154 @@
+{
+  "wave": 15,
+  "date": "2026-12-30",
+  "productRepo": "FedorMilovanov/gb-is-my-strength",
+  "mainSha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "mainIsMergeOf": {
+    "pr": 2631,
+    "head": "f2563e0d5d34a9c5bc4b50456d82306636b30725",
+    "mergedAt": "2026-12-30T01:32:14Z",
+    "tree": "ef894937906ff2f3949258a28f92d65f2acb1583"
+  },
+  "ownerDecision": {
+    "date": "2026-12-30",
+    "rejectedAsFoundation": {
+      "pr2536": {
+        "head": "462af36f17395d738391245877bba01a5eea9e38",
+        "state": "OPEN",
+        "base": "main"
+      },
+      "pr2614": {
+        "head": "43fa248f67549b8226029ee78add5715deccb8a5",
+        "state": "OPEN",
+        "draft": true,
+        "base": "arena/42638379-gb-is-my-strength"
+      }
+    },
+    "admissibleFrom2614": "155/182 data projection only (data-check input), no code or composition",
+    "newMission": "PROTOTYPE LOOP ORIGINAL — author-owned independent 2D+3D /rodosloviye/ concept on real 154/181 slice",
+    "directionReference": {
+      "pr2632": {
+        "head": "fac234643c9abde49dce3a8e5f907d4cc869ada9",
+        "state": "OPEN",
+        "draft": true,
+        "branch": "lane/rodosloviye-folio-20261230",
+        "scope": "research/component-lab/rodosloviye/ only"
+      },
+      "review": "projects/_gb-rodosloviye-original/review-astra-2632/REVIEW.md",
+      "frames": 18
+    }
+  },
+  "publishableSliceAtMain1577c857": {
+    "persons": 154,
+    "relations": 181,
+    "personsSha256_16": "dc7a1bbc87d847a3",
+    "relationsSha256_16": "544901b8afc6709b",
+    "bethuelParentEdges": [
+      {
+        "kind": "parent",
+        "from": "nahor--gen-11-22",
+        "to": "bethuel--gen-22-22",
+        "role": "father",
+        "authority": "curated-v1-explicit-field",
+        "source": {
+          "childV1Id": "bethuel",
+          "field": "father"
+        },
+        "evidence": {
+          "provenanceClass": "curated-source-derived",
+          "assertion": "source-derived",
+          "directScripture": null,
+          "refsStatus": "relation-level-review-pending",
+          "refs": []
+        }
+      }
+    ],
+    "nahorGen1126Present": false
+  },
+  "genealogyTreeEquality": {
+    "dirs": [
+      "src/components/genealogy",
+      "src/components/rodosloviye",
+      "src/pages/rodosloviye",
+      "data/genealogy"
+    ],
+    "identicalAcross": [
+      "7d98a58c",
+      "07709720",
+      "22641143",
+      "7d629dae",
+      "f2563e0d5d",
+      "053a59d5bc",
+      "8a788e08ce",
+      "303c1733b9",
+      "1577c857"
+    ],
+    "contractBlob": "bffbca61af51b6dfa58964752692dcd27d7dcb16"
+  },
+  "zeroNoahGreenGates": {
+    "assertion": "scripts/genealogy-browser-contract.mjs:1337 Initial L0 must show every story anchor",
+    "runs": [
+      {
+        "id": 52647769744,
+        "head": "f2563e0d5d34a9c5bc4b50456d82306636b30725",
+        "event": "pull_request",
+        "conclusion": "success",
+        "genealogySteps": {
+          "sourceContracts": "success",
+          "browserGate": "success",
+          "preserveEvidence": "success",
+          "reducedMotion": "success"
+        },
+        "note": "tree ef894937906ff2f3949258a28f92d65f2acb1583 == main@1577c857 tree (merged #2631)"
+      },
+      {
+        "id": 52641569420,
+        "head": "053a59d5bc059f1e04240325aab79c0ba587f7bd",
+        "conclusion": "success",
+        "note": "ahead of main, 0 behind"
+      },
+      {
+        "id": 52621757643,
+        "head": "8a788e08ce525f3e3ffe1dd2f378be0f493ab78e",
+        "conclusion": "success",
+        "note": "ahead of main, 0 behind"
+      },
+      {
+        "id": 52615249883,
+        "head": "303c1733b90253c048c335a5f5b9fcf8986114d2",
+        "conclusion": "success",
+        "note": "ahead of main, 0 behind"
+      },
+      {
+        "id": 49114232637,
+        "head": "7d629dae6af80f3887b11237df5e9830c380d1db",
+        "dispatch": true,
+        "conclusion": "success",
+        "note": "workflow_dispatch; genealogy trees identical to main"
+      }
+    ],
+    "env": {
+      "GENEALOGY_BROWSERS": "chromium,webkit,firefox",
+      "GENEALOGY_VIEWPORTS": "320x760,360x800,390x844,430x932,768x1024,1024x768,1440x1000,1920x1080"
+    }
+  },
+  "otherGovernedFacts": {
+    "w13EngineBlobMain1577": "09b63f4371d4ea382d364c3bbc928979f6734209",
+    "w13EngineBlob63c832e9": "09b63f4371d4ea382d364c3bbc928979f6734209",
+    "w13RowScope": "maps (AvraamMap.astro), not genealogy — remains OPEN-CURRENT"
+  },
+  "matrix": {
+    "before": {
+      "direct": 44,
+      "active": 68
+    },
+    "after": {
+      "direct": 43,
+      "active": 67
+    },
+    "retired": [
+      "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED"
+    ],
+    "retiredStatusInRegistry": "retired"
+  }
+}

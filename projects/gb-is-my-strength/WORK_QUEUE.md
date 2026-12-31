@@ -15,7 +15,9 @@ Before starting any lane, inspect current Product `main`, open PRs/branches and 
 - Product owner rejected #2536/#2614 as foundations. Product #2632 remains an open draft limited to `research/component-lab/rodosloviye/`; latest AuditRepo #957 witnesses candidate head `a6ceba375` (17 lab files, zero `src/` paths), still not Product-main or deployed integration. It is not a route/data/generator migration. Do not promote its prototype or candidate pass without an owner-selected integration and resulting-main verification.
 - Keep `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` and the seven classic-route interaction rows OPEN. No current-main interaction acceptance is claimed by this recheck.
 
-## 2026-12-22 G09 REF04 polish candidates (optional; from ce1a1eed delta @ eceb7e3)
+## 2026-12-22 G09 REF04 — historical observations at eceb7e3
+
+The [30 December decision](https://github.com/FedorMilovanov/AuditRepo/pull/934) rejected #2536 and #2614 as foundations for the next genealogy design. Retain the measurements in this section only for comparison. [The #2632 review](../_gb-rodosloviye-original/review-astra-2632/REVIEW.md) documents a lab candidate. Current defects on the classic route remain in the [active matrix](verified/MASTER_BUG_MATRIX.md#current-state).
 
 - **L0 fit band:** navigator fit sits at **64%** (was 62% at `3160388a`); the ADDENDUM-5 art fix-list targeted **65–75%** with detail labels at zoom ≥0.8. Labels already render at 64%, so this is a one-notch fit-default polish, not a defect. Verify against owner screenshots before changing the default.
 - **Slim right rail on L0:** navigator panel narrowed 242 → **218 px** at `eceb7e3`; ADDENDUM-5 asked for a slim rail so the center gets ~70% field. Decide the target width with the owner; do not reintroduce the two-sidebar dominance.
