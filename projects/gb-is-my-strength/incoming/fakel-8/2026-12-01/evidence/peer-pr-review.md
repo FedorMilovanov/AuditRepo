@@ -1,0 +1,83 @@
+# Independent peer-PR readback — Fakel-8 / slot 8
+
+**Check date:** 2026-12-01 UTC. This is a bounded evidence/packaging review, not a submitted GitHub review.
+
+## AuditRepo PR #606 — «Климент IV», revision 10
+
+- PR: [#606](https://github.com/FedorMilovanov/AuditRepo/pull/606)
+- State: open; base `f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8`; exact reviewed head `9e403b8db4e243d5b44deb79ebda49ca560817cc`; PR title says revision 10, updated 2026-12-01 16:33:55 UTC.
+- Six changed paths, all under `projects/gb-is-my-strength/incoming/clement-04/2026-12-01/`: `REPORT.md`, `article-like-census-and-groups.json`, `lang-of-parts-census.json`, `reading-time-census.json`, `russyn-corpus-mixed-script.json`, `scripture-and-copy-findings.jsonl`. The head now differs from `7f07adf…` previously checked, so this assessment is based on the current head.
+- The exact report and JSON/JSONL evidence were retrieved from this head. No Product files were changed. PR showed no review objects or comments when queried; no vote/comment was posted by this pass.
+
+### Reproducible report/evidence differences
+
+| ID | `REPORT.md` says | Current attached evidence says | Assessment |
+|---|---|---|---|
+| C4-07, reading time | Summary table: **15** routes, 60.1–219.0 words/minute, ×3.6. §5.2 repeats min/max and gives median 99.4. | `reading-time-census.json` has **16** rows, min 60.1, max 232.5, spread 3.87. `/journal/dossiers/g3/` is 2,558 words / 11 min = 232.5; `/nagornaya/chast-4/` is 5,475 / 25 = 219.0. From the 16 listed rates the arithmetic median is 99.65 (≈99.7), not 99.4. | Reconcile the report’s numerator/range/median with the evidence. This is an internal report/evidence mismatch, not a Product remeasurement by this reviewer. |
+| C4-08, `lang` census | Table says **8** routes and lists seven untagged counts; §6 says 8 affected routes, **229** runs and **153** untagged. | `lang-of-parts-census.json` has **9 route rows**, `total_runs=223`, `total_untagged=156`; seven rows have untagged runs (119, 26, 5, 3, 1, 1, 1), while two are fully tagged (12/12 and 4/4). | Align both the number of rows/affected routes and totals. Evidence’s 223/156 sums from its rows; the report’s 229/153 does not match this attached artifact. |
+| C4-03d, 1 Cor. 6:19–20 | §5.2 explains the dropped clause and expressly calls it **P3, not P2**. | `scripture-and-copy-findings.jsonl` record `C4-03d` gives priority **P2**. | Choose and document one priority rationale; the report’s general C4-03 P2 label does not resolve the per-record P2/P3 disagreement. |
+| C4-03e, Rom. 10:9 self-retraction | The report says the Roman 10:9 item was withdrawn after self-check. | Evidence retains `C4-03e` as `FAIL / DEFECT / P3` and also includes `C4-03-RETRACTED` as `N/A / FALSE POSITIVE`. | Mark the old record superseded/retracted or remove it from the active count; preserve a single unambiguous status. The later addition `C4-03-5th` (John 14:26) is separately represented. |
+
+The discrepancy is now localized at revision 10: the report’s chronology explicitly says it removed one item and later added John 14:26, but one stale active JSONL row still represents Rom. 10:9 as a defect. These inconsistencies should be resolved before quoting the counts or relying on priority totals. No finding here asserts whether any Product text is substantively correct or incorrect; it evaluates coherence between this PR’s report and evidence.
+
+## Research PR #643 — «Баптист» №27
+
+- PR: [Research #643](https://github.com/FedorMilovanov/Research/pull/643)
+- State: open; PR base commit `4da3117def383b45084ccd262a03074b53469deb`; head `12fd63727fe253d17652e0be6c563dee202926b7`.
+- Current Research `main` checked at `893760cff13bd7371df222d279bd53fd1c494319`; compare result: **18 ahead / 2 behind** (diverged). Two changed files are `100-ch08-periodical-acquisition-and-page-control-2026-09-06.md` and `101-ch08-print-republic-qa-resolutions-2026-09-06.md`.
+- The diff adds selected-page visual readbacks for other periodicals and, for №27, makes a useful hierarchy correction: it identifies what a digital object’s OCR contains, attributes the seizure claim to the modern archive’s editors, and states that the printed original and court decision remain unchecked.
+
+### Bounded evaluation of the №27 claim
+
+The safe proposed sentence in the current QA document is:
+
+> «В доступном распознанном тексте цифрового объекта журнала „Баптист“ №27 от 29 июня 1911 года читается автобиография Фёдора Носкова. Составители современного архива связывают изъятие номера с этой статьёй. Печатный оригинал и судебное решение ещё предстоит проверить.»
+
+This wording appropriately separates three layers: OCR text, an attribution by modern editors, and missing primary/legal evidence. Our own partial reading of Internet Archive OCR chunks 0–5 is compatible with the narrow statement that a Noskov text appears in the digital object, but does not validate the images, printed pagination, source provenance, confiscation causality, or court narrative. The PR’s explicit HOLD on exact court date, statutory article, closed proceeding, acquittal wording and seizure/destroy wording should remain in force. Do not shorten the attributed sentence to “№27 was confiscated because it contained the article.”
+
+This pass did not independently open every image, file or referenced archive record in the Research diff, nor adjudicate publication rights. It is a scoped check of the current PR’s claim boundaries, not a full scholarly review. The PR is methodologically careful on the central №27 attribution, but the two-commit divergence should be reconciled before a merge decision.
+
+## Non-actions
+
+No comments, approvals, change requests, merges, cherry-picks or edits were made in #606 or #643. This file is the audit record; it is not a GitHub review submission.
+
+## Addendum — source-level peer cards on current heads (2026-12-01)
+
+This is a bounded refresh of the claims assigned for #608, not a re-review of the peers’ full audits. Product anchor stayed `b3b054c3126a1f15f3a4107764127584c44932c0`. Readback refs: [#606 rev. 17 `0d56e01d…`](https://github.com/FedorMilovanov/AuditRepo/tree/0d56e01d7e4256ec6b041f541d1cd965ebb25f27), [#607 `5af52b7f…`](https://github.com/FedorMilovanov/AuditRepo/tree/5af52b7f929e46e5b703e881d2b931c131a65e01), [#612 `a868d3ce…`](https://github.com/FedorMilovanov/AuditRepo/tree/a868d3cede56612c31266ed1352d4d81f032f173). Product, the peer PRs, and their files were not changed. The #607 review below is provenance-only; it does not repeat the corpus quotation audit.
+
+**Access and rights boundary for all four cards:** direct access to a digital text, PDF, or repository record establishes what was available to read; it does **not** establish permission to republish the source or its translation. No rights/licence determination is made below.
+
+### C4-17 — Chalmers date: sermon date versus edition date
+
+- **Exact Product wording:** [`SkrytyeIdolyBody.astro:119` at the Product anchor](https://github.com/FedorMilovanov/gb-is-my-strength/blob/b3b054c3126a1f15f3a4107764127584c44932c0/src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro#L115-L121) lists Thomas Chalmers, *The Expulsive Power of a New Affection* as “проповедь, ок. 1855”. It gives no edition, imprint, publication date, or locator. #606 rev. 17 §5.5 treats 1855 as the sermon’s date and marks C4-17 `FAIL / CONFIRMED-CURRENT` (report lines 178–182; summary row 104).
+- **Primary edition actually located/read:** Chalmers, *The Works of Thomas Chalmers*, vol. VI, *Discourses on the Application of Christianity to the Commercial and Ordinary Affairs of Life* (New York: Robert Carter, 1840), **Discourse IX, “The Expulsive Power of a New Affection,” printed p. 209 onward**. The [Internet Archive item](https://archive.org/details/worksofthomascha06chal_0) and its [OCR text](https://archive.org/stream/worksofthomascha06chal_0/worksofthomascha06chal_0_djvu.txt) were read: OCR chunk 0 transcribes the title page as vol. VI, Robert Carter, 1840; chunks 47–49 contain printed pp. 209–222, including the title at p. 209 and sermon text. This is a primary **published witness** that the sermon text was in print by 1840; it is not a manuscript or a record of the date it was preached. The scan pages were **not visually collated**.
+- **Death-date locator:** the [University of Edinburgh Archives person record](https://archives.collections.ed.ac.uk/agents/people/5870) says Chalmers died overnight 30–31 May 1847. This is an institutional archival biography, not a primary death record.
+- **Confirmed / assessment:** the 1840 edition confirms that the work existed in print before Chalmers’s death. Therefore “c. 1855” cannot be the sermon’s original composition/delivery date. However, the Product wording does not say whether the date denotes composition/delivery or a later edition; a posthumous reprint date would be a different claim. The natural reading in the current source list supports a chronological concern, but #606’s unconditional “impossible” wording does not resolve this bibliographic ambiguity.
+- **Remaining HOLD:** identify the edition intended by Product; establish what the date labels; confirm any specific 1855 edition from its own title page; establish the sermon’s delivery date. Do not replace the claim with “1819” based on search snippets or secondary summaries. **Disposition:** `1840 publication CONFIRMED; date-field interpretation / exact source edition HOLD`; narrow C4-17 rather than treating the exact historical date as fully closed.
+- **Access/rights:** public IA OCR and item page were accessible; the title/sermon pages were read as OCR only, not visually. Access and any reuse rights are separate; rights were not checked.
+
+### C4-20 — MacArthur: signatory versus drafter or ICBI member
+
+- **Exact Product wording:** in [`NagornayaChast4MainShell.astro:111`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/b3b054c3126a1f15f3a4107764127584c44932c0/src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro#L111-L120), the tooltip names MacArthur among people who signed the 1978 statement. At line 120 the prose calls it “составленный и подписанный” by named theologians including MacArthur. These are distinct propositions: signature, drafting/authorship, and membership in ICBI.
+- **Primary object actually read:** Dallas Theological Seminary’s [dated 1 January 1979 “List of Signers of the Chicago Statement on Biblical Inerrancy”](https://library.dts.edu/Pages/TL/Special/ICBI_1_typed.pdf). Its extracted text has the heading “LIST OF SIGNERS — Continued” and lists “John MacArthur, Jr.” (and “John MacArthur, Sr.”); the document says the original is held in the DTS Archives. The parser returned one text chunk without a printed page number; the scan was **not visually collated**.
+- **Confirmed / assessment:** MacArthur’s **signature is confirmed** by this primary signers list. The list does not say he drafted/authored the statement or establish that he was an ICBI member. It therefore cannot close those two separate claims. In #606 rev. 17, the summary table still marks C4-20 `UNPROVEN`, while §11.4 calls it `PROVEN-BY-PEER` and says “no defect”; that is an internal status/claim-scope inconsistency, not new evidence.
+- **Remaining HOLD:** a primary source for MacArthur’s drafting role, if the prose means he helped compose the text; and a distinct source for ICBI membership, if that claim is intended. Do not state that the signers list proves either. **Disposition:** `SIGNER CONFIRMED; COMPOSITION / MEMBERSHIP HOLD`.
+- **Access/rights:** the DTS PDF text was directly accessible; the document identifies the DTS Archives as repository of the original. That does not establish republication rights; rights were not checked.
+
+### #612 D6 — Green attribution, kept separate from the thesis
+
+- **Exact Product assertion:** `data/nagornaya/source-registry.json`, record `green-ipsissima-vox-model`, attributes to Green “a constrained use of ipsissima vox” under inspiration and John 14:26, assigns `attributionLevel: author` and `confidence: high`, and says the series adopts “Green’s narrower model.” The Product record also distinguishes the series’ theological conclusion from neutral textual observation.
+- **Primary object actually read:** Donald E. Green, “Evangelicals and *Ipsissima Vox*,” *The Master’s Seminary Journal* 12/1 (Spring 2001), [TMS PDF](https://tms.edu/wp-content/uploads/2021/09/tmsj12d.pdf). The complete text extraction (chunks 0–7) was read, not the PDF visually. Relevant locators: chunk 0, abstract/Introduction and footnote 5; chunk 4, “Parallel Accounts of Sayings” / “Gist of the Saying or Harmonization?”; chunks 5–6, Peter’s confession and “Trial of Jesus”; chunk 6, “A verbally precise account could report a portion … without giving the response in its entirety” and the John 14:26 discussion; chunk 7, conclusion. Footnote 5 names Robert Wilkin as the author of “Toward a Narrow View of *Ipsissima Vox*.”
+- **Confirmed / assessment:** the article supports some components used by the Product card: Green argues against a broad, freely paraphrastic account, allows that a precise account may select part of a longer utterance, and appeals to the Spirit’s role in John 14:26. The extracted text does **not** supply a clear self-attribution by Green to the exact “narrow ipsissima vox model” named in the card; its Introduction says the essay evaluates primarily Bock’s arguments, and the “narrow view” in footnote 5 is Wilkin’s paper. Thus the D6 attribution-evidence concern is source-supported. This does **not** prove the Product’s theological interpretation false, nor prove that Green rejects precise selection.
+- **Remaining HOLD:** no visual page-by-page collation; no review of Green’s other works; no exact source locator establishing his self-identification with this model. **Disposition:** `ATTRIBUTION CONCERN CONFIRMED AS A LIMIT OF THIS WITNESS; FALSEHOOD OF THE ATTRIBUTION OR THESIS NOT PROVEN`—retain #612’s narrow scope.
+- **Access/rights:** the TMS-hosted digital PDF was accessible and text-extracted; no reuse permission or publication-rights status was checked.
+
+### #607 F5 — Bible dataset/edition provenance only
+
+- **Exact claim under review:** #607’s current [`REPORT.md` §2, F5](https://github.com/FedorMilovanov/AuditRepo/blob/5af52b7f929e46e5b703e881d2b931c131a65e01/projects/gb-is-my-strength/incoming/uzziel-7/2026-12-01/REPORT.md#L95-L100) marks the provenance wording as `BLOCKED EXTERNAL / HOLD`, optional and not itself a text defect. It reports that Synodal `_meta.source` fields cite a 2026 article rather than an edition, while Kassian fields cite open online publications/web search without a pinpoint source.
+- **Product metadata actually spot-checked (not a corpus quotation audit):** [`data/bible/synodal/vtorozakonie.json`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/b3b054c3126a1f15f3a4107764127584c44932c0/data/bible/synodal/vtorozakonie.json#L1-L6) says its source is “выверено в статье «Оценка христоцентричной герменевтики» (2026-07)”; [`data/bible/kassian/marka.json`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/b3b054c3126a1f15f3a4107764127584c44932c0/data/bible/kassian/marka.json#L1-L6) says “сверено по открытым публикациям перевода через веб-поиск, 2026-07”. These are metadata assertions, not the underlying source editions. I did not sample or re-audit verse quotations, counts, or rows outside these provenance examples.
+- **Confirmed / assessment:** the two inspected records do not identify a precise printed/critical edition, publisher/year/volume/page, or retrievable source locator. This corroborates a **provenance documentation gap** for these examples, not an error in their biblical text. I did not reproduce #607’s broader 94/106 text-comparison work.
+- **Remaining HOLD:** identify the edition/source chain only if the owner/data lane decides that this provenance decision is required; then record access, exact locator, and rights separately. No source edition or source page was available in the metadata inspected. **Disposition:** `PROVENANCE HOLD; NO TEXT-ACCURACY VERDICT`.
+- **Access/rights:** Product JSON files and #607’s report were accessible through GitHub. Neither repository availability nor web access establishes publication rights for the underlying translation; rights were not assessed.
+
+**Cross-lane result:** no Product edit, peer-file edit, foreign-PR comment, MASTER entry, or parallel historical backlog was created. The #608 evidence now distinguishes (a) what each exact source confirms, (b) what remains a typed HOLD, (c) digital access, and (d) rights not assessed.

@@ -1,0 +1,12 @@
+Telegram contract test
+test_cart_ctas_have_real_hrefs_matching_js (tests.test_messenger_contract.MessengerCtaContractTest.test_cart_ctas_have_real_hrefs_matching_js) ... ok
+test_homepage_and_suburbs_send_the_same_order (tests.test_messenger_contract.MessengerCtaContractTest.test_homepage_and_suburbs_send_the_same_order) ... ok
+test_no_page_uses_hash_placeholder_links (tests.test_messenger_contract.MessengerCtaContractTest.test_no_page_uses_hash_placeholder_links) ... ok
+test_script_target_parser_rejects_unrelated_or_disconnected_addresses (tests.test_messenger_contract.MessengerCtaContractTest.test_script_target_parser_rejects_unrelated_or_disconnected_addresses) ... ok
+test_telegram_uses_channel_for_presence_and_chat_for_contact (tests.test_messenger_contract.MessengerCtaContractTest.test_telegram_uses_channel_for_presence_and_chat_for_contact)
+У Telegram на сайте две роли, и они не должны меняться местами. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.067s
+
+OK

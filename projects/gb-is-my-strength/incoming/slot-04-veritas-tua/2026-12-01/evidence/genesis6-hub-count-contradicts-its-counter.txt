@@ -1,0 +1,23 @@
+THE HUB PAGE STATES ITS OWN SIZE TWICE
+  prose kicker : «Исследовательская серия · девять частей и два экскурса»
+  counter      : {GENESIS6_SERIES_ITEMS.length} опубликованных разборов
+  counter      : {GENESIS6_TOTAL_MIN} минут чтения
+
+WHAT THE ITEMS ACTUALLY ARE
+  tier 'part'      («Часть N»)   : 4  ['VI', 'VII', 'VIII', 'IX']
+  tier 'satellite' («Экскурс N») : 2  ['VI-A', 'VI-B']
+  total items                    : 6
+
+  kicker claims : 9 частей, 2 экскурса
+  reality       : 4 части, 2 экскурса
+
+THE FOURTH COPY — data/series.json genesis-6
+  entries : 6
+  n values: [6, '6A', '6B', 7, 8, 9]
+  mixed int/str in one field : True
+
+control A — the counter is computed from the array : OK
+control B — the kicker is a literal naming a different total : OK (9 vs 6)
+control C — items really split part/satellite : OK (4/2)
+control D — no ninth item exists in the data : OK
+control E — series.json carries the same six under a third numbering : OK (6 entries, mixed=True)

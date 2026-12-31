@@ -1,0 +1,28 @@
+{
+ "wave": 43,
+ "kind": "combined-wrapper",
+ "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+ "auditRepoMainAtOrientation": "62f8ebc81573 (Merge PR #939; matrix 66 units after colleague waves 64-65)",
+ "date": "2026-12-29",
+ "distProvenance": "/tmp/gb-w41/dist (production-like build of clone @1577c857191c, HEAD re-verified this wave; served :8788)",
+ "purpose": "first FULL harness at anchor 1577c857 (F2/F3 converted from wave-40 carries to same-head measurements) + HEADER-LABEL probe re-run + SVG-detach theme-toggle browser witness (both engines) for colleague row GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE",
+ "legs": {
+  "harness": {
+   "chromium": "evidence/w43/harness-chromium.json",
+   "webkit": "evidence/w43/harness-webkit.json",
+   "shape": "F1 4/4, F2 4/4, F3 3/4 (kak studyHostPresent=false premise), F4 6/10 (paper 6/6; control predicate false by design), F5 2/2; 0 leg crashes both engines"
+  },
+  "headerLabelProbe": {
+   "chromium": "evidence/w43/probe43-header-chromium.json",
+   "webkit": "evidence/w43/probe43-header-webkit.json",
+   "result": "8/8 PASS both engines (same-anchor re-run)"
+  },
+  "themeSvgWitness": {
+   "chromium": "evidence/w43/probe43-theme-chromium.json",
+   "webkit": "evidence/w43/probe43-theme-webkit.json",
+   "result": "DEFECT REPRODUCED @1577c857 both engines on owner repro route /rodosloviye/ 390x844: real mouse tap on SVG path in .gb-fc-theme -> darkRoot=true, legacy theme=dark, canonical gb:reader-preferences:v1.theme stays light; reload reverts to light. Edge-click and keyboard-Space controls persist canonical dark. Series route: .gb-fc-theme absent from initial DOM at 390px (recorded)."
+  }
+ },
+ "screenshots": "screenshots/w43/ (5 frames byte-unique vs tracked corpus: 2 theme after-path-tap + 3 harness; 45 engine frames duplicates of w27-w41 receipts, not re-admitted)",
+ "arithmetic": "unchanged by this wave: 42 direct + 3 improvements + 1 residual + 20 systems = 66 active units (colleague #937/#939 admissions carried)"
+}

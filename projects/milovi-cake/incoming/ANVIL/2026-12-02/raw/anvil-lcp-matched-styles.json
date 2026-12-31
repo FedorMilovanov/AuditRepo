@@ -1,0 +1,275 @@
+[
+ {
+  "sel": ".hero",
+  "exoticCount": 25,
+  "exotic": [
+   {
+    "sel": "article, aside, footer, header, hgroup, main, nav, search, s",
+    "prop": "display",
+    "val": "block"
+   },
+   {
+    "sel": ".hero",
+    "prop": "display",
+    "val": "flex"
+   },
+   {
+    "sel": ".hero",
+    "prop": "position",
+    "val": "relative"
+   },
+   {
+    "sel": ".hero",
+    "prop": "overflow",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero",
+    "prop": "display",
+    "val": "flex"
+   },
+   {
+    "sel": ".hero",
+    "prop": "position",
+    "val": "relative"
+   },
+   {
+    "sel": ".hero",
+    "prop": "overflow-x",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero",
+    "prop": "overflow-y",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero",
+    "prop": "display",
+    "val": "flex"
+   },
+   {
+    "sel": ".hero",
+    "prop": "position",
+    "val": "relative"
+   },
+   {
+    "sel": ".hero",
+    "prop": "overflow",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero",
+    "prop": "transition",
+    "val": "opacity 0.25s ease"
+   },
+   {
+    "sel": ".hero",
+    "prop": "display",
+    "val": "flex"
+   },
+   {
+    "sel": ".hero",
+    "prop": "position",
+    "val": "relative"
+   },
+   {
+    "sel": ".hero",
+    "prop": "overflow-x",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero",
+    "prop": "overflow-y",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero",
+    "prop": "transition-behavior",
+    "val": "normal"
+   },
+   {
+    "sel": ".hero",
+    "prop": "transition-duration",
+    "val": "0.25s"
+   },
+   {
+    "sel": ".hero",
+    "prop": "transition-timing-function",
+    "val": "ease"
+   },
+   {
+    "sel": ".hero",
+    "prop": "transition-delay",
+    "val": "0s"
+   },
+   {
+    "sel": ".hero",
+    "prop": "transition-property",
+    "val": "opacity"
+   },
+   {
+    "sel": ".hero",
+    "prop": "position",
+    "val": "relative"
+   },
+   {
+    "sel": ".hero",
+    "prop": "z-index",
+    "val": "1"
+   },
+   {
+    "sel": ".hero",
+    "prop": "position",
+    "val": "relative"
+   },
+   {
+    "sel": ".hero",
+    "prop": "z-index",
+    "val": "1"
+   }
+  ]
+ },
+ {
+  "sel": ".hero-photo-bg",
+  "exoticCount": 14,
+  "exotic": [
+   {
+    "sel": "div",
+    "prop": "display",
+    "val": "block"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "position",
+    "val": "absolute"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "z-index",
+    "val": "0"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "overflow",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "position",
+    "val": "absolute"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "z-index",
+    "val": "0"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "overflow-x",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "overflow-y",
+    "val": "hidden"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "position",
+    "val": "absolute"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "z-index",
+    "val": "0"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "position",
+    "val": "absolute"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "z-index",
+    "val": "0"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "contain",
+    "val": "layout style"
+   },
+   {
+    "sel": ".hero-photo-bg",
+    "prop": "contain",
+    "val": "layout style"
+   }
+  ]
+ },
+ {
+  "sel": ".hero-photo-bg picture",
+  "exoticCount": 0,
+  "exotic": []
+ },
+ {
+  "sel": ".hero-photo-bg img",
+  "exoticCount": 11,
+  "exotic": [
+   {
+    "sel": "video, canvas, img",
+    "prop": "overflow-x",
+    "val": "clip"
+   },
+   {
+    "sel": "video, canvas, img",
+    "prop": "overflow-y",
+    "val": "clip"
+   },
+   {
+    "sel": "video, canvas, img",
+    "prop": "overflow-clip-margin",
+    "val": "content-box"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "object-position",
+    "val": "50% center"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "display",
+    "val": "block"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "object-position",
+    "val": "50% center"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "display",
+    "val": "block"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "object-position",
+    "val": "68% center"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "display",
+    "val": "block"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "object-position",
+    "val": "68% center"
+   },
+   {
+    "sel": ".hero-photo-bg img",
+    "prop": "display",
+    "val": "block"
+   }
+  ]
+ }
+]

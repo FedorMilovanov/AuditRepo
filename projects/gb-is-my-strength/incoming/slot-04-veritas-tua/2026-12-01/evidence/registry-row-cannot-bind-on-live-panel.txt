@@ -1,0 +1,33 @@
+A. the writer's table, src/runtime/reader-controls-a11y.js
+   rows : 6
+     #hmBottomBtn, #hmSectionBtn, .hmtop [data-reader-mobile-menu-target="hmSectionBtn"]
+     #hmSettingsBtn, #hrailSettingsBtn, #gbFcSettings
+     #mobPartTocBtn, .mobile-top-bar [data-reader-mobile-menu-target="mobPartTocBtn"]
+     #mobTocBtn
+     [data-gill-settings-open]
+     #hMobileMenuBtn
+   the contract's own pairs: 7
+
+D. does the contract READ the writer's table?
+   substring hits on 'reader-controls-a11y': 3 (report file names)
+   actual imports of the writer module    : 0
+
+B. delivered layer (owner: astro + transitive imports, '@/...' included)
+   mobTocBtn           :   0 routes
+   seriesTocOverlay    :  68 routes
+   partTocOverlay      :  73 routes
+   mobPartTocBtn       :  68 routes
+
+C. is the panel reachable without #mobTocBtn?
+   #backToSeries exists in delivered markup : True
+   its handler opens seriesToc             : True
+   with `mobTocBtn || mobPartTocBtn` as opener: True
+
+E. pairs present only in the contract: ['#mobSettingsBtn', '.mobile-top-bar [data-gill-marginalia-open]']
+
+VERDICT
+  §CB's mechanism is exact: the contract hand-copies the table, never reads it,
+  and the copies disagree. §CB's consequence is not: #mobTocBtn is absent from
+  the delivered layer on all 114 routes, yet the panel it points at is
+  present on 68 and reachable via #backToSeries. The row is not a
+  dead relation; it is a relation that can never bind, on a live panel.

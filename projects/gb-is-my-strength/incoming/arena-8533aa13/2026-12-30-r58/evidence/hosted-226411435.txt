@@ -1,0 +1,18 @@
+Product MAIN 226411435dc5343749f000c1eb2e98833df13a8f — wave60 snapshot (ЛОЦМАН, 2026-12-30)
+runs total=44 by_conclusion={'skipped': 8, 'success': 33, 'failure': 1, None: 2}
+DEPLOY Deploy to GitHub Pages completed/success id 52635047473
+WITNESS Deployment Witness Ledger completed/success id 52639944351
+FAILRUN Source Link Audit completed/failure id 52635047477 (not the deploy pipeline; unattributed, other-lane workflow)
+
+github-pages deployments (deployments API):
+8945392464 sha=226411435 2026-12-29T23:47:31Z
+8942602774 sha=1ff91e946 2026-12-29T21:21:56Z
+8935275636 sha=63c832e92 2026-12-29T15:56:37Z
+
+governed @226411435 (direct recount, contents-API raw):
+ css bytes 245545 md5[:8]=9719796a == sw literal css/floating-cluster.css?v=9719796a
+ argon sha256=df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816 (155948B) == MANIFEST
+ preview sha256=705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df (156584B) == MANIFEST
+
+live pointer (platform fetch): releaseSha == controlPlaneSha == 226411435dc5343749f000c1eb2e98833df13a8f (== current Product main), run 52635047473-1, digest sha256:527419e9672de26746598eb9be81d62c2e844aee816497835c4e281cf11d1aff. See live-current-226411435.json.
+sandbox curl to gospod-bog.ru: HTTP 000 (egress; platform fetch used instead).

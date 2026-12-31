@@ -1,0 +1,7 @@
+Wave71 evidence (ЛОЦМАН) — witness of PR #2632 NEW head after MAX cycle (Drive bundle applied)
+PR #2632: open draft, branch lane/rodosloviye-folio-20261230, base=1577c857191c0ca705576b20959d66cd4a7c59e0 (== current Product main), head 4a0ce6f71 -> a6ceba37546239357a9e3d79e542daba40fd4880 (updated 2026-12-30T13:40:56Z).
+Files: 17 (was 14 at wave66). All added under research/component-lab/rodosloviye/; new vs wave66: atlas.js (+752), kings.js (+269), verify-kings.cjs (+183); folio.css whole-file 3163, sculpture.js 2057, app.js 1694 (vs 2156/1001/948 at previous head) — consistent with Drive upgrades.patch (pointerClicking guard et al.) landed plus atlas/kings modules. Zero src/ files; zero governed content files.
+Hosted @new head snapshot (paginated, 1 in-flight): runs 6 = 5 success / 0 failure / 1 in_progress; checks 8 = 6 success / 1 skipped / 1 pending / 0 failure.
+Governed direct recount @head: css 245545B md5[:8]=9719796a; argon sha256 prefix df763beb233af0cc (== MANIFEST unchanged).
+Stack topology (API snapshot): PR #2614 draft head=43fa248f6 (== MANIFEST control-dataset commit) base=462af36f1 (PR #2536 head), mergeable_state=clean, 25 files/15 commits — data/genealogy/** + contracts stack on #2536; PR #2614 hosted tally NOT taken this wave (draft stack, owner sequencing). PR #2536 head unchanged 462af36f1 (updated 13:18:50Z).
+Product MAIN/live unchanged (1577c857; deployment 8947584008 @02:00:28Z stands).

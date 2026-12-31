@@ -1,0 +1,103 @@
+{
+  "wave": 20,
+  "product": "milovi-cake",
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "measured": "2026-12-03",
+  "viewport": "390x844 DPR2, served from /tmp/mc on :8081 (gzip)",
+  "method": "real DOM clicks only: .calc-stepper-btn, .calc-add-btn, #cartBody .qty-btn, #cartFooter WhatsApp button; window.open captured to read the outgoing message",
+  "headline": "The cart allows 20 kg on a cake the calculator caps at 10 kg, and the WhatsApp order text carries that 20 kg",
+  "source_facts": {
+    "CAKE_CONFIGS": {
+      "line": 348,
+      "biscuit": {
+        "weightMin": 2,
+        "weightMax": 10,
+        "weightStep": 0.5
+      },
+      "bento": {
+        "weightMin": 1,
+        "weightMax": 1
+      },
+      "bentomaxi": {
+        "weightMin": 3,
+        "weightMax": 5
+      },
+      "cake3d": {
+        "weightMin": 3,
+        "weightMax": 15,
+        "weightStep": 0.5
+      }
+    },
+    "cartQuantityMax": {
+      "line": 671,
+      "source": "return product.unit === 'кг' ? (product.maxiVariant ? 5 : 20) : 20;",
+      "note": "commented 'Keep current business caps, rather than inventing new ones in the UI'"
+    },
+    "products_table": {
+      "line": 236,
+      "rows": 6,
+      "maxKg_fields": 0,
+      "note": "no maxKg/maxQty field exists on any product"
+    },
+    "maxKg_or_maxQty_declarations_in_file": 0,
+    "unreachable_branch": "the '5' arm requires unit==='кг' AND a maxiVariant; the only product with hasMaxi is id 2 (Бенто), unit 'шт'. No product can reach it.",
+    "changeQty_clamp": {
+      "line": 688,
+      "source": "entry.qty = delta > 0 ? Math.min(nextQty, Math.max(maxQty, entry.qty)) : nextQty;"
+    },
+    "no_rounding_on_qty": "changeQty :687 rounds to 0.1 kg, but CAKE_CONFIGS steps are 0.5; changeQty never checks % 0.5"
+  },
+  "measurements": [
+    {
+      "product": "biscuit",
+      "calculator_ceiling_kg": 10,
+      "calculator_price": "28 000 ₽",
+      "cart_ceiling_label": "20 кг",
+      "cart_line_total": "56 000 ₽"
+    },
+    {
+      "product": "bento",
+      "calculator_ceiling": "1 шт",
+      "cart_ceiling_label": "20 шт.",
+      "cart_line_total": "32 000 ₽"
+    },
+    {
+      "product": "bentomaxi",
+      "calculator_ceiling": "5 шт (config max 5)",
+      "cart_ceiling_label": "20 шт.",
+      "cart_line_total": "60 000 ₽"
+    },
+    {
+      "product": "cake3d",
+      "calculator_ceiling_kg": 15,
+      "cart_ceiling_label": "20 кг",
+      "cart_line_total": "100 000 ₽"
+    }
+  ],
+  "step_walk": {
+    "route": "/",
+    "calc_weight_at_ceiling": "10 кг",
+    "calc_price_at_ceiling": "28 000 ₽",
+    "cart_qty": "20 кг",
+    "cart_limit_hint": "Максимум: 20 кг",
+    "cart_line_total": "56 000 ₽",
+    "plus_clicks_needed": 20,
+    "stored_key": "1:regular:Микс ягод:Базовый декор",
+    "stored_qty": 20,
+    "outgoing_url_length": 1691,
+    "outgoing_message_verbatim": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 20 кг (от 2 800 ₽/кг)\n  десерт: базовый · начинка: Микс ягод · декор: Базовый декор\n\nИтого (предварительно): 56 000 ₽\n⚠️ Цена предварительная — окончательная стоимость согласовывается после обсуждения декора и нюансов.\n\nИмя: Тест\nТелефон: +7 911 903 88 86\nДата: —\nКомментарий: —"
+  },
+  "published_prose_checked": {
+    "claim": "the site states a 10 kg ceiling anywhere",
+    "result": "not found; the only weight prose is the /svadebnye-torty/ portion calculator («170 г на гостя», «от 3,8 до 6,3 кг») and product strings 'Заказ от 2 кг' / 'Заказ от 3 кг'",
+    "consequence": "the only published limit is the calculator's, which makes the cart the deviant side"
+  },
+  "refuted": [
+    "cart does not persist: it does. Seeded → badge 1 → add → badge 2 → /dostavka-i-oplata/ → back → badge 2 → reload → badge 2 → new tab → badge 2.",
+    "no cross-tab sync: there is none, but nothing in the UI offers two tabs converging, so not reported."
+  ],
+  "evidence": [
+    "13-cart-cap-20kg-390.png",
+    "13b-calc-cap-10kg-390.png"
+  ]
+}

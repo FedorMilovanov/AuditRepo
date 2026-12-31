@@ -1,0 +1,13 @@
+route	head_source	title_count	description_count	canonical_count	canonical_matches_route	canonical
+/articles/dzhon-gill-chast-2-uchenyi/	src/components/article-pilots/gill-part2/GillPart2PageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/dzhon-gill-chast-2-uchenyi/
+/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/	src/components/article-pilots/hermenevtika/HermenevtikaPageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/
+/articles/novoe-serdce/	src/components/article-pilots/novoe-serdce/NovoeSerdcePageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/novoe-serdce/
+/articles/religioznoe-serdce/	src/components/article-pilots/religioznoe/ReligioznoePageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/religioznoe-serdce/
+/articles/serdce-i-iskushenie/	src/components/article-pilots/serdce-iskushenie/SerdceIskusheniePageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/serdce-i-iskushenie/
+/articles/serdce-pod-skorbyu/	src/components/article-pilots/serdce-skorb/SerdceSkorbPageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/serdce-pod-skorbyu/
+/articles/starye-dorozhki-serdca/	src/components/article-pilots/starye-dorozhki/StaryeDorozhkiPageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/starye-dorozhki-serdca/
+/articles/tma-na-serdce/	src/components/article-pilots/tma-na-serdce/TmaNaSerdcePageHead.astro	1	1	1	True	https://gospod-bog.ru/articles/tma-na-serdce/
+/baptisty-rossii/dva-sezda-1884/	src/components/baptisty-rossii/BaptistyRossiiDvaSezda1884PageHead.astro	1	1	1	True	https://gospod-bog.ru/baptisty-rossii/dva-sezda-1884/
+/baptisty-rossii/podpolnaya-pechat/	src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatPageHead.astro	1	1	1	True	https://gospod-bog.ru/baptisty-rossii/podpolnaya-pechat/
+/nagornaya/chast-2/	src/components/nagornaya/chast-2/NagornayaChast2PageHead.astro	1	1	1	True	https://gospod-bog.ru/nagornaya/chast-2/
+/nagornaya/nakhodki/	src/components/nagornaya/nakhodki/NagornayaNakhodkiPageHead.astro	1	1	1	True	https://gospod-bog.ru/nagornaya/nakhodki/

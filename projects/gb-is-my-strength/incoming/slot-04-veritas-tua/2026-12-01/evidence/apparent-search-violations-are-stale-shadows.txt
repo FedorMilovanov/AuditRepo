@@ -1,0 +1,33 @@
+THE WITHDRAWN FINDING
+  include-routes whose SHADOW lacks data-pagefind-body : 15
+      /articles/
+      /baptisty-rossii/
+      /baptisty-rossii/dva-sezda-1884/
+      /baptisty-rossii/goneniya-i-sovest/
+      /baptisty-rossii/iniciativnaya-gruppa/
+      /baptisty-rossii/noch-na-kure/
+      /baptisty-rossii/peterburgskaya-liniya/
+      /baptisty-rossii/podpolnaya-pechat/
+      /baptisty-rossii/sovetskaya-noch/
+      /baptisty-rossii/spravochnik/
+      /baptisty-rossii/vsehib-1944/
+      /baptisty-rossii/yuzhnaya-shtunda/
+      /karty/avraam/
+      /karty/ishod/
+      /konfessii/
+
+THE SAME ROUTES, JUDGED BY THE DELIVERED LAYER (§BL)
+  of those, the Astro source carries data-pagefind-body : 15/15
+  routes where the source ALSO lacks it                 : 0
+
+THE CONTRACT IS NOT ORPHANED (second false premise)
+  search-manifest-policy.yml exists              : True
+  it runs the inventory with --strict            : True
+  it triggers on src/pages/**                    : True
+  it also triggers on data/route-search-policy   : True
+
+control A — the shadow-side finding is exactly the 15 measured : OK (15)
+control B — every one of them is fixed in the Astro source     : OK
+control C — the source scan sees the attribute at all (not blind) : OK (104 routes)
+control D — the contract really runs, with --strict, on src/pages/** : OK
+control E — the withdrawal is not vacuous (a finding existed)  : OK

@@ -1,0 +1,62 @@
+{
+  "wave": 25,
+  "product": "milovi-cake",
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "measured": "2026-12-03",
+  "headline": "Offline, every uncached route silently serves the HOMEPAGE at its own URL; and the offline homepage is missing 34 of its 53 images",
+
+  "verdict": "new defects (2), both in the offline/PWA path that wave 18 could not test",
+
+  "method_note": {
+    "why_wave18_could_not_test_this": "wave 18 recorded 'no offline run' as a limitation because the sandbox mirror was plain http on a hostname, so window.isSecureContext was false and navigator.serviceWorker was undefined",
+    "how_it_was_solved": "served the clone from http://localhost:8099 with a purpose-built Node static server; localhost is a secure context by definition, so the service worker registered (verified: active, state 'activated', cache milovi-cake-v2026.11.16-r192 holding 24 entries)",
+    "attempts_that_failed": [
+      "--unsafely-treat-insecure-origin-as-secure=http://milovicake.ru did not take effect (isSecureContext stayed false)",
+      "host-resolver-rules mapping milovicake.ru to localhost still produced an insecure context"
+    ]
+  },
+
+  "defect_1_offline_navigation_serves_homepage": {
+    "source": "sw.js, fetch handler, HTML branch",
+    "code": ".catch(() => caches.match(req).then((m) => m || caches.match('/')))",
+    "what_it_does": "on a navigation failure it falls back to whatever is cached for '/', and returns it as the response to the requested URL",
+    "measured_offline": [
+      { "requested": "/dostavka-i-oplata/", "served_title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге", "served_h1": "Milovi Cake — частный кондитер в СПб", "url_in_bar": "/dostavka-i-oplata/" },
+      { "requested": "/prigorody/gatchina/", "served_title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге", "served_h1": "Milovi Cake — частный кондитер в СПб", "url_in_bar": "/prigorody/gatchina/" }
+    ],
+    "why_it_matters": "the URL bar says /dostavka-i-oplata/ but the body is the homepage; title, h1 and content all belong to a different page. The customer sees the wrong page with no offline notice, and cannot tell the difference from a correct render.",
+    "second_order_effect": "because '/' is a homepage, that page's own assets are then requested - so the fallback also drags 35 image failures into a route that would otherwise need only 2",
+    "correct_behaviour": "serve an explicit offline page (or noindex '/offline/'), never a different page's document under the requested URL"
+  },
+
+  "defect_2_offline_homepage_missing_most_images": {
+    "measured_homepage_offline": { "images_on_page": 53, "broken": 34, "broken_pct": 64 },
+    "measured_uncached_routes_offline": { "images_on_page": 13, "broken": 2, "broken_pct": 15 },
+    "why_the_homepage_is_worse": "the homepage is image-heavy and its images were never in Cache Storage; an uncached route falls back to the (correct) document and only its 2 images are missing",
+    "precache_census": {
+      "total_entries": 24,
+      "images_precached": 5,
+      "image_list": ["/img/head_mobile.avif", "/img/head_desktop.avif", "/img/head_mobile.webp", "/img/head_desktop.webp", "/favicon.svg"]
+    },
+    "confirmed_misses": ["hero-poster-cake.webp?v=20261116r22", "viktoria-480.avif"],
+    "verified_not_precached": true,
+    "broken_tile_visual": "screenshot 17 shows a broken-image glyph in the top-left of the hero area",
+    "note": "my first offline pass reported 'imgsBroken: 0' for the homepage - that probe was wrong and has been discarded; the corrected count comes from the same run that produced the screenshot"
+  },
+
+  "refuted_while_probing": {
+    "404_page": "clean - h1 'Страница не найдена', 46 words, 11 links (including home), noindex/follow, its own styling, 14 focusable controls, no dependency on the app shell",
+    "flavour_list_in_llms_txt": "it names 6 of the 12 biscuit fills and omits 6, but every name it does use is exact ('Ванильная карамель с арахисом', not a paraphrase) and the file is explicitly scoped as guidance with a hedge that variants are confirmed when ordering; the site's own JSON-LD FAQ also uses an open list, so there is no single canonical enumeration to contradict. Not reported as a defect.",
+    "ratings_4_8_4_7": "already wave 4 - claims-only at 12 pages, no aggregateRating anywhere",
+    "reflow_320px": "already wave 3 - 252 states from 320 to 1920, 0 horizontal overflow"
+  },
+
+  "boundaries": [
+    "Served from localhost:8099 with a purpose-built static server, not the owner's deploy pipeline; MIME types and cache headers are mine, not GitHub Pages'. The service-worker logic under test is the shipped sw.js unmodified.",
+    "Only one offline session per route; no attempt to test cache eviction, quota exhaustion or an SW update mid-session.",
+    "No live re-read: milovicake.ru remains unreachable from this sandbox, so the deployed cache state may differ from this clone.",
+    "Defect 1 was reproduced on 2 of 2 uncached routes; defect 2 on the homepage only, which is the only precached page besides /gallery/."
+  ],
+
+  "evidence": ["17-offline-fallback-home-390.png"]
+}

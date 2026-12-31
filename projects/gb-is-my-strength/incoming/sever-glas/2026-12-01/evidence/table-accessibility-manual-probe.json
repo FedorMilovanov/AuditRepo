@@ -1,0 +1,918 @@
+{
+  "auditedAt": "2026-12-01T17:34:46.151Z",
+  "productHead": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "productDist": "/tmp/gb-is-my-strength/dist",
+  "axeReport": "table-accessibility-axe-audit.json",
+  "censusReport": "table-layout-census.json",
+  "browser": {
+    "chromiumPackage": "153.0.0",
+    "chromium": "153.0.8010.0"
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "theme": "light"
+  },
+  "keyboardMethod": "For each axe target, insert a temporary 1px transparent sentinel immediately before the target, focus the sentinel, send a real Playwright Tab, then three ArrowRight key presses with 80ms waits; record target focus and horizontal scroll delta, restore scroll offsets, remove sentinel and marker.",
+  "summary": {
+    "uniqueAxeTargets": 12,
+    "additionalCensusOnlyTargets": 2,
+    "totalScrollTargetsProbed": 14,
+    "directTables": 9,
+    "scrollWrappers": 5,
+    "targetsWithNoTabIndexAttribute": 14,
+    "targetsWithFocusableDescendants": 0,
+    "targetsReachedBySequentialTab": 14,
+    "targetsHorizontallyScrolledByArrowRight": 14,
+    "totalArrowRightScrollPixels": 907,
+    "mobileLotTables": 2,
+    "lotTablesWithColumnHeaderRoles": 0
+  },
+  "scrollFocusProbes": [
+    {
+      "probeId": "w61-scroll-probe-0",
+      "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "tableIndexes": [
+        0
+      ],
+      "source": "axe-target",
+      "axeTarget": "table:nth-child(18)",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 466,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 99,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 99
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-1",
+      "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "tableIndexes": [
+        2
+      ],
+      "source": "axe-target",
+      "axeTarget": "table:nth-child(133)",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 384,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 75,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 75
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-0",
+      "route": "/articles/dzhon-gill-chast-3-nasledie/",
+      "tableIndexes": [
+        0
+      ],
+      "source": "axe-target",
+      "axeTarget": "table:nth-child(7)",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 485,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 99,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 99
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-0",
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "tableIndexes": [
+        0
+      ],
+      "source": "axe-target",
+      "axeTarget": "table:nth-child(7)",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table",
+          "reveal"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 413,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 93,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 93
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-1",
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "tableIndexes": [
+        1
+      ],
+      "source": "axe-target",
+      "axeTarget": "table:nth-child(10)",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table",
+          "reveal"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 438,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 99,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 99
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-2",
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "tableIndexes": [
+        2
+      ],
+      "source": "axe-target",
+      "axeTarget": ".gill-body-structure-table",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table",
+          "reveal",
+          "gill-body-structure-table"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 341,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 32,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 32
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-3",
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "tableIndexes": [
+        3
+      ],
+      "source": "axe-target",
+      "axeTarget": "table:nth-child(14)",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table",
+          "reveal"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 436,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 99,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 99
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-4",
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "tableIndexes": [
+        4
+      ],
+      "source": "axe-target",
+      "axeTarget": "table:nth-child(16)",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table",
+          "reveal"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 501,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 99,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 99
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-0",
+      "route": "/articles/myslennaya-zhizn-serdca/",
+      "tableIndexes": [
+        0
+      ],
+      "source": "axe-target",
+      "axeTarget": "table",
+      "element": {
+        "tag": "table",
+        "classes": [
+          "manuscript-table"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 339,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 39.6,
+          "width": 310.8
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "table",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 30,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 30
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-0",
+      "route": "/nagornaya/chast-1/",
+      "tableIndexes": [
+        0
+      ],
+      "source": "axe-target",
+      "axeTarget": ".overflow-x-auto:nth-child(13)",
+      "element": {
+        "tag": "div",
+        "classes": [
+          "overflow-x-auto"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 358,
+        "scrollWidth": 384,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 16,
+          "width": 358
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "div",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 26,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 26
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-1",
+      "route": "/nagornaya/chast-1/",
+      "tableIndexes": [
+        2
+      ],
+      "source": "axe-target",
+      "axeTarget": ".overflow-x-auto:nth-child(37)",
+      "element": {
+        "tag": "div",
+        "classes": [
+          "overflow-x-auto"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 358,
+        "scrollWidth": 384,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 16,
+          "width": 358
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "div",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 26,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 26
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-2",
+      "route": "/nagornaya/chast-1/",
+      "tableIndexes": [
+        3
+      ],
+      "source": "census-only ancestor overflow; not an axe target",
+      "axeTarget": "",
+      "element": {
+        "tag": "div",
+        "classes": [
+          "overflow-x-auto"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 358,
+        "scrollWidth": 384,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 16,
+          "width": 358
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "div",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 26,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 26
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-0",
+      "route": "/nagornaya/chast-4/",
+      "tableIndexes": [
+        0
+      ],
+      "source": "axe-target",
+      "axeTarget": ".overflow-x-auto",
+      "element": {
+        "tag": "div",
+        "classes": [
+          "overflow-x-auto",
+          "my-6",
+          "shadow-sm",
+          "border",
+          "border-stone-200",
+          "rounded-xl"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 306,
+        "scrollWidth": 384,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 41,
+          "width": 308
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "div",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 78,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 78
+      }
+    },
+    {
+      "probeId": "w61-scroll-probe-0",
+      "route": "/nagornaya/chast-3/",
+      "tableIndexes": [
+        0
+      ],
+      "source": "census-only ancestor overflow; not an axe target",
+      "axeTarget": "",
+      "element": {
+        "tag": "div",
+        "classes": [
+          "overflow-x-auto",
+          "mb-10"
+        ],
+        "role": null,
+        "tabIndexAttribute": null,
+        "tabIndexValue": -1,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 358,
+        "scrollWidth": 384,
+        "horizontalOverflow": true,
+        "rect": {
+          "x": 16,
+          "width": 358
+        }
+      },
+      "focusableDescendantCount": 0,
+      "originalScroll": {
+        "left": 0,
+        "top": 0
+      },
+      "responseStatus": 200,
+      "tabNavigation": {
+        "tabReachedTarget": true,
+        "activeTag": "div",
+        "activeId": null,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "arrowRightResult": {
+        "arrowKeptTargetFocused": true,
+        "scrollLeft": 26,
+        "scrollTop": 0,
+        "horizontalScrollDelta": 26
+      }
+    }
+  ],
+  "lotMobileAccessibilityTree": {
+    "route": "/articles/lot-i-sodom/",
+    "responseStatus": 200,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "domTables": [
+      {
+        "tableIndex": 0,
+        "ariaLabel": "Моав и Аммон в линии Лота и Пятикнижии",
+        "captionText": null,
+        "headerDisplay": "none",
+        "headers": [
+          {
+            "text": "Линия",
+            "scope": "col",
+            "display": "table-cell"
+          },
+          {
+            "text": "Бытие 19",
+            "scope": "col",
+            "display": "table-cell"
+          },
+          {
+            "text": "Второзаконие 2 и 23",
+            "scope": "col",
+            "display": "table-cell"
+          }
+        ],
+        "cells": [
+          {
+            "text": "Моав",
+            "dataLabel": null,
+            "generatedLabel": "\"\""
+          },
+          {
+            "text": "Сын старшей дочери Лота; назван отцом моавитян.",
+            "dataLabel": "Бытие 19",
+            "generatedLabel": "\"Бытие 19\""
+          },
+          {
+            "text": "Израилю запрещено отнимать Ар у потомков Лота; позднейшее ограничение связываетс",
+            "dataLabel": "Втор 2 / 23",
+            "generatedLabel": "\"Втор 2 / 23\""
+          },
+          {
+            "text": "Бен-Амми → Аммон",
+            "dataLabel": null,
+            "generatedLabel": "\"\""
+          },
+          {
+            "text": "Сын младшей дочери Лота; назван отцом аммонитян.",
+            "dataLabel": "Бытие 19",
+            "generatedLabel": "\"Бытие 19\""
+          },
+          {
+            "text": "Земля аммонитян также названа данным Богом владением «сынам Лотовым»; дальнейшие",
+            "dataLabel": "Втор 2 / 23",
+            "generatedLabel": "\"Втор 2 / 23\""
+          }
+        ]
+      },
+      {
+        "tableIndex": 1,
+        "ariaLabel": "Три уровня доказательств при обсуждении Содома и Лота",
+        "captionText": null,
+        "headerDisplay": "none",
+        "headers": [
+          {
+            "text": "Уровень",
+            "scope": "col",
+            "display": "table-cell"
+          },
+          {
+            "text": "Что можно утверждать",
+            "scope": "col",
+            "display": "table-cell"
+          },
+          {
+            "text": "Чего нельзя утверждать автоматически",
+            "scope": "col",
+            "display": "table-cell"
+          }
+        ],
+        "cells": [
+          {
+            "text": "Библейский текст",
+            "dataLabel": null,
+            "generatedLabel": "\"\""
+          },
+          {
+            "text": "Содом связан с городами равнины, Цоаром и катастрофой Быт 19; Лот проходит собст",
+            "dataLabel": "Можно",
+            "generatedLabel": "\"Можно\""
+          },
+          {
+            "text": "Получить из текста современную GPS-координату конкретного археологического холма",
+            "dataLabel": "Нельзя",
+            "generatedLabel": "\"Нельзя\""
+          },
+          {
+            "text": "Археология",
+            "dataLabel": null,
+            "generatedLabel": "\"\""
+          },
+          {
+            "text": "Установить древнее поселение, датировку слоёв, хозяйство, разрушение, заброшенно",
+            "dataLabel": "Можно",
+            "generatedLabel": "\"Можно\""
+          },
+          {
+            "text": "Назвать раскопанный город Содомом только потому, что он древний, разрушенный и р",
+            "dataLabel": "Нельзя",
+            "generatedLabel": "\"Нельзя\""
+          },
+          {
+            "text": "Поздняя традиция",
+            "dataLabel": null,
+            "generatedLabel": "\"\""
+          },
+          {
+            "text": "Показать, где позднеантичные общины локализовали память о Лоте, Цоаре и пещере.",
+            "dataLabel": "Можно",
+            "generatedLabel": "\"Можно\""
+          },
+          {
+            "text": "Превратить византийское святилище VI–VII веков в прямое свидетельство события бр",
+            "dataLabel": "Нельзя",
+            "generatedLabel": "\"Нельзя\""
+          }
+        ]
+      }
+    ],
+    "accessibilityTreeTables": [
+      {
+        "tableIndex": 0,
+        "accessibleName": "Моав и Аммон в линии Лота и Пятикнижии",
+        "columnHeaderRoleCount": 0,
+        "rowHeaderRoleCount": 0,
+        "cellRoleCount": 6,
+        "cells": [
+          {
+            "role": "cell",
+            "name": "Моав"
+          },
+          {
+            "role": "cell",
+            "name": "БЫТИЕ 19 Сын старшей дочери Лота; назван отцом моавитян."
+          },
+          {
+            "role": "cell",
+            "name": "ВТОР 2 / 23 Израилю запрещено отнимать Ар у потомков Лота; позднейшее ограничение связывается с конкретным поведением Моава по отношению к Израилю, а не с «виной по крови»."
+          },
+          {
+            "role": "cell",
+            "name": "Бен-Амми → Аммон"
+          },
+          {
+            "role": "cell",
+            "name": "БЫТИЕ 19 Сын младшей дочери Лота; назван отцом аммонитян."
+          },
+          {
+            "role": "cell",
+            "name": "ВТОР 2 / 23 Земля аммонитян также названа данным Богом владением «сынам Лотовым»; дальнейшие ограничения не превращают само происхождение от Лота в наследственную личную вину."
+          }
+        ],
+        "ignoredHeaderNodes": []
+      },
+      {
+        "tableIndex": 1,
+        "accessibleName": "Три уровня доказательств при обсуждении Содома и Лота",
+        "columnHeaderRoleCount": 0,
+        "rowHeaderRoleCount": 0,
+        "cellRoleCount": 9,
+        "cells": [
+          {
+            "role": "cell",
+            "name": "Библейский текст"
+          },
+          {
+            "role": "cell",
+            "name": "МОЖНО Содом связан с городами равнины, Цоаром и катастрофой Быт 19; Лот проходит собственную повествовательную дугу."
+          },
+          {
+            "role": "cell",
+            "name": "НЕЛЬЗЯ Получить из текста современную GPS-координату конкретного археологического холма."
+          },
+          {
+            "role": "cell",
+            "name": "Археология"
+          },
+          {
+            "role": "cell",
+            "name": "МОЖНО Установить древнее поселение, датировку слоёв, хозяйство, разрушение, заброшенность и региональные связи."
+          },
+          {
+            "role": "cell",
+            "name": "НЕЛЬЗЯ Назвать раскопанный город Содомом только потому, что он древний, разрушенный и расположен у Мёртвого моря."
+          },
+          {
+            "role": "cell",
+            "name": "Поздняя традиция"
+          },
+          {
+            "role": "cell",
+            "name": "МОЖНО Показать, где позднеантичные общины локализовали память о Лоте, Цоаре и пещере."
+          },
+          {
+            "role": "cell",
+            "name": "НЕЛЬЗЯ Превратить византийское святилище VI–VII веков в прямое свидетельство события бронзового века."
+          }
+        ],
+        "ignoredHeaderNodes": []
+      }
+    ],
+    "note": "Chromium AX-tree observation only; generated ::before label text appears in cell accessible names, while the display:none thead contributes no columnheader roles. Does not substitute for screen-reader/AT testing."
+  },
+  "externalAttempts": {
+    "mc.yandex.ru": 7
+  },
+  "pageErrors": [],
+  "localHttpErrors": [],
+  "limits": [
+    "The sequential Tab check isolates each target by inserting a temporary sentinel immediately before it; it does not test every preceding/following focus stop in the full page.",
+    "This is Chromium 153 behavior only. The axe rule still flags the targets because scrollable-region keyboard focus behavior differs by browser; Safari/macOS/iOS must be tested separately before closing the finding.",
+    "Chromium accessibility-tree output is not a screen-reader transcript and does not test VoiceOver, NVDA, JAWS, TalkBack, or a physical device.",
+    "Only local production-like dist at the pinned SHA is tested; live deployment verification remains open."
+  ]
+}

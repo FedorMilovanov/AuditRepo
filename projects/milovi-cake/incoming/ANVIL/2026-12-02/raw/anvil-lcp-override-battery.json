@@ -1,0 +1,74 @@
+[
+ {
+  "label": "none (suppressed control)",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "contain:none",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "img willchange/anim off",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "hero transition/opacity off",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "img opacity/transition off",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "photo-bg::after none",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "photo-bg z-index/position reset",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "hero overflow visible",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "img position relative",
+  "imgCandidates": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ }
+]

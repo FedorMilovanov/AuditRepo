@@ -1,0 +1,1447 @@
+{
+ "meta": {
+  "probe": "wave23-rootbg.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T01:50:52.090Z"
+ },
+ "routes": [
+  {
+   "route": "/",
+   "asShipped": {
+    "rootBg": "rgb(14, 9, 5)",
+    "rootColorScheme": "dark",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "(none)",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "#critical-css",
+      "rules": 17,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "style.css",
+      "rules": 1488,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "mc-2026.css",
+      "rules": 183,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 7,
+      "name": "final-fixes.css",
+      "rules": 230,
+      "error": null
+     },
+     {
+      "order": 8,
+      "name": "#mc-fast-init-css",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 9,
+      "name": "<inline style #9>",
+      "rules": 2,
+      "error": null
+     },
+     {
+      "order": 10,
+      "name": "<inline style #10>",
+      "rules": 5,
+      "error": null
+     },
+     {
+      "order": 11,
+      "name": "<inline style #11>",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 12,
+      "name": "fonts-italic.css",
+      "rules": 2,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "#critical-css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --gold: #c9934a; --brown: #3d2b1f; --text: #2c1a10; --text-muted: #9a7a62; --white: #FDFBF7; --z-nav: 100; --z-header: 110; --z-over"
+     },
+     {
+      "sheet": "#critical-css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --text: #f0e4d0; --text-muted: #c8a880; --white: #201508;"
+     },
+     {
+      "sheet": "#critical-css",
+      "cond": "",
+      "idx": 3,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream); overflow-x: hidden;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "text-size-adjust: 100%; background: var(--cream); color-scheme: light;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"] html, html[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 6,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --cream-dark: #ede5d5; --gold: #c9934a; --gold-light: #d4a76a; --gold-ink: #865a24; --gold2: #e8b87a; --gold3: #f0c98a; --gold-glow:"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1103,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --cream-dark: #241808; --gold: #d4a76a; --gold-light: #e8b87a; --gold-ink: #e8b87a; --gold2: #ddb070; --gold3: #e8c080; --gold-glow:"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 62,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream);"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 97,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "light dark",
+      "cream": "",
+      "cssText": "color-scheme: light dark;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "inlineStyleRemoved": {
+    "rootBg": "rgb(14, 9, 5)",
+    "rootColorScheme": "dark",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "(none)",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "#critical-css",
+      "rules": 17,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "style.css",
+      "rules": 1488,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "mc-2026.css",
+      "rules": 183,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 7,
+      "name": "final-fixes.css",
+      "rules": 230,
+      "error": null
+     },
+     {
+      "order": 8,
+      "name": "#mc-fast-init-css",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 9,
+      "name": "<inline style #9>",
+      "rules": 2,
+      "error": null
+     },
+     {
+      "order": 10,
+      "name": "<inline style #10>",
+      "rules": 5,
+      "error": null
+     },
+     {
+      "order": 11,
+      "name": "<inline style #11>",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 12,
+      "name": "fonts-italic.css",
+      "rules": 2,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "#critical-css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --gold: #c9934a; --brown: #3d2b1f; --text: #2c1a10; --text-muted: #9a7a62; --white: #FDFBF7; --z-nav: 100; --z-header: 110; --z-over"
+     },
+     {
+      "sheet": "#critical-css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --text: #f0e4d0; --text-muted: #c8a880; --white: #201508;"
+     },
+     {
+      "sheet": "#critical-css",
+      "cond": "",
+      "idx": 3,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream); overflow-x: hidden;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "text-size-adjust: 100%; background: var(--cream); color-scheme: light;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"] html, html[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 6,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --cream-dark: #ede5d5; --gold: #c9934a; --gold-light: #d4a76a; --gold-ink: #865a24; --gold2: #e8b87a; --gold3: #f0c98a; --gold-glow:"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1103,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --cream-dark: #241808; --gold: #d4a76a; --gold-light: #e8b87a; --gold-ink: #e8b87a; --gold2: #ddb070; --gold3: #e8c080; --gold-glow:"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 62,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream);"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 97,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "light dark",
+      "cream": "",
+      "cssText": "color-scheme: light dark;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "transitionBeforeAblation": {
+    "property": "background-color, color",
+    "duration": "0.35s, 0.35s",
+    "running": 34
+   },
+   "animationsStillRunningAfterSettle": 17
+  },
+  {
+   "route": "/prigorody/",
+   "asShipped": {
+    "rootBg": "rgb(245, 240, 232)",
+    "rootColorScheme": "light",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "background:#f5f0e8;color-scheme:light",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "#anti-fouc",
+      "rules": 3,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "style.css",
+      "rules": 1488,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "mc-2026.css",
+      "rules": 183,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "<inline style #6>",
+      "rules": 32,
+      "error": null
+     },
+     {
+      "order": 7,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 8,
+      "name": "final-fixes.css",
+      "rules": 230,
+      "error": null
+     },
+     {
+      "order": 9,
+      "name": "#mc-fast-init-css",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 10,
+      "name": "<inline style #10>",
+      "rules": 5,
+      "error": null
+     },
+     {
+      "order": 11,
+      "name": "<inline style #11>",
+      "rules": 1,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "html",
+      "bg": "rgb(245, 240, 232)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "background: rgb(245, 240, 232); color-scheme: light;"
+     },
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html[data-theme=\"dark\"]",
+      "bg": "rgb(26, 17, 8)",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "background: rgb(26, 17, 8); color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "text-size-adjust: 100%; background: var(--cream); color-scheme: light;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"] html, html[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 6,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --cream-dark: #ede5d5; --gold: #c9934a; --gold-light: #d4a76a; --gold-ink: #865a24; --gold2: #e8b87a; --gold3: #f0c98a; --gold-glow:"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1103,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --cream-dark: #241808; --gold: #d4a76a; --gold-light: #e8b87a; --gold-ink: #e8b87a; --gold2: #ddb070; --gold3: #e8c080; --gold-glow:"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 62,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream);"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 97,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "light dark",
+      "cream": "",
+      "cssText": "color-scheme: light dark;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "inlineStyleRemoved": {
+    "rootBg": "rgb(26, 17, 8)",
+    "rootColorScheme": "dark",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "(none)",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "#anti-fouc",
+      "rules": 3,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "style.css",
+      "rules": 1488,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "mc-2026.css",
+      "rules": 183,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "<inline style #6>",
+      "rules": 32,
+      "error": null
+     },
+     {
+      "order": 7,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 8,
+      "name": "final-fixes.css",
+      "rules": 230,
+      "error": null
+     },
+     {
+      "order": 9,
+      "name": "#mc-fast-init-css",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 10,
+      "name": "<inline style #10>",
+      "rules": 5,
+      "error": null
+     },
+     {
+      "order": 11,
+      "name": "<inline style #11>",
+      "rules": 1,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "html",
+      "bg": "rgb(245, 240, 232)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "background: rgb(245, 240, 232); color-scheme: light;"
+     },
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html[data-theme=\"dark\"]",
+      "bg": "rgb(26, 17, 8)",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "background: rgb(26, 17, 8); color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "text-size-adjust: 100%; background: var(--cream); color-scheme: light;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"] html, html[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 6,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --cream-dark: #ede5d5; --gold: #c9934a; --gold-light: #d4a76a; --gold-ink: #865a24; --gold2: #e8b87a; --gold3: #f0c98a; --gold-glow:"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1103,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --cream-dark: #241808; --gold: #d4a76a; --gold-light: #e8b87a; --gold-ink: #e8b87a; --gold2: #ddb070; --gold3: #e8c080; --gold-glow:"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 62,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream);"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 97,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "light dark",
+      "cream": "",
+      "cssText": "color-scheme: light dark;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "transitionBeforeAblation": {
+    "property": "background-color, color",
+    "duration": "0.35s, 0.35s",
+    "running": 0
+   },
+   "animationsStillRunningAfterSettle": 0
+  },
+  {
+   "route": "/prigorody/murino/",
+   "asShipped": {
+    "rootBg": "rgb(14, 9, 5)",
+    "rootColorScheme": "dark",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "(none)",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "style.css",
+      "rules": 1488,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "mc-2026.css",
+      "rules": 183,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "final-fixes.css",
+      "rules": 230,
+      "error": null
+     },
+     {
+      "order": 7,
+      "name": "#suburb-a11y-contrast",
+      "rules": 8,
+      "error": null
+     },
+     {
+      "order": 8,
+      "name": "#mc-fast-init-css",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 9,
+      "name": "<inline style #9>",
+      "rules": 2,
+      "error": null
+     },
+     {
+      "order": 10,
+      "name": "<inline style #10>",
+      "rules": 5,
+      "error": null
+     },
+     {
+      "order": 11,
+      "name": "<inline style #11>",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 12,
+      "name": "fonts-italic.css",
+      "rules": 2,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "text-size-adjust: 100%; background: var(--cream); color-scheme: light;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"] html, html[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 6,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --cream-dark: #ede5d5; --gold: #c9934a; --gold-light: #d4a76a; --gold-ink: #865a24; --gold2: #e8b87a; --gold3: #f0c98a; --gold-glow:"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1103,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --cream-dark: #241808; --gold: #d4a76a; --gold-light: #e8b87a; --gold-ink: #e8b87a; --gold2: #ddb070; --gold3: #e8c080; --gold-glow:"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 62,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream);"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 97,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "light dark",
+      "cream": "",
+      "cssText": "color-scheme: light dark;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "inlineStyleRemoved": {
+    "rootBg": "rgb(14, 9, 5)",
+    "rootColorScheme": "dark",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "(none)",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "style.css",
+      "rules": 1488,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "mc-2026.css",
+      "rules": 183,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "final-fixes.css",
+      "rules": 230,
+      "error": null
+     },
+     {
+      "order": 7,
+      "name": "#suburb-a11y-contrast",
+      "rules": 8,
+      "error": null
+     },
+     {
+      "order": 8,
+      "name": "#mc-fast-init-css",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 9,
+      "name": "<inline style #9>",
+      "rules": 2,
+      "error": null
+     },
+     {
+      "order": 10,
+      "name": "<inline style #10>",
+      "rules": 5,
+      "error": null
+     },
+     {
+      "order": 11,
+      "name": "<inline style #11>",
+      "rules": 1,
+      "error": null
+     },
+     {
+      "order": 12,
+      "name": "fonts-italic.css",
+      "rules": 2,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "text-size-adjust: 100%; background: var(--cream); color-scheme: light;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"] html, html[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "color-scheme: dark;"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 6,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --cream-dark: #ede5d5; --gold: #c9934a; --gold-light: #d4a76a; --gold-ink: #865a24; --gold2: #e8b87a; --gold3: #f0c98a; --gold-glow:"
+     },
+     {
+      "sheet": "style.css",
+      "cond": "",
+      "idx": 1103,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#1a1108",
+      "cssText": "--cream: #1a1108; --cream-dark: #241808; --gold: #d4a76a; --gold-light: #e8b87a; --gold-ink: #e8b87a; --gold2: #ddb070; --gold3: #e8c080; --gold-glow:"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 62,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream);"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "cond": "",
+      "idx": 97,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "light dark",
+      "cream": "",
+      "cssText": "color-scheme: light dark;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "transitionBeforeAblation": {
+    "property": "background-color, color",
+    "duration": "0.35s, 0.35s",
+    "running": 20
+   },
+   "animationsStillRunningAfterSettle": 6
+  },
+  {
+   "route": "/certificates/",
+   "asShipped": {
+    "rootBg": "rgb(26, 17, 8)",
+    "rootColorScheme": "dark",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "(none)",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "#anti-fouc",
+      "rules": 3,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "<inline style #2>",
+      "rules": 85,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "#lp-theme-toggle-css",
+      "rules": 10,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "html",
+      "bg": "rgb(245, 240, 232)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "background: rgb(245, 240, 232); color-scheme: light;"
+     },
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html[data-theme=\"dark\"]",
+      "bg": "rgb(26, 17, 8)",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "background: rgb(26, 17, 8); color-scheme: dark;"
+     },
+     {
+      "sheet": "<inline style #2>",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --gold: #896029; --gold-light: #e8c07a; --brown: #3d2b1f; --text: #2c1a10; --text-muted: #7d634f; --white: #FDFBF7; --border: rgba(2"
+     },
+     {
+      "sheet": "<inline style #2>",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream); scroll-behavior: smooth;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "inlineStyleRemoved": {
+    "rootBg": "rgb(26, 17, 8)",
+    "rootColorScheme": "dark",
+    "creamVar": "#0e0905",
+    "textVar": "#f0e4d0",
+    "bodyBg": "rgb(14, 9, 5)",
+    "inlineStyle": "(none)",
+    "sheets": [
+     {
+      "order": 0,
+      "name": "#anti-fouc",
+      "rules": 3,
+      "error": null
+     },
+     {
+      "order": 1,
+      "name": "fonts.css",
+      "rules": 7,
+      "error": null
+     },
+     {
+      "order": 2,
+      "name": "<inline style #2>",
+      "rules": 85,
+      "error": null
+     },
+     {
+      "order": 3,
+      "name": "premium-overrides.css",
+      "rules": 289,
+      "error": null
+     },
+     {
+      "order": 4,
+      "name": "v20-dark-and-fixes.css",
+      "rules": 266,
+      "error": null
+     },
+     {
+      "order": 5,
+      "name": "v20-fixes.css",
+      "rules": 119,
+      "error": null
+     },
+     {
+      "order": 6,
+      "name": "#lp-theme-toggle-css",
+      "rules": 10,
+      "error": null
+     }
+    ],
+    "matchingRules": [
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "html",
+      "bg": "rgb(245, 240, 232)",
+      "bgImportant": false,
+      "colorScheme": "light",
+      "cream": "",
+      "cssText": "background: rgb(245, 240, 232); color-scheme: light;"
+     },
+     {
+      "sheet": "#anti-fouc",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": "html[data-theme=\"dark\"]",
+      "bg": "rgb(26, 17, 8)",
+      "bgImportant": false,
+      "colorScheme": "dark",
+      "cream": "",
+      "cssText": "background: rgb(26, 17, 8); color-scheme: dark;"
+     },
+     {
+      "sheet": "<inline style #2>",
+      "cond": "",
+      "idx": 1,
+      "depth": 0,
+      "sel": ":root",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#f5f0e8",
+      "cssText": "--cream: #f5f0e8; --gold: #896029; --gold-light: #e8c07a; --brown: #3d2b1f; --text: #2c1a10; --text-muted: #7d634f; --white: #FDFBF7; --border: rgba(2"
+     },
+     {
+      "sheet": "<inline style #2>",
+      "cond": "",
+      "idx": 2,
+      "depth": 0,
+      "sel": "html",
+      "bg": "var(--cream)",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "",
+      "cssText": "background: var(--cream); scroll-behavior: smooth;"
+     },
+     {
+      "sheet": "v20-dark-and-fixes.css",
+      "cond": "",
+      "idx": 0,
+      "depth": 0,
+      "sel": "[data-theme=\"dark\"]",
+      "bg": "",
+      "bgImportant": false,
+      "colorScheme": "",
+      "cream": "#0e0905",
+      "cssText": "--cream: #0e0905; --cream-dark: #120c06; --white: #1a1108; --card-bg: #1c1309; --bg-dark: #080503; --text: #f0e4d0; --text-muted: #c8a880; --brown: #f"
+     }
+    ]
+   },
+   "transitionBeforeAblation": {
+    "property": "background-color, color",
+    "duration": "0.35s, 0.35s",
+    "running": 1
+   },
+   "animationsStillRunningAfterSettle": 1
+  }
+ ],
+ "shots": [
+  {
+   "route": "/",
+   "path": "/tmp/arena-browser/w23-dark-home-390.png"
+  },
+  {
+   "route": "/prigorody/",
+   "path": "/tmp/arena-browser/w23-dark-prigorody-390.png"
+  },
+  {
+   "route": "/prigorody/murino/",
+   "path": "/tmp/arena-browser/w23-dark-prigorody-murino-390.png"
+  },
+  {
+   "route": "/certificates/",
+   "path": "/tmp/arena-browser/w23-dark-certificates-390.png"
+  }
+ ]
+}

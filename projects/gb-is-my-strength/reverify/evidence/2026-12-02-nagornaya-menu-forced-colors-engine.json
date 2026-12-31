@@ -1,0 +1,216 @@
+{
+ "fixture": {
+  "cssOrder": [
+   "nagornaya/tw.min.css",
+   "css/site.css",
+   "css/floating-cluster.css",
+   "css/nagornaya-mobile-toc.css",
+   "css/command-palette.css",
+   "css/mobile-hotfix.css"
+  ],
+  "viewport": {
+   "w": 390,
+   "h": 700
+  },
+  "control": "same markup, id=menuBtnCtrl (forced-colors rules target #menuBtn only)"
+ },
+ "phases": {
+  "normal": {
+   "menuBtnCtrl": {
+    "btnBg": "rgb(41, 37, 36)",
+    "btnBorderTop": "0px solid rgb(229, 231, 235)",
+    "barBg": "rgb(255, 255, 255)",
+    "barH": "2px",
+    "barW": "20px",
+    "btnW": "36px",
+    "btnH": "30px",
+    "pixels": {
+     "w": 36,
+     "h": 30,
+     "cornerPixel": "rgb(249,247,243)",
+     "distinctColors": 86,
+     "top": [
+      [
+       "rgb(41,37,36)",
+       868
+      ],
+      [
+       "rgb(254,254,254)",
+       19
+      ],
+      [
+       "rgb(253,253,253)",
+       18
+      ],
+      [
+       "rgb(254,253,253)",
+       11
+      ]
+     ]
+    }
+   },
+   "menuBtn": {
+    "btnBg": "rgb(41, 37, 36)",
+    "btnBorderTop": "0px solid rgb(229, 231, 235)",
+    "barBg": "rgb(255, 255, 255)",
+    "barH": "2px",
+    "barW": "20px",
+    "btnW": "36px",
+    "btnH": "30px",
+    "pixels": {
+     "w": 36,
+     "h": 30,
+     "cornerPixel": "rgb(248,246,241)",
+     "distinctColors": 75,
+     "top": [
+      [
+       "rgb(41,37,36)",
+       868
+      ],
+      [
+       "rgb(254,254,254)",
+       35
+      ],
+      [
+       "rgb(253,253,254)",
+       14
+      ],
+      [
+       "rgb(253,253,253)",
+       13
+      ]
+     ]
+    }
+   }
+  },
+  "forcedColors": {
+   "menuBtnCtrl": {
+    "btnBg": "rgb(255, 255, 255)",
+    "btnBorderTop": "0px solid rgb(0, 0, 0)",
+    "barBg": "rgb(255, 255, 255)",
+    "barH": "2px",
+    "barW": "20px",
+    "btnW": "36px",
+    "btnH": "30px",
+    "pixels": {
+     "w": 36,
+     "h": 30,
+     "cornerPixel": "rgb(254,254,253)",
+     "distinctColors": 51,
+     "top": [
+      [
+       "rgb(254,254,254)",
+       249
+      ],
+      [
+       "rgb(253,253,253)",
+       129
+      ],
+      [
+       "rgb(254,254,253)",
+       90
+      ],
+      [
+       "rgb(254,253,254)",
+       81
+      ]
+     ]
+    }
+   },
+   "menuBtn": {
+    "btnBg": "rgb(255, 255, 255)",
+    "btnBorderTop": "1px solid rgb(0, 0, 0)",
+    "barBg": "rgb(0, 0, 0)",
+    "barH": "2px",
+    "barW": "20px",
+    "btnW": "38px",
+    "btnH": "32px",
+    "pixels": {
+     "w": 38,
+     "h": 32,
+     "cornerPixel": "rgb(253,253,252)",
+     "distinctColors": 110,
+     "top": [
+      [
+       "rgb(254,254,254)",
+       213
+      ],
+      [
+       "rgb(0,0,0)",
+       196
+      ],
+      [
+       "rgb(253,253,253)",
+       107
+      ],
+      [
+       "rgb(253,254,254)",
+       74
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "verdict": {
+  "control_bars_invisible": false,
+  "test_bars_visible": true,
+  "test_bar_computed": "rgb(0, 0, 0)",
+  "control_bar_computed": "rgb(255, 255, 255)",
+  "test_btn_border": "1px solid rgb(0, 0, 0)",
+  "control_btn_border": "0px solid rgb(0, 0, 0)"
+ },
+ "focusProbe": {
+  "none": {
+   "menuBtnCtrl": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "total": 1080
+   },
+   "menuBtn": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "total": 1080
+   },
+   "focus": {
+    "active": "menuBtn",
+    "outline": "solid 2px rgb(122, 46, 46)",
+    "matchesFocusVisible": true
+   }
+  },
+  "active": {
+   "menuBtnCtrl": {
+    "w": 36,
+    "h": 32,
+    "darkPixels": 0,
+    "total": 1152
+   },
+   "menuBtn": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 255,
+    "total": 1216
+   },
+   "focus": {
+    "active": "menuBtn",
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)",
+    "matchesFocusVisible": true
+   }
+  }
+ },
+ "witness": {
+  "browser": "Chromium 153.0.8010.0 via @sparticuz/chromium@153.0.0 + playwright@1.64.1 (headless, --no-sandbox --disable-dev-shm-usage), Debian 12 x86_64 libs /tmp/arena-browser/libs/lib",
+  "productHead": "2dfd80191f27c777f329a7507d6994ae9d978ffc",
+  "fixture": "exact #menuBtn markup (NagornayaChast1PageChrome.astro:99-103) + real nagornaya/tw.min.css, css/site.css, css/floating-cluster.css, css/nagornaya-mobile-toc.css, css/command-palette.css, css/mobile-hotfix.css; body.gbs-world.nagornaya-page; viewport 390x700; control = identical markup with id=menuBtnCtrl (forced-colors rules target #menuBtn only)",
+  "result": "forcedColors=active: control bars/button all rgb(255,255,255), border 0px, 0 dark pixels (affordance lost); #menuBtn bars CanvasText=rgb(0,0,0), border 1px solid rgb(0,0,0), 255 dark pixels; :focus-visible outline solid 2px in both modes",
+  "notTested": [
+   "built routes (astro build)",
+   "open/close menu action",
+   "light/dark/pointer/touch regression",
+   "physical Windows HCM (emulation only)",
+   "Firefox/WebKit"
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "policy": {
+  "url": "/privacy/",
+  "lastUpdatedLine": "26 октября 2026 года",
+  "wordCount": 383,
+  "claims": [
+   "Google Analytics 4 and Яндекс.Метрика load only after explicit consent; before that no requests to their servers are made",
+   "on the homepage and the bento page GA may collect at most one LCP value per load",
+   "the LCP event contains only numeric intervals, page type and release version - no order text, contacts or image address",
+   "declining does not restrict catalogue, cart, viewing works or checkout",
+   "after the choice a 'Конфиденциальность' button appears on every page"
+  ]
+ },
+ "runtimeProbe": {
+  "method": "Chromium 158, gzip mirror :8081, 390x844; request listener on google-analytics|googletagmanager|mc.yandex; gtag events captured",
+  "results": [
+   {
+    "route": "/",
+    "choice": "Разрешить аналитику",
+    "analyticsRequestsBefore": 0,
+    "after": 2
+   },
+   {
+    "route": "/gallery/",
+    "choice": "Разрешить аналитику",
+    "analyticsRequestsBefore": 0,
+    "after": 2
+   },
+   {
+    "route": "/",
+    "choice": "Без аналитики",
+    "analyticsRequestsBefore": 0,
+    "after": 0
+   },
+   {
+    "route": "/bento-torty/",
+    "choice": "Разрешить аналитику",
+    "events": [
+     "default",
+     "config",
+     "web_vital_lcp"
+    ]
+   }
+  ],
+  "implementationNotes": [
+   "LCP observer exists only for / and /bento-torty/ (startLcpTracking route guard), matching the policy text",
+   "LCP payload fields: lcp_ms, lcp_page, lcp_element (hero|other), lcp_consent, lcp_release (40-hex or 'unverified'), lcp_viewport, lcp_ttfb_ms, lcp_navigation, lcp_resource_end_ms",
+   "the resource URL is used locally via getEntriesByName and never placed in the payload",
+   "tracking stops on the first trusted click/keydown or on visibility hidden, and refuses prerendered navigations"
+  ]
+ },
+ "observation": {
+  "title": "The privacy policy page says 'Последнее обновление: 26 октября 2026 года'; the file was added in c02678a dated 2026-12-02, and the same commit introduced the web_vital_lcp payload the policy describes.",
+  "whyItMatters": "A stale own 'updated' date on a consent document sits directly beside a consent banner that cites it ('политике конфиденциальности'). The published date reads five weeks earlier than the document itself.",
+  "confidence": "file addition date is exact (git log --diff-filter=A); the intended publication date is unknown, so this is 'inconsistent', not 'false'"
+ },
+ "verifiedPositive": "The consent gate is real, not decorative: 0 analytics requests before choice on every probed route, 0 after 'Без аналитики', and the policy's LCP-route restriction matches the code exactly."
+}

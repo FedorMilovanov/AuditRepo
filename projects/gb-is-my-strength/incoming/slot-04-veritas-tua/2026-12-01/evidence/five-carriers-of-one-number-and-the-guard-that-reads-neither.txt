@@ -1,0 +1,45 @@
+A. FIVE CARRIERS OF ONE NUMBER
+   PageHead     8
+   rail         15
+   series.json  15
+   manifest     15
+   MDX          15
+   distinct values: [8, 15]   -> DISAGREE
+
+B. THE PAGE'S OWN ARITHMETIC
+   wordCount 1597 / 180 wpm = 8.87 -> 9 min
+   distance to PageHead 8: 1 min   to majority 15: 6 min
+
+C. THE GUARD HAS REAL COMPARISON LOGIC
+   read-time-drift                      present
+   search-manifest-read-time-drift      present
+   search-js-fallback-read-time-drift   present
+   related-card-read-time-drift         present
+   assertEqual                          present
+   canonicalForRoute                    present
+
+D. BUT THE COMPARISON IS BYPASSED FOR THIS ROUTE
+   profile found        : True
+   legacyStatus         : reference-only  (explicit=True)
+   classification       : non-authoritative
+   legacyIsAuthoritative: False
+
+E. THE FALLBACK RETURNS THE MANIFEST WITHOUT READING THE PAGE
+   exact bypass present in source: True
+   -> `fallback` is the search-manifest value; the delivered page is never opened
+
+F. AND THERE IS NO BUILT HTML TO READ ANYWAY
+   dist/ exists: False
+
+control A — five carriers, one says 8 and four say 15 (5 carriers) : OK
+control B — the page's own wordCount backs 8, not 15 (real ~9 min) : OK
+control C — the guard contains comparison logic, not presence checks : OK
+control D — that logic is bypassed here (legacyStatus=reference-only, non-authoritative) : OK
+control E — the bypass returns the manifest value without opening the page : OK
+control F — no dist/ exists, so the HTML branch has no HTML : OK
+
+VERDICT: §BC's carriers are confirmed — 8 against 15, and the page's own
+         wordCount backs the 8. But its mechanism claim is wrong: the guard
+         does compare, then steps aside for exactly this class of route and
+         compares the manifest to itself. The green means «the page was not
+         consulted», not «the values agree».

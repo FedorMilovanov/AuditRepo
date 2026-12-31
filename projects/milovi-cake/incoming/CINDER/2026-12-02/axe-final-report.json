@@ -1,0 +1,334 @@
+{
+ "mobile360 light /": [],
+ "mobile360 light /svadebnye-torty/": [
+  {
+   "id": "landmark-complementary-is-top-level",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "aside"
+   ]
+  }
+ ],
+ "mobile360 light /prigorody/murino/": [],
+ "mobile360 light /prigorody/gatchina/": [],
+ "mobile360 light /gallery/": [],
+ "mobile360 light /meringue-roll/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 45,
+   "targets": [
+    ".hero-photo",
+    ".hero-eyebrow",
+    "h1"
+   ]
+  }
+ ],
+ "mobile360 light /certificates/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 4,
+   "targets": [
+    ".hero",
+    ".trust-section:nth-child(5)",
+    ".timeline-section"
+   ]
+  }
+ ],
+ "mobile360 light /bento-torty/": [],
+ "mobile360 light /o-konditere/": [],
+ "mobile360 dark /": [],
+ "mobile360 dark /svadebnye-torty/": [
+  {
+   "id": "landmark-complementary-is-top-level",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "aside"
+   ]
+  }
+ ],
+ "mobile360 dark /prigorody/murino/": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "nodes": 3,
+   "targets": [
+    ".city-story__lead",
+    ".city-story__text > p:nth-child(2)",
+    ".city-story__text > p:nth-child(3)"
+   ]
+  }
+ ],
+ "mobile360 dark /prigorody/gatchina/": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "nodes": 3,
+   "targets": [
+    ".city-story__lead",
+    ".city-story__text > p:nth-child(2)",
+    ".city-story__text > p:nth-child(3)"
+   ]
+  }
+ ],
+ "mobile360 dark /gallery/": [],
+ "mobile360 dark /meringue-roll/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 45,
+   "targets": [
+    ".hero-photo",
+    ".hero-eyebrow",
+    "h1"
+   ]
+  }
+ ],
+ "mobile360 dark /certificates/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 4,
+   "targets": [
+    ".hero",
+    ".trust-section:nth-child(5)",
+    ".timeline-section"
+   ]
+  }
+ ],
+ "mobile360 dark /bento-torty/": [],
+ "mobile360 dark /o-konditere/": [],
+ "desktop light /": [
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 14,
+   "targets": [
+    ".fill-tooltip:nth-child(28)",
+    ".fill-tooltip:nth-child(29)",
+    ".fill-tooltip:nth-child(30)"
+   ]
+  }
+ ],
+ "desktop light /svadebnye-torty/": [
+  {
+   "id": "landmark-complementary-is-top-level",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "aside"
+   ]
+  }
+ ],
+ "desktop light /prigorody/murino/": [
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 14,
+   "targets": [
+    ".fill-tooltip:nth-child(20)",
+    ".fill-tooltip:nth-child(21)",
+    ".fill-tooltip:nth-child(22)"
+   ]
+  }
+ ],
+ "desktop light /prigorody/gatchina/": [
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 14,
+   "targets": [
+    ".fill-tooltip:nth-child(20)",
+    ".fill-tooltip:nth-child(21)",
+    ".fill-tooltip:nth-child(22)"
+   ]
+  }
+ ],
+ "desktop light /gallery/": [],
+ "desktop light /meringue-roll/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 44,
+   "targets": [
+    ".hero-photo",
+    ".hero-eyebrow",
+    "h1"
+   ]
+  }
+ ],
+ "desktop light /certificates/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 4,
+   "targets": [
+    ".hero",
+    ".trust-section:nth-child(5)",
+    ".timeline-section"
+   ]
+  }
+ ],
+ "desktop light /bento-torty/": [],
+ "desktop light /o-konditere/": [],
+ "desktop dark /": [
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 14,
+   "targets": [
+    ".fill-tooltip:nth-child(28)",
+    ".fill-tooltip:nth-child(29)",
+    ".fill-tooltip:nth-child(30)"
+   ]
+  }
+ ],
+ "desktop dark /svadebnye-torty/": [
+  {
+   "id": "landmark-complementary-is-top-level",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "aside"
+   ]
+  }
+ ],
+ "desktop dark /prigorody/murino/": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "nodes": 3,
+   "targets": [
+    ".city-story__lead",
+    ".city-story__text > p:nth-child(2)",
+    ".city-story__text > p:nth-child(3)"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 14,
+   "targets": [
+    ".fill-tooltip:nth-child(20)",
+    ".fill-tooltip:nth-child(21)",
+    ".fill-tooltip:nth-child(22)"
+   ]
+  }
+ ],
+ "desktop dark /prigorody/gatchina/": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "nodes": 3,
+   "targets": [
+    ".city-story__lead",
+    ".city-story__text > p:nth-child(2)",
+    ".city-story__text > p:nth-child(3)"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 14,
+   "targets": [
+    ".fill-tooltip:nth-child(20)",
+    ".fill-tooltip:nth-child(21)",
+    ".fill-tooltip:nth-child(22)"
+   ]
+  }
+ ],
+ "desktop dark /gallery/": [],
+ "desktop dark /meringue-roll/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 44,
+   "targets": [
+    ".hero-photo",
+    ".hero-eyebrow",
+    "h1"
+   ]
+  }
+ ],
+ "desktop dark /certificates/": [
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "nodes": 1,
+   "targets": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "nodes": 4,
+   "targets": [
+    ".hero",
+    ".trust-section:nth-child(5)",
+    ".timeline-section"
+   ]
+  }
+ ],
+ "desktop dark /bento-torty/": [],
+ "desktop dark /o-konditere/": []
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "2026-12-15-w20d-cleanup-identity-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "method": "Six disposable subprocesses exercise the real atexit cleanup on normal interpreter exit: empty replacement, symlink replacement, ordinary cleanup, successful receipt, refused write after replacement, plus a source contract check. No repository/user file is touched.",
+  "controls": {
+    "sourceBindsFstatLstatIdentity": true,
+    "emptyReplacementPreserved": true,
+    "symlinkReplacementPreserved": true,
+    "ordinaryCleanupStillWorks": true,
+    "successfulReceiptPreserved": true,
+    "writeRefusesReplacement": true,
+    "coldStartSyntax": true
+  },
+  "unittest": {
+    "args": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "returncode": 0,
+    "stdoutTail": "",
+    "stderrTail": "test_cleanup_source_binds_descriptor_identity (test_cleanup_identity.CleanupIdentityRegression.test_cleanup_source_binds_descriptor_identity) ... ok\ntest_empty_replacement_is_not_deleted (test_cleanup_identity.CleanupIdentityRegression.test_empty_replacement_is_not_deleted) ... ok\ntest_ordinary_cleanup_still_removes_reserved_empty_file (test_cleanup_identity.CleanupIdentityRegression.test_ordinary_cleanup_still_removes_reserved_empty_file) ... ok\ntest_successful_receipt_is_preserved (test_cleanup_identity.CleanupIdentityRegression.test_successful_receipt_is_preserved) ... ok\ntest_symlink_replacement_is_not_deleted (test_cleanup_identity.CleanupIdentityRegression.test_symlink_replacement_is_not_deleted) ... ok\ntest_write_refuses_replacement_without_deleting_it (test_cleanup_identity.CleanupIdentityRegression.test_write_refuses_replacement_without_deleting_it) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.212s\n\nOK\n"
+  },
+  "compile": {
+    "args": [
+      "/usr/bin/python3",
+      "-m",
+      "py_compile",
+      "verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py"
+    ],
+    "returncode": 0,
+    "stdoutTail": "",
+    "stderrTail": ""
+  },
+  "independentPositiveRecovery": "Comment 7747047017 supplies a separate real W13 dependency recovery result; it is not a live-agent validation or merge certificate."
+}

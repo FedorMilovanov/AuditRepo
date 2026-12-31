@@ -1,0 +1,13 @@
+light /meringue-roll/ nodes=3 .split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(1) > .ingredient-name | p:nth-child(6) | .footer-col:nth-child(4) > p:nth-child(7)
+light /call/ nodes=2 h1 | a[href="/"]
+light /404.html nodes=4 body > p | .btn-home | .btn-wa | .brand
+light / nodes=0
+light /certificates/ nodes=0
+light /svadebnye-torty/ nodes=0
+dark /meringue-roll/ nodes=0
+dark /call/ nodes=0
+dark /404.html nodes=1 .btn-home
+dark / nodes=0
+dark /certificates/ nodes=0
+dark /svadebnye-torty/ nodes=0
+WROTE /tmp/arena-browser/light-contrast-adjudication.json

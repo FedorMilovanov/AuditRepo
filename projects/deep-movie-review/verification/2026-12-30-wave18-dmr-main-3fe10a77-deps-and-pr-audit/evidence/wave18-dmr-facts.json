@@ -1,0 +1,224 @@
+{
+  "repo": "FedorMilovanov/DeepMovieReview",
+  "headSha": "3fe10a77fac158440652f0cd7a3960dca8fb4a06",
+  "auditedAtUtc": "2026-12-30T10:24:10.642Z",
+  "packageOverrides": {
+    "minimatch": "11.0.10"
+  },
+  "lockSemverAndMinimatchPins": [
+    {
+      "path": "node_modules/@guidepup/setup/node_modules/semver",
+      "version": "7.8.5",
+      "dev": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+      "version": "7.8.6",
+      "dev": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/minimatch",
+      "version": "11.0.10",
+      "dev": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/semver",
+      "version": "6.3.1",
+      "dev": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/sharp/node_modules/semver",
+      "version": "7.8.5",
+      "dev": false,
+      "optional": true
+    }
+  ],
+  "ciBlockingAuditSteps": [
+    {
+      "lineNumber": 67,
+      "text": "        run: npm audit --audit-level=info"
+    },
+    {
+      "lineNumber": 70,
+      "text": "        run: npm audit --omit=dev --audit-level=info"
+    }
+  ],
+  "npmAuditAll": {
+    "exitCode": 1,
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 11,
+        "high": 0,
+        "critical": 0,
+        "total": 11
+      },
+      "dependencies": {
+        "prod": 89,
+        "dev": 322,
+        "optional": 149,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 448
+      }
+    },
+    "advisories": {
+      "@eslint/config-array": {
+        "severity": "moderate",
+        "range": "",
+        "via": [
+          "minimatch"
+        ]
+      },
+      "@typescript-eslint/eslint-plugin": {
+        "severity": "moderate",
+        "range": "8.73.1-alpha.0 - 8.74.0",
+        "via": [
+          "@typescript-eslint/type-utils",
+          "@typescript-eslint/utils"
+        ]
+      },
+      "@typescript-eslint/parser": {
+        "severity": "moderate",
+        "range": "8.73.1-alpha.0 - 8.74.0",
+        "via": [
+          "@typescript-eslint/typescript-estree"
+        ]
+      },
+      "@typescript-eslint/type-utils": {
+        "severity": "moderate",
+        "range": "8.73.1-alpha.0 - 8.74.0",
+        "via": [
+          "@typescript-eslint/typescript-estree",
+          "@typescript-eslint/utils"
+        ]
+      },
+      "@typescript-eslint/typescript-estree": {
+        "severity": "moderate",
+        "range": "",
+        "via": [
+          "minimatch"
+        ]
+      },
+      "@typescript-eslint/utils": {
+        "severity": "moderate",
+        "range": "8.73.1-alpha.0 - 8.74.0",
+        "via": [
+          "@typescript-eslint/typescript-estree"
+        ]
+      },
+      "eslint": {
+        "severity": "moderate",
+        "range": "",
+        "via": [
+          "minimatch"
+        ]
+      },
+      "eslint-plugin-jsx-a11y-x": {
+        "severity": "moderate",
+        "range": "",
+        "via": [
+          "minimatch"
+        ]
+      },
+      "minimatch": {
+        "severity": "moderate",
+        "range": "11.0.0 - 11.0.24",
+        "via": [
+          {
+            "name": "minimatch",
+            "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+            "url": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
+            "severity": "moderate",
+            "range": ">=11.0.0 <11.0.25"
+          }
+        ]
+      },
+      "semver": {
+        "severity": "moderate",
+        "range": "6.0.0 - 6.3.1 || 7.0.0 - 7.8.5",
+        "via": [
+          {
+            "name": "semver",
+            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+            "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+            "severity": "moderate",
+            "range": ">=7.0.0 <7.8.6"
+          },
+          {
+            "name": "semver",
+            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+            "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+            "severity": "moderate",
+            "range": ">=6.0.0 <6.3.2"
+          }
+        ]
+      },
+      "typescript-eslint": {
+        "severity": "moderate",
+        "range": "8.72.2-alpha.0 - 8.72.2 || 8.73.1-alpha.0 - 8.74.0",
+        "via": [
+          "@typescript-eslint/eslint-plugin",
+          "@typescript-eslint/parser",
+          "@typescript-eslint/typescript-estree",
+          "@typescript-eslint/utils"
+        ]
+      }
+    }
+  },
+  "npmAuditProdOnly": {
+    "exitCode": 1,
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 0,
+        "critical": 0,
+        "total": 1
+      },
+      "dependencies": {
+        "prod": 89,
+        "dev": 322,
+        "optional": 149,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 448
+      }
+    },
+    "advisories": {
+      "semver": {
+        "severity": "moderate",
+        "range": "7.0.0 - 7.8.5",
+        "via": [
+          {
+            "name": "semver",
+            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+            "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+            "severity": "moderate",
+            "range": ">=7.0.0 <7.8.6"
+          }
+        ]
+      }
+    }
+  },
+  "pureNodeContractTests": {
+    "exitCode": 0,
+    "summaryLines": [
+      "# tests 12",
+      "# pass 12",
+      "# fail 0"
+    ]
+  },
+  "existingMatrixRowConfirmation": {
+    "movieEvidenceUnrecordedPresent": true,
+    "movieReaderGlobalMeasuredValues": true,
+    "movieReaderRawBlockIdCheck": true,
+    "moviePdfCountOnlyCheck": true
+  }
+}

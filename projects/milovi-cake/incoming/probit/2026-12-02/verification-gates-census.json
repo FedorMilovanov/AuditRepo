@@ -1,0 +1,86 @@
+{
+  "wave": 24,
+  "product": "milovi-cake",
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "measured": "2026-12-03",
+  "headline": "The product ships its own quality gate suite and it passes; the one warning cluster it emits was already in this intake, and re-deriving it independently reproduced wave 1 to the byte",
+
+  "verdict": "no new defect; wave 1 section 1.5 re-verified",
+
+  "own_gate_suite_run_here": {
+    "note": "run against the anchor, not read as documentation",
+    "results": [
+      { "script": "scripts/a11y_static.py", "result": "OK — 34 HTML documents" },
+      { "script": "scripts/faq_contract.py", "result": "OK, no output" },
+      { "script": "scripts/ip_copy_contract.py", "result": "PASS" },
+      { "script": "scripts/video_schema_contract.py", "result": "OK — 9 VideoObject entries, 8 self-hosted verified against 16 provenance-backed videos" },
+      { "script": "scripts/check_prigorody_uniqueness.py", "result": "OK — 14 pages, mean Jaccard 0.591 (limit 0.62), max 0.614 (limit 0.68), min city text 122 words (limit 120)" },
+      { "script": "scripts/sync_prigorody_sitemap.py", "result": "synchronized" },
+      { "script": "scripts/sync_sitemap_lastmod.py --check", "result": "OK — 29 URLs match content hashes" },
+      { "script": "scripts/analytics_contract.py", "result": "OK — one loader, no legacy UI, exact workflow pins" },
+      { "script": "scripts/release_contract.py", "result": "OK — 16 exact asset revisions across 14 labels" },
+      { "script": "scripts/run_contract_tests.py", "result": "113 tests, OK, 4.5 s" },
+      { "script": "scripts/audit.py", "result": "PASSED — 0 errors, 12 warnings, 45 passed checks" },
+      { "script": "scripts/check_prigorody_idempotent.py", "result": "OK — 14 generated pages idempotent" }
+    ],
+    "significance": "This is not a hobby repo. It has an executable contract suite, and it is green on the audit anchor."
+  },
+
+  "audit_warnings_triaged": {
+    "total": 12,
+    "buckets": {
+      "payload_budgets": ["gzip CSS 124 398 B vs budget 100 000", "gzip JS 117 751 B vs budget 80 000", "gzip CSS+JS 242 149 B vs budget 180 000"],
+      "unreferenced_media": "9 lines, all img/meringue_roll*",
+      "already_reported": "wave 1 section 1.5 — unreferenced media, at a larger figure than the audit prints"
+    }
+  },
+
+  "reverification_of_wave1_1_5": {
+    "claim_in_wave1": "12 unreferenced files, 962 172 bytes; the audit gate prints only a top-10 slice and only 3 of its printed lines overlap",
+    "re_derived_here": {
+      "scan_of_meringue_roll_family": "60 files on disk, 2 863 003 bytes total",
+      "zero_reference_files_found": 10,
+      "zero_reference_total_bytes": 844043,
+      "list": ["meringue_roll.avif 117 660", "meringue_roll-hero-d2x.webp 105 982", "meringue_roll_4.avif 103 779", "meringue_roll_6.avif 96 113", "meringue_roll_5.avif 87 711", "meringue_roll-hero-d.webp 85 772", "meringue_roll_3.avif 75 538", "meringue_roll-hero-m2x.webp 71 550", "meringue_roll-hero-m.webp 50 332", "meringue_roll_2.avif 49 606"]
+    },
+    "agreement_with_wave1": "the first nine match wave 1's list byte for byte; the tenth (meringue_roll.avif, 117 660 B) is the one wave 1 already explains the audit omits"
+  },
+
+  "why_the_audit_omits_meringue_roll_avif": {
+    "mechanism": "scripts/audit.py builds its reference haystack from .html/.css/.js/.cjs/.mjs/.json/.xml/.txt/.md/.py/.svg/.yml, excluding only audit/. Three non-code files mention the filename and thereby mark it referenced.",
+    "suppressing_files": ["docs/LCP_DIAGNOSIS_2026-10-25.md", "docs/MOBILE_AUDIT_MERINGUE_ROLL_2026-11-16.md", "scripts/lighthouse_regressions.py"],
+    "note": "wave 1 predicted exactly this: 'the gate's own false-positive logic (audit_dir exclusion) has no equivalent for scripts/'. Re-derived independently, including that docs/ adds two more such mentions."
+  },
+
+  "hero_fallback_gap": {
+    "markup": "<picture><source type=image/avif media=max-1024 srcset=m.avif 820w, m2x.avif 1024w><source type=image/avif media=min-1025 srcset=d.avif 760w, d2x.avif 1024w><img src=meringue_roll.webp></picture>",
+    "measured_requests": [
+      { "viewport": "390x844 DPR2", "requested": "meringue_roll-hero-m.avif", "natural": "390x214", "rendered_px": 390 },
+      { "viewport": "800x900 DPR2", "requested": "meringue_roll-hero-m2x.avif", "natural": "800x439", "rendered_px": 800 },
+      { "viewport": "1440x900 DPR2", "requested": "meringue_roll-hero-d2x.avif", "natural": "720x900", "rendered_px": 720 }
+    ],
+    "unused_webp_partners": [
+      { "avif": "meringue_roll-hero-m.avif 820x450", "webp": "meringue_roll-hero-m.webp 820x450", "dims_match": true },
+      { "avif": "meringue_roll-hero-m2x.avif 1024x562", "webp": "meringue_roll-hero-m2x.webp 1024x562", "dims_match": true },
+      { "avif": "meringue_roll-hero-d.avif 760x950", "webp": "meringue_roll-hero-d.webp 760x950", "dims_match": true },
+      { "avif": "meringue_roll-hero-d2x.avif 1024x1280", "webp": "meringue_roll-hero-d2x.webp 1024x1280", "dims_match": true }
+    ],
+    "consequence": "No <source type=image/webp> exists, so any browser without AVIF falls straight through to a single 92 KB meringue_roll.webp regardless of viewport, discarding the whole 4-breakpoint set. The fallbacks that would fix it already exist, are correctly sized, and are currently counted as 'unreferenced media'.",
+    "declared_vs_actual": "<img> declares width=960 height=1080; the AVIF actually painted at 390 is 390x214 and at 1440 is 720x900",
+    "status": "ALREADY IN WAVE 1 section 1.5 — including the 960x1080 vs actual mismatch and the CLS 0.000 measurement. Not re-reported as new."
+  },
+
+  "self_correction": {
+    "what_happened": "I began this wave by treating the audit's 'unreferenced media' warnings as an unexamined gap and built a finding around 727 KB of dead meringue_roll assets plus the missing WebP fallback.",
+    "why_it_was_wrong": "grep of my own intake showed wave 1 section 1.5 already documents the same leak at a larger figure (962 172 B / 12 files), the same mechanism, the same 960x1080 mismatch and the same scripts/ haystack flaw.",
+    "action_taken": "did not publish it as new; recorded as independent re-verification instead, and noted the tenth file and the two docs/ mentions as the only additions.",
+    "lesson": "before writing a finding, grep the intake for the same nouns - my own earlier waves are the most likely place a 'new' defect already lives."
+  },
+
+  "boundaries": [
+    "No live re-read: milovicake.ru, release.json and french.milovicake.ru remain unreachable from this sandbox.",
+    "The gate suite was run against a local clone; its PASS does not certify the deployed site.",
+    "AVIF absence testing was notional (no non-AVIF browser available here); the fall-through behaviour is inferred from the <picture> source list, which contains only image/avif sources plus the single <img>, and is deterministic per the HTML spec.",
+    "Payload budget warnings (gzip CSS/JS) are the owner's declared budgets, not a standard; I am not calling them defects."
+  ]
+}

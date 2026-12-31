@@ -1,0 +1,523 @@
+{
+ "generatedAt": "2026-12-23T15:46:40.067Z",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "rightColumn": [
+  {
+   "theme": "light",
+   "before": {
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hide-right n",
+    "hideRight": true,
+    "researchRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "researchDisplay": "none",
+    "researchVisible": false,
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "DIV#quizPlaceholder",
+     "ARTICLE",
+     "MAIN#main-content",
+     "DIV#content",
+     "DIV",
+     "BODY"
+    ],
+    "quizFlexDir": "row"
+   },
+   "layoutControls": [
+    {
+     "cls": "",
+     "aria": "Развернуть «Аналитика»",
+     "text": "",
+     "rect": {
+      "x": 1255.7,
+      "y": 24,
+      "w": 44,
+      "h": 44
+     }
+    },
+    {
+     "cls": "gb-icon gb-theme-toggle",
+     "aria": "Тема",
+     "text": "Тема",
+     "rect": {
+      "x": 1257.7,
+      "y": 88,
+      "w": 40,
+      "h": 40
+     }
+    },
+    {
+     "cls": "gb-icon",
+     "aria": "Поиск",
+     "text": "Поиск",
+     "rect": {
+      "x": 1257.7,
+      "y": 138,
+      "w": 40,
+      "h": 40
+     }
+    },
+    {
+     "cls": "gb-ember gbs-rail-ember",
+     "aria": "Озвучка",
+     "text": "",
+     "rect": {
+      "x": 1261.7,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 0.75×",
+     "text": "0.75×",
+     "rect": {
+      "x": 1210.8,
+      "y": 131.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn is-active",
+     "aria": "Скорость 1×",
+     "text": "1×",
+     "rect": {
+      "x": 1210.8,
+      "y": 157.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 1.25×",
+     "text": "1.25×",
+     "rect": {
+      "x": 1210.8,
+      "y": 183.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 1.5×",
+     "text": "1.5×",
+     "rect": {
+      "x": 1210.8,
+      "y": 209.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 1.75×",
+     "text": "1.75×",
+     "rect": {
+      "x": 1210.8,
+      "y": 235.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 2×",
+     "text": "2×",
+     "rect": {
+      "x": 1210.8,
+      "y": 262,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-save",
+     "aria": "Добавить в Избранное",
+     "text": "",
+     "rect": {
+      "x": 1257.7,
+      "y": 238,
+      "w": 40,
+      "h": 40
+     }
+    },
+    {
+     "cls": "gb-icon",
+     "aria": "Наверх",
+     "text": "",
+     "rect": {
+      "x": 1049.5,
+      "y": 702,
+      "w": 40,
+      "h": 40
+     }
+    }
+   ],
+   "toggle": {
+    "x": 269.515625,
+    "y": 26.5,
+    "aria": "Свернуть оглавление",
+    "cls": "reader-rail-fold-toggle"
+   },
+   "afterToggle": {
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hide-right n",
+    "hideRight": true,
+    "researchRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "researchDisplay": "none",
+    "researchVisible": false,
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "DIV#quizPlaceholder",
+     "ARTICLE",
+     "MAIN#main-content",
+     "DIV#content",
+     "DIV",
+     "BODY"
+    ],
+    "quizFlexDir": "row"
+   },
+   "quizPosAfterToggle": {
+    "x": 682.9921875,
+    "y": 25288.34375,
+    "inResearch": false
+   },
+   "afterOpen": {
+    "open": false,
+    "summaryRect": {
+     "y": 25266.3,
+     "bottom": 25310.3
+    },
+    "innerRect": {
+     "y": 25310.3,
+     "h": 370.8,
+     "bottom": 25681.1
+    },
+    "innerAboveSummary": false,
+    "quizFlexDir": "row",
+    "innerPos": "static"
+   }
+  },
+  {
+   "theme": "dark",
+   "before": {
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hide-right n",
+    "hideRight": true,
+    "researchRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "researchDisplay": "none",
+    "researchVisible": false,
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "DIV#quizPlaceholder",
+     "ARTICLE",
+     "MAIN#main-content",
+     "DIV#content",
+     "DIV",
+     "BODY"
+    ],
+    "quizFlexDir": "row"
+   },
+   "layoutControls": [
+    {
+     "cls": "",
+     "aria": "Развернуть «Аналитика»",
+     "text": "",
+     "rect": {
+      "x": 1255.7,
+      "y": 24,
+      "w": 44,
+      "h": 44
+     }
+    },
+    {
+     "cls": "gb-icon gb-theme-toggle",
+     "aria": "Тема",
+     "text": "Тема",
+     "rect": {
+      "x": 1257.7,
+      "y": 88,
+      "w": 40,
+      "h": 40
+     }
+    },
+    {
+     "cls": "gb-icon",
+     "aria": "Поиск",
+     "text": "Поиск",
+     "rect": {
+      "x": 1257.7,
+      "y": 138,
+      "w": 40,
+      "h": 40
+     }
+    },
+    {
+     "cls": "gb-ember gbs-rail-ember",
+     "aria": "Озвучка",
+     "text": "",
+     "rect": {
+      "x": 1261.7,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 0.75×",
+     "text": "0.75×",
+     "rect": {
+      "x": 1210.8,
+      "y": 131.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn is-active",
+     "aria": "Скорость 1×",
+     "text": "1×",
+     "rect": {
+      "x": 1210.8,
+      "y": 157.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 1.25×",
+     "text": "1.25×",
+     "rect": {
+      "x": 1210.8,
+      "y": 183.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 1.5×",
+     "text": "1.5×",
+     "rect": {
+      "x": 1210.8,
+      "y": 209.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 1.75×",
+     "text": "1.75×",
+     "rect": {
+      "x": 1210.8,
+      "y": 235.9,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-ember-expand__btn",
+     "aria": "Скорость 2×",
+     "text": "2×",
+     "rect": {
+      "x": 1210.8,
+      "y": 262,
+      "w": 42.2,
+      "h": 22.1
+     }
+    },
+    {
+     "cls": "gb-save",
+     "aria": "Добавить в Избранное",
+     "text": "",
+     "rect": {
+      "x": 1257.7,
+      "y": 238,
+      "w": 40,
+      "h": 40
+     }
+    },
+    {
+     "cls": "gb-icon",
+     "aria": "Наверх",
+     "text": "",
+     "rect": {
+      "x": 1049.5,
+      "y": 702,
+      "w": 40,
+      "h": 40
+     }
+    }
+   ],
+   "toggle": {
+    "x": 269.515625,
+    "y": 26.5,
+    "aria": "Свернуть оглавление",
+    "cls": "reader-rail-fold-toggle"
+   },
+   "afterToggle": {
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hide-right n",
+    "hideRight": true,
+    "researchRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "researchDisplay": "none",
+    "researchVisible": false,
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "DIV#quizPlaceholder",
+     "ARTICLE",
+     "MAIN#main-content",
+     "DIV#content",
+     "DIV",
+     "BODY"
+    ],
+    "quizFlexDir": "row"
+   },
+   "quizPosAfterToggle": {
+    "x": 682.9921875,
+    "y": 25288.34375,
+    "inResearch": false
+   },
+   "afterOpen": {
+    "open": false,
+    "summaryRect": {
+     "y": 25266.3,
+     "bottom": 25310.3
+    },
+    "innerRect": {
+     "y": 25310.3,
+     "h": 370.8,
+     "bottom": 25681.1
+    },
+    "innerAboveSummary": false,
+    "quizFlexDir": "row",
+    "innerPos": "static"
+   }
+  }
+ ],
+ "keyboard": [
+  {
+   "where": "mobile-speed",
+   "focused": {
+    "active": "reader-mobile-speed-badge mobile-spdbadge",
+    "outline": "none 3px"
+   },
+   "afterEnter": {
+    "optionsVisible": 6,
+    "activeCls": "reader-mobile-speed-badge mobile-spdbadge",
+    "activeVal": null
+   },
+   "afterArrows": [
+    {
+     "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing",
+     "activeVal": null,
+     "outline": "none"
+    },
+    {
+     "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing",
+     "activeVal": null,
+     "outline": "none"
+    },
+    {
+     "activeCls": "gbs-world gb-cluster-series-active gb-cluster-sing",
+     "activeVal": null,
+     "outline": "none"
+    }
+   ],
+   "afterFinalEnter": {
+    "chipText": "1×",
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "activeCls": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "where": "desktop-ember-tab",
+   "stops": [
+    {
+     "tag": "BUTTON",
+     "cls": "gb-ember-expand__btn",
+     "text": "0.75×",
+     "op": "0.757505",
+     "vis": "visible",
+     "outline": "solid 2px",
+     "rect": {
+      "w": 49.3,
+      "h": 25.8
+     }
+    }
+   ],
+   "enterOnInvisible": {
+    "badgeText": "0.75×",
+    "playAria": "Озвучка"
+   }
+  }
+ ],
+ "quizAnomaly": [
+  {
+   "attempt": 1,
+   "stateBefore": {
+    "scrollY": 34918,
+    "summaryRect": {
+     "y": 553.8,
+     "bottom": 597.8
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "cls": "mobile-btoc-section"
+    }
+   },
+   "after": {
+    "scrollY": 0,
+    "open": false,
+    "summaryY": 553.8,
+    "innerY": 597.8,
+    "innerH": 590.1,
+    "viewportH": 600
+   }
+  },
+  {
+   "attempt": 2,
+   "stateBefore": {
+    "scrollY": 34918,
+    "summaryRect": {
+     "y": 553.8,
+     "bottom": 597.8
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "cls": "mobile-btoc-section"
+    }
+   },
+   "after": {
+    "scrollY": 0,
+    "open": false,
+    "summaryY": 553.8,
+    "innerY": 597.8,
+    "innerH": 590.1,
+    "viewportH": 600
+   }
+  }
+ ]
+}

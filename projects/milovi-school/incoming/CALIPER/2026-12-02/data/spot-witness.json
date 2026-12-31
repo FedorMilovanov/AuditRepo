@@ -1,0 +1,39 @@
+{
+ "schemaVersion": 1,
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "measured": "2026-12-02",
+ "purpose": "W3 artifact / W2 source spot-witness for CALIPER-MS-01, independent of the browser harness that produced the finding: (a) the built CSS really ships content-visibility:auto + contain-intrinsic-size:1px 340px; (b) the built home page really ships the absolute overlay body inside an overflow-hidden card; (c) the resulting card height at 390 px never equals the declared intrinsic height.",
+ "W3_built_css": {
+  "file": "dist/_astro/*.css (the BaseLayout/global stylesheet bundle)",
+  "declaration": ".cat-img-card-lux{content-visibility:auto;contain-intrinsic-size:1px 340px;border:1px solid transparent;...}",
+  "source_of_truth": "src/styles/global.css:773-775",
+  "sha_note": "dist/_astro/BaseLayout.D27Jf6bU.css, matched string: content-visibility:auto;contain-intrinsic-size:1px 340px;border:1px solid #0000"
+ },
+ "W3_built_html": {
+  "file": "dist/index.html",
+  "card_markup": "button.cat-img-card.cat-img-card-lux.reveal > div.cat-card-img-wrap-lux({\"aspect-[16/10]\"}) > img + div.cat-overlay-lux + div.cat-card-body-lux({absolute inset-x-0 bottom-0 p-9})",
+  "in_flow_children_of_button": 1,
+  "note": "the only in-flow child is the aspect-[16/10] media box, so the button's natural height is width/1.6 and the text block can only overflow it."
+ },
+ "measured_card_heights_vs_declared_intrinsic": {
+  "320": 170,
+  "360": 195,
+  "375": 204,
+  "390": 213,
+  "414": 228,
+  "430": 238,
+  "768": 225,
+  "1024": 300,
+  "1440": 380,
+  "declared_replacement": 340,
+  "consequence": "Below 1024 px the reserved 340 px is larger than the real box, so the section collapses once the cards render (the browser matrix reads 320: -345 px, 360: -295, 375: -414, 390: -129, 640: -0 because no collapse is observed at that height, 768/1024/1440: 0). At 1024 and 1440 the real box (300 / 380 px) is close to or larger than the reservation, so there is no collapse."
+ },
+ "W2_source_walk": [
+  "src/styles/global.css:773-775 (.cat-img-card-lux intrinsic size)",
+  "src/components/MainCategories.tsx:122 (grid-cols-1 sm:grid-cols-2 wrapper)",
+  "src/components/MainCategories.tsx:137 (aspect-[16/10] media box = the only in-flow child)",
+  "src/components/MainCategories.tsx:164 (cat-card-body-lux absolute inset-x-0 bottom-0)",
+  "src/components/MainCategories.tsx:130 (overflow-hidden on the button)"
+ ],
+ "claim_boundary": "Artifact and source witness only. It does not re-measure the runtime shift; that is the W4 reading in browser-matrix.json F2/F3."
+}

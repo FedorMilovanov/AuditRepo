@@ -1,0 +1,2 @@
+b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba  webkit-debian-12.zip
+fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4  webkit-debian12-libs.tar.gz

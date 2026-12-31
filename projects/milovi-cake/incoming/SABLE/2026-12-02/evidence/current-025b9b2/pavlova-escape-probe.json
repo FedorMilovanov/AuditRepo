@@ -1,0 +1,641 @@
+{
+  "schema": "sable-pavlova-attribute-escape-probe-v1",
+  "productSha": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "origin": "http://localhost:8091",
+  "browser": "Chromium 153.0.8010.0 / Playwright 1.64.1",
+  "viewport": "390x844 mobile touch",
+  "checkedAt": "2026-12-02T18:29:08.451Z",
+  "routesChecked": 15,
+  "results": [
+    {
+      "route": "/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/gatchina/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/kolpino/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/krasnoe-selo/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/kronshtadt/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/kudrovo/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/lomonosov/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/murino/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/pavlovsk/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/peterhof/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/pushkin/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/sestroretsk/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/shushary/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/tosno/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/vsevolozhsk/",
+      "cardPresent": true,
+      "h3": "Пирожное \"Павлова\"",
+      "imgs": [
+        "Пирожное ",
+        "Пирожное ",
+        "Пирожное "
+      ],
+      "buttons": [
+        "Предыдущее фото — Пирожное ",
+        "Следующее фото — Пирожное "
+      ],
+      "malformedAttributeCount": 5,
+      "malformed": [
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "IMG",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Павлова\"\"",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

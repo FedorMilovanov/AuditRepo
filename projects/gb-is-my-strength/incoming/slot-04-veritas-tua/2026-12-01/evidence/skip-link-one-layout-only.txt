@@ -1,0 +1,39 @@
+SKIP LINKS ACROSS THE TRACKED TREE
+  pages scanned                          : 55
+  pages with a skip link                 : 38
+    resolving to an id that exists       : 38
+    resolving to a missing id            : 0
+  pages with a <main> element            : 47
+  delivered pages with NO skip link      : 14
+    of those, also with NO <main>        : 5
+
+THE DELIVERED PAGES WITHOUT A SKIP LINK
+  /karty/avraam/                               <main>=NO 
+  /karty/early-church/                         <main>=yes
+  /karty/                                      <main>=NO 
+  /karty/ishod/                                <main>=NO 
+  /karty/maccabim/                             <main>=yes
+  /karty/melachim/                             <main>=yes
+  /karty/pavel/                                <main>=yes
+  /karty/revelation/                           <main>=yes
+  /karty/shoftim/                              <main>=yes
+  /karty/shvatim/                              <main>=yes
+  /karty/yeshua/                               <main>=yes
+  /konfessii/                                  <main>=yes
+  /konfessii/russkij-baptizm/                  <main>=NO 
+  /map/                                        <main>=NO 
+
+WHY: THEY DO NOT USE THE LAYOUT THAT HAS IT
+  BaseLayout.astro renders the link      : True
+    at line                              : 188
+  /map/, /karty/*, /konfessii/* write their own <html> and never render it.
+
+THE CONTRACT THAT DOES ASSERT IT
+  articles-editorial-contract.mjs asserts it : True
+  and computes over exactly one document — /articles/.
+  No rule in audit-pro.js mentions skip-link at all: False
+
+control A — where the link exists it works : OK (38 resolve, 0 broken)
+control B — the omission is a fixed, countable population : OK (14)
+control C — five pages have neither the link nor a target : OK (5)
+control D — the only assertion covers one page, and no global rule exists : OK

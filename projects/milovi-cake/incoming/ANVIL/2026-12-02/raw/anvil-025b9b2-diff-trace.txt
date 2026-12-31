@@ -1,0 +1,53 @@
+=== ANVIL wave-7c: source trace of live-head perf diff 025b9b2 (Milovi_Cake) ===
+Commit: 025b9b241c0d51156157f54f7f65320918dc7179 "fix(perf): eliminate redundant scroll and dock layout work"
+Delta: js/main.js +72/-17; index.html + 16 prigorody pages = JS revision bump only
+(js/main.js?v=20261128r02 -> ?v=20261202r03); sw.js CACHE_NAME r192 -> r195 + precache entry;
+tests/back-to-top.spec.js +136; tests/cart-accessibility.spec.js +81. CSS: zero delta
+(build_pages_artifact.py at 025b9b2 emits identical CSS sha256-12 set, e.g. gallery-2026.css
+f907f331ba25 == c02678ae build).
+
+--- listener matrix at 025b9b2 (js/main.js:2231-2242) ---
+scroll            -> _syncScrollState(false)        [never gated; position always syncs]
+resize            -> _syncScrollState(true)         [dirty + frame]
+orientationchange -> _syncScrollState(true) @220ms
+load / pageshow   -> _syncScrollState(true)
+visibilitychange  -> _syncScrollState(true) when visible
+ResizeObserver(documentElement) -> _syncScrollState(true, true)  [frame skipped iff geometryOnly && _scrollAtTop]
+initial           -> _syncScrollState(true)
+
+_syncScrollState(refreshTotal, geometryOnly):
+  refreshTotal -> _scrollTotalDirty = true; _bttRowsInvalidate()
+  skip if _scrollTicking || (geometryOnly && _scrollAtTop)
+  else one rAF -> _syncScrollUi()
+
+_syncScrollUi():
+  y = max(0, scrollY); _scrollAtTop = (y === 0)
+  btt visibility toggle at y > 600
+  if (y > 0 && _scrollTotalDirty) _syncScrollTotal()   [measurement deferred into first nonzero frame]
+  p = total>0 ? min(1, y/total) : 0; width write only when p !== _scrollLastProgress
+  dashoffset write only when string changed
+
+--- eight edge sequences traced (all sound) ---
+1. y=0, RO storms during content growth: frames skipped; at y=0 p==0 and visibility==false
+   regardless of total -> no observable staleness.
+2. Height changed at top, then first user scroll: scroll -> (false) -> frame -> y>0 && dirty ->
+   _syncScrollTotal() measures inside that same frame -> progress correct on first moving frame
+   (single deferred layout read, not per-callback).
+3. Mid-page (y>0) document resize: RO (true,true) -> _scrollAtTop false -> frame -> measures.
+4. bfcache restore at nonzero y: pageshow (true) -> frame -> y>0 && dirty -> measures.
+5. Race RO callback while _scrollTicking==true: skipped, but the already-scheduled frame runs
+   _syncScrollUi which measures if y>0 (dirty was set) -> no lost update.
+6. _scrollAtTop staleness: only updated in frames; any y 0->N transition fires scroll -> frame ->
+   refresh. Worst case a geometry-only frame is skipped while a scroll frame is pending -> the
+   pending frame performs the same sync.
+7. Dock RO: entry.borderBoxSize read with legacy-shape fallback (borderBox[0] || borderBox),
+   blockSize validated finite, else gBCR inside the callback (layout clean there); latest height
+   coalesced into ONE rAF write of --mc-dock-h (dockResizeFrame/dockResizeHeight pair) ->
+   one-frame-late CSS var update is the deliberate trade, cosmetic bound.
+8. syncDockHeight() argumentless callers (pageshow path): Number.isFinite(undefined)===false ->
+   gBCR fallback preserved.
+
+Verdict: verified-source NEGATIVE — no defect found in the live perf diff.
+Not executed: the commit's own new/extended playwright tests (sandbox lacks the product browser
+stack; faked-registry runs are a recorded dead end). CI claims ("five-workflow QA", "eight paired
+TBT improvements") not independently read (artifact blob EOF limitation).

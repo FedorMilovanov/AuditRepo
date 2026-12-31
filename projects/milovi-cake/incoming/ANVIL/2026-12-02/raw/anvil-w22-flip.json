@@ -1,0 +1,527 @@
+{
+ "probe": "wave22-flip",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "rows": [
+  {
+   "path": "/prigorody/",
+   "cells": [
+    {
+     "id": "baseline",
+     "snap": {
+      "html": "clip/visible",
+      "body": "hidden/hidden",
+      "docH": 2709,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow-x:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 2709,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow-x:hidden",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/hidden",
+      "docH": 2709,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 2709,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "body overflow:visible",
+     "snap": {
+      "html": "clip/visible",
+      "body": "visible/visible",
+      "docH": 2709,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "body overflow:hidden",
+     "snap": {
+      "html": "clip/visible",
+      "body": "hidden/hidden",
+      "docH": 2709,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "both visible (html+body)",
+     "snap": {
+      "html": "visible/visible",
+      "body": "visible/visible",
+      "docH": 2709,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both hidden (html+body)",
+     "snap": {
+      "html": "hidden/hidden",
+      "body": "hidden/hidden",
+      "docH": 2709,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "class removed",
+     "snap": {
+      "html": "clip/visible",
+      "body": "clip/visible",
+      "docH": 2709,
+      "y": 0,
+      "locked": false
+     },
+     "wheel": 600
+    }
+   ]
+  },
+  {
+   "path": "/prigorody/murino/",
+   "cells": [
+    {
+     "id": "baseline",
+     "snap": {
+      "html": "clip/visible",
+      "body": "hidden/hidden",
+      "docH": 11427,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "html overflow-x:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 11427,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow-x:hidden",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/hidden",
+      "docH": 11427,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "html overflow:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 11427,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "body overflow:visible",
+     "snap": {
+      "html": "clip/visible",
+      "body": "visible/visible",
+      "docH": 11427,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "body overflow:hidden",
+     "snap": {
+      "html": "clip/visible",
+      "body": "hidden/hidden",
+      "docH": 11427,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both visible (html+body)",
+     "snap": {
+      "html": "visible/visible",
+      "body": "visible/visible",
+      "docH": 11427,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both hidden (html+body)",
+     "snap": {
+      "html": "hidden/hidden",
+      "body": "hidden/hidden",
+      "docH": 11427,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "class removed",
+     "snap": {
+      "html": "clip/visible",
+      "body": "clip/visible",
+      "docH": 11427,
+      "y": 0,
+      "locked": false
+     },
+     "wheel": 600
+    }
+   ]
+  },
+  {
+   "path": "/",
+   "cells": [
+    {
+     "id": "baseline",
+     "snap": {
+      "html": "clip/visible",
+      "body": "hidden/hidden",
+      "docH": 12039,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "html overflow-x:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 12708,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow-x:hidden",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/hidden",
+      "docH": 12708,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "html overflow:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 12708,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "body overflow:visible",
+     "snap": {
+      "html": "clip/visible",
+      "body": "visible/visible",
+      "docH": 12708,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "body overflow:hidden",
+     "snap": {
+      "html": "clip/visible",
+      "body": "hidden/hidden",
+      "docH": 12708,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both visible (html+body)",
+     "snap": {
+      "html": "visible/visible",
+      "body": "visible/visible",
+      "docH": 12708,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both hidden (html+body)",
+     "snap": {
+      "html": "hidden/hidden",
+      "body": "hidden/hidden",
+      "docH": 12708,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "class removed",
+     "snap": {
+      "html": "clip/visible",
+      "body": "clip/visible",
+      "docH": 12708,
+      "y": 0,
+      "locked": false
+     },
+     "wheel": 600
+    }
+   ]
+  },
+  {
+   "path": "/gallery/",
+   "cells": [
+    {
+     "id": "baseline",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 6443,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow-x:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 6443,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow-x:hidden",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/hidden",
+      "docH": 6443,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "html overflow:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 6443,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "body overflow:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "visible/visible",
+      "docH": 6443,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "body overflow:hidden",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 6443,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "both visible (html+body)",
+     "snap": {
+      "html": "visible/visible",
+      "body": "visible/visible",
+      "docH": 6443,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both hidden (html+body)",
+     "snap": {
+      "html": "hidden/hidden",
+      "body": "hidden/hidden",
+      "docH": 6443,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "class removed",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/auto",
+      "docH": 6443,
+      "y": 0,
+      "locked": false
+     },
+     "wheel": 600
+    }
+   ]
+  },
+  {
+   "path": "/otzyvy/",
+   "cells": [
+    {
+     "id": "baseline",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/hidden",
+      "docH": 5664,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "html overflow-x:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 5664,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "html overflow-x:hidden",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/hidden",
+      "docH": 5664,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "html overflow:visible",
+     "snap": {
+      "html": "visible/visible",
+      "body": "hidden/hidden",
+      "docH": 5664,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "body overflow:visible",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "visible/visible",
+      "docH": 5664,
+      "y": 0,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "body overflow:hidden",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/hidden",
+      "docH": 5664,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both visible (html+body)",
+     "snap": {
+      "html": "visible/visible",
+      "body": "visible/visible",
+      "docH": 5664,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 600
+    },
+    {
+     "id": "both hidden (html+body)",
+     "snap": {
+      "html": "hidden/hidden",
+      "body": "hidden/hidden",
+      "docH": 5664,
+      "y": 600,
+      "locked": true
+     },
+     "wheel": 0
+    },
+    {
+     "id": "class removed",
+     "snap": {
+      "html": "hidden/auto",
+      "body": "hidden/auto",
+      "docH": 5664,
+      "y": 0,
+      "locked": false
+     },
+     "wheel": 600
+    }
+   ]
+  }
+ ]
+}

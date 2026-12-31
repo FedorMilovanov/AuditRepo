@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-02T20:09:16.981Z",
+  "rule": "axe-core wcag2a/wcag2aa/wcag21aa/wcag22aa only (no best-practice)",
+  "viewport": "1440x900",
+  "rows": [
+    {
+      "theme": "light",
+      "path": "/articles/genin-tarte-au-citron-canon/",
+      "wcagViolations": [
+        "target-size×2"
+      ]
+    },
+    {
+      "theme": "light",
+      "path": "/canon/",
+      "wcagViolations": []
+    },
+    {
+      "theme": "light",
+      "path": "/about/",
+      "wcagViolations": []
+    },
+    {
+      "theme": "light",
+      "path": "/",
+      "wcagViolations": [
+        "color-contrast×2"
+      ]
+    },
+    {
+      "theme": "dark",
+      "path": "/articles/genin-tarte-au-citron-canon/",
+      "wcagViolations": [
+        "target-size×2"
+      ]
+    },
+    {
+      "theme": "dark",
+      "path": "/canon/",
+      "wcagViolations": []
+    },
+    {
+      "theme": "dark",
+      "path": "/about/",
+      "wcagViolations": []
+    },
+    {
+      "theme": "dark",
+      "path": "/",
+      "wcagViolations": [
+        "color-contrast×2"
+      ]
+    }
+  ]
+}

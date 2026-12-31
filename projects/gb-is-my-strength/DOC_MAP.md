@@ -24,6 +24,7 @@ collect evidence
 | Fact | Owner | Notes |
 |---|---|---|
 | Current Product code, HEAD, open PRs, branches, CI and deploy | `FedorMilovanov/gb-is-my-strength` | inspect immediately before Product work |
+| Рабочие прототипы | [Каталог разработок](../../references/prototype-lab/CATALOG.md) | Исходники и тесты хранятся в `prototype/<experiment>/` или в указанной ветке. Перед продолжением проверьте владельца и последнюю версию. |
 | Raw observations and anchor-specific evidence | `incoming/<agent>/<date>/` | evidence; not automatic current truth |
 | Current/package verification | `verification/` | multi-witness or package synthesis when useful |
 | Significant re-verification | `reverify/` | current applicability, conflict or high-risk recheck |
@@ -31,14 +32,9 @@ collect evidence
 | **Program completion roadmap** | `PROGRAM_CLOSURE_MATRIX.md` | editorial/research/publication/rights/retirement waves required for whole-project closure; not a defect matrix |
 | Reusable root-cause context | `verified/SYSTEM_THEMES.md` | context, not automatically active work |
 | Optional non-mandatory improvements | `WORK_QUEUE.md` | performance/refactor/polish candidates; not a second matrix |
-| **Работающие прототипы и образцы для продолжения** | `prototype/<experiment>/` + [Отдел разработок](../../references/PROTOTYPE_LAB.md) | **исходники**, исполняемые проекты, проверенный UI/3D, branch/PR, QA и checkpoint; не словесные предложения и не второй Product |
 | Retired/superseded/closed material | `legacy/` | searchable reference, never an active backlog |
 | Older raw historical collections | `archive/` | evidence/archive only |
 | Stable project orientation | `README.md` | no volatile global HEAD mirror |
-
-## Отдел разработок и аудит — разные контуры
-
-Если уже существует реальный HTML/React/Canvas/Three.js образец (Grok reader, Atlas/Sozvezdie, HOREB 3D), его дальнейшее **кодовое** развитие ведётся в `prototype/` с project README/agent checkpoint, одной активной веткой и PR; обзор и общие правила — [Отдел разработок](../../references/PROTOTYPE_LAB.md). Если есть только идея — это `WORK_QUEUE.md` или Research. Ни реальный прототип, ни открытый draft PR автоматически не дают публикационного допуска или разрешения менять Product.
 
 ## MASTER ownership
 
@@ -99,3 +95,7 @@ Before Product work:
 2. identify the owner/shared files;
 3. do not create a competing SYSTEM lane;
 4. if an active owner already covers the root, attach/sequence the matrix work to that owner instead.
+
+## Arena tooling (W17, 2026-12-14)
+
+For reusable Arena environment instructions, start at [AuditRepo README](../../README.md), then [Environment & Capability Guide](../../references/ARENA_AGENT_MASTER_PROMPT.md) §5.2 and [Capability Matrix](../../references/CAPABILITY_MATRIX.md). Keep project-specific constraints in this file; dated wave reports are evidence and navigation, not a second set of instructions.

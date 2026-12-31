@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:4316/gallery/",
+  "scores": {
+    "performance": 0.88,
+    "accessibility": 1,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  "lcp": 1506.286,
+  "tbt": 474.5,
+  "cls": 0,
+  "fcp": 1208.92875,
+  "si": 1488.8789715000007,
+  "clsItems": [],
+  "shifts": [],
+  "responsive": 606047,
+  "a11y": [
+    "errors-in-console"
+  ]
+}

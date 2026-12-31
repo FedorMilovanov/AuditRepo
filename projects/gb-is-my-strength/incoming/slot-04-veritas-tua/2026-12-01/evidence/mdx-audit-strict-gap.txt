@@ -1,0 +1,27 @@
+== ARM A: how many of the rules can fail the build? ==
+   BAD_PATTERNS declared      : 9  ['footnote-source-glue', 'year-glue', 'layout-coordinates-leak', 'blockquote-inline', 'heading-inline', 'ukrainian-minute', 'spurgeon-typo', 'mixed-word-glue', 'double-label']
+   routed to errors (the rest go to warnings): 2  ['ukrainian-minute', 'spurgeon-typo']
+   chain invocation           : node scripts/mdx-structure-audit.js
+   -> 7 of 9 rules are WARNING-class, and without --strict a warning
+      cannot change the exit code.
+
+== ARM D: does each rule match the example in its own description? ==
+   year-glue        '2016Франциск'         -> true
+   double-label     'Gillism Gillism'      -> true
+   mixed-word-glue  'труженикаnister'      -> false
+
+== ARM B: a WARNING-class defect in a complete tree ==
+   plain invocation : exit 0 | 71 files, 0 errors, 1 warnings
+   with --strict    : exit 1
+   the defect was FOUND and printed; without --strict it still exits 0
+
+== ARM C: the two ERROR rules, against the words they name ==
+   literal /Спердген/     exit 1 | errors 1
+   boundary /\bмін\b/     exit 0 | errors 0
+
+VERDICT: nine rules. Two are routed to errors; the chain runs without
+  --strict, so the other seven can only write a line into a log. Of the
+  two that can fail, one (/\bмін\b/) cannot match Cyrillic at all. Eight
+  of nine rules cannot stop a release, and one more cannot see its subject.
+  One flag — --strict, which the script already implements — would move
+  all seven warnings into the exit code.

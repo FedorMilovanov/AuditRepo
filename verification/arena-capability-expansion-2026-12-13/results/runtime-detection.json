@@ -1,0 +1,166 @@
+{
+  "binaries": {
+    "ffmpeg-npm": {
+      "bytes": 68174760,
+      "exists": true,
+      "lddMissing": [],
+      "path": "/tmp/arena-w11-runtime/node_modules/@ffmpeg-installer/linux-x64/ffmpeg",
+      "sha256": "6d0c625dbd3f604ed2618981ba6fee7e29678855ab741d654cfc9effb0226624",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "versionProbe": {
+        "command": [
+          "/tmp/arena-w11-runtime/node_modules/@ffmpeg-installer/linux-x64/ffmpeg",
+          "-version"
+        ],
+        "exitCode": 0,
+        "stderrHead": "",
+        "stdoutHead": "ffmpeg version N-47683-g0e8eb07980-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2018 the FFmpeg developers\nbuilt with gcc 6.3.0 (Debian 6.3.0-18+deb9u1) 20170516\nconfiguration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc-6 --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3",
+        "stdoutSha256": "a9255a4ef5871295e29035679b33e0b8b71409d2c8dbfe525a81e60bf7deb076"
+      }
+    },
+    "ffprobe-npm": {
+      "bytes": 78926144,
+      "exists": true,
+      "lddMissing": [],
+      "path": "/tmp/arena-w11-runtime/node_modules/@ffprobe-installer/linux-x64/ffprobe",
+      "sha256": "576c21674291ec1948d507ea8ab0d78eb6621a0be8c6f1a6db0f50c5fcb1e0f9",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "versionProbe": {
+        "command": [
+          "/tmp/arena-w11-runtime/node_modules/@ffprobe-installer/linux-x64/ffprobe",
+          "-version"
+        ],
+        "exitCode": 0,
+        "stderrHead": "",
+        "stdoutHead": "ffprobe version N-66595-gc2b38619c0-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2023 the FFmpeg developers\nbuilt with gcc 8 (Debian 8.3.0-6)\nconfiguration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable",
+        "stdoutSha256": "7b57ceefb4285d9659f14772dea2edf6d6af232929e31f760c20110d90b48697"
+      }
+    },
+    "firefox-binary": {
+      "exists": false,
+      "path": "/tmp/arena-w11-runtime/node_modules/firefox-binary/firefox/firefox",
+      "status": "NOT_TESTED"
+    },
+    "node-linux-x64": {
+      "bytes": 124819136,
+      "exists": true,
+      "lddMissing": [],
+      "path": "/tmp/arena-w11-runtime/node_modules/node-linux-x64/bin/node",
+      "sha256": "e6ec2c188d83d813f81f2de8aea084d74dce603ac1abedd0a30ad941b10087b2",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "versionProbe": {
+        "command": [
+          "/tmp/arena-w11-runtime/node_modules/node-linux-x64/bin/node",
+          "--version"
+        ],
+        "exitCode": 0,
+        "stderrHead": "",
+        "stdoutHead": "v22.22.3",
+        "stdoutSha256": "28d5d468fcfe77594f84d719d1550610e3ff0904f1601e7d0e93325244965451"
+      }
+    }
+  },
+  "catalogVersion": "2026-12-13-w11-1",
+  "containerProbe": {
+    "exitCode": 0,
+    "path": "/home/user/AuditRepo/verification/arena-capability-expansion-2026-12-13/results/container-probe.json"
+  },
+  "environmentProbe": {
+    "exitCode": 0,
+    "path": "/home/user/AuditRepo/verification/arena-capability-expansion-2026-12-13/results/environment.json"
+  },
+  "generatedAt": "2026-12-13T22:01:29Z",
+  "missingDependencies": [],
+  "nodeModules": {
+    "@sparticuz/chromium": {
+      "path": "/tmp/arena-w11-runtime/node_modules/@sparticuz/chromium/package.json",
+      "present": false
+    },
+    "@tesseract.js-data/eng": {
+      "path": "/tmp/arena-w11-runtime/node_modules/@tesseract.js-data/eng/package.json",
+      "sha256": "b603509212196b5d09e10519bf252c1e344b79704d065e0d62886846f8554c80",
+      "version": "1.0.0"
+    },
+    "espeak-ng": {
+      "path": "/tmp/arena-w11-runtime/node_modules/espeak-ng/package.json",
+      "sha256": "0eaa0878cdde25f945abda8c1ce0b9bb2ee942d3c64cd32162d6a4bd352c7936",
+      "version": "1.0.2"
+    },
+    "pandoc-wasm": {
+      "path": "/tmp/arena-w11-runtime/node_modules/pandoc-wasm/package.json",
+      "sha256": "be8e74efb7c0707c4c37b1284461942d17719de17a59abdab4bb63aee0cc81ca",
+      "version": "1.2.0"
+    },
+    "playwright": {
+      "path": "/tmp/arena-w11-runtime/node_modules/playwright/package.json",
+      "present": false
+    },
+    "tesseract.js": {
+      "path": "/tmp/arena-w11-runtime/node_modules/tesseract.js/package.json",
+      "sha256": "39d9a10e0dc7b61c42964c57bf6b1014102cefe1afe0a0e93625528731455e2f",
+      "version": "5.1.1"
+    },
+    "tesseract.js-core": {
+      "path": "/tmp/arena-w11-runtime/node_modules/tesseract.js-core/package.json",
+      "sha256": "bb890458ac636043d6c6b1997618ad5b290a219bcec20547b5504bb280513202",
+      "version": "5.1.1"
+    }
+  },
+  "prefix": "/tmp/arena-w11-runtime",
+  "pythonModules": {
+    "PIL": {
+      "file": "/tmp/arena-w11-runtime/site-packages/PIL/__init__.py",
+      "ok": true,
+      "version": "11.3.0"
+    },
+    "docx": {
+      "file": "/tmp/arena-w11-runtime/site-packages/docx/__init__.py",
+      "ok": true,
+      "version": "1.2.0"
+    },
+    "imageio_ffmpeg": {
+      "file": "/tmp/arena-w11-runtime/site-packages/imageio_ffmpeg/__init__.py",
+      "ok": true,
+      "version": "0.6.0"
+    },
+    "lxml": {
+      "file": "/tmp/arena-w11-runtime/site-packages/lxml/__init__.py",
+      "ok": true,
+      "version": "6.0.2"
+    },
+    "openpyxl": {
+      "file": "/tmp/arena-w11-runtime/site-packages/openpyxl/__init__.py",
+      "ok": true,
+      "version": "3.1.5"
+    },
+    "pptx": {
+      "file": "/tmp/arena-w11-runtime/site-packages/pptx/__init__.py",
+      "ok": true,
+      "version": "1.0.2"
+    },
+    "pypdf": {
+      "file": "/tmp/arena-w11-runtime/site-packages/pypdf/__init__.py",
+      "ok": true,
+      "version": "6.1.3"
+    },
+    "pypdfium2": {
+      "file": "/tmp/arena-w11-runtime/site-packages/pypdfium2/__init__.py",
+      "ok": true,
+      "version": null
+    },
+    "reportlab": {
+      "file": "/tmp/arena-w11-runtime/site-packages/reportlab/__init__.py",
+      "ok": true,
+      "version": "4.4.4"
+    }
+  },
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "webkitExistingRuntime": {
+    "browserVersion": "27.2 (from existing strict re-audit, not relaunched here)",
+    "exists": true,
+    "installRoot": "/home/user/arena-webkit-clean3",
+    "internalSandbox": "NOT ESTABLISHED",
+    "launcher": "/home/user/arena-webkit-clean3/launcher.sh",
+    "launcherSha256": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046"
+  }
+}

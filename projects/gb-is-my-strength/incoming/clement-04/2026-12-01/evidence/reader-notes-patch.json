@@ -1,0 +1,19 @@
+{
+ "product_main": "4d7e4ee2",
+ "patch": "patches/reader-notes.patch",
+ "applies_clean": true,
+ "target": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+ "hunks": 2,
+ "lines_changed": 2,
+ "same_line_count": true,
+ "strings_removed": [
+  "ARENA AUDIT-2 Rev.4",
+  "далее следует проверить по 1689 и Гиллу"
+ ],
+ "strings_still_present": [],
+ "closes": [
+  "C4-23",
+  "C4-21"
+ ],
+ "note": "C4-01 и C4-09 патчем не закрываются: там надо менять формулировки редакционным решением, а не удалять техническую помету"
+}

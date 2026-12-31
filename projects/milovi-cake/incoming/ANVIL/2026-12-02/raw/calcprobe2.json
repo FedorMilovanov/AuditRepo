@@ -1,0 +1,564 @@
+{
+ "anchor": "025b9b2 local _site (built assets; window.updateCalc is NOT exported, so counterfactuals must go through exported entry points)",
+ "exports": {
+  "updateCalc": "undefined",
+  "calcDecorSurcharge": "undefined",
+  "CAKE_CONFIGS": "undefined",
+  "products": "undefined",
+  "selectCakeType": "function",
+  "selectOpt": "function",
+  "stepQty": "function",
+  "stepWeight": "function",
+  "addCalcToCartOnly": "function",
+  "closeCart": "function"
+ },
+ "steps": [
+  {
+   "step": "A0 baseline",
+   "state": {
+    "type": "biscuit",
+    "typeCardDataPrice": "2800",
+    "weightVal": "2 кг",
+    "qtyVal": "1 шт",
+    "result": "5 600 ₽",
+    "collapsed": "5 600 ₽",
+    "note": "Дополнительный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "minusDisabled": true,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row",
+    "cartBadge": null
+   }
+  },
+  {
+   "step": "A1 decor data-price counterfactual (via window.selectOpt, a real exported entry point)",
+   "cf": {
+    "originalAttr": "1000",
+    "mutatedAttr": "7000",
+    "log": [
+     {
+      "tag": "base decor",
+      "result": "5 600 ₽",
+      "paidAttr": "1000"
+     },
+     {
+      "tag": "paid decor, attr as authored",
+      "result": "~ 6 600 ₽",
+      "paidAttr": "1000"
+     },
+     {
+      "tag": "paid decor, attr mutated to 7000",
+      "result": "~ 12 600 ₽",
+      "paidAttr": "7000"
+     },
+     {
+      "tag": "restored",
+      "result": "~ 6 600 ₽",
+      "paidAttr": "1000"
+     }
+    ],
+    "mutationHadEffect": true
+   }
+  },
+  {
+   "step": "B1 type-card data-price counterfactual (via window.selectCakeType)",
+   "cf": {
+    "originalAttr": "2800",
+    "log": [
+     {
+      "tag": "attr as authored (2800)",
+      "result": "~ 6 600 ₽",
+      "attr": "2800"
+     },
+     {
+      "tag": "attr mutated to 9999",
+      "result": "~ 6 600 ₽",
+      "attr": "9999"
+     },
+     {
+      "tag": "restored",
+      "result": "~ 6 600 ₽",
+      "attr": "2800"
+     }
+    ],
+    "mutationHadEffect": false
+   }
+  },
+  {
+   "step": "C bento quantity floor walk (click ok=true)",
+   "walk": [
+    {
+     "press": 0,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 1,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 2,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 3,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 4,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 5,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 6,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 7,
+     "qtyVal": "1 шт",
+     "result": "~ 1 600 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    }
+   ],
+   "final": {
+    "type": "bento",
+    "typeCardDataPrice": "1600",
+    "weightVal": "2 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 1 600 ₽",
+    "collapsed": "~ 1 600 ₽",
+    "note": "Декор рассчитывается отдельно",
+    "decor": {
+     "label": "Авторский декор",
+     "price": "1000"
+    },
+    "minusDisabled": true,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row calc-row--hidden",
+    "cartBadge": null
+   }
+  },
+  {
+   "step": "C bentomaxi quantity floor walk (click ok=true)",
+   "walk": [
+    {
+     "press": 0,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 1,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 2,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 3,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 4,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 5,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 6,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    },
+    {
+     "press": 7,
+     "qtyVal": "1 шт",
+     "result": "~ 3 000 ₽",
+     "qtyMinusDisabled": false,
+     "weightRow": "calc-row calc-row--hidden"
+    }
+   ],
+   "final": {
+    "type": "bentomaxi",
+    "typeCardDataPrice": "3000",
+    "weightVal": "2 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 3 000 ₽",
+    "collapsed": "~ 3 000 ₽",
+    "note": "Декор рассчитывается отдельно",
+    "decor": {
+     "label": "Авторский декор",
+     "price": "1000"
+    },
+    "minusDisabled": true,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row calc-row--hidden",
+    "cartBadge": null
+   }
+  },
+  {
+   "step": "D0 calculator at 3D 4 kg, basic decor",
+   "state": {
+    "type": "cake3d",
+    "typeCardDataPrice": "5000",
+    "weightVal": "4 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 20 000 ₽",
+    "collapsed": "~ 20 000 ₽",
+    "note": "Сложный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "minusDisabled": false,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row",
+    "cartBadge": null
+   }
+  },
+  {
+   "step": "D1 cart drawer text (looking for the tilde)",
+   "drawer": {
+    "drawer": true,
+    "hasTilde": false,
+    "tildeContexts": [],
+    "priceNodes": [
+     "5 000 ₽/кг",
+     "20 000 ₽",
+     "20 000 ₽",
+     "20 000 ₽"
+    ],
+    "total": "Итого:20 000 ₽",
+    "disclaimer": "Окончательная цена согласовывается после обсуждения декора — каждый торт индивидуален."
+   }
+  },
+  {
+   "step": "D2 persisted cart",
+   "storage": "{\"3:regular:Молочная девочка:Базовый декор\":{\"qty\":4,\"mode\":\"regular\",\"fill\":\"Молочная девочка\",\"decor\":\"Базовый декор\",\"decorAdd\":0}}"
+  },
+  {
+   "step": "E biscuit walked to its ceiling",
+   "state": {
+    "type": "biscuit",
+    "typeCardDataPrice": "2800",
+    "weightVal": "10 кг",
+    "qtyVal": "1 шт",
+    "result": "28 000 ₽",
+    "collapsed": "28 000 ₽",
+    "note": "Дополнительный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "minusDisabled": false,
+    "plusDisabled": true,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row",
+    "cartBadge": null
+   },
+   "clicks": 13
+  },
+  {
+   "step": "E2 cake3d walked to its ceiling",
+   "state": {
+    "type": "cake3d",
+    "typeCardDataPrice": "5000",
+    "weightVal": "15 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 75 000 ₽",
+    "collapsed": "~ 75 000 ₽",
+    "note": "Сложный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "minusDisabled": false,
+    "plusDisabled": true,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row",
+    "cartBadge": null
+   },
+   "clicks": 11
+  },
+  {
+   "step": "F cake3d walked down to its floor",
+   "walk": [
+    {
+     "press": 0,
+     "weightVal": "15 кг",
+     "result": "~ 75 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 1,
+     "weightVal": "14.5 кг",
+     "result": "~ 72 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 2,
+     "weightVal": "14 кг",
+     "result": "~ 70 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 3,
+     "weightVal": "13.5 кг",
+     "result": "~ 67 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 4,
+     "weightVal": "13 кг",
+     "result": "~ 65 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 5,
+     "weightVal": "12.5 кг",
+     "result": "~ 62 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 6,
+     "weightVal": "12 кг",
+     "result": "~ 60 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 7,
+     "weightVal": "11.5 кг",
+     "result": "~ 57 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 8,
+     "weightVal": "11 кг",
+     "result": "~ 55 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 9,
+     "weightVal": "10.5 кг",
+     "result": "~ 52 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 10,
+     "weightVal": "10 кг",
+     "result": "~ 50 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 11,
+     "weightVal": "9.5 кг",
+     "result": "~ 47 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 12,
+     "weightVal": "9 кг",
+     "result": "~ 45 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 13,
+     "weightVal": "8.5 кг",
+     "result": "~ 42 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 14,
+     "weightVal": "8 кг",
+     "result": "~ 40 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 15,
+     "weightVal": "7.5 кг",
+     "result": "~ 37 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 16,
+     "weightVal": "7 кг",
+     "result": "~ 35 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 17,
+     "weightVal": "6.5 кг",
+     "result": "~ 32 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 18,
+     "weightVal": "6 кг",
+     "result": "~ 30 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 19,
+     "weightVal": "5.5 кг",
+     "result": "~ 27 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 20,
+     "weightVal": "5 кг",
+     "result": "~ 25 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 21,
+     "weightVal": "4.5 кг",
+     "result": "~ 22 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 22,
+     "weightVal": "4 кг",
+     "result": "~ 20 000 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 23,
+     "weightVal": "3.5 кг",
+     "result": "~ 17 500 ₽",
+     "minusDisabled": false
+    },
+    {
+     "press": 24,
+     "weightVal": "3 кг",
+     "result": "~ 15 000 ₽",
+     "minusDisabled": true
+    }
+   ],
+   "final": {
+    "type": "cake3d",
+    "typeCardDataPrice": "5000",
+    "weightVal": "3 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 15 000 ₽",
+    "collapsed": "~ 15 000 ₽",
+    "note": "Сложный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "minusDisabled": true,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row",
+    "cartBadge": null
+   }
+  },
+  {
+   "step": "G0 bento 2 pcs with paid decor selected",
+   "state": {
+    "type": "bento",
+    "typeCardDataPrice": "1600",
+    "weightVal": "2 кг",
+    "qtyVal": "2 шт",
+    "result": "~ 3 200 ₽",
+    "collapsed": "~ 3 200 ₽",
+    "note": "Декор рассчитывается отдельно",
+    "decor": {
+     "label": "Авторский декор",
+     "price": "1000"
+    },
+    "minusDisabled": true,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "qtyPlusDisabled": false,
+    "qtyMinusAttrDisabled": false,
+    "weightRowHidden": "calc-row calc-row--hidden",
+    "cartBadge": null
+   }
+  },
+  {
+   "step": "G1 persisted cart for bento+paid decor",
+   "storage": "{\"2:regular:Микс ягод:Авторский декор:vanilla\":{\"qty\":2,\"mode\":\"regular\",\"fill\":\"Микс ягод\",\"decor\":\"Авторский декор\",\"decorAdd\":0,\"biscuit\":\"vanilla\"}}"
+  },
+  {
+   "step": "G2 cart drawer for bento+paid decor (r32: surcharge must be excluded)",
+   "drawer": {
+    "drawer": true,
+    "hasTilde": false,
+    "priceNodes": [
+     "1 600 ₽",
+     "3 200 ₽",
+     "3 200 ₽",
+     "3 200 ₽"
+    ],
+    "total": "Итого (предварительно):3 200 ₽",
+    "snippet": "Ваш заказ 2 Очистить 1Выбор 2Данные 3Отправка Бенто торт1 600 ₽🎨 Авторский декор🧁 бисквит: ванильныйТип:БазовыйАвторскийНачинка:— уточнить —Микс ягодКарамель с орехамиКарамель с вафлямиМалинаВишня−2 шт.+3 200 ₽Итого (предварительно):3 200 ₽Окончательная цена"
+   }
+  }
+ ]
+}

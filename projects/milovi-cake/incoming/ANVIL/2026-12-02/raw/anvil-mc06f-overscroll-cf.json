@@ -1,0 +1,94 @@
+{
+ "anchor": "025b9b2",
+ "part6": "is overscroll-behavior-y:none the proximate wheel blocker? and why does / differ from /prigorody/",
+ "runs": [
+  {
+   "route": "/prigorody/",
+   "classes": {
+    "html": "mc-mobile-app",
+    "body": "has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open",
+    "mainJs": "undefined",
+    "hasMcMobileApp": true
+   },
+   "w0_baselineOverlay": 0,
+   "w1_bodyOverscrollAuto": 500,
+   "w2_htmlOverscrollAutoToo": 500,
+   "w3_bothAutoOverlayPEoff": 500,
+   "w4_shippedAgain": 0,
+   "pageDownShipped": 612,
+   "state": {
+    "htmlOv": "clip/visible",
+    "overscrollHtml": "none",
+    "overscrollBody": "none",
+    "bodyOvY": "hidden",
+    "scrollRange": 1865
+   }
+  },
+  {
+   "route": "/",
+   "classes": {
+    "html": "mc-mobile-app",
+    "body": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open mc-dock-out",
+    "mainJs": "function",
+    "hasMcMobileApp": true
+   },
+   "w0_baselineOverlay": 500,
+   "w1_bodyOverscrollAuto": 500,
+   "w2_htmlOverscrollAutoToo": 500,
+   "w3_bothAutoOverlayPEoff": 500,
+   "w4_shippedAgain": 500,
+   "pageDownShipped": 598,
+   "state": {
+    "htmlOv": "clip/visible",
+    "overscrollHtml": "none",
+    "overscrollBody": "none",
+    "bodyOvY": "hidden",
+    "scrollRange": 11864
+   }
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "classes": {
+    "html": "mc-mobile-app",
+    "body": "prigorody-page mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open page-loaded mc-dock-out",
+    "mainJs": "function",
+    "hasMcMobileApp": true
+   },
+   "w0_baselineOverlay": 500,
+   "w1_bodyOverscrollAuto": 500,
+   "w2_htmlOverscrollAutoToo": 500,
+   "w3_bothAutoOverlayPEoff": 500,
+   "w4_shippedAgain": 500,
+   "pageDownShipped": 598,
+   "state": {
+    "htmlOv": "clip/visible",
+    "overscrollHtml": "none",
+    "overscrollBody": "none",
+    "bodyOvY": "hidden",
+    "scrollRange": 10681
+   }
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "classes": {
+    "html": "",
+    "body": "mc-consent-open",
+    "mainJs": "undefined",
+    "hasMcMobileApp": false
+   },
+   "w0_baselineOverlay": 500,
+   "w1_bodyOverscrollAuto": 500,
+   "w2_htmlOverscrollAutoToo": 500,
+   "w3_bothAutoOverlayPEoff": 500,
+   "w4_shippedAgain": 500,
+   "pageDownShipped": 738,
+   "state": {
+    "htmlOv": "hidden/auto",
+    "overscrollHtml": "auto",
+    "overscrollBody": "auto",
+    "bodyOvY": "hidden",
+    "scrollRange": 13530
+   }
+  }
+ ]
+}

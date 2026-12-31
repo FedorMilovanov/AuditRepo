@@ -1,0 +1,58 @@
+=== ANVIL wave-7 evidence: Google Drive artifact inventory (connector enabled by owner 2026-12-02) ===
+
+--- Drive search: name contains milovi/Milovi/cake/VK/вк → exactly 3 files ---
+
+[1] Milovi_Cake_gallery_r26.zip
+    id 1l5Y0J8zCD7vkxR6dY8iGww6Igv0M8TMa | 24,111 B | modified 2026-05-18T00:25:04Z
+    Contents (5 files): main.js (30,862 B), data.js (17,221 B), gallery-2026.css (23,039 B),
+    index.html (6,657 B), sw.js (3,749 B) = standalone gallery sub-app snapshot "V20260518-R26"
+    (sw.js header: "MILOVI CAKE — Service Worker v1.6 (V20260518-R26)")
+    data.js header: "46 works: 30 photos + 16 videos"; imports data.js?v=20260518r26
+    Deployed c02678ae js/gallery/data.js: "44 works: 28 photos + 16 videos"; ?v=20261120r03
+    Deployed sw.js: v1.8 (V20261108-R114) → snapshot predates deployed gallery by ~6 months
+
+[1a] Works removed between r26 (May) and deployed (Nov): exactly 2, both photos:
+    { id: 'p20', type: 'photo', src: '/img/gallery/gallery-20.webp', full: '/img/gallery/gallery-20-hd.webp',
+      title: '3D-торт в стиле Minecraft', desc: 'Детский торт с игровым персонажем и шарами', tags: ['3d','bday'] }
+    { id: 'p21', type: 'photo', src: '/img/gallery/gallery-21.webp', full: '/img/gallery/gallery-21-hd.webp',
+      title: '3D-торт Minecraft', desc: 'Вертикальная композиция с игровым героем', tags: ['3d','bday'] }
+    Added works: none (44 = 46 − 2)
+
+[1b] Removal is intentional and clean — product commit 27278c2 (2026-11-06):
+    "fix(ip): remove Rainbow Friends imagery from public portfolio (#147)"
+    19 files: all 8 asset binaries deleted (gallery-20{,-hd}.{webp,avif}, gallery-21{,-hd}.{webp,avif}),
+    js/gallery/data.js, js/gallery/main.js, scripts/audit.py, scripts/lighthouse_regressions.py,
+    sitemap.xml (−10 lines), sw.js (precache), detskie-torty/index.html, gallery/index.html,
+    tests/layout-matrix.spec.js, tests/test_gallery_contract.py, tests/video-posters.spec.js
+    Current c02678ae tree: zero gallery-20*/gallery-21* files in img/gallery/ (139 repo files,
+    138 webp/avif in _site/img/gallery/); zero "minecraft"/"rainbow friends" text hits in deployable
+    sources (*.html/js/json/xml/css excl. node_modules/_site/docs); only stale reference is
+    docs/data/runner-lhr-40916507760.json (historical LHR, not deployed). ANVIL verdict: CLEAN-REMOVAL,
+    independent second witness via Drive artifact. Trademark-risk text residue: none found.
+
+[2] 20241123 - Синий Торт с Шариками на День Рождения - 4K - #Milovi_Cake #ТортыНаЗаказ #Cake
+    #CakeDesign #Торт_10s_mid.zip
+    id 1n5xAtf2APr52yJ2vA36SvziuzshsnNV7 | 76,609,360 B | md5 227ee2c56128feaf2a295b28e4bac94a
+    created+modified 2026-05-14T04:16Z | VCM 4K master artifact (~10 s mid-cut social video)
+    NOT downloaded (size vs. marginal value); Drive exposes no videoMediaMetadata for zip container.
+    Records existence of Drive-stage in VCM media pipeline (masters → social cuts).
+
+[3] Milovi_School_Polished_2026.zip
+    id 1KiooxFU4uILJ26SshM34KZ8FuxBgiXTt | 38,258,939 B | modified 2026-05-14T02:16:23Z
+    Contents: complete Astro repo snapshot "repo/" (610 entries): src/, dist/ (120 HTML),
+    public/, .github/workflows/deploy.yml, CNAME=french.milovicake.ru, README.md
+    → corpus-in-bundle measurements: raw/anvil-school-may-snapshot-corpus-leak.txt
+    → current-head fix verification: raw/anvil-school-current-head-build-gates.txt
+
+--- MC ↔ School link loop (checked at c02678ae, deployed sources + _site) ---
+milovicake.ru → french.milovicake.ru:
+  index.html:1295 footer-projects-link | certificates/index.html:862 (gold inline link)
+  o-konditere/index.html:154-157 FAQPage JSON-LD Q&A + :224 info-note-aside + :228 dedicated
+    section "Образовательный проект Patisserie Russe" + :246-247 visible FAQ
+  svadebnye-torty/index.html:1290 wed-school-project-link (aria-labelled)
+  tests/landing-smoke.spec.js:827 contract test asserts the footer href
+  _site/llms.txt:73 LLM-facing description with commercial/educational delimitation
+french.milovicake.ru → milovicake.ru (live fetch 2026-12-02):
+  hero kicker "Patisserie Russe · Образовательный проект Milovi Cake" + header CTA "Milovi Cake →"
+Verdict: bidirectional loop CLOSED; commercial menu vs. educational library delimitation is
+explicit on both sides (incl. structured data). No orphan-subdomain defect.

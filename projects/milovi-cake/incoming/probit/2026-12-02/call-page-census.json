@@ -1,0 +1,49 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "page": "/call/",
+ "head": {
+  "title": "Позвонить — Milovi Cake",
+  "description": "Позвонить кондитеру Milovi Cake в Санкт-Петербурге: +7 911 903 88 86. Заказ авторских тортов, бенто, меренговых рулетов с доставкой по СПб.",
+  "ogDescription": "Прямой звонок частному кондитеру Виктории Миловановой в Санкт-Петербурге.",
+  "ogImage": "https://milovicake.ru/img/og-cover.jpg",
+  "twitterCard": "summary_large_image",
+  "robots": "noindex, nofollow"
+ },
+ "body": {
+  "visibleWords": 6,
+  "text": "MILOVI CAKE / Milovi Cake / +7 911 903‑88‑86 / ← На главную",
+  "links": [
+   {
+    "text": "+7 911 903‑88‑86",
+    "href": "tel:+79119038886",
+    "box390": "337x70 @y419",
+    "box1440": "337x70 @y447"
+   },
+   {
+    "text": "← На главную",
+    "href": "/",
+    "box390": "85x20 @y517",
+    "box1440": "85x20 @y545"
+   }
+  ],
+  "pageHeight390": 892,
+  "viewport390": 844
+ },
+ "inconsistencies": {
+  "title": "A noindex,nofollow page with a full acquisition description, an OG image and a 70 px tap target - but six visible words and no product the description promises",
+  "details": [
+   "robots is noindex,nofollow, and fenced: 0 inbound links from all 30 pages (the only reference to /call/ anywhere is inside /call/ itself)",
+   "the meta description names 'авторских тортов, бенто, меренговых рулетов с доставкой' + the phone, i.e. it promises the catalogue; the body contains no product, no price, no hours, no address, no WhatsApp or Telegram link",
+   "0 wa.me and 0 t.me links exist here while the homepage has 7 and 9 respectively, so the one page dedicated to calling is also the one page that cannot start a chat",
+   "page height 892 px against a 844 px viewport at 390 px wide, so it scrolls by 48 px to reveal nothing",
+   "no structured data at all, so it cannot serve as a call-only landing even if it were indexed"
+  ]
+ },
+ "measuredOkay": {
+  "telLink": "single, 337x70 in both viewports - well above any touch-target floor",
+  "identity": "phone number identical to the 26 pages that carry one (79119038886)",
+  "noBrokenState": "no missing asset, no console-level defect observed in the probe"
+ },
+ "interpretation": "This is a redirect target that was built as a page: it is excluded from robots, unreachable from the site, and content-poor by construction. Either it is an ad/QR landing that should not be noindex, or it is dead weight that should be a 302 to the homepage. Both are decisions, not defects - so this is recorded as a decision, not a bug.",
+ "notClaimed": "that it is an orphan by accident (wave 3 recorded the same 0-inbound fact, and the noindex is explicit, i.e. deliberate)"
+}

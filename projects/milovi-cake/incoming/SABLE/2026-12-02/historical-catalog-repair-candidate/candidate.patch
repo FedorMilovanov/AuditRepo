@@ -1,0 +1,27 @@
+--- a/js/main.js
++++ b/js/main.js
+@@ -282,12 +282,12 @@
+           ${p.slides.map((src, i) => {
+             const active = i === 0 ? ' active' : '';
+             return `<div class="slide-img${active}">
+-              <img ${i === 0 ? `src="${src}"` : `data-src="${src}"`} alt="${p.name}" width="600" height="800" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=slide-img-fallback>${p.emoji || '🎂'}</div>'" />
++              <img ${i === 0 ? `src="${src}"` : `data-src="${src}"`} alt="${escapeCartHtml(p.name)}" width="600" height="800" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=slide-img-fallback>${p.emoji || '🎂'}</div>'" />
+             </div>`;
+           }).join('')}
+           ${p.slides.length > 1 ? `
+-            <button type="button" class="slide-btn slide-prev" onclick="sliderStep('${p.id}',-1)" aria-label="Предыдущее фото — ${p.name}">&#8249;</button>
+-            <button type="button" class="slide-btn slide-next" onclick="sliderStep('${p.id}',1)" aria-label="Следующее фото — ${p.name}">&#8250;</button>
++            <button type="button" class="slide-btn slide-prev" onclick="sliderStep('${p.id}',-1)" aria-label="Предыдущее фото — ${escapeCartHtml(p.name)}">&#8249;</button>
++            <button type="button" class="slide-btn slide-next" onclick="sliderStep('${p.id}',1)" aria-label="Следующее фото — ${escapeCartHtml(p.name)}">&#8250;</button>
+             <div class="slide-dots">${renderSlideDots(p.id, p.slides.length)}</div>
+           ` : ''}
+         </div>`;
+@@ -477,7 +477,7 @@
+     let newSlidesHtml = '';
+     slides.forEach((src, i) => {
+       const active = i === 0 ? ' active' : '';
+-      newSlidesHtml += `<div class="slide-img${active}"><img ${i === 0 ? `src="${src}"` : `data-src="${src}"`} alt="${variant.name}" width="600" height="800" decoding="async" loading="lazy" onerror="this.outerHTML='<div class=slide-img-fallback>${variantEmoji}</div>'" style="object-position:${positions[i]};transform:scale(${scales[i]});transform-origin:${positions[i]};"></div>`;
++      newSlidesHtml += `<div class="slide-img${active}"><img ${i === 0 ? `src="${src}"` : `data-src="${src}"`} alt="${escapeCartHtml(variant.name)}" width="600" height="800" decoding="async" loading="lazy" onerror="this.outerHTML='<div class=slide-img-fallback>${variantEmoji}</div>'" style="object-position:${positions[i]};transform:scale(${scales[i]});transform-origin:${positions[i]};"></div>`;
+     });
+     if (dotsEl) {
+       dotsEl.insertAdjacentHTML('beforebegin', newSlidesHtml);

@@ -1,0 +1,776 @@
+
+==============================================================================
+S0  ENVIRONMENT, ANCHORS AND THE TWO BUILD GATES
+==============================================================================
+  Milovi_Cake   checkout : 025b9b241c0d51156157f54f7f65320918dc7179
+  Milovi_Cake   dirty    : (clean)
+  Milovi_School checkout : 9a0b52e6bcfda5635694b83cf2ec88150b7901e6
+  Milovi_School dirty    : (clean)
+  published Cake anchors : c02678ae8229ccae88116e71231e2d97c0748b7b (CALIPER/CINNABAR/PROBIT)
+                           025b9b241c0d51156157f54f7f65320918dc7179 (ANVIL waves 17-18)
+  published School anchor: 9a0b52e6bcfda5635694b83cf2ec88150b7901e6 (CALIPER MS, CINNABAR)
+  anchor drift, School   : NONE - local HEAD equals the published anchor
+  anchor drift, Cake     : local HEAD equals 025b9b24...
+
+  Cake source .html      : 34  = 32 pages + 2 search-engine verification stubs
+     (wave 18 counted the same population as 34 = 32 loader-bearing + 2 stubs)
+  Cake built .html       : 31
+  School built .html     : 172
+  axe-core used by ANVIL : 4.14.1  (CINNABAR used its own environment; versions are not
+                           asserted equal, so the reproductions below are independent)
+  node / npm             : v22.22.3 / 10.9.8
+
+-- gate 1 - Astro CLI Node preflight (vendor file, not repo source) ----------
+  node_modules/astro/bin/astro.mjs : const engines = IS_STACKBLITZ ? '>=22.22.0' : '>=22.22.0';
+  package.json engines.node        : >=22.23.4
+  sandbox node                     : v22.22.3
+  effect: the preflight aborts the build on this sandbox Node. Patched one string in the
+          vendored CLI (floor -> '>=22.22.0'). No file tracked by the School repo changed:
+          `git status --porcelain` above is empty. Build logic is untouched; the patch only
+          disables a version assertion. Disclosed as an environment boundary, not as evidence.
+
+-- gate 2 - the School consent component is analytics-id gated ---------------
+  src/components/AnalyticsConsent.astro:
+    :2    const gaId = (import.meta.env.PUBLIC_GA_ID ?? '').trim()
+    :3    const rawYandexId = (import.meta.env.PUBLIC_YANDEX_METRIKA_ID ?? '').trim()
+    :8    const enabled = Boolean(gaId || yandexId)
+    :14   window.__MILOVI_SCHOOL_ANALYTICS__ = { gaId, yandexId }
+    :16   <script is:inline src="/analytics-consent.js" defer></script>
+  used from: src/layouts/BaseLayout.astro:4:import AnalyticsConsent from '../components/AnalyticsConsent.astro'
+           src/layouts/BaseLayout.astro:223:    <AnalyticsConsent />
+  public/analytics-consent.js early return:
+    :8    if (!gaId && !yandexId) return;
+    :10   var STORAGE_KEY = 'milovi_school_analytics_consent_v1';
+  consequence: with neither PUBLIC_GA_ID nor PUBLIC_YANDEX_METRIKA_ID set, the built page
+               contains no reference to /analytics-consent.js and the consent panel cannot
+               exist locally. Rebuilt once with a synthetic PUBLIC_GA_ID=G-ANVILSYNTH00;
+               no analytics request was observed leaving the page (sandbox has no egress).
+
+==============================================================================
+S1  THE ORPHAN-SHELL CLUSTER: ONE STRUCTURAL CAUSE, FOUR PEER ROWS
+==============================================================================
+  built pages examined                       : 31
+  load neither style.css nor mc-2026.css     : 5 -> /404.html, /call/, /certificates/, /gallery/, /meringue-roll/
+  zero <main>                                : 4 -> /404.html, /call/, /certificates/, /meringue-roll/
+  --tap-min resolves to 44px                 : 16
+  --tap-min undefined (measured null)        : 15
+
+  route                        style.css mc-2026.css <main> aside-in-footer --tap-min  sheets
+  /404.html                    NO        NO          0      -               undefined  2
+  /bento-torty/                yes       NO          1      -               undefined  2
+  /call/                       NO        NO          0      -               undefined  4
+  /certificates/               NO        NO          0      -               undefined  4
+  /detskie-torty/              yes       NO          1      -               undefined  2
+  /dostavka-i-oplata/          yes       NO          1      -               undefined  2
+  /gallery/                    NO        NO          1      -               undefined  5
+  /                            yes       yes         1      -               44px       9
+  /meringue-roll/              NO        NO          0      -               undefined  7
+  /o-konditere/                yes       NO          1      -               undefined  2
+  /otzyvy/                     yes       NO          1      -               undefined  2
+  /prigorody/gatchina/         yes       yes         1      -               44px       9
+  /prigorody/                  yes       yes         1      -               44px       7
+  /prigorody/kolpino/          yes       yes         1      -               44px       9
+  /prigorody/krasnoe-selo/     yes       yes         1      -               44px       9
+  /prigorody/kronshtadt/       yes       yes         1      -               44px       9
+  /prigorody/kudrovo/          yes       yes         1      -               44px       9
+  /prigorody/lomonosov/        yes       yes         1      -               44px       9
+  /prigorody/murino/           yes       yes         1      -               44px       9
+  /prigorody/pavlovsk/         yes       yes         1      -               44px       9
+  /prigorody/peterhof/         yes       yes         1      -               44px       9
+  /prigorody/pushkin/          yes       yes         1      -               44px       9
+  /prigorody/sestroretsk/      yes       yes         1      -               44px       9
+  /prigorody/shushary/         yes       yes         1      -               44px       9
+  /prigorody/tosno/            yes       yes         1      -               44px       9
+  /prigorody/vsevolozhsk/      yes       yes         1      -               44px       9
+  /privacy/                    yes       NO          1      -               undefined  1
+  /svadebnye-torty/            yes       NO          1      YES             undefined  2
+  /tort-na-den-rozhdeniya/     yes       NO          1      -               undefined  2
+  /tort-s-dostavkoy/           yes       NO          1      -               undefined  2
+  /zakazat-tort-spb/           yes       NO          1      -               undefined  2
+
+-- set relations (computed, not asserted) ------------------------------------
+  orphan-shell set            : /404.html, /call/, /certificates/, /gallery/, /meringue-roll/
+  no-<main> set               : /404.html, /call/, /certificates/, /meringue-roll/
+  intersection                : /404.html, /call/, /certificates/, /meringue-roll/
+  orphan only                 : /gallery/
+  no-<main> only              : -
+  note: /404.html is built but is not one of the 30 navigable routes counted in wave 18;
+        /gallery/ has its own gallery-2026.css and does carry a <main>.
+
+-- the four defect families that share this cause ----------------------------
+  1. wave 18 / CALIPER MC-06 : the only navigable pages where the consent scroll lock HOLDS
+     (group C, html overflow visible/visible) are exactly the orphan-shell pages.
+  2. CINNABAR LANDMARK-001   : 4 of the 5 routes with a missing or misplaced landmark are
+     orphan-shell pages (the fifth, /svadebnye-torty/, loads style.css).
+  3. CINNABAR LIGHT-CONTRAST : all three light-theme contrast owners are orphan-shell pages.
+  4. CALIPER MC-05 + tap-min : the FAQ summary on /meringue-roll/ has no minimum because the
+     44px floor token lives in a sheet that page never loads.
+
+==============================================================================
+S2  CINNABAR-MC-LANDMARK-001 - INDEPENDENT REPRODUCTION (axe 4.14.1)
+==============================================================================
+
+-- published (CINNABAR data/landmark-axe.json) vs measured, structural rule set only 
+  route                        theme   published  measured  rules
+  /certificates/               light  5          5         landmark-one-main(1),region(4)
+  /meringue-roll/              light  46         46        landmark-one-main(1),region(45)
+  /call/                       light  4          4         landmark-one-main(1),region(3)
+  /404.html                    light  5          5         landmark-one-main(1),region(4)
+  /svadebnye-torty/            light  1          1         landmark-complementary-is-top-level(1)
+  /                            light  0          0         -
+  /gallery/                    light  0          0         -
+  /prigorody/gatchina/         light  0          0         -
+  /bento-torty/                light  0          0         -
+  /o-konditere/                light  0          0         -
+  /otzyvy/                     light  0          0         -
+  /dostavka-i-oplata/          light  0          0         -
+  /privacy/                    light  0          0         -
+  /certificates/               dark   5          5         landmark-one-main(1),region(4)
+  /meringue-roll/              dark   46         46        landmark-one-main(1),region(45)
+  /call/                       dark   4          4         landmark-one-main(1),region(3)
+  /404.html                    dark   5          5         landmark-one-main(1),region(4)
+  /svadebnye-torty/            dark   1          1         landmark-complementary-is-top-level(1)
+  /                            dark   0          0         -
+  /gallery/                    dark   0          0         -
+  /prigorody/gatchina/         dark   0          0         -
+  /bento-torty/                dark   0          0         -
+  /o-konditere/                dark   0          0         -
+  /otzyvy/                     dark   0          0         -
+  /dostavka-i-oplata/          dark   0          0         -
+  /privacy/                    dark   0          0         -
+
+  mismatches against the published light-theme counts : 0
+  result: node-for-node identical in BOTH themes, on a different axe version.
+
+-- main / aside / skip-link source facts -------------------------------------
+  /certificates/         main=0 aside=0 asideInsideFooter=- footer=1 skip=[] hasMainContentId=False
+  /meringue-roll/        main=0 aside=0 asideInsideFooter=- footer=1 skip=['#order'] hasMainContentId=False
+  /call/                 main=0 aside=0 asideInsideFooter=- footer=0 skip=[] hasMainContentId=False
+  /404.html              main=0 aside=0 asideInsideFooter=- footer=0 skip=[] hasMainContentId=False
+  /svadebnye-torty/      main=1 aside=1 asideInsideFooter=['wed-school-project'] footer=1 skip=[] hasMainContentId=False
+
+-- skip-link census over the built tree (ANVIL addition) ---------------------
+  routes with a #main-content / #content / #main style skip link : 17
+     /                        ['#main-content']
+     /meringue-roll/          ['#order']
+     /prigorody/gatchina/     ['#catalog']
+     /prigorody/              ['#main']
+     /prigorody/kolpino/      ['#catalog']
+     /prigorody/krasnoe-selo/ ['#catalog']
+     /prigorody/kronshtadt/   ['#catalog']
+     /prigorody/kudrovo/      ['#catalog']
+     /prigorody/lomonosov/    ['#catalog']
+     /prigorody/murino/       ['#catalog']
+     /prigorody/pavlovsk/     ['#catalog']
+     /prigorody/peterhof/     ['#catalog']
+     /prigorody/pushkin/      ['#catalog']
+     /prigorody/sestroretsk/  ['#catalog']
+     /prigorody/shushary/     ['#catalog']
+     /prigorody/tosno/        ['#catalog']
+     /prigorody/vsevolozhsk/  ['#catalog']
+  fragment anchors that do not resolve to any id on their page   : 0
+  => no broken skip link exists. But 3 of the 4 routes missing <main> have NO skip link at
+     all, so the published direction 'point existing skip links at it' has nothing to point
+     on those routes; the repair has to add the link as well as the landmark.
+
+==============================================================================
+S3  CINNABAR-MC-DARK-STORY-001 - MECHANISM AT THREE LEVELS
+==============================================================================
+
+-- level 1: the contrast arithmetic, recomputed from the published colour pair 
+  city-story__lead                   #2a1d14 on #0e0905 -> 1.21167:1   published 1.21:1
+                                       truncated to 2dp: 1.21   rounded to 2dp: 1.21   AA(4.5:1): FAIL
+  city-story__text p (2nd and 3rd)   #5b4636 on #0e0905 -> 2.23990:1   published 2.23:1
+                                       truncated to 2dp: 2.23   rounded to 2dp: 2.24   AA(4.5:1): FAIL
+  => both published figures are exact under truncation. axe-core also truncates: the witness
+     JSON records contrastRatio 2.23 for the same pair, so there is no disagreement at all.
+     luminance(#0e0905)=0.002997  luminance(#2a1d14)=0.014215  luminance(#5b4636)=0.068708
+
+-- level 2: where --mm-ink / --mm-ink-soft are actually defined (brace-matched) 
+  mc-2026.css:1617  --mm-ink         inside: @media (max-width: 768px) { .mobile-menu
+                         --mm-ink: #3d2b1f
+  mc-2026.css:1618  --mm-ink-soft    inside: @media (max-width: 768px) { .mobile-menu
+                         --mm-ink-soft: #6b4c38
+  mc-2026.css:1652  --mm-ink         inside: [data-theme="dark"] .mobile-menu
+                         --mm-ink: #f0e4d0
+  mc-2026.css:1653  --mm-ink-soft    inside: [data-theme="dark"] .mobile-menu
+                         --mm-ink-soft: #d9c0a0
+
+  definition sites                        : 4
+  sites NOT scoped to .mobile-menu        : 0
+  => every definition is inside a .mobile-menu scope, so no .city-story element can inherit
+     either custom property; the fallback in the declaration is what renders.
+
+-- level 3: the declarations that consume them -------------------------------
+  mc-2026.css:2018  .city-story{padding:clamp(48px,7vw,88px) 0}
+  mc-2026.css:2019  .city-story .container{max-width:820px}
+  mc-2026.css:2020  .city-story__text{font-size:clamp(1rem,1.05vw + .72rem,1.08rem);line-height:1.78;color:var(--mm-ink-soft,#5b4636)}
+  mc-2026.css:2021  .city-story__text p{margin:0 0 1.1em}
+  mc-2026.css:2022  .city-story__text p:last-child{margin-bottom:0}
+  mc-2026.css:2023  .city-story__lead{font-size:1.14em;color:var(--mm-ink,#2a1d14)}
+  mc-2026.css:2024  @media (max-width:640px){.city-story{padding:40px 0}}
+
+-- city-story census over the built suburb pages -----------------------------
+  built pages under /prigorody/            : 15 (14 cities + the hub)
+  of those, carrying .city-story           : 14
+  the hub /prigorody/ has no story block   : confirmed
+
+-- runtime reproduction (raw/anvil-cnb-darkstory.json) -----------------------
+  axe runs                                 : 28 (14 cities x 2 themes)
+  dark   total violations                  : 42   inside .city-story: 42   elsewhere: 0
+  light  total violations                  : 0   inside .city-story: 0   elsewhere: 0
+
+  witness detail, dark /prigorody/gatchina/:
+    html[data-theme]                       : dark
+    .city-story__lead computed color       : rgb(42, 29, 20) = #2a1d14
+    .city-story__lead --mm-ink             : UNDEFINED (does not resolve)
+    .city-story__lead --mm-ink-soft        : UNDEFINED (does not resolve)
+    .mobile-menu present on the same page  : True
+    .mobile-menu --mm-ink resolves to      : #f0e4d0
+    effective background                   : rgb(14, 9, 5) = #0e0905 (from BODY.prigorody-page)
+    paragraph count in .city-story__text   : 3 (the lead IS its first <p>)
+    violation 1.21   #2a1d14 on #0e0905  .city-story__lead
+    violation 2.23   #5b4636 on #0e0905  .city-story__text > p:nth-child(2)
+    violation 2.23   #5b4636 on #0e0905  .city-story__text > p:nth-child(3)
+  => the correct dark ink (#f0e4d0) exists on the very same page, one selector away, and the
+     story block cannot see it. That is the whole defect; no theme engine is missing.
+
+==============================================================================
+S4  CINNABAR-MC-LIGHT-CONTRAST-001 - REPRODUCED, PLUS THE HIDDEN DENOMINATOR
+==============================================================================
+  theme   route                     published  measured  incomplete(bg undeterminable)
+  light   /meringue-roll/        3          3         203
+  light   /call/                 2          2         0
+  light   /404.html              4          4         0
+  light   /                      0          0         125
+  light   /certificates/         0          0         3
+  light   /svadebnye-torty/      0          0         103
+  dark    /meringue-roll/        0          0         208
+  dark    /call/                 0          0         0
+  dark    /404.html              1          1         0
+  dark    /                      0          0         159
+  dark    /certificates/         0          0         3
+  dark    /svadebnye-torty/      0          0         89
+
+  mismatches: 0  -> all twelve cells reproduce the published counts.
+
+-- every violating node, with the published ratio beside it ------------------
+  light /meringue-roll/
+     2.55              #c9934a on #fcf8ee    published 2.55   .split-text--light > .ingredients.rd3.reveal > .ingr
+     3.89              #837569 on #f6efe3    published -      p:nth-child(6)
+     3.89              #837569 on #f6efe3    published -      .footer-col:nth-child(4) > p:nth-child(7)
+  light /call/
+     2.52              #c9934a on #fdf6ee    published 2.52   h1
+     2.52              #c9934a on #fdf6ee    published 2.52   a[href="/"]
+  light /404.html
+     3.47              #9a7a62 on #f5f0e8    published 3.47   body > p
+     2.7               #ffffff on #c9934a    published 2.70   .btn-home
+     1.74              #25d366 on #f5f0e8    published 1.74   .btn-wa
+     3.47              #9a7a62 on #f5f0e8    published 3.47   .brand
+  dark /404.html
+     2.2               #ffffff on #d4a76a    published 2.20   .btn-home
+
+-- why 'dark /meringue-roll/ = 0 nodes' must not be read as 'dark is clean' --
+  route                     light incomplete   dark incomplete   resolved(light+dark)
+  /meringue-roll/          203                208                 partly unresolved
+  /call/                   0                  0                   FULLY RESOLVED
+  /404.html                0                  0                   FULLY RESOLVED
+  /                        125                159                 partly unresolved
+  /certificates/           3                  3                   partly unresolved
+  /svadebnye-torty/        103                89                  partly unresolved
+
+  Only /call/ and /404.html have a fully resolved contrast run in both themes. On
+  /meringue-roll/ 203 (light) and 208 (dark) nodes are 'incomplete' because axe cannot
+  determine their background (overlap, pseudo-element, or too-short content), so the
+  published 3 and 0 are floors inside an unresolved set, not complete censuses.
+  Consequence for the suggested verification: 'light 3/2/4 -> 0' is falsifiable on /call/
+  and /404.html today; on /meringue-roll/ a post-fix 0 would not be evidence of anything
+  unless the incomplete set is resolved or explicitly bounded first.
+
+  sample incomplete reasons on light /meringue-roll/:
+     .hdr-logo                      Element's background color could not be determined because it is overlapped by a
+     .sub-w:nth-child(1)            Element's background color could not be determined because it is overlapped by a
+     .sub-w:nth-child(2)            Element content is too short to determine if it is actual text content
+     .sub-w:nth-child(3)            Element's background color could not be determined because it is overlapped by a
+     .hdr-order                     Element's background color could not be determined due to a pseudo element
+
+==============================================================================
+S5  CINNABAR NO-JS ROWS: CERTIFICATES AND GALLERY
+==============================================================================
+
+-- static anchors, /certificates/ --------------------------------------------
+  certificates/index.html:309   .cert-card {
+  certificates/index.html:661   .cert-card {
+  certificates/index.html:666   .cert-card.visible {
+  certificates/index.html:671   .cert-card.visible:hover {
+  certificates/index.html:993   const observer = new IntersectionObserver(function(entries) {
+  <noscript> elements in the page          : 0
+  .cert-card elements in the markup        : 5
+
+-- static anchors, /gallery/ -------------------------------------------------
+  gallery/index.html:256   <p class="gx-subtitle">Каждый торт — авторская работа кондитера Виктории Миловановой. Реальные фото и видео <span id="gx
+  gallery/index.html:257   <div class="gx-filter-row" id="gxFilters" role="group" aria-label="Фильтр галереи"></div>
+  gallery/index.html:259   <span class="gx-counter-item" id="photoCount">0 фото</span>
+  gallery/index.html:261   <span class="gx-counter-item" id="videoCount">0 видео</span>
+  gallery/index.html:267   <button type="button" class="card col-span-2 row-span-2 is-loaded" data-id="p01" data-static-lcp="p01" aria-label="Шокол
+  <noscript> elements in the page          : 1
+     content: <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9
+
+-- runtime, JavaScript disabled, 390x844, 5 s settle (raw/anvil-cnb-nojs.json) 
+  /certificates/
+     .cert-card total/visible              : 5 / 0   opacities: 0,0,0,0,0
+     [data-static-lcp] / .gallery-grid .card: 0 / 0   #gxFilters children: 0
+     #photoCount / #videoCount / #gxTotalCount : (absent) / (absent) / (absent)
+     .reveal hidden/total                  : 0 / 0   body innerText length: 2228
+  /gallery/
+     .cert-card total/visible              : 0 / 0   opacities: -
+     [data-static-lcp] / .gallery-grid .card: 1 / 1   #gxFilters children: 0
+     #photoCount / #videoCount / #gxTotalCount : 0 фото / 0 видео / 44
+     .reveal hidden/total                  : 0 / 0   body innerText length: 1250
+     SEO copy extracted from innerText     : '28 HD-фотографий и 16 видео'
+        photos=28 videos=16  (ANVIL wave 17 independently censused 28 photo + 16 video = 44)
+  /
+     .cert-card total/visible              : 0 / 0   opacities: -
+     [data-static-lcp] / .gallery-grid .card: 0 / 0   #gxFilters children: 0
+     #photoCount / #videoCount / #gxTotalCount : (absent) / (absent) / (absent)
+     .reveal hidden/total                  : 4 / 25   body innerText length: 7056
+  /prigorody/gatchina/
+     .cert-card total/visible              : 0 / 0   opacities: -
+     [data-static-lcp] / .gallery-grid .card: 0 / 0   #gxFilters children: 0
+     #photoCount / #videoCount / #gxTotalCount : (absent) / (absent) / (absent)
+     .reveal hidden/total                  : 4 / 23   body innerText length: 6386
+
+-- the contradiction, stated precisely ---------------------------------------
+  In ONE no-JavaScript render of /gallery/ the page states:
+     #gxTotalCount      : 44     <- hard-coded in the static header
+     SEO copy           : 28 HD-фотографий и 16 видео
+     #photoCount        : '0 фото'
+     #videoCount        : '0 видео'
+     visible media cards: 1
+  28 + 16 = 44, which equals the hard-coded total 44. So the correct inventory is stated
+  twice on the same screen while both live counters read zero: a three-way contradiction,
+  not the two-way one published. It needs no browser tooling to see - only JS disabled.
+
+==============================================================================
+S6  CALIPER MC-05 - TARGET SIZE, ROOT CAUSE, AND A FIX DIRECTION THAT CANNOT WORK
+==============================================================================
+
+-- the five FAQ summaries on /meringue-roll/ (raw/anvil-mc05b-targetsize.json, phase C) 
+  --tap-min on this page                   : UNDEFINED (mc-2026.css is not loaded)
+  stylesheets this page loads              : fonts.css, premium-overrides.css, v20-dark-and-fixes.css, v20-fixes.css, final-fixes.css, fonts-italic.css
+  mc-2026.css among them                   : NO
+
+  summary text                                              w x h     min-height padding textRects
+  Сколько стоит меренговый рулет на заказ в Санкт-Пете   312x44     0px        0px/0px 2
+  Из чего сделан меренговый рулет Milovi Cake?           312x44     0px        0px/0px 2
+  Как заказать меренговый рулет с доставкой по СПб?      312x44     0px        0px/0px 2
+  Сколько хранится меренговый рулет?                     312x22     0px        0px/0px 1
+  Есть ли доставка меренгового рулета в пригороды Пете   312x44     0px        0px/0px 2
+
+  rows with 1 wrapped text line            : 1  heights [22]
+  rows with 2 wrapped text lines           : 4  heights [44]
+  min-height on any of them                : ['0px']
+  => the 44px 'tap target' on this page is two 22px lines of wrapped text. There is no
+     minimum anywhere: the height is a property of the copy length at 390px, not of CSS.
+
+-- where CALIPER's suggested fix would land ----------------------------------
+  published direction: 'raise the FAQ row's minimum height to 24px (or 44px for parity with
+  --tap-min) inside the existing mc-2026.css tap-target block - no new CSS file'.
+  mc-2026.css contains 'summary' rules   : 0
+  /meringue-roll/ loads mc-2026.css      : NO
+  --tap-min definition                   : mc-2026.css:35
+  what actually styles the FAQ rows      : the page's own inline <style>
+     .mr-faq-item summary                       {cursor:pointer;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--mr-cream);lis}
+     r-faq-item summary::-webkit-details-marker {display:none}
+     .mr-faq-item summary::after                {content:'+';color:var(--gold);font-family:var(--sans);font-size:20px;line-height:1;flex-shrink:0}
+     .mr-faq-item[open] summary::after          {content:'−'}
+     .mr-faq-item summary                       {font-size:18px}
+  => a rule added to mc-2026.css cannot reach this page. The repair belongs in the inline
+     block above, or in premium-overrides.css / v20-dark-and-fixes.css / final-fixes.css,
+     all of which the page does load. AGENTS.md's 'no new CSS file' rule is satisfiable.
+
+-- --tap-min availability census over the built tree (ANVIL addition) --------
+  --tap-min resolves to 44px on            : 16 built pages
+  --tap-min is undefined on                : 15 built pages
+  defined  : /, /prigorody/, /prigorody/gatchina/, /prigorody/kolpino/, /prigorody/krasnoe-selo/, /prigorody/kronshtadt/, /prigorody/kudrovo/, /prigorody/lomonosov/, /prigorody/murino/, /prigorody/pavlovsk/, /prigorody/peterhof/, /prigorody/pushkin/, /prigorody/sestroretsk/, /prigorody/shushary/, /prigorody/tosno/, /prigorody/vsevolozhsk/
+  undefined: /404.html, /bento-torty/, /call/, /certificates/, /detskie-torty/, /dostavka-i-oplata/, /gallery/, /meringue-roll/, /o-konditere/, /otzyvy/, /privacy/, /svadebnye-torty/, /tort-na-den-rozhdeniya/, /tort-s-dostavkoy/, /zakazat-tort-spb/
+  The 44px floor and the scroll lock live in the same two sheets, so the wave-18 group
+  split (A/B lock fails, C lock holds) is also a tap-target-floor split.
+
+-- WCAG 2.5.8 census over 31 routes, and the funnel that empties it ----------
+  routes probed                            : 31
+  interactive targets measured             : 2590
+  <summary> elements                       : 51
+  targets below 24x24 CSS px               : 391
+  ...whose 24px circle hits another target : 29  (rect-only test, no visibility filter)
+
+  classification of the sub-24px targets on the six deepest routes:
+     exempt by the inline exception        : 25
+     spacing exception passes              : 59
+     CANDIDATE violations (rect-only)      : 6
+
+  resolution of those six candidates, one by one:
+     route                  target                    w x h      verdict
+     /certificates/         A                        62.3x16       invalid: at its own centre the hit target is HEADER.site-header, not this element
+     /prigorody/gatchina/   lightbox-close           45x18       invalid: inside a closed overlay (BUTTON.lightbox-close visibility=hidden opacity=1)
+     /prigorody/gatchina/   lb-x                     22x22       invalid: inside a closed overlay (BUTTON.lb-x visibility=hidden opacity=0)
+     /                      hero-trust-badge         84.3x19       valid target, but its only circle neighbour (A.mm-sublink) is non-hittable -> SPACING PASSES
+     /                      hero-trust-badge         98.3x19       valid target, but its only circle neighbour (A.mm-sublink) is non-hittable -> SPACING PASSES
+     /                      lb-x                     22x22       invalid: inside a closed overlay (BUTTON.lb-x visibility=hidden opacity=0)
+
+     candidates surviving the validity filter : 0
+
+  hittability of the two hero trust badges and their circle neighbours:
+     badge '4.8' 84.3x19 href=https://yandex.ru/maps/org/milovi_cake_torty_na_zakaz/8965
+        self hittable                     : {"ok": true, "blockedBy": null, "topElement": "A.hero-trust-badge"}
+        circle neighbours (all / visible) : 1 / 0
+           A.mm-sublink   110x44   hittable={"ok": false, "blockedBy": "A.mm-sublink(flex/hidden/1/none)"}
+     badge '4.7' 98.3x19 href=https://maps.app.goo.gl/R3mdjxpnebUYMQES6
+        self hittable                     : {"ok": true, "blockedBy": null, "topElement": "SPAN.hero-trust-rating"}
+        circle neighbours (all / visible) : 1 / 0
+           A.mm-sublink   110x44   hittable={"ok": false, "blockedBy": "A.mm-sublink(flex/hidden/1/none)"}
+     .mobile-menu computed state            : display=flex visibility=hidden opacity=0 pointer-events=none height=844
+
+  => after filtering non-hittable neighbours, spacing-exception failures = 0 on all 31 routes.
+     CALIPER's 'not a WCAG 2.5.8 violation' is CONFIRMED at four times its route scope.
+     Gate consequence: closed overlays on this site KEEP their layout (.lightbox is
+     display:flex;opacity:0, .mobile-menu is visibility:hidden with height 844, the reviews
+     modal is translated off-screen). A rect-only target-size lane would have reported 29
+     phantom violations across 17 routes. Hittability, not geometry, is the correct filter.
+
+==============================================================================
+S7  THE CAKE/SCHOOL CONSENT MODALITY INVERSION, MEASURED AS ONE PAIRED RUN
+==============================================================================
+  probe 1 (raw/anvil-ms03-modality.json)  : School dist built WITHOUT analytics ids -> the
+                                            consent component is absent; documents gate 2.
+  probe 2 (raw/anvil-ms03b-modality.json) : School dist rebuilt with a synthetic id; Cake and
+                                            School measured in one launch configuration,
+                                            fresh context per cell, four geometries.
+
+  axis                          Cake /svadebnye-torty/        School /
+  announced aria-modal         true @nested[role=dialog]   false @.prs-consent
+  panel geometry 390x844       390x844 full viewport       362x300 sheet at y=525.9
+  html overflow                hidden/auto                 visible/visible
+  body overflow-y / position   hidden / static             visible / static
+  wheel delta                  500                         500
+  PageDown delta               738                         665
+  scrollBy delta               500                         500
+  real wheel cancelable        False                       False
+  dock covered by panel        n/a (#mcNav hidden by the l 100% at all four geometries
+  elementFromPoint at dock     -                           "prs-consent__actions"
+  Escape                       closes the dialog           no effect (still visible)
+  Tab over 6 presses           stays inside, cycles        escapes after one press
+  autofocus on open            "mc-consent-close"          "prs-consent__deny" data-choice=denied
+  close affordance             yes (.mc-consent-close)     none
+  document.fonts.size          6                           0
+  docHeight early -> late      14374 -> 14374              6876 -> 6619
+  analytics requests           0                           0
+  --prs-consent-clearance      (not used by Cake)          331px
+
+  Cake Tab sequence   : IN:A IN:BUTTON IN:BUTTON IN:BUTTON IN:A IN:BUTTON
+  School Tab sequence : IN:BUTTON OUT:BODY OUT:A OUT:A OUT:BUTTON OUT:BUTTON
+  School panel copy   : "Помочь улучшать библиотеку? Необязательная аналитика Google и Яндекса загружается только после согласия. Отказ не ограничивает чтение, поиск и сохран
+
+-- all four geometries -------------------------------------------------------
+  side     viewport   wheel  pagedown  scrollby  dockCov  ctaCovByDock  ctaCovByPanel  clearance
+  school   390x844    500    665       500       100%     22.2%         100%           331px
+  school   375x667    500    510       500       100%     83.2%         87.2%          337px
+  school   360x640    500    486       500       100%     29.7%         33.7%          337px
+  school   320x568    500    423       500       100%     0%            0%             360px
+  cake     390x844    500    738       500       -        -             -              -
+  cake     375x667    500    583       500       -        -             -              -
+  cake     360x640    500    560       500       -        -             -              -
+  cake     320x568    500    497       500       -        -             -              -
+
+  CALIPER published for School at 390x844: wheel +500, PageDown +665, scrollBy +500.
+  ANVIL measured          at 390x844: wheel +500, PageDown +665, scrollBy +500  -> identical.
+  CALIPER published for Cake  at 390x844: wheel +500, PageDown +738, scrollBy +500.
+  ANVIL measured          at 390x844: wheel +500, PageDown +738, scrollBy +500  -> identical,
+  and identical to ANVIL wave 18's own run on the same route and anchor.
+
+-- MS-02 cover fractions: what reproduces and what does not ------------------
+  viewport    ANVIL ctaCoveredByDock   CALIPER published
+  390x844     22.2%                  22% (method 1) / 25% (method 2)
+  375x667     83.2%                  79% (method 1) / 80% (method 2)
+  360x640     29.7%                  95% (method 2)
+  320x568     0%                     lower ~37px of 51 (~73%)
+
+  Two cells agree within a few points, two diverge sharply. The local School build loads
+  ZERO webfonts (document.fonts.size=0; fonts.googleapis.com is unreachable from this
+  sandbox) and CALIPER's own MS-04 documents a 226 vs 358 px hero-height swing caused by
+  exactly that font state; the panel additionally sets --prs-consent-clearance, which feeds
+  the fixed-offset layout. So MS-02's DIRECTION is confirmed and its PERCENTAGES are
+  environment-dependent. Cake, which self-hosts six font faces, is not affected by this.
+
+  CALIPER's School docHeight of 25 787 px is 3.7x the 6 876 px measured here, while every
+  scroll delta agrees to the pixel. The deltas do not depend on document length at these
+  sizes, so no conclusion changes; the 25 787 figure simply came from a different render.
+
+-- ANVIL wave-18 witness withdrawn, by this paired run -----------------------
+  wave 18 recorded 'all wheel events cancelable===false' on Cake and used it as evidence
+  that no JavaScript handler cancels the wheel. School shows cancelable===false too, on a
+  document that scrolls freely (+500 on a real wheel, html overflow visible/visible, no
+  handler of any kind). The flag therefore carries no information about handlers: it is a
+  property of the emulated event path. WITHDRAWN as a witness. MC-06's conclusion is
+  unaffected - it rests on the CSSOM attribution and the overscroll-behavior counterfactual.
+  Method note: a synthetic dispatchEvent(new WheelEvent(..., {cancelable:true})) echoes its
+  own constructor argument. Probe 1 recorded cancelable=true that way; it is not a witness.
+
+==============================================================================
+S8  SCHOOL SOURCE ANCHORS (read at 9a0b52e6, the published anchor)
+==============================================================================
+
+-- public/analytics-consent.js -----------------------------------------------
+  :10   var STORAGE_KEY = 'milovi_school_analytics_consent_v1';
+  :31   var value = localStorage.getItem(STORAGE_KEY);
+  :40   localStorage.setItem(STORAGE_KEY, value);
+  :52   '.prs-consent{position:fixed;z-index:2147483000;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);wid
+  :55   '.prs-consent-settings{position:fixed;z-index:2147482000;right:14px;bottom:max(14px,env(safe-area-inset-bottom));min-height:38px;pad
+  :58   '@media(max-width:1023px){.prs-consent-settings{display:none}}',
+  :59   '@media(max-width:560px){.prs-consent{padding:17px}.prs-consent__actions{display:grid;grid-template-columns:1fr 1fr}.prs-consent but
+  :141  dialog.setAttribute('aria-modal', 'false');
+  :147  '<button class="prs-consent__deny" type="button" data-choice="denied">Без аналитики</button>' +
+  :148  '<button class="prs-consent__allow" type="button" data-choice="granted">Разрешить</button>' +
+  :151  var target = event.target.closest('[data-choice]');
+  :152  if (target) setChoice(target.getAttribute('data-choice'));
+  :163  var first = dialog.querySelector('[data-choice="denied"]');
+  :164  if (first) first.focus({ preventScroll: true });
+
+  lines matching keydown|Escape|inert|overflow in that file : 0
+  => no Escape handler, no focus trap, no inert, no scroll-lock attempt. Confirmed by
+     reading, and separately by behaviour in S7 (Escape inert, Tab escapes after one press).
+
+-- src/hooks/useModalFocus.ts - the component CALIPER's fix direction points at 
+  :9    /** Shared focus/scroll lifecycle; Escape remains owned by each dialog's semantics. */
+  :10   export function useModalFocus(ref: RefObject<HTMLElement>, open: boolean) {
+  :15   if (activeModals.length === 0) {
+  :16   previousOverflow = document.body.style.overflow
+  :20   document.body.style.overflow = 'hidden'
+  :34   sibling.setAttribute('inert', '')
+  :60   document.addEventListener('keydown', onTab, true)
+  :62   document.removeEventListener('focusin', onFocus)
+  :63   document.removeEventListener('keydown', onTab, true)
+  :72   if (activeModals.length === 0) {
+  :73   document.body.style.overflow = previousOverflow
+
+  callers:
+     src/components/CommandPalette.tsx:359:  useModalFocus(containerRef, open)
+     src/components/Header.tsx:39:  useModalFocus(mobileMenuRef, mobileMenuOpen)
+     src/components/SearchStatusDialog.tsx:14:  useModalFocus(ref, true)
+
+  signature: useModalFocus(ref, open) - there is NO parameter to skip the scroll lock.
+  The lock is guarded only by `activeModals.length === 0`, so the first modal always takes
+  it, and the same effect also sets `inert` on every background branch. Line 9 states that
+  Escape remains owned by each dialog. Therefore routing the consent sheet through this
+  hook would (a) not add the missing Escape - the actual MS-03 gap - and (b) add a scroll
+  lock plus background inert to a panel whose own copy promises that declining does not
+  restrict reading, search or saving. That imports Cake's MC-06 semantics into the one site
+  where the page must stay scrollable. The factual claim (the consent panel is the only
+  overlay that bypasses the hook) is correct; the inference is not.
+
+==============================================================================
+S9  THE '.reveal STILL HIDDEN WITHOUT JS' QUESTION, RESOLVED
+==============================================================================
+
+-- what the no-JS probe actually found ---------------------------------------
+  /                        .reveal nodes at opacity 0 after 5 s with JS disabled: 4 of 25
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '5Сертификатов об обучении'
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '6Позиций в каталоге'
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '14Направлений в пригороды'
+     DIV    stat-item stat-item--text reveal         insideCalc=False insideCart=False 'С душой Индивидуальный подход и вн'
+  /prigorody/gatchina/     .reveal nodes at opacity 0 after 5 s with JS disabled: 4 of 23
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '5 Сертификатов об обучении'
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '6 Позиций в каталоге'
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '14 Направлений в пригороды'
+     DIV    stat-item stat-item--text reveal         insideCalc=False insideCart=False 'С душой Индивидуальный подход и вн'
+  /prigorody/kolpino/      .reveal nodes at opacity 0 after 5 s with JS disabled: 4 of 23
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '5 Сертификатов об обучении'
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '6 Позиций в каталоге'
+     DIV    stat-item reveal                         insideCalc=False insideCart=False '14 Направлений в пригороды'
+     DIV    stat-item stat-item--text reveal         insideCalc=False insideCart=False 'С душой Индивидуальный подход и вн'
+
+  CINNABAR's negative finding says the only persistent hidden nodes on those pages are
+  closed calculator/cart UI. The identity is REFUTED: they are .stat-item content blocks.
+
+-- why they are hidden - and why it has nothing to do with JavaScript --------
+  ancestor chain of each hidden node (raw/anvil-mc05d-badges.json, JS disabled, 9 s):
+   / (4 nodes)
+     DIV    stat-item reveal               display=block  visibility=visible  opacity=0    height=0
+     DIV    stats-grid                     display=grid   visibility=visible  opacity=1    height=0
+     DIV    stats-section                  display=none   visibility=visible  opacity=1    height=0
+     MAIN                                  display=block  visibility=visible  opacity=1    height=11194
+     BODY   mc-home                        display=block  visibility=visible  opacity=1    height=12613
+   /prigorody/gatchina/ (4 nodes)
+     DIV    stat-item reveal               display=block  visibility=visible  opacity=0    height=0
+     DIV    stats-grid                     display=grid   visibility=visible  opacity=1    height=0
+     DIV    stats-section                  display=none   visibility=visible  opacity=1    height=0
+     MAIN                                  display=block  visibility=visible  opacity=1    height=9774
+     BODY   prigorody-page                 display=block  visibility=visible  opacity=1    height=10813
+
+  the rule that hides it (selector taken from the match itself, line from the selector start):
+    style.css:3
+       selector: #reviews + .section-fade-divider + .stats-section
+       selector: .stats-section + .section-fade-divider::before
+       {display:none}
+    (style.css is minified onto very few lines, so the line number identifies the file
+     position, not a one-rule-per-line layout; the selector text above is authoritative.)
+
+  the JS-free reveal fallback (matched rule-by-rule, @keyframes blocks excluded):
+    premium-overrides.css:102   .reveal {animation: revealFallback 0.6s ease-out 1.6s both;}
+    premium-overrides.css:103   .reveal.visible {animation: none; opacity: 1; transform: translateY(0);}
+    premium-overrides.css:105   .reveal {animation: none; opacity: 1; transform: none;}
+
+  => .stats-section is display:none in EVERY rendering mode, by an adjacent-sibling
+     duplicate-suppression rule. The .reveal opacity:0 measured on its children is a
+     side effect: animations do not run inside a display:none subtree, so the JS-free
+     fallback (revealFallback, 0.6s ease-out, 1.6s delay = the ~2.2s CINNABAR observed)
+     never fires there and the base .reveal{opacity:0} remains as the computed value.
+     CINNABAR's CONCLUSION survives - there is no no-JS content outage on those pages -
+     but its stated reason does not, and the four nodes are not a defect at all: they are
+     a suppressed duplicate, invisible with or without JavaScript.
+
+  Method rule taken from this: an `opacity === 0` census is NOT a visibility census.
+     display:none ancestors must be excluded, exactly as closed <details>, visibility:hidden
+     overlays and rect-less closed modals must be. The same discipline that removed the 29
+     phantom 2.5.8 candidates in S6 removes these four nodes here.
+
+==============================================================================
+S10  RECONCILIATION WITH THE WAVE-18 POPULATIONS
+==============================================================================
+  wave 18 counted six nested page populations; the numbers used in this wave:
+     built .html under _site                : 31
+     of those, navigable routes             : 30 (+ /404.html + 2 SE stubs = 31)
+     load style.css                         : 26
+     load mc-2026.css                       : 16
+     load neither                           : 5
+     --tap-min defined (measured)           : 16
+     group C of wave 18 (lock holds)        : 4 -> /call/, /certificates/, /gallery/, /meringue-roll/
+     group C is a subset of 'load neither'  : YES
+
+  The wave-18 scroll-lock groups and the wave-19 tap-target-floor census are the same split,
+  seen from two axes: 16 pages carry both shared sheets, 15 carry neither or only one.
+  Nothing in wave 18 is contradicted; one more consequence of the same cause is added.
+
+==============================================================================
+S11  PROBIT WAVE 19 S5 - THE 'data-price IS READ' CONTRADICTION, TESTED AGAINST ITS OWN CITATION
+==============================================================================
+  Claim under test (projects/milovi-cake/incoming/probit/2026-12-02/WAVE14-corrections.md S5):
+    'selectCakeType passes the clicked element to a handler that reads data-price to set the
+     calcDecorHint visibility (:2495)' - so the type-card attribute is not inert.
+
+-- S11.1  what is actually at the cited line, and where the real read is -----
+     js/main.js:2495  (the line PROBIT cites)     : '}'
+     js/main.js:2497  (the function it belongs to): function selectOpt(el, groupId) {
+     js/main.js:2510  (the real dataset.price read): if (groupId === 'calcDecor') { const hint = document.getElementById('calcDecorHint'); if (hint) { const price = parseInt(opt.dataset.price || 0); hint
+     -> :2495 is the closing brace of the preceding function. The read PROBIT describes is at
+        :2510, inside selectOpt, behind a guard that is true only for the decor group.
+
+-- S11.2  census: every data-price consumer in the shipped JS ----------------
+     js/main.js       :439   dataset.price
+     js/main.js       :2510  dataset.price
+     js/main.js       :2533  dataset.price
+     total occurrences in shipped JS : 3
+     -> all three consumers use dataset.price; none uses getAttribute, which is why the
+        dataset proxy in S11.4 is the right instrument and sees every one of them.
+
+-- S11.3  can any of the three reach a type card? ----------------------------
+     :439   decorEl = document.querySelector('#calcDecor .selected')  -> decor group only
+     :2510  guarded by if (groupId === 'calcDecor')                  -> decor group only
+     :2533  fillEl = document.querySelector('#' + cfg.fillGroup + ..) -> a fill group only
+     source of :2531-2533 : const fillEl = document.querySelector('#' + cfg.fillGroup + ' .selected');
+     source of :2532      : const decorEl = document.querySelector('#calcDecor .selected');
+     selectOpt(this,'X') call sites in source HTML, by group id:
+        calcFill       192
+        calcFillBento  80
+        calcFill3d     48
+        calcDecor      32
+        TOTAL          352
+     -> 'calcType' is never passed to selectOpt, so :2510 cannot fire on a type-card click.
+     type-card markup (index.html) : 4 cards, each onclick="selectCakeType(this,'..')"
+     the duplicated datum, card by card, against the authoritative table:
+        biscuit    data-price=2800  CAKE_CONFIGS.pricePerKg=2800  fillGroup=calcFill      IDENTICAL
+        bento      data-price=1600  CAKE_CONFIGS.fixedPrice=1600  fillGroup=calcFillBento IDENTICAL
+        bentomaxi  data-price=3000  CAKE_CONFIGS.fixedPrice=3000  fillGroup=calcFillBento IDENTICAL
+        cake3d     data-price=5000  CAKE_CONFIGS.pricePerKg=5000  fillGroup=calcFill3d    IDENTICAL
+     -> the four values duplicate CAKE_CONFIGS exactly today. That is precisely the risk PROBIT
+        describes, and it is why the recommendation to delete them stands either way.
+     built pages carrying type-card data-price : 15 of 31 (60 cards)
+     SOURCE files an author must edit          : 16 (64 cards)
+        of which the authoring template        : ['prigorody/_template.html']
+     -> PROBIT's '16 files' is exact, and the 16-vs-15 delta is prigorody/_template.html, which
+        is not emitted as a route. That file is the one that matters most: repairing the 15
+        built pages would leave the template, and the next suburb would re-introduce all four
+        duplicates on build. The repair scope is the source, not the output.
+     non-shipped files mentioning data-price   : [('scripts/css_coverage.cjs', 1)]
+
+-- S11.4  runtime: a proxy over HTMLElement.prototype.dataset logs every price read 
+     phase                                      result         hint class                 dataset.price reads by group
+     p0_baseline                                5 600 ₽        calc-decor-hint            {}
+     pA_type_2800_to_9999_then_click            5 600 ₽        calc-decor-hint            {"calcDecor": 1, "calcFill": 1}
+     pB_decor_1000_to_7000_then_click           ~ 12 600 ₽     calc-decor-hint visible    {"calcDecor": 2, "calcFill": 1}
+     pC_type_price_0_while_hint_visible_then_cl ~ 12 600 ₽     calc-decor-hint visible    {"calcDecor": 1, "calcFill": 1}
+
+     call stacks recorded by the proxy (the function that performed each read):
+        pA_type_2800_to_9999_then_click            calcFill   updateCalc
+        pA_type_2800_to_9999_then_click            calcDecor  calcDecorSurcharge
+        pB_decor_1000_to_7000_then_click           calcDecor  selectOpt
+        pB_decor_1000_to_7000_then_click           calcFill   updateCalc
+        pB_decor_1000_to_7000_then_click           calcDecor  calcDecorSurcharge
+        pC_type_price_0_while_hint_visible_then_cl calcFill   updateCalc
+        pC_type_price_0_while_hint_visible_then_cl calcDecor  calcDecorSurcharge
+
+     pA is PROBIT's own mutation, reproduced: biscuit data-price 2800 -> 9999, then a real
+        click. The result stays 5 600 ₽, the hint stays 'calc-decor-hint', selectOpt is never called, and the two
+        reads that do happen are calcFill (updateCalc) and calcDecor (calcDecorSurcharge) - both
+        on other elements. Had :2510 been reachable, 9999 > 0 would have shown the hint.
+     pB proves the instrument sees consumers: the decor card 1000 -> 7000, clicked, logs a read
+        inside selectOpt itself (the :2510 line), toggles the hint to 'visible', and moves the
+        result to ~ 12 600 ₽ - PROBIT's figure, reproduced to the character.
+     pC is the decisive counterfactual. With the hint already visible, the type card's
+        data-price is set to 0 and the type card is clicked. If :2510 were reachable from a
+        type-card click, its 'price > 0' test would be false and the hint would LOSE 'visible'.
+        It keeps it: 'calc-decor-hint visible', with zero reads from calcType and zero selectOpt calls.
+
+     instrument self-consistency: in every phase, getAttribute('data-price') calls equal
+        dataset.price reads + 6, and the 6 is the probe's own snapshot (4 type cards + 2 decor
+        cards). The getAttribute channel is therefore NOT used as evidence - Blink routes
+        dataset through it and the snapshot contaminates it - but its exact accounting shows
+        that no consumer is escaping the log.
+
+     VERDICT: PROBIT's measurement reproduces exactly and its recommendation stands, but its S5
+     contradiction is refuted. The cited :2495 is the closing brace of the preceding function;
+     the real read is :2510 behind a decor-only guard; type cards call selectCakeType, which
+     contains no data-price read; and selectOpt is never invoked with 'calcType' at any of its
+     352 source call sites. ANVIL wave 17's 'inert' is correct FOR THE TYPE CARDS, and PROBIT's
+     'duplicated datum with one non-price consumer' is correct FOR THE DECOR CARD - a different
+     element in a different group. Both packages recommend the same repair: delete the four
+     attributes, take the hint's price from CAKE_CONFIGS, and the duplicate disappears.
+
+==============================================================================
+S12  WHAT THIS WAVE DOES NOT PROVE
+==============================================================================
+  1. CINNABAR-MC-HANDOFF-LONG-001 is NOT adjudicated: it needs a cart + messenger runtime
+     harness and was out of this wave's scope. Its source anchors were not re-read.
+  2. School findings are NOT filed here. ANVIL is registered in projects/milovi-cake; the
+     School material above is a bounded cross-project source and build read whose only
+     purpose is to settle the comparative half of a claim about a Cake row (MC-06) and to
+     close ANVIL's own standing access limitation. No School matrix row is created, and no
+     School defect is asserted beyond what CALIPER already published.
+  3. The School build ran on a patched vendor CLI preflight and a synthetic analytics id.
+     Panel geometry and behaviour come from the shipped public/analytics-consent.js, but
+     this is not a production artifact and no analytics request was ever made.
+  4. School measurements are font-fallback measurements (zero webfonts loaded). Any
+     percentage that depends on hero height is environment-bound; see S7.
+  5. axe 'incomplete' nodes are unresolved, not clean. Contrast counts in S4 are floors.
+  6. Touch modality was still never measured on either site; all inputs here are wheel,
+     PageDown and scrollBy, plus keyboard Tab and Escape.
+  7. The 2.5.8 spacing test implemented here checks circle-versus-bounding-box only. The
+     WCAG wording also forbids circle-versus-circle intersections between undersized
+     targets, so the funnel in S6 UNDER-reports. Its 0 result is a lower bound that
+     happens to match CALIPER's independent 8-route run.
+  8. No production DOM, CrUX, Search Console, analytics or provider data was read.
+  9. S11 mutates data-price attributes in a live page and patches HTMLElement.prototype.dataset
+     to log reads. That is a counterfactual lab instrument, not a shipped state, and the patch is
+     installed before any page script runs so it cannot miss an early consumer.
+
+generated by raw/wave19crosscheck.py; every figure above is computed at run time.

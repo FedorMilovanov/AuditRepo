@@ -1,0 +1,94 @@
+{
+  "tool": "ce-history",
+  "dist": "/tmp/gb-head/dist",
+  "startedAt": "2026-12-23T22:05:26.806Z",
+  "checks": {
+    "H0-initial": {
+      "level": "l0",
+      "sceneLevel": "l0",
+      "cluster": null,
+      "camera": "521,89,k0.662",
+      "focusId": null,
+      "focusTag": "BODY",
+      "focusAttr": null,
+      "historyLength": 2,
+      "url": "http://127.0.0.1:46807/rodosloviye/?atlas=svg"
+    },
+    "H1-cluster-open": {
+      "level": "l1",
+      "sceneLevel": "l1",
+      "cluster": "abraham-descendants",
+      "camera": "521,110,k0.923",
+      "focusId": null,
+      "focusTag": "BUTTON",
+      "focusAttr": null,
+      "historyLength": 3,
+      "url": "http://127.0.0.1:46807/rodosloviye/?atlas=svg&cluster=abraham-descendants"
+    },
+    "H2-person-open": {
+      "level": "l2",
+      "sceneLevel": "l1",
+      "cluster": "abraham-descendants",
+      "camera": "521,110,k0.923",
+      "focusId": null,
+      "focusTag": "BUTTON",
+      "focusAttr": null,
+      "historyLength": 3,
+      "url": "http://127.0.0.1:46807/rodosloviye/?atlas=svg&cluster=abraham-descendants"
+    },
+    "H3-after-escape": {
+      "level": "l1",
+      "sceneLevel": "l1",
+      "cluster": "abraham-descendants",
+      "camera": "521,110,k0.923",
+      "focusId": null,
+      "focusTag": "g",
+      "focusAttr": "abram",
+      "historyLength": 3,
+      "url": "http://127.0.0.1:46807/rodosloviye/?atlas=svg&cluster=abraham-descendants"
+    },
+    "H4-person-reopen": {
+      "level": "l2",
+      "sceneLevel": "l1",
+      "cluster": "abraham-descendants",
+      "camera": "521,110,k0.923",
+      "focusId": null,
+      "focusTag": "BUTTON",
+      "focusAttr": null,
+      "historyLength": 3,
+      "url": "http://127.0.0.1:46807/rodosloviye/?atlas=svg&cluster=abraham-descendants"
+    },
+    "H5-history-back-1": {
+      "level": "l0",
+      "sceneLevel": "l0",
+      "cluster": null,
+      "camera": "521,110,k0.923",
+      "focusId": null,
+      "focusTag": "BODY",
+      "focusAttr": null,
+      "historyLength": 3,
+      "url": "http://127.0.0.1:46807/rodosloviye/?atlas=svg"
+    },
+    "H6-history-back-2": {
+      "camera": null,
+      "focusId": null,
+      "focusTag": "BODY",
+      "focusAttr": null,
+      "historyLength": 3,
+      "url": "about:blank"
+    },
+    "H7-history-forward": {
+      "level": "l0",
+      "sceneLevel": "l0",
+      "cluster": null,
+      "camera": "521,89,k0.662",
+      "focusId": null,
+      "focusTag": "BODY",
+      "focusAttr": null,
+      "historyLength": 3,
+      "url": "http://127.0.0.1:46807/rodosloviye/?atlas=svg"
+    }
+  },
+  "browserVersion": "27.2",
+  "finishedAt": "2026-12-23T22:05:35.890Z"
+}

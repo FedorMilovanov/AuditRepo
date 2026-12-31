@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-02T20:04:46.915Z",
+  "purpose": "Disposition check for CINDER SCHOOL accessibility candidates. control = exact head 9a0b52e6 (port 4321); patched-candidate = local, disposable worktree /tmp/school-fix with min-height only on the two reading-control buttons (port 4322). Not a Product change, not a PR.",
+  "candidate": "min-height: computed via py-1.5 utility on the two full-width reading-control buttons in src/components/ArticleView.tsx",
+  "results": [
+    {
+      "variant": "control-exact-head",
+      "page": "about (non-article, duplicate contentinfo)",
+      "path": "/about/",
+      "violations": [
+        "landmark-no-duplicate-contentinfo×1",
+        "landmark-unique×2"
+      ],
+      "readingControls": null
+    },
+    {
+      "variant": "control-exact-head",
+      "page": "materials (non-article, duplicate contentinfo)",
+      "path": "/materials/",
+      "violations": [
+        "landmark-no-duplicate-contentinfo×1",
+        "landmark-unique×2"
+      ],
+      "readingControls": null
+    },
+    {
+      "variant": "control-exact-head",
+      "page": "methodology (non-article, duplicate contentinfo)",
+      "path": "/methodology/",
+      "violations": [
+        "landmark-no-duplicate-contentinfo×1",
+        "landmark-unique×2"
+      ],
+      "readingControls": null
+    },
+    {
+      "variant": "control-exact-head",
+      "page": "article (duplicate contentinfo + nested aside)",
+      "path": "/articles/genin-tarte-au-citron-canon/",
+      "violations": [
+        "landmark-complementary-is-top-level×2",
+        "landmark-no-duplicate-contentinfo×1",
+        "landmark-unique×2",
+        "target-size×2"
+      ],
+      "readingControls": [
+        {
+          "text": "A",
+          "w": 95,
+          "h": 34.5
+        },
+        {
+          "text": "A+",
+          "w": 95,
+          "h": 34.5
+        },
+        {
+          "text": "Копировать ссылку",
+          "w": 198,
+          "h": 28
+        },
+        {
+          "text": "+ сохранить",
+          "w": 198,
+          "h": 15
+        },
+        {
+          "text": "Печать статьи",
+          "w": 198,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "variant": "patched-candidate",
+      "page": "about (non-article, duplicate contentinfo)",
+      "path": "/about/",
+      "violations": [],
+      "readingControls": null
+    },
+    {
+      "variant": "patched-candidate",
+      "page": "materials (non-article, duplicate contentinfo)",
+      "path": "/materials/",
+      "violations": [],
+      "readingControls": null
+    },
+    {
+      "variant": "patched-candidate",
+      "page": "methodology (non-article, duplicate contentinfo)",
+      "path": "/methodology/",
+      "violations": [],
+      "readingControls": null
+    },
+    {
+      "variant": "patched-candidate",
+      "page": "article (duplicate contentinfo + nested aside)",
+      "path": "/articles/genin-tarte-au-citron-canon/",
+      "violations": [
+        "landmark-complementary-is-top-level×2",
+        "landmark-no-duplicate-contentinfo×1",
+        "landmark-unique×2"
+      ],
+      "readingControls": [
+        {
+          "text": "A",
+          "w": 95,
+          "h": 34.5
+        },
+        {
+          "text": "A+",
+          "w": 95,
+          "h": 34.5
+        },
+        {
+          "text": "Копировать ссылку",
+          "w": 198,
+          "h": 28
+        },
+        {
+          "text": "+ сохранить",
+          "w": 198,
+          "h": 27
+        },
+        {
+          "text": "Печать статьи",
+          "w": 198,
+          "h": 27
+        }
+      ]
+    }
+  ]
+}

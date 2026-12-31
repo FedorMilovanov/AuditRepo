@@ -1,0 +1,462 @@
+{
+ "product_ref": "4d7e4ee2",
+ "dead_layouts": [
+  "src/layouts/SeriesArticleLayout.astro"
+ ],
+ "files_with_author_meta": 43,
+ "occurrences": 43,
+ "files_without_role": 12,
+ "without_role_by_kind": {
+  "layout": [
+   "src/layouts/ArticleLayout.astro",
+   "src/layouts/SeriesArticleLayout.astro"
+  ],
+  "page": [
+   "src/pages/articles/lot-i-sodom/index.astro",
+   "src/pages/otstupniki/index.astro",
+   "src/pages/podrostok-za-kadrom/index.astro"
+  ],
+  "component": [
+   "src/components/about/AboutArticle.astro",
+   "src/components/article-pilots/apostasy-series/ApostasySeriesArticlePage.astro",
+   "src/components/article-pilots/genesis6/Genesis6ArticlePage.astro",
+   "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro",
+   "src/components/article-pilots/kod-da-vinchi/KodDaVinchiPagefindMeta.astro",
+   "src/components/article-pilots/pastor-series/PastorSeriesArticlePage.astro",
+   "src/components/article-pilots/teen-series/TeenSeriesArticlePage.astro"
+  ]
+ },
+ "rows": [
+  {
+   "file": "src/components/about/AboutArticle.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/antisovetov/AntisovetovBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/apostasy-series/ApostasySeriesArticlePage.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/diotrophes/DiotrophesDraft.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/genesis6/Genesis6ArticlePage.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Абнер Чау"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/kak-hranit/KakHranitBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiPagefindMeta.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "{meta.author}"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/krajne/KrajneBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/myslennaya/MyslennayaBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/pastor-series/PastorSeriesArticlePage.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/religioznoe/ReligioznoeBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-iduh/SerdceIDuhBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-sokrovishche/SerdceSokrovishcheBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-spravochnik/SerdceSpravochnikBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/serdce-yazyk/SerdceYazykBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/sovest/SovestBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/svoboda-vo-hriste/SvobodaVoHristeBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/teen-series/TeenSeriesArticlePage.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Автор-редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro",
+   "kind": "component",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": true,
+   "values": [
+    "Редактор: Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/layouts/ArticleLayout.astro",
+   "kind": "layout",
+   "imported_by": 2,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "{articleAuthorName}"
+   ]
+  },
+  {
+   "file": "src/layouts/SeriesArticleLayout.astro",
+   "kind": "layout",
+   "imported_by": 0,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "{SITE.authorName}"
+   ]
+  },
+  {
+   "file": "src/pages/articles/lot-i-sodom/index.astro",
+   "kind": "page",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/pages/otstupniki/index.astro",
+   "kind": "page",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  },
+  {
+   "file": "src/pages/podrostok-za-kadrom/index.astro",
+   "kind": "page",
+   "imported_by": null,
+   "occurrences": 1,
+   "has_role": false,
+   "values": [
+    "Фёдор Милованов"
+   ]
+  }
+ ],
+ "method": "атрибут, а не литерал имени: шаблоны с переменной тоже считаются"
+}

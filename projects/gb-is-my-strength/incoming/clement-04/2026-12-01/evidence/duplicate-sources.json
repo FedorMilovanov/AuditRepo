@@ -1,0 +1,54 @@
+{
+ "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+ "method": "heading-level comparison of each unrendered content entry against the live component that actually serves its URL",
+ "inertness": {
+  "catch_all_routes": "none in src/pages",
+  "collection_consumers": [
+   "src/layouts/ArticleLayout.astro:79",
+   "src/layouts/SeriesArticleLayout.astro:26",
+   "src/components/journal/JournalLanding.astro:11"
+  ],
+  "routes_using_those_layouts": [
+   "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/"
+  ],
+  "baptisty_pages_using_a_layout": "none",
+  "conclusion": "the two entries are inert today: no route, layout, hub or data file links them, so they create no 404 and no published text"
+ },
+ "spravochnik": {
+  "dead_h": 11,
+  "live_h": 11,
+  "dead_only_headings": [
+   "Уровни источников A/B/C/D",
+   "Документы: уже опираемся и ещё ищем",
+   "Спорные факты и редакционные предохранители",
+   "Исторические связи для 3D-карты",
+   "Что уже перенесено в статьи",
+   "Что копать дальше"
+  ],
+  "note": "the dead copy is an editorial working document: its six unique sections are the work queue and the 3D-map notes, not reader content"
+ },
+ "iniciativnaya": {
+  "dead_h": 14,
+  "live_h": 14,
+  "dead_only_headings": [],
+  "note": "stale copy of the same 14 sections, already reformatted on the live page"
+ },
+ "reverified_2026_12_02": {
+  "product_main": "e1c9b4ef",
+  "method": "спарсенный клон продукта на этом коммите: файлы существуют, заголовки посчитаны по тегам <h2>/<h3>, ссылки исканы грепом по src/pages, src/layouts, src/components",
+  "files_exist": true,
+  "headings": {
+   "spravochnik": {
+    "dead": 11,
+    "live": 11
+   },
+   "iniciativnaya-gruppa": {
+    "dead": 14,
+    "live": 14
+   }
+  },
+  "inertness_check": "совпадения по slug есть только в конфигурации серий и навигации (baptistFlatSeriesConfig.ts, heartSeriesData.ts) — это ярлыки, а не рендер записи; импортов и вызовов getEntry/getCollection для этих записей нет",
+  "conclusion": "C4-22 воспроизводится: две записи-дубля по-прежнему лежат неиспользованными, содержимое расходится с живыми компонентами только у spravochnik (шесть разделов, которых в живом тексте нет)"
+ }
+}

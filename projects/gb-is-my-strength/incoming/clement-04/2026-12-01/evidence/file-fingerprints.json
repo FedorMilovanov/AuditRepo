@@ -1,0 +1,979 @@
+{
+ "product_ref": "4d7e4ee2",
+ "previous_ref": "4d7e4ee2",
+ "files": [
+  {
+   "file": "src/components/about/AboutArticle.astro",
+   "sha1": "b9225b28b02c",
+   "bytes": 19897
+  },
+  {
+   "file": "src/components/article-pilots/antisovetov/AntisovetovBody.astro",
+   "sha1": "c01fcf73ae00",
+   "bytes": 291553
+  },
+  {
+   "file": "src/components/article-pilots/apostasy-series/ApostasySeriesArticlePage.astro",
+   "sha1": "350718e848b9",
+   "bytes": 11178
+  },
+  {
+   "file": "src/layouts/ArticleLayout.astro",
+   "sha1": "5eb65c900891",
+   "bytes": 17959
+  },
+  {
+   "file": "src/components/baptisty-rossii/BaptistyRossiiBody.astro",
+   "sha1": "ead6073d9192",
+   "bytes": 22286
+  },
+  {
+   "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+   "sha1": "48ffb5fed94a",
+   "bytes": 45478
+  },
+  {
+   "file": "src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatBody.astro",
+   "sha1": "f32cbad338f8",
+   "bytes": 46944
+  },
+  {
+   "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+   "sha1": "e4a52ccd81b8",
+   "bytes": 54023
+  },
+  {
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "sha1": "dd3ee66c05a6",
+   "bytes": 49311
+  },
+  {
+   "file": "src/components/article-pilots/diotrophes/DiotrophesDraft.astro",
+   "sha1": "2e8073419822",
+   "bytes": 66967
+  },
+  {
+   "file": "src/components/journal/G3Dossier.astro",
+   "sha1": "0bcde5957c7d",
+   "bytes": 49187
+  },
+  {
+   "file": "src/components/article-pilots/genesis6/Genesis6ArticlePage.astro",
+   "sha1": "e98751310154",
+   "bytes": 11820
+  },
+  {
+   "file": "src/components/article-pilots/gill-series/GillAnalyticsStudy.astro",
+   "sha1": "f4508f03ef18",
+   "bytes": 5863
+  },
+  {
+   "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+   "sha1": "4687dc73fc23",
+   "bytes": 152276
+  },
+  {
+   "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+   "sha1": "01b085fa6e34",
+   "bytes": 64448
+  },
+  {
+   "file": "src/components/article-pilots/gill-part4/GillPart4HeaderHero.astro",
+   "sha1": "42bb2b23ab32",
+   "bytes": 1369
+  },
+  {
+   "file": "src/components/article-pilots/gill-part4/GillPart4PageHead.astro",
+   "sha1": "70472d63f002",
+   "bytes": 23190
+  },
+  {
+   "file": "src/components/article-pilots/gill-spravochnik/GillSpravochnikHeaderHero.astro",
+   "sha1": "7521fa51eaa3",
+   "bytes": 2139
+  },
+  {
+   "file": "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro",
+   "sha1": "779e0760ee8f",
+   "bytes": 188378
+  },
+  {
+   "file": "src/components/article-pilots/hermenevtika/HermenevtikaMobileBar.astro",
+   "sha1": "f5c44e6f4967",
+   "bytes": 36256
+  },
+  {
+   "file": "src/components/journal/JournalLanding.astro",
+   "sha1": "c455f8decf6e",
+   "bytes": 6557
+  },
+  {
+   "file": "src/components/article-pilots/kak-hranit/KakHranitBody.astro",
+   "sha1": "55cd0ea7973b",
+   "bytes": 30898
+  },
+  {
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "sha1": "a3c0f406cd94",
+   "bytes": 33332
+  },
+  {
+   "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiPagefindMeta.astro",
+   "sha1": "cee8bfbf4eda",
+   "bytes": 800
+  },
+  {
+   "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiSectionFeminine.astro",
+   "sha1": "218ebe503313",
+   "bytes": 7911
+  },
+  {
+   "file": "src/components/article-pilots/krajne/KrajneBody.astro",
+   "sha1": "f4e908f80988",
+   "bytes": 156360
+  },
+  {
+   "file": "src/components/article-pilots/lot/LotArticleBody.astro",
+   "sha1": "9a2cded70161",
+   "bytes": 855
+  },
+  {
+   "file": "src/components/article-pilots/lot/LotSectionQuiz.astro",
+   "sha1": "f4593460b6b0",
+   "bytes": 476
+  },
+  {
+   "file": "src/components/article-pilots/myslennaya/MyslennayaBody.astro",
+   "sha1": "8f5d5468a663",
+   "bytes": 36670
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
+   "sha1": "2097adf00158",
+   "bytes": 91444
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
+   "sha1": "e2c4c505b234",
+   "bytes": 63673
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
+   "sha1": "986bc8b3b0ba",
+   "bytes": 74993
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "sha1": "dba63c10648b",
+   "bytes": 111257
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4PageChrome.astro",
+   "sha1": "0cf968a1abe6",
+   "bytes": 17757
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionSummary.astro",
+   "sha1": "1f22d804c8f1",
+   "bytes": 5946
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro",
+   "sha1": "dd3f7ea6b0c1",
+   "bytes": 102311
+  },
+  {
+   "file": "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro",
+   "sha1": "716f755a39bd",
+   "bytes": 31555
+  },
+  {
+   "file": "src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro",
+   "sha1": "23f1b8ed60d2",
+   "bytes": 43691
+  },
+  {
+   "file": "src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro",
+   "sha1": "6e9c66634499",
+   "bytes": 28219
+  },
+  {
+   "file": "src/components/article-pilots/pastor-series/PastorSeriesArticlePage.astro",
+   "sha1": "d17aae124271",
+   "bytes": 10877
+  },
+  {
+   "file": "src/components/article-pilots/religioznoe/ReligioznoeBody.astro",
+   "sha1": "1854ed079255",
+   "bytes": 28890
+  },
+  {
+   "file": "src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro",
+   "sha1": "f7962f19c883",
+   "bytes": 60033
+  },
+  {
+   "file": "src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro",
+   "sha1": "dafc992dd7bc",
+   "bytes": 77224
+  },
+  {
+   "file": "src/components/article-pilots/serdce-iduh/SerdceIDuhBody.astro",
+   "sha1": "3b72f9fe6f72",
+   "bytes": 56807
+  },
+  {
+   "file": "src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro",
+   "sha1": "f3cd0a246895",
+   "bytes": 34363
+  },
+  {
+   "file": "src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro",
+   "sha1": "442914d495a6",
+   "bytes": 32290
+  },
+  {
+   "file": "src/components/article-pilots/serdce-sokrovishche/SerdceSokrovishcheBody.astro",
+   "sha1": "a31252240226",
+   "bytes": 29964
+  },
+  {
+   "file": "src/components/article-pilots/serdce-spravochnik/SerdceSpravochnikBody.astro",
+   "sha1": "c5a70ed6d99e",
+   "bytes": 34245
+  },
+  {
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "sha1": "cfd9cc6ac14d",
+   "bytes": 31755
+  },
+  {
+   "file": "src/components/article-pilots/serdce-yazyk/SerdceYazykBody.astro",
+   "sha1": "e09258bdb208",
+   "bytes": 35372
+  },
+  {
+   "file": "src/layouts/SeriesArticleLayout.astro",
+   "sha1": "f45d6af1fa89",
+   "bytes": 14282
+  },
+  {
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "sha1": "45e385b58604",
+   "bytes": 35478
+  },
+  {
+   "file": "src/components/article-pilots/sovest/SovestBody.astro",
+   "sha1": "dce68ef325fe",
+   "bytes": 42738
+  },
+  {
+   "file": "src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro",
+   "sha1": "5a8800667c16",
+   "bytes": 40459
+  },
+  {
+   "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+   "sha1": "3be76f3caa68",
+   "bytes": 26490
+  },
+  {
+   "file": "src/components/article-pilots/svoboda-vo-hriste/SvobodaVoHristeBody.astro",
+   "sha1": "24164469cf6e",
+   "bytes": 28274
+  },
+  {
+   "file": "src/components/article-pilots/teen-series/TeenSeriesArticlePage.astro",
+   "sha1": "2f8dbf6bd23a",
+   "bytes": 12039
+  },
+  {
+   "file": "src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro",
+   "sha1": "1f7bf9e4508f",
+   "bytes": 59579
+  },
+  {
+   "file": "src/components/article-pilots/_shared/series/baptistFlatSeriesConfig.ts",
+   "sha1": "199a6a9ffd0f",
+   "bytes": 22814
+  },
+  {
+   "file": "data/document-authority.json",
+   "sha1": "17de6d542ed4",
+   "bytes": 5883
+  },
+  {
+   "file": "src/content/articles/duhi-v-temnice-noi-kreshchenie-pobeda.mdx",
+   "sha1": "e48de53fbcc4",
+   "bytes": 36515
+  },
+  {
+   "file": "src/data/journal/g3EditorialMedia.ts",
+   "sha1": "d2a487d805f8",
+   "bytes": 684
+  },
+  {
+   "file": "data/gill-submenu-anchor-reconciliation.json",
+   "sha1": "9487ea03b60d",
+   "bytes": 14373
+  },
+  {
+   "file": "src/components/article-pilots/gill-series/gillSeriesData.ts",
+   "sha1": "9a6f12b05e48",
+   "bytes": 20805
+  },
+  {
+   "file": "src/components/article-pilots/_shared/heartSeriesData.ts",
+   "sha1": "b1083313eadc",
+   "bytes": 9973
+  },
+  {
+   "file": "src/pages/index.astro",
+   "sha1": "46600a903528",
+   "bytes": 4953
+  },
+  {
+   "file": "src/pages/about/index.astro",
+   "sha1": "fee04e6a8302",
+   "bytes": 209
+  },
+  {
+   "file": "src/pages/app/index.astro",
+   "sha1": "d5e0b6bac063",
+   "bytes": 38651
+  },
+  {
+   "file": "src/pages/articles/index.astro",
+   "sha1": "53cf77860b5d",
+   "bytes": 1399
+  },
+  {
+   "file": "src/pages/articles/20-antisovetov-pastoru/index.astro",
+   "sha1": "010575717099",
+   "bytes": 488
+  },
+  {
+   "file": "src/pages/articles/anatomiya-padeniya-pyat-stadiy/index.astro",
+   "sha1": "9d2dc02af76d",
+   "bytes": 325
+  },
+  {
+   "file": "src/pages/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/index.astro",
+   "sha1": "294178911c4d",
+   "bytes": 341
+  },
+  {
+   "file": "src/pages/articles/chto-bibliya-nazyvaet-serdcem/index.astro",
+   "sha1": "f05584feba50",
+   "bytes": 773
+  },
+  {
+   "file": "src/pages/articles/diotrefy-nashego-vremeni/index.astro",
+   "sha1": "cceb2f2c8903",
+   "bytes": 556
+  },
+  {
+   "file": "src/pages/articles/dzhon-gill-chast-1-chelovek/index.astro",
+   "sha1": "09c1bc26c3fa",
+   "bytes": 850
+  },
+  {
+   "file": "src/pages/articles/dzhon-gill-chast-2-uchenyi/index.astro",
+   "sha1": "8e3cdc8458d7",
+   "bytes": 850
+  },
+  {
+   "file": "src/pages/articles/dzhon-gill-chast-3-nasledie/index.astro",
+   "sha1": "112b43d49051",
+   "bytes": 850
+  },
+  {
+   "file": "src/pages/articles/dzhon-gill-chast-4-ekzeget/index.astro",
+   "sha1": "cdd9e4098949",
+   "bytes": 850
+  },
+  {
+   "file": "src/pages/articles/dzhon-gill-istoricheskiy-kontekst/index.astro",
+   "sha1": "668ba1050ff5",
+   "bytes": 878
+  },
+  {
+   "file": "src/pages/articles/dzhon-gill-spravochnik/index.astro",
+   "sha1": "bb24f5681832",
+   "bytes": 934
+  },
+  {
+   "file": "src/pages/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/index.astro",
+   "sha1": "3520ed648d2b",
+   "bytes": 437
+  },
+  {
+   "file": "src/pages/articles/kak-hranit-serdce/index.astro",
+   "sha1": "c1a6e9124e72",
+   "bytes": 791
+  },
+  {
+   "file": "src/pages/articles/kak-menyaetsya-serdce/index.astro",
+   "sha1": "8053bf3adaef",
+   "bytes": 827
+  },
+  {
+   "file": "src/pages/articles/kod-da-vinchi/index.astro",
+   "sha1": "f7778dad92fc",
+   "bytes": 1554
+  },
+  {
+   "file": "src/pages/articles/kogda-chelovek-uhodit-ot-very/index.astro",
+   "sha1": "684e160a6995",
+   "bytes": 354
+  },
+  {
+   "file": "src/pages/articles/kogda-uhodit-kogda-ostavatsya/index.astro",
+   "sha1": "2df6d9d750a8",
+   "bytes": 327
+  },
+  {
+   "file": "src/pages/articles/krajne-li-isporcheno-serdce/index.astro",
+   "sha1": "6404e1160420",
+   "bytes": 560
+  },
+  {
+   "file": "src/pages/articles/lot-i-sodom/index.astro",
+   "sha1": "6bde77b6e5ba",
+   "bytes": 3400
+  },
+  {
+   "file": "src/pages/articles/myslennaya-zhizn-serdca/index.astro",
+   "sha1": "b9afb2c8bc08",
+   "bytes": 801
+  },
+  {
+   "file": "src/pages/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/index.astro",
+   "sha1": "dd3e8b56cf88",
+   "bytes": 347
+  },
+  {
+   "file": "src/pages/articles/novoe-serdce/index.astro",
+   "sha1": "661a30b4714b",
+   "bytes": 738
+  },
+  {
+   "file": "src/pages/articles/osvobozhdennoe-serdce/index.astro",
+   "sha1": "0484f7a493be",
+   "bytes": 837
+  },
+  {
+   "file": "src/pages/articles/otreklis-ot-hrista-istoriya-cerkvi/index.astro",
+   "sha1": "cfa86f518919",
+   "bytes": 364
+  },
+  {
+   "file": "src/pages/articles/otstuplenie-chto-govorit-bibliya/index.astro",
+   "sha1": "e0ecdf423f0e",
+   "bytes": 360
+  },
+  {
+   "file": "src/pages/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/index.astro",
+   "sha1": "0b2e7e6950bb",
+   "bytes": 380
+  },
+  {
+   "file": "src/pages/articles/petr-i-iuda-padenie-ili-otstuplenie/index.astro",
+   "sha1": "0983618f6a5a",
+   "bytes": 366
+  },
+  {
+   "file": "src/pages/articles/podrostok-za-kadrom-chto-delat-tserkvi/index.astro",
+   "sha1": "dc1966323db0",
+   "bytes": 334
+  },
+  {
+   "file": "src/pages/articles/podrostok-za-kadrom-dvoynaya-zhizn/index.astro",
+   "sha1": "20c8c47f0ae2",
+   "bytes": 326
+  },
+  {
+   "file": "src/pages/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/index.astro",
+   "sha1": "f73a9fe52cef",
+   "bytes": 356
+  },
+  {
+   "file": "src/pages/articles/priznaki-zdorovoy-cerkvi/index.astro",
+   "sha1": "f6eb85d69812",
+   "bytes": 326
+  },
+  {
+   "file": "src/pages/articles/religioznoe-serdce/index.astro",
+   "sha1": "6e9b053d7dd3",
+   "bytes": 810
+  },
+  {
+   "file": "src/pages/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/index.astro",
+   "sha1": "6749f527b504",
+   "bytes": 595
+  },
+  {
+   "file": "src/pages/articles/sem-tipov-razlichenie-uchiteley/index.astro",
+   "sha1": "3c6ca5303415",
+   "bytes": 326
+  },
+  {
+   "file": "src/pages/articles/serdce-hrista-k-nemoshchnym/index.astro",
+   "sha1": "70b4cb3b42e0",
+   "bytes": 815
+  },
+  {
+   "file": "src/pages/articles/serdce-i-duh/index.astro",
+   "sha1": "fb9ef4bdfb9b",
+   "bytes": 735
+  },
+  {
+   "file": "src/pages/articles/serdce-i-iskushenie/index.astro",
+   "sha1": "3fc5057adcb2",
+   "bytes": 851
+  },
+  {
+   "file": "src/pages/articles/serdce-i-sokrovishche/index.astro",
+   "sha1": "4ccf3343bcb9",
+   "bytes": 869
+  },
+  {
+   "file": "src/pages/articles/serdce-i-telo/index.astro",
+   "sha1": "be149a068278",
+   "bytes": 797
+  },
+  {
+   "file": "src/pages/articles/serdce-i-yazyk/index.astro",
+   "sha1": "c0984cec63c3",
+   "bytes": 806
+  },
+  {
+   "file": "src/pages/articles/serdce-ne-v-odinochku/index.astro",
+   "sha1": "9456d78013e7",
+   "bytes": 820
+  },
+  {
+   "file": "src/pages/articles/serdce-pod-skorbyu/index.astro",
+   "sha1": "e795812bf923",
+   "bytes": 806
+  },
+  {
+   "file": "src/pages/articles/serdce-spravochnik/index.astro",
+   "sha1": "515dacc02db6",
+   "bytes": 792
+  },
+  {
+   "file": "src/pages/articles/skrytye-idoly-serdca/index.astro",
+   "sha1": "b0d4101c232d",
+   "bytes": 814
+  },
+  {
+   "file": "src/pages/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/index.astro",
+   "sha1": "038fb319b873",
+   "bytes": 348
+  },
+  {
+   "file": "src/pages/articles/sovest-vnutrenniy-sud/index.astro",
+   "sha1": "61761b008b67",
+   "bytes": 765
+  },
+  {
+   "file": "src/pages/articles/starye-dorozhki-serdca/index.astro",
+   "sha1": "cf5508a4efee",
+   "bytes": 833
+  },
+  {
+   "file": "src/pages/articles/steven-lawson-samoobman-i-publichnyy-golos/index.astro",
+   "sha1": "57d3122b6dd5",
+   "bytes": 1409
+  },
+  {
+   "file": "src/pages/articles/strah-bozhij-rabskij-ili-synovnij/index.astro",
+   "sha1": "7c21dd16e7e5",
+   "bytes": 806
+  },
+  {
+   "file": "src/pages/articles/svoboda-vo-hriste/index.astro",
+   "sha1": "4b896e69d6f8",
+   "bytes": 842
+  },
+  {
+   "file": "src/pages/articles/teksty-pisaniya-kotorymi-manipuliruyut/index.astro",
+   "sha1": "cbd2d09d7b0f",
+   "bytes": 330
+  },
+  {
+   "file": "src/pages/articles/tma-na-serdce/index.astro",
+   "sha1": "6a7c0fbbf420",
+   "bytes": 806
+  },
+  {
+   "file": "src/pages/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/index.astro",
+   "sha1": "4bcbd10968cb",
+   "bytes": 332
+  },
+  {
+   "file": "src/pages/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/index.astro",
+   "sha1": "15451ca0c6fd",
+   "bytes": 349
+  },
+  {
+   "file": "src/pages/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/index.astro",
+   "sha1": "205f8c73fae4",
+   "bytes": 347
+  },
+  {
+   "file": "src/pages/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/index.astro",
+   "sha1": "4594d0f394fe",
+   "bytes": 352
+  },
+  {
+   "file": "src/pages/baptisty-rossii/index.astro",
+   "sha1": "153beb6d26c6",
+   "bytes": 860
+  },
+  {
+   "file": "src/pages/baptisty-rossii/dva-sezda-1884/index.astro",
+   "sha1": "822e28ce900c",
+   "bytes": 557
+  },
+  {
+   "file": "src/pages/baptisty-rossii/goneniya-i-sovest/index.astro",
+   "sha1": "b12c189f51ca",
+   "bytes": 575
+  },
+  {
+   "file": "src/pages/baptisty-rossii/iniciativnaya-gruppa/index.astro",
+   "sha1": "a925cf00e404",
+   "bytes": 600
+  },
+  {
+   "file": "src/pages/baptisty-rossii/noch-na-kure/index.astro",
+   "sha1": "d0abf08f957f",
+   "bytes": 544
+  },
+  {
+   "file": "src/pages/baptisty-rossii/peterburgskaya-liniya/index.astro",
+   "sha1": "5832de082cb4",
+   "bytes": 605
+  },
+  {
+   "file": "src/pages/baptisty-rossii/podpolnaya-pechat/index.astro",
+   "sha1": "b11423a88983",
+   "bytes": 582
+  },
+  {
+   "file": "src/pages/baptisty-rossii/sovetskaya-noch/index.astro",
+   "sha1": "685811d36ac6",
+   "bytes": 570
+  },
+  {
+   "file": "src/pages/baptisty-rossii/spravochnik/index.astro",
+   "sha1": "b54b3d7c6fd9",
+   "bytes": 552
+  },
+  {
+   "file": "src/pages/baptisty-rossii/vsehib-1944/index.astro",
+   "sha1": "f9e4bdf57215",
+   "bytes": 546
+  },
+  {
+   "file": "src/pages/baptisty-rossii/yuzhnaya-shtunda/index.astro",
+   "sha1": "5e834005790d",
+   "bytes": 575
+  },
+  {
+   "file": "src/pages/biografii/index.astro",
+   "sha1": "8824e894de76",
+   "bytes": 7286
+  },
+  {
+   "file": "src/pages/hard-texts/index.astro",
+   "sha1": "ff4a26809cd1",
+   "bytes": 10594
+  },
+  {
+   "file": "src/pages/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/index.astro",
+   "sha1": "46c458da7641",
+   "bytes": 307
+  },
+  {
+   "file": "src/pages/hard-texts/blagovestie-mertvym-1-petra-4-5-6/index.astro",
+   "sha1": "2b32a5fc9b7b",
+   "bytes": 302
+  },
+  {
+   "file": "src/pages/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/index.astro",
+   "sha1": "ac770f9ce3ce",
+   "bytes": 309
+  },
+  {
+   "file": "src/pages/hard-texts/enoh-prorochestvoval-iuda-14-15-4q204/index.astro",
+   "sha1": "d5f495379fec",
+   "bytes": 307
+  },
+  {
+   "file": "src/pages/hard-texts/genesis-6/index.astro",
+   "sha1": "7855e8e9a3ab",
+   "bytes": 1745
+  },
+  {
+   "file": "src/pages/hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/index.astro",
+   "sha1": "4582a8ec75ed",
+   "bytes": 338
+  },
+  {
+   "file": "src/pages/hard-texts/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit/index.astro",
+   "sha1": "ac01f7a8e98d",
+   "bytes": 316
+  },
+  {
+   "file": "src/pages/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/index.astro",
+   "sha1": "d2f9ecca6c43",
+   "bytes": 1019
+  },
+  {
+   "file": "src/pages/izbrannoe/index.astro",
+   "sha1": "ed61d442f906",
+   "bytes": 16364
+  },
+  {
+   "file": "src/pages/journal/index.astro",
+   "sha1": "e6e42218cf44",
+   "bytes": 1106
+  },
+  {
+   "file": "src/pages/journal/dossiers/g3/index.astro",
+   "sha1": "1a180a154e27",
+   "bytes": 1093
+  },
+  {
+   "file": "src/pages/journal/dossiers/g3/history/index.astro",
+   "sha1": "f9265ec25665",
+   "bytes": 1061
+  },
+  {
+   "file": "src/pages/karty/index.astro",
+   "sha1": "8a3ca4248729",
+   "bytes": 834
+  },
+  {
+   "file": "src/pages/karty/avraam/index.astro",
+   "sha1": "d9c240ff3cb8",
+   "bytes": 575
+  },
+  {
+   "file": "src/pages/karty/early-church/index.astro",
+   "sha1": "bccbabacf9e6",
+   "bytes": 123
+  },
+  {
+   "file": "src/pages/karty/ishod/index.astro",
+   "sha1": "61b7f5339fea",
+   "bytes": 643
+  },
+  {
+   "file": "src/pages/karty/maccabim/index.astro",
+   "sha1": "2bd797935fa0",
+   "bytes": 119
+  },
+  {
+   "file": "src/pages/karty/melachim/index.astro",
+   "sha1": "cce33c87b708",
+   "bytes": 119
+  },
+  {
+   "file": "src/pages/karty/pavel/index.astro",
+   "sha1": "24843f9f8e96",
+   "bytes": 116
+  },
+  {
+   "file": "src/pages/karty/revelation/index.astro",
+   "sha1": "f6d96f372f00",
+   "bytes": 121
+  },
+  {
+   "file": "src/pages/karty/shoftim/index.astro",
+   "sha1": "d8faf7a6959b",
+   "bytes": 118
+  },
+  {
+   "file": "src/pages/karty/shvatim/index.astro",
+   "sha1": "072a43b22e1b",
+   "bytes": 118
+  },
+  {
+   "file": "src/pages/karty/yeshua/index.astro",
+   "sha1": "068a97760f47",
+   "bytes": 117
+  },
+  {
+   "file": "src/pages/konfessii/index.astro",
+   "sha1": "461a21f20867",
+   "bytes": 1487
+  },
+  {
+   "file": "src/pages/konfessii/russkij-baptizm/index.astro",
+   "sha1": "a26a1071fe89",
+   "bytes": 1526
+  },
+  {
+   "file": "src/pages/map/index.astro",
+   "sha1": "85ec29d001d2",
+   "bytes": 1591
+  },
+  {
+   "file": "src/pages/nagornaya/index.astro",
+   "sha1": "5b055a835704",
+   "bytes": 926
+  },
+  {
+   "file": "src/pages/nagornaya/chast-1/index.astro",
+   "sha1": "5b83fe58d1c0",
+   "bytes": 969
+  },
+  {
+   "file": "src/pages/nagornaya/chast-2/index.astro",
+   "sha1": "a501a4eb95a8",
+   "bytes": 969
+  },
+  {
+   "file": "src/pages/nagornaya/chast-3/index.astro",
+   "sha1": "3bda604eb505",
+   "bytes": 992
+  },
+  {
+   "file": "src/pages/nagornaya/chast-4/index.astro",
+   "sha1": "858d860c0e7c",
+   "bytes": 1061
+  },
+  {
+   "file": "src/pages/nagornaya/chast-5/index.astro",
+   "sha1": "cbc937b8c422",
+   "bytes": 1052
+  },
+  {
+   "file": "src/pages/nagornaya/istochniki/index.astro",
+   "sha1": "f8634fa3f7c1",
+   "bytes": 1032
+  },
+  {
+   "file": "src/pages/nagornaya/nakhodki/index.astro",
+   "sha1": "78e89b010e16",
+   "bytes": 998
+  },
+  {
+   "file": "src/pages/nagornaya/seriya/index.astro",
+   "sha1": "0d409aa81bb1",
+   "bytes": 534
+  },
+  {
+   "file": "src/pages/otstupniki/index.astro",
+   "sha1": "7349e11dacbe",
+   "bytes": 17754
+  },
+  {
+   "file": "src/pages/pastor-series/index.astro",
+   "sha1": "9a47ab4c4615",
+   "bytes": 753
+  },
+  {
+   "file": "src/pages/podrostok-za-kadrom/index.astro",
+   "sha1": "a1f2831489d1",
+   "bytes": 10355
+  },
+  {
+   "file": "src/pages/rodosloviye/index.astro",
+   "sha1": "ceb76037c4b2",
+   "bytes": 5972
+  },
+  {
+   "file": "src/pages/updates/index.astro",
+   "sha1": "2b21ad4c88a3",
+   "bytes": 16087
+  },
+  {
+   "file": "src/content/articles/iniciativnaya-gruppa.mdx",
+   "sha1": "256ae6989049",
+   "bytes": 32350
+  },
+  {
+   "file": "src/components/article-pilots/lot/lotQuiz.ts",
+   "sha1": "17a0034a7753",
+   "bytes": 9680
+  },
+  {
+   "file": "src/components/article-pilots/_shared/mobileChromeRegistry.ts",
+   "sha1": "da79faef8f1f",
+   "bytes": 4614
+  },
+  {
+   "file": "src/content/articles/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit.mdx",
+   "sha1": "1de4ffe039ad",
+   "bytes": 75780
+  },
+  {
+   "file": "src/content/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx",
+   "sha1": "9844ea1beee6",
+   "bytes": 35111
+  },
+  {
+   "file": "src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx",
+   "sha1": "1cbf23b20c4d",
+   "bytes": 36230
+  },
+  {
+   "file": "src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx",
+   "sha1": "7160424d98c2",
+   "bytes": 92846
+  },
+  {
+   "file": "data/bible/synodal/psaltir.json",
+   "sha1": "2172c503ab1f",
+   "bytes": 7105
+  },
+  {
+   "file": "data/bible/public-domain-russyn.json",
+   "sha1": "4a4b8543c784",
+   "bytes": 6362270
+  },
+  {
+   "file": "data/route-search-policy.json",
+   "sha1": "cf9e7c27df42",
+   "bytes": 40932
+  },
+  {
+   "file": "src/content/articles/sem-tipov-razlichenie-uchiteley.mdx",
+   "sha1": "8d5c7303a81d",
+   "bytes": 28557
+  },
+  {
+   "file": "src/content/articles/spravochnik.mdx",
+   "sha1": "b356a46253da",
+   "bytes": 35903
+  },
+  {
+   "file": "data/bible/synodal/vtorozakonie.json",
+   "sha1": "4656ecf5fc4d",
+   "bytes": 6175
+  },
+  {
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "sha1": "108b360a7428",
+   "bytes": 98231
+  }
+ ],
+ "cited_files": 192,
+ "missing": [
+  "Body.astro",
+  "PASS2_PROBE.json",
+  "PASS4_CONTRACT_PROBE.json",
+  "PASS7_SELF_REVIEW_PROBE.json",
+  "SCRIPTURE_SEARCH_PROBE.json",
+  "validate_audit_repo.py"
+ ],
+ "changed_since_previous": [],
+ "changed_vs_previous_ref": [],
+ "previous_ref_of_drift": "dba5733",
+ "method": "sha1 содержимого каждого файла, который цитирует пакет"
+}

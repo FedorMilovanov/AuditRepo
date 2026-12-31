@@ -1,0 +1,13 @@
+owner	line	target_route	card_minutes	target_body	target_minutes	comparison
+src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro	144	/articles/krajne-li-isporcheno-serdce/	41	src/components/article-pilots/krajne/KrajneBody.astro	41	same
+src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro	145	/articles/kak-menyaetsya-serdce/	27	src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro	27	same
+src/components/article-pilots/religioznoe/ReligioznoeBody.astro	104	/articles/skrytye-idoly-serdca/	26	src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro	26	same
+src/components/article-pilots/religioznoe/ReligioznoeBody.astro	105	/articles/krajne-li-isporcheno-serdce/	41	src/components/article-pilots/krajne/KrajneBody.astro	41	same
+src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro	139	/articles/kak-menyaetsya-serdce/	27	src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro	27	same
+src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro	140	/articles/tma-na-serdce/	26	src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro	34	DIFF
+src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro	111	/articles/tma-na-serdce/	26	src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro	34	DIFF
+src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro	112	/articles/serdce-hrista-k-nemoshchnym/	44	src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro	44	same
+src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro	140	/articles/krajne-li-isporcheno-serdce/	41	src/components/article-pilots/krajne/KrajneBody.astro	41	same
+src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro	141	/articles/skrytye-idoly-serdca/	26	src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro	26	same
+src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro	188	/articles/religioznoe-serdce/	26	src/components/article-pilots/religioznoe/ReligioznoeBody.astro	26	same
+src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro	189	/articles/krajne-li-isporcheno-serdce/	41	src/components/article-pilots/krajne/KrajneBody.astro	41	same

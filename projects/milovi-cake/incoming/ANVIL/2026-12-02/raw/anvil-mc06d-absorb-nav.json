@@ -1,0 +1,238 @@
+{
+ "anchor": "025b9b2",
+ "part4": "why wheel is absorbed on /prigorody/ + is the nav-hiding rule a real second consumer of body.mc-consent-open",
+ "absorb": [
+  {
+   "route": "/prigorody/",
+   "target": {
+    "at": "195,187",
+    "target": "div.mc-consent-overlay.is-open",
+    "chain": [
+     {
+      "el": "div.mc-consent-overlay.is-open",
+      "ovY": "visible",
+      "pos": "fixed",
+      "sh": 844,
+      "ch": 844,
+      "scrollTop": 0,
+      "canScroll": false
+     },
+     {
+      "el": "body.has-mc-nav.mc-nav-veiled.mc-nav-ready",
+      "ovY": "hidden",
+      "pos": "static",
+      "sh": 2709,
+      "ch": 2709,
+      "scrollTop": 0,
+      "canScroll": false
+     }
+    ]
+   },
+   "wheel": {
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    },
+    "windowDelta": 0,
+    "dialogDelta": 0,
+    "scrollEvents": []
+   },
+   "wheelTopLeft": 0,
+   "pageDown": {
+    "before": 0,
+    "after": 612,
+    "delta": 612
+   }
+  },
+  {
+   "route": "/",
+   "target": {
+    "at": "195,187",
+    "target": "div.mc-consent-overlay.is-open",
+    "chain": [
+     {
+      "el": "div.mc-consent-overlay.is-open",
+      "ovY": "visible",
+      "pos": "fixed",
+      "sh": 844,
+      "ch": 844,
+      "scrollTop": 0,
+      "canScroll": false
+     },
+     {
+      "el": "body.mc-home.mc-dock-idle.has-mc-nav",
+      "ovY": "hidden",
+      "pos": "static",
+      "sh": 12039,
+      "ch": 12039,
+      "scrollTop": 0,
+      "canScroll": false
+     }
+    ]
+   },
+   "wheel": {
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 500,
+     "d": 0
+    },
+    "windowDelta": 500,
+    "dialogDelta": 0,
+    "scrollEvents": [
+     "html.mc-mobile-app"
+    ]
+   },
+   "wheelTopLeft": 1000,
+   "pageDown": {
+    "before": 1000,
+    "after": 1598,
+    "delta": 598
+   }
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "target": {
+    "at": "195,187",
+    "target": "div.mc-consent-overlay.is-open",
+    "chain": [
+     {
+      "el": "div.mc-consent-overlay.is-open",
+      "ovY": "visible",
+      "pos": "fixed",
+      "sh": 844,
+      "ch": 844,
+      "scrollTop": 0,
+      "canScroll": false
+     },
+     {
+      "el": "body.mc-consent-open",
+      "ovY": "hidden",
+      "pos": "static",
+      "sh": 14374,
+      "ch": 14374,
+      "scrollTop": 0,
+      "canScroll": false
+     }
+    ]
+   },
+   "wheel": {
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 500,
+     "d": 0
+    },
+    "windowDelta": 500,
+    "dialogDelta": 0,
+    "scrollEvents": [
+     "html"
+    ]
+   },
+   "wheelTopLeft": 1000,
+   "pageDown": {
+    "before": 1000,
+    "after": 1738,
+    "delta": 738
+   }
+  }
+ ],
+ "nav": [
+  {
+   "route": "/",
+   "atTop": {
+    "transform": "matrix(1, 0, 0, 1, 0, 88)",
+    "pe": "none",
+    "y": 864,
+    "bottom": 924,
+    "inViewport": false,
+    "bodyClass": "mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out"
+   },
+   "scrolledNoConsent": {
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "pe": "auto",
+    "y": 776,
+    "bottom": 836,
+    "inViewport": true,
+    "bodyClass": "mc-dock-idle has-mc-nav mc-nav-ready mc-dock-out"
+   },
+   "addClass": true,
+   "scrolledWithClass": {
+    "transform": "matrix(1, 0, 0, 1, 0, 69)",
+    "pe": "none",
+    "y": 845,
+    "bottom": 905,
+    "inViewport": false,
+    "bodyClass": "mc-dock-idle has-mc-nav mc-nav-ready mc-dock-out mc-consent-open"
+   },
+   "ruleExists": [
+    {
+     "src": "v20-fixes.css",
+     "sel": "body.mc-consent-open #mcNav, body.mc-consent-open .mc-nav",
+     "css": "transform: translateY(115%) !important; pointer-events: none !important;",
+     "media": "(max-width: 768px)"
+    }
+   ],
+   "afterRemove": {
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "pe": "auto",
+    "y": 776,
+    "bottom": 836,
+    "inViewport": true,
+    "bodyClass": "mc-dock-idle has-mc-nav mc-nav-ready mc-dock-out"
+   }
+  },
+  {
+   "route": "/prigorody/",
+   "atTop": {
+    "transform": "matrix(1, 0, 0, 1, 0, 88)",
+    "pe": "none",
+    "y": 864,
+    "bottom": 924,
+    "inViewport": false,
+    "bodyClass": "has-mc-nav mc-nav-veiled mc-nav-ready"
+   },
+   "scrolledNoConsent": {
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "pe": "auto",
+    "y": 776,
+    "bottom": 836,
+    "inViewport": true,
+    "bodyClass": "has-mc-nav mc-nav-ready"
+   },
+   "addClass": true,
+   "scrolledWithClass": {
+    "transform": "matrix(1, 0, 0, 1, 0, 69)",
+    "pe": "none",
+    "y": 845,
+    "bottom": 905,
+    "inViewport": false,
+    "bodyClass": "has-mc-nav mc-nav-ready mc-consent-open"
+   },
+   "ruleExists": [
+    {
+     "src": "v20-fixes.css",
+     "sel": "body.mc-consent-open #mcNav, body.mc-consent-open .mc-nav",
+     "css": "transform: translateY(115%) !important; pointer-events: none !important;",
+     "media": "(max-width: 768px)"
+    }
+   ],
+   "afterRemove": {
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "pe": "auto",
+    "y": 776,
+    "bottom": 836,
+    "inViewport": true,
+    "bodyClass": "has-mc-nav mc-nav-ready"
+   }
+  }
+ ]
+}

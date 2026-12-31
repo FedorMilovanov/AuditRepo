@@ -1,0 +1,40 @@
+corpus: data/bible/public-domain-russyn.json
+verses scanned: 31169
+
+CLASS A  Latin inside a Russian word: 23 tokens in 23 verses
+  letters: {'o': 14, 'c': 2, 'C': 1, 'k': 1, 'e': 4, 'E': 1}
+  non-homoglyph letters (pure encoding damage would show these): 0
+    JDG 6:22: 'лицoм'
+    JDG 11:11: 'лицoм'
+    JDG 13:20: 'лицoм'
+    PRO 17:24: 'лицoм'
+    LAM 2:19: 'лицoм'
+    LAM 3:35: 'лицoм'
+    EZK 1:12: 'лицoм'
+    EZK 2:4: 'лицoм'
+    EZK 3:9: 'лицoм'
+    ZEP 1:7: 'лицoм'
+    MAL 3:14: 'лицoм'
+    MAL 3:16: 'лицoм'
+    ACT 7:33: 'cтоишь'
+    ACT 8:2: 'Cтефана'
+    1CO 6:19: 'kоторого'
+    2CO 3:10: 'преимуществeнной'
+    2CO 9:9: 'вo'
+    COL 2:16: 'cубботу'
+    COL 2:17: 'Eто'
+    COL 3:13: 'кo'
+    1JN 2:16: 'всe'
+    1JN 2:18: 'познаeм'
+    1JN 3:19: 'узнаeм'
+
+CLASS B  lone Latin letter in a Russian verse: 2 in 2 verses
+    1CO 4:21: 'c'  (should be 'с')
+    1CO 11:29: 'B'  (should be 'В')
+
+TOTAL DAMAGED VERSES: 25 of 31169
+  class A only: 23
+  class B only: 2
+
+A gate that checks only class A reports 23 and misses 2.
+The Product rule (>=3 consecutive Latin chars) misses class B entirely.

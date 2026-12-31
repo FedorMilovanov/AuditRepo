@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0,
+    "initial": 0,
+    "mid": {
+      "scrollY": 2535,
+      "hash": "#chapter-ii",
+      "open": true,
+      "top": 87.78125,
+      "lock": null
+    },
+    "end": {
+      "scrollY": 0,
+      "hash": "#chapter-ii",
+      "open": false,
+      "top": 2622.78125,
+      "focus": "gbs2Bbar"
+    }
+  },
+  {
+    "start": 1000,
+    "initial": 1000,
+    "mid": {
+      "scrollY": 2535,
+      "hash": "#chapter-ii",
+      "open": true,
+      "top": 87.78125,
+      "lock": null
+    },
+    "end": {
+      "scrollY": 1000,
+      "hash": "#chapter-ii",
+      "open": false,
+      "top": 1622.78125,
+      "focus": "gbs2Bbar"
+    }
+  }
+]

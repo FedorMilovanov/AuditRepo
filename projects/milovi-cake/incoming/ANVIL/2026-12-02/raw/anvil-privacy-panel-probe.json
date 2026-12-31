@@ -1,0 +1,26 @@
+{
+ "base": 714,
+ "panelScrollW": 691,
+ "panelClientW": 344,
+ "panelCSS": {
+  "width": "346px",
+  "paddingL": "22px",
+  "paddingR": "22px",
+  "ovX": "visible",
+  "display": "block"
+ },
+ "kids": [
+  {
+   "child": "button.btn.btn-primary",
+   "docSWwhenHidden": 476,
+   "carries": 238,
+   "rectW": 300,
+   "scrollW": 669,
+   "clientW": 300,
+   "cssW": "300px",
+   "whiteSpace": "normal",
+   "ovX": "visible",
+   "txt": "Открыть настройки аналитики"
+  }
+ ]
+}

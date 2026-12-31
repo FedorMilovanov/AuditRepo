@@ -1,0 +1,143 @@
+{
+ "mobile360": {
+  "elapsed": 1937,
+  "lcp": [],
+  "cls": 0,
+  "images": [
+   {
+    "url": "hero-poster-cake.webp?v=20261116r22",
+    "bytes": 59083,
+    "mime": "image/webp"
+   },
+   {
+    "url": "viktoria-480.avif",
+    "bytes": 20201,
+    "mime": "image/avif"
+   }
+  ],
+  "totalEncoded": 1296001,
+  "slowest": [
+   {
+    "name": "http://localhost:8899/fonts/cormorant-garamond-latin-wght-italic.woff2",
+    "bytes": 33468,
+    "dur": 98,
+    "init": "css"
+   },
+   {
+    "name": "http://localhost:8899/fonts/cormorant-garamond-cyrillic-wght-italic.woff2",
+    "bytes": 19992,
+    "dur": 96,
+    "init": "css"
+   },
+   {
+    "name": "http://localhost:8899/fonts/cormorant-garamond-latin-wght-normal.woff2",
+    "bytes": 31728,
+    "dur": 70,
+    "init": "css"
+   },
+   {
+    "name": "http://localhost:8899/fonts/jost-latin-wght-normal.woff2",
+    "bytes": 25316,
+    "dur": 70,
+    "init": "css"
+   },
+   {
+    "name": "http://localhost:8899/js/consent-analytics.js?v=20261128r01",
+    "bytes": 27636,
+    "dur": 53,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/js/v20-faq-fix.js?v=20260728r27",
+    "bytes": 14745,
+    "dur": 53,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/js/mc-2026.js?v=20261116r45",
+    "bytes": 59355,
+    "dur": 49,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/js/nav.js?v=20261116r27",
+    "bytes": 48882,
+    "dur": 32,
+    "init": "script"
+   }
+  ]
+ },
+ "desktop1440": {
+  "elapsed": 1886,
+  "lcp": [],
+  "cls": 0,
+  "images": [
+   {
+    "url": "head_desktop.avif",
+    "bytes": 62743,
+    "mime": "image/avif"
+   },
+   {
+    "url": "hero-poster-cake.webp?v=20261116r22",
+    "bytes": 59083,
+    "mime": "image/webp"
+   },
+   {
+    "url": "viktoria-480.avif",
+    "bytes": 20201,
+    "mime": "image/avif"
+   }
+  ],
+  "totalEncoded": 1358744,
+  "slowest": [
+   {
+    "name": "http://localhost:8899/fonts/cormorant-garamond-latin-wght-normal.woff2",
+    "bytes": 31728,
+    "dur": 53,
+    "init": "css"
+   },
+   {
+    "name": "http://localhost:8899/fonts/jost-latin-wght-normal.woff2",
+    "bytes": 25316,
+    "dur": 53,
+    "init": "css"
+   },
+   {
+    "name": "http://localhost:8899/js/consent-analytics.js?v=20261128r01",
+    "bytes": 27636,
+    "dur": 47,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/js/v20-faq-fix.js?v=20260728r27",
+    "bytes": 14745,
+    "dur": 46,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/js/main.js?v=20261128r02",
+    "bytes": 220945,
+    "dur": 45,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/js/nav.js?v=20261116r27",
+    "bytes": 48882,
+    "dur": 45,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/js/mc-2026.js?v=20261116r45",
+    "bytes": 59355,
+    "dur": 45,
+    "init": "script"
+   },
+   {
+    "name": "http://localhost:8899/fonts/cormorant-garamond-cyrillic-wght-italic.woff2",
+    "bytes": 19992,
+    "dur": 40,
+    "init": "css"
+   }
+  ]
+ }
+}

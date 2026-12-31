@@ -1,0 +1,56 @@
+[
+ {
+  "label": "D-block-all-site-js",
+  "lcp": [
+   {
+    "t": 256,
+    "size": 7440,
+    "tag": "HEADER",
+    "cls": "site-header"
+   },
+   {
+    "t": 464,
+    "size": 38760,
+    "tag": "H1",
+    "cls": "hero-title"
+   }
+  ],
+  "heroCls": "hero"
+ },
+ {
+  "label": "E-block-main.js-only",
+  "lcp": [
+   {
+    "t": 204,
+    "size": 7440,
+    "tag": "HEADER",
+    "cls": "site-header"
+   },
+   {
+    "t": 380,
+    "size": 38759,
+    "tag": "H1",
+    "cls": "hero-title"
+   }
+  ],
+  "heroCls": "hero"
+ },
+ {
+  "label": "F-block-nav.js-only",
+  "lcp": [
+   {
+    "t": 180,
+    "size": 7440,
+    "tag": "HEADER",
+    "cls": "site-header"
+   },
+   {
+    "t": 356,
+    "size": 38760,
+    "tag": "H1",
+    "cls": "hero-title"
+   }
+  ],
+  "heroCls": "hero hero--visible"
+ }
+]

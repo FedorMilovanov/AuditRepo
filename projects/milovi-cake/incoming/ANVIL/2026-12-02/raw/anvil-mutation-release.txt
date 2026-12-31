@@ -1,0 +1,2 @@
+Release asset/orchestration contract FAILED:
+- prigorody/gatchina/index.html: js/consent-analytics.js revision 20269999r98 != sw.js 20261128r01

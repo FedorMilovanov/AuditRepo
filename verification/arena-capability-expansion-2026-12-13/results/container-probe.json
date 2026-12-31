@@ -1,0 +1,150 @@
+{
+  "externalBubblewrap": {
+    "command": [
+      "/home/user/arena-webkit-clean3/libs/usr/bin/bwrap",
+      "--ro-bind",
+      "/",
+      "/",
+      "--proc",
+      "/proc",
+      "--dev",
+      "/dev",
+      "--tmpfs",
+      "/tmp",
+      "--unshare-all",
+      "--share-net",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--setenv",
+      "ARENA_PROBE",
+      "external-bwrap",
+      "/usr/bin/python3",
+      "-c",
+      "\nimport json, os, pathlib, re\nstatus = {}\nfor line in pathlib.Path('/proc/self/status').read_text().splitlines():\n    k, _, v = line.partition(':')\n    if k in {'Uid','Seccomp','NoNewPrivs','CapEff','CapBnd'}:\n        status[k] = v.strip()\nns = {}\nfor name in ['cgroup','ipc','mnt','net','pid','user','uts']:\n    try:\n        ns[name] = re.search(r'(\\d+)', os.readlink('/proc/self/ns/' + name)).group(1)\n    except OSError:\n        ns[name] = None\nprint(json.dumps({'pid': os.getpid(), 'status': status, 'namespaces': ns}, sort_keys=True))\n"
+    ],
+    "exitCode": 0,
+    "parsed": {
+      "namespaces": {
+        "cgroup": "4026532091",
+        "ipc": "4026532089",
+        "mnt": "4026532087",
+        "net": "4026531840",
+        "pid": "4026532090",
+        "user": "4026532092",
+        "uts": "4026532088"
+      },
+      "pid": 2,
+      "status": {
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "1001\t1001\t1001\t1001"
+      }
+    },
+    "stderrHead": "",
+    "stdoutHead": "{\"namespaces\": {\"cgroup\": \"4026532091\", \"ipc\": \"4026532089\", \"mnt\": \"4026532087\", \"net\": \"4026531840\", \"pid\": \"4026532090\", \"user\": \"4026532092\", \"uts\": \"4026532088\"}, \"pid\": 2, \"status\": {\"CapBnd\": \"0000000000000000\", \"CapEff\": \"0000000000000000\", \"NoNewPrivs\": \"1\", \"Seccomp\": \"0\", \"Uid\": \"1001\\t1001\\t1001\\t1001\"}}"
+  },
+  "generatedAt": "2026-12-13T22:01:28Z",
+  "host": {
+    "namespaces": {
+      "cgroup": "cgroup:[4026531835]",
+      "ipc": "ipc:[4026531839]",
+      "mnt": "mnt:[4026531841]",
+      "net": "net:[4026531840]",
+      "pid": "pid:[4026531836]",
+      "user": "user:[4026531837]",
+      "uts": "uts:[4026531838]"
+    },
+    "pid": 86007,
+    "status": {
+      "CapBnd": "000001ffffffffff",
+      "CapEff": "0000000000000000",
+      "NoNewPrivs": "0",
+      "Seccomp": "0",
+      "Uid": "1001\t1001\t1001\t1001"
+    }
+  },
+  "limits": [
+    "External bwrap is OS-level containment of a whole command, NOT WebKit's internal process sandbox.",
+    "No seccomp filter is installed by this probe; Seccomp mode remains 0.",
+    "Docker/Podman/OCI runtime daemons were not launched because the executables are absent.",
+    "chroot was not used to build a user rootfs: it needs a trusted minimal rootfs and is not required for the proven bwrap path."
+  ],
+  "negativeControls": {
+    "bwrapCapEffZero": true,
+    "bwrapNoNewPrivs": true,
+    "bwrapPidNamespaceDiffers": true,
+    "bwrapSeccompMode": "0",
+    "bwrapUserNamespaceDiffers": true,
+    "networkNamespaceIntentionallyShared": true,
+    "unsharePidNamespaceDiffers": true
+  },
+  "runtimeToolAvailability": {
+    "chroot": {
+      "present": false,
+      "which": null
+    },
+    "containerd": {
+      "present": false,
+      "which": null
+    },
+    "crun": {
+      "present": false,
+      "which": null
+    },
+    "docker": {
+      "present": false,
+      "which": null
+    },
+    "nerdctl": {
+      "present": false,
+      "which": null
+    },
+    "podman": {
+      "present": false,
+      "which": null
+    },
+    "runc": {
+      "present": false,
+      "which": null
+    },
+    "systemd-nspawn": {
+      "present": false,
+      "which": null
+    }
+  },
+  "unshareUserPidMountProc": {
+    "command": [
+      "/usr/bin/unshare",
+      "-Urpf",
+      "--mount-proc",
+      "/usr/bin/python3",
+      "-c",
+      "\nimport json, os, pathlib, re\nstatus = {}\nfor line in pathlib.Path('/proc/self/status').read_text().splitlines():\n    k, _, v = line.partition(':')\n    if k in {'Uid','Seccomp','NoNewPrivs','CapEff','CapBnd'}:\n        status[k] = v.strip()\nns = {}\nfor name in ['cgroup','ipc','mnt','net','pid','user','uts']:\n    try:\n        ns[name] = re.search(r'(\\d+)', os.readlink('/proc/self/ns/' + name)).group(1)\n    except OSError:\n        ns[name] = None\nprint(json.dumps({'pid': os.getpid(), 'status': status, 'namespaces': ns}, sort_keys=True))\n"
+    ],
+    "exitCode": 0,
+    "parsed": {
+      "namespaces": {
+        "cgroup": "4026531835",
+        "ipc": "4026531839",
+        "mnt": "4026532085",
+        "net": "4026531840",
+        "pid": "4026532086",
+        "user": "4026532084",
+        "uts": "4026531838"
+      },
+      "pid": 1,
+      "status": {
+        "CapBnd": "000001ffffffffff",
+        "CapEff": "000001ffffffffff",
+        "NoNewPrivs": "0",
+        "Seccomp": "0",
+        "Uid": "0\t0\t0\t0"
+      }
+    },
+    "stderrHead": "",
+    "stdoutHead": "{\"namespaces\": {\"cgroup\": \"4026531835\", \"ipc\": \"4026531839\", \"mnt\": \"4026532085\", \"net\": \"4026531840\", \"pid\": \"4026532086\", \"user\": \"4026532084\", \"uts\": \"4026531838\"}, \"pid\": 1, \"status\": {\"CapBnd\": \"000001ffffffffff\", \"CapEff\": \"000001ffffffffff\", \"NoNewPrivs\": \"0\", \"Seccomp\": \"0\", \"Uid\": \"0\\t0\\t0\\t0\"}}"
+  }
+}

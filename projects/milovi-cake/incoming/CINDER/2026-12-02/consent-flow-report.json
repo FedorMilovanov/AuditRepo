@@ -1,0 +1,32 @@
+{
+ "initialBanner": 14,
+ "denyFound": 2,
+ "denyStorage": "denied",
+ "denyAnalyticsRequests": [
+  "http://localhost:8899/js/consent-analytics.js?v=20261128r01"
+ ],
+ "afterReloadBanner": 13,
+ "afterReloadStorage": "denied",
+ "reopenTriggers": 0,
+ "allowFound": 1,
+ "allowStorage": "granted",
+ "allowAnalyticsRequests": [
+  "http://localhost:8899/js/consent-analytics.js?v=20261128r01",
+  "https://www.googletagmanager.com/gtag/js?id=G-94ZZ5B8YNY",
+  "https://mc.yandex.ru/metrika/tag.js"
+ ],
+ "allowAfterReloadStorage": "granted",
+ "allowAfterReloadRequests": [
+  "http://localhost:8899/js/consent-analytics.js?v=20261128r01",
+  "https://www.googletagmanager.com/gtag/js?id=G-94ZZ5B8YNY",
+  "https://mc.yandex.ru/metrika/tag.js",
+  "http://localhost:8899/js/consent-analytics.js?v=20261128r01",
+  "https://www.googletagmanager.com/gtag/js?id=G-94ZZ5B8YNY",
+  "https://mc.yandex.ru/metrika/tag.js"
+ ],
+ "closeFound": 1,
+ "closeStorage": "denied",
+ "closeRequests": [
+  "http://localhost:8899/js/consent-analytics.js"
+ ]
+}

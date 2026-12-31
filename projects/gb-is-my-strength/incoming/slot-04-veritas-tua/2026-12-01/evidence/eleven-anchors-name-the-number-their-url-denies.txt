@@ -1,0 +1,40 @@
+A/B. ANCHORS PRINTING «Часть N» BESIDE dzhon-gill-chast-N
+   co-occurrences (deduped) : 21
+   match                    : 9
+   MISMATCH                 : 12
+   distinct mismatched pairs: [('Часть III', '4'), ('Часть IV', '3')]
+   -> every mismatch is «Часть III»→4 or «Часть IV»→3, one transposition
+
+C. THE PRODUCT SIDES WITH THE LABEL
+   n=4  dzhon-gill-chast-4-ekzeget       slug#=4 title=«Часть III. Экзегет» label=3
+   n=5  dzhon-gill-chast-3-nasledie      slug#=3 title=«Часть IV. Наследие» label=4
+
+D. THE READING ORDER IS SPLIT
+   data/series.json                                               ekzeget first  (70 vs 77)
+   src/components/article-pilots/gill-series/gillSeriesData.ts    ekzeget first  (86 vs 94)
+   src/data/site.ts                                               ekzeget first  (48 vs 49)
+   src/components/article-pilots/_shared/mobileChromeRegistry.ts  nasledie first  (35 vs 34)
+   data/search-manifest.json                                      nasledie first  (331 vs 308)
+   -> ekzeget first in 3, nasledie first in 2: the order is split
+
+E. NO GUARD COMPARES AN ANCHOR'S NUMBER TO ITS HREF
+   scripts pairing a label with its slug: 0
+   scripts mentioning both dzhon-gill part slugs and «Часть»: 5
+     scripts/gill-context-visual-parity-audit.js
+     scripts/gill-series-data-consistency-audit.js
+     scripts/gill-spravochnik-visual-parity-audit.js
+     scripts/gill-v16-mobile-play-smoke.js
+     scripts/w121-search-contract.mjs
+
+control A — every mismatch is the same swap (12 found, both directions) : OK
+control B — every match is genuine and there are more mismatches than matches (9 vs 12) : OK
+control C — series.json puts 4 before 3 while labelling them III then IV : OK
+control D — reading order splits 3 / 2 across the five carriers : OK
+   a script LOCKS the canonical order 4-then-3: True
+control E — no script compares label to slug, but one freezes 4-then-3 as canonical : OK
+
+VERDICT: §BV holds — every one of the mismatches is the same transposition,
+         the product's own n and titles side with the label, and the
+         reading order really is split (3 carriers one way, 2 the other).
+         No guard compares an anchor's printed number to its href, so the
+         contract cannot be violated because there is none.

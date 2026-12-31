@@ -1,0 +1,45 @@
+Gill series — cross-swapped slugs. Four independent layers.
+
+LAYER 1  gillSeriesData.ts:56-104 — GILL_SERIES_ITEMS
+         file: src/components/article-pilots/gill-series/gillSeriesData.ts
+
+  id=context mark=label:Введение Исторический контекст        -> /articles/dzhon-gill-istoricheskiy-kontekst/
+  id=part1   mark=roman:I    Часть I. Человек             -> /articles/dzhon-gill-chast-1-chelovek/
+  id=part2   mark=roman:II   Часть II. Учёный             -> /articles/dzhon-gill-chast-2-uchenyi/
+  id=part4   mark=roman:III  Часть III. Экзегет           -> /articles/dzhon-gill-chast-4-ekzeget/
+  id=part3   mark=roman:IV   Часть IV. Наследие           -> /articles/dzhon-gill-chast-3-nasledie/
+  id=spravochnik mark=label:Справ. Справочник по Гиллу          -> /articles/dzhon-gill-spravochnik/
+
+LAYER 2  id number vs slug number
+  id=part1 -> slug chast-1   OK
+  id=part2 -> slug chast-2   OK
+  id=part4 -> slug chast-4   OK
+  id=part3 -> slug chast-3   OK
+
+LAYER 3  data/series.json — order of the array itself
+  1. dzhon-gill-istoricheskiy-kontekst      Исторический контекст
+  2. dzhon-gill-chast-1-chelovek            Часть I. Человек
+  3. dzhon-gill-chast-2-uchenyi             Часть II. Учёный
+  4. dzhon-gill-chast-4-ekzeget             Часть III. Экзегет
+  5. dzhon-gill-chast-3-nasledie            Часть IV. Наследие
+  6. dzhon-gill-spravochnik                 Справочник по Гиллу
+
+  position 4 carries slug «chast-4» but label «Часть III»;
+  position 5 carries slug «chast-3» but label «Часть IV»  => reading order broken.
+
+LAYER 4  live site, both pages fetched
+  /articles/dzhon-gill-chast-3-nasledie/  <title> ... Часть IV: Наследие ...  badge «Часть IV»
+  /articles/dzhon-gill-chast-4-ekzeget/   <title> ... Часть III: Экзегет ... badge «Часть III»
+
+SCOPE CHECK  every route whose slug carries chast-N
+  articles/dzhon-gill-chast-1-chelovek               slug№=1 label=I    
+  articles/dzhon-gill-chast-2-uchenyi                slug№=2 label=II   
+  articles/dzhon-gill-chast-3-nasledie               slug№=3 label=IV   <<< MISMATCH
+  articles/dzhon-gill-chast-4-ekzeget                slug№=4 label=III  <<< MISMATCH
+  nagornaya/chast-1                                  slug№=1 label=I    
+  nagornaya/chast-2                                  slug№=2 label=II   
+  nagornaya/chast-3                                  slug№=3 label=III  
+  nagornaya/chast-4                                  slug№=4 label=IV   
+  nagornaya/chast-5                                  slug№=5 label=V    
+
+  mismatches: 2 of 9  — both Gill; «Нагорная» 5/5 correct

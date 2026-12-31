@@ -1,0 +1,31 @@
+{
+  "handleTap": {
+    "scrollTop": 300,
+    "open": false,
+    "focus": "mobPartTocBtn"
+  },
+  "smallSettings": {
+    "before": {
+      "top": 0,
+      "scrollHeight": 671,
+      "clientHeight": 395
+    },
+    "after": {
+      "top": 233,
+      "scrollHeight": 671,
+      "clientHeight": 395
+    },
+    "open": false,
+    "focus": "Настройки чтения: тема, шрифт и вид текста"
+  },
+  "programmaticSelection": {
+    "before": {
+      "selection": "Джон Гилл",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "after": {
+      "selection": "",
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/"
+    }
+  }
+}

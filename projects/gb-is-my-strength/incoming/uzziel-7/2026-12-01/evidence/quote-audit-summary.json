@@ -1,0 +1,19 @@
+{
+ "tool": "quote_audit.py (read-only, UZZIEL-7)",
+ "product_anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+ "edition_reference": "data/bible/public-domain-russyn.json (eBible.org RUSSYN, 66 books, 31169 verses) + data/bible/kassian/ fallback",
+ "quote_population": "«…» segments >=4 normalized words in actual owner sources (src/content, src/components, src/pages, src/layouts + root legacy surfaces)",
+ "totals": {
+  "VERIFIED": 670,
+  "NOT-IN-CORPUS-WITH-CITE": 1111,
+  "NOT-IN-CORPUS-SIGNAL": 136,
+  "VERIFIED-NO-CITE": 154,
+  "VERIFIED-ELLIPSIS": 51,
+  "FOUND-BUT-CITE-MISMATCH": 43,
+  "VERIFIED-KASSIAN": 3
+ },
+ "manual_adjudication": {
+  "FOUND-BUT-CITE-MISMATCH_43": "ручной разбор: преобладающее большинство — артефакт окна ±350 символов (соседние ссылки в абзаце); прямая атрибуция цитат в прозе проверена выборочно (otstuplenie-ot-very-iuda-evreyam-6, osvobozhdennoe-serdce, tma-na-serdce) — ссылки в тексте верны; итоговых дефектов атрибуции 0; 1 содержательная находка перенесена в отчёт (kod-da-vinchi Иуд. 3)",
+  "NOT-IN-CORPUS-WITH-CITE_1111": "преобладающее большинство — моделированные реплики оппонентов, цитаты документов/авторов (CSBI, Sproul, Gill, Westminster) и глоссарные формулировки; выборка 25 + 18 просмотрена вручную"
+ }
+}

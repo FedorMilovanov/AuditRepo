@@ -1,0 +1,238 @@
+{
+  "mode": "warm",
+  "port": "4310",
+  "results": [
+    {
+      "width": 280,
+      "filterHeight": 202,
+      "filterMinHeight": "0px",
+      "gridY": 670,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 320,
+      "filterHeight": 160,
+      "filterMinHeight": "0px",
+      "gridY": 590,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 340,
+      "filterHeight": 160,
+      "filterMinHeight": "0px",
+      "gridY": 590,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 360,
+      "filterHeight": 160,
+      "filterMinHeight": "0px",
+      "gridY": 567,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 375,
+      "filterHeight": 160,
+      "filterMinHeight": "0px",
+      "gridY": 567,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 390,
+      "filterHeight": 160,
+      "filterMinHeight": "0px",
+      "gridY": 567,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 400,
+      "filterHeight": 160,
+      "filterMinHeight": "0px",
+      "gridY": 567,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 401,
+      "filterHeight": 160,
+      "filterMinHeight": "0px",
+      "gridY": 567,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 412,
+      "filterHeight": 118,
+      "filterMinHeight": "0px",
+      "gridY": 525,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 430,
+      "filterHeight": 118,
+      "filterMinHeight": "0px",
+      "gridY": 525,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 480,
+      "filterHeight": 118,
+      "filterMinHeight": "0px",
+      "gridY": 525,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 500,
+      "filterHeight": 118,
+      "filterMinHeight": "0px",
+      "gridY": 525,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 501,
+      "filterHeight": 118,
+      "filterMinHeight": "0px",
+      "gridY": 525,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 600,
+      "filterHeight": 76,
+      "filterMinHeight": "0px",
+      "gridY": 423,
+      "gridHeight": 4578,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 767,
+      "filterHeight": 76,
+      "filterMinHeight": "0px",
+      "gridY": 433,
+      "gridHeight": 5493,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 768,
+      "filterHeight": 76,
+      "filterMinHeight": "0px",
+      "gridY": 433,
+      "gridHeight": 2748,
+      "cards": 44,
+      "cls": 0,
+      "shifts": [],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 1024,
+      "filterHeight": 76,
+      "filterMinHeight": "0px",
+      "gridY": 486,
+      "gridHeight": 3948,
+      "cards": 44,
+      "cls": 0.039145236545138885,
+      "shifts": [
+        {
+          "t": 246,
+          "value": 0.039145236545138885,
+          "sources": [
+            "DIV#galleryGrid"
+          ]
+        }
+      ],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    },
+    {
+      "width": 1440,
+      "filterHeight": 76,
+      "filterMinHeight": "0px",
+      "gridY": 489,
+      "gridHeight": 3948,
+      "cards": 44,
+      "cls": 0.0277653463648834,
+      "shifts": [
+        {
+          "t": 189,
+          "value": 0.0277653463648834,
+          "sources": [
+            "DIV#galleryGrid"
+          ]
+        }
+      ],
+      "fontStatus": "loaded",
+      "loadedFonts": []
+    }
+  ]
+}

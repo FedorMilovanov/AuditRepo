@@ -1,0 +1,31 @@
+diff --git a/src/components/article-pilots/gill-series/GillSeriesOverlay.astro b/src/components/article-pilots/gill-series/GillSeriesOverlay.astro
+index d343c89a0..5e010e07a 100644
+--- a/src/components/article-pilots/gill-series/GillSeriesOverlay.astro
++++ b/src/components/article-pilots/gill-series/GillSeriesOverlay.astro
+@@ -43,3 +43,26 @@ const currentTopId = currentRaw?.parent ?? pageId;
+     </div>
+   </div>
+ </div>
++
++<style is:global>
++  /* Touch target: the shared .toc-sheet__handle pill is 48x5 from the global
++     mobile rule. Give the series sheet the same 28px hit area the part sheet
++     already ships (mirrors GillPartTocOverlay.astro). */
++  @media (max-width:84.999em) {
++    [data-gill-v16] #seriesTocOverlay .toc-sheet__handle {
++      flex:0 0 28px;
++      height:28px !important;
++      margin:0 auto !important;
++      background:transparent !important;
++    }
++    [data-gill-v16] #seriesTocOverlay .toc-sheet__handle::before {
++      content:'';
++      display:block;
++      width:40px;
++      height:4px;
++      margin:auto;
++      border-radius:4px;
++      background:var(--gill-mobile-bar-gold, #a78252);
++    }
++  }
++</style>

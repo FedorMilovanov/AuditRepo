@@ -1,0 +1,158 @@
+{
+  "esbuild": {
+    "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.0.tgz",
+    "sha256": "b8f1eda6f66657b929c96660340bd4307b3d1718a8505d5e8e12ad8ea9ae8a10",
+    "bytes": 30616,
+    "integrity": "sha512-BXq5mqc8ltbaN34cDqWuYKyNhX8D/Z0J1xdtdQ8UcIIIyJyz+ZMKUt58tF3SrZ85jcfN/PZYhjR5uDQAYNVbuw=="
+  },
+  "@esbuild/aix-ppc64": {
+    "url": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.25.0.tgz",
+    "sha256": "27a10d5ad150323a5cf8dd15be527766d50bb3cf487ddecf22d1bfeb790acfd9",
+    "bytes": 4127382,
+    "integrity": "sha512-O7vun9Sf8DFjH2UtqK8Ku3LkquL9SZL8OLY1T5NZkA34+wG3OQF7cl4Ql8vdNzM6fzBbYfLaiRLIOZ+2FOCgBQ=="
+  },
+  "@esbuild/android-arm": {
+    "url": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.25.0.tgz",
+    "sha256": "ba729e175afcb9bdb8ad8e82a2b18bcae2b7e96c4c23e55e52bb1d2bb860ab1b",
+    "bytes": 3219410,
+    "integrity": "sha512-PTyWCYYiU0+1eJKmw21lWtC+d08JDZPQ5g+kFyxP0V+es6VPPSUhM6zk8iImp2jbV6GwjX4pap0JFbUQN65X1g=="
+  },
+  "@esbuild/android-arm64": {
+    "url": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.25.0.tgz",
+    "sha256": "f76544dae95ddec558f61156222f0bc084002f2a81cc781df32944d457bf6520",
+    "bytes": 4179962,
+    "integrity": "sha512-grvv8WncGjDSyUBjN9yHXNt+cq0snxXbDxy5pJtzMKGmmpPxeAmAhWxXI+01lU5rwZomDgD3kJwulEnhTRUd6g=="
+  },
+  "@esbuild/android-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.25.0.tgz",
+    "sha256": "b63b43789e8ff304251036d43430dd8f45dc4493c053fe14bbcf82d3eccd8583",
+    "bytes": 3219375,
+    "integrity": "sha512-m/ix7SfKG5buCnxasr52+LI78SQ+wgdENi9CqyCXwjVR2X4Jkz+BpC3le3AoBPYTC9NHklwngVXvbJ9/Akhrfg=="
+  },
+  "@esbuild/darwin-arm64": {
+    "url": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.25.0.tgz",
+    "sha256": "1dc8475bb7938b2eb63c7e79a4a3bb2af0dca3e75bba62db87bb64a6340a79a5",
+    "bytes": 4151127,
+    "integrity": "sha512-mVwdUb5SRkPayVadIOI78K7aAnPamoeFR2bT5nszFUZ9P8UpK4ratOdYbZZXYSqPKMHfS1wdHCJk1P1EZpRdvw=="
+  },
+  "@esbuild/darwin-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.25.0.tgz",
+    "sha256": "bc55656cb913a61aef77e0ef9c0a66b3e2ab2b1ed1cd86520870cbf6e4aece1a",
+    "bytes": 4419986,
+    "integrity": "sha512-DgDaYsPWFTS4S3nWpFcMn/33ZZwAAeAFKNHNa1QN0rI4pUjgqf0f7ONmXf6d22tqTY+H9FNdgeaAa+YIFUn2Rg=="
+  },
+  "@esbuild/freebsd-arm64": {
+    "url": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.25.0.tgz",
+    "sha256": "4170d8544e7d3213b94e3d201df55119745e3bf5996e13e7fd7dadad2a5d3a17",
+    "bytes": 3996914,
+    "integrity": "sha512-VN4ocxy6dxefN1MepBx/iD1dH5K8qNtNe227I0mnTRjry8tj5MRk4zprLEdG8WPyAPb93/e4pSgi1SoHdgOa4w=="
+  },
+  "@esbuild/freebsd-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.25.0.tgz",
+    "sha256": "7b123c813155f782e71b2227bd22cb9376e407d905b18b333015f18510660682",
+    "bytes": 4342444,
+    "integrity": "sha512-mrSgt7lCh07FY+hDD1TxiTyIHyttn6vnjesnPoVDNmDfOmggTLXRv8Id5fNZey1gl/V2dyVK1VXXqVsQIiAk+A=="
+  },
+  "@esbuild/linux-arm": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.25.0.tgz",
+    "sha256": "3135287fd5c3638c0b81daeb8c7d8a6467d3e6e9de3892aac135c160c2d2b300",
+    "bytes": 4046073,
+    "integrity": "sha512-vkB3IYj2IDo3g9xX7HqhPYxVkNQe8qTK55fraQyTzTX/fxaDtXiEnavv9geOsonh2Fd2RMB+i5cbhu2zMNWJwg=="
+  },
+  "@esbuild/linux-arm64": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.25.0.tgz",
+    "sha256": "755c9147ddd496b01990c7627829f74606f0aacc693425047db3a84cfd482300",
+    "bytes": 4004798,
+    "integrity": "sha512-9QAQjTWNDM/Vk2bgBl17yWuZxZNQIF0OUUuPZRKoDtqF2k4EtYbpyiG5/Dk7nqeK6kIJWPYldkOcBqjXjrUlmg=="
+  },
+  "@esbuild/linux-ia32": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.25.0.tgz",
+    "sha256": "6b8b1d96d374c44d1d7d015184020035f959a3277b8ff609c3ac5af1d8f4a197",
+    "bytes": 4027584,
+    "integrity": "sha512-43ET5bHbphBegyeqLb7I1eYn2P/JYGNmzzdidq/w0T8E2SsYL1U6un2NFROFRg1JZLTzdCoRomg8Rvf9M6W6Gg=="
+  },
+  "@esbuild/linux-loong64": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.25.0.tgz",
+    "sha256": "ead68591b5e12aa7401296661ed7301b27706935035ec60222ab34f8a2523809",
+    "bytes": 4047347,
+    "integrity": "sha512-fC95c/xyNFueMhClxJmeRIj2yrSMdDfmqJnyOY4ZqsALkDrrKJfIg5NTMSzVBr5YW1jf+l7/cndBfP3MSDpoHw=="
+  },
+  "@esbuild/linux-mips64el": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.25.0.tgz",
+    "sha256": "a4f0a5c353aa42b4441517dc8b1702b3e2c3064ea11a5d6766f433419f6b9dd2",
+    "bytes": 3693185,
+    "integrity": "sha512-nkAMFju7KDW73T1DdH7glcyIptm95a7Le8irTQNO/qtkoyypZAnjchQgooFUDQhNAy4iu08N79W4T4pMBwhPwQ=="
+  },
+  "@esbuild/linux-ppc64": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.25.0.tgz",
+    "sha256": "0435f8103a102b812ab25fdfd6a9ad62af2353d18aec616f84cf12952bbc1b2b",
+    "bytes": 3974511,
+    "integrity": "sha512-NhyOejdhRGS8Iwv+KKR2zTq2PpysF9XqY+Zk77vQHqNbo/PwZCzB5/h7VGuREZm1fixhs4Q/qWRSi5zmAiO4Fw=="
+  },
+  "@esbuild/linux-riscv64": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.25.0.tgz",
+    "sha256": "23c8d15e34306fb209225e40403abc37801b03cda27a3ae5c33b2ed991ef7a97",
+    "bytes": 4011512,
+    "integrity": "sha512-5S/rbP5OY+GHLC5qXp1y/Mx//e92L1YDqkiBbO9TQOvuFXM+iDqUNG5XopAnXoRH3FjIUDkeGcY1cgNvnXp/kA=="
+  },
+  "@esbuild/linux-s390x": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.25.0.tgz",
+    "sha256": "ae07f8bf76cb0dbd3b050cbd5c414a33db71c3e7f94fdf3ff4c4577867a0030a",
+    "bytes": 4181477,
+    "integrity": "sha512-XM2BFsEBz0Fw37V0zU4CXfcfuACMrppsMFKdYY2WuTS3yi8O1nFOhil/xhKTmE1nPmVyvQJjJivgDT+xh8pXJA=="
+  },
+  "@esbuild/linux-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.25.0.tgz",
+    "sha256": "822e9d5ff45b588f5af388f3ae17a4cd4d0d1b93d04220ee92956e941e7b8d9d",
+    "bytes": 4345762,
+    "integrity": "sha512-9yl91rHw/cpwMCNytUDxwj2XjFpxML0y9HAOH9pNVQDpQrBxHy01Dx+vaMu0N1CKa/RzBD2hB4u//nfc+Sd3Cw=="
+  },
+  "@esbuild/netbsd-arm64": {
+    "url": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.25.0.tgz",
+    "sha256": "945e88f045fc47fc54ad2f2ec7bd2ae17edf97da473d49e59f748cd846e24513",
+    "bytes": 3985016,
+    "integrity": "sha512-RuG4PSMPFfrkH6UwCAqBzauBWTygTvb1nxWasEJooGSJ/NwRw7b2HOwyRTQIU97Hq37l3npXoZGYMy3b3xYvPw=="
+  },
+  "@esbuild/netbsd-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.25.0.tgz",
+    "sha256": "19e7153356026b05079701bd89dc094d97a8136f4f0dce997ca7c7dc78e154fd",
+    "bytes": 4329274,
+    "integrity": "sha512-jl+qisSB5jk01N5f7sPCsBENCOlPiS/xptD5yxOx2oqQfyourJwIKLRA2yqWdifj3owQZCL2sn6o08dBzZGQzA=="
+  },
+  "@esbuild/openbsd-arm64": {
+    "url": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.25.0.tgz",
+    "sha256": "51b7b314300a8207483fd3c6a0bebbce0e999e3762c5adcb9498f82e939f3c60",
+    "bytes": 3992859,
+    "integrity": "sha512-21sUNbq2r84YE+SJDfaQRvdgznTD8Xc0oc3p3iW/a1EVWeNj/SdUCbm5U0itZPQYRuRTW20fPMWMpcrciH2EJw=="
+  },
+  "@esbuild/openbsd-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.25.0.tgz",
+    "sha256": "273d4d83264b865d3007667de65015b671b0d872b983d7b4fff6c583173489f4",
+    "bytes": 4338348,
+    "integrity": "sha512-2gwwriSMPcCFRlPlKx3zLQhfN/2WjJ2NSlg5TKLQOJdV0mSxIcYNTMhk3H3ulL/cak+Xj0lY1Ym9ysDV1igceg=="
+  },
+  "@esbuild/sunos-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.25.0.tgz",
+    "sha256": "cfa560cf480e8f98807319922b8a070413172e2abc73c00531cdbc83b6c19733",
+    "bytes": 4339401,
+    "integrity": "sha512-bxI7ThgLzPrPz484/S9jLlvUAHYMzy6I0XiU1ZMeAEOBcS0VePBFxh1JjTQt3Xiat5b6Oh4x7UC7IwKQKIJRIg=="
+  },
+  "@esbuild/win32-arm64": {
+    "url": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.25.0.tgz",
+    "sha256": "5333da4e53fab017fc6012d350f539ffb8126bf3ce64799246c323d17774e19d",
+    "bytes": 4041996,
+    "integrity": "sha512-ZUAc2YK6JW89xTbXvftxdnYy3m4iHIkDtK3CLce8wg8M2L+YZhIvO1DKpxrd0Yr59AeNNkTiic9YLf6FTtXWMw=="
+  },
+  "@esbuild/win32-ia32": {
+    "url": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.25.0.tgz",
+    "sha256": "3c520a60afdc708776bd027ef2acca0d9f2d31003034c2b75f3c79a76b30c90b",
+    "bytes": 4185368,
+    "integrity": "sha512-eSNxISBu8XweVEWG31/JzjkIGbGIJN/TrRoiSVZwZ6pkC6VX4Im/WV2cz559/TXLcYbcrDN8JtKgd9DJVIo8GA=="
+  },
+  "@esbuild/win32-x64": {
+    "url": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.25.0.tgz",
+    "sha256": "e842c63cb6d7ae26af2ea6290f8d5c7b4042d0d56adfb1ad1f7d9b9fdf3e3f2c",
+    "bytes": 4437664,
+    "integrity": "sha512-ZENoHJBxA20C2zFzh6AI4fT6RraMzjYw4xKWemRTRmRVtN9c5DcH9r/f2ihEkMjOW5eGgrwCslG/+Y/3bL+DHQ=="
+  }
+}

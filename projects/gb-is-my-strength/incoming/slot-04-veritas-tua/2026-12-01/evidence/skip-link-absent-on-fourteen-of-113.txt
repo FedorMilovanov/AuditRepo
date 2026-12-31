@@ -1,0 +1,53 @@
+DELIVERED LAYER — src/ plus transitive imports
+  routes                    : 113
+  WITH a skip link          : 99
+  WITHOUT a skip link       : 14
+    /app/
+    /karty/
+    /karty/early-church/
+    /karty/ishod/
+    /karty/maccabim/
+    /karty/melachim/
+    /karty/pavel/
+    /karty/revelation/
+    /karty/shoftim/
+    /karty/shvatim/
+    /karty/yeshua/
+    /konfessii/
+    /konfessii/russkij-baptizm/
+    /map/
+
+§BK3 RE-CHECKED — DO THE LINKLESS PAGES HAVE A DESTINATION?
+    /app/                              <main> = True
+    /karty/                            <main> = True
+    /karty/early-church/               <main> = True
+    /karty/ishod/                      <main> = True
+    /karty/maccabim/                   <main> = True
+    /karty/melachim/                   <main> = True
+    /karty/pavel/                      <main> = True
+    /karty/revelation/                 <main> = True
+    /karty/shoftim/                    <main> = True
+    /karty/shvatim/                    <main> = True
+    /karty/yeshua/                     <main> = True
+    /konfessii/                        <main> = True
+    /konfessii/russkij-baptizm/        <main> = True
+    /map/                              <main> = True
+  routes without <main> : 0
+
+THE SHELL
+  BaseLayout renders the link : True
+  at line                     : 188
+
+THE CONTRACT
+  articles contract asserts one : True
+  audit-pro.js mentions it      : False
+
+control A — every skip link that exists resolves (99 pages, 0 broken) : OK
+control B — the omission is a fixed population: 14 of 113 : OK
+control C — every linkless route still renders <main> — §BK3's «no destination» fails here : OK
+control D — one document asserts it; the global checker does not mention it : OK
+control E — the missing set is the own-<html> family, not a random sample : OK
+
+VERDICT: 14 of 113 delivered routes render no skip link. All of
+         them do render <main>, so §BK3's «nowhere to skip to» is withdrawn.
+         99 working links are the product of a shared shell, not of a check.

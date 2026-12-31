@@ -1,0 +1,302 @@
+{
+  "productCommitHint": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "nagornaya": {
+    "parts": [
+      {
+        "part": "chast-1",
+        "wordsMainShell": 3702,
+        "hasPromptLeak": false
+      },
+      {
+        "part": "chast-2",
+        "wordsMainShell": 2264,
+        "hasPromptLeak": false
+      },
+      {
+        "part": "chast-3",
+        "wordsMainShell": 2751,
+        "hasPromptLeak": false
+      },
+      {
+        "part": "chast-4",
+        "wordsMainShell": 5485,
+        "hasPromptLeak": false
+      },
+      {
+        "part": "chast-5",
+        "wordsMainShell": 5580,
+        "hasPromptLeak": false
+      },
+      {
+        "part": "istochniki",
+        "wordsMainShell": 1613,
+        "hasPromptLeak": false
+      },
+      {
+        "part": "nakhodki",
+        "wordsMainShell": 887,
+        "hasPromptLeak": false
+      }
+    ],
+    "chast4KereyaSpelling": true
+  },
+  "baptistyRossii": [
+    {
+      "file": "BaptistyRossiiBody.astro",
+      "words": 525,
+      "antithesisPer1k": 0.0,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiDvaSezda1884Body.astro",
+      "words": 2674,
+      "antithesisPer1k": 0.37,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiGoneniyaISovestBody.astro",
+      "words": 3098,
+      "antithesisPer1k": 0.97,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiIniciativnayaGruppaBody.astro",
+      "words": 2499,
+      "antithesisPer1k": 0.4,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiNochNaKureBody.astro",
+      "words": 2706,
+      "antithesisPer1k": 1.11,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiPeterburgskayaLiniyaBody.astro",
+      "words": 3679,
+      "antithesisPer1k": 0.82,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiPodpolnayaPechatBody.astro",
+      "words": 2186,
+      "antithesisPer1k": 2.29,
+      "hasWorkplanGapNote": true,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiSovetskayaNochBody.astro",
+      "words": 3112,
+      "antithesisPer1k": 0.0,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiSpravochnikBody.astro",
+      "words": 2499,
+      "antithesisPer1k": 0.4,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiVsehib1944Body.astro",
+      "words": 2229,
+      "antithesisPer1k": 1.35,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    },
+    {
+      "file": "BaptistyRossiiYuzhnayaShtundaBody.astro",
+      "words": 3055,
+      "antithesisPer1k": 0.33,
+      "hasWorkplanGapNote": false,
+      "hasPromptLeak": false
+    }
+  ],
+  "mdxFamilies": [
+    {
+      "file": "nebo-sarsekim-jeremiah-39.mdx",
+      "words": 2569,
+      "paragraphs": 45,
+      "shortParagraphPct": 8.9,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "enoh-prorochestvoval-iuda-14-15-4q204.mdx",
+      "words": 1823,
+      "paragraphs": 88,
+      "shortParagraphPct": 55.7,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom.mdx",
+      "words": 5592,
+      "paragraphs": 225,
+      "shortParagraphPct": 52.9,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "mozhno-li-doveryat-1-enohu-kanonicheskiy-audit.mdx",
+      "words": 5656,
+      "paragraphs": 234,
+      "shortParagraphPct": 58.5,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "angely-pod-mrakom-iuda-6-7-2-petra-2.mdx",
+      "words": 2329,
+      "paragraphs": 139,
+      "shortParagraphPct": 74.1,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "blagovestie-mertvym-1-petra-4-5-6.mdx",
+      "words": 2061,
+      "paragraphs": 154,
+      "shortParagraphPct": 81.8,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": true
+    },
+    {
+      "file": "duhi-v-temnice-noi-kreshchenie-pobeda.mdx",
+      "words": 2665,
+      "paragraphs": 170,
+      "shortParagraphPct": 71.8,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": true
+    },
+    {
+      "file": "vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+      "words": 7427,
+      "paragraphs": 427,
+      "shortParagraphPct": 79.2,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "sovershennoletie-roditelskaya-vlast-chto-menyaetsya.mdx",
+      "words": 6567,
+      "paragraphs": 339,
+      "shortParagraphPct": 79.9,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx",
+      "words": 5942,
+      "paragraphs": 301,
+      "shortParagraphPct": 71.4,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie.mdx",
+      "words": 6007,
+      "paragraphs": 298,
+      "shortParagraphPct": 73.8,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "podrostok-za-kadrom-chto-delat-tserkvi.mdx",
+      "words": 6093,
+      "paragraphs": 251,
+      "shortParagraphPct": 68.1,
+      "hasTgcPromptLeak": false,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "kogda-chelovek-uhodit-ot-very.mdx",
+      "words": 3666,
+      "paragraphs": 134,
+      "shortParagraphPct": 48.5,
+      "hasTgcPromptLeak": true,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "petr-i-iuda-padenie-ili-otstuplenie.mdx",
+      "words": 3147,
+      "paragraphs": 120,
+      "shortParagraphPct": 45.8,
+      "hasTgcPromptLeak": true,
+      "hasUntranslatedHades": false
+    },
+    {
+      "file": "otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx",
+      "words": 2788,
+      "paragraphs": 120,
+      "shortParagraphPct": 60.0,
+      "hasTgcPromptLeak": true,
+      "hasUntranslatedHades": false
+    }
+  ],
+  "stevenLawson": {
+    "words": 16928,
+    "h2Sections": 31,
+    "topRepeated5Grams": [
+      {
+        "ngram": "факт чтение предел вывода факт",
+        "count": 7
+      },
+      {
+        "ngram": "следовало чаще брать отпуск больше",
+        "count": 4
+      },
+      {
+        "ngram": "чаще брать отпуск больше отдыхать",
+        "count": 4
+      },
+      {
+        "ngram": "позже признал что начало отношений",
+        "count": 3
+      },
+      {
+        "ngram": "признал что начало отношений она",
+        "count": 3
+      },
+      {
+        "ngram": "что начало отношений она была",
+        "count": 3
+      },
+      {
+        "ngram": "начало отношений она была студенткой",
+        "count": 3
+      },
+      {
+        "ngram": "был настолько нацелен усердный труд",
+        "count": 3
+      },
+      {
+        "ngram": "мне следовало чаще брать отпуск",
+        "count": 3
+      },
+      {
+        "ngram": "дальнейших публичных заявлений обозримом будущем",
+        "count": 3
+      },
+      {
+        "ngram": "членом общины надлежащим церковным статусом",
+        "count": 3
+      },
+      {
+        "ngram": "иоанн запретил профессию потребовал честности",
+        "count": 3
+      }
+    ],
+    "leakedInternalDraftFilenames": [
+      "74_ARTICLE_RU_REFINED_V6_2026-09-30.md",
+      "75_ARTICLE_RU_V6_FINAL_CLAIM_SOURCE_AUDIT_2026-09-30.md"
+    ]
+  }
+}

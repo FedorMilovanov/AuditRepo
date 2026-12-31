@@ -1,0 +1,14 @@
+pages with a BreadcrumbList : 42
+parent crumb NOT rendered   : 6
+   /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/ parent /articles/               (page links to: /, /about/, /articles/kod-da-vinchi/, /articles/krajne-li-isporcheno-serdce/)
+   /articles/kod-da-vinchi/           parent /articles/               (page links to: /, /about/, /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/, /articles/krajne-li-isporcheno-serdce/)
+   /articles/krajne-li-isporcheno-serdce/ parent /articles/               (page links to: /, /about/, /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/, /articles/kod-da-vinchi/)
+   /karty/ishod/                      parent /karty/                  (page links to: )
+   /nagornaya/                        parent /                        (page links to: , /articles/, /nagornaya/, /nagornaya/chast-1/)
+   /nagornaya/seriya/                 parent /nagornaya/              (page links to: /, /about/, /articles/, /biografii/)
+parent crumb rendered       : 36
+
+control A - the population is 42                        : OK
+control B - both outcomes exist                         : OK (36 rendered, 6 not)
+
+VERDICT: 6 pages publish a breadcrumb whose parent is not a link the reader can follow

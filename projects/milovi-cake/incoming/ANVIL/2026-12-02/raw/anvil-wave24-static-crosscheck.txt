@@ -1,0 +1,217 @@
+
+==============================================================================
+S0  PROVENANCE, ANCHORS AND METHOD
+==============================================================================
+  package directory           : /home/user/AuditRepo/projects/milovi-cake/incoming/ANVIL/2026-12-02
+  AuditRepo HEAD              : c5bc8e06832fd8f27d88ebed50f1da81f1e1216f
+  AuditRepo dirty files       : 22
+      ^ the two fields above are GENERATION-TIME and are the ONLY non-deterministic ones.
+  Cake checkout               : /tmp/mc (present), HEAD 025b9b24, dirty 0
+  server                      : http://localhost:8080 (local static server, ANVIL-run)
+  viewport / input            : 390x844, isMobile + hasTouch; dismissal by real CDP tap,
+                                post-tap scroll by mouse wheel (the instrument wave 22 validated
+                                against a CSS-free control page before any site number)
+  consent                     : left UNSET on every dismissal cell (the real first visit);
+                                pre-granted on the sheet-census cells, where the wall is irrelevant
+  witness dismiss30                : anvil-w24-dismiss30.json  (77094 B, sha256[:16]=791e4cd9103e1214)
+  witness sheets30                 : anvil-w24-sheets30.json  (68665 B, sha256[:16]=05fec9cfe65b08bb)
+  witness buttons                  : anvil-w24-buttons.json  (56349 B, sha256[:16]=a140ab59c1aa0386)
+  witness dialogheight             : anvil-w24-dialogheight.json  (77867 B, sha256[:16]=35a77b1c4f65ec47)
+  witness ablate                   : anvil-w24-ablate.json  (2849 B, sha256[:16]=cbe5a402a92f2722)
+  witness reopen                   : anvil-w24-reopen.json  (121294 B, sha256[:16]=a3e3b3cda31886d6)
+  witness reopenpath               : anvil-w24-reopenpath.json  (30769 B, sha256[:16]=374e8d6e75a4d7c9)
+  witness w22 scroll (reused)       : anvil-w22-scroll.json  (41676 B, sha256[:16]=714520addbf49b4d)
+  witness w22 lock (reused)        : anvil-w22-lock.json  (78028 B, sha256[:16]=cbd8dab748472095)
+  witness w22 dismiss (reused)       : anvil-w22-dismiss.json  (45432 B, sha256[:16]=a6fc5fa47835a36a)
+  probe   wave24-dismiss30         : wave24-dismiss30.mjs  (4740 B, sha256[:16]=7545feec326d10e5)
+  probe   wave24-sheets30          : wave24-sheets30.mjs  (3691 B, sha256[:16]=48436bd62f7797a1)
+  probe   wave24-buttons           : wave24-buttons.mjs  (5494 B, sha256[:16]=fabc43f506c20c3d)
+  probe   wave24-dialogheight       : wave24-dialogheight.mjs  (4250 B, sha256[:16]=be4034250c7c9bfe)
+  probe   wave24-ablate            : wave24-ablate.mjs  (7632 B, sha256[:16]=66948b338e27f890)
+  probe   wave24-reopen            : wave24-reopen.mjs  (6223 B, sha256[:16]=f3fac93fd02e6154)
+  probe   wave24-reopenpath        : wave24-reopenpath.mjs  (14100 B, sha256[:16]=89d0febcb5d8d2d7)
+
+==============================================================================
+S1  THE POPULATION IS THE SAME POPULATION IN ALL FOUR WITNESSES
+==============================================================================
+  [ok]   33 built .html files -- 33
+  [ok]   30 routes show the consent wall (33 minus 2 stubs minus /404.html) -- 30
+  [ok]   wave-22 scroll witness covers exactly those 30
+  [ok]   wave-24 dismissal witness covers exactly those 30
+  [ok]   wave-24 sheet witness covers exactly those 30
+  [ok]   90 dismissal cells = 30 routes x 3 heights -- 90
+  [ok]   0 errored cells
+
+==============================================================================
+S2  DISMISSAL CENSUS OVER THE WHOLE POPULATION (90 cells)
+==============================================================================
+  [ok]   y=100 dismisses on all 30 routes (backdrop/title band) -- 30/30
+  [ok]   y=200 dismisses on all 30 routes (backdrop/title band) -- 30/30
+  [ok]   y=700 dismisses on exactly 16 of 30 routes -- 16/30
+  [ok]   at y=100 the gesture lands on the overlay on every route, before any tap
+  [ok]   at y=200 the gesture lands on the overlay on every route
+  [ok]   dialog box top edges take only four values across the population -- [336, 374, 411, 420]
+  [ok]   FALSIFIABLE PREDICTION HOLDS 30/30: tap@700 dismisses <=> dialog top == 374
+  [ok]   exactly 16 routes carry the y=374 dialog box -- /, /prigorody/, /prigorody/gatchina/, /prigorody/kolpino/, ...
+  [ok]   on the 16 y=374 routes the y=700 gesture lands on the deny BUTTON
+  [ok]   on the other 14 it lands on the dialog SECTION, which is why nothing is dismissed
+  [ok]   0 of 90 cells change milovi_analytics_consent_v1 (wave 22: 0 of 24) -- 0/90
+  [ok]   the key already reads "denied" BEFORE any tap on all 90 cells: the pre-write of
+      consent-analytics.js:534-537 (wave 22's finding) holds population-wide, not just on the 8 sampled
+  [ok]   and it still reads "denied" after every dismissal: no tap anywhere writes a real choice
+  [ok]   76 dismissed cells carry a post-dismissal wheel -- 76
+  [ok]   post-dismissal wheel equals the SAME route's granted wheel in 76/76 (wave 22: 19/19) -- mismatches: []
+  [ok]   with the wall still open, wheel==0 exactly on the wave-22 blocked routes, population-wide -- non-zero on leaks: 10
+  [ok]   and the leaking value equals the wave-22 locked-census wheel for that route
+  [ok]   the 24 wave-22 dismissal cells are reproduced exactly by the 90-cell census (same outcome, -- same storage behaviour) -- disagreements: []
+  [ok]   wave 22 sampled 8 of the 30 routes; this wave covers the other 22 as well
+  [ok]   19 of 24 dismissals in the sample -> 76 of 90 in the population
+  [ok]   the deny button's top edge measured in wave 22 (687) equals this wave's independent measurement
+
+==============================================================================
+S3  THE MECHANISM: WHY y=700 DISMISSES ON 16 OF 30 AND NOT ON THE OTHER 14
+==============================================================================
+  [ok]   the box is bottom-anchored on all 30 routes: top + height == 844 exactly
+  [ok]   four box heights, no more -- {424: 3, 433: 9, 470: 16, 508: 2}
+  [ok]   counts 3 / 9 / 16 / 2 over the 30 routes
+  [ok]   MECHANISM 30/30: a tap at (195,700) dismisses <=> 700 lies inside the deny button span
+  [ok]   content is identical on all 30 routes (7 children, 340 characters), so the spread is not content -- [(7, 340)]
+  [ok]   dialog font-size and page zoom are identical everywhere (16px / 1): the spread is padding -- font-size ['16px'], zoom ['1']
+  [ok]   the 470px group and the 424px group have IDENTICAL child heights, so the whole 46px is padding -- (5, 38, 12, 34, 109, 46, 109)
+  [ok]   and 46px == (48-30) top + (48-20) bottom, exactly
+  [ok]   the 470px set IS the set of routes where mc-2026.css is live, 16/16 both ways -- 16 routes
+  [ok]   v20-fixes.css (which owns the wall's mobile rule) is live on only 19 of 30 routes
+  [ok]   on the other 11 the wall's geometry comes solely from the style consent-analytics.js injects
+  [ok]   SOURCE css/mc-2026.css carries that blanket section rule at <=768px -- @media at line 472, the padding declaration at line 474
+  [ok]   it appears exactly once in that file
+  [ok]   SOURCE css/v20-fixes.css carries the wall's own mobile padding with !important
+  [ok]   and styles the dialog in more than one block
+  [ok]   consent-analytics.js injects the wall's base CSS as a <style> element
+  [ok]   with the same mobile padding as v20-fixes.css: two sources of truth for one geometry
+  [ok]   ABLATION A (disable mc-2026 on /): every in-cell assertion holds -- 7/7
+  [ok]   A: box 470 -> 424 when the one stylesheet is disabled in the live CSSOM
+  [ok]   A: and the y=700 tap that dismissed before the mutation stops dismissing after it
+  [ok]   ABLATION B (inject the section rule on /bento-torty/): all hold -- 8/8
+  [ok]   B: the same rule added to a route that lacks it grows the box by exactly 46px (433 -> 479)
+  [ok]   B: elementFromPoint(195,700) flips SECTION -> BUTTON, the mirror image of A's BUTTON -> SECTION
+  [ok]   of the 14 routes where y=700 misses, 4 are wave-22's blocked routes; the other 10 leak
+  [ok]   /prigorody/ is the ONE blocked route whose wall a y=700 tap does dismiss (it is 470px tall)
+  [ok]   typography is uniform inside each of the four height groups (H2 size, P size, P line-height,
+      H2 wrapped lines, P wrapped lines): {424: ('31.2px', '13.5px', '21.87px', 1, 5), 433: ('26px', '14px', '23.52px', 1, 5), 470: ('31.2px', '13.5px', '21.87px', 1, 5), 508: ('26px', '14px', '23.52px', 2, 7)}
+  [ok]   the 424px and 470px groups share IDENTICAL typography, so their 46px gap is padding alone
+  [ok]   the 433px and 508px groups share font SIZES but not wrapped lines: H2 1 -> 2 lines, P 5 -> 7
+  [ok]   and 508 - 433 == 75px == H2 (+28) + P (+47): the whole gap is two extra wrapped lines
+  [ok]   /gallery/ declares Jost but every Jost face stays UNLOADED and the computed body family is
+      system-ui, -apple-system, Blin -> the wall's text renders in the fallback, wider, and wraps twice more
+  [ok]   /privacy/ links no fonts.css, so it has ZERO Jost @font-face objects: the declared family has
+      no webfont behind it anywhere on that route
+
+==============================================================================
+S4  THE WALL'S TWO CSS COPIES HAVE DRIFTED, AND THE MOBILE REOPEN PATH IS ROUTE-DEPENDENT
+==============================================================================
+  [ok]   SOURCE css/v20-fixes.css carries a MOBILE typography refinement for the wall's title and text
+      (line 636 and line 637)
+  [ok]   the copy injected by consent-analytics.js has the UNREFINED values (title clamp(26px,4vw,34px),
+      text 14px/1.68) and contains no 13.5px anywhere: the two copies have drifted
+  [ok]   ensureUiAssets() gates the injected copy on the ABSENCE of a v20-fixes.css link tag
+  [ok]   measured partition: the 11 routes without v20-fixes.css are exactly the 11 carrying the -- injected #milovi-consent-fallback block -- 19 + 11 = 30, no overlap, no third case
+  [ok]   title computes to 31.2px on exactly the 19 v20-fixes routes (clamp(28px,8vw,34px)
+      at 390px -> 8vw = 31.2px)
+  [ok]   and to 26px on exactly the 11 fallback routes (4vw = 15.6px clamped up to 26px)
+  [ok]   the body text drifts the same way: 13.5px/21.87px vs 14px/23.52px, measured on all 30
+  [ok]   17 of the 30 routes carry the 2026 nav shell (#mcNav/#mcSheet) -- 17
+  [ok]   the 19 v20-fixes routes are those 17 plus /call/ and /certificates/ -- the two that get the
+      hiding rule without the shell that carries the replacement
+  [ok]   SOURCE css/v20-fixes.css hides the footer trigger on mobile with !important
+  [ok]   and gives the replacement row in the sheet a 62px minimum target
+  [ok]   consent-analytics.js creates that row with aria-haspopup/aria-controls on the dialog
+  [ok]   SHEET CENSUS over all 17 shell routes: every assertion holds -- 4/4
+  [ok]   17/17 have #mcSheet and #mcPrivacyRow
+  [ok]   the row measures 67px tall on every one of them (>= the 62px floor)
+  [ok]   and the footer trigger is ABSENT on all 17: renderFooterTrigger() removed it (isMobileApp)
+  [ok]   REOPEN JOURNEY /: scroll -> dock -> #mcMoreBtn -> sheet -> row -> wall, all asserts hold -- 9/9
+  [ok]   REOPEN JOURNEY /prigorody/murino/: scroll -> dock -> #mcMoreBtn -> sheet -> row -> wall, all asserts hold -- 9/9
+  [ok]   REOPEN JOURNEY /meringue-roll/: scroll -> dock -> #mcMoreBtn -> sheet -> row -> wall, all asserts hold -- 9/9
+  [ok]   at scrollY=0 the dock carrying #mcMoreBtn is out (body.mc-dock-out, rect top 870 > 844); -- one wheel of 1200px brings it to top 782 and the journey becomes possible
+  [ok]   the click flipped both the body dataset flag and aria-expanded: the mutation is verified in-cell
+  [ok]   DEAD END /call/: loads v20-fixes, no sheet, no row, no visible reopen control -- all holds -- 4/4
+  [ok]   DEAD END /certificates/: loads v20-fixes, no sheet, no row, no visible reopen control -- all holds -- 4/4
+  [ok]   /certificates/ DOES create the trigger (in .site-footer) and v20-fixes.css then hides it: -- display:none, rect [0, 0]
+  [ok]   /call/ has no footer host at all, so footerHost() returns null and no trigger is ever created; -- its whole document has 6 interactive elements, enumerated in the witness
+  [ok]   and none of them reopens the dialog: the census is exhaustive, not selector-shaped
+  [ok]   /privacy/ has no footer either, but its own page button «Открыть настройки аналитики» really opens the wall -- 3/3
+  [ok]   11 of 30 routes have a .mc-consent-trigger element at all (probe 3, all 30)
+  [ok]   one of the 11 is 0px tall (/certificates/, display:none) -> 10 routes have a visible one
+  [ok]   POPULATION census of the visible trigger's height: 23px on 8 routes, 24px on 1, 44px on 1 -- {0: 1, 23: 8, 24: 1, 44: 1}
+  [ok]   so exactly ONE of 30 routes gives this consent control a >=44px target, and it is the route
+      whose own page CSS adds the floor; the wall's own CSS gives it padding:3px 0 at a 12px font
+  [ok]   re-measured functionally on 5 of those routes: heights differ and none of them has a sheet row to fall back on -- 4/4
+  [ok]   measured trigger heights on the five sampled: [23, 23, 23, 24, 44]
+  [ok]   the only one at 44px is the route whose OWN page CSS adds min-height:44px
+  [ok]   SOURCE svadebnye-torty/index.html carries that rule (page-local, one route of 30)
+  [ok]   the same page also defers its own sticky messenger bar while the wall is open: a route-local
+      guard that respects the wall (recorded as a positive, not a defect)
+  [ok]   on the shell routes the footer's «Политика конфиденциальности» link is hidden by
+      syncFooterPolicyLink(): hidden + aria-hidden + tabindex=-1 + display:none !important, and it
+      carries the added class mc-footer-policy-link -- measured, matching consent-analytics.js:259-264
+  [ok]   the /privacy/ PAGE itself stays reachable through other in-body links, so this
+      is not a dead end for the policy text -- only for reopening the dialog (30 visible links)
+  [ok]   3 of 30 routes carry a PAGE-LOCAL <style> that targets the wall (id != the wall's own fallback): -- ['/certificates/', '/gallery/', '/svadebnye-torty/']
+  [ok]   and they are exactly the 3 SOURCE .html files that mention mc-consent: -- SOURCE and runtime agree, so no fourth route styles the wall behind a build step
+  [ok]   /gallery/'s block names 7 distinct .mc-consent-* selectors with !important, including the -- title (serif) and the buttons (system stack): a route deliberately restyling a global wall
+  [ok]   measured effect: the wall's title renders in Iowan Old Style/Palatino/Georgia on /gallery/ and
+      in Cormorant Garamond/Georgia on the other 29 -- one route's font decision changes the wall's face
+
+==============================================================================
+S5  STYLESHEET AND FONT CENSUS OVER THE WHOLE POPULATION (30 routes, live CSSOM)
+==============================================================================
+  [ok]   0 errored sheet-census rows
+  [ok]   0 routes have a href appearing twice in the CSSOM (wave 17 censused 4 routes)
+  [ok]   30/30: live stylesheet count == plain <link rel=stylesheet> tags + preload-swap tags
+      (noscript fallbacks excluded: inert text while scripting is on)
+  [ok]   and the live href list is exactly that multiset, per route, 30/30
+  [ok]   no route loads the same href twice through those two mechanisms, 30/30
+  [ok]   1 of 30 routes use the preload-swap mechanism -- /bento-torty/
+  [ok]   every preload-swap route carries a <noscript> fallback for the swapped sheet
+  [ok]   fonts-italic.css: markup mentions >= live sheets on every route (the extra mention is the
+      media="print" onload swap and/or the <noscript> fallback, both of which the CSSOM shows once)
+  [ok]   and it is live at most once per route: wave 17's "same file linked twice" reading does not
+      survive the population census -- 0 of 30 routes duplicate it at runtime
+  [ok]   per-route CSSOM sheet count equals the count wave 22 recorded, 30/30
+  [ok]   exactly one inaccessible sheet in the whole population: the cross-origin Swiper CSS on /gallery/ -- [('/gallery/', '/npm/swiper@11.2.10/swiper-bundle.min.css')]
+  [ok]   total rule counts per route stay in [470, 2624]
+  [ok]   no route loads zero rules
+  [ok]   exactly 1 of 30 routes loads no fonts.css: /privacy/ -- ['/privacy/']
+  [ok]   and it is absent from SOURCE too (0 mentions): not a build artefact
+  [ok]   0 mentions in the built /privacy/ as well
+  [ok]   the other 29 built routes all link it, so this is a one-route omission
+  [ok]   /privacy/ links exactly one stylesheet in total (style.css): the leanest head of the 30
+
+==============================================================================
+S6  BOUNDARIES AND DISCLOSURES
+==============================================================================
+  1. mouse wheel is the scroll instrument here; wave 22 validated it against a CSS-free control
+     page before any site number, and this wave only compares wheels against wave-22 wheels
+     measured with the same instrument on the same routes, so no cross-instrument claim is made.
+  2. consent left unset on all 90 dismissal cells: every cell is a real first visit. The sheet
+     census pre-grants consent because the wall is irrelevant to the CSSOM and pre-granting keeps
+     the overlay out of the first-viewport paint.
+  3. wave 22's two unexplained cells (hiding the overlay on / turned a leak into a block; the
+     third consecutive wheel on /prigorody/murino/ did not scroll) are NOT re-tested here and
+     remain recorded, not load-bearing.
+  4. no product file was modified; the built artifact is the one wave 22 measured. Both ablation
+     cells mutate the RUNNING PAGE only (`sheet.disabled = true`, one injected
+     `<style id="anvil-w24-injected">`), each inside a fresh context that is closed afterwards.
+  5. two ANVIL probe defects, both corrected before this artifact was generated and disclosed here:
+     (a) the first version of probe 5 asserted `document.getAnimations().length === 0` to prove the
+         dialog had settled. On the homepage that count is 28-45 at all times (hero shimmer and
+         messenger breathe keyframes on unrelated elements), so the assertion was page-wide when
+         the claim was element-scoped; it now counts animations whose effect target lies INSIDE the
+         dialog (0 before and after in both cells). The page-wide numbers are kept in the witness
+         as `animsPage` so the correction is visible.
+     (b) probe 4 was first written without font fields, which left the 508px group unattributed;
+         it was extended (per-child computed font-size/line-height/wrapped lines, `document.fonts`
+         state, fonts.css presence) and re-run over all 30 routes. The committed witness is the
+         extended one; no claim in this artifact rests on the earlier run.
+
+  assertions: 119 passed, 0 failed, 119 total

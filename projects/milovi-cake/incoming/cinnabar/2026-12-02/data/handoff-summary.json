@@ -1,0 +1,192 @@
+{
+  "http://127.0.0.1:8080": {
+    "granted": {
+      "wa_urls": [
+        "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%202%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%E2%80%A2%20%D0%91%D0%B5%D0%BD%D1%82%D0%BE%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%201%20%D1%88%D1%82.%20(1%20600%20%E2%82%BD)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%207%C2%A0200%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B7%20911%20555%2044%2033%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-10%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%2C%20%D0%BD%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D1%8C"
+      ],
+      "wa_generate_lead": [
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "whatsapp",
+            "lead_source": "cart"
+          }
+        ]
+      ],
+      "wa_active_step": "\n      3\n      Отправка\n    ",
+      "wa_recovery": null,
+      "wa_recovery_text_length": 0,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "whatsapp",
+            "lead_source": "cart"
+          }
+        ],
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "telegram",
+            "lead_source": "cart"
+          }
+        ]
+      ],
+      "tg_active_step": "\n      3\n      Отправка\n    "
+    },
+    "blocked": {
+      "wa_urls": [
+        "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%202%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%E2%80%A2%20%D0%91%D0%B5%D0%BD%D1%82%D0%BE%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%201%20%D1%88%D1%82.%20(1%20600%20%E2%82%BD)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%207%C2%A0200%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B7%20911%20555%2044%2033%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-10%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%2C%20%D0%BD%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D1%8C"
+      ],
+      "wa_generate_lead": [],
+      "wa_active_step": "\n      2\n      Данные\n    ",
+      "wa_recovery": "Не удалось открыть WhatsApp. Откройте чат по ссылке ниже.\n\nПолный текст заказа\nОткрыть WhatsApp",
+      "wa_recovery_text_length": 383,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [],
+      "tg_active_step": "\n      2\n      Данные\n    "
+    },
+    "denied": {
+      "wa_urls": [
+        "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%202%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%E2%80%A2%20%D0%91%D0%B5%D0%BD%D1%82%D0%BE%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%201%20%D1%88%D1%82.%20(1%20600%20%E2%82%BD)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%207%C2%A0200%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B7%20911%20555%2044%2033%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-10%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%2C%20%D0%BD%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D1%8C"
+      ],
+      "wa_generate_lead": [],
+      "wa_active_step": "\n      3\n      Отправка\n    ",
+      "wa_recovery": null,
+      "wa_recovery_text_length": 0,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [],
+      "tg_active_step": "\n      3\n      Отправка\n    "
+    },
+    "long": {
+      "wa_urls": [],
+      "wa_generate_lead": [],
+      "wa_active_step": "\n      2\n      Данные\n    ",
+      "wa_recovery": "Заказ не помещается в ссылку. Полный текст заказа скопирован. Вставьте его в чат WhatsApp. Откройте WhatsApp по ссылке ниже.\n\nПолный текст заказа\nОткрыть WhatsApp",
+      "wa_recovery_text_length": 1928,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "telegram",
+            "lead_source": "cart"
+          }
+        ]
+      ],
+      "tg_active_step": "\n      3\n      Отправка\n    "
+    }
+  },
+  "http://127.0.0.1:8081": {
+    "granted": {
+      "wa_urls": [
+        "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%202%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%E2%80%A2%20%D0%91%D0%B5%D0%BD%D1%82%D0%BE%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%201%20%D1%88%D1%82.%20(1%20600%20%E2%82%BD)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%207%C2%A0200%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B7%20911%20555%2044%2033%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-10%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%2C%20%D0%BD%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D1%8C"
+      ],
+      "wa_generate_lead": [
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "whatsapp",
+            "lead_source": "cart"
+          }
+        ]
+      ],
+      "wa_active_step": "\n      3\n      Отправка\n    ",
+      "wa_recovery": null,
+      "wa_recovery_text_length": 0,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "whatsapp",
+            "lead_source": "cart"
+          }
+        ],
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "telegram",
+            "lead_source": "cart"
+          }
+        ]
+      ],
+      "tg_active_step": "\n      3\n      Отправка\n    "
+    },
+    "blocked": {
+      "wa_urls": [
+        "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%202%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%E2%80%A2%20%D0%91%D0%B5%D0%BD%D1%82%D0%BE%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%201%20%D1%88%D1%82.%20(1%20600%20%E2%82%BD)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%207%C2%A0200%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B7%20911%20555%2044%2033%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-10%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%2C%20%D0%BD%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D1%8C"
+      ],
+      "wa_generate_lead": [],
+      "wa_active_step": "\n      2\n      Данные\n    ",
+      "wa_recovery": "Не удалось открыть WhatsApp. Откройте чат по ссылке ниже.\n\nПолный текст заказа\nОткрыть WhatsApp",
+      "wa_recovery_text_length": 383,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [],
+      "tg_active_step": "\n      2\n      Данные\n    "
+    },
+    "denied": {
+      "wa_urls": [
+        "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%202%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%E2%80%A2%20%D0%91%D0%B5%D0%BD%D1%82%D0%BE%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%201%20%D1%88%D1%82.%20(1%20600%20%E2%82%BD)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%207%C2%A0200%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B7%20911%20555%2044%2033%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-10%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%2C%20%D0%BD%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D1%8C"
+      ],
+      "wa_generate_lead": [],
+      "wa_active_step": "\n      3\n      Отправка\n    ",
+      "wa_recovery": null,
+      "wa_recovery_text_length": 0,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [],
+      "tg_active_step": "\n      3\n      Отправка\n    "
+    },
+    "long": {
+      "wa_urls": [],
+      "wa_generate_lead": [],
+      "wa_active_step": "\n      2\n      Данные\n    ",
+      "wa_recovery": "Заказ не помещается в ссылку. Полный текст заказа скопирован. Вставьте его в чат WhatsApp. Откройте WhatsApp по ссылке ниже.\n\nПолный текст заказа\nОткрыть WhatsApp",
+      "wa_recovery_text_length": 1928,
+      "tg_urls": [
+        "https://t.me/milovi_cake"
+      ],
+      "tg_generate_lead": [
+        [
+          "event",
+          "generate_lead",
+          {
+            "path": "/prigorody/gatchina/",
+            "lead_channel": "telegram",
+            "lead_source": "cart"
+          }
+        ]
+      ],
+      "tg_active_step": "\n      3\n      Отправка\n    "
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+ "anchor": "025b9b2 local _site",
+ "question": "INDEX refutation 2: does the duplicated <link> produce two CSSOM entries, and how many network requests?",
+ "pages": [
+  {
+   "route": "/",
+   "stylesheetRequests": 8,
+   "duplicatedRequestHrefs": {},
+   "linkCount": 8,
+   "duplicatedLinkHrefs": {},
+   "duplicatedSheetHrefs": {},
+   "cssomTotal": 13,
+   "links": []
+  },
+  {
+   "route": "/gallery/",
+   "stylesheetRequests": 4,
+   "duplicatedRequestHrefs": {},
+   "linkCount": 4,
+   "duplicatedLinkHrefs": {},
+   "duplicatedSheetHrefs": {},
+   "cssomTotal": 10,
+   "links": []
+  },
+  {
+   "route": "/bento-torty/",
+   "stylesheetRequests": 3,
+   "duplicatedRequestHrefs": {
+    "http://localhost:8080/css/style.css?v=20261120r34&csh=c1af046f4112": 2
+   },
+   "linkCount": 2,
+   "duplicatedLinkHrefs": {},
+   "duplicatedSheetHrefs": {},
+   "cssomTotal": 6,
+   "links": []
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "stylesheetRequests": 8,
+   "duplicatedRequestHrefs": {},
+   "linkCount": 8,
+   "duplicatedLinkHrefs": {},
+   "duplicatedSheetHrefs": {},
+   "cssomTotal": 13,
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+  "anchor": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+  "current_head": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "baseline_cls": [
+    {
+      "cls": 0.09412901661503445,
+      "lcp_ms": 1505.2800000000002,
+      "performance": 0.89
+    },
+    {
+      "cls": 0.09412901661503445,
+      "lcp_ms": 1502.9260000000002,
+      "performance": 0.98
+    },
+    {
+      "cls": 0.09412901661503445,
+      "lcp_ms": 1503.3719999999998,
+      "performance": 0.98
+    }
+  ],
+  "minheight0_variant_cls": [
+    {
+      "cls": 0.5110159193097582,
+      "lcp_ms": 1571.491,
+      "performance": 0.78
+    },
+    {
+      "cls": 0.5110159193097582,
+      "lcp_ms": 1577.573,
+      "performance": 0.76
+    },
+    {
+      "cls": 0.5110159193097582,
+      "lcp_ms": 1567.753,
+      "performance": 0.78
+    }
+  ],
+  "filter_reserve_cls": [
+    {
+      "cls": 0,
+      "lcp_ms": 1587.038,
+      "performance": 0.99
+    },
+    {
+      "cls": 0,
+      "lcp_ms": 1647.5625000000002,
+      "performance": 0.96
+    },
+    {
+      "cls": 0,
+      "lcp_ms": 1503.388,
+      "performance": 1
+    }
+  ],
+  "latest_head": [
+    {
+      "file": "latest-run1.json",
+      "cls": 0.09412901661503445,
+      "lcp_ms": 1546.3319999999999,
+      "performance": 0.97
+    },
+    {
+      "file": "latest-run2.json",
+      "cls": 0.09412901661503445,
+      "lcp_ms": 1508.7359999999999,
+      "performance": 0.8
+    },
+    {
+      "file": "latest-run3.json",
+      "cls": 0.09412901661503445,
+      "lcp_ms": 1879.788,
+      "performance": 0.96
+    }
+  ],
+  "mechanism": {
+    "viewport": "390x844 DPR2",
+    "filters_height_before": 0,
+    "filters_height_after": 160,
+    "main_y_before": 407,
+    "main_y_after": 567,
+    "shift_px": 160
+  },
+  "product_ci_profile": {
+    "config": ".github/lighthouse-config.json",
+    "width": 412,
+    "height": 915,
+    "dpr": 1.75,
+    "runs": [
+      {
+        "file": "ci-profile-412x915-dpr1.75-run1.summary.json",
+        "cls": 0.06881791354761611,
+        "lcp_ms": 1955.7579999999998,
+        "tbt_ms": 124,
+        "performance": 0.97
+      },
+      {
+        "file": "ci-profile-412x915-dpr1.75-run2.summary.json",
+        "cls": 0.06881791354761611,
+        "lcp_ms": 1592.3404999999998,
+        "tbt_ms": 60.49999999999977,
+        "performance": 0.99
+      },
+      {
+        "file": "ci-profile-412x915-dpr1.75-run3.summary.json",
+        "cls": 0.06881791354761611,
+        "lcp_ms": 1503.6554999999998,
+        "tbt_ms": 47,
+        "performance": 0.99
+      }
+    ],
+    "gate": {
+      "cls_max": 0.1,
+      "aggregation": "pessimistic",
+      "current_ci_run": "46921102614",
+      "ci_conclusion": "success",
+      "ci_lhr_downloaded": false
+    },
+    "geometry": {
+      "412": {
+        "filters_before": 0,
+        "filters_after": 118,
+        "grid_y_before": 407,
+        "grid_y_after": 525
+      },
+      "390": {
+        "filters_before": 0,
+        "filters_after": 160,
+        "grid_y_before": 407,
+        "grid_y_after": 567
+      }
+    }
+  }
+}

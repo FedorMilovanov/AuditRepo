@@ -1,0 +1,246 @@
+{
+  "tool": "ce-verify",
+  "dist": "/tmp/gb-head/dist",
+  "startedAt": "2026-12-23T22:16:07.164Z",
+  "floors": {
+    "minTextPx": 12,
+    "minCardPx": 36
+  },
+  "checks": {
+    "CE-R1": {
+      "zoom": "0.625",
+      "stageMode": "desktop",
+      "minNameH": 9,
+      "fanMinNameH": 9,
+      "anchorMinNameH": 9,
+      "clusterMinNameH": 10.01,
+      "minFanLeafH": 38.75,
+      "zoomBtns": [],
+      "fan": [
+        {
+          "txt": "Авель",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Каин",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Нимрод",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Евер",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Рувим",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Симеон",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Моисей",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Аарон",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Елеазар",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Финеес",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Соломон",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Езекия",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Иосиф (Обру…",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Илий",
+          "fs": 11.6,
+          "h": 9
+        },
+        {
+          "txt": "Адам",
+          "fs": 11.6,
+          "h": 9
+        }
+      ],
+      "anchors": [
+        {
+          "txt": "Адам",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Ной",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Сим",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Авраам",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Израиль",
+          "fs": 11.2,
+          "h": 9
+        },
+        {
+          "txt": "Давид",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Соломон",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Иисус Христос",
+          "fs": 16,
+          "h": 13.01
+        },
+        {
+          "txt": "Мессия",
+          "fs": 11.2,
+          "h": 9
+        }
+      ],
+      "clusters": [
+        {
+          "txt": "Допотопные патриархи",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Народы от Ноя",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Семья Авраама",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Священники",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Дом Давида",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Матфей 1",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Лука 3",
+          "fs": 13,
+          "h": 10.01
+        }
+      ]
+    },
+    "CE-R2": {
+      "zoom": "0.911",
+      "stageMode": "landscape",
+      "level": "l1",
+      "cardsCount": 21,
+      "minCardH": 62,
+      "scope": "21 из 102 (Авраам → 12 сыновей)",
+      "minNameH": 17.01,
+      "zoomBtns": [
+        "Отдалить",
+        "Приблизить",
+        "Вместить"
+      ]
+    },
+    "CE-R4": {
+      "zoom": "0.904",
+      "level": "l1",
+      "sonCount": 12,
+      "nameFs": 15.2,
+      "nameBboxH": 18.01,
+      "minNameBboxH": 18.01,
+      "first": {
+        "id": "reuben",
+        "name": {
+          "txt": "Рувим",
+          "fs": 15.2,
+          "h": 18.01
+        },
+        "cardW": 151.9,
+        "cardH": 66.9
+      }
+    },
+    "CE-A1": {
+      "before": {
+        "role": "combobox",
+        "autocomplete": "list",
+        "expanded": "false",
+        "controls": null,
+        "activedescendant": null
+      },
+      "open": {
+        "expanded": "true",
+        "controls": "g09-spatial-search-results",
+        "listboxId": "g09-spatial-search-results",
+        "listboxRole": "listbox",
+        "optionCount": 1,
+        "optionRoles": [
+          "option"
+        ],
+        "optionIds": [
+          "g09-search-opt-abram"
+        ],
+        "activedescendant": null,
+        "selected": 0
+      },
+      "afterArrows": {
+        "activedescendant": "g09-search-opt-abram",
+        "selected": [
+          "g09-search-opt-abram"
+        ]
+      }
+    }
+  },
+  "browserVersion": "27.2",
+  "finishedAt": "2026-12-23T22:16:21.748Z"
+}

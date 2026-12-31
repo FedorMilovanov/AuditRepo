@@ -1,0 +1,75 @@
+{
+  "wave": 28,
+  "product": "milovi-cake",
+  "head_measured": "209ca4b7f2663ad3bed0322a53629d1471f06380",
+  "matrix_claim_anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "date": "2026-12-03",
+  "viewport": "1440x900 and 390x844, /tmp/mc on :8081 (gzip)",
+
+  "headline": "The matrix's one active defect reproduces exactly at the current head; one clause of its scope statement does not",
+
+  "matrix_id": "MC-CATALOG-ATTR-ESCAPE-001",
+
+  "reproduction": {
+    "verdict": "CONFIRMED at 209ca4b7, with two of three claimed effects exact",
+    "routes_tested": 15,
+    "routes": ["/", "/prigorody/gatchina/", "/prigorody/pushkin/", "/prigorody/kudrovo/", "/prigorody/lomonosov/", "/prigorody/kolpino/", "/prigorody/vsevolozhsk/", "/prigorody/sestroretsk/", "/prigorody/krasnoe-selo/", "/prigorody/murino/", "/prigorody/shushary/", "/prigorody/tosno/", "/prigorody/pavlovsk/", "/prigorody/peterhof/", "/prigorody/kronshtadt/"],
+    "per_route": { "catalogImages": 22, "truncatedAlts": 3, "strayAttributes": 5, "arrowsTruncated": 2, "h3Correct": 1 },
+    "totals": { "truncatedAlts": 45, "strayAttributes": 75, "truncatedArrowNames": 30, "correctHeadings": 15 },
+    "matrix_claimed": { "truncatedAlts": 45, "truncatedArrowNames": 30, "malformedAttributes": 75, "correctHeadings": 15 },
+    "match": "exact on all four counts"
+  },
+
+  "what_a_customer_actually_hears": {
+    "method": "CDP Accessibility.getFullAXTree at the real head",
+    "image_names": ["Пирожное ", "Пирожное ", "Пирожное "],
+    "button_names": ["Предыдущее фото — Пирожное ", "Следующее фото — Пирожное "],
+    "correct_text": "Пирожное \"Павлова\"",
+    "note": "the accessible names carry a TRAILING SPACE where the closing quote should be - the name is cut at the first quote, and the rest of the string becomes a junk attribute"
+  },
+
+  "the_sink": {
+    "file": "js/main.js",
+    "render_catalog": "line 272; grid.innerHTML template at 285 (alt), 289-290 (aria-label)",
+    "line_285": "alt=\"${p.name}\"",
+    "lines_289_290": "aria-label=\"Предыдущее фото — ${p.name}\" / \"Следующее фото — ${p.name}\"",
+    "data_source": "products[4].name at js/main.js:255 = 'Пирожное \"Павлова\"'",
+    "escaper_exists_unused": "escapeCartHtml at js/main.js:714 handles & < > \" ' correctly and is applied only to cart HTML; the catalog template never calls it",
+    "unchanged_since_anchor": "git diff 025b9b2..HEAD -- js/main.js is empty, so the two commits merged after the matrix was written did not touch this"
+  },
+
+  "refutation_of_one_clause": {
+    "matrix_says": "renderCatalog() / switchBentoTab() - both named as the sink",
+    "finding": "switchBentoTab (js/main.js:445) DOES share the unescaped pattern (alt=\"${variant.name}\" at its line 480), but it cannot manifest today: the only variant name in the data is 'Макси Бенто' (js/main.js:248), which contains no quote",
+    "proof": "clicked #tab-maxi-2 on /prigorody/gatchina/; the resulting alt reads exactly 'Макси Бенто', stray attribute count stayed at 5",
+    "classification": "latent risk - the same bug waiting for a data edit, not a current observable defect. The matrix's wording implies both functions currently produce the defect; only renderCatalog does."
+  },
+
+  "hidden_rendering_note": {
+    "problem": "the homepage catalog does NOT render on load",
+    "detail": "at 1440 and at 390, #catalogGrid holds 5 .skeleton-card children after networkidle; the real cards appear only after the section is scrolled into view (IntersectionObserver)",
+    "consequence": "any automated audit that reads the DOM without scrolling will conclude the homepage has no catalog images - my own first probe did exactly that, reporting imgCount 0 on /",
+    "relevance": "this is how a defect on 15 pages can look absent on the page that matters most"
+  },
+
+  "severity": {
+    "accessibility": "3 of 22 product images and 2 of 12 controls on each of 15 routes announce a truncated name; the cut lands exactly at the distinguishing word",
+    "not_xss": "products[] is static first-party data; no customer input reaches this sink, so this is DOM/AT integrity, not an injection vector",
+    "visible_copy_unaaffected": "the h3 renders Пирожное \"Павлова\" correctly on all 15 routes, so the defect is invisible in a screenshot and only present one layer down"
+  },
+
+  "fix": {
+    "one_line": "apply escapeCartHtml (or an attribute-specific twin) to p.name at js/main.js:285, 289, 290 and to variant.name at 480",
+    "guard": "assert every attribute value in #catalogGrid is free of stray quote-derived attribute names, and that no alt ends in an unexpected space",
+    "note": "escaping the attribute is sufficient and keeps the visible h3 untouched - the heading already uses the raw name correctly"
+  },
+
+  "boundaries": [
+    "Chromium only; AX names read via CDP Accessibility.getFullAXTree.",
+    "Static analysis of switchBentoTab risk is confirmed by click, not exhaustive: only one variant exists in the data.",
+    "No source file modified; the product was observed as shipped at 209ca4b7.",
+    "Counts are DOM attributes, not rendered pixels - the visible card is correct throughout."
+  ],
+
+  "evidence": ["24-catalog-attr-truncation-1440.png"]
+}

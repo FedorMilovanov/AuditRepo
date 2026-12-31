@@ -1,0 +1,31 @@
+A. THE PREMISE — WHO IMPORTS THEM
+   src/components/baptisty-rossii/BaptistyRossiiBody.astro
+     importers in src/ : 0  
+   src/components/ui/premium-controls/PremiumControlAnchor.astro
+     importers in src/ : 0  
+
+B. THE WORKFLOW
+   triggers            : ['pull_request', 'push']
+   lists the dead file : 2 time(s)
+
+C. THE GUARD
+   asserts on the file : True
+   line :120 -> mustContain('src/components/ui/premium-controls/PremiumControlAnchor.astro', 'data-pc-anchor', 'Prem
+
+D. THE SAME LIST, FOR CONTRAST
+   BaptistyRossiiBookLanding.astro        importers: 1
+   BaptistyRossiiSpravochnikBody.astro    importers: 1
+
+E. IS THE PROTECTION REAL?
+   mustContain reads the file : True
+
+control A — both files have zero importers in src/ : OK
+control B — the workflow lists the dead component 2 times across ['pull_request', 'push'] : OK
+control C — the guard asserts the dead file exists and carries its marker : OK
+control D — the siblings in the same list are imported: [('BaptistyRossiiBookLanding.astro', 1), ('BaptistyRossiiSpravochnikBody.astro', 1)] : OK
+control E — mustContain reads the file from disk, so deleting it would fail : OK
+
+VERDICT: two zero-import components are each guarded — one by a workflow that
+         starts a run when it changes (2 path entries), one by a guard
+         asserting its existence. Both siblings in the same list are imported twice.
+         The list and the guard make a dead file immortal, not verified.

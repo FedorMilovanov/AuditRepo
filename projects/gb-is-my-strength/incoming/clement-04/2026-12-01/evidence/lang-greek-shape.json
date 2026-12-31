@@ -1,0 +1,82 @@
+{
+ "product_main": "6542c9b2",
+ "method": "те же прогоны, что в цензе, но с текстом: длина, повторы, различные написания",
+ "rows": [
+  {
+   "route": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+   "file": "src/content/articles/duhi-v-temnice-noi-kreshchenie-pobeda.mdx",
+   "source_kind": "mdx",
+   "untagged_runs": 112,
+   "distinct_forms": 60,
+   "repeated_forms": [
+    {
+     "token": "ἐν",
+     "times": 6
+    },
+    {
+     "token": "πορευθεὶς",
+     "times": 5
+    },
+    {
+     "token": "βάπτισμα",
+     "times": 4
+    },
+    {
+     "token": "καὶ",
+     "times": 4
+    },
+    {
+     "token": "ἐκήρυξεν",
+     "times": 4
+    },
+    {
+     "token": "ἐπερώτημα",
+     "times": 4
+    },
+    {
+     "token": "ἔπαθεν",
+     "times": 3
+    },
+    {
+     "token": "ἀπέθανεν",
+     "times": 3
+    }
+   ],
+   "letters_total": 708,
+   "letters_median": 7,
+   "letters_max": 11,
+   "longest_example": "ζῳοποιηθεὶς"
+  },
+  {
+   "route": "/nagornaya/chast-4/",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "source_kind": "astro",
+   "untagged_runs": 26,
+   "distinct_forms": 18,
+   "repeated_forms": [
+    {
+     "token": "θεόπνευστος",
+     "times": 6
+    },
+    {
+     "token": "Θεόπνευστος",
+     "times": 2
+    },
+    {
+     "token": "πᾶσα",
+     "times": 2
+    },
+    {
+     "token": "γραφή",
+     "times": 2
+    }
+   ],
+   "letters_total": 172,
+   "letters_median": 5,
+   "letters_max": 11,
+   "longest_example": "Θεόπνευστος"
+  }
+ ],
+ "what_this_changes": "если прогоны — короткие повторяющиеся слова, дешевле разметить один раз и договориться о правиле; если это длинные цитаты — разговор о сокращении",
+ "mismatches_with_census": []
+}

@@ -1,0 +1,633 @@
+{
+  "generated": "2026-12-03T03:15:23.886Z",
+  "base": "http://localhost:8080",
+  "phaseA": [
+    {
+      "route": "/certificates/",
+      "candidates": [
+        {
+          "sel": "a",
+          "txt": "Milovi Cakeчастный кондитер · ",
+          "w": 161.6,
+          "h": 31.9,
+          "y": 14,
+          "inViewport": true,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "A",
+            "cls": "header-logo",
+            "selfOrChild": true
+          },
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "На главную",
+          "w": 111,
+          "h": 18,
+          "y": 21,
+          "inViewport": true,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "A",
+            "cls": "header-back",
+            "selfOrChild": true
+          },
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Milovi Cake",
+          "w": 62.3,
+          "h": 16,
+          "y": 0,
+          "inViewport": true,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "HEADER",
+            "cls": "site-header",
+            "selfOrChild": false
+          },
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Patisserie Russe",
+          "w": 104,
+          "h": 20,
+          "y": 2676,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Написать в WhatsApp",
+          "w": 279.5,
+          "h": 46,
+          "y": 3831,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Авторские торты на заказ в Сан",
+          "w": 317.5,
+          "h": 36,
+          "y": 3990,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "О кондитере",
+          "w": 69,
+          "h": 18,
+          "y": 4008,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Заказать торт СПб",
+          "w": 96,
+          "h": 18,
+          "y": 4008,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Бенто-торты",
+          "w": 59,
+          "h": 18,
+          "y": 4008,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Детские торты",
+          "w": 76,
+          "h": 18,
+          "y": 4026,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Свадебные торты",
+          "w": 94,
+          "h": 18,
+          "y": 4026,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Торт на день рождения",
+          "w": 132,
+          "h": 18,
+          "y": 4026,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Меренговый рулет",
+          "w": 102,
+          "h": 18,
+          "y": 4044,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Доставка",
+          "w": 48,
+          "h": 18,
+          "y": 4044,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Отзывы",
+          "w": 39,
+          "h": 18,
+          "y": 4044,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Галерея работ",
+          "w": 76,
+          "h": 18,
+          "y": 4044,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "Пригороды СПб",
+          "w": 88,
+          "h": 18,
+          "y": 4062,
+          "inViewport": false,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": null,
+          "lightboxOpen": null
+        },
+        {
+          "sel": "a",
+          "txt": "политике конфиденциальности",
+          "w": 0,
+          "h": 0,
+          "y": 0,
+          "inViewport": false,
+          "hiddenAncestor": {
+            "tag": "A",
+            "cls": "",
+            "display": "inline",
+            "visibility": "hidden",
+            "opacity": "1"
+          },
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": true,
+          "hitTestAtCentre": {
+            "tag": "HEADER",
+            "cls": "site-header",
+            "selfOrChild": false
+          },
+          "lightboxOpen": null
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/gatchina/",
+      "candidates": [
+        {
+          "sel": "button.lightbox-close",
+          "txt": "",
+          "w": 45,
+          "h": 18,
+          "y": 20,
+          "inViewport": true,
+          "hiddenAncestor": {
+            "tag": "BUTTON",
+            "cls": "lightbox-close",
+            "display": "flex",
+            "visibility": "hidden",
+            "opacity": "1"
+          },
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "BUTTON",
+            "cls": "burger-btn",
+            "selfOrChild": false
+          },
+          "lightboxOpen": {
+            "cls": "lightbox",
+            "display": "flex",
+            "opacity": "0",
+            "h": 844
+          }
+        },
+        {
+          "sel": "button.lb-x",
+          "txt": "✕",
+          "w": 22,
+          "h": 22,
+          "y": 35,
+          "inViewport": true,
+          "hiddenAncestor": {
+            "tag": "BUTTON",
+            "cls": "lb-x",
+            "display": "flex",
+            "visibility": "hidden",
+            "opacity": "0"
+          },
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "BUTTON",
+            "cls": "burger-btn",
+            "selfOrChild": false
+          },
+          "lightboxOpen": {
+            "cls": "lightbox",
+            "display": "flex",
+            "opacity": "0",
+            "h": 844
+          }
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "candidates": [
+        {
+          "sel": "a.hero-trust-badge",
+          "txt": "4.8",
+          "w": 84.3,
+          "h": 19,
+          "y": 553,
+          "inViewport": true,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "A",
+            "cls": "hero-trust-badge",
+            "selfOrChild": true
+          },
+          "lightboxOpen": {
+            "cls": "lightbox",
+            "display": "flex",
+            "opacity": "0",
+            "h": 844
+          }
+        },
+        {
+          "sel": "a.hero-trust-badge",
+          "txt": "4.7",
+          "w": 98.3,
+          "h": 19,
+          "y": 553,
+          "inViewport": true,
+          "hiddenAncestor": null,
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "SPAN",
+            "cls": "hero-trust-rating",
+            "selfOrChild": true
+          },
+          "lightboxOpen": {
+            "cls": "lightbox",
+            "display": "flex",
+            "opacity": "0",
+            "h": 844
+          }
+        },
+        {
+          "sel": "button.lb-x",
+          "txt": "✕",
+          "w": 22,
+          "h": 22,
+          "y": 35,
+          "inViewport": true,
+          "hiddenAncestor": {
+            "tag": "BUTTON",
+            "cls": "lb-x",
+            "display": "flex",
+            "visibility": "hidden",
+            "opacity": "0"
+          },
+          "ariaHiddenAncestor": null,
+          "inertAncestor": null,
+          "offParentNull": false,
+          "hitTestAtCentre": {
+            "tag": "BUTTON",
+            "cls": "burger-btn",
+            "selfOrChild": false
+          },
+          "lightboxOpen": {
+            "cls": "lightbox",
+            "display": "flex",
+            "opacity": "0",
+            "h": 844
+          }
+        }
+      ]
+    }
+  ],
+  "phaseB": [
+    {
+      "route": "/",
+      "waitMs": 10000,
+      "total": 25,
+      "stillHidden": [
+        {
+          "cls": "stat-item reveal",
+          "op": "0",
+          "anim": "revealFallback",
+          "dur": "0.6s",
+          "delay": "1.6s",
+          "fill": "both",
+          "trans": "opacity, transform",
+          "vis": "visible",
+          "h": 0,
+          "y": 0,
+          "parentCls": "stats-grid",
+          "parentOp": "1"
+        },
+        {
+          "cls": "stat-item reveal",
+          "op": "0",
+          "anim": "revealFallback",
+          "dur": "0.6s",
+          "delay": "1.6s",
+          "fill": "both",
+          "trans": "opacity, transform",
+          "vis": "visible",
+          "h": 0,
+          "y": 0,
+          "parentCls": "stats-grid",
+          "parentOp": "1"
+        },
+        {
+          "cls": "stat-item reveal",
+          "op": "0",
+          "anim": "revealFallback",
+          "dur": "0.6s",
+          "delay": "1.6s",
+          "fill": "both",
+          "trans": "opacity, transform",
+          "vis": "visible",
+          "h": 0,
+          "y": 0,
+          "parentCls": "stats-grid",
+          "parentOp": "1"
+        },
+        {
+          "cls": "stat-item stat-item--text reveal",
+          "op": "0",
+          "anim": "revealFallback",
+          "dur": "0.6s",
+          "delay": "1.6s",
+          "fill": "both",
+          "trans": "opacity, transform",
+          "vis": "visible",
+          "h": 0,
+          "y": 0,
+          "parentCls": "stats-grid",
+          "parentOp": "1"
+        }
+      ],
+      "revealedSample": [
+        {
+          "cls": "section-title reveal",
+          "op": "1",
+          "anim": "revealFallback",
+          "dur": "0.6s",
+          "delay": "1.6s",
+          "fill": "both",
+          "trans": "opacity, transform",
+          "vis": "visible",
+          "h": 47,
+          "y": 1237,
+          "parentCls": "about-text-col",
+          "parentOp": "1"
+        },
+        {
+          "cls": "section-sub reveal wave-text",
+          "op": "1",
+          "anim": "revealFallback",
+          "dur": "0.6s",
+          "delay": "1.6s",
+          "fill": "both",
+          "trans": "opacity, transform",
+          "vis": "visible",
+          "h": 75,
+          "y": 1333,
+          "parentCls": "about-text-col",
+          "parentOp": "1"
+        },
+        {
+          "cls": "about-compact reveal",
+          "op": "1",
+          "anim": "revealFallback",
+          "dur": "0.6s",
+          "delay": "1.6s",
+          "fill": "both",
+          "trans": "opacity, transform",
+          "vis": "visible",
+          "h": 510,
+          "y": 1472,
+          "parentCls": "about-text-col",
+          "parentOp": "1"
+        }
+      ],
+      "revealRules": [
+        {
+          "src": "style.css",
+          "media": null,
+          "sel": ".reveal",
+          "css": "opacity: 0; transform: translateY(28px); transition: opacity 0.65s, transform 0.65s;"
+        },
+        {
+          "src": "style.css",
+          "media": null,
+          "sel": ".reveal.visible, .section-title.reveal",
+          "css": "opacity: 1; transform: none;"
+        },
+        {
+          "src": "style.css",
+          "media": null,
+          "sel": ".reveal-photo",
+          "css": "opacity: 0; transform: translateY(30px); transition: opacity .7s ease var(--delay,0ms),transform .7s ease var(--delay,0ms);"
+        },
+        {
+          "src": "style.css",
+          "media": null,
+          "sel": ".reveal-photo.visible",
+          "css": "opacity: 1; transform: translateY(0px);"
+        },
+        {
+          "src": "style.css",
+          "media": null,
+          "sel": ".stat-item:hover .stat-num",
+          "css": "filter: drop-shadow(rgba(201, 147, 74, 0.35) 0px 0px 8px); transform: scale(1.06); animation: 1.4s ease 0s 1 normal forwards running mainPriceShimmer;"
+        },
+        {
+          "src": "style.css",
+          "media": "(prefers-reduced-motion: reduce)",
+          "sel": ".header-logo:hover, .price:hover, .product-card:hover .price, .stat-item:hover .stat-num",
+          "css": "animation: auto ease 0s 1 normal none running none;"
+        },
+        {
+          "src": "style.css",
+          "media": null,
+          "sel": ".stat-item--text:hover .stat-text-heart",
+          "css": "animation: 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0s infinite normal none running heartbeat;"
+        },
+        {
+          "src": "mc-2026.css",
+          "media": "(max-width: 560px)",
+          "sel": ".calc-wrap.reveal, .calc-wrap.reveal.visible",
+          "css": "transform: none !important; will-change: auto !important; transition: opacity 0.65s !important;"
+        },
+        {
+          "src": "mc-2026.css",
+          "media": null,
+          "sel": ".reveal, .reveal-photo",
+          "css": "opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); will-"
+        },
+        {
+          "src": "mc-2026.css",
+          "media": null,
+          "sel": ".reveal.visible, .reveal-photo.visible",
+          "css": "opacity: 1; transform: none;"
+        },
+        {
+          "src": "mc-2026.css",
+          "media": "(prefers-reduced-motion: reduce)",
+          "sel": ".reveal, .reveal-photo, .reveal-stagger > *, .product-card",
+          "css": "transition: opacity 0.3s !important; transform: none !important; filter: none !important; animation: auto ease 0s 1 normal none running none !importan"
+        },
+        {
+          "src": "mc-2026.css",
+          "media": "(prefers-reduced-motion: reduce)",
+          "sel": ".reveal, .reveal-photo",
+          "css": "opacity: 1 !important; transform: none !important; filter: none !important;"
+        },
+        {
+          "src": "premium-overrides.css",
+          "media": null,
+          "sel": ".reveal",
+          "css": "animation: 0.6s ease-out 1.6s 1 normal both running revealFallback;"
+        },
+        {
+          "src": "premium-overrides.css",
+          "media": null,
+          "sel": ".reveal.visible",
+          "css": "animation: auto ease 0s 1 normal none running none; opacity: 1; transform: translateY(0px);"
+        },
+        {
+          "src": "premium-overrides.css",
+          "media": "(prefers-reduced-motion: reduce)",
+          "sel": ".reveal",
+          "css": "animation: auto ease 0s 1 normal none running none; opacity: 1; transform: none;"
+        }
+      ],
+      "noscriptBlocks": [
+        " <div class=\"container\"><p class=\"section-sub\" style=\"text-align:center;margin-top:14px;\"> <a href=\"/gallery/\">Смотреть все работы в галерее →</a></p></div> ",
+        "<link rel=\"stylesheet\" href=\"/css/fonts-italic.css?v=20261102r01&amp;csh=95f3915037bf\">"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3729 @@
+{
+ "meta": {
+  "probe": "wave24-dialogheight.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T02:33:54.490Z",
+  "note": "read-only attribution of the box-height spread"
+ },
+ "rows": [
+  {
+   "route": "/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/bento-torty/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/call/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, system-ui, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, system-ui, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 424,
+    "top": 420
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "1px",
+    "padding-bottom": "1px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, system-ui, sans-serif"
+  },
+  {
+   "route": "/certificates/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, system-ui, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, system-ui, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 424,
+    "top": 420
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, system-ui, sans-serif"
+  },
+  {
+   "route": "/detskie-torty/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/dostavka-i-oplata/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/gallery/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 508,
+    "top": 336
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "1px",
+    "padding-bottom": "1px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "system-ui, -apple-system, Blin",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "system-ui, -apple-system, Blin",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 56,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Iowan Old Style\", \"Palatino L",
+     "lines": 2
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 165,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "system-ui, -apple-system, Blin",
+     "lines": 7
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "system-ui, -apple-system, Blin",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "system-ui, -apple-system, Blin",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": false,
+   "jostStatus": [
+    "Jost:unloaded",
+    "Jost:unloaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "system-ui, -apple-system, Blin"
+  },
+  {
+   "route": "/meringue-roll/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, system-ui, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, system-ui, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 424,
+    "top": 420
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, system-ui, sans-serif"
+  },
+  {
+   "route": "/o-konditere/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:loaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/otzyvy/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/kolpino/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/krasnoe-selo/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/kronshtadt/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/kudrovo/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/lomonosov/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/murino/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/pavlovsk/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/peterhof/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/sestroretsk/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/shushary/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/tosno/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/prigorody/vsevolozhsk/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "48px",
+    "padding-bottom": "48px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 470,
+    "top": 374
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 34,
+     "textLen": 19,
+     "fontSize": "31.2px",
+     "lineHeight": "33.696px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 109,
+     "textLen": 227,
+     "fontSize": "13.5px",
+     "lineHeight": "21.87px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 109,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/privacy/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 508,
+    "top": 336
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 56,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 2
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 165,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 7
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [],
+   "fontsCssLinked": false,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/tort-na-den-rozhdeniya/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/tort-s-dostavkoy/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  },
+  {
+   "route": "/zakazat-tort-spb/",
+   "html": {
+    "font-size": "16px",
+    "font-family": "\"Times New Roman\"",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "body": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal"
+   },
+   "dialog": {
+    "font-size": "16px",
+    "font-family": "Jost, sans-serif",
+    "line-height": "normal",
+    "letter-spacing": "normal",
+    "padding-top": "30px",
+    "padding-bottom": "20px",
+    "gap": "normal",
+    "width": "390px",
+    "h": 433,
+    "top": 411
+   },
+   "button": {
+    "font-size": "20px",
+    "line-height": "20px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "min-height": "0px",
+    "h": 38
+   },
+   "kids": [
+    {
+     "i": 0,
+     "tag": "DIV",
+     "cls": "mc-consent-handle",
+     "h": 5,
+     "textLen": 0,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 0
+    },
+    {
+     "i": 1,
+     "tag": "BUTTON",
+     "cls": "mc-consent-close",
+     "h": 38,
+     "textLen": 1,
+     "fontSize": "20px",
+     "lineHeight": "20px",
+     "fontFamily": "system-ui",
+     "lines": 2
+    },
+    {
+     "i": 2,
+     "tag": "P",
+     "cls": "mc-consent-eyebrow",
+     "h": 12,
+     "textLen": 18,
+     "fontSize": "10px",
+     "lineHeight": "12px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 1
+    },
+    {
+     "i": 3,
+     "tag": "H2",
+     "cls": "mc-consent-title",
+     "h": 28,
+     "textLen": 19,
+     "fontSize": "26px",
+     "lineHeight": "28.08px",
+     "fontFamily": "\"Cormorant Garamond\", Georgia,",
+     "lines": 1
+    },
+    {
+     "i": 4,
+     "tag": "P",
+     "cls": "mc-consent-text",
+     "h": 118,
+     "textLen": 227,
+     "fontSize": "14px",
+     "lineHeight": "23.52px",
+     "fontFamily": "Jost, system-ui, sans-serif",
+     "lines": 5
+    },
+    {
+     "i": 5,
+     "tag": "DIV",
+     "cls": "mc-consent-status",
+     "h": 46,
+     "textLen": 37,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 2
+    },
+    {
+     "i": 6,
+     "tag": "DIV",
+     "cls": "mc-consent-actions",
+     "h": 106,
+     "textLen": 33,
+     "fontSize": "16px",
+     "lineHeight": "normal",
+     "fontFamily": "Jost, sans-serif",
+     "lines": 6
+    }
+   ],
+   "zoom": "1",
+   "jostLoaded": true,
+   "jostStatus": [
+    "Jost:loaded",
+    "Jost:loaded",
+    "Jost:unloaded",
+    "Jost:unloaded"
+   ],
+   "fontsCssLinked": true,
+   "bodyFamily": "Jost, sans-serif"
+  }
+ ]
+}

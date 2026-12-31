@@ -1,0 +1,408 @@
+{
+ "anchor": "025b9b2 local _site",
+ "question": "which «Конфиденциальность» control exists where, and does it reopen the dialog",
+ "runs": [
+  {
+   "route": "/",
+   "viewport": "390x844 mobile",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": true,
+    "hasMcSheet": true,
+    "isMobileAppClass": true,
+    "mcPrivacyRow": {
+     "w": 339,
+     "h": 67,
+     "y": 1337,
+     "display": "flex",
+     "visibility": "hidden",
+     "opacity": "1"
+    },
+    "mcPrivacyRowLabel": "КонфиденциальностьОтключена",
+    "consentTriggers": 0,
+    "consentTriggerBox": null,
+    "footerPolicyLink": true,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": true,
+    "hasMcSheet": true,
+    "isMobileAppClass": true,
+    "mcPrivacyRow": {
+     "w": 339,
+     "h": 67,
+     "y": 1337,
+     "display": "flex",
+     "visibility": "hidden",
+     "opacity": "1"
+    },
+    "mcPrivacyRowLabel": "КонфиденциальностьОтключена",
+    "consentTriggers": 0,
+    "consentTriggerBox": null,
+    "footerPolicyLink": true,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "sheetTabClicked": true,
+    "rowAfterSheetOpen": {
+     "w": 339,
+     "h": 67,
+     "y": 1337,
+     "display": "flex",
+     "visibility": "hidden",
+     "opacity": "1"
+    },
+    "rowClicked": true,
+    "dialogOpenAfterRowClick": false
+   }
+  },
+  {
+   "route": "/",
+   "viewport": "1440x900 desktop",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 181,
+     "h": 25,
+     "y": 9917,
+     "display": "block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": true,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 181,
+     "h": 25,
+     "y": 10078,
+     "display": "block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": true,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "triggerCount": 1,
+    "dialogOpenAfterTriggerClick": true
+   }
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "viewport": "390x844 mobile",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": true,
+    "hasMcSheet": true,
+    "isMobileAppClass": true,
+    "mcPrivacyRow": {
+     "w": 339,
+     "h": 67,
+     "y": 1337,
+     "display": "flex",
+     "visibility": "hidden",
+     "opacity": "1"
+    },
+    "mcPrivacyRowLabel": "КонфиденциальностьОтключена",
+    "consentTriggers": 0,
+    "consentTriggerBox": null,
+    "footerPolicyLink": true,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": true,
+    "hasMcSheet": true,
+    "isMobileAppClass": true,
+    "mcPrivacyRow": {
+     "w": 339,
+     "h": 67,
+     "y": 1337,
+     "display": "flex",
+     "visibility": "hidden",
+     "opacity": "1"
+    },
+    "mcPrivacyRowLabel": "КонфиденциальностьОтключена",
+    "consentTriggers": 0,
+    "consentTriggerBox": null,
+    "footerPolicyLink": true,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "sheetTabClicked": true,
+    "rowAfterSheetOpen": {
+     "w": 339,
+     "h": 67,
+     "y": 1337,
+     "display": "flex",
+     "visibility": "hidden",
+     "opacity": "1"
+    },
+    "rowClicked": true,
+    "dialogOpenAfterRowClick": false
+   }
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "viewport": "1440x900 desktop",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 181,
+     "h": 25,
+     "y": 9887,
+     "display": "block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": true,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 181,
+     "h": 25,
+     "y": 9887,
+     "display": "block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": true,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "triggerCount": 1,
+    "dialogOpenAfterTriggerClick": true
+   }
+  },
+  {
+   "route": "/gallery/",
+   "viewport": "390x844 mobile",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 210,
+     "h": 24,
+     "y": 6353,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 210,
+     "h": 24,
+     "y": 6353,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "triggerCount": 1,
+    "dialogOpenAfterTriggerClick": true
+   }
+  },
+  {
+   "route": "/gallery/",
+   "viewport": "1440x900 desktop",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 210,
+     "h": 24,
+     "y": 5290,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 210,
+     "h": 24,
+     "y": 5290,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "triggerCount": 1,
+    "dialogOpenAfterTriggerClick": true
+   }
+  },
+  {
+   "route": "/bento-torty/",
+   "viewport": "390x844 mobile",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 176,
+     "h": 23,
+     "y": 9355,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 176,
+     "h": 23,
+     "y": 9355,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "triggerCount": 1,
+    "dialogOpenAfterTriggerClick": true
+   }
+  },
+  {
+   "route": "/bento-torty/",
+   "viewport": "1440x900 desktop",
+   "cold": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 176,
+     "h": 23,
+     "y": 5548,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": true,
+    "dialogPresent": true
+   },
+   "afterChoice": {
+    "stored": "denied",
+    "hasMcNav": false,
+    "hasMcSheet": false,
+    "isMobileAppClass": false,
+    "mcPrivacyRow": null,
+    "mcPrivacyRowLabel": null,
+    "consentTriggers": 1,
+    "consentTriggerBox": {
+     "w": 176,
+     "h": 23,
+     "y": 5548,
+     "display": "inline-block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "footerPolicyLink": false,
+    "dialogOpen": false,
+    "dialogPresent": true
+   },
+   "recovery": {
+    "triggerCount": 1,
+    "dialogOpenAfterTriggerClick": true
+   }
+  }
+ ]
+}

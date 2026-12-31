@@ -1,0 +1,53 @@
+=== ANVIL wave-7 evidence: Milovi School current-head build + gates ===
+Repo: FedorMilovanov/Milovi_School @ 9a0b52e (fix(indexnow): recover baseline after interrupted deployments (#82)), depth-30 clone 2026-12-02
+Node v22.22.3 / npm 10.9.8; astro engines requirement >=22.23.4 locally relaxed in node_modules/astro/bin/astro.mjs ONLY (sandbox shim, disclosed; product sources untouched; measurement-only build, not a release artifact)
+
+--- build log tail ---
+20:21:46 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+[milovi-image-sitemap] Added 173 image URLs and 158 trustworthy lastmod values
+[milovi-sw-version] Cache bumped → v6714935fb7a75241
+20:21:46 [build] 169 page(s) built in 5.29s
+20:21:46 [build] Complete!
+BUILD_EXIT=0
+
+--- dist/_astro JS chunks (raw bytes, desc) ---
+140217 dist/_astro/framer-motion.CxdRUbp4.js
+134539 dist/_astro/react.BtJpNhvu.js
+68587 dist/_astro/HomeApp.Cthyz7d0.js
+67342 dist/_astro/ArticlePageShell.BJ3DS4N7.js
+31125 dist/_astro/CanonPageShell.BMEcyk4W.js
+26288 dist/_astro/search.DjkVmwq_.js
+26183 dist/_astro/CommandPalette.Brt7dN8Y.js
+24850 dist/_astro/Cursor.BIzOtJY8.js
+14506 dist/_astro/LuxuryText.DrobEdAQ.js
+12445 dist/_astro/materials.astro_astro_type_script_index_0_lang.vBEfop4w.js
+9029 dist/_astro/canon.C29YgCZU.js
+8483 dist/_astro/UpdateNotification.CkSSvgmI.js
+4851 dist/_astro/images.BWN6jp6M.js
+3215 dist/_astro/preload-helper.CkX94Crq.js
+2491 dist/_astro/ScrollProgress.G-fiwWzZ.js
+1381 dist/_astro/StaticPageShell.rIRFpjkF.js
+1207 dist/_astro/search.DvC4VFIM.js
+911 dist/_astro/rolldown-runtime.BWaJ3C7D.js
+569 dist/_astro/streak.D2CKGUD2.js
+395 dist/_astro/plural.DQRnakNe.js
+46 dist/_astro/client.x5787Wwk.js
+
+--- gzip -9 sizes of top chunks ---
+45455 dist/_astro/framer-motion.CxdRUbp4.js
+43131 dist/_astro/react.BtJpNhvu.js
+18697 dist/_astro/HomeApp.Cthyz7d0.js
+16744 dist/_astro/ArticlePageShell.BJ3DS4N7.js
+10320 dist/_astro/CanonPageShell.BMEcyk4W.js
+9185 dist/_astro/search.DjkVmwq_.js
+
+--- gate: audit_article_client_payload.py ---
+Article client payload audit passed: 158 article pages, 158 indexed records, median island props=12805 chars, max=22793 chars, search index=137316 bytes, all related-card arrays <=3 and no full-library hydration.
+exit=0
+
+--- gate: audit_seo.py (bs4 installed via pip --break-system-packages in sandbox) ---
+SEO audit passed: 31030 checks across 168 indexable pages and 158 articles
+exit=0
+
+--- corpus leak phrase test (20 phrases from src/data/deepContents.ts, 1.83 MB) ---
+current head: 0/20 phrase hits across ALL dist/_astro/*.js chunks

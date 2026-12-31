@@ -1,0 +1,1533 @@
+{
+ "meta": {
+  "probe": "wave24-reopenpath.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T02:48:32.519Z",
+  "consent": "pre-written granted (returning visitor)",
+  "shellRoutes": 17
+ },
+ "cells": [
+  {
+   "id": "A-journey-/",
+   "route": "/",
+   "error": null,
+   "wallAtStart": false,
+   "dockAtTop": {
+    "scrollY": 0,
+    "bodyClasses": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out",
+    "more": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "none",
+     "rect": [
+      302,
+      870,
+      71,
+      48
+     ]
+    },
+    "nav": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 88)",
+     "rect": [
+      12,
+      864,
+      366,
+      60
+     ]
+    },
+    "moreVisible": false
+   },
+   "sheetBefore": {
+    "sheetFlag": null,
+    "sheetPresent": true,
+    "sheetDisplay": "block",
+    "sheetOpacity": "0",
+    "sheetRect": [
+     13,
+     882,
+     364,
+     537
+    ],
+    "moreExpanded": "false"
+   },
+   "rowBefore": {
+    "found": true,
+    "display": "flex",
+    "visibility": "hidden",
+    "opacity": "1",
+    "rect": [
+     26,
+     1337,
+     339,
+     67
+    ],
+    "visible": false,
+    "ariaControls": "mc-consent-dialog",
+    "ariaHaspopup": "dialog",
+    "text": ""
+   },
+   "dockAfterScroll": {
+    "scrollY": 1200,
+    "bodyClasses": "mc-home mc-dock-idle has-mc-nav mc-nav-ready mc-dock-out",
+    "more": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "none",
+     "rect": [
+      302,
+      782,
+      71,
+      48
+     ]
+    },
+    "nav": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "rect": [
+      12,
+      776,
+      366,
+      60
+     ]
+    },
+    "moreVisible": true
+   },
+   "sheetAfter": {
+    "sheetFlag": "1",
+    "sheetPresent": true,
+    "sheetDisplay": "block",
+    "sheetOpacity": "1",
+    "sheetRect": [
+     10,
+     233,
+     370,
+     545
+    ],
+    "moreExpanded": "true"
+   },
+   "rowAfter": {
+    "found": true,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "rect": [
+     23,
+     695,
+     344,
+     68
+    ],
+    "visible": true,
+    "ariaControls": "mc-consent-dialog",
+    "ariaHaspopup": "dialog",
+    "text": "Конфиденциальность Разрешена"
+   },
+   "wallAfterRow": true,
+   "assert": {
+    "wallClosedAtStart": true,
+    "moreButtonNotVisibleAtScrollTop": true,
+    "scrollRevealedTheDock": true,
+    "sheetFlagFlipped": true,
+    "ariaExpandedFlipped": true,
+    "rowInvisibleBeforeVisibleAfter": true,
+    "rowControlsTheDialog": true,
+    "rowMeetsThe62pxTarget": true,
+    "clickingTheRowOpensTheWall": true
+   }
+  },
+  {
+   "id": "A-journey-/prigorody/murino/",
+   "route": "/prigorody/murino/",
+   "error": null,
+   "wallAtStart": false,
+   "dockAtTop": {
+    "scrollY": 0,
+    "bodyClasses": "prigorody-page mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready page-loaded mc-dock-out",
+    "more": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "none",
+     "rect": [
+      302,
+      870,
+      71,
+      48
+     ]
+    },
+    "nav": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 88)",
+     "rect": [
+      12,
+      864,
+      366,
+      60
+     ]
+    },
+    "moreVisible": false
+   },
+   "sheetBefore": {
+    "sheetFlag": null,
+    "sheetPresent": true,
+    "sheetDisplay": "block",
+    "sheetOpacity": "0",
+    "sheetRect": [
+     13,
+     882,
+     364,
+     537
+    ],
+    "moreExpanded": "false"
+   },
+   "rowBefore": {
+    "found": true,
+    "display": "flex",
+    "visibility": "hidden",
+    "opacity": "1",
+    "rect": [
+     26,
+     1337,
+     339,
+     67
+    ],
+    "visible": false,
+    "ariaControls": "mc-consent-dialog",
+    "ariaHaspopup": "dialog",
+    "text": ""
+   },
+   "dockAfterScroll": {
+    "scrollY": 1200,
+    "bodyClasses": "prigorody-page mc-dock-idle has-mc-nav mc-nav-ready page-loaded mc-dock-out",
+    "more": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "none",
+     "rect": [
+      302,
+      782,
+      71,
+      48
+     ]
+    },
+    "nav": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "rect": [
+      12,
+      776,
+      366,
+      60
+     ]
+    },
+    "moreVisible": true
+   },
+   "sheetAfter": {
+    "sheetFlag": "1",
+    "sheetPresent": true,
+    "sheetDisplay": "block",
+    "sheetOpacity": "1",
+    "sheetRect": [
+     10,
+     233,
+     370,
+     545
+    ],
+    "moreExpanded": "true"
+   },
+   "rowAfter": {
+    "found": true,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "rect": [
+     23,
+     695,
+     344,
+     68
+    ],
+    "visible": true,
+    "ariaControls": "mc-consent-dialog",
+    "ariaHaspopup": "dialog",
+    "text": "Конфиденциальность Разрешена"
+   },
+   "wallAfterRow": true,
+   "assert": {
+    "wallClosedAtStart": true,
+    "moreButtonNotVisibleAtScrollTop": true,
+    "scrollRevealedTheDock": true,
+    "sheetFlagFlipped": true,
+    "ariaExpandedFlipped": true,
+    "rowInvisibleBeforeVisibleAfter": true,
+    "rowControlsTheDialog": true,
+    "rowMeetsThe62pxTarget": true,
+    "clickingTheRowOpensTheWall": true
+   }
+  },
+  {
+   "id": "A-journey-/meringue-roll/",
+   "route": "/meringue-roll/",
+   "error": null,
+   "wallAtStart": false,
+   "dockAtTop": {
+    "scrollY": 0,
+    "bodyClasses": "has-mc-nav mc-nav-veiled",
+    "more": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "none",
+     "rect": [
+      302,
+      870,
+      71,
+      48
+     ]
+    },
+    "nav": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 88)",
+     "rect": [
+      12,
+      864,
+      366,
+      60
+     ]
+    },
+    "moreVisible": false
+   },
+   "sheetBefore": {
+    "sheetFlag": null,
+    "sheetPresent": true,
+    "sheetDisplay": "block",
+    "sheetOpacity": "0",
+    "sheetRect": [
+     13,
+     882,
+     364,
+     537
+    ],
+    "moreExpanded": "false"
+   },
+   "rowBefore": {
+    "found": true,
+    "display": "flex",
+    "visibility": "hidden",
+    "opacity": "1",
+    "rect": [
+     26,
+     1337,
+     339,
+     67
+    ],
+    "visible": false,
+    "ariaControls": "mc-consent-dialog",
+    "ariaHaspopup": "dialog",
+    "text": ""
+   },
+   "dockAfterScroll": {
+    "scrollY": 1200,
+    "bodyClasses": "has-mc-nav",
+    "more": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "none",
+     "rect": [
+      302,
+      782,
+      71,
+      48
+     ]
+    },
+    "nav": {
+     "display": "flex",
+     "visibility": "visible",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "rect": [
+      12,
+      776,
+      366,
+      60
+     ]
+    },
+    "moreVisible": true
+   },
+   "sheetAfter": {
+    "sheetFlag": "1",
+    "sheetPresent": true,
+    "sheetDisplay": "block",
+    "sheetOpacity": "1",
+    "sheetRect": [
+     10,
+     233,
+     370,
+     545
+    ],
+    "moreExpanded": "true"
+   },
+   "rowAfter": {
+    "found": true,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "rect": [
+     23,
+     695,
+     344,
+     68
+    ],
+    "visible": true,
+    "ariaControls": "mc-consent-dialog",
+    "ariaHaspopup": "dialog",
+    "text": "Конфиденциальность Разрешена"
+   },
+   "wallAfterRow": true,
+   "assert": {
+    "wallClosedAtStart": true,
+    "moreButtonNotVisibleAtScrollTop": true,
+    "scrollRevealedTheDock": true,
+    "sheetFlagFlipped": true,
+    "ariaExpandedFlipped": true,
+    "rowInvisibleBeforeVisibleAfter": true,
+    "rowControlsTheDialog": true,
+    "rowMeetsThe62pxTarget": true,
+    "clickingTheRowOpensTheWall": true
+   }
+  },
+  {
+   "id": "E-sheet-row-census",
+   "routes": [
+    {
+     "route": "/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/meringue-roll/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/gatchina/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/kolpino/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/krasnoe-selo/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/kronshtadt/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/kudrovo/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/lomonosov/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/murino/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/pavlovsk/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/peterhof/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/pushkin/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/sestroretsk/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/shushary/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/tosno/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    },
+    {
+     "route": "/prigorody/vsevolozhsk/",
+     "sheetFlag": null,
+     "sheetPresent": true,
+     "sheetDisplay": "block",
+     "sheetOpacity": "0",
+     "sheetRect": [
+      13,
+      882,
+      364,
+      537
+     ],
+     "moreExpanded": "false",
+     "row": {
+      "found": true,
+      "display": "flex",
+      "visibility": "hidden",
+      "opacity": "1",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "visible": false,
+      "ariaControls": "mc-consent-dialog",
+      "ariaHaspopup": "dialog",
+      "text": ""
+     },
+     "footerTrigger": null,
+     "v20": true
+    }
+   ],
+   "error": null,
+   "assert": {
+    "everyShellRouteHasTheSheet": true,
+    "everyShellRouteHasTheRow": true,
+    "everyRowCarriesAriaControls": true,
+    "everyFooterTriggerHiddenOrAbsent": true
+   }
+  },
+  {
+   "id": "F-deadend-/call/",
+   "route": "/call/",
+   "error": null,
+   "sheet": {
+    "sheetFlag": null,
+    "sheetPresent": false,
+    "sheetDisplay": null,
+    "sheetOpacity": null,
+    "sheetRect": null,
+    "moreExpanded": null
+   },
+   "row": {
+    "found": false
+   },
+   "footerTrigger": null,
+   "v20": true,
+   "footerHosts": 0,
+   "interactive": [
+    {
+     "tag": "A",
+     "text": "+7 911 903‑88‑86",
+     "href": "tel:+79119038886",
+     "cls": "phone-link",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 337,
+     "h": 70,
+     "display": "flex"
+    },
+    {
+     "tag": "A",
+     "text": "← На главную",
+     "href": "/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 85,
+     "h": 20,
+     "display": "inline"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "×",
+     "href": null,
+     "cls": "mc-consent-close",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "flex"
+    },
+    {
+     "tag": "A",
+     "text": "политике конфиденциальности",
+     "href": "/privacy/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "inline"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Без аналитики",
+     "href": null,
+     "cls": "mc-consent-button mc-consent-button--den",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "block"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Разрешить аналитику",
+     "href": null,
+     "cls": "mc-consent-button mc-consent-button--all",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "block"
+    }
+   ],
+   "reopenCandidates": [],
+   "assert": {
+    "loadsV20Fixes": true,
+    "noSheet": true,
+    "noSheetRow": true,
+    "noVisibleReopenControlOutsideTheOverlay": true
+   }
+  },
+  {
+   "id": "F-deadend-/certificates/",
+   "route": "/certificates/",
+   "error": null,
+   "sheet": {
+    "sheetFlag": null,
+    "sheetPresent": false,
+    "sheetDisplay": null,
+    "sheetOpacity": null,
+    "sheetRect": null,
+    "moreExpanded": null
+   },
+   "row": {
+    "found": false
+   },
+   "footerTrigger": {
+    "display": "none",
+    "rect": [
+     0,
+     0
+    ],
+    "inFooter": true,
+    "text": "Настройки конфиденциальности"
+   },
+   "v20": true,
+   "footerHosts": 1,
+   "interactive": [
+    {
+     "tag": "A",
+     "text": "Milovi Cake ЧАСТНЫЙ КОНДИТЕР · СПБ",
+     "href": "/",
+     "cls": "header-logo",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 162,
+     "h": 32,
+     "display": "flex"
+    },
+    {
+     "tag": "A",
+     "text": "НА ГЛАВНУЮ",
+     "href": "/",
+     "cls": "header-back",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 111,
+     "h": 18,
+     "display": "flex"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "",
+     "href": null,
+     "cls": "lp-theme-toggle",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 40,
+     "h": 40,
+     "display": "flex"
+    },
+    {
+     "tag": "A",
+     "text": "Milovi Cake",
+     "href": "/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 62,
+     "h": 16,
+     "display": "block"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Открыть сертификат курса «Торт на миллио",
+     "href": null,
+     "cls": "cert-card__open",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 356,
+     "h": 394,
+     "display": "block"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Открыть сертификат курса «Шоколадная фло",
+     "href": null,
+     "cls": "cert-card__open",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 356,
+     "h": 376,
+     "display": "block"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Открыть сертификат мастер-класса «Детски",
+     "href": null,
+     "cls": "cert-card__open",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 356,
+     "h": 358,
+     "display": "block"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Открыть сертификат по акварельной роспис",
+     "href": null,
+     "cls": "cert-card__open",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 356,
+     "h": 384,
+     "display": "block"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Открыть сертификат мастер-класса «Торт о",
+     "href": null,
+     "cls": "cert-card__open",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 356,
+     "h": 358,
+     "display": "block"
+    },
+    {
+     "tag": "A",
+     "text": "Patisserie Russe",
+     "href": "https://french.milovicake.ru/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 104,
+     "h": 20,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "НАПИСАТЬ В WHATSAPP",
+     "href": "https://wa.me/79119038886?text=Здравствуйте!%20Хочу%20заказать%20торт",
+     "cls": "trust-cta",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 279,
+     "h": 46,
+     "display": "inline-flex"
+    },
+    {
+     "tag": "A",
+     "text": "Авторские торты на заказ в Санкт-Петербу",
+     "href": "/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 318,
+     "h": 36,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "О кондитере",
+     "href": "/o-konditere/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 69,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Заказать торт СПб",
+     "href": "/zakazat-tort-spb/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 96,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Бенто-торты",
+     "href": "/bento-torty/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 59,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Детские торты",
+     "href": "/detskie-torty/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 76,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Свадебные торты",
+     "href": "/svadebnye-torty/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 94,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Торт на день рождения",
+     "href": "/tort-na-den-rozhdeniya/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 132,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Меренговый рулет",
+     "href": "/meringue-roll/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 102,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Доставка",
+     "href": "/tort-s-dostavkoy/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 48,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Отзывы",
+     "href": "/otzyvy/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 39,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Галерея работ",
+     "href": "/gallery/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 76,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "A",
+     "text": "Пригороды СПб",
+     "href": "/prigorody/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 88,
+     "h": 18,
+     "display": "inline"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "href": null,
+     "cls": "mc-consent-trigger",
+     "ariaControls": "mc-consent-dialog",
+     "insideOverlay": false,
+     "w": 0,
+     "h": 0,
+     "display": "none"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "✕",
+     "href": null,
+     "cls": "lb-close",
+     "ariaControls": null,
+     "insideOverlay": false,
+     "w": 0,
+     "h": 0,
+     "display": "flex"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "×",
+     "href": null,
+     "cls": "mc-consent-close",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "flex"
+    },
+    {
+     "tag": "A",
+     "text": "политике конфиденциальности",
+     "href": "/privacy/",
+     "cls": "",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "inline"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Без аналитики",
+     "href": null,
+     "cls": "mc-consent-button mc-consent-button--den",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "block"
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Разрешить аналитику",
+     "href": null,
+     "cls": "mc-consent-button mc-consent-button--all",
+     "ariaControls": null,
+     "insideOverlay": true,
+     "w": 0,
+     "h": 0,
+     "display": "block"
+    }
+   ],
+   "reopenCandidates": [
+    {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "href": null,
+     "cls": "mc-consent-trigger",
+     "ariaControls": "mc-consent-dialog",
+     "insideOverlay": false,
+     "w": 0,
+     "h": 0,
+     "display": "none"
+    }
+   ],
+   "assert": {
+    "loadsV20Fixes": true,
+    "noSheet": true,
+    "noSheetRow": true,
+    "noVisibleReopenControlOutsideTheOverlay": true
+   }
+  },
+  {
+   "id": "B2-privacy-own-button",
+   "route": "/privacy/",
+   "error": null,
+   "before": false,
+   "button": {
+    "text": "Открыть настройки аналитики",
+    "w": 300,
+    "h": 70
+   },
+   "after": true,
+   "assert": {
+    "buttonFound": true,
+    "wallClosedBefore": true,
+    "clickingItOpensTheWall": true
+   }
+  },
+  {
+   "id": "D-trigger-heights",
+   "routes": [
+    {
+     "route": "/bento-torty/",
+     "trigger": {
+      "h": 23,
+      "w": 176,
+      "minHeight": "0px",
+      "display": "inline-block",
+      "fontSize": "12px",
+      "fontFamily": "Jost, system-ui, sans-seri"
+     },
+     "row": {
+      "found": false
+     }
+    },
+    {
+     "route": "/otzyvy/",
+     "trigger": {
+      "h": 23,
+      "w": 176,
+      "minHeight": "0px",
+      "display": "inline-block",
+      "fontSize": "12px",
+      "fontFamily": "Jost, system-ui, sans-seri"
+     },
+     "row": {
+      "found": false
+     }
+    },
+    {
+     "route": "/zakazat-tort-spb/",
+     "trigger": {
+      "h": 23,
+      "w": 176,
+      "minHeight": "0px",
+      "display": "inline-block",
+      "fontSize": "12px",
+      "fontFamily": "Jost, system-ui, sans-seri"
+     },
+     "row": {
+      "found": false
+     }
+    },
+    {
+     "route": "/gallery/",
+     "trigger": {
+      "h": 24,
+      "w": 210,
+      "minHeight": "24px",
+      "display": "inline-block",
+      "fontSize": "12px",
+      "fontFamily": "system-ui, -apple-system, "
+     },
+     "row": {
+      "found": false
+     }
+    },
+    {
+     "route": "/svadebnye-torty/",
+     "trigger": {
+      "h": 44,
+      "w": 176,
+      "minHeight": "44px",
+      "display": "inline-flex",
+      "fontSize": "12px",
+      "fontFamily": "Jost, system-ui, sans-seri"
+     },
+     "row": {
+      "found": false
+     }
+    }
+   ],
+   "error": null,
+   "assert": {
+    "allFiveFound": true,
+    "noneHasASheetRow": true,
+    "heightsDiffer": true,
+    "exactlyOneMeets44": true
+   }
+  }
+ ]
+}

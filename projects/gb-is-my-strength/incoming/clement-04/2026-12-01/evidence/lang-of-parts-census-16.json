@@ -1,0 +1,139 @@
+{
+ "product_main": "4d7e4ee2",
+ "method": "source scan, not DOM; the same rule as recount-lang.py",
+ "scope": "16 маршрутов группы 4 (прошлый ценз — 9)",
+ "routes": [
+  {
+   "route": "/articles/chto-bibliya-nazyvaet-serdcem/",
+   "source_kind": "astro",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "runs": 12,
+   "tagged": 12,
+   "untagged": 0
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+   "source_kind": "astro",
+   "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+   "runs": 5,
+   "tagged": 2,
+   "untagged": 3
+  },
+  {
+   "route": "/articles/kak-menyaetsya-serdce/",
+   "source_kind": "astro",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "runs": 4,
+   "tagged": 4,
+   "untagged": 0
+  },
+  {
+   "route": "/articles/lot-i-sodom/",
+   "source_kind": "astro",
+   "file": "src/components/article-pilots/lot/LotArticleBody.astro",
+   "runs": 0,
+   "tagged": 0,
+   "untagged": 0
+  },
+  {
+   "route": "/articles/otreklis-ot-hrista-istoriya-cerkvi/",
+   "source_kind": "mdx",
+   "file": "src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx",
+   "runs": 0,
+   "tagged": 0,
+   "untagged": 0
+  },
+  {
+   "route": "/articles/podrostok-za-kadrom-dvoynaya-zhizn/",
+   "source_kind": "mdx",
+   "file": "src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx",
+   "runs": 0,
+   "tagged": 0,
+   "untagged": 0
+  },
+  {
+   "route": "/articles/sem-tipov-razlichenie-uchiteley/",
+   "source_kind": "mdx",
+   "file": "src/content/articles/sem-tipov-razlichenie-uchiteley.mdx",
+   "runs": 3,
+   "tagged": 0,
+   "untagged": 3
+  },
+  {
+   "route": "/articles/serdce-i-telo/",
+   "source_kind": "astro",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "runs": 24,
+   "tagged": 23,
+   "untagged": 1
+  },
+  {
+   "route": "/articles/skrytye-idoly-serdca/",
+   "source_kind": "astro",
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "runs": 22,
+   "tagged": 21,
+   "untagged": 1
+  },
+  {
+   "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+   "source_kind": "astro",
+   "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+   "runs": 2,
+   "tagged": 1,
+   "untagged": 1
+  },
+  {
+   "route": "/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/",
+   "source_kind": "mdx",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "runs": 0,
+   "tagged": 0,
+   "untagged": 0
+  },
+  {
+   "route": "/baptisty-rossii/iniciativnaya-gruppa/",
+   "source_kind": "astro",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+   "runs": 0,
+   "tagged": 0,
+   "untagged": 0
+  },
+  {
+   "route": "/baptisty-rossii/spravochnik/",
+   "source_kind": "astro",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+   "runs": 0,
+   "tagged": 0,
+   "untagged": 0
+  },
+  {
+   "route": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+   "source_kind": "mdx",
+   "file": "src/content/articles/duhi-v-temnice-noi-kreshchenie-pobeda.mdx",
+   "runs": 112,
+   "tagged": 0,
+   "untagged": 112
+  },
+  {
+   "route": "/journal/dossiers/g3/",
+   "source_kind": "astro",
+   "file": "src/components/journal/G3Dossier.astro",
+   "runs": 0,
+   "tagged": 0,
+   "untagged": 0
+  },
+  {
+   "route": "/nagornaya/chast-4/",
+   "source_kind": "astro",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "runs": 29,
+   "tagged": 3,
+   "untagged": 26
+  }
+ ],
+ "total_runs": 213,
+ "total_tagged": 66,
+ "total_untagged": 147,
+ "missing": []
+}

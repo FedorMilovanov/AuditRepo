@@ -1,0 +1,39 @@
+A. TWO COPIES INSIDE ONE <head>
+   routes with both JSON-LD and meta : 38
+   agree                             : 38
+   DISAGREE                          : 0
+
+B. PAGE vs MANIFEST
+   routes with both                  : 48
+   agree                             : 24
+   DISAGREE                          : 24
+
+C. DIRECTION — manifest lags or leads
+   manifest OLDER than page (lag)    : 15
+   manifest NEWER than page (lead)   : 9
+   lag median / worst                : 31 / 63 days
+
+D. THE WORST CASE
+   /baptisty-rossii/peterburgskaya-liniya/
+     page      2026-08-20
+     manifest  2026-06-18T21:00:00+03:00   (page is 63 days later)
+
+E. generatedAt AGAINST THE DATES IT MISSED
+   manifest generatedAt              : 2026-11-23T21:01:57Z
+   lagging pages already carried their date at generation : 15 of 15
+
+F. THE FIELD BECOMES <lastmod>
+   sitemap-policy-normalizer reads modifiedTime : True
+
+control A — two copies in one head agree on every route (38/38) : OK
+control B — page vs manifest disagrees on 24 of 48 : OK
+control C — the manifest lags on 15 and leads on 9 : OK
+control D — worst lag is 63 days on baptisty-rossii/peterburgskaya-liniya : OK
+control E — every lagging page already carried its later date at 2026-11-23 : OK
+control F — the normalizer turns this field into <lastmod> : OK
+
+VERDICT: §BU holds on every number I could reproduce — 38/38 inside the
+         head, 24 of 48 against the manifest, the manifest lagging on 15,
+         worst 63 days. The one number I could not reproduce is the visible
+         slot (I find 3, §BU counts 10); I record the gap rather than
+         picking a side.

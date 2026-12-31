@@ -1,0 +1,569 @@
+{
+ "meta": {
+  "probe": "wave23-toggle.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T01:52:43.700Z",
+  "note": "no mc_theme init script anywhere in this probe: the stored value can only come from a real click"
+ },
+ "journeys": [
+  {
+   "route": "/",
+   "viaMenu": true,
+   "steps": [
+    {
+     "step": "T0 loaded, no stored theme anywhere",
+     "errs": [],
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "bodyBg": "rgb(245, 240, 232)",
+     "head": {
+      "label": "Включить тёмную тему",
+      "pressed": null,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "visible": false,
+      "display": "inline-flex"
+     },
+     "opts": [
+      {
+       "set": "light",
+       "pressed": "true",
+       "rect": {
+        "x": 23,
+        "y": 787,
+        "w": 75,
+        "h": 44
+       },
+       "visible": true
+      },
+      {
+       "set": "dark",
+       "pressed": "false",
+       "rect": {
+        "x": 98,
+        "y": 787,
+        "w": 90,
+        "h": 44
+       },
+       "visible": true
+      }
+     ],
+     "menuOpen": "mobile-menu",
+     "burgerExpanded": "false",
+     "consentOpen": true
+    },
+    {
+     "step": "T1 wall dismissed",
+     "errs": [],
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "bodyBg": "rgb(245, 240, 232)",
+     "head": {
+      "label": "Включить тёмную тему",
+      "pressed": null,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "visible": false,
+      "display": "inline-flex"
+     },
+     "opts": [
+      {
+       "set": "light",
+       "pressed": "true",
+       "rect": {
+        "x": 23,
+        "y": 787,
+        "w": 75,
+        "h": 44
+       },
+       "visible": true
+      },
+      {
+       "set": "dark",
+       "pressed": "false",
+       "rect": {
+        "x": 98,
+        "y": 787,
+        "w": 90,
+        "h": 44
+       },
+       "visible": true
+      }
+     ],
+     "menuOpen": "mobile-menu",
+     "burgerExpanded": "false",
+     "consentOpen": false
+    },
+    {
+     "step": "T2 burger tapped",
+     "errs": [],
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "bodyBg": "rgb(245, 240, 232)",
+     "head": {
+      "label": "Включить тёмную тему",
+      "pressed": null,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "visible": false,
+      "display": "inline-flex"
+     },
+     "opts": [
+      {
+       "set": "light",
+       "pressed": "true",
+       "rect": {
+        "x": 23,
+        "y": 787,
+        "w": 75,
+        "h": 44
+       },
+       "visible": true
+      },
+      {
+       "set": "dark",
+       "pressed": "false",
+       "rect": {
+        "x": 98,
+        "y": 787,
+        "w": 90,
+        "h": 44
+       },
+       "visible": true
+      }
+     ],
+     "menuOpen": "mobile-menu open",
+     "burgerExpanded": "true",
+     "consentOpen": false,
+     "burgerRect": {
+      "x": 344,
+      "y": 36,
+      "w": 44,
+      "h": 44
+     }
+    },
+    {
+     "step": "T3 the mobile menu's DARK option tapped",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(14, 9, 5)",
+     "rootColorScheme": "dark",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": {
+      "label": "Включить светлую тему",
+      "pressed": null,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "visible": false,
+      "display": "inline-flex"
+     },
+     "opts": [
+      {
+       "set": "light",
+       "pressed": "false",
+       "rect": {
+        "x": 23,
+        "y": 787,
+        "w": 95,
+        "h": 44
+       },
+       "visible": true
+      },
+      {
+       "set": "dark",
+       "pressed": "true",
+       "rect": {
+        "x": 118,
+        "y": 787,
+        "w": 70,
+        "h": 44
+       },
+       "visible": true
+      }
+     ],
+     "menuOpen": "mobile-menu open",
+     "burgerExpanded": "true",
+     "consentOpen": false,
+     "darkOptRect": {
+      "x": 144,
+      "y": 809,
+      "w": 90,
+      "h": 44
+     }
+    },
+    {
+     "step": "T4 after reload",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(14, 9, 5)",
+     "rootColorScheme": "dark",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": {
+      "label": "Включить светлую тему",
+      "pressed": null,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "visible": false,
+      "display": "inline-flex"
+     },
+     "opts": [
+      {
+       "set": "light",
+       "pressed": "false",
+       "rect": {
+        "x": 23,
+        "y": 787,
+        "w": 95,
+        "h": 44
+       },
+       "visible": true
+      },
+      {
+       "set": "dark",
+       "pressed": "true",
+       "rect": {
+        "x": 118,
+        "y": 787,
+        "w": 70,
+        "h": 44
+       },
+       "visible": true
+      }
+     ],
+     "menuOpen": "mobile-menu",
+     "burgerExpanded": "false",
+     "consentOpen": false
+    },
+    {
+     "step": "T5 wall dismissed after reload",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(14, 9, 5)",
+     "rootColorScheme": "dark",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": {
+      "label": "Включить светлую тему",
+      "pressed": null,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "visible": false,
+      "display": "inline-flex"
+     },
+     "opts": [
+      {
+       "set": "light",
+       "pressed": "false",
+       "rect": {
+        "x": 23,
+        "y": 787,
+        "w": 95,
+        "h": 44
+       },
+       "visible": true
+      },
+      {
+       "set": "dark",
+       "pressed": "true",
+       "rect": {
+        "x": 118,
+        "y": 787,
+        "w": 70,
+        "h": 44
+       },
+       "visible": true
+      }
+     ],
+     "menuOpen": "mobile-menu",
+     "burgerExpanded": "false",
+     "consentOpen": false
+    }
+   ]
+  },
+  {
+   "route": "/prigorody/",
+   "viaMenu": false,
+   "steps": [
+    {
+     "step": "T0 loaded, no stored theme anywhere",
+     "errs": [],
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "bodyBg": "rgb(245, 240, 232)",
+     "head": {
+      "label": "Переключить тему",
+      "pressed": null,
+      "rect": {
+       "x": 334,
+       "y": 20,
+       "w": 32,
+       "h": 32
+      },
+      "visible": true,
+      "display": "flex"
+     },
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": true
+    },
+    {
+     "step": "T1 wall dismissed",
+     "errs": [],
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "bodyBg": "rgb(245, 240, 232)",
+     "head": {
+      "label": "Переключить тему",
+      "pressed": null,
+      "rect": {
+       "x": 334,
+       "y": 20,
+       "w": 32,
+       "h": 32
+      },
+      "visible": true,
+      "display": "flex"
+     },
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false
+    },
+    {
+     "step": "T3 the page's own theme button tapped",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": {
+      "label": "Переключить тему",
+      "pressed": null,
+      "rect": {
+       "x": 330,
+       "y": 16,
+       "w": 41,
+       "h": 41
+      },
+      "visible": true,
+      "display": "flex"
+     },
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false,
+     "btnRect": {
+      "x": 350,
+      "y": 36,
+      "w": 32,
+      "h": 32,
+      "id": "themeToggleBtn"
+     }
+    },
+    {
+     "step": "T4 after reload",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": {
+      "label": "Переключить тему",
+      "pressed": null,
+      "rect": {
+       "x": 334,
+       "y": 20,
+       "w": 32,
+       "h": 32
+      },
+      "visible": true,
+      "display": "flex"
+     },
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false
+    },
+    {
+     "step": "T5 wall dismissed after reload",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": {
+      "label": "Переключить тему",
+      "pressed": null,
+      "rect": {
+       "x": 334,
+       "y": 20,
+       "w": 32,
+       "h": 32
+      },
+      "visible": true,
+      "display": "flex"
+     },
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false
+    }
+   ]
+  },
+  {
+   "route": "/certificates/",
+   "viaMenu": false,
+   "steps": [
+    {
+     "step": "T0 loaded, no stored theme anywhere",
+     "errs": [],
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "bodyBg": "rgb(245, 240, 232)",
+     "head": null,
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": true
+    },
+    {
+     "step": "T1 wall dismissed",
+     "errs": [],
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "bodyBg": "rgb(245, 240, 232)",
+     "head": null,
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false
+    },
+    {
+     "step": "T3 the page's own theme button tapped",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(26, 17, 8)",
+     "rootColorScheme": "dark",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": null,
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false,
+     "btnRect": {
+      "x": 350,
+      "y": 30,
+      "w": 40,
+      "h": 40,
+      "id": "lp-theme-toggle"
+     }
+    },
+    {
+     "step": "T4 after reload",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(26, 17, 8)",
+     "rootColorScheme": "dark",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": null,
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false
+    },
+    {
+     "step": "T5 wall dismissed after reload",
+     "errs": [],
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(26, 17, 8)",
+     "rootColorScheme": "dark",
+     "bodyBg": "rgb(14, 9, 5)",
+     "head": null,
+     "opts": [],
+     "menuOpen": null,
+     "burgerExpanded": null,
+     "consentOpen": false
+    }
+   ]
+  }
+ ],
+ "headGeometry": [
+  {
+   "width": 390,
+   "label": "Включить тёмную тему",
+   "pressed": null,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "visible": false,
+   "display": "inline-flex"
+  },
+  {
+   "width": 1440,
+   "label": "Включить тёмную тему",
+   "pressed": null,
+   "rect": {
+    "x": 1278,
+    "y": 20,
+    "w": 32,
+    "h": 32
+   },
+   "visible": true,
+   "display": "flex"
+  }
+ ]
+}

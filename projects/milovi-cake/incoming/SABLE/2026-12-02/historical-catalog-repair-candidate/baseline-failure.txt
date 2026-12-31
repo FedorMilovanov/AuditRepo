@@ -1,0 +1,34 @@
+Mode: baseline
+Product: 025b9b241c0d51156157f54f7f65320918dc7179
+Source SHA-256: 5228900af38543c87ac41cb67d5a5ffbc375aede446af38071c62a9d356414c6
+Exit code: 1 (expected assertion failure on first route /)
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'Пирожное ',
++   'Пирожное ',
++   'Пирожное '
+-   'Пирожное "Павлова"',
+-   'Пирожное "Павлова"',
+-   'Пирожное "Павлова"'
+  ]
+
+    at file:///tmp/arena-browser/sable-repro.mjs:35:9
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Пирожное ', 'Пирожное ', 'Пирожное ' ],
+  expected: [ 'Пирожное "Павлова"', 'Пирожное "Павлова"', 'Пирожное "Павлова"' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

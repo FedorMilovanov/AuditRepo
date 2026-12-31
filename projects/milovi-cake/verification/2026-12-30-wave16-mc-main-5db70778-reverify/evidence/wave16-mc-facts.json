@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-12-30",
+  "productHead": "5db70778f8d4fa2906fd7b2798c20b21bcb3a259",
+  "analyticsOriginGuard": {
+    "file": "js/consent-analytics.js",
+    "canonicalOrigin": "https://milovicake.ru",
+    "lineCount": 6,
+    "lines": [
+      {
+        "line": 14,
+        "code": "var productionOrigin = location.origin === 'https://milovicake.ru';"
+      },
+      {
+        "line": 123,
+        "code": "if (!productionOrigin || loaded || state !== 'granted') return;"
+      },
+      {
+        "line": 169,
+        "code": "if (!productionOrigin || state !== 'granted' || !candidate || typeof window.gtag !== 'function') return;"
+      },
+      {
+        "line": 222,
+        "code": "if (!productionOrigin || state !== 'granted') return;"
+      },
+      {
+        "line": 535,
+        "code": "window['ga-disable-' + GA_ID] = !productionOrigin;"
+      },
+      {
+        "line": 557,
+        "code": "window['ga-disable-' + GA_ID] = !productionOrigin || state !== 'granted';"
+      }
+    ]
+  },
+  "indexJsonLdProducts": {
+    "total": 6,
+    "withOffers": 2,
+    "withoutOffers": 4,
+    "withAggregateRating": 0,
+    "items": [
+      {
+        "name": "Бисквитный торт на заказ",
+        "hasOffers": false,
+        "hasAggregateRating": false
+      },
+      {
+        "name": "Бенто-торт",
+        "hasOffers": true,
+        "hasAggregateRating": false
+      },
+      {
+        "name": "3D Торт",
+        "hasOffers": false,
+        "hasAggregateRating": false
+      },
+      {
+        "name": "Меренговый рулет",
+        "hasOffers": true,
+        "hasAggregateRating": false
+      },
+      {
+        "name": "Пирожное Павлова",
+        "hasOffers": false,
+        "hasAggregateRating": false
+      },
+      {
+        "name": "Капкейки на заказ",
+        "hasOffers": false,
+        "hasAggregateRating": false
+      }
+    ]
+  },
+  "staticAudits": {
+    "npm run audit:js": {
+      "ok": true,
+      "tail": "✅ All JS valid"
+    },
+    "npm run audit:analytics": {
+      "ok": true,
+      "tail": "Privacy/analytics contract OK: one loader, no legacy UI, exact workflow pins"
+    },
+    "npm run audit:a11y": {
+      "ok": true,
+      "tail": "Static accessibility/conformance guard OK: 35 HTML documents"
+    },
+    "npm run audit:release": {
+      "ok": true,
+      "tail": "Release contract OK: 18 exact asset revisions across 10 revision label(s); scheduled smoke bound to last successful deploy"
+    },
+    "npm run audit:ip-copy": {
+      "ok": true,
+      "tail": "IP copy contract: PASS"
+    },
+    "npm run audit:hero-assets": {
+      "ok": true,
+      "tail": "Hero asset contract: 2 breakpoint(а), пол по bpp соблюдён."
+    },
+    "npm run audit:video-schema": {
+      "ok": true,
+      "tail": "Video schema contract OK: 9 VideoObject entries; 8 represented self-hosted videos verified against 16 provenance-backed gallery videos; timezone-aware uploadDate enforced"
+    },
+    "npm run audit:video-sitemap": {
+      "ok": true,
+      "tail": "Video sitemap OK: 16 роликов, duration и publication_date на месте"
+    },
+    "npm run audit:prigorody": {
+      "ok": true,
+      "tail": "✅ Prigorody build is idempotent (14 generated pages checked)"
+    },
+    "npm run audit:prigorody-uniqueness": {
+      "ok": true,
+      "tail": "Уникальность пригородов OK: 14 страниц, средний Jaccard 0.593 (лимит 0.62), максимум 0.616 (лимит 0.68), мин. объём городского текста 122 слов (лимит 120)"
+    },
+    "npm run audit:prigorody-sitemap": {
+      "ok": true,
+      "tail": "Suburb sitemap freshness is synchronized"
+    },
+    "npm run audit:sitemap-lastmod": {
+      "ok": true,
+      "tail": "Sitemap lastmod OK: 30 URL совпадают с хэшами контента"
+    },
+    "npm run audit:security": {
+      "ok": true,
+      "tail": "found 0 vulnerabilities"
+    }
+  },
+  "contractTestsWithoutPlaywright": {
+    "pythonContractTestsRan": 166,
+    "nodeSwAndPrecachePass": 34,
+    "nodeSwAndPrecacheFail": 0
+  }
+}

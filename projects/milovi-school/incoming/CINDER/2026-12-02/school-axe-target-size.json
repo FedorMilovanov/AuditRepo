@@ -1,0 +1,870 @@
+{
+  "generatedAt": "2026-12-02T20:02:03.610Z",
+  "note": "axe-core run on the built site, 9 routes x 2 viewports. A11y category ran wcag2a/wcag2aa/wcag21a/wcag21aa/wcag22aa plus best-practice; best-practice rule ids are marked impact=moderate and are kept separately from the WCAG 2.5.8 target-size hits in school-wcag-theme-axe.json. CLS was measured with a fresh PerformanceObserver after reload and was 0.00000 in all 18 cells.",
+  "rows": [
+    {
+      "viewport": "mobile-390x844",
+      "route": "/",
+      "kind": "home",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 77,
+        "undersizedCount": 14,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/canon/",
+      "kind": "canon",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 83,
+        "undersizedCount": 16,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/history/",
+      "kind": "history",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 85,
+        "undersizedCount": 1,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/articles/genin-tarte-au-citron-canon/",
+      "kind": "article-canon",
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                ".my-10"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".pt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 53,
+        "undersizedCount": 6,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/articles/recipe-mont-blanc/",
+      "kind": "recipe",
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                ".my-10"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".pt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 53,
+        "undersizedCount": 6,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/articles/croissant-history/",
+      "kind": "article-history",
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                ".my-10"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".pt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 50,
+        "undersizedCount": 5,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/materials/",
+      "kind": "materials",
+      "violations": [
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".mt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 179,
+        "undersizedCount": 0,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/about/",
+      "kind": "static",
+      "violations": [
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".mt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 24,
+        "undersizedCount": 0,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/privacy/",
+      "kind": "legal",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 6,
+        "undersizedCount": 0,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/",
+      "kind": "home",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 76,
+        "undersizedCount": 14,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/canon/",
+      "kind": "canon",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 87,
+        "undersizedCount": 16,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/history/",
+      "kind": "history",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 89,
+        "undersizedCount": 1,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/articles/genin-tarte-au-citron-canon/",
+      "kind": "article-canon",
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                ".my-10"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            },
+            {
+              "target": [
+                ".gap-10 > aside"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".pt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                ".mt-2.block.tracking-\\[0\\.2em\\]:nth-child(4)"
+              ],
+              "summary": "Fix any of the following: |   Target has insufficient size (198px by 15px, should be at least 24px by 24px) |   Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".mt-2.block.tracking-\\[0\\.2em\\]:nth-child(5)"
+              ],
+              "summary": "Fix any of the following: |   Target has insufficient size (198px by 15px, should be at least 24px by 24px) |   Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 67,
+        "undersizedCount": 8,
+        "noSpacingExceptionCount": 2,
+        "failures": [
+          {
+            "tag": "button",
+            "text": "+ сохранить",
+            "href": "",
+            "x": 101,
+            "y": 2110.5,
+            "w": 198,
+            "h": 15,
+            "inlineInText": false,
+            "closest": {
+              "d": 23,
+              "text": "Печать статьи",
+              "tag": "button"
+            }
+          },
+          {
+            "tag": "button",
+            "text": "Печать статьи",
+            "href": "",
+            "x": 101,
+            "y": 2133.5,
+            "w": 198,
+            "h": 15,
+            "inlineInText": false,
+            "closest": {
+              "d": 23,
+              "text": "+ сохранить",
+              "tag": "button"
+            }
+          }
+        ]
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/articles/recipe-mont-blanc/",
+      "kind": "recipe",
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                ".my-10"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            },
+            {
+              "target": [
+                ".gap-10 > aside"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".pt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                ".block.tracking-\\[0\\.2em\\].hover\\:text-amber-800:nth-child(4)"
+              ],
+              "summary": "Fix any of the following: |   Target has insufficient size (198px by 15px, should be at least 24px by 24px) |   Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".block.tracking-\\[0\\.2em\\].hover\\:text-amber-800:nth-child(5)"
+              ],
+              "summary": "Fix any of the following: |   Target has insufficient size (198px by 15px, should be at least 24px by 24px) |   Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 71,
+        "undersizedCount": 8,
+        "noSpacingExceptionCount": 2,
+        "failures": [
+          {
+            "tag": "button",
+            "text": "+ сохранить",
+            "href": "",
+            "x": 101,
+            "y": 2357.34375,
+            "w": 198,
+            "h": 15,
+            "inlineInText": false,
+            "closest": {
+              "d": 23,
+              "text": "Печать статьи",
+              "tag": "button"
+            }
+          },
+          {
+            "tag": "button",
+            "text": "Печать статьи",
+            "href": "",
+            "x": 101,
+            "y": 2380.34375,
+            "w": 198,
+            "h": 15,
+            "inlineInText": false,
+            "closest": {
+              "d": 23,
+              "text": "+ сохранить",
+              "tag": "button"
+            }
+          }
+        ]
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/articles/croissant-history/",
+      "kind": "article-history",
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                ".my-10"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            },
+            {
+              "target": [
+                ".gap-10 > aside"
+              ],
+              "summary": "Fix any of the following: |   The null landmark is contained in another landmark."
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".pt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                ".block.tracking-\\[0\\.2em\\].mt-2:nth-child(4)"
+              ],
+              "summary": "Fix any of the following: |   Target has insufficient size (198px by 15px, should be at least 24px by 24px) |   Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".block.tracking-\\[0\\.2em\\].mt-2:nth-child(5)"
+              ],
+              "summary": "Fix any of the following: |   Target has insufficient size (198px by 15px, should be at least 24px by 24px) |   Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 77,
+        "undersizedCount": 7,
+        "noSpacingExceptionCount": 2,
+        "failures": [
+          {
+            "tag": "button",
+            "text": "+ сохранить",
+            "href": "",
+            "x": 101,
+            "y": 1931.5,
+            "w": 198,
+            "h": 15,
+            "inlineInText": false,
+            "closest": {
+              "d": 23,
+              "text": "Печать статьи",
+              "tag": "button"
+            }
+          },
+          {
+            "tag": "button",
+            "text": "Печать статьи",
+            "href": "",
+            "x": 101,
+            "y": 1954.5,
+            "w": 198,
+            "h": 15,
+            "inlineInText": false,
+            "closest": {
+              "d": 23,
+              "text": "+ сохранить",
+              "tag": "button"
+            }
+          }
+        ]
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/materials/",
+      "kind": "materials",
+      "violations": [
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".mt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 183,
+        "undersizedCount": 0,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/about/",
+      "kind": "static",
+      "violations": [
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   Document has more than one contentinfo landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": [
+                "#about"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": [
+                ".mt-5"
+              ],
+              "summary": "Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "targetSize": {
+        "totalTargets": 28,
+        "undersizedCount": 0,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "route": "/privacy/",
+      "kind": "legal",
+      "violations": [],
+      "targetSize": {
+        "totalTargets": 6,
+        "undersizedCount": 0,
+        "noSpacingExceptionCount": 0,
+        "failures": []
+      },
+      "cls": {
+        "sum": 0,
+        "entries": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "desktopTriggerCount": 1,
+ "desktopDialog": {
+  "open": true,
+  "hidden": false,
+  "active": "mc-consent-close"
+ },
+ "desktopStorage": "granted",
+ "mobileFooterTrigger": 0,
+ "moreCount": 1,
+ "moreBox": {
+  "x": 301.796875,
+  "y": 870,
+  "width": 71.203125,
+  "height": 48
+ },
+ "sheetOpen": {
+  "cls": "mc-sheet mc-open",
+  "privacy": true,
+  "txt": "Конфиденциальность\nОтключена"
+ },
+ "mobileDialog": {
+  "open": true,
+  "hidden": false
+ },
+ "mobileStorageBefore": "denied",
+ "mobileStorageAfter": "granted",
+ "mobileTrap": [
+  "A",
+  "mc-consent-button mc-consent-button--deny",
+  "mc-consent-button mc-consent-button--allow is-selected",
+  "mc-consent-close",
+  "A",
+  "mc-consent-button mc-consent-button--deny",
+  "mc-consent-button mc-consent-button--allow is-selected",
+  "mc-consent-close"
+ ],
+ "afterEsc": {
+  "hidden": true,
+  "active": "mcMoreBtn"
+ }
+}

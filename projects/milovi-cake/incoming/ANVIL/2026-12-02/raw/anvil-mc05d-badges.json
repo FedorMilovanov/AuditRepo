@@ -1,0 +1,512 @@
+{
+  "generated": "2026-12-03T03:16:32.506Z",
+  "base": "http://localhost:8080",
+  "badges": [
+    {
+      "txt": "4.8",
+      "href": "https://yandex.ru/maps/org/milovi_cake_torty_na_zakaz/89655951103/reviews/",
+      "w": 84.3,
+      "h": 19,
+      "y": 553,
+      "sameDestinationControls": [
+        {
+          "tag": "A",
+          "cls": "reviews-external-link",
+          "txt": "Все отзывы на Яндекс Карта",
+          "w": 293,
+          "h": 44,
+          "hiddenAncestor": "A.reviews-external-link",
+          "meets24": true
+        }
+      ],
+      "circleNeighbours": [
+        {
+          "tag": "A",
+          "cls": "mm-sublink",
+          "txt": "О кондитере",
+          "w": 110,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "txt": "4.7",
+      "href": "https://maps.app.goo.gl/R3mdjxpnebUYMQES6",
+      "w": 98.3,
+      "h": 19,
+      "y": 553,
+      "sameDestinationControls": [],
+      "circleNeighbours": [
+        {
+          "tag": "A",
+          "cls": "mm-sublink",
+          "txt": "Отзывы",
+          "w": 110,
+          "h": 44
+        }
+      ]
+    }
+  ],
+  "statAncestors": [
+    {
+      "route": "/",
+      "count": 4,
+      "nodes": [
+        {
+          "cls": "stat-item reveal",
+          "txt": "5Сертификатов об обучении",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item reveal",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 11194
+            },
+            {
+              "tag": "BODY",
+              "cls": "mc-home",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 12613
+            }
+          ]
+        },
+        {
+          "cls": "stat-item reveal",
+          "txt": "6Позиций в каталоге",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item reveal",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 11194
+            },
+            {
+              "tag": "BODY",
+              "cls": "mc-home",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 12613
+            }
+          ]
+        },
+        {
+          "cls": "stat-item reveal",
+          "txt": "14Направлений в пригороды",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item reveal",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 11194
+            },
+            {
+              "tag": "BODY",
+              "cls": "mc-home",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 12613
+            }
+          ]
+        },
+        {
+          "cls": "stat-item stat-item--text reveal",
+          "txt": "С душой Индивидуальный подход и внимание",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item stat-item--text reveal",
+              "id": null,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 11194
+            },
+            {
+              "tag": "BODY",
+              "cls": "mc-home",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 12613
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/gatchina/",
+      "count": 4,
+      "nodes": [
+        {
+          "cls": "stat-item reveal",
+          "txt": "5 Сертификатов об обучении",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item reveal",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 9774
+            },
+            {
+              "tag": "BODY",
+              "cls": "prigorody-page",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 10813
+            }
+          ]
+        },
+        {
+          "cls": "stat-item reveal",
+          "txt": "6 Позиций в каталоге",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item reveal",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 9774
+            },
+            {
+              "tag": "BODY",
+              "cls": "prigorody-page",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 10813
+            }
+          ]
+        },
+        {
+          "cls": "stat-item reveal",
+          "txt": "14 Направлений в пригороды",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item reveal",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 9774
+            },
+            {
+              "tag": "BODY",
+              "cls": "prigorody-page",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 10813
+            }
+          ]
+        },
+        {
+          "cls": "stat-item stat-item--text reveal",
+          "txt": "С душой Индивидуальный подход и внимание",
+          "chain": [
+            {
+              "tag": "DIV",
+              "cls": "stat-item stat-item--text reveal",
+              "id": null,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": "0",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-grid",
+              "id": null,
+              "display": "grid",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "DIV",
+              "cls": "stats-section",
+              "id": null,
+              "display": "none",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 0
+            },
+            {
+              "tag": "MAIN",
+              "cls": "",
+              "id": "main-content",
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 9774
+            },
+            {
+              "tag": "BODY",
+              "cls": "prigorody-page",
+              "id": null,
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "hiddenAttr": false,
+              "h": 10813
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

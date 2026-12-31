@@ -1,0 +1,62 @@
+{
+ "baseline_blocking_css": {
+  "url": "https://127.0.0.1:4300/",
+  "fetchTime": "2026-12-02T18:12:20.154Z",
+  "lighthouseVersion": "12.8.2",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+   "rttMs": 150,
+   "throughputKbps": 1638.4,
+   "requestLatencyMs": 562.5,
+   "downloadThroughputKbps": 1474.5600000000002,
+   "uploadThroughputKbps": 675,
+   "cpuSlowdownMultiplier": 4
+  },
+  "screenEmulation": {
+   "mobile": true,
+   "width": 412,
+   "height": 823,
+   "deviceScaleFactor": 1.75,
+   "disabled": false
+  },
+  "perfScore": 0.98,
+  "fcp_ms": 1658,
+  "lcp_ms": 2333,
+  "tbt_ms": 58,
+  "cls": 0.001553260775725187,
+  "totalByteWeight": 401364,
+  "renderBlockingResources_ms": 545,
+  "lcpElement": null
+ },
+ "cf_nonblocking_css": {
+  "url": "https://127.0.0.1:4301/",
+  "fetchTime": "2026-12-02T18:12:47.495Z",
+  "lighthouseVersion": "12.8.2",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+   "rttMs": 150,
+   "throughputKbps": 1638.4,
+   "requestLatencyMs": 562.5,
+   "downloadThroughputKbps": 1474.5600000000002,
+   "uploadThroughputKbps": 675,
+   "cpuSlowdownMultiplier": 4
+  },
+  "screenEmulation": {
+   "mobile": true,
+   "width": 412,
+   "height": 823,
+   "deviceScaleFactor": 1.75,
+   "disabled": false
+  },
+  "perfScore": 0.55,
+  "fcp_ms": 1507,
+  "lcp_ms": 3157,
+  "tbt_ms": 524,
+  "cls": 1,
+  "totalByteWeight": 460160,
+  "renderBlockingResources_ms": 0,
+  "lcpElement": null
+ }
+}

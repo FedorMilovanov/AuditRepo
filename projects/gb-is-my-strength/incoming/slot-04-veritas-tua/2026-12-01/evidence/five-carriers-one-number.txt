@@ -1,0 +1,30 @@
+reading time of /articles/dzhon-gill-spravochnik/, by carrier:
+  page head SITE_CONFIG (what the reader opens)    8  <-- the delivered page
+  series rail card                                15
+  data/series.json                                15
+  data/search-manifest.json (what search shows)   15
+  src/content/articles/*.mdx frontmatter          15
+
+distinct values      : [8, 15]
+majority value       : 15 (4 of 5 carriers)
+the delivered page   : 8
+
+the page's own wordCount: 1597  ->  8.9 min  ->  ceil 9
+  declared on the page : 8
+  implied by its words : 9
+  -> the arithmetic sides with the page, not with the four registries.
+
+provenance:
+  the page head has carried 8 since 6a2430d54 (2026-06-23,
+  «close context and spravochnik to strict-native runtime»), where the line
+  was ADDED with readingTime: 8, wordCount: 1597.
+  data/series.json has said 15 since at least 2026-07-24. The native port
+  wrote the corrected value into one carrier and left four behind.
+
+cleared in the same pass:
+  manifest image targets missing in public/ and root : 0 of 105
+  manifest modifiedTime in the future                : 0
+
+control A — others agree with each other, page differs : OK (4 of 4 hold 15; page holds 8)
+control B — the page's own arithmetic backs the page : OK (8 vs 9)
+control C — the disagreement reaches the search UI   : OK (page 8, search 15)

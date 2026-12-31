@@ -1,0 +1,185 @@
+{
+  "mobileMenu": {
+    "chain": [
+      {
+        "tag": "DIV",
+        "cls": "mobile-menu",
+        "display": "flex",
+        "visibility": "hidden",
+        "opacity": "0",
+        "transform": "none",
+        "pointerEvents": "none",
+        "h": 844
+      },
+      {
+        "tag": "BODY",
+        "cls": "mc-home mc-dock-idle has-mc-nav mc-nav-v",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "transform": "none",
+        "pointerEvents": "auto",
+        "h": 12039
+      }
+    ],
+    "hittable": {
+      "ok": false,
+      "blockedBy": "DIV.mobile-menu(flex/hidden/0/none)"
+    }
+  },
+  "badges": [
+    {
+      "txt": "4.8",
+      "w": 84.3,
+      "h": 19,
+      "href": "https://yandex.ru/maps/org/milovi_cake_torty_na_zakaz/89655951103/reviews/",
+      "selfHittable": {
+        "ok": true,
+        "blockedBy": null,
+        "topElement": "A.hero-trust-badge"
+      },
+      "visibleCircleNeighbours": [],
+      "allCircleNeighbours": [
+        {
+          "tag": "A",
+          "cls": "mm-sublink",
+          "txt": "О кондитере",
+          "w": 110,
+          "h": 44,
+          "hittable": {
+            "ok": false,
+            "blockedBy": "A.mm-sublink(flex/hidden/1/none)"
+          }
+        }
+      ]
+    },
+    {
+      "txt": "4.7",
+      "w": 98.3,
+      "h": 19,
+      "href": "https://maps.app.goo.gl/R3mdjxpnebUYMQES6",
+      "selfHittable": {
+        "ok": true,
+        "blockedBy": null,
+        "topElement": "SPAN.hero-trust-rating"
+      },
+      "visibleCircleNeighbours": [],
+      "allCircleNeighbours": [
+        {
+          "tag": "A",
+          "cls": "mm-sublink",
+          "txt": "Отзывы",
+          "w": 110,
+          "h": 44,
+          "hittable": {
+            "ok": false,
+            "blockedBy": "A.mm-sublink(flex/hidden/1/none)"
+          }
+        }
+      ]
+    }
+  ],
+  "mmSublinkCount": 5,
+  "mmSublinkSample": [
+    {
+      "txt": "О кондитере",
+      "hittable": {
+        "ok": false,
+        "blockedBy": "A.mm-sublink(flex/hidden/1/none)"
+      },
+      "h": 44
+    },
+    {
+      "txt": "Отзывы",
+      "hittable": {
+        "ok": false,
+        "blockedBy": "A.mm-sublink(flex/hidden/1/none)"
+      },
+      "h": 44
+    },
+    {
+      "txt": "Сертификаты",
+      "hittable": {
+        "ok": false,
+        "blockedBy": "A.mm-sublink(flex/hidden/1/none)"
+      },
+      "h": 44
+    }
+  ],
+  "reviewsExternalLink": {
+    "txt": "Все отзывы на Яндекс Картах →",
+    "w": 293,
+    "h": 44,
+    "href": "https://yandex.ru/maps/org/milovi_cake_torty_na_zakaz/89655951103/reviews/",
+    "hittable": {
+      "ok": false,
+      "blockedBy": "A.reviews-external-link(inline-flex/hidden/1/none)"
+    },
+    "chain": [
+      {
+        "tag": "A",
+        "cls": "reviews-external-link",
+        "display": "inline-flex",
+        "visibility": "hidden",
+        "opacity": "1",
+        "transform": "none",
+        "pointerEvents": "none",
+        "h": 44
+      },
+      {
+        "tag": "DIV",
+        "cls": "reviews-modal-footer",
+        "display": "block",
+        "visibility": "hidden",
+        "opacity": "1",
+        "transform": "none",
+        "pointerEvents": "none",
+        "h": 69
+      },
+      {
+        "tag": "DIV",
+        "cls": "reviews-modal",
+        "display": "flex",
+        "visibility": "hidden",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 759.594)",
+        "pointerEvents": "none",
+        "h": 760
+      },
+      {
+        "tag": "DIV",
+        "cls": "reviews-modal-overlay",
+        "display": "flex",
+        "visibility": "hidden",
+        "opacity": "0",
+        "transform": "none",
+        "pointerEvents": "none",
+        "h": 844
+      }
+    ]
+  },
+  "googleMapsLinkCount": [
+    {
+      "href": "https://maps.app.goo.gl/R3mdjxpnebUYMQES6",
+      "cls": "hero-trust-badge",
+      "w": 98,
+      "h": 19,
+      "hittable": {
+        "ok": true,
+        "blockedBy": null,
+        "topElement": "SPAN.hero-trust-rating"
+      }
+    },
+    {
+      "href": "https://maps.app.goo.gl/6aCJvobUQPcBZTmz6",
+      "cls": "social-link google",
+      "w": 153,
+      "h": 44,
+      "hittable": {
+        "ok": false,
+        "blockedBy": "offscreen",
+        "topElement": null
+      }
+    }
+  ]
+}

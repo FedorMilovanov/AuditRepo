@@ -1,0 +1,2387 @@
+{
+ "probe": "wave22-dismiss",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "key": "milovi_analytics_consent_v1",
+ "note": "one fresh context per (route, position); consent wall open; no addInitScript; the wheel delta after the tap distinguishes a dismissal from an unlock",
+ "positions": [
+  [
+   "over the dialog title",
+   200
+  ],
+  [
+   "over the dialog lower half",
+   700
+  ],
+  [
+   "over the overlay above the dialog",
+   100
+  ]
+ ],
+ "rows": [
+  {
+   "path": "/prigorody/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/prigorody/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "button",
+    "id": "",
+    "clsAll": "mc-consent-button mc-consent-button--deny is-selected",
+    "cls": "mc-consent-button",
+    "dataChoice": "denied",
+    "ariaPressed": "true",
+    "text": "Без аналитики",
+    "insideActions": true,
+    "parentCls": "mc-consent-actions",
+    "rect": [
+     20,
+     687,
+     350,
+     50
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/prigorody/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/prigorody/murino/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "prigorody-page mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open page-loaded mc-dock-out",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/prigorody/murino/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "button",
+    "id": "",
+    "clsAll": "mc-consent-button mc-consent-button--deny is-selected",
+    "cls": "mc-consent-button",
+    "dataChoice": "denied",
+    "ariaPressed": "true",
+    "text": "Без аналитики",
+    "insideActions": true,
+    "parentCls": "mc-consent-actions",
+    "rect": [
+     20,
+     687,
+     350,
+     50
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/prigorody/murino/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "prigorody-page mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open page-loaded mc-dock-out",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/gallery/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     336,
+     390,
+     508
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      21,
+      717,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      21,
+      775,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      335,
+      353,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/gallery/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     336,
+     390,
+     508
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      21,
+      717,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      21,
+      775,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      335,
+      353,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "section",
+    "id": "mc-consent-dialog",
+    "clsAll": "mc-consent-dialog",
+    "cls": "mc-consent-dialog",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-overlay is-open",
+    "rect": [
+     0,
+     336,
+     390,
+     508
+    ]
+   },
+   "afterTap": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     336,
+     390,
+     508
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": false,
+   "storedChanged": false,
+   "wheelAfterTap": 0,
+   "lockedAtWheel": true
+  },
+  {
+   "path": "/gallery/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     336,
+     390,
+     508
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      21,
+      717,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      21,
+      775,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      335,
+      353,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/call/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     -20,
+     420,
+     430,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      0,
+      715,
+      390,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      0,
+      774,
+      390,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      356,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 48,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/call/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     -20,
+     420,
+     430,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      0,
+      715,
+      390,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      0,
+      774,
+      390,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      356,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "section",
+    "id": "mc-consent-dialog",
+    "clsAll": "mc-consent-dialog",
+    "cls": "mc-consent-dialog",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-overlay is-open",
+    "rect": [
+     -20,
+     420,
+     430,
+     424
+    ]
+   },
+   "afterTap": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     -20,
+     420,
+     430,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": false,
+   "storedChanged": false,
+   "wheelAfterTap": 0,
+   "lockedAtWheel": true
+  },
+  {
+   "path": "/call/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     -20,
+     420,
+     430,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      0,
+      715,
+      390,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      0,
+      774,
+      390,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      356,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 48,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/certificates/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      715,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      774,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/certificates/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      715,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      774,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "section",
+    "id": "mc-consent-dialog",
+    "clsAll": "mc-consent-dialog",
+    "cls": "mc-consent-dialog",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-overlay is-open",
+    "rect": [
+     0,
+     420,
+     390,
+     424
+    ]
+   },
+   "afterTap": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": false,
+   "storedChanged": false,
+   "wheelAfterTap": 0,
+   "lockedAtWheel": true
+  },
+  {
+   "path": "/certificates/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      715,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      774,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/meringue-roll/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      715,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      774,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "has-mc-nav mc-nav-veiled mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/meringue-roll/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      715,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      774,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "section",
+    "id": "mc-consent-dialog",
+    "clsAll": "mc-consent-dialog",
+    "cls": "mc-consent-dialog",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-overlay is-open",
+    "rect": [
+     0,
+     420,
+     390,
+     424
+    ]
+   },
+   "afterTap": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": false,
+   "storedChanged": false,
+   "wheelAfterTap": 0,
+   "lockedAtWheel": true
+  },
+  {
+   "path": "/meringue-roll/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      715,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      774,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      437,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "has-mc-nav mc-nav-veiled mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open mc-dock-out",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "button",
+    "id": "",
+    "clsAll": "mc-consent-button mc-consent-button--deny is-selected",
+    "cls": "mc-consent-button",
+    "dataChoice": "denied",
+    "ariaPressed": "true",
+    "text": "Без аналитики",
+    "insideActions": true,
+    "parentCls": "mc-consent-actions",
+    "rect": [
+     20,
+     687,
+     350,
+     50
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      20,
+      687,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      20,
+      746,
+      350,
+      50
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      336,
+      391,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open mc-dock-out",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/otzyvy/",
+   "position": "over the dialog title",
+   "y": 200,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     411,
+     390,
+     433
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      21,
+      717,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      21,
+      775,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      335,
+      428,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  },
+  {
+   "path": "/otzyvy/",
+   "position": "over the dialog lower half",
+   "y": 700,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     411,
+     390,
+     433
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      21,
+      717,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      21,
+      775,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      335,
+      428,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "section",
+    "id": "mc-consent-dialog",
+    "clsAll": "mc-consent-dialog",
+    "cls": "mc-consent-dialog",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-overlay is-open",
+    "rect": [
+     0,
+     411,
+     390,
+     433
+    ]
+   },
+   "afterTap": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     411,
+     390,
+     433
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": false,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": true
+  },
+  {
+   "path": "/otzyvy/",
+   "position": "over the overlay above the dialog",
+   "y": 100,
+   "before": {
+    "locked": true,
+    "ovDisplay": "grid",
+    "ovHiddenAttr": false,
+    "dialogRect": [
+     0,
+     411,
+     390,
+     433
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "button"
+   },
+   "actionButtons": [
+    {
+     "choice": "denied",
+     "cls": "mc-consent-button mc-consent-button--deny is-selected",
+     "text": "Без аналитики",
+     "rect": [
+      21,
+      717,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "granted",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "text": "Разрешить аналитику",
+     "rect": [
+      21,
+      775,
+      348,
+      48
+     ]
+    },
+    {
+     "choice": "(close)",
+     "cls": "mc-consent-close",
+     "text": "×",
+     "rect": [
+      335,
+      428,
+      38,
+      38
+     ]
+    }
+   ],
+   "hit": {
+    "tag": "div",
+    "id": "",
+    "clsAll": "mc-consent-overlay is-open",
+    "cls": "mc-consent-overlay",
+    "dataChoice": "",
+    "ariaPressed": null,
+    "text": "×КонфиденциальностьНастройки аналитикиСайт полностью работае",
+    "insideActions": false,
+    "parentCls": "mc-consent-open",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "afterTap": {
+    "locked": false,
+    "ovDisplay": "none",
+    "ovHiddenAttr": true,
+    "dialogRect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dialogAriaModal": "true",
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "y": 0,
+    "active": "body"
+   },
+   "dismissed": true,
+   "storedChanged": false,
+   "wheelAfterTap": 600,
+   "lockedAtWheel": false
+  }
+ ],
+ "summary": {
+  "dismissedBy": {
+   "div.mc-consent-overlay": [
+    "/prigorody/@200",
+    "/prigorody/@100",
+    "/prigorody/murino/@200",
+    "/prigorody/murino/@100",
+    "/gallery/@200",
+    "/gallery/@100",
+    "/call/@200",
+    "/call/@100",
+    "/certificates/@200",
+    "/certificates/@100",
+    "/meringue-roll/@200",
+    "/meringue-roll/@100",
+    "/@200",
+    "/@100",
+    "/otzyvy/@200",
+    "/otzyvy/@100"
+   ],
+   "button.mc-consent-button": [
+    "/prigorody/@700",
+    "/prigorody/murino/@700",
+    "/@700"
+   ]
+  },
+  "neverDismissed": {
+   "section#mc-consent-dialog.mc-consent-dialog": [
+    "/gallery/@700",
+    "/call/@700",
+    "/certificates/@700",
+    "/meringue-roll/@700",
+    "/otzyvy/@700"
+   ]
+  }
+ }
+}

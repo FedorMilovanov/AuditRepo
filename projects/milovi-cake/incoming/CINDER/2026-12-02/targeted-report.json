@@ -1,0 +1,516 @@
+{
+ "overflow_desktop": {
+  "clientWidth": 1440,
+  "scrollWidth": 1440,
+  "count": 141,
+  "sample": [
+   {
+    "tag": "DIV",
+    "cls": "vstrip-track",
+    "id": "mcVideoTrack",
+    "left": 0,
+    "right": 3479,
+    "width": 3479,
+    "pos": "static",
+    "display": "flex"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 1417,
+    "right": 1517,
+    "width": 100,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 1417,
+    "right": 1517,
+    "width": 100,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "vtile-play",
+    "id": "",
+    "left": 1423,
+    "right": 1443,
+    "width": 20,
+    "pos": "absolute",
+    "display": "flex"
+   },
+   {
+    "tag": "DIV",
+    "cls": "vtile-cap",
+    "id": "",
+    "left": 1417,
+    "right": 1517,
+    "width": 100,
+    "pos": "absolute",
+    "display": "block"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 1526,
+    "right": 1626,
+    "width": 100,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 1526,
+    "right": 1626,
+    "width": 100,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "vtile-play",
+    "id": "",
+    "left": 1532,
+    "right": 1552,
+    "width": 20,
+    "pos": "absolute",
+    "display": "flex"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 1538,
+    "right": 1547,
+    "width": 9,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 1541,
+    "right": 1545,
+    "width": 4,
+    "pos": "static",
+    "display": "inline"
+   },
+   {
+    "tag": "DIV",
+    "cls": "vtile-cap",
+    "id": "",
+    "left": 1526,
+    "right": 1626,
+    "width": 100,
+    "pos": "absolute",
+    "display": "block"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 1635,
+    "right": 1735,
+    "width": 100,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 1635,
+    "right": 1735,
+    "width": 100,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "vtile-play",
+    "id": "",
+    "left": 1641,
+    "right": 1661,
+    "width": 20,
+    "pos": "absolute",
+    "display": "flex"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 1647,
+    "right": 1656,
+    "width": 9,
+    "pos": "static",
+    "display": "block"
+   }
+  ]
+ },
+ "overflow_mobile360": {
+  "clientWidth": 360,
+  "scrollWidth": 360,
+  "count": 216,
+  "sample": [
+   {
+    "tag": "DIV",
+    "cls": "vstrip-track",
+    "id": "mcVideoTrack",
+    "left": 20,
+    "right": 3274,
+    "width": 3254,
+    "pos": "static",
+    "display": "flex"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 326,
+    "right": 418,
+    "width": 92,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 326,
+    "right": 418,
+    "width": 92,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "vtile-play",
+    "id": "",
+    "left": 355,
+    "right": 389,
+    "width": 34,
+    "pos": "absolute",
+    "display": "flex"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 367,
+    "right": 379,
+    "width": 12,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 371,
+    "right": 376,
+    "width": 6,
+    "pos": "static",
+    "display": "inline"
+   },
+   {
+    "tag": "DIV",
+    "cls": "vtile-cap",
+    "id": "",
+    "left": 326,
+    "right": 418,
+    "width": 92,
+    "pos": "absolute",
+    "display": "block"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 428,
+    "right": 520,
+    "width": 92,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 428,
+    "right": 520,
+    "width": 92,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "vtile-play",
+    "id": "",
+    "left": 457,
+    "right": 491,
+    "width": 34,
+    "pos": "absolute",
+    "display": "flex"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 469,
+    "right": 481,
+    "width": 12,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 473,
+    "right": 478,
+    "width": 6,
+    "pos": "static",
+    "display": "inline"
+   },
+   {
+    "tag": "DIV",
+    "cls": "vtile-cap",
+    "id": "",
+    "left": 428,
+    "right": 520,
+    "width": 92,
+    "pos": "absolute",
+    "display": "block"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 530,
+    "right": 622,
+    "width": 92,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 530,
+    "right": 622,
+    "width": 92,
+    "pos": "static",
+    "display": "block"
+   }
+  ]
+ },
+ "overflow_mobile390": {
+  "clientWidth": 390,
+  "scrollWidth": 390,
+  "count": 211,
+  "sample": [
+   {
+    "tag": "DIV",
+    "cls": "vstrip-track",
+    "id": "mcVideoTrack",
+    "left": 20,
+    "right": 3274,
+    "width": 3254,
+    "pos": "static",
+    "display": "flex"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 326,
+    "right": 418,
+    "width": 92,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 326,
+    "right": 418,
+    "width": 92,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "DIV",
+    "cls": "vtile-cap",
+    "id": "",
+    "left": 326,
+    "right": 418,
+    "width": 92,
+    "pos": "absolute",
+    "display": "block"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 428,
+    "right": 520,
+    "width": 92,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 428,
+    "right": 520,
+    "width": 92,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "vtile-play",
+    "id": "",
+    "left": 457,
+    "right": 491,
+    "width": 34,
+    "pos": "absolute",
+    "display": "flex"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 469,
+    "right": 481,
+    "width": 12,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 473,
+    "right": 478,
+    "width": 6,
+    "pos": "static",
+    "display": "inline"
+   },
+   {
+    "tag": "DIV",
+    "cls": "vtile-cap",
+    "id": "",
+    "left": 428,
+    "right": 520,
+    "width": 92,
+    "pos": "absolute",
+    "display": "block"
+   },
+   {
+    "tag": "A",
+    "cls": "vtile",
+    "id": "",
+    "left": 530,
+    "right": 622,
+    "width": 92,
+    "pos": "relative",
+    "display": "block"
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "id": "",
+    "left": 530,
+    "right": 622,
+    "width": 92,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "vtile-play",
+    "id": "",
+    "left": 559,
+    "right": 593,
+    "width": 34,
+    "pos": "absolute",
+    "display": "flex"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 571,
+    "right": 583,
+    "width": 12,
+    "pos": "static",
+    "display": "block"
+   },
+   {
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]",
+    "id": "",
+    "left": 575,
+    "right": 580,
+    "width": 6,
+    "pos": "static",
+    "display": "inline"
+   }
+  ]
+ },
+ "gallery_blocked": {
+  "cards": 44,
+  "imagesLoaded": 21,
+  "imagesTotal": 28,
+  "swiperType": "undefined",
+  "pageerrors": [],
+  "console": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "firstCardBox": {
+   "x": 11,
+   "y": 570.15625,
+   "width": 368,
+   "height": 180
+  },
+  "bodyTextStart": "НА ГЛАВНУЮ\nГалерея тортов Milovi Cake\n\nКаждый торт — авторская работа кондитера Виктории Миловановой. Реальные фото и видео 44 заказов из Санкт-Петербурга.\n\nВСЕ\nФОТО\nВИДЕО\nСВАДЕБНЫЕ\nБЕНТО\n3D\nРУЛЕТЫ\nПА",
+  "clickable": true,
+  "clickError": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('.card').first()\n    - locator resolved to <button type=\"button\" data-id=\"p01\" data-hydrated=\"true\" data-static-lcp=\"p01\" class=\"card col-span-2 row-span-2 is-loaded\" aria-label=\"Шоколадный торт с фигурками живот"
+ },
+ "gallery_normal": {
+  "swiperType": "undefined",
+  "clickError": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('.card').first()\n    - locator resolved to <button type=\"button\" data-id=\"p01\" data-hydrated=\"true\" data-static-"
+ },
+ "nojs_home": {
+  "statNums": [
+   "5",
+   "6",
+   "14"
+  ],
+  "h1": "Milovi Cake\n— ЧАСТНЫЙ КОНДИТЕР В СПБ",
+  "bodyText": "Перейти к содержимому MILOVI CAKE ЧАСТНЫЙ КОНДИТЕР · СПБ Milovi Cake — ЧАСТНЫЙ КОНДИТЕР В СПБ Авторские торты и десерты ручной работы с доставкой по Санкт‑Петербургу и Ленобласти Изготовление от 2 дней Доставка по СПб и Ленобласти Индивидуальные заказы ЗАКАЗАТЬ ИНДИВИДУАЛЬНЫЙ ПОДХОД 4.8 4.7 О Milovi Cake Частный кондитер в Санкт-Петербурге — с вниманием к каждой детали Виктория Милованова Частный ",
+  "links": 102,
+  "navVisible": false,
+  "burgerDisplay": "flex"
+ },
+ "nojs_suburb": {
+  "statNums": [
+   "5",
+   "6",
+   "14"
+  ],
+  "h1": "Торты на заказ\nв Мурино\nот Milovi Cake"
+ }
+}

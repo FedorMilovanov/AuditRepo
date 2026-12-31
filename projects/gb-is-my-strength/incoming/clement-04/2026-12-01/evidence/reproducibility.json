@@ -1,0 +1,188 @@
+{
+ "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+ "method": "every non-descriptive evidence quote re-searched in its named source file at the anchor; exact = literal substring after whitespace normalisation, fragment = the quote survives once my annotation marks are removed from the record",
+ "checked": 41,
+ "exact": 14,
+ "fragment": 13,
+ "failed": 0,
+ "not_applicable": 14,
+ "records": [
+  {
+   "id": "C4-03a",
+   "status": "exact"
+  },
+  {
+   "id": "C4-03b",
+   "status": "exact"
+  },
+  {
+   "id": "C4-03c",
+   "status": "exact"
+  },
+  {
+   "id": "C4-03d",
+   "status": "fragment",
+   "fragment": "прославляйте Бога и в телах ваших"
+  },
+  {
+   "id": "C4-03e",
+   "status": "fragment",
+   "fragment": "если устами твоими будешь исповедовать Иисуса"
+  },
+  {
+   "id": "C4-EDITION-VARIANCE",
+   "status": "exact"
+  },
+  {
+   "id": "C4-04",
+   "status": "fragment",
+   "fragment": "поскольку во законе нет Христа, —"
+  },
+  {
+   "id": "C4-02a",
+   "status": "exact"
+  },
+  {
+   "id": "C4-02b",
+   "status": "exact"
+  },
+  {
+   "id": "C4-02c",
+   "status": "fragment",
+   "fragment": "поисковым прогоном по общедоступным разборам; спорные"
+  },
+  {
+   "id": "C4-05",
+   "status": "fragment",
+   "fragment": "A Treatise of the Dominion of"
+  },
+  {
+   "id": "C4-06",
+   "status": "exact"
+  },
+  {
+   "id": "C4-07",
+   "status": "not-applicable"
+  },
+  {
+   "id": "C4-08",
+   "status": "not-applicable"
+  },
+  {
+   "id": "C4-09",
+   "status": "fragment",
+   "fragment": "означает, что фигура нужна при будущей"
+  },
+  {
+   "id": "C4-10",
+   "status": "fragment",
+   "fragment": "идентичность и архивные locators закрыты через"
+  },
+  {
+   "id": "C4-11",
+   "status": "exact"
+  },
+  {
+   "id": "C4-12",
+   "status": "exact"
+  },
+  {
+   "id": "C4-13",
+   "status": "not-applicable"
+  },
+  {
+   "id": "C4-14",
+   "status": "exact"
+  },
+  {
+   "id": "C4-15",
+   "status": "fragment",
+   "fragment": "{ id: \"part4\", mark: { kind"
+  },
+  {
+   "id": "C4-16",
+   "status": "fragment",
+   "fragment": "Дальше по серии · 6 из"
+  },
+  {
+   "id": "C4-17",
+   "status": "fragment",
+   "fragment": "The Expulsive Power of a New"
+  },
+  {
+   "id": "C4-02/14-scope",
+   "status": "not-applicable"
+  },
+  {
+   "id": "NEG-verified-dates",
+   "status": "not-applicable"
+  },
+  {
+   "id": "C4-18",
+   "status": "fragment",
+   "fragment": "Эта статья продолжает Движение о том"
+  },
+  {
+   "id": "C4-03-RETRACTED",
+   "status": "fragment",
+   "fragment": "если устами твоими будешь исповедовать Иисуса"
+  },
+  {
+   "id": "NEG-ROM-6-13",
+   "status": "fragment",
+   "fragment": "не предавайте членов ваших греху в"
+  },
+  {
+   "id": "NEG-internal-links-08",
+   "status": "not-applicable"
+  },
+  {
+   "id": "NEG-route-10-clean",
+   "status": "not-applicable"
+  },
+  {
+   "id": "C4-19",
+   "status": "exact"
+  },
+  {
+   "id": "C4-20",
+   "status": "exact"
+  },
+  {
+   "id": "C4-03-5th",
+   "status": "exact"
+  },
+  {
+   "id": "NEG-nagornaya-citations",
+   "status": "not-applicable"
+  },
+  {
+   "id": "NEG-route-06-clean",
+   "status": "not-applicable"
+  },
+  {
+   "id": "C4-21",
+   "status": "exact"
+  },
+  {
+   "id": "NEG-g3-cover-caption",
+   "status": "not-applicable"
+  },
+  {
+   "id": "REANCHOR-CHECK",
+   "status": "not-applicable"
+  },
+  {
+   "id": "NEG-anchor-integrity",
+   "status": "not-applicable"
+  },
+  {
+   "id": "NEG-images-links-headings",
+   "status": "not-applicable"
+  },
+  {
+   "id": "C4-22",
+   "status": "not-applicable"
+  }
+ ]
+}

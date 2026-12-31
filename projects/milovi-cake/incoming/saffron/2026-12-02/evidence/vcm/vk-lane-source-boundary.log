@@ -1,0 +1,141 @@
+=== HEAD ===
+8b6f94b1fdb91118e6a23c3b49ee2df2a67f9254
+=== Milovi workflow names ===
+milovi-reconcile-provider-outcome.yml
+milovi-telegram-feed-publisher.yml
+milovi-telegram-feed-quality.yml
+milovi-telegram-muted15-due-20261108.yml
+milovi-telegram-school-reading-due-20261117.yml
+milovi-telegram-target-discovery.yml
+milovi-telegram-video-artifacts.yml
+milovi-telegram-video-source-probe.yml
+=== Milovi VK source modules (count) ===
+24
+=== Milovi VK source modules ===
+src/video_channel_manager/platforms/vk/milovi_daily_postponed_wall.py
+src/video_channel_manager/platforms/vk/milovi_final_review_queue.py
+src/video_channel_manager/platforms/vk/milovi_gap_thumbnail_evidence.py
+src/video_channel_manager/platforms/vk/milovi_immediate_wall.py
+src/video_channel_manager/platforms/vk/milovi_issue323_anomaly_reconcile.py
+src/video_channel_manager/platforms/vk/milovi_issue323_anomaly_state.py
+src/video_channel_manager/platforms/vk/milovi_issue323_continue.py
+src/video_channel_manager/platforms/vk/milovi_issue323_live_resume.py
+src/video_channel_manager/platforms/vk/milovi_issue323_planner.py
+src/video_channel_manager/platforms/vk/milovi_issue323_promotion_dispatch.py
+src/video_channel_manager/platforms/vk/milovi_issue323_promotion_dispatch_envelope.py
+src/video_channel_manager/platforms/vk/milovi_issue323_promotion_journal.py
+src/video_channel_manager/platforms/vk/milovi_issue323_promotion_observation.py
+src/video_channel_manager/platforms/vk/milovi_issue323_promotion_preflight.py
+src/video_channel_manager/platforms/vk/milovi_issue323_promotion_spec.py
+src/video_channel_manager/platforms/vk/milovi_issue323_read_model.py
+src/video_channel_manager/platforms/vk/milovi_issue323_status_probe.py
+src/video_channel_manager/platforms/vk/milovi_promotion.py
+src/video_channel_manager/platforms/vk/milovi_rollout_sources.py
+src/video_channel_manager/platforms/vk/milovi_school_public_wall_audit.py
+src/video_channel_manager/platforms/vk/milovi_school_wall_publisher.py
+src/video_channel_manager/platforms/vk/milovi_source_gap_guard.py
+src/video_channel_manager/platforms/vk/milovi_token_clip_rollout.py
+src/video_channel_manager/platforms/vk/milovi_video_sequence_evidence.py
+=== Milovi VK CLI commands ===
+503:@vk_app.command("milovi-school-postponed-canary")
+749:@vk_app.command("milovi-323-status")
+793:@vk_app.command("milovi-323-continue")
+=== Workflow-level Milovi VK provider path search ===
+NO_MATCH
+Note: .github/workflows/pillow-runtime-compat.yml imports milovi_gap_thumbnail_evidence (perceptual-hash compatibility), not a provider mutation path.
+=== Milovi VK mutation-boundary register entries ===
+provider_write_workflows: [
+  ".github/workflows/lordchrist-quiz-series-04-poster.yml",
+  ".github/workflows/lordchrist-quote-v6-publisher.yml",
+  ".github/workflows/lordchrist-shorts4-publisher.yml",
+  ".github/workflows/lordchrist-telegram-poster.yml",
+  ".github/workflows/lordchrist-telegraph-poster.yml",
+  ".github/workflows/milovi-telegram-feed-publisher.yml",
+  ".github/workflows/svodka-canary.yml",
+  ".github/workflows/svodka-scheduled-publisher.yml"
+]
+{
+  "boundary_id": "vk.wall.milovi.immediate.post",
+  "risk": "P0",
+  "source_file": "src/video_channel_manager/platforms/vk/milovi_immediate_wall.py",
+  "callable": "MiloviImmediateWallWriter.post_verified_clip_now",
+  "mutation_class": "reconciled_mutation",
+  "retry_policy": "never_replay",
+  "attempt_limit": 1,
+  "owning_tests": [
+    "tests/test_milovi_immediate_wall.py"
+  ]
+}
+{
+  "boundary_id": "vk.wall.milovi.school.postponed.post",
+  "risk": "P0",
+  "source_file": "src/video_channel_manager/platforms/vk/milovi_school_wall_publisher.py",
+  "callable": "MiloviCommunitySchoolWriter.send_one",
+  "mutation_class": "ambiguous_mutation",
+  "retry_policy": "never_replay",
+  "attempt_limit": 1,
+  "owning_tests": [
+    "tests/test_milovi_school_wall_publisher.py"
+  ]
+}
+=== current-state #323 ===
+## VK / Milovi Cake / Issue #323
+Issue #323 is closed. All 12 allowlisted Milovi Cake sources completed native VK Clip uploads with durable logical wall mappings. Older `OPEN`, `8/12`, `upload_in_progress` or `pending` checkpoints are historical only.
+Do not duplicate a verified Clip because of transient projection; aggregate omission is not exact disappearance proof; ambiguous provider responses require exact reconciliation; retired finalizers must not return as second writers.
+Canonical analysis: [`2026-08-14-milovi-issue-323-interim-postmortem.md`](2026-08-14-milovi-issue-323-interim-postmortem.md). Architecture target: [`vk-native-clip-golden-path.md`](vk-native-clip-golden-path.md).
+
+=== Milovi community key doc ===
+# Milovi Cake VK community key — safe first-time access
+
+Issue: [#792](https://github.com/FedorMilovanov/video-channel-manager/issues/792).
+Project identity is **`milovi-cake`**, community ID **`68859909`**, wall/video owner ID **`-68859909`**.
+The shared `default` / `legendary-poet` VK *user* token is quarantined. Never probe or replay it.
+
+## One-time creation in VK (human administrator)
+
+1. Sign in at [Milovi Cake](https://vk.com/club68859909) as its authorized administrator.
+2. Open **Управление → Дополнительно → Работа с API → Ключи доступа → Создать ключ**.
+3. Grant **доступ к записям на стене (`wall`)**. Add **photos** only if the approved publisher actually needs to upload photographs. Do not grant messages, documents, stories or broad management privileges just for wall posts.
+4. Complete VK's required confirmation. The administrator must not paste the key into an issue, chat, screenshot, Git log, shell history or repository-tracked file.
+
+## Deliberate capability boundary
+
+- Community `wall` permission provides the basis for a separately authorized **wall read / postponed publishing** workflow, subject to fresh provider readbacks and its own reviewed execution gate. An imported key itself never authorizes a publication.
+- Official `video.get` and `video.edit` are user-token methods; a community key does **not** prove the admin visibility/privacy state of the 12 previously uploaded clips. Exact video owner-side UI review or a newly, legitimately consented user OAuth key is a separate task.
+- VK-native Articles and VK-video uploads are **not** implied by wall-access validation.
+- Before any wall post: current full-enough published + postponed inventory, exact URL/content deduplication, rights review, source and owner verification, one small scheduled canary, durable journal, exact provider postflight.
+- For the 12 #323 native Clips `-68859909_456239225…456239236`: public direct clients returned a manager-restriction message. Do not re-upload, unhide, reschedule or edit until exact admin-state reconciliation establishes a reviewed action.
+
+As of 2026-11-05 the new key has **not** been supplied or validated. Provider writes: **0**.
+=== Milovi history VK terminal doc (header) ===
+# MILOVI CAKE — VK schedule 8 November 2026 at 14:00 Moscow
+
+> **ИСТОРИЧЕСКИЙ ДОКУМЕНТ — НЕ ИНСТРУКЦИЯ К ИСПОЛНЕНИЮ.** Владелец перенёс выпуск с 8 ноября на **7 ноября 2026**. Фактически опубликовано: [VK wall #563](https://vk.com/wall-68859909_563) и [Telegram #28](https://t.me/MiloviCake/28); исходная отложенная VK #561 более не актуальна. Одноразовая миграция состояния состоялась и стала `published/verified`. Все команды `execute`, Nov 8 `publish_date`, исходные JSON и аутентификационные свидетельства ниже сохранены **для аудита старой подготовки**, их нельзя повторно запускать или использовать как разрешение публикации. Одноразовый GitHub Actions workflow `milovi-history-article-due-20261107.yml` удалён после подтверждённого потребления; он оставался подписан на `workflow_run` и ошибочно пробовал повторить *pending-only* миграцию уже опубликованного выпуска. Исторический отказ не означал новой отправки. Статья Telegraph обновлена в прежнем URL: 56 нод / 6 изображений, выбранная обложка первой; см. [live acceptance](milovi-telegraph-cover-instantview-20261107.md). Ни VK #563, ни Telegram #28 не переотправлять.
+
+Owner approved source-verified publication in Telegram and VK at the same time.
+=== Editorial history VK record ===
+{
+  "schema": "video-channel-manager.milovi-history-vk-postponed-v1",
+  "project_key": "milovi-cake",
+  "community_id": 68859909,
+  "owner_id": -68859909,
+  "community_url": "https://vk.com/milovi_cake",
+  "publication_surface": "vk_wall_postponed",
+  "vk_native_article_created": false,
+  "exact_authorization": "Owner Nov 7 explicit: publish verified confectionery-history story in VK Nov 8 14:00 MSK",
+  "scheduled_at": "2026-11-08T14:00:00+03:00",
+  "publish_date_unix": 1794135600,
+  "credential_alias": "vk-milovi-cake-community-key",
+  "public_read_alias": "vk-milovi-cake-service-key",
+  "source_longread_url": "https://telegra.ph/Kto-pridumal-konditerskoe-delo-Ot-myasnyh-pirogov-do-iskusstva-desertov-11-07-2",
+  "business_cake_url": "https://milovicake.ru/",
+  "message": "🍰 Когда кондитеры продавали мясные пироги\n\nНа гравюре Абрахама Босса около 1632–1633 годов в кондитерской мастерской видны не только пироги, но и окорока с дичью. Для ремесла того времени это не было странностью: французские pâtissiers готовили и солёную выпечку.\n\nКак профессия пришла от средневековых цехов к парижскому дому Stohrer (1730), архитектурным десертам Карема и кондитерским книгам XIX века? Собрали историю с пятью иллюстрациями и ссылками на музеи и библиотеки.\n\n📖 Исследование с иллюстрациями:\nhttps://telegra.ph/Kto-pridumal-konditerskoe-delo-Ot-myasnyh-pirogov-do-iskusstva-desertov-11-07-2\n\n🎂 Если нужен торт к празднику или десерты для гостей, посмотреть варианты и заказать можно в MILOVI CAKE:\nhttps://milovicake.ru/\n\n#MiloviCake #ИсторияКондитерскогоДела",
+  "message_sha256": "sha256:68420be794504ac638e1d0a663dbf412d20230f3640f36f2b24a99342b7d2139",
+  "guid": "vcm-milovi-history-20261108-1400-68420be794504ac6",
+  "author_name": "MILOVI CAKE",
+  "attachments": [],
+  "same_article_in_telegram_id": "milovi-feed-20261107-003",
+  "provider_write_attempts": 0,
+  "verified_vk_post_id": null,
+  "never_auto_retry_after_unknown": true
+}

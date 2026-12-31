@@ -1,0 +1,37 @@
+{
+ "peer": "SAFFRON PR #626 SAFFRON-MC-GALLERY-FILTER-CLS-001",
+ "audited_sha": "025b9b241c0d51156157f54f7f65320918dc7179",
+ "tool": "lighthouse 12.6.1",
+ "profile": "412x915 DPR1.75 simulate; local uncompressed source server",
+ "runs": [
+  {
+   "run": 1,
+   "performance": 0.93,
+   "cls": 0.06881791354761611,
+   "lcp_ms": 2770.607,
+   "tbt_ms": 66,
+   "clsItems": [
+    {}
+   ]
+  },
+  {
+   "run": 2,
+   "performance": 0.8,
+   "cls": 0,
+   "lcp_ms": 4072.7200000000003,
+   "tbt_ms": 259,
+   "clsItems": []
+  },
+  {
+   "run": 3,
+   "performance": 0.92,
+   "cls": 0.06881791354761611,
+   "lcp_ms": 2755.1710000000007,
+   "tbt_ms": 119.99999999999977,
+   "clsItems": [
+    {}
+   ]
+  }
+ ],
+ "disposition": "Current Product main 025b9b24: 2/3 Lighthouse runs show CLS 0.06881791354761611 on #galleryGrid (412x915 DPR1.75 simulated). One run had 0. Same intermittent timing behavior as at c02678ae; mechanism persists in current main because gallery source is unchanged. Local uncompressed server; not field/CrUX."
+}

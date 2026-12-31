@@ -1,0 +1,149 @@
+[
+ {
+  "w": 320,
+  "h": 568,
+  "pre": {
+   "catH": 1890,
+   "card4": 342,
+   "archiveOffset": 3814
+  },
+  "post": {
+   "scrollY": 3730,
+   "archiveTop": -606,
+   "h2Top": -462,
+   "headerBottom": 85,
+   "catH": 1200,
+   "card4": 170,
+   "archiveOffset": 3124
+  },
+  "extraScroll": -84,
+  "catShift": -690,
+  "h2Gap": -547
+ },
+ {
+  "w": 360,
+  "h": 640,
+  "pre": {
+   "catH": 1714,
+   "card4": 342,
+   "archiveOffset": 3576
+  },
+  "post": {
+   "scrollY": 3492,
+   "archiveTop": -359,
+   "h2Top": -215,
+   "headerBottom": 85,
+   "catH": 1271,
+   "card4": 195,
+   "archiveOffset": 3133
+  },
+  "extraScroll": -84,
+  "catShift": -443,
+  "h2Gap": -300
+ },
+ {
+  "w": 360,
+  "h": 740,
+  "pre": {
+   "catH": 1566,
+   "card4": 342,
+   "archiveOffset": 3428
+  },
+  "post": {
+   "scrollY": 3344,
+   "archiveTop": -211,
+   "h2Top": -67,
+   "headerBottom": 85,
+   "catH": 1271,
+   "card4": 195,
+   "archiveOffset": 3133
+  },
+  "extraScroll": -84,
+  "catShift": -295,
+  "h2Gap": -152
+ },
+ {
+  "w": 375,
+  "h": 667,
+  "pre": {
+   "catH": 1723,
+   "card4": 342,
+   "archiveOffset": 3585
+  },
+  "post": {
+   "scrollY": 3501,
+   "archiveTop": -330,
+   "h2Top": -186,
+   "headerBottom": 85,
+   "catH": 1309,
+   "card4": 204,
+   "archiveOffset": 3171
+  },
+  "extraScroll": -84,
+  "catShift": -414,
+  "h2Gap": -271
+ },
+ {
+  "w": 390,
+  "h": 844,
+  "pre": {
+   "catH": 1475,
+   "card4": 342,
+   "archiveOffset": 3419
+  },
+  "post": {
+   "scrollY": 3335,
+   "archiveTop": -45,
+   "h2Top": 99,
+   "headerBottom": 85,
+   "catH": 1346,
+   "card4": 213,
+   "archiveOffset": 3290
+  },
+  "extraScroll": -84,
+  "catShift": -129,
+  "h2Gap": 14
+ },
+ {
+  "w": 414,
+  "h": 896,
+  "pre": {
+   "catH": 1520,
+   "card4": 342,
+   "archiveOffset": 3509
+  },
+  "post": {
+   "scrollY": 3425,
+   "archiveTop": -29,
+   "h2Top": 115,
+   "headerBottom": 85,
+   "catH": 1406,
+   "card4": 228,
+   "archiveOffset": 3396
+  },
+  "extraScroll": -84,
+  "catShift": -114,
+  "h2Gap": 30
+ },
+ {
+  "w": 430,
+  "h": 932,
+  "pre": {
+   "catH": 1550,
+   "card4": 342,
+   "archiveOffset": 3571
+  },
+  "post": {
+   "scrollY": 3487,
+   "archiveTop": -20,
+   "h2Top": 124,
+   "headerBottom": 85,
+   "catH": 1446,
+   "card4": 238,
+   "archiveOffset": 3467
+  },
+  "extraScroll": -84,
+  "catShift": -104,
+  "h2Gap": 39
+ }
+]

@@ -1,0 +1,22 @@
+{
+  "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+  "node": "22.23.4",
+  "build": {
+    "pages": 169,
+    "files": 963,
+    "bytes": 76546048,
+    "release_json": "development"
+  },
+  "check": "PASS",
+  "lint": "PASS",
+  "audit_content": "PASS",
+  "audit_build": "PASS",
+  "audit_site": "PASS",
+  "audit_privacy": "PASS: 172 HTML documents",
+  "production_dependencies_audit": "PASS: 0 vulnerabilities",
+  "development_audit": "cross-spawn critical + minimatch high (dev-only; not imported as production defect)",
+  "no_js": "PASS: 16317 checks across 6 key pages and shipped CSS",
+  "seo": "PASS: 31030 checks across 168 indexable pages and 158 articles",
+  "raw_build": "PASS: 170 documents, 172 HTML files, 163 hydrated island documents",
+  "boundary": "Cake and School source link/entity graph reviewed; educational versus commercial distinction explicit; no new defect"
+}

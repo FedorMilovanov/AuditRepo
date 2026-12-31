@@ -1,0 +1,41 @@
+JSON-LD ACROSS THE TRACKED TREE
+  pages scanned                    : 55
+  ld+json blocks / @graph nodes    : 64 / 223
+  invalid JSON                     : 0
+  page-scoped nodes pointing away  : 0
+  BreadcrumbLists                  : 42  (bad positions or last crumb: 0)
+  speakable selectors / dead ones  : 20 / 0
+
+THE DEFECT: MARKUP WITHOUT A PATH
+  pages publishing a BreadcrumbList : 42
+    with a visible breadcrumb       : 23
+    with none at all                : 19
+      /articles/
+      /biografii/
+      /hard-texts/
+      /karty/avraam/
+      /karty/
+      /karty/ishod/
+      /konfessii/
+      /konfessii/russkij-baptizm/
+      /map/
+      /nagornaya/chast-1/
+      /nagornaya/chast-2/
+      /nagornaya/chast-3/
+      /nagornaya/chast-4/
+      /nagornaya/chast-5/
+      /nagornaya/
+      /nagornaya/istochniki/
+      /nagornaya/nakhodki/
+      /nagornaya/seriya/
+      /pastor-series/
+
+G78 (audit-pro.js:3388) covers 15 of these 42 pages
+  its test is `/"BreadcrumbList"/.test(html)` — the string, in two
+  path regexes — so it passes every page it can see and never looks at
+  the page, at the reader, or at the other 17 routes.
+
+control A — the file is otherwise correct, so this is one defect : OK (0 invalid, 0 stray, 0 bad crumbs)
+control B — both outcomes exist in quantity, so the test divides : OK (19 without, 23 with)
+control C — the guard cannot see every page it should cover     : OK (15 covered, 27 outside its regexes)
+control D — the neighbouring promise (speakable) is kept        : OK (0 dead selectors)

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-trace.zip",
+  "sha256": "faacd4742dc67399b204401947779752b03ae6cbafdb4b86357945d7ec98dc45",
+  "sizeBytes": 10336,
+  "purpose": "W13 Chromium Playwright trace archive; dated browser-diagnostics evidence",
+  "provenance": "W13 autonomous capability discovery, Playwright trace ZIP generated in the 2026-12-13 session",
+  "retention": "Permanent Git-tracked evidence; retain with the dated wave package."
+}

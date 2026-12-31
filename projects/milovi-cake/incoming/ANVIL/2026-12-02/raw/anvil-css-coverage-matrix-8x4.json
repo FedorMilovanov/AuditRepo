@@ -1,0 +1,85 @@
+{
+ "states": [
+  "mob-light",
+  "desk-light",
+  "mob-dark",
+  "desk-dark"
+ ],
+ "routes": [
+  "/",
+  "/gallery/",
+  "/svadebnye-torty/",
+  "/meringue-roll/",
+  "/prigorody/gatchina/",
+  "/zakazat-tort-spb/",
+  "/otzyvy/",
+  "/dostavka-i-oplata/"
+ ],
+ "rows": [
+  {
+   "sheet": "/css/final-fixes.css",
+   "totalKB": 86.8,
+   "usedKB": 34.9,
+   "unusedKB": 52,
+   "usedPct": 40.2
+  },
+  {
+   "sheet": "/css/fonts-italic.css",
+   "totalKB": 1.6,
+   "usedKB": 0,
+   "unusedKB": 1.6,
+   "usedPct": 0
+  },
+  {
+   "sheet": "/css/fonts.css",
+   "totalKB": 4.4,
+   "usedKB": 0,
+   "unusedKB": 4.4,
+   "usedPct": 0.6
+  },
+  {
+   "sheet": "/css/gallery/gallery-2026.css",
+   "totalKB": 33.5,
+   "usedKB": 12.2,
+   "unusedKB": 21.3,
+   "usedPct": 36.4
+  },
+  {
+   "sheet": "/css/mc-2026.css",
+   "totalKB": 58.3,
+   "usedKB": 24.1,
+   "unusedKB": 34.2,
+   "usedPct": 41.4
+  },
+  {
+   "sheet": "/css/premium-overrides.css",
+   "totalKB": 71.8,
+   "usedKB": 36.9,
+   "unusedKB": 34.9,
+   "usedPct": 51.4
+  },
+  {
+   "sheet": "/css/style.css",
+   "totalKB": 206.6,
+   "usedKB": 91.7,
+   "unusedKB": 114.9,
+   "usedPct": 44.4
+  },
+  {
+   "sheet": "/css/v20-dark-and-fixes.css",
+   "totalKB": 50.1,
+   "usedKB": 25.1,
+   "unusedKB": 25,
+   "usedPct": 50.1
+  },
+  {
+   "sheet": "/css/v20-fixes.css",
+   "totalKB": 32.8,
+   "usedKB": 16.9,
+   "unusedKB": 15.8,
+   "usedPct": 51.6
+  }
+ ],
+ "totalsKB": 545.9,
+ "unusedKB": 304.1
+}

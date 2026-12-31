@@ -1,0 +1,842 @@
+{
+  "light/gatchina": [],
+  "light/kolpino": [],
+  "light/krasnoe-selo": [],
+  "light/kronshtadt": [],
+  "light/kudrovo": [],
+  "light/lomonosov": [],
+  "light/murino": [],
+  "light/pavlovsk": [],
+  "light/peterhof": [],
+  "light/pushkin": [],
+  "light/sestroretsk": [],
+  "light/shushary": [],
+  "light/tosno": [],
+  "light/vsevolozhsk": [],
+  "dark/gatchina": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/kolpino": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/krasnoe-selo": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/kronshtadt": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/kudrovo": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/lomonosov": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/murino": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/pavlovsk": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/peterhof": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/pushkin": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/sestroretsk": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/shushary": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/tosno": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "dark/vsevolozhsk": [
+    {
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": [
+        "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ]
+}

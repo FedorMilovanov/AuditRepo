@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "peer": "CALIPER PR #623 MC-ASSET-REVISION-CONSENT-GAP-001 (CALIPER-MC-04)",
+  "audited_sha": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+  "method": "source census + mutation on disposable /tmp/mc-qa; product clone remained read-only",
+  "source_census": {
+    "html_with_unversioned_loader": 31,
+    "pages_with_versioned_loader": ["index.html"],
+    "versioned_loader_literal": "<script defer src=\"/js/consent-analytics.js?v=20261128r01\"></script>",
+    "versioned_loader_count_on_home": 1,
+    "gatchina_loader": "<script defer src=\"/js/consent-analytics.js\"></script>",
+    "gatchina_has_versioned_loader_string": false,
+    "sw_precache": "/js/consent-analytics.js?v=20261128r01",
+    "release_contract_exemption": "scripts/release_contract.py:116-119 skips only versionless consent-analytics.js"
+  },
+  "mutations": [
+    {
+      "target": "index.html",
+      "change": "consent-analytics.js?v=20261128r01 -> consent-analytics.js?v=20269999r98",
+      "baseline": {"release_contract_rc": 0, "audit_rc": 0},
+      "mutated": {"release_contract_rc": 1, "audit_rc": 1},
+      "release_error": "index.html: js/consent-analytics.js revision 20269999r98 != sw.js 20261128r01",
+      "conclusion": "The versioned home reference is caught by both gates; no blind spot for this mutation."
+    },
+    {
+      "target": "prigorody/gatchina/index.html",
+      "change": "unversioned loader -> consent-analytics.js?v=20269999r98",
+      "mutated": {"release_contract_rc": 1, "audit_rc": 1},
+      "release_error": "prigorody/gatchina/index.html: js/consent-analytics.js revision 20269999r98 != sw.js 20261128r01",
+      "conclusion": "Adding a fabricated revision to an unversioned tag is also caught; the exemption applies only while versionless."
+    }
+  ],
+  "peer_reproduction_issue": "CALIPER data/asset-revision-consent-only.json says to replace consent-analytics.js?v=20261128r01 in prigorody/gatchina/index.html, but that exact versioned literal does not exist in gatchina at the audited SHA; a sed-based reproduction is a no-op. The report separately and correctly states gatchina is unversioned.",
+  "disposition": "Do not import MC-ASSET-REVISION-CONSENT-GAP-001 as confirmed on CALIPER evidence. The versionless-vs-sw.js consistency is a design/invariant observation worth review, but the claimed mutation proof does not reproduce and direct version mutations fail closed. Recommend no new MASTER defect from this witness.",
+  "cleanup": "All mutations restored in /tmp/mc-qa; release_contract returned rc=0 after each restoration; no Product or AuditRepo product mutation."
+}
