@@ -6,7 +6,7 @@ import { renderCrestGlyph } from './themeTokens.ts';
 import type { SceneEdge, SceneNode, SceneThemeTokens, SvgScene } from './types.ts';
 
 function esc(s: unknown): string {
-  return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] || c));
+  return String(s ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
 }
 
 export function renderSceneDefs(tokens: SceneThemeTokens): string {
@@ -32,18 +32,20 @@ export function renderSceneEdge(edge: SceneEdge): string {
   const relAttr = edge.relationId ? ` data-relation-id="${esc(edge.relationId)}"` : '';
   const parAttr = edge.parentId ? ` data-parent-id="${esc(edge.parentId)}"` : '';
   const evAttr = edge.evidenceStatus ? ` data-evidence-status="${esc(edge.evidenceStatus)}"` : '';
-  return `<path data-edge-id="${esc(edge.id)}" data-edge-kind="${esc(edge.kind)}"${relAttr}${parAttr}${evAttr} d="${edge.path}" fill="none" stroke="${edge.stroke}" stroke-width="${edge.strokeWidth}"${dash}${op} stroke-linecap="round"/>`;
+  return `<path data-edge-id="${esc(edge.id)}" data-edge-kind="${esc(edge.kind)}"${relAttr}${parAttr}${evAttr} d="${esc(edge.path)}" fill="none" stroke="${esc(edge.stroke)}" stroke-width="${edge.strokeWidth}"${dash}${op} stroke-linecap="round"/>`;
 }
 
 function renderStatusPill(x: number, y: number, status: string | undefined, tokens: SceneThemeTokens): string {
   if (!status) return '';
   const isRev = status === 'editorially-reviewed';
+  const isPend = status === 'relation-level-review-pending';
+  const isMixed = status === 'mixed';
   const isDraft = status === 'unadmitted';
   const col = isRev ? tokens.reviewed : isDraft ? tokens.cain : tokens.pending;
-  const label = isRev ? 'reviewed' : isDraft ? 'v2-draft' : 'pending';
+  const label = isRev ? 'reviewed' : isPend ? 'pending' : isMixed ? 'mixed' : isDraft ? 'v2-draft' : 'unconfirmed';
   return `<g class="ev-pill" data-evidence-status="${esc(status)}">
-    <rect x="${x - 56}" y="${y}" width="56" height="15" rx="7.5" fill="${tokens.bgCardAlt}" stroke="${col}" stroke-width="0.9"/>
-    <text x="${x - 28}" y="${y + 10.5}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${col}" font-family="system-ui, -apple-system, sans-serif">${label}</text>
+    <rect x="${x - 62}" y="${y}" width="62" height="15" rx="7.5" fill="${tokens.bgCardAlt}" stroke="${col}" stroke-width="0.9"/>
+    <text x="${x - 31}" y="${y + 10.5}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${col}" font-family="system-ui, -apple-system, sans-serif">${label}</text>
   </g>`;
 }
 
@@ -85,7 +87,8 @@ export function renderSceneNode(node: SceneNode, tokens: SceneThemeTokens): stri
   if (node.kind === 'group-box') {
     const chipsMarkup = (node.subChips ?? []).map((ch) => {
       const chRev = ch.refsStatus === 'editorially-reviewed';
-      return `<g class="node-hit" data-action="select-person" data-person-id="${esc(ch.personId)}" data-evidence-status="${esc(ch.refsStatus)}" tabindex="0" role="button" aria-label="${esc(ch.label)} (${chRev ? 'reviewed' : 'pending'})">
+      const chStatusLabel = chRev ? 'reviewed' : ch.refsStatus === 'relation-level-review-pending' ? 'pending' : ch.refsStatus === 'unadmitted' ? 'v2-draft' : 'unconfirmed';
+      return `<g class="node-hit" data-action="select-person" data-person-id="${esc(ch.personId)}" data-evidence-status="${esc(ch.refsStatus)}" tabindex="0" role="button" aria-label="${esc(ch.label)} (${chStatusLabel})">
         <rect x="${ch.x.toFixed(1)}" y="${ch.y.toFixed(1)}" width="${ch.w}" height="${ch.h}" rx="10" fill="${tokens.bgCardAlt}" stroke="${node.stroke}" stroke-width="1.15" ${chRev ? '' : 'stroke-dasharray="3.5 2.5"'}/>
         <circle cx="${(ch.x + 12).toFixed(1)}" cy="${(ch.y + ch.h / 2).toFixed(1)}" r="3.4" fill="${chRev ? tokens.reviewed : 'none'}" stroke="${chRev ? tokens.reviewed : tokens.pending}" stroke-width="1.3"/>
         <text x="${(ch.x + 22).toFixed(1)}" y="${(ch.y + ch.h / 2 + 4).toFixed(1)}" font-size="12" font-weight="700" fill="${tokens.ink}" font-family="Georgia, 'Times New Roman', serif">${esc(ch.label)}</text>

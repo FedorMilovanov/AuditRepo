@@ -1,0 +1,143 @@
+{
+  "productCommitHint": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "corpusTotals": {
+    "nonEmptyMdxFiles": 65,
+    "bodyAstroComponents": 49
+  },
+  "pastorSeries": [
+    {
+      "file": "teksty-pisaniya-kotorymi-manipuliruyut.mdx",
+      "words": 3131,
+      "paragraphs": 75,
+      "shortParagraphPct": 25.3,
+      "antithesisPer1k": 0.0,
+      "mdxComments": 0,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "cerkovnaya-disciplina-vlast-granicy-zashchita.mdx",
+      "words": 3022,
+      "paragraphs": 77,
+      "shortParagraphPct": 46.8,
+      "antithesisPer1k": 0.0,
+      "mdxComments": 0,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "kogda-uhodit-kogda-ostavatsya.mdx",
+      "words": 2534,
+      "paragraphs": 92,
+      "shortParagraphPct": 59.8,
+      "antithesisPer1k": 0.39,
+      "mdxComments": 0,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "vernye-i-neizvestnye-zdorovoe-pastyrstvo.mdx",
+      "words": 3375,
+      "paragraphs": 102,
+      "shortParagraphPct": 46.1,
+      "antithesisPer1k": 0.3,
+      "mdxComments": 0,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "priznaki-zdorovoy-cerkvi.mdx",
+      "words": 2565,
+      "paragraphs": 85,
+      "shortParagraphPct": 50.6,
+      "antithesisPer1k": 0.39,
+      "mdxComments": 0,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx",
+      "words": 2647,
+      "paragraphs": 107,
+      "shortParagraphPct": 66.4,
+      "antithesisPer1k": 0.0,
+      "mdxComments": 0,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "sem-tipov-razlichenie-uchiteley.mdx",
+      "words": 2140,
+      "paragraphs": 29,
+      "shortParagraphPct": 10.3,
+      "antithesisPer1k": 0.93,
+      "mdxComments": 0,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    }
+  ],
+  "teenTrilogy": [
+    {
+      "file": "podrostok-za-kadrom-dvoynaya-zhizn.mdx",
+      "words": 7287,
+      "paragraphs": 95,
+      "shortParagraphPct": 6.3,
+      "antithesisPer1k": 0.82,
+      "mdxComments": 1,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx",
+      "words": 8705,
+      "paragraphs": 127,
+      "shortParagraphPct": 12.6,
+      "antithesisPer1k": 0.34,
+      "mdxComments": 1,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "podrostok-za-kadrom-chto-delat-tserkvi.mdx",
+      "words": 6093,
+      "paragraphs": 250,
+      "shortParagraphPct": 68.4,
+      "antithesisPer1k": 0.33,
+      "mdxComments": 1,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    }
+  ],
+  "hebrews6AndEnoch": [
+    {
+      "file": "otstuplenie-ot-very-iuda-evreyam-6.mdx",
+      "words": 6715,
+      "paragraphs": 96,
+      "shortParagraphPct": 7.3,
+      "antithesisPer1k": 0.45,
+      "mdxComments": 0,
+      "tgcUrlCount": 5,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom.mdx",
+      "words": 5592,
+      "paragraphs": 224,
+      "shortParagraphPct": 53.1,
+      "antithesisPer1k": 0.18,
+      "mdxComments": 1,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    },
+    {
+      "file": "mozhno-li-doveryat-1-enohu-kanonicheskiy-audit.mdx",
+      "words": 5656,
+      "paragraphs": 233,
+      "shortParagraphPct": 58.8,
+      "antithesisPer1k": 0.0,
+      "mdxComments": 1,
+      "tgcUrlCount": 0,
+      "hasTgcPromptLeak": false
+    }
+  ]
+}

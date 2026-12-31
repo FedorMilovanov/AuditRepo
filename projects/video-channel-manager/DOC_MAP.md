@@ -1,6 +1,8 @@
 # DOC MAP — video-channel-manager
 
-**Start here** · [Current MASTER](verified/MASTER_BUG_MATRIX.md) · [23 Dec current re-verification](verification/2026-12-23-autonomous-deep-diagnostic.md) · [ASTRO W01–W10 findings, evidence and acceptance](verification/2026-12-12-astro-delivery.md) · [Earlier delivery evidence](verification/2026-12-10-publication-delivery-wave2.md) · [Outcomes](verified/CLOSURE_LEDGER.md)
+**Start here** · [Current MASTER](verified/MASTER_BUG_MATRIX.md) · [ASTRO W01–W10 findings, evidence and acceptance](verification/2026-12-12-astro-delivery.md) · [Earlier delivery evidence](verification/2026-12-10-publication-delivery-wave2.md) · [Outcomes](verified/CLOSURE_LEDGER.md)
+
+[Scheduler and dispatch diagnostics, 23–24 December](verification/2026-12-23-autonomous-deep-diagnostic.md) · [Original experiment ledger](https://github.com/FedorMilovanov/AuditRepo/blob/abb3954093db281e0e59705c5965aadf2bad354f/projects/video-channel-manager/verified/CLOSURE_LEDGER.md). For the later disposition of stale slots and delivery outcomes, follow the current matrix and its Wave 9 and 10 evidence.
 
 | Fact | Owner |
 |---|---|

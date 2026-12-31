@@ -1,0 +1,29 @@
+G09 CYCLE-28 — FOLIO LAB #2632 DEEP SURFACES (PRINT + DEEP LINKS) — 2026-12-30
+(AuditRepo ШТУРМАН; build byte-identical to cycle-26 control, SHA-256 c222b075…a760)
+
+METHOD: lab @4a0ce6f7 served from /tmp/folio-out (show slice, 155/182), headless
+Chromium probes c28/c28b/c28c; errors [] in all runs.
+
+VERIFIED:
+- ?cluster=tribes-12 -> title «Двенадцать сыновей · Родословие», 18 SVG groups,
+  tribes text present (Рувим/Иуда/Левий...).
+- ?mode=3d&compare=gospels&step=1 -> canvas 3D «Матфей и Лука»: two branches
+  (Соломон Мф 1:6 · 2/29; Нафан Лк 3:31 · 2/43), slider, «Всё древо/Два перечня».
+  Frame: img/g09-c28-compare.jpg (md5 9cb2125ef0e00f0e57eae193d334dbf0).
+- Print CSS present: @media print rules (20 counted), @page A4 landscape 10mm.
+
+PRINT CLAIM NOT REPRODUCED (honest limitation witness):
+- Intended mechanism exists in source: app.js beforeprint handler injects
+  #printgraph; folio.css .spreadPage { break-after: page }, .sheet height 540px.
+- Chromium printToPDF (A4): main view = 1 page (3,475,382 B, /Count=1, one
+  /Type/Page object, MediaBox 842x596); ?person=jacob = 2 pages (5,429,937 B).
+  README claim «13 print sheets + family sheet» does not reproduce in this engine:
+  pagination collapses to a single page (content vector-present but not paginated
+  per sheet). Print-media emulation without beforeprint is blank (bodyH=32).
+- Author's own caveat acknowledged prints as unfinished («печати 4/6 пересечений
+  остаются»); Safari/other engines untested here.
+
+DISPOSITION: lab deep surfaces verified except print pagination. Recorded as BQ
+witness for the owner decision on #2632; no matrix row/status change (lab has no
+rows; genealogy OPEN rows unaffected). Reports: /tmp/g09b2632/c28-report.json,
+PDFs c28-main.pdf / c28-person.pdf (rig-local).

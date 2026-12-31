@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-29T23:58:27.476Z",
+  "gbMain": {
+    "head": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "headCommitterDate": "2026-12-30T02:16:03+03:00"
+  },
+  "skipLinkTargetFocusOmitted": {
+    "astroFilesWithSkipLink": 33,
+    "targetsWithTabindexCount": 74,
+    "targetsWithoutTabindexCount": 19,
+    "targetsWithoutTabindex": [
+      "src/components/article-pilots/_shared/series/SeriesReaderChrome.astro:div#content",
+      "src/components/article-pilots/diotrophes/DiotrophesDraft.astro:main#main-content",
+      "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro:main#content",
+      "src/components/article-pilots/nebo-sarsekim/NeboSarsekimArticlePage.astro:div#content",
+      "src/components/baptisty-rossii/BaptistyRossiiBody.astro:div#content",
+      "src/components/baptisty-rossii/BaptistyRossiiBookLanding.astro:div#content",
+      "src/components/biografii/BiografiiMain.astro:main#main-content",
+      "src/components/biografii/BiografiiMain.astro:main#main-content",
+      "src/components/hard-texts/HardTextsMain.astro:main#main-content",
+      "src/components/hard-texts/HardTextsMain.astro:main#main-content",
+      "src/components/home/HomeMain.astro:main#main-content",
+      "src/components/karty/ishod/IshodMap.astro:section#stage",
+      "src/components/konfessii/KonfessiiMain.astro:main#main-content",
+      "src/components/konfessii/russkij-baptizm/Baptizm3DBody.astro:main#main-content",
+      "src/components/pastor-series/PastorSeriesMain.astro:main#main-content",
+      "src/components/pastor-series/PastorSeriesMain.astro:main#main-content",
+      "src/components/rodosloviye/RodosloviyeBody.astro:main#main-content",
+      "src/layouts/SeriesArticleLayout.astro:div#content",
+      "src/pages/articles/kod-da-vinchi/index.astro:div#content"
+    ],
+    "sameFileMissingTabindex": [
+      "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro:#content"
+    ],
+    "contractLandmarkGapBaseline": 7,
+    "contractRoutesToLandmarkGapsWithoutAssertingLanding": true,
+    "contractDeclaredLayoutOwners": [
+      {
+        "match": "/^\\/$/",
+        "owner": "#2615 HomeMain.astro (home visual-parity charter)"
+      },
+      {
+        "match": "/^\\/articles\\/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki\\//",
+        "owner": "#2622 HermenevtikaBody.astro"
+      },
+      {
+        "match": "/^\\/rodosloviye\\//",
+        "owner": "#2536 src/components/rodosloviye/RodosloviyeBody.astro"
+      },
+      {
+        "match": "/^\\/articles\\/diotrefy-nashego-vremeni\\//",
+        "owner": "Diotrophes Wave 10/12 lane (DiotrophesDraft.astro is lane-exclusive: diotrophes-wave10-product-draft.yml fails any PR that edits it)"
+      },
+      {
+        "match": "/^\\/biografii\\//",
+        "owner": "#2509 biography archive"
+      },
+      {
+        "match": "/^\\/hard-texts\\//",
+        "owner": "#2508 hard-texts directory"
+      },
+      {
+        "match": "/^\\/pastor-series\\//",
+        "owner": "#2507 pastor series"
+      }
+    ]
+  },
+  "mapEngineIntervalLeaks": {
+    "intervalsBeforeInteraction": [
+      150
+    ],
+    "intervalsDuringHold": [
+      150,
+      120
+    ],
+    "intervalsAfterTouchCancel": [
+      150,
+      120
+    ],
+    "intervalsAfterDestroy": [
+      150,
+      120
+    ],
+    "leakedProgressInterval150msAfterDestroy": true,
+    "leakedZoomRepeat120msAfterTouchCancel": true,
+    "leakedZoomRepeat120msAfterDestroy": true,
+    "zoomTickExecutedAfterDestroy": true
+  },
+  "glossaryNetworkFailureNoRecovery": {
+    "afterFailureFetchCount": 2,
+    "runtimeAfterFailure": {
+      "hasDict": false,
+      "promiseCleared": true,
+      "windowOnlineListeners": 0,
+      "documentVisibilityListeners": 0,
+      "documentListenersRegistered": [
+        "gb:quiz-rendered"
+      ]
+    },
+    "fetchCountAfterOnlineEvent": 2,
+    "autoRetriedOnOnline": false
+  },
+  "genealogyNahorBethuelMisattributed": {
+    "rodosloviyeImportsPublishable": true,
+    "v1PersonCount": 154,
+    "v1NahorSerugChildren": [
+      "terah",
+      "bethuel"
+    ],
+    "v1TerahChildren": [
+      "abram",
+      "nahor_haran",
+      "haran",
+      "sarah"
+    ],
+    "v1NahorHaranPresent": false,
+    "v1BethuelFather": "nahor_serug",
+    "v1BethuelRef": "Быт 22:22-23; 24:15",
+    "v1DanglingChildrenCount": 59,
+    "v1AsymmetricParentChildCount": 13,
+    "publishableHasNahorGen1126": false,
+    "publishableNahorSerugOutgoingParentRels": [
+      {
+        "to": "bethuel--gen-22-22",
+        "role": "father",
+        "source": {
+          "childV1Id": "bethuel",
+          "field": "father"
+        }
+      },
+      {
+        "to": "terah--gen-11-24",
+        "role": "father",
+        "source": {
+          "childV1Id": "terah",
+          "field": "father"
+        }
+      }
+    ],
+    "publishableMetaHasUnresolvedNahorHaran": true,
+    "v2InternalEdgesAlreadyLinkNahorGen1126ToBethuel": true,
+    "v2BethuelEdges": [
+      {
+        "from": "nahor--gen-11-26",
+        "to": "bethuel--gen-22-22",
+        "kind": "parent"
+      },
+      {
+        "from": "milcah--gen-11-29",
+        "to": "bethuel--gen-22-22",
+        "kind": "parent"
+      },
+      {
+        "from": "terah--gen-11-24",
+        "to": "nahor--gen-11-26",
+        "kind": "parent"
+      }
+    ],
+    "kinshipGuardChecksBethuelOrNahor": false
+  },
+  "dependencyAdvisoryLockfileVersions": {
+    "parse5": "7.3.0",
+    "svgo": "4.1.0",
+    "cssSelect": "6.0.0",
+    "nthCheck": "2.1.1"
+  },
+  "secondaryObservations": {
+    "jsSiteInvalidPercentViewBox": [
+      "viewBox=\"0 0 100% 100%\""
+    ]
+  }
+}

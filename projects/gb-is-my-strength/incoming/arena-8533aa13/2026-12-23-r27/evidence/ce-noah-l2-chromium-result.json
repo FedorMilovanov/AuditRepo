@@ -1,0 +1,56 @@
+{
+ "tool": "ce-noah-l2-chromium.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "engine": "chromium-153-sparticuz",
+ "steps": {
+  "1440x1000": {
+   "l0": {
+    "totalNodes": 154,
+    "noah": {
+     "exists": true,
+     "x": 721,
+     "y": 2086,
+     "w": 7,
+     "h": 5,
+     "cx": 725,
+     "cy": 2089,
+     "display": "block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "adam": {
+     "exists": true,
+     "x": 737,
+     "y": 2010,
+     "w": 7,
+     "h": 5,
+     "cx": 740,
+     "cy": 2012,
+     "display": "block",
+     "visibility": "visible",
+     "opacity": "1"
+    },
+    "scale": 0.0426351
+   },
+   "noahSelectorCount": 1,
+   "l2": {
+    "level": "2",
+    "visibleIds": [
+     "methuselah",
+     "lamech_gen5",
+     "noah",
+     "ham",
+     "japheth",
+     "mizraim",
+     "put",
+     "canaan",
+     "gomer",
+     "magog",
+     "madai",
+     "javan"
+    ],
+    "noahVisible": true
+   }
+  }
+ }
+}
