@@ -522,6 +522,10 @@
     "GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED": {
       "status": "retired",
       "reason": "2026-12-30 wave-15 retirement (candidate-only on rejected legacy PR #2536): all red L0 Noah witnesses were confined to divergent/rejected #2536, while scripts/genealogy-browser-contract.mjs:1337 passes on main-identical genealogy tree (52647769744 @f2563e0d == main@1577c857). See verified/CLOSURE_LEDGER.md and verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md."
+    },
+    "GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY": {
+      "status": "retired",
+      "reason": "2027-01-01: GB #2619 merged at 432063d6. All 17 changed files match the tested integration tree. Chromium and WebKit recovery contract passed (53026915106). Source and browser fixture closure only. See verification/2027-01-01-glossary-and-avraam/REPORT.md."
     }
   },
   "ignoredTokens": []

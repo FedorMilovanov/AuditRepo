@@ -1141,3 +1141,18 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
   - `PR #2634` (`19ee4ad9`): expands `scripts/map-engine-correctness-browser-test.mjs` (`70 → 82`) and stages `02-engine-study-rebased.patch` (`19` hunks) while `metadata-ssot-closure` and `production-like-contract` fail on `19ee4ad9` and frozen `/karty/avraam/` on `1577c857` remains un-synced.
 - Arithmetic: unchanged (`66` active = `42` direct + `3` improvements + `1` residual + `20` systems).
 - Evidence: `../verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md` and `evidence/wave17-gb-facts.json`.
+
+## 2026-12-30 — Wave 18 Product program census at `1577c857` (no matrix disposition change)
+
+- Scope: refresh the Product branch/PR census after wave 17 and preserve candidate-only boundaries; no Product mutation, no live acceptance, no new GB row.
+- Product `main` remains `1577c857191c0ca705576b20959d66cd4a7c59e0`; deployment `8947584008` remains successful at that SHA. The dated census is now `179` branches / `178` non-main and `21` open PRs / `9` non-draft.
+- Candidate context: #2634 (`19ee4ad9`) has failed `metadata-ssot-closure` and `production-like-contract`; #2633 (`622202b1`) has a failed guard; #2619 (`24aa0b76`) has failed `npm-audit` and guard. None is resulting-main evidence. Rejected #2536/#2614 and isolated #2632 remain non-authoritative context.
+- Disposition: **NO CLOSURE / NO NEW ADMISSION / NO ALIAS CHANGE**. AuditRepo self-matrix remains `0` active units and does not mirror GB rows.
+- Arithmetic: unchanged at **42 direct + 3 improvements + 1 residual + 20 systems = 66 active units**.
+- Evidence: `../verification/2026-12-30-wave18-gb-main-1577-program-census/REPORT.md` and `evidence/wave18-gb-program-census.json`.
+
+## 2027-01-01 — Glossary recovery and Abraham W13 at Product `432063d6`
+
+- Retired `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY` following [GB #2619](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2619). The shipped source bundle now recovers after temporary failures. The Chromium and WebKit checks ran against the integration tree with identical changed file contents. The earlier candidate-only decision ends here. No live deployment claim.
+- Corrected `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP`. Of the two `map.refreshLabels()` calls, only the artwork callback lacks the map binding. A separate place-button callback in the same outer scope loses access to `endJourney` and fails before opening Ur. Kept one owner and one row. The print and site-selector controls both worked. GB #2638 remains a draft.
+- Active 66 → 65. Direct 42 → 41. Improvements 3, residuals 1, systems 20, owner decisions 0. Added one retired ID. [Evidence, limits and reproduction](../verification/2027-01-01-glossary-and-avraam/REPORT.md).

@@ -1,0 +1,42 @@
+{
+  "generatedAtUtc": "2026-12-30T09:35:05.935Z",
+  "productRepo": "FedorMilovanov/gb-is-my-strength",
+  "productMain": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "exactHead": true,
+  "row": "GBS-CHROME-LABEL-IN-NAME-MISMATCH",
+  "currentMainDefect": {
+    "sourcePath": "js/site.js",
+    "sourceLine": 269,
+    "sourceLineContainsSpeedControl": true,
+    "sourceLineContainsVisibleRateExpression": true,
+    "sourceLineContainsStaticAriaLabel": true,
+    "handlerStartsAtLine": 349,
+    "handlerContainsVisibleRateAssignment": true,
+    "handlerContainsAriaSync": false
+  },
+  "candidateBoundary": {
+    "productPullRequest": 2633,
+    "candidateHead": "ab501eb19dac4f12f4b83bdfac00243ec63fdc63",
+    "state": "OPEN",
+    "isDraft": false,
+    "base": "main",
+    "resultingMainRelation": "not merged into Product main 1577c857",
+    "guardRun": 52717769661,
+    "guardConclusion": "failure",
+    "candidateWorkflowRun": 52717769800,
+    "candidateWorkflowConclusion": "failure",
+    "failedCandidateSteps": [
+      "Verify source service worker generation against live release",
+      "Candidate Merge Gate: Require proven candidate outcome"
+    ],
+    "disposition": "candidate-only; do not close the current-main row or promote the candidate contract claim"
+  },
+  "arithmetic": {
+    "direct": 42,
+    "improvements": 3,
+    "residual": 1,
+    "systems": 20,
+    "active": 66,
+    "changed": false
+  }
+}

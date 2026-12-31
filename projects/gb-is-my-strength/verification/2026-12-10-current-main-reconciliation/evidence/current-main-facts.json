@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "productRepository": "FedorMilovanov/gb-is-my-strength",
-  "productMain": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
-  "mergedPullRequest": 2616,
-  "mergedPullRequestHead": "cb366391df376472824548186a7d65146b225166",
-  "mergedPullRequestBaseParent": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+  "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+  "mergedPullRequest": 2626,
+  "mergedPullRequestHead": "8a788e08ce525f3e3ffe1dd2f378be0f493ab78e",
+  "mergedPullRequestBaseParent": "1ff91e9466840ab19ddc2dbca1923fdfc44063ca",
   "openCandidatePullRequests": {
     "2536": {
       "head": "462af36f17395d738391245877bba01a5eea9e38",
@@ -15,6 +15,37 @@
       "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
       "currentMainRelation": "diverged; product main is ahead 6 and candidate is ahead 14 in the GitHub comparison",
       "disposition": "candidate-only Reader evidence"
+    },
+    "2614": {
+      "head": "43fa248f67549b8226029ee78add5715deccb8a5",
+      "currentMainRelation": "candidate-only; current Product main lacks the candidate SpatialAtlas/classic implementation",
+      "disposition": "candidate-only G09 evidence from AuditRepo #919, independently re-verified by AuditRepo #921",
+      "independentAuditRepoWitness": {
+        "pullRequest": 921,
+        "receipt": "projects/gb-is-my-strength/incoming/ce1a1eed/2026-12-10/evidence/g09-cycle23-pr2614-newhead-2026-12-29.txt",
+        "testedProductHead": "43fa248f67549b8226029ee78add5715deccb8a5",
+        "claims": [
+          "bounded keyboard relation interaction with localized edge semantics and focus return",
+          "URL-level classic history Back/Forward restoration",
+          "five-anchor/L0 and Nahor data checks"
+        ],
+        "disposition": "candidate-only corroboration; no current-main acceptance or closure"
+      }
+    },
+    "2627": {
+      "head": "303c1733b90253c048c335a5f5b9fcf8986114d2",
+      "currentMainRelation": "open Product fix candidate; not merged into current main",
+      "disposition": "candidate-only map-engine repair evidence"
+    },
+    "2619": {
+      "head": "1fa8ff27147efa9f4343d27f119f8f4eb4e6118d",
+      "currentMainRelation": "open Product fix candidate; not merged into current main",
+      "disposition": "candidate-only glossary recovery evidence"
+    },
+    "2630": {
+      "head": "42b4d5e0576463748395eda293a8ddd5469ce918",
+      "currentMainRelation": "open dependency-remediation candidate; Product main is not based on this head",
+      "disposition": "candidate-only dependency advisory repair evidence; scheduled fail-closed contract remains open"
     }
   },
   "w13CurrentMain": {
@@ -34,7 +65,16 @@
       "afterprintExcerpt": "screenArt=null;ruler();map.refreshLabels()",
       "currentMainDisposition": "OPEN-CURRENT source defect; candidate #2536 repair is not merged"
     },
-    "buildArchiveEngineSha256": "66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024"
+    "buildArchiveEngineSha256": "66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024",
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "currentMainDisposition": "OPEN-CURRENT source defect; identical W13 component/engine blobs and free refreshLabels calls remain at latest Product main",
+    "compareFromPreviousAnchor": {
+      "from": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+      "to": "226411435dc5343749f000c1eb2e98833df13a8f",
+      "aheadBy": 21,
+      "relevantChangedPaths": [],
+      "unchangedW13EngineSha256": "66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024"
+    }
   },
   "buildWitness": {
     "root": "/tmp/product-head-63c832e9-audit",
@@ -47,27 +87,60 @@
     "browserAcceptance": "blocked; no launchable Playwright Chromium/WebKit executable"
   },
   "currentHeadWorkflowReadback": {
-    "readerControls": {
-      "run": 52553050743,
-      "conclusion": "success"
+    "deploy": {
+      "run": 52635047473,
+      "conclusion": "success",
+      "headSha": "226411435dc5343749f000c1eb2e98833df13a8f"
     },
-    "readerLinear": {
-      "run": 52553050938,
-      "conclusion": "success"
-    },
-    "runtimeInteractive": {
-      "run": 52553050890,
-      "conclusion": "success"
+    "deploymentWitnessLedger": {
+      "run": 52639944351,
+      "conclusion": "success",
+      "headSha": "226411435dc5343749f000c1eb2e98833df13a8f"
     },
     "sourceLinkAudit": {
-      "run": 52553050843,
+      "run": 52635047477,
       "conclusion": "failure",
-      "http404Count": 5,
-      "penelopeTlsFailureCount": 2
+      "currentHeadAnnotations": 4,
+      "previousRun": 52553050843,
+      "previousHeadAnnotations": 7,
+      "currentHeadErrorClasses": {
+        "http404CorroboratedDead": 2,
+        "unableToVerifyLeafSignatureContentAlive": 2
+      },
+      "currentHeadDeadLinks": [
+        "biblegateway Col.1.23",
+        "lilys.ai note 913688"
+      ],
+      "currentHeadTlsChainLinks": [
+        "penelope.uchicago.edu Ammian 22",
+        "penelope.uchicago.edu Josephus ant-4"
+      ],
+      "disposition": "admitted as GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN; network-audit failure only, with no inference beyond recorded annotations",
+      "staticSourceLinkContractBoundary": "separate; static-contract success is not converted into network-audit acceptance"
+    },
+    "skipLinkContract": {
+      "result": "738/738 hosted checks at merged PR #2626 head",
+      "residualAttributedRouteInstances": 63,
+      "wave13SourceRecheck": {
+        "astroFilesWithSkipLink": 33,
+        "targetsWithTabindex": 74,
+        "targetsWithoutTabindex": 19,
+        "contractLandmarkGapBaseline": 7,
+        "liveRoutesRoutedToLandmarkGaps": [
+          "/",
+          "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+          "/rodosloviye/",
+          "/articles/diotrefy-nashego-vremeni/",
+          "/biografii/",
+          "/hard-texts/",
+          "/pastor-series/"
+        ],
+        "disposition": "Current-main source/contract narrowing only; seven live landmark gaps remain and focus landing is not asserted for them."
+      }
     },
     "grok": {
-      "run": 52553051114,
-      "conclusion": "cancelled"
+      "run": 52635047505,
+      "conclusion": "in_progress at snapshot"
     }
   },
   "atlasSourceGate": {
@@ -81,20 +154,21 @@
     "browserAcceptance": "not run; executable unavailable"
   },
   "promotion": {
-    "run": 52553050977,
-    "job": 162617063538,
+    "run": 52635047473,
+    "job": null,
     "conclusion": "success",
-    "deployment": 8935275636,
-    "deploymentSha": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
-    "liveCurrentJsonIdentity": "wave-59 canonical witness: releaseSha == controlPlaneSha == product main 63c832e9; independently recorded in incoming/arena-8533aa13/2026-12-29-r57/evidence/live-current.json"
+    "deployment": 8945392464,
+    "deploymentSha": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "witnessLedgerRun": 52639944351,
+    "liveCurrentJsonIdentity": "platform-fetch witness: releaseSha == controlPlaneSha == Product main 226411435dc5343749f000c1eb2e98833df13a8f; immutable path /deployments/226411435dc5343749f000c1eb2e98833df13a8f/52635047473-1.json; sandbox curl remains HTTP 000"
   },
   "canonicalArithmetic": {
-    "direct": 42,
+    "direct": 44,
     "improvements": 3,
     "residual": 1,
     "systems": 20,
-    "active": 66,
-    "note": "Three wave-11 direct admissions remain; candidate-only G09 composition/history rows are removed from active arithmetic and current-main W13 is admitted; wave-59 promotion-stall closure remains independently retained."
+    "active": 68,
+    "note": "Wave-61 admitted one direct Source Link Audit network-error row from recorded CI annotations; wave-13 Nahor/Bethuel remains direct, W13 remains open-current, G09/classic-history remains candidate-only, and wave-60 retains the separate promotion closure."
   },
   "genealogyCurrentMain": {
     "componentRoot": "src/components/genealogy/",
@@ -119,6 +193,80 @@
     "spatialAtlasViewFiles": [],
     "spatialSceneFiles": [],
     "classicToggleOrAcceptanceStrings": [],
-    "disposition": "The #2536 spatial/classic closure witness is candidate-only; current main lacks that candidate implementation, so no current-main classic closure or classic-history defect is asserted."
+    "disposition": "The #2536/#2614 SpatialAtlas/classic closure witnesses remain candidate-only; current main 226411435 lacks that candidate implementation and toggle, so no current-main classic closure or classic-history defect is asserted.",
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f"
+  },
+  "previousProductMain": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+  "skipLinkCurrentMain": {
+    "mergeCommit": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "mergedPullRequest": 2626,
+    "candidateHead": "8a788e08ce525f3e3ffe1dd2f378be0f493ab78e",
+    "hostedSweep": "116 routes x 1440/390 production-like Chromium",
+    "checks": 738,
+    "passed": 738,
+    "formA": {
+      "before": 17,
+      "after": 0
+    },
+    "formB": {
+      "before": 73,
+      "after": 63
+    },
+    "remainingAttributedRouteInstances": 63,
+    "attributedLanes": [
+      "2616",
+      "2508",
+      "2507",
+      "2509",
+      "2536",
+      "2622"
+    ],
+    "disposition": "Narrowed but OPEN-CURRENT; hosted contract pass does not prove zero residual owner gaps."
+  },
+  "genealogyNahorBethuelCurrentMain": {
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "row": "GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED",
+    "evidence": "projects/gb-is-my-strength/verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/evidence/wave13-gb-facts.json",
+    "v1PersonCount": 154,
+    "v1BethuelFather": "nahor_serug",
+    "v1NahorHaranPresent": false,
+    "v1DanglingChildrenCount": 59,
+    "v1AsymmetricParentChildCount": 13,
+    "publishableHasNahorGen1126": false,
+    "publishableMetaHasUnresolvedNahorHaran": true,
+    "v2InternalEdgesAlreadyLinkNahorGen1126ToBethuel": true,
+    "kinshipGuardChecksBethuelOrNahor": false,
+    "disposition": "OPEN-CURRENT direct data-integrity defect; Product PR #2614 is candidate-only and does not establish resulting-main closure."
+  },
+  "wave13CurrentMain": {
+    "auditRepoPullRequest": 923,
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "report": "projects/gb-is-my-strength/verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/REPORT.md",
+    "facts": "projects/gb-is-my-strength/verification/2026-12-29-wave13-gb-main-22641143-matrix-reverify/evidence/wave13-gb-facts.json",
+    "reconfirmedOpenRows": [
+      "GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK",
+      "GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY",
+      "SYS-DEPENDENCY-ADVISORY-LIFECYCLE"
+    ],
+    "newDirectRow": "GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED",
+    "disposition": "Exact-head source/runtime/data reconciliation; no browser, visual, owner, accessibility, or live acceptance inferred."
+  },
+  "wave61CurrentMain": {
+    "auditRepoPullRequest": 924,
+    "productMain": "226411435dc5343749f000c1eb2e98833df13a8f",
+    "row": "GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN",
+    "report": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r59/REPORT.md",
+    "annotations": "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-30-r59/evidence/source-link-annotations.txt",
+    "currentRun": {
+      "run": 52635047477,
+      "annotations": 4
+    },
+    "priorRun": {
+      "run": 52553050843,
+      "head": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+      "annotations": 7
+    },
+    "boundary": "Two dead external links plus two runner TLS-chain annotations for content independently verified alive; static Source Link contract and locator/target/browser boundaries remain separate.",
+    "disposition": "OPEN-CURRENT direct network-audit row; closure requires resulting-main Source Link Audit with zero hard-error annotations."
   }
 }
