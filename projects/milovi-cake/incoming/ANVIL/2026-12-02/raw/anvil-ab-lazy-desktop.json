@@ -1,0 +1,54 @@
+[
+ {
+  "label": "baseline-loading-lazy",
+  "port": 8080,
+  "lcp": [
+   {
+    "t": 192,
+    "size": 7440,
+    "tag": "HEADER",
+    "cls": "site-header",
+    "url": ""
+   },
+   {
+    "t": 408,
+    "size": 38760,
+    "tag": "H1",
+    "cls": "hero-title",
+    "url": ""
+   }
+  ],
+  "hero": {
+   "complete": true,
+   "nw": 1440,
+   "loading": "lazy",
+   "rect": 900
+  }
+ },
+ {
+  "label": "ab-no-loading-attr",
+  "port": 8081,
+  "lcp": [
+   {
+    "t": 240,
+    "size": 7440,
+    "tag": "HEADER",
+    "cls": "site-header",
+    "url": ""
+   },
+   {
+    "t": 524,
+    "size": 38760,
+    "tag": "H1",
+    "cls": "hero-title",
+    "url": ""
+   }
+  ],
+  "hero": {
+   "complete": true,
+   "nw": 1440,
+   "loading": "auto",
+   "rect": 900
+  }
+ }
+]

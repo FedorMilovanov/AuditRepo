@@ -1,0 +1,365 @@
+{
+ "peer": "SAFFRON PR #626 SAFFRON-MC-GALLERY-FILTER-CLS-001",
+ "audited_sha": "025b9b241c0d51156157f54f7f65320918dc7179",
+ "note": "Current Product main at time of recheck, one commit after audited anchor c02678ae. Gallery source unchanged between commits per git diff; direct trace at 390x844 DPR2.",
+ "runs": [
+  {
+   "mode": "fresh",
+   "run": 1,
+   "shifts": [
+    {
+     "value": 0.09412901661503445,
+     "recent": true,
+     "t": 179.79999999981374,
+     "sources": [
+      {
+       "node": "DIV",
+       "cls": "gallery-grid",
+       "prev": {
+        "x": 8,
+        "y": 407,
+        "width": 374,
+        "height": 437,
+        "top": 407,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       },
+       "cur": {
+        "x": 8,
+        "y": 567,
+        "width": 374,
+        "height": 277,
+        "top": 567,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       }
+      }
+     ]
+    }
+   ],
+   "filter": {
+    "x": 8,
+    "y": 344.15625,
+    "width": 374,
+    "height": 160,
+    "top": 344.15625,
+    "right": 382,
+    "bottom": 504.15625,
+    "left": 8
+   },
+   "main": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 5539.3125,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 6106.46875,
+    "left": 8
+   },
+   "grid": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 4578,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 5145.15625,
+    "left": 8
+   }
+  },
+  {
+   "mode": "fresh",
+   "run": 2,
+   "shifts": [
+    {
+     "value": 0.09412901661503445,
+     "recent": true,
+     "t": 177.30000000074506,
+     "sources": [
+      {
+       "node": "DIV",
+       "cls": "gallery-grid",
+       "prev": {
+        "x": 8,
+        "y": 407,
+        "width": 374,
+        "height": 437,
+        "top": 407,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       },
+       "cur": {
+        "x": 8,
+        "y": 567,
+        "width": 374,
+        "height": 277,
+        "top": 567,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       }
+      }
+     ]
+    }
+   ],
+   "filter": {
+    "x": 8,
+    "y": 344.15625,
+    "width": 374,
+    "height": 160,
+    "top": 344.15625,
+    "right": 382,
+    "bottom": 504.15625,
+    "left": 8
+   },
+   "main": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 5539.3125,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 6106.46875,
+    "left": 8
+   },
+   "grid": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 4578,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 5145.15625,
+    "left": 8
+   }
+  },
+  {
+   "mode": "fresh",
+   "run": 3,
+   "shifts": [],
+   "filter": {
+    "x": 8,
+    "y": 344.15625,
+    "width": 374,
+    "height": 160,
+    "top": 344.15625,
+    "right": 382,
+    "bottom": 504.15625,
+    "left": 8
+   },
+   "main": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 5539.3125,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 6106.46875,
+    "left": 8
+   },
+   "grid": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 4578,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 5145.15625,
+    "left": 8
+   }
+  },
+  {
+   "mode": "preconsent",
+   "run": 1,
+   "shifts": [
+    {
+     "value": 0.09412901661503445,
+     "recent": true,
+     "t": 178.8999999994412,
+     "sources": [
+      {
+       "node": "DIV",
+       "cls": "gallery-grid",
+       "prev": {
+        "x": 8,
+        "y": 407,
+        "width": 374,
+        "height": 437,
+        "top": 407,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       },
+       "cur": {
+        "x": 8,
+        "y": 567,
+        "width": 374,
+        "height": 277,
+        "top": 567,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       }
+      }
+     ]
+    }
+   ],
+   "filter": {
+    "x": 8,
+    "y": 344.15625,
+    "width": 374,
+    "height": 160,
+    "top": 344.15625,
+    "right": 382,
+    "bottom": 504.15625,
+    "left": 8
+   },
+   "main": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 5539.3125,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 6106.46875,
+    "left": 8
+   },
+   "grid": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 4578,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 5145.15625,
+    "left": 8
+   }
+  },
+  {
+   "mode": "preconsent",
+   "run": 2,
+   "shifts": [
+    {
+     "value": 0.09412901661503445,
+     "recent": true,
+     "t": 189.29999999981374,
+     "sources": [
+      {
+       "node": "DIV",
+       "cls": "gallery-grid",
+       "prev": {
+        "x": 8,
+        "y": 407,
+        "width": 374,
+        "height": 437,
+        "top": 407,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       },
+       "cur": {
+        "x": 8,
+        "y": 567,
+        "width": 374,
+        "height": 277,
+        "top": 567,
+        "right": 382,
+        "bottom": 844,
+        "left": 8
+       }
+      }
+     ]
+    }
+   ],
+   "filter": {
+    "x": 8,
+    "y": 344.15625,
+    "width": 374,
+    "height": 160,
+    "top": 344.15625,
+    "right": 382,
+    "bottom": 504.15625,
+    "left": 8
+   },
+   "main": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 5539.3125,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 6106.46875,
+    "left": 8
+   },
+   "grid": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 4578,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 5145.15625,
+    "left": 8
+   }
+  },
+  {
+   "mode": "preconsent",
+   "run": 3,
+   "shifts": [],
+   "filter": {
+    "x": 8,
+    "y": 344.15625,
+    "width": 374,
+    "height": 160,
+    "top": 344.15625,
+    "right": 382,
+    "bottom": 504.15625,
+    "left": 8
+   },
+   "main": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 5539.3125,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 6106.46875,
+    "left": 8
+   },
+   "grid": {
+    "x": 8,
+    "y": 567.15625,
+    "width": 374,
+    "height": 4578,
+    "top": 567.15625,
+    "right": 382,
+    "bottom": 5145.15625,
+    "left": 8
+   }
+  }
+ ],
+ "observed": {
+  "runs": 6,
+  "runs_with_shift": 4,
+  "shift_values": [
+   0.09412901661503445
+  ],
+  "hadRecentInput_values": [
+   "True"
+  ],
+  "filter_height": [
+   160
+  ],
+  "main_y": [
+   567.156
+  ],
+  "grid_y": [
+   567.156
+  ]
+ },
+ "disposition": "Gallery filter-insertion CLS mechanism persists at current Product main 025b9b24, reproducing 0.09412901661503445 in 4/6 direct runs (2/3 fresh and 2/3 preconsented). The remaining 2 runs showed no layout shift within the observation window, consistent with intermittent hydration timing rather than a deterministic shift. hadRecentInput=true in this synthetic harness, so this is mechanism confirmation, not field CrUX proof."
+}

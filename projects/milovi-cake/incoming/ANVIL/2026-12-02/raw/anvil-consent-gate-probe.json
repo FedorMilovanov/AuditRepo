@@ -1,0 +1,194 @@
+{
+ "anchor": "025b9b2 local _site",
+ "viewport": "390x844 DPR2 mobile",
+ "base": "http://localhost:8080",
+ "runs": [
+  {
+   "route": "/",
+   "coldLoad": {
+    "analyticsRequestsBeforeChoice": 0,
+    "stored": "denied",
+    "overlayOpen": true,
+    "overlayPresent": true,
+    "gaDisable": true,
+    "triggers": 0
+   },
+   "deny": {
+    "newAnalyticsRequests": 0,
+    "stored": "denied",
+    "overlayOpen": false,
+    "gaDisable": true,
+    "triggers": 0,
+    "dataLayer": []
+   },
+   "secondLoadSameContext": {
+    "stored": "denied",
+    "overlayOpen": false,
+    "analyticsRequestsTotal": 0,
+    "triggers": 0
+   },
+   "allow": {
+    "newAnalyticsRequests": 2,
+    "requestHosts": [
+     "www.googletagmanager.com",
+     "mc.yandex.ru"
+    ],
+    "stored": "granted",
+    "gaDisable": false,
+    "triggers": 0,
+    "dataLayer": [
+     {
+      "cmd": "consent",
+      "arg": "default"
+     },
+     {
+      "cmd": "js",
+      "arg": "Wed Dec 02 2026 22:53:59 GMT+0000 (Coord"
+     },
+     {
+      "cmd": "config",
+      "arg": "G-94ZZ5B8YNY"
+     },
+     {
+      "ev": "web_vital_lcp",
+      "keys": [
+       "lcp_ms",
+       "lcp_page",
+       "lcp_element",
+       "lcp_consent",
+       "lcp_release",
+       "lcp_viewport",
+       "lcp_ttfb_ms",
+       "lcp_navigation",
+       "lcp_resource_end_ms"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "route": "/gallery/",
+   "coldLoad": {
+    "analyticsRequestsBeforeChoice": 0,
+    "stored": "denied",
+    "overlayOpen": true,
+    "overlayPresent": true,
+    "gaDisable": true,
+    "triggers": 1
+   },
+   "deny": {
+    "newAnalyticsRequests": 0,
+    "stored": "denied",
+    "overlayOpen": false,
+    "gaDisable": true,
+    "triggers": 1,
+    "dataLayer": []
+   },
+   "secondLoadSameContext": {
+    "stored": "denied",
+    "overlayOpen": false,
+    "analyticsRequestsTotal": 0,
+    "triggers": 1
+   },
+   "allow": {
+    "newAnalyticsRequests": 2,
+    "requestHosts": [
+     "www.googletagmanager.com",
+     "mc.yandex.ru"
+    ],
+    "stored": "granted",
+    "gaDisable": false,
+    "triggers": 1,
+    "dataLayer": [
+     {
+      "cmd": "consent",
+      "arg": "default"
+     },
+     {
+      "cmd": "js",
+      "arg": "Wed Dec 02 2026 22:54:14 GMT+0000 (Coord"
+     },
+     {
+      "cmd": "config",
+      "arg": "G-94ZZ5B8YNY"
+     },
+     {
+      "ev": "lp_video_play",
+      "keys": [
+       "path"
+      ]
+     },
+     {
+      "ev": "lp_video_play",
+      "keys": [
+       "path"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "route": "/bento-torty/",
+   "coldLoad": {
+    "analyticsRequestsBeforeChoice": 0,
+    "stored": "denied",
+    "overlayOpen": true,
+    "overlayPresent": true,
+    "gaDisable": true,
+    "triggers": 1
+   },
+   "deny": {
+    "newAnalyticsRequests": 0,
+    "stored": "denied",
+    "overlayOpen": false,
+    "gaDisable": true,
+    "triggers": 1,
+    "dataLayer": []
+   },
+   "secondLoadSameContext": {
+    "stored": "denied",
+    "overlayOpen": false,
+    "analyticsRequestsTotal": 0,
+    "triggers": 1
+   },
+   "allow": {
+    "newAnalyticsRequests": 2,
+    "requestHosts": [
+     "www.googletagmanager.com",
+     "mc.yandex.ru"
+    ],
+    "stored": "granted",
+    "gaDisable": false,
+    "triggers": 1,
+    "dataLayer": [
+     {
+      "cmd": "consent",
+      "arg": "default"
+     },
+     {
+      "cmd": "js",
+      "arg": "Wed Dec 02 2026 22:54:30 GMT+0000 (Coord"
+     },
+     {
+      "cmd": "config",
+      "arg": "G-94ZZ5B8YNY"
+     },
+     {
+      "ev": "web_vital_lcp",
+      "keys": [
+       "lcp_ms",
+       "lcp_page",
+       "lcp_element",
+       "lcp_consent",
+       "lcp_release",
+       "lcp_viewport",
+       "lcp_ttfb_ms",
+       "lcp_navigation",
+       "lcp_resource_end_ms"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

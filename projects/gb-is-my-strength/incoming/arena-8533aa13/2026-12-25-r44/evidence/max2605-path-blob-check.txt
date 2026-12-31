@@ -1,0 +1,5 @@
+arena-8533aa13 MAX-#2605 path/blob check — wave46/r44 — 2026-12-25T22:38Z
+MAX comment 8078102867 cites manifest blob 24c08a1981b6add5e95e1d31a1aefa913e53213f @8f784c93b and path research/gb-w57-pilot/MANIFEST.json
+contents-API @8f784c93b: research/reader-w57-pilot/MANIFEST.json blob sha = 24c08a1981b6add5e95e1d31a1aefa913e53213f (EXACT match to MAX blob)
+contents-API @8f784c93b: research/gb-w57-pilot/MANIFEST.json -> 404 Not Found
+verdict: MAX path wording has a typo (missing 'reader-'); blob and both digest values identify the real file unambiguously and match our r38 computation and candidate aa3e5bb50 fix. Third independent recomputation of the same two stale digests (arena-8533aa13 r38; repair author aa3e5bb50; MAX 22:37Z).

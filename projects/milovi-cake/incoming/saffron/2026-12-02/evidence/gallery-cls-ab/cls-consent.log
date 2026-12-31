@@ -1,0 +1,192 @@
+
+CONSENT null CLS 0
+[
+ {
+  "kind": "mutation",
+  "t": 122,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 134,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 137,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 137,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "shift",
+  "t": 142,
+  "value": 0.09412901661503445,
+  "hadInput": true,
+  "sources": [
+   {
+    "node": "MAIN.gx-main",
+    "prev": {
+     "x": 8,
+     "y": 407.15625,
+     "w": 374,
+     "h": 436.84375
+    },
+    "cur": {
+     "x": 8,
+     "y": 567.15625,
+     "w": 374,
+     "h": 276.84375
+    }
+   }
+  ]
+ },
+ {
+  "kind": "mutation",
+  "t": 154,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 161,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 161,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 161,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 161,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 161,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 166,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 167,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 169,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 173,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 177,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 177,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 177,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 268,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 268,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 268,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 268,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 268,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ },
+ {
+  "kind": "mutation",
+  "t": 282,
+  "bodyCls": "mc-consent-open",
+  "overlay": true
+ }
+]
+
+CONSENT denied CLS 0
+[
+ {
+  "kind": "shift",
+  "t": 120,
+  "value": 0.09412901661503445,
+  "hadInput": true,
+  "sources": [
+   {
+    "node": "DIV.gallery-grid",
+    "prev": {
+     "x": 8,
+     "y": 407,
+     "w": 374,
+     "h": 437
+    },
+    "cur": {
+     "x": 8,
+     "y": 567,
+     "w": 374,
+     "h": 277
+    }
+   }
+  ]
+ }
+]

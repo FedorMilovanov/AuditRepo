@@ -1,0 +1,25 @@
+chapters in data      : 4 (I, II, III, IV)
+articles in data      : 9
+   I    Рождение братства                  3 articles
+   II   Пробуждение, союзы и свобода совес 2 articles
+   III  Советская ночь и единый центр      2 articles
+   IV   Разлом совести и подпольная память 2 articles
+
+heading of the literal list : 'Какие узлы уже обеспечены материалом'
+chapters named in it        : II, III, IV
+statements of 'четыре главы': 3
+
+chapter title present as a literal in the page:
+   I    Рождение братства                  NO  (3 articles)
+   II   Пробуждение, союзы и свобода совес NO  (2 articles)
+   III  Советская ночь и единый центр      NO  (2 articles)
+   IV   Разлом совести и подпольная память NO  (2 articles)
+
+chapters absent from the literal list: I
+articles covered by that list        : 6 of 9
+
+control A - four chapters exist in the data            : OK
+control B - the page says 'four' three times            : OK
+control C - the omitted chapter is the LARGEST           : OK
+
+VERDICT: the page claims 4 chapters and its literal list names 3; chapter I is rendered but never described

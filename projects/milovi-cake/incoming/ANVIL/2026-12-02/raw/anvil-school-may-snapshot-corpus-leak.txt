@@ -1,0 +1,36 @@
+=== ANVIL wave-7 evidence: May Drive snapshot (Milovi_School_Polished_2026.zip) corpus-in-bundle measurements ===
+Artifact: Google Drive file 1KiooxFU4uILJ26SshM34KZ8FuxBgiXTt, 38,258,939 B, modified 2026-05-14T02:16:23Z
+Snapshot: Astro repo with dist/, sw CACHE_VERSION v20260513231730, README claims 103 articles; dist has 115 article pages + home/about/methodology (120 HTML total)
+
+--- README architecture claim (snapshot) ---
+  deepContents.ts (951 KB)
+    └─▶ articles.ts → [id].astro → HTML-страницы
+
+
+--- chunk sizes (raw B) ---
+35516 _astro/ArticlePageShell.B6Nmvz27.js
+55333 _astro/HomeApp.D0uQ5fSj.js
+1284015 _astro/ScrollToTop.B3Xiq-ud.js
+64 _astro/client.BcxwpSJN.js
+40187 _astro/framer-motion.RY-G7AYr.js
+24379 _astro/search.CMLop-UK.js
+239896 _astro/vendor.B1QK5alp.js
+
+--- gzip -9 ---
+9542 _astro/ArticlePageShell.B6Nmvz27.js
+15049 _astro/HomeApp.D0uQ5fSj.js
+360608 _astro/ScrollToTop.B3Xiq-ud.js
+98 _astro/client.BcxwpSJN.js
+14028 _astro/framer-motion.RY-G7AYr.js
+8572 _astro/search.CMLop-UK.js
+78114 _astro/vendor.B1QK5alp.js
+
+--- import graph ---
+_astro/ArticlePageShell.B6Nmvz27.js:1
+_astro/HomeApp.D0uQ5fSj.js:1
+/_astro/ArticlePageShell.B6Nmvz27.js
+HTML files directly referencing ScrollToTop chunk: 0 (loaded via static import from entry chunks)
+
+--- corpus leak test (phrases from snapshot src/data/deepContents.ts, 693,273 chars) ---
+ScrollToTop.B3Xiq-ud.js: 18/20 sampled 45-char phrases present; 1629 long cyrillic runs totaling 196,324 chars of 813,842 decoded chars
+Example leaked fragment: '. Через 24 часа — хрустит снаружи, тает внутри. Че'

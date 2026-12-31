@@ -1,0 +1,35 @@
+== does the gate have a zero-input guard? ==
+   mdxFiles emptiness check in source: NONE
+   self-check present: assertStructureScopeContract() (it tests the REGEX, not the collection)
+
+== ARM A: baseline on the faithful copy ==
+   exit 0 | files checked 70 | says «passed» True
+
+== ARM B: every .mdx deleted, directory intact ==
+   exit 0 | files checked 0 | says «passed» True
+   | ✅ MDX structure audit passed — 0 errors, 0 warnings
+   | Checked 0 MDX files, 0 errors, 0 warnings
+
+== ARM C: the directory itself deleted ==
+   exit 1 (crashes, and the crash is the only thing that stops it)
+   | node:fs:1590
+   | const result = binding.readdir(
+
+== ARM D: control — an ERROR-class defect whose regex is a literal ==
+   exit 1 | Checked 1 MDX files, 1 errors, 0 warnings
+   it is counted, and the gate exits 1 — this half works
+
+== ARM E: the same, for the rule that uses \b on a Cyrillic word ==
+   exit 0 | Checked 1 MDX files, 0 errors, 0 warnings
+   «мін» inserted, counted as an error: 0  <- the rule cannot match
+
+VERDICT, in three parts:
+  1. with the article corpus empty the gate prints «passed», checks 0
+     files and exits 0 — inside ci:check. Its own self-check validates
+     the REGEX, so it certifies the rule while its subject is gone.
+  2. the gate fails on an error it can see (arm D, exit 1) — so the
+     empty-corpus pass is not an exit-code accident, it is the absence
+     of any check that there was something to examine.
+  3. the rule for «мін» cannot fire at all: \b is ASCII-only in
+     JavaScript, so /\bмін\b/ needs a boundary that Cyrillic never
+     provides. One of the two error rules is decoration.

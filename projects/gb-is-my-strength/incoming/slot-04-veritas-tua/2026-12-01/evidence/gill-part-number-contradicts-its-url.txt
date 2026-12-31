@@ -1,0 +1,65 @@
+LINKS THAT PRINT A PART NUMBER
+  anchors with a «Часть N» label : 22
+    label matches the slug       : 11
+    label CONTRADICTS the slug   : 11
+      src/components/article-pilots/gill-context/GillContextSectionConclusion.astro
+        href …dzhon-gill-chast-4-ekzeget/   slug says 4   label says Часть 3
+        «Часть III «Экзегет»»
+      src/components/article-pilots/gill-context/GillContextSectionConclusion.astro
+        href …dzhon-gill-chast-3-nasledie/   slug says 3   label says Часть 4
+        «Часть IV «Наследие»»
+      src/components/article-pilots/gill-part1/GillPart1SectionSeriesAndHero.astro
+        href …dzhon-gill-chast-4-ekzeget/   slug says 4   label says Часть 3
+        «Читать Часть III →»
+      src/components/article-pilots/gill-part1/GillPart1SectionSeriesAndHero.astro
+        href …dzhon-gill-chast-3-nasledie/   slug says 3   label says Часть 4
+        «Читать Часть IV →»
+      src/components/article-pilots/gill-part2/GillPart2ArticleBody.astro
+        href …dzhon-gill-chast-4-ekzeget/   slug says 4   label says Часть 3
+        «Читать Часть III →»
+      src/components/article-pilots/gill-part2/GillPart2ArticleBody.astro
+        href …dzhon-gill-chast-3-nasledie/   slug says 3   label says Часть 4
+        «Читать Часть IV →»
+      src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro
+        href …dzhon-gill-chast-4-ekzeget/   slug says 4   label says Часть 3
+        «Читать Часть III →»
+      src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro
+        href …dzhon-gill-chast-3-nasledie/   slug says 3   label says Часть 4
+        «Читать Часть IV →»
+      src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro
+        href …dzhon-gill-chast-3-nasledie/   slug says 3   label says Часть 4
+        «→ Часть IV»
+      src/components/article-pilots/gill-spravochnik/GillSpravochnikSectionLinks.astro
+        href …dzhon-gill-chast-4-ekzeget/   slug says 4   label says Часть 3
+        «Часть III: ЭкзегетЭкзегеза семи спорных текс»
+      src/components/article-pilots/gill-spravochnik/GillSpravochnikSectionLinks.astro
+        href …dzhon-gill-chast-3-nasledie/   slug says 3   label says Часть 4
+        «Часть IV: НаследиеУэсли, гиперкальвинизм, Ам»
+
+  distinct (slug, label) pairs among the contradictions : [(3, 4), (4, 3)]
+
+  data/series.json n vs the number in the part's own title:
+    dzhon-gill-chast-1-chelovek          n=2  title says Часть 1
+    dzhon-gill-chast-2-uchenyi           n=3  title says Часть 2
+    dzhon-gill-chast-4-ekzeget           n=4  title says Часть 3
+    dzhon-gill-chast-3-nasledie          n=5  title says Часть 4
+
+  the page's own <h1>:
+    dzhon-gill-chast-1-chelovek          h1 says Часть 1   (slug number 1)
+    dzhon-gill-chast-2-uchenyi           h1 says Часть 2   (slug number 2)
+    dzhon-gill-chast-4-ekzeget           h1 says Часть 3   (slug number 4)
+    dzhon-gill-chast-3-nasledie          h1 says Часть 4   (slug number 3)
+
+  reading order in the product files:
+    A  data/series.json
+    A  src/components/article-pilots/gill-series/gillSeriesData.ts
+    A  src/components/biografii/BiografiiRecentSection.astro
+    A  src/data/site.ts
+    B  src/components/article-pilots/_shared/mobileChromeRegistry.ts
+    B  data/search-manifest.json
+
+control A — labelled anchors are a pattern and most agree : OK (11 agree of 22)
+control B — every contradiction is the same two-part swap : OK [(3, 4), (4, 3)]
+control C — series.json sides with the label, so the slug is the odd one out : OK
+control D — both reading orders really exist in product files : OK
+control E — each page's own h1 agrees with the label : OK

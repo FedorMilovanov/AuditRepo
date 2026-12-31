@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "2026-12-13-w13-parallel",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "workDir": "/tmp/arena-w13-smoke/parallel",
+  "checks": {
+    "resourceLimits": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "cpuCount": 2,
+      "affinityCpus": 2,
+      "cpuMax": "max 100000",
+      "memoryMax": "3997061120",
+      "totalMemoryBytes": 4131278848,
+      "availableMemoryBytes": 3731804160,
+      "diskUsage": "sdiskusage(total=21834924032, used=8100306944, free=13449404416, percent=37.6)",
+      "ulimitSn": "1024"
+    },
+    "cpuBoundThroughput": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "cpuBound": {
+        "1": {
+          "workers": 1,
+          "wallSeconds": 0.188,
+          "sumCpuSeconds": 0.181,
+          "parallelEfficiency": 0.962,
+          "maxRssBytes": 16752640,
+          "pids": [
+            17943
+          ],
+          "throughputIterationsPerSecond": 15957447.0,
+          "relativeThroughputVsOneWorker": 1.0
+        },
+        "2": {
+          "workers": 2,
+          "wallSeconds": 0.221,
+          "sumCpuSeconds": 0.399,
+          "parallelEfficiency": 0.902,
+          "maxRssBytes": 16871424,
+          "pids": [
+            17946,
+            17947
+          ],
+          "throughputIterationsPerSecond": 27149321.0,
+          "relativeThroughputVsOneWorker": 1.7
+        },
+        "4": {
+          "workers": 4,
+          "wallSeconds": 0.402,
+          "sumCpuSeconds": 1.513,
+          "parallelEfficiency": 0.941,
+          "maxRssBytes": 16883712,
+          "pids": [
+            17950,
+            17951,
+            17952,
+            17953
+          ],
+          "throughputIterationsPerSecond": 29850746.0,
+          "relativeThroughputVsOneWorker": 1.87
+        }
+      },
+      "iterationsPerWorker": 3000000,
+      "note": "Each worker executes the same n iterations; wall time grows with worker count. Relative throughput is bounded by 2 vCPU."
+    },
+    "isolationAndArtifactPassing": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "isolatedDirs": [
+        "/tmp/arena-w13-smoke/parallel/worker-0",
+        "/tmp/arena-w13-smoke/parallel/worker-1",
+        "/tmp/arena-w13-smoke/parallel/worker-2",
+        "/tmp/arena-w13-smoke/parallel/worker-3"
+      ],
+      "artifactSha256": [
+        "6d900b60b76492d21691dd06bab8264a1cecd7c073dcc2f10e5e224be91d37b7",
+        "ed6b913cba1af3400072551cf59e17256c84fa9b56cc421289fed3820b3a27bb",
+        "ba74e3c98373bc3469517deb42c21989770c0a9ff5cafdd78d4f6f98a81bdc15",
+        "77fddd7efc6dacc8466838f99479930e352b055987e06de2f8f0e5242e010788"
+      ],
+      "mergedSha256": "e0238182cba112ac320d72fda69f381837a0d2cf842af26c8a3b71227433d512",
+      "mergedValues": [
+        0,
+        1,
+        4,
+        9
+      ],
+      "singleWriterForMergedArtifact": true
+    },
+    "backgroundProcessAndLocalHttp": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "pid": 17956,
+      "port": 8765,
+      "aliveDuringRequests": true,
+      "requests": 24,
+      "successes": 24,
+      "wallSeconds": 1.018,
+      "requestsPerSecond": 23.57,
+      "logSha256": "3c1dd6956f4de839ffb95b80f005af6d2dc14107aaa76a550344648696db9530",
+      "returncodeAfterTerminate": -15
+    }
+  },
+  "limits": [
+    "Measured on a 2-vCPU cgroup with ~3.8 GiB RAM in this session; not a cross-session or platform guarantee.",
+    "Background HTTP server is started and terminated inside this script; no long-lived preview process remains.",
+    "Parallelism is bounded by CPU, memory, file ownership and the one-heavy-job rule; it is not a license for unbounded fan-out."
+  ],
+  "summary": {
+    "total": 4,
+    "verifiedSessionSpecific": 4,
+    "partial": 0
+  }
+}

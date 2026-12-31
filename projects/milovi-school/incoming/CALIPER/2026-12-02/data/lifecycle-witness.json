@@ -1,0 +1,46 @@
+{
+ "schemaVersion": 1,
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "measured": "2026-12-02",
+ "clone": "full history (586 commits) — `git fetch --unshallow` was required; the anchor checkout was shallow and `--diff-filter=A` returned graft artefacts near 2b581a9. Do not cite history from a shallow clone of this repo.",
+ "purpose": "W6 history / W5 lifecycle witness. Not a second witness for any defect — it answers a different question: was the code ever correct, which change introduced it, and has a repair been attempted? That distinguishes a latent idea from a live regression, which changes the priority and the fix instruction.",
+ "findings": {
+  "MS-01": {
+   "introduced": "c30d560 2026-05-20 — `fix reference interactions gallery stats and performance` (69 days before the anchor)",
+   "exact_addition": ".cat-img-card-lux { content-visibility: auto; contain-intrinsic-size: 1px 340px; } — added in the same commit that touched StatsBar, GalleryApp, Cursor and MainCategories under a performance banner",
+   "comment_at_introduction": "«тёмная размытая копия через --cat-bg; текст/градиент остаются выше» — the comment explains the backdrop, not the intrinsic size. **The 340 px has no recorded justification in the commit.**",
+   "drift": "`git log -S '340px' c30d560..9a0b52e -- src/styles/global.css` is empty: the reservation has never been re-measured in 69 days, while the card it stands in for now measures 170–238 px below 1024 px. 8728e41 (2026-11-15) later changed the media box's `sizes`, and the card body is still `p-9` — neither commit revisited the reservation.",
+   "classification": "NEVER-CORRECT-BY-DESIGN, not a regression. A hand-measured placeholder written once and never revisited. Fix direction stands: derive it or drop it, do not hand-tune it again.",
+   "note": "The perf commit also edited `fix_stats_scale.py` / `fix_stats_interactivity.py` — i.e. this was a fix-by-script period. Recorded, not claimed as causal."
+  },
+  "MS-02": {
+   "introduced": "2b8aa17 2026-05-07 — `chore: update from zip archive 2026-05-07 12:57`",
+   "exact_addition": "the dock's `fixed inset-x-4 bottom-5 z-40 md:hidden`",
+   "classification": "the dock predates all layout hardening in this repo and has never been revisited against the hero. `bottom-5` is a 20 px aesthetic offset, not a reserved band; no commit ever made the hero aware of it.",
+   "corroboration": "The house answer to exactly this problem already exists and is one expression — `max-lg:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]` in ScrollToTop and Toast, both introduced in 2b8aa17 alongside the dock. So the convention shipped with the dock; the hero simply never adopted it."
+  },
+  "MS-03": {
+   "introduced": "0f7b844 2026-07-28 — `feat(trust): privacy, verification and immutable Pages proof` (the panel's `bottom: max(18px, …)`)",
+   "classification": "**MISSED MIGRATION — this is the strongest lifecycle result in the package.**",
+   "evidence": [
+    "The dock and the lift convention both shipped 2026-05-07 (2b8aa17). The consent panel arrived 83 days later and was anchored to the viewport with no knowledge of the dock.",
+    "f540e8d 2026-11-05 — `fix(ui): reading progress, gallery preview and consent overlap` — is the commit where the author deliberately addressed consent/dock interaction. It added `syncConsentClearance()` (the `--prs-consent-clearance` variable) for the gallery preview.",
+    "In that same commit the author wrote, as the code comment: «Hiding the floating control prevents covering bottom navigation or page CTAs» — and hid the settings pill below 1024 px rather than lifting it.",
+    "The commit message calls the work «coordinate consent overlays». So: the overlap was known, the clearance mechanism was invented in that very commit, the dock lift already existed from May, and the mobile answer chosen was to remove the control instead of to adopt either mechanism."
+   ],
+   "why_this_matters": "It reframes three of the findings as one. MS-03's dock coverage, MS-05's hidden mobile pill and the panel's viewport anchoring were all touched by one commit that had all three facts in front of it: a known collision, an existing clearance variable, and an existing lift expression. The fix is therefore not a new design decision — it is completing a migration that was started and left half-done. Reusing the lift expression is the option that commit did not try.",
+   "honest_counterweight": "One could argue the pill was hidden because the panel already covers the dock, so a pill on top would be redundant rather than merely colliding. That reading is defensible and would make MS-05 a design decision rather than a defect. Both readings are recorded; which is true is an owner fact, not something the history settles. The row stands either way for the *panel* (MS-03), which is the block, not the pill."
+  },
+  "MS-08": {
+   "introduced": "ebbb5aa 2026-11-07 — `feat(history): launch historical research library and first sourced essay` (25 days before the anchor)",
+   "never_repaired": "Only ebbb5aa and 1e42ab5 touch the string; 1e42ab5 (2026-11-15) merely re-adds it during an unrelated audit-gate commit. No editorial repair has ever been attempted.",
+   "root_cause_in_the_authority_comment": "The launching commit's own docblock reads: «This entry is an editorial adaptation of MILOVI CAKE's existing 2026-11-07 Telegraph publication; **original archive source links remain in the article**.» — the transplant was therefore AUTHORISED BY A WRITTEN RULE, and that rule is correct for citations (a source link must stay). It was applied to a sentence that was never a citation: it is the publisher's own cross-sell paragraph. The defect is a scope error in a sound rule, not negligence.",
+   "classification": "one-time import artefact with a written, re-usable authorisation. Fix the rule's scope (citations stay, publisher promo does not travel with an adaptation) rather than just the sentence, or the next adaptation repeats it."
+  }
+ },
+ "cross_finding": {
+  "claim": "Two of the four defects were introduced by a commit whose stated purpose was performance or trust, and neither was ever revisited; one was touched by a later commit that had the fix in hand. This is the W5 'fragmented ownership' pattern the protocol names, and it is why these survived a CI surface that is otherwise unusually strict.",
+  "bounded": true
+ },
+ "claim_boundary": "History only. It does not re-measure anything and is not an independent witness for the defects themselves — every claim about current behaviour still rests on the browser matrix and the source witnesses. It also cannot establish intent; the f540e8d counterweight in MS-03 is recorded precisely because the history cannot decide it."
+}

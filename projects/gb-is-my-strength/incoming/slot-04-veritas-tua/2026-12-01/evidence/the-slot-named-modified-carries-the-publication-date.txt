@@ -1,0 +1,46 @@
+A. THE FIVE SHELLS
+   chast-1  modified=1  published=0
+   chast-2  modified=1  published=0
+   chast-3  modified=1  published=0
+   chast-4  modified=1  published=0
+   chast-5  modified=1  published=0
+
+B. WHAT THE MODIFIED SLOT HOLDS
+   chast-1  word=«Опубликовано:»  slot date=2026-05-01
+   chast-2  word=«Опубликовано:»  slot date=2026-05-01
+   chast-3  word=«Опубликовано:»  slot date=2026-05-01
+   chast-4  word=«Опубликовано:»  slot date=2026-05-01
+   chast-5  word=«Опубликовано:»  slot date=2026-05-01
+
+C. WHAT THE SAME ROUTE'S JSON-LD SAYS
+   chast-1  datePublished=2026-05-01  dateModified=2026-06-22
+   chast-2  datePublished=2026-05-01  dateModified=2026-06-22
+   chast-3  datePublished=2026-05-01  dateModified=2026-06-22
+   chast-4  datePublished=2026-05-01  dateModified=2026-06-22
+   chast-5  datePublished=2026-05-01  dateModified=2026-06-22
+
+D. THE SLOT CARRIES datePublished, NOT dateModified
+   slots whose value equals datePublished and not dateModified: 5 of 5
+
+E. THE BAPTISTY SHAPE, WHICH IS CORRECT
+   slot word    : «Обновлено»
+   slot date    : 2026-06-13
+   dateModified : 2026-06-13
+   agree        : True
+   baptisty files carrying a modified slot: 5
+
+F. NO CONTRACT ASSERTS THE SLOT DIFFERS FROM ITS SIBLING
+   scripts asserting modified != published: 0
+
+control A — all five shells have modified and none has published (5/0) : OK
+control B — the slot is labelled «Опубликовано» on all five : OK
+control C — JSON-LD says published 05-01 and modified 06-22 : OK
+control D — the slot carries datePublished on 5 of 5 : OK
+control E — the baptisty shape puts dateModified in that slot under «Обновлено» : OK
+control F — no contract asserts the slot differs from its sibling (0) : OK
+
+VERDICT: §BS holds exactly for the five routes that decide it. The slot
+         named «modified» carries datePublished on the whole Nagornaya
+         series, under the word «Опубликовано», while the correct shape sits
+         five files away in baptisty. Nothing asserts the two slots differ,
+         so a slot can be named one thing and filled from another.

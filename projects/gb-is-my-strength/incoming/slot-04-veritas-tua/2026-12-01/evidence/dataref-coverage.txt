@@ -1,0 +1,31 @@
+Slot 4: is the Scripture tooltip system connected?
+`data-ref` = literal (non-template) tooltip trigger in the file the route renders.
+
+route                              quoted verses  data-ref   state
+--------------------------------------------------------------------------------
+#3  Что Библия называет сердцем               62         0   NO SYSTEM (62 quotes)
+#8  Гилл, ч. III                              17         0   NO SYSTEM (17 quotes)
+#13 Как меняется сердце                       12         0   NO SYSTEM (12 quotes)
+#38 Сердце и тело                             11         0   NO SYSTEM (11 quotes)
+#43 Скрытые идолы                             10         0   NO SYSTEM (10 quotes)
+#48 Страх Божий                               15         0   NO SYSTEM (15 quotes)
+#23 Отреклись от Христа                        0         0   NO SYSTEM (0 quotes)
+#33 Семь типов учителей                        0         0   NO SYSTEM (0 quotes)
+#53 Взрослая дочь                              0         3   connected
+#28 Подросток: двойная жизнь                  14         3   connected
+—  Взрослый ребёнок дома                       0         3   connected
+—  Взрослый ребёнок ушёл                       0         2   connected
+—  Совершеннолетие                             1         2   connected
+—  Подросток: родителям                        4         3   connected
+—  Подросток: что церкви                       0         3   connected
+--------------------------------------------------------------------------------
+127 quoted verses in the six pilot articles carry ZERO tooltips.
+19 literal data-ref triggers exist across 7 other slot-4 files.
+
+Also: /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/
+  = 154 literal data-ref (the third state: full system, single route).
+
+Consequence for the corpus glyph defect (§D-1):
+  In the six NO-SYSTEM articles the corrupted corpus is never reached —
+  the verse is typed by the author and checked by an editor, not resolved.
+  In "Герменевтика" it IS reached, and Суд 6:21–22 proves it end to end.

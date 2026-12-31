@@ -1,0 +1,54 @@
+{
+ "recorded_at": "2026-12-02",
+ "source_repo": "FedorMilovanov/gb-is-my-strength",
+ "product_ref": "090b890f59",
+ "why": "Две строки допуска ссылаются на файлы, которых нет среди 31 дословного свидетеля: одна — на файл продукта вне корпуса перелокализации, другая — на файл AuditRepo. Проверены отдельно, чтобы locator не оставался непроверенным.",
+ "rows": [
+  {
+   "id": "C4-06",
+   "file": "src/components/article-pilots/gill-part4/GillPart4HeaderHero.astro",
+   "checked_against": "product main 090b890f",
+   "observed": "«Даниэля Уитби» — 1 вхождение (строка 16)",
+   "counterpart": {
+    "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+    "observed": "«Дэниелу/Дэниелом» — 3 вхождения"
+   },
+   "also": {
+    "file": "src/components/article-pilots/gill-part4/GillPart4PageHead.astro",
+    "observed": "«Даниэль/Даниэля» — 3 вхождения (meta, OG, JSON-LD)"
+   },
+   "verdict": "подтверждено; фамилия «Уитби» в обоих файлах пишется одинаково, расходится имя"
+  },
+  {
+   "id": "C4-15",
+   "file": "projects/gb-is-my-strength/WORK_QUEUE.md",
+   "line": 153,
+   "checked_against": "AuditRepo main",
+   "observed": "строка 153 — запись GILL-SLUG-NUMBERING-LEGACY об инверсии номеров частей в URL",
+   "verdict": "подтверждено; в продукте файла WORK_QUEUE.md нет, поэтому строка помечена как источник AuditRepo"
+  },
+  {
+   "id": "C4-13",
+   "file": "src/pages/articles/lot-i-sodom/index.astro",
+   "line": 27,
+   "checked_against": "product main e52ae5a4",
+   "observed": "<span data-pagefind-meta=\"author\" hidden>Фёдор Милованов</span> — без роли",
+   "scope_correction": "грепом по всему src найдено 41 вхождение pagefind-meta=\"author\": 26 «Автор-редактор: …», 5 «Редактор: …», 8 без роли. Прежняя формулировка «как все остальные маршруты» неверна: без роли ещё семь файлов — src/pages/podrostok-za-kadrom/index.astro, src/pages/otstupniki/index.astro, src/components/article-pilots/{teen-series/TeenSeriesArticlePage,pastor-series/PastorSeriesArticlePage,genesis6/Genesis6ArticlePage,apostasy-series/ApostasySeriesArticlePage}.astro и src/components/about/AboutArticle.astro",
+   "about_exception": "AboutArticle.astro — страница-профиль автора, там имя без роли допустимо по смыслу; в область дефекта не включаю",
+   "verdict": "подтверждено, область расширена с одного маршрута до семи страниц"
+  },
+  {
+   "id": "C4-16",
+   "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+   "line": 649,
+   "checked_against": "product main e52ae5a4",
+   "observed": "в навигации «Дальше по серии · 6 из 6 · ~8 мин» ведёт на «Справочник по Гиллу»",
+   "counterpart": {
+    "file": "src/components/article-pilots/gill-series/gillSeriesData.ts",
+    "observed": "readingTime: \"15 мин\" (строка 103) для того же маршрута; readingProgressPartMin: 15 (строка 264); readingProgressTotalMin: 239 (строка 116)"
+   },
+   "verdict": "противоречие 8 против 15 подтверждено на текущем main, а не только на якоре"
+  }
+ ],
+ "gate": "verify-evidence.py проверяет, что каждый файл из locator строки допуска либо среди перелокализованных свидетелей, либо существует в этом репозитории, либо записан здесь с результатом проверки"
+}

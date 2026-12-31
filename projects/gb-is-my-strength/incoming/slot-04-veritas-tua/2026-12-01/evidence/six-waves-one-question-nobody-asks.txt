@@ -1,0 +1,58 @@
+A. DOES ANYTHING TURN WORDS INTO MINUTES?
+   scripts scanned : 584
+   rate arithmetic : 1
+     scripts/pastor-series-guards-dist.js: wpm
+
+B. DOES ANYTHING COMPARE DECLARED TO COMPUTED?
+   comparisons     : 0
+
+C. THE 180 OCCURRENCES IN audit-pro.js
+   occurrences of «180» : 5
+     // `_legacy` d
+     'js/sea
+     // We deliberately keep the slice small (≤180) to avoid spilli
+     for (
+     const hasEnabledQuiz = /features\s*:\s*\{[\s\S]{0,1800}?quiz\s*:\s*\{[
+   -> none is a reading rate; MAX_DESC and regex slice bounds
+
+C2. THE ONE GUARD THAT COMPARES FIVE SURFACES — AND WHAT IT DOES NOT DO
+   G-6 present                        : True
+     compares data/series.json registry : True
+     compares MDX frontmatter           : True
+     compares dist data-gbs2-part-min   : True
+     compares landing SITE_CONFIG       : True
+     compares rendered dossier byline   : True
+   ever computes minutes from words   : False
+   pastor core readingTime total      : 157  (file comment: «honest 200-wpm recalculation, core 157 + dossier 15»)
+   -> the 200-wpm recalculation was done ONCE by hand and written into the
+      registry; G-6 has compared copies to each other ever since.
+
+D. THE wordCount CHECKS THAT DO EXIST
+   scripts/article-native-contract-audit.js     compares to a baseline: True
+   scripts/astro-about-pilot-audit.js           compares to a baseline: False
+   -> parity against a copy, which is the copy-against-copy check §BA names
+
+E. GATE 33
+   exit code       : 0
+   links asserted  : 9
+   links unbroken  : 9
+
+F. THE SIX WAVES
+   waves represented : ['AU', 'AV', 'AW', 'AX', 'AY', 'AZ']
+
+control A — no script converts words to minutes (1 mention(s), prose only) : OK
+control B — no script compares declared to computed (0) : OK
+control C — «180» appears 5 times and none is a reading rate : OK
+control D — the wordCount checks compare against a baseline copy : OK
+control E — gate 33 returns 0 with 9 links all unbroken : OK
+control F — all six waves present (['AU', 'AV', 'AW', 'AX', 'AY', 'AZ']) : OK
+control G — G-6 compares five surfaces, never a computed value (total 157, no word arithmetic) : OK
+
+VERDICT: §BA holds. The one test that decides it — does anything divide
+         words by a reading rate — returns zero over the whole scripts tree,
+         while the wordCount checks that do exist compare a page to a
+         baseline copy. Gate 33 keeps all nine links between the six waves
+         executable and returns 0, so the synthesis is not prose about
+         prose: each arrow is a check.
+         What I do not repeat: «the fix is one change». §BA lists six
+         decisions, and collapsing them would be the same error.

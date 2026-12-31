@@ -1,0 +1,413 @@
+{
+ "probe": "w19dataprice",
+ "anchor": "025b9b24",
+ "viewport": "390x844",
+ "question": "is the type-card data-price read by any consumer (PROBIT WAVE14 §5 claims :2495 calcDecorHint)?",
+ "phases": {
+  "p0_baseline": {
+   "result": "5 600 ₽",
+   "resultCollapsed": "5 600 ₽",
+   "hint": "calc-decor-hint",
+   "typeCards": [
+    {
+     "t": "biscuit",
+     "p": "2800",
+     "sel": true
+    },
+    {
+     "t": "bento",
+     "p": "1600",
+     "sel": false
+    },
+    {
+     "t": "bentomaxi",
+     "p": "3000",
+     "sel": false
+    },
+    {
+     "t": "cake3d",
+     "p": "5000",
+     "sel": false
+    }
+   ],
+   "decorCards": [
+    {
+     "p": "0",
+     "sel": true,
+     "label": "Базовый декор"
+    },
+    {
+     "p": "1000",
+     "sel": false,
+     "label": "Авторский декор"
+    }
+   ],
+   "reads": [],
+   "selectOptCalls": [],
+   "getAttr": [
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card se",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt",
+     "group": "calcDecor"
+    }
+   ]
+  },
+  "pA_type_2800_to_9999_then_click": {
+   "result": "5 600 ₽",
+   "resultCollapsed": "5 600 ₽",
+   "hint": "calc-decor-hint",
+   "typeCards": [
+    {
+     "t": "biscuit",
+     "p": "9999",
+     "sel": true
+    },
+    {
+     "t": "bento",
+     "p": "1600",
+     "sel": false
+    },
+    {
+     "t": "bentomaxi",
+     "p": "3000",
+     "sel": false
+    },
+    {
+     "t": "cake3d",
+     "p": "5000",
+     "sel": false
+    }
+   ],
+   "decorCards": [
+    {
+     "p": "0",
+     "sel": true,
+     "label": "Базовый декор"
+    },
+    {
+     "p": "1000",
+     "sel": false,
+     "label": "Авторский декор"
+    }
+   ],
+   "reads": [
+    {
+     "how": "dataset.price",
+     "el": "BUTTON.calc-opt selected",
+     "dataType": "",
+     "dataPrice": "0",
+     "group": "calcFill",
+     "stack": "    at updateCalc (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:63453) |     at selectCakeType (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6"
+    },
+    {
+     "how": "dataset.price",
+     "el": "BUTTON.calc-opt selected",
+     "dataType": "",
+     "dataPrice": "0",
+     "group": "calcDecor",
+     "stack": "    at calcDecorSurcharge (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:13056) |     at updateCalc (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b57"
+    }
+   ],
+   "selectOptCalls": [],
+   "getAttr": [
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcFill"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card se",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt",
+     "group": "calcDecor"
+    }
+   ]
+  },
+  "pB_decor_1000_to_7000_then_click": {
+   "result": "~ 12 600 ₽",
+   "resultCollapsed": "~ 12 600 ₽",
+   "hint": "calc-decor-hint visible",
+   "typeCards": [
+    {
+     "t": "biscuit",
+     "p": "2800",
+     "sel": true
+    },
+    {
+     "t": "bento",
+     "p": "1600",
+     "sel": false
+    },
+    {
+     "t": "bentomaxi",
+     "p": "3000",
+     "sel": false
+    },
+    {
+     "t": "cake3d",
+     "p": "5000",
+     "sel": false
+    }
+   ],
+   "decorCards": [
+    {
+     "p": "0",
+     "sel": false,
+     "label": "Базовый декор"
+    },
+    {
+     "p": "7000",
+     "sel": true,
+     "label": "Авторский декор"
+    }
+   ],
+   "reads": [
+    {
+     "how": "dataset.price",
+     "el": "BUTTON.calc-opt selected",
+     "dataType": "",
+     "dataPrice": "7000",
+     "group": "calcDecor",
+     "stack": "    at selectOpt (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:105188) |     at window.selectOpt (eval at evaluate (:302:30), <anonymous>:1:113) |     at HTMLB"
+    },
+    {
+     "how": "dataset.price",
+     "el": "BUTTON.calc-opt selected",
+     "dataType": "",
+     "dataPrice": "0",
+     "group": "calcFill",
+     "stack": "    at updateCalc (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:63453) |     at selectOpt (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:10"
+    },
+    {
+     "how": "dataset.price",
+     "el": "BUTTON.calc-opt selected",
+     "dataType": "",
+     "dataPrice": "7000",
+     "group": "calcDecor",
+     "stack": "    at calcDecorSurcharge (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:13056) |     at updateCalc (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b57"
+    }
+   ],
+   "selectOptCalls": [
+    "calcDecor"
+   ],
+   "getAttr": [
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcFill"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card se",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    }
+   ]
+  },
+  "pC_type_price_0_while_hint_visible_then_click": {
+   "result": "~ 12 600 ₽",
+   "resultCollapsed": "~ 12 600 ₽",
+   "hint": "calc-decor-hint visible",
+   "typeCards": [
+    {
+     "t": "biscuit",
+     "p": "0",
+     "sel": true
+    },
+    {
+     "t": "bento",
+     "p": "1600",
+     "sel": false
+    },
+    {
+     "t": "bentomaxi",
+     "p": "3000",
+     "sel": false
+    },
+    {
+     "t": "cake3d",
+     "p": "5000",
+     "sel": false
+    }
+   ],
+   "decorCards": [
+    {
+     "p": "0",
+     "sel": false,
+     "label": "Базовый декор"
+    },
+    {
+     "p": "7000",
+     "sel": true,
+     "label": "Авторский декор"
+    }
+   ],
+   "reads": [
+    {
+     "how": "dataset.price",
+     "el": "BUTTON.calc-opt selected",
+     "dataType": "",
+     "dataPrice": "0",
+     "group": "calcFill",
+     "stack": "    at updateCalc (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:63453) |     at selectCakeType (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6"
+    },
+    {
+     "how": "dataset.price",
+     "el": "BUTTON.calc-opt selected",
+     "dataType": "",
+     "dataPrice": "7000",
+     "group": "calcDecor",
+     "stack": "    at calcDecorSurcharge (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6:1:13056) |     at updateCalc (http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b57"
+    }
+   ],
+   "selectOptCalls": [],
+   "getAttr": [
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcFill"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card se",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "DIV.calc-opt calc-type-card",
+     "group": "calcType"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt",
+     "group": "calcDecor"
+    },
+    {
+     "how": "getAttribute",
+     "el": "BUTTON.calc-opt selected",
+     "group": "calcDecor"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "typeCardReads_phaseA": 0,
+  "typeCardReads_phaseC": 0,
+  "selectOptCalls_phaseA": 0,
+  "selectOptCalls_phaseC": 0,
+  "getAttrReads_phaseA": 4,
+  "anyRead_phaseB": 3,
+  "decorRead_phaseB": 2,
+  "hint_p0": "calc-decor-hint",
+  "hint_pA": "calc-decor-hint",
+  "hint_pB": "calc-decor-hint visible",
+  "hint_pC": "calc-decor-hint visible",
+  "result_p0": "5 600 ₽",
+  "result_pA": "5 600 ₽",
+  "result_pB": "~ 12 600 ₽",
+  "result_pC": "~ 12 600 ₽"
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "initial": [
+  "p01",
+  "v01",
+  "p02",
+  "p03",
+  "v02",
+  "p04",
+  "p05",
+  "v03",
+  "p06",
+  "p07",
+  "v04",
+  "p08",
+  "p09",
+  "v05",
+  "p10",
+  "p11",
+  "v06",
+  "p12",
+  "p13",
+  "v07",
+  "p14",
+  "p15",
+  "v08",
+  "p16",
+  "p17",
+  "v09",
+  "p18",
+  "p19",
+  "v10",
+  "p22",
+  "p23",
+  "v11",
+  "p24",
+  "p25",
+  "v12",
+  "p26",
+  "p27",
+  "v13",
+  "p28",
+  "p29",
+  "v14",
+  "p30",
+  "v15",
+  "v16"
+ ],
+ "filter_photo": {
+  "count": 28,
+  "first": [
+   "p01",
+   "p02",
+   "p03",
+   "p04",
+   "p05",
+   "p06"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "photo"
+ },
+ "filter_video": {
+  "count": 16,
+  "first": [
+   "v01",
+   "v02",
+   "v03",
+   "v04",
+   "v05",
+   "v06"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "video"
+ },
+ "filter_wedding": {
+  "count": 2,
+  "first": [
+   "p11",
+   "v12"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "wedding"
+ },
+ "filter_bento": {
+  "count": 8,
+  "first": [
+   "p08",
+   "v06",
+   "p12",
+   "v07",
+   "p19",
+   "p23"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "bento"
+ },
+ "filter_3d": {
+  "count": 12,
+  "first": [
+   "p01",
+   "v01",
+   "p03",
+   "p04",
+   "p10",
+   "v08"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "3d"
+ },
+ "filter_meringue": {
+  "count": 2,
+  "first": [
+   "p17",
+   "p25"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "meringue"
+ },
+ "filter_pavlova": {
+  "count": 2,
+  "first": [
+   "p26",
+   "p28"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "pavlova"
+ },
+ "filter_bday": {
+  "count": 33,
+  "first": [
+   "p01",
+   "v01",
+   "p02",
+   "p03",
+   "v02",
+   "p04"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "bday"
+ },
+ "filter_all": {
+  "count": 44,
+  "first": [
+   "p01",
+   "v01",
+   "p02",
+   "p03",
+   "v02",
+   "p04"
+  ],
+  "pressed": "true",
+  "active": true,
+  "focus": "all"
+ },
+ "video": {
+  "root": true,
+  "videoEl": {
+   "src": "",
+   "poster": "http://localhost:8899/img/gallery/video-01-knigi-poster.webp",
+   "paused": true,
+   "ready": 0,
+   "muted": true,
+   "controls": false,
+   "w": 0,
+   "h": 0
+  },
+  "activeHtml": "<div class=\"lb-media-wrap\"><video class=\"lb-media\" src=\"/img/gallery/videos/video-04-eclair.mp4\" poster=\"/img/gallery/video-04-eclair-poster.webp\" loop=\"\" playsinline=\"\" preload=\"auto\" controls=\"\"></video><div class=\"lb-video-hint\">Видео</div></div>",
+  "counter": "11 / 44"
+ },
+ "play": {
+  "played": true,
+  "paused": false,
+  "ready": 4
+ },
+ "errors": []
+}

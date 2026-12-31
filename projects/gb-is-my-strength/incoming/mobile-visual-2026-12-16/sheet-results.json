@@ -1,0 +1,38 @@
+[
+  {
+    "name": "short-top",
+    "startScroll": 0,
+    "dy": 50,
+    "state": {
+      "open": true,
+      "aria": "false",
+      "active": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "scrollLocked": "1",
+      "bodyOverflow": "hidden"
+    }
+  },
+  {
+    "name": "long-top",
+    "startScroll": 0,
+    "dy": 150,
+    "state": {
+      "open": false,
+      "aria": "true",
+      "active": "<button type=\"button\" class=\"mobile-btoc-section\" id=\"mobPartTocBtn\" data-gb-activation-boundary=\"1\" aria-controls=\"partTocOverlay\" aria-expanded=\"false\" aria-h",
+      "scrollLocked": null,
+      "bodyOverflow": "clip visible"
+    }
+  },
+  {
+    "name": "long-scrolled",
+    "startScroll": 300,
+    "dy": 150,
+    "state": {
+      "open": true,
+      "aria": "false",
+      "active": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "scrollLocked": "1",
+      "bodyOverflow": "hidden"
+    }
+  }
+]

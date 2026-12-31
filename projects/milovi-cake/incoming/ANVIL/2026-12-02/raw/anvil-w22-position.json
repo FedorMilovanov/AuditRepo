@@ -1,0 +1,323 @@
+{
+ "probe": "wave22-position",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "note": "one fresh context per cell; consent wall open; lock flag verified around every gesture",
+ "rows": [
+  {
+   "path": "/prigorody/",
+   "cells": [
+    {
+     "cell": "1a wheel at scrollY 0, pointer y=400 (over the dialog)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "1b wheel after programmatic scrollTo(0,300) settled",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 300,
+     "after": 300,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "1c wheel after one PageDown",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 612,
+     "after": 612,
+     "delta": 0,
+     "lockedAfter": true,
+     "scrollYBeforeWheel": 612
+    },
+    {
+     "cell": "2 wheel #1 (no reset between)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "2 wheel #2 (no reset between)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "2 wheel #3 (no reset between)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "3a wheel at y=100 (overlay, above the dialog box)",
+     "at": 100,
+     "hit": "div.mc-consent-overlay",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "3b wheel at y=400 (inside the dialog box)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "4a real finger drag 700->200 at scrollY 0",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "4b real finger drag after a settled scrollTo(0,300)",
+     "before": 300,
+     "after": 300,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "5 finger tap at y=700 (whatever element is there)",
+     "at": 700,
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "note": "page.touchscreen.tap (no drag primitive)",
+     "lockedAfter": false
+    }
+   ],
+   "dialogBox": {
+    "y": 374,
+    "h": 470
+   }
+  },
+  {
+   "path": "/prigorody/murino/",
+   "cells": [
+    {
+     "cell": "1a wheel at scrollY 0, pointer y=400 (over the dialog)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 600,
+     "delta": 600,
+     "lockedAfter": true
+    },
+    {
+     "cell": "1b wheel after programmatic scrollTo(0,300) settled",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 300,
+     "after": 900,
+     "delta": 600,
+     "lockedAfter": true
+    },
+    {
+     "cell": "1c wheel after one PageDown",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 598,
+     "after": 1198,
+     "delta": 600,
+     "lockedAfter": true,
+     "scrollYBeforeWheel": 598
+    },
+    {
+     "cell": "2 wheel #1 (no reset between)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 600,
+     "delta": 600,
+     "lockedAfter": true
+    },
+    {
+     "cell": "2 wheel #2 (no reset between)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 600,
+     "after": 1200,
+     "delta": 600,
+     "lockedAfter": true
+    },
+    {
+     "cell": "2 wheel #3 (no reset between)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 1200,
+     "after": 1200,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "3a wheel at y=100 (overlay, above the dialog box)",
+     "at": 100,
+     "hit": "div.mc-consent-overlay",
+     "before": 0,
+     "after": 600,
+     "delta": 600,
+     "lockedAfter": true
+    },
+    {
+     "cell": "3b wheel at y=400 (inside the dialog box)",
+     "at": 400,
+     "hit": "section#mc-consent-dialog.mc-consent-dialog",
+     "before": 0,
+     "after": 600,
+     "delta": 600,
+     "lockedAfter": true
+    },
+    {
+     "cell": "4a real finger drag 700->200 at scrollY 0",
+     "before": 0,
+     "after": 709,
+     "delta": 709,
+     "lockedAfter": true
+    },
+    {
+     "cell": "4b real finger drag after a settled scrollTo(0,300)",
+     "before": 300,
+     "after": 765,
+     "delta": 465,
+     "lockedAfter": true
+    },
+    {
+     "cell": "5 finger tap at y=700 (whatever element is there)",
+     "at": 700,
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "note": "page.touchscreen.tap (no drag primitive)",
+     "lockedAfter": false
+    }
+   ],
+   "dialogBox": {
+    "y": 374,
+    "h": 470
+   }
+  },
+  {
+   "path": "/gallery/",
+   "cells": [
+    {
+     "cell": "1a wheel at scrollY 0, pointer y=400 (over the dialog)",
+     "at": 400,
+     "hit": "h2#mc-consent-title.mc-consent-title",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "1b wheel after programmatic scrollTo(0,300) settled",
+     "at": 400,
+     "hit": "h2#mc-consent-title.mc-consent-title",
+     "before": 300,
+     "after": 300,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "1c wheel after one PageDown",
+     "at": 400,
+     "hit": "h2#mc-consent-title.mc-consent-title",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true,
+     "scrollYBeforeWheel": 0
+    },
+    {
+     "cell": "2 wheel #1 (no reset between)",
+     "at": 400,
+     "hit": "h2#mc-consent-title.mc-consent-title",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "2 wheel #2 (no reset between)",
+     "at": 400,
+     "hit": "h2#mc-consent-title.mc-consent-title",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "2 wheel #3 (no reset between)",
+     "at": 400,
+     "hit": "h2#mc-consent-title.mc-consent-title",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "3a wheel at y=100 (overlay, above the dialog box)",
+     "at": 100,
+     "hit": "div.mc-consent-overlay",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "3b wheel at y=400 (inside the dialog box)",
+     "at": 400,
+     "hit": "h2#mc-consent-title.mc-consent-title",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "4a real finger drag 700->200 at scrollY 0",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "4b real finger drag after a settled scrollTo(0,300)",
+     "before": 300,
+     "after": 300,
+     "delta": 0,
+     "lockedAfter": true
+    },
+    {
+     "cell": "5 finger tap at y=700 (whatever element is there)",
+     "at": 700,
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "note": "page.touchscreen.tap (no drag primitive)",
+     "lockedAfter": true
+    }
+   ],
+   "dialogBox": {
+    "y": 336,
+    "h": 508
+   }
+  }
+ ]
+}

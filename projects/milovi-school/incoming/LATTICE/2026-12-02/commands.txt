@@ -1,0 +1,5 @@
+# LATTICE milovi-school pass, 2026-12-02 (exact anchor 9a0b52e6bcfda5635694b83cf2ec88150b7901e6)
+sed -n '70,115p' /tmp/cinnabar/school/src/data/entityGraph.ts   # :92 hardcoded "158 материалов"
+grep -n 'target={100}' /tmp/cinnabar/school/src/components/StatsBar.tsx  # :171
+grep -RIn 'plunger pâte|panande|panade' /tmp/cinnabar/school/src/data  # typo census (5x panande / 15x panade)
+# No School build run locally: sandbox Node 22.22.3 < engines >=22.23.4. Build PASS is CINNABAR peer-reported.

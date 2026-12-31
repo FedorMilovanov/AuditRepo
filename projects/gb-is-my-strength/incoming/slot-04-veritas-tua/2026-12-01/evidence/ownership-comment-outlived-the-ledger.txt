@@ -1,0 +1,30 @@
+A. / in migration/page-ownership.json
+   owner   : astro
+   status  : production-dist
+   copier comment at the home branch says: 'root index.html is public and not Astro-owned yet'
+   comment present          : True
+   existsSync(distIndex) guard: True
+
+B. copier dry-run ledger (the product's own accounting)
+   files copied     : 1084
+   .html copied     : 6
+   index.html copied: 2
+      index.html -> index.html
+      konfessii/russkij-baptizm/_app/index.html -> konfessii/russkij-baptizm/_app/index.html
+
+C. astro-owned root shadows: 52  (this is §BL's 52)
+   reachable by the skip rule : 51
+   never walked at all        : 1 -> /rodosloviye/
+
+D. the two scenarios, differing only in dist/index.html
+   astro built the home  -> files copied 1083, legacy home delivered: False
+   astro did NOT         -> files copied 1084, legacy home delivered: True
+
+VERDICT
+  §BL's conclusion holds in a healthy build, and it holds for the wrong reason:
+  the 52 astro-owned shadows are skipped by the ownership rule, but the
+  home page is protected by `fs.existsSync(distIndex)`, because astro:build
+  always produces it. The ownership rule never gets to decide.
+  The branch underneath is documented as alive ('not Astro-owned yet') and is
+  dead. Forcing it dead-to-live delivers the legacy home into dist: measured
+  1084 files with the legacy shadow, 1083 without.

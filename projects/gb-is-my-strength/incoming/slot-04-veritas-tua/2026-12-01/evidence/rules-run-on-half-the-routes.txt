@@ -1,0 +1,32 @@
+WHO CHECKS THE 113 DELIVERED ROUTES
+  astro routes in the registry                  : 113
+    with a root shadow  -> in audit-pro corpus  : 52
+    with NO root shadow -> distOnly, skipped    : 61
+  audit-pro guard functions (iterate sourcePages): 140
+    so the 61 are subject to      : 0 of them
+  audit-pro prints the gap as a note             : True
+    the sentence                                 : “…N committed source shadows + M dist-only routes delegated to mandatory production contracts”
+
+THE 'MANDATORY PRODUCTION CONTRACTS' THAT RECEIVE THEM
+  dist-publication-audit.js names explicitly     : 17 files
+    of which a registered astro route           : 17
+    routes left unnamed                         : 96
+  rules that iterate every HTML in dist          : 1
+    what they check                             : ['CSP meta tag']
+  alt checked anywhere on the dist side          : False
+  viewport checked anywhere on the dist side     : True
+
+THE 61 ARE REAL PAGES, NOT EMPTY STUBS
+  reachable delivered sources                    : 61
+  visible words per page: min 122, median 806, max 6723
+  pages with < 100 words                         : 0
+
+THE SPLIT
+  routes a shadow rule can reach                  : 52  (46%)
+  routes only a CSP meta tag touches              : 61
+
+control A — the 61 really have no root HTML : OK (61 + 52 = 113)
+control B — audit-pro really skips them (`continue` in the corpus builder) : OK (skip branch True, 140 guards)
+control C — the dist gate names few routes and its only universal rule is CSP : OK (17 named, universal ['CSP meta tag'], alt-on-dist False)
+control D — the 52 shadowed routes really are covered, so this is a split not a void : OK (52)
+control E — the delivered side is measurable and non-trivial : OK (61 sources, max 6723 words)

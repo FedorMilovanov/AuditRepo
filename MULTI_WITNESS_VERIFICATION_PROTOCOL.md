@@ -57,6 +57,19 @@ Useful when it proves introduction, recurrence, prior repair, supersession or wh
 
 A proposal does **not** become active work just because it is technically attractive. Verification must connect it to a real Product requirement, risk, missing capability, measurable cost or repeated failure mode.
 
+## Приёмка научного текста и первоисточников
+
+Когда предмет аудита — исследование, историческая атрибуция, перевод или содержательная рукопись, технический PASS означает только проверенное машинное свойство; **он не удостоверяет истинность аргумента, точность цитаты и готовность к публикации**.
+
+- Для спорного утверждения различать оригинальный скан, точную транскрипцию, вторичную передачу и реконструкцию; фиксировать издание и локатор, а при недоступности первоисточника сохранять явный `HOLD` / `QUOTE_RISK`, а не присваивать ему PASS.
+- Подтверждённая поправка применяется **в действующем утверждении по месту использования**. Одной пометки `CORRECTION` в шапке недостаточно, если основной абзац по-прежнему повторяет опровергнутую цитату или тезис. Историю исправления сохраняют адресно, без множества повторяющихся предупреждений.
+- При межагентном синтезе отдельно проверять исходные свидетельства, точные HEAD, пересечения изменённых файлов, владельца читательской рукописи и статус `publicationEligible` / прав; исследовательское досье не принимается автоматически как исправление книги.
+- Для счётчиков, валидаторов и синхронизации проверять **сам измерительный метод** на заявленной ОС/кодировке/режиме сборки. Ложный PASS, полученный из неверного обхода путей, запрещено использовать для слияния; счётчики переснимать их штатным производителем, не подгонять вручную.
+
+Это критерии качества существующей приёмки, **не отдельная Research-матрица, новый обязательный отчёт или глобальный CI-гейт**. Непроверенные научные разногласия могут оставаться ограниченно открытыми без объявления ложного «нуля».
+
+---
+
 ## Status guidance
 
 - `raw` — observation/proposal only.
@@ -95,12 +108,13 @@ After that, absorbed symptom rows leave MASTER; they do not remain forever as cl
 
 Use specific labels as applicable: `verified-source`, `verified-build`, `verified-artifact`, `verified-browser`, `verified-production-like-dist`, `verified-live`, `verified-lifecycle`, `current-confirmed-for-work`, `necessary-improvement`, `systemic-root`, `audit-drift`, `wrong-build`, `stale`, `invalid`.
 
-Do not write only `verified` without saying what was witnessed and what decision it supports.
+Do not write only `verified` without saying what was witnessed and what decision it supports. Bind artifact/runtime evidence to the exact source/build identity (or clearly mark it unattributed), command/input, relevant environment and measured output. A gate's own PASS is not a witness for an unmeasured condition: for disputed/high-risk validation, use a distinguishing negative control when feasible (e.g. missing reference/input must not silently regenerate its own baseline and pass). Separate source/module execution from actual build and live evidence. When a measurement is disputed or unexpected, verify the instrument before publishing: use the narrowest reliable search (generated/template values are not necessarily literals), real system payloads, a nonempty expected population, and both orderings for mixed-message predicates where relevant. Check affected source values after meaningful owner-file changes, not merely the path list. These are targeted controls, not additional universal gates.
 
 ## Anti-patterns
 
 - requiring three agents for every normal task;
 - treating agent count as independence;
+- leaving active repair instructions, candidate rows or machine statuses after a claim was withdrawn; preserve history, but reconcile operative fields before admission;
 - promoting a nice-to-have refactor to MASTER without proving necessity;
 - requiring live deployment for a source-only claim;
 - reopening legacy because Product HEAD moved;

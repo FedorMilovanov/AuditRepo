@@ -1,0 +1,122 @@
+[
+  {
+    "name": "landing",
+    "w": 320,
+    "h": 640,
+    "status": 200,
+    "data": {
+      "href": "/baptisty-rossii/noch-na-kure/",
+      "text": "1. Воронин и ночь на Куре\n18 мин",
+      "card": {
+        "width": 288,
+        "height": 139.6875,
+        "x": 16,
+        "y": 284.9375
+      },
+      "span": {
+        "width": 62,
+        "height": 119.6875,
+        "x": 26,
+        "y": 294.9375
+      },
+      "title": {
+        "width": 62,
+        "height": 94.375,
+        "x": 26,
+        "y": 294.9375
+      },
+      "imageDisplay": "none",
+      "columns": "62px 194px",
+      "display": "grid"
+    },
+    "navigation": "http://127.0.0.1:8765/baptisty-rossii/noch-na-kure/",
+    "link": "/baptisty-rossii/noch-na-kure/"
+  },
+  {
+    "name": "landing",
+    "w": 390,
+    "h": 844,
+    "status": 200,
+    "data": {
+      "href": "/baptisty-rossii/noch-na-kure/",
+      "text": "1. Воронин и ночь на Куре\n18 мин",
+      "card": {
+        "width": 358,
+        "height": 139.6875,
+        "x": 16,
+        "y": 313.890625
+      },
+      "span": {
+        "width": 62,
+        "height": 119.6875,
+        "x": 26,
+        "y": 323.890625
+      },
+      "title": {
+        "width": 62,
+        "height": 94.375,
+        "x": 26,
+        "y": 323.890625
+      },
+      "imageDisplay": "none",
+      "columns": "62px 264px",
+      "display": "grid"
+    },
+    "navigation": "http://127.0.0.1:8765/baptisty-rossii/noch-na-kure/",
+    "link": "/baptisty-rossii/noch-na-kure/"
+  },
+  {
+    "name": "landing",
+    "w": 844,
+    "h": 390,
+    "status": 200,
+    "data": {
+      "href": "/baptisty-rossii/noch-na-kure/",
+      "text": "1. Воронин и ночь на Куре\n18 мин",
+      "card": {
+        "width": 812,
+        "height": 175.65625,
+        "x": 16,
+        "y": 249.40625
+      },
+      "span": {
+        "width": 62,
+        "height": 155.65625,
+        "x": 26,
+        "y": 259.40625
+      },
+      "title": {
+        "width": 62,
+        "height": 127.40625,
+        "x": 26,
+        "y": 259.40625
+      },
+      "imageDisplay": "none",
+      "columns": "62px 718px",
+      "display": "grid"
+    },
+    "navigation": "http://127.0.0.1:8765/baptisty-rossii/noch-na-kure/",
+    "link": "/baptisty-rossii/noch-na-kure/"
+  },
+  {
+    "name": "chapter",
+    "w": 320,
+    "h": 640,
+    "status": 200,
+    "error": "TimeoutError: locator.tap: Timeout 3500ms exceeded.\nCall log:\n  - waiting for locator('#gbs2Bbar')\n"
+  },
+  {
+    "name": "chapter",
+    "w": 390,
+    "h": 844,
+    "status": 200,
+    "error": "TimeoutError: locator.tap: Timeout 3500ms exceeded.\nCall log:\n  - waiting for locator('#gbs2Bbar')\n"
+  },
+  {
+    "name": "chapter",
+    "w": 844,
+    "h": 390,
+    "status": 200,
+    "error": "TimeoutError: locator.tap: Timeout 3500ms exceeded.\nCall log:\n  - waiting for locator('#gbs2Bbar')\n"
+  }
+]

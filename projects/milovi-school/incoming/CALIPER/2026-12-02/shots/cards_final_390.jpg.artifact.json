@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 1,
+ "path": "projects/milovi-school/incoming/CALIPER/2026-12-02/shots/cards_final_390.jpg",
+ "sha256": "8b074029edeee6799c787a492ff23ed9c6e3858a14943b2cf286efea5a04b9a5",
+ "sizeBytes": 115147,
+ "purpose": "Home /categories/ cards at 390x844 with real Cormorant metrics: the eyebrow badge row is 0% visible and the fourth card title is 56% visible inside an overflow-hidden card (CALIPER-MS-02).",
+ "provenance": "CALIPER local Chromium 153.0.8010.0 capture of the Milovi_School dist build at 9a0b52e6bcfda5635694b83cf2ec88150b7901e6, served from 127.0.0.1:8090 on 2026-12-02; downscaled to 760px and re-encoded to JPEG q82 from the original PNG.",
+ "retention": "Keep with this intake package as the visual witness for the cited finding; superseded only by a re-capture at a newer anchor."
+}

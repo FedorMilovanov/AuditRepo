@@ -1,0 +1,98 @@
+{
+  "wave": 27,
+  "product": "milovi-cake",
+  "anchor_at_start": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "anchor_measured": "209ca4b7f2663ad3bed0322a53629d1471f06380",
+  "date": "2026-12-03",
+  "viewport": "769 / 800 / 900 / 1200 / 1440 / 1920 desktop, 390 mobile, DPR2, /tmp/mc on :8081 (gzip)",
+
+  "stance": "The product's newest change was investigated looking to break it. It survived - and measuring it exposed a small pre-existing waste sitting in the same markup.",
+
+  "headline": "Above 768px the homepage fetches and decodes a 38 041-byte AVIF that CSS hides and that can never paint",
+
+  "the_defect": {
+    "asset": "/img/hero-poster-cake.avif",
+    "weight_bytes": 38041,
+    "intrinsic": "790x1087",
+    "css": "css/final-fixes.css:1671 -> .hero-art { display: none; } ; revealed only inside @media (max-width: 768px) at line 1683",
+    "markup": "index.html:641-649, <picture> with AVIF source, WebP source, JPEG <img fetchpriority=\"high\" decoding=\"async\">",
+    "measured": "display:none, rendered box 0x0, element.complete true, naturalWidth 790, transferSize 38041 on EVERY desktop width tested",
+    "widths": [
+      { "vw": 769, "display": "none", "rendered": "0x0", "bytes": 38041 },
+      { "vw": 800, "display": "none", "rendered": "0x0", "bytes": 38041 },
+      { "vw": 900, "display": "none", "rendered": "0x0", "bytes": 38041 },
+      { "vw": 1200, "display": "none", "rendered": "0x0", "bytes": 38041 },
+      { "vw": 1440, "display": "none", "rendered": "0x0", "bytes": 38041 },
+      { "vw": 1920, "display": "none", "rendered": "0x0", "bytes": 38041 }
+    ]
+  },
+
+  "why_it_is_not_lazy_saved": {
+    "observation": "53 <img> elements on the homepage but only 3 image requests at 1440",
+    "explanation": "the hidden review thumbnails (.review-filmstrip, 8 of them) and the mobile hero background (.hero-photo-bg at 390) are correctly lazy - they cost 0 bytes",
+    "the_exception": "the poster is the ONLY hidden image that is fetched eagerly, and it carries fetchpriority=\"high\", so it competes for bandwidth with the font the desktop H1 actually needs"
+  },
+
+  "measured_cost_ablation": {
+    "method": "abort /img/hero-poster-cake.* (an asset that cannot paint at these widths), median of 3, Slow-4G latency 150ms / 1.6 Mbps, CPU x4; repeat on cable",
+    "slow4g": [
+      { "vw": 1440, "poster": 2164, "no_poster": 2052, "delta_ms": -112, "lcp_element": "H1" },
+      { "vw": 1024, "poster": 3220, "no_poster": 3092, "delta_ms": -128, "lcp_element": "P" }
+    ],
+    "cable": [
+      { "vw": 1440, "poster": 656, "no_poster": 488, "delta_ms": -168, "lcp_element": "H1" },
+      { "vw": 1024, "poster": 628, "no_poster": 628, "delta_ms": 0, "lcp_element": "P" }
+    ],
+    "bytes": { "with_poster": 490771, "without_poster": 452730, "delta_bytes": -38041 },
+    "honest_reading": "7 of 8 comparisons improve, 1 is flat, none regress. But the 41-line cart lesson applies: the 1024 Slow-4G run has spread 2976-3236, i.e. ~44 ms standard error, so the -128 ms is not separable from noise. The 1440 cable -168 ms is. The robust claim is the BYTES (fixed, deterministic, 38 041) and the fact that an unpaintable asset is on the high-priority path - not a specific millisecond figure."
+  },
+
+  "cross_engine_note": {
+    "webkit_and_gecko": "Chromium fetches <picture><source> inside display:none. WebKit and Gecko historically defer it. So the affected population is Chrome/Edge/Android-Chrome on desktop widths - which is most of it, but not all.",
+    "not_tested": "no real Firefox/Safari run; stated as a limitation, not a measurement"
+  },
+
+  "why_it_matters": {
+    "who": "every desktop and tablet visitor, 769px and wider, on every homepage load",
+    "what": "38 041 bytes fetched and decoded to render nothing, on the highest-priority image request of the page",
+    "scaling": "this was 58 894 bytes before 209ca4b; the AVIF commit halved the waste without eliminating it"
+  },
+
+  "fix": {
+    "preferred": "media-qualify the source so the asset is only fetched where it can paint, e.g. <source media=\"(max-width: 768px)\" type=\"image/avif\" ...> on both sources, or move the whole <picture> behind a template conditional",
+    "not_recommended": "re-adding <link rel=preload> - the product's own gate at scripts/lighthouse_regressions.py explicitly forbids it ('instead of the tested parser discovery') and the commit message says a poster preload measurably delayed the LCP",
+    "gate_gap": "the gate added by 209ca4b checks source order, the AVIF size ceiling (<=40000) and absence of a preload - it does NOT check that the asset is only requested where .hero-art is visible. That is why this survives the gate."
+  },
+
+  "refutations_this_wave": [
+    {
+      "claim": "the new AVIF source double-fetches like the gallery hero (wave 6)",
+      "result": "REFUTED - exactly one request, AVIF chosen, currentSrc /img/hero-poster-cake.avif, no WebP or JPEG fetched. The <picture> is behaving."
+    },
+    {
+      "claim": "the AVIF commit is a perf regression",
+      "result": "REFUTED - mobile LCP 1536 ms with the poster as the LCP element (209 430 px2); / 1492, /meringue-roll/ 1396, /prigorody/gatchina/ 1452 at the new tip. All under the 2500 ms budget, and the desktop waste halved from 58 894 to 38 041 bytes."
+    },
+    {
+      "claim": "the wave-1..19 perf conclusions are stale because the product moved",
+      "result": "REFUTED - re-measured at 209ca4b: the budget still holds with margin."
+    }
+  ],
+
+  "anchor_incident": {
+    "what_happened": "the /tmp/mc clone was left at c02678a, which is the PARENT of the audited anchor 025b9b2. The gzip mirror :8081 serves /tmp/mc directly, so wave 20's date-field measurements ran on a tree one commit behind the anchor.",
+    "does_it_matter_to_wave_20": "NO - verified: 025b9b2 touches js/main.js, sw.js, 15 suburb pages and two test files; it does not touch index.html's form, #cdate, or any cart-form code. The date-field observation is unaffected.",
+    "does_it_matter_to_earlier_waves": "checked the wave-1 files README.md anchors byte-comparisons at 025b9b2, so the earlier waves were measured against the right tree.",
+    "fix": "clone reset to origin/main 209ca4b and left there; all wave-27 numbers are from 209ca4b"
+  },
+
+  "boundaries": [
+    "Chromium only; the WebKit/Gecko deferral is cited as background, not measured.",
+    "Ablation delta in ms is near the noise floor at 1024; only the byte figure is claimed as robust.",
+    "No source file was modified; the poster was observed exactly as shipped at 209ca4b.",
+    "Desktop-only claim: 768px and below the poster is the LCP and is not waste.",
+    "No live re-read of milovicake.ru; the sandbox reaches the gzip mirror only."
+  ],
+
+  "evidence": ["23-desktop-no-poster-1440.png"]
+}

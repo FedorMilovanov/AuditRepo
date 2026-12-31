@@ -1,0 +1,1875 @@
+{
+ "meta": {
+  "probe": "wave23-theme.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T01:58:43.991Z"
+ },
+ "A": [
+  {
+   "route": "/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 12039,
+   "pageErrors": []
+  },
+  {
+   "route": "/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 12039,
+   "pageErrors": []
+  },
+  {
+   "route": "/",
+   "os": "light",
+   "dataTheme": "dark",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(14, 9, 5)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "dark",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить светлую тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "false"
+    },
+    {
+     "set": "dark",
+     "pressed": "true"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 12039,
+   "pageErrors": []
+  },
+  {
+   "route": "/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 12039,
+   "pageErrors": []
+  },
+  {
+   "route": "/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 12039,
+   "pageErrors": []
+  },
+  {
+   "route": "/",
+   "os": "dark",
+   "dataTheme": "dark",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(14, 9, 5)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "dark",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить светлую тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "false"
+    },
+    {
+     "set": "dark",
+     "pressed": "true"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 12039,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "background:#f5f0e8;color-scheme:light",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Переключить тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 334,
+     "y": 20,
+     "w": 32,
+     "h": 32
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 2709,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "background:#f5f0e8;color-scheme:light",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Переключить тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 334,
+     "y": 20,
+     "w": 32,
+     "h": 32
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 2709,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/",
+   "os": "light",
+   "dataTheme": "dark",
+   "rootInlineStyle": "background:#f5f0e8;color-scheme:light",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Переключить тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 334,
+     "y": 20,
+     "w": 32,
+     "h": 32
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 2709,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "background:#f5f0e8;color-scheme:light",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Переключить тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 334,
+     "y": 20,
+     "w": 32,
+     "h": 32
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 2709,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "background:#f5f0e8;color-scheme:light",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Переключить тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 334,
+     "y": 20,
+     "w": 32,
+     "h": 32
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 2709,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/",
+   "os": "dark",
+   "dataTheme": "dark",
+   "rootInlineStyle": "background:#f5f0e8;color-scheme:light",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Переключить тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 334,
+     "y": 20,
+     "w": 32,
+     "h": 32
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 2709,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/murino/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 11427,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/murino/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 11427,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/murino/",
+   "os": "light",
+   "dataTheme": "dark",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(14, 9, 5)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "dark",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить светлую тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "false"
+    },
+    {
+     "set": "dark",
+     "pressed": "true"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 11427,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/murino/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 11427,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/murino/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "light dark",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить тёмную тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "true"
+    },
+    {
+     "set": "dark",
+     "pressed": "false"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 11427,
+   "pageErrors": []
+  },
+  {
+   "route": "/prigorody/murino/",
+   "os": "dark",
+   "dataTheme": "dark",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(14, 9, 5)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "dark",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": {
+    "label": "Включить светлую тему",
+    "title": "Переключить тему",
+    "pressed": null,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false,
+    "pointerEvents": "auto"
+   },
+   "lpBtn": null,
+   "themeOpts": [
+    {
+     "set": "light",
+     "pressed": "false"
+    },
+    {
+     "set": "dark",
+     "pressed": "true"
+    }
+   ],
+   "fnToggleTheme": "function",
+   "fnSetTheme": "function",
+   "fnSyncThemeControls": "function",
+   "antiFoucBlock": null,
+   "consentOpen": true,
+   "docH": 11427,
+   "pageErrors": []
+  },
+  {
+   "route": "/certificates/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": null,
+   "lpBtn": {
+    "label": "Переключить тему",
+    "title": "Светлая / тёмная тема",
+    "pressed": null,
+    "rect": {
+     "x": 330,
+     "y": 10,
+     "w": 40,
+     "h": 40
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "themeOpts": [],
+   "fnToggleTheme": "undefined",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 4112,
+   "pageErrors": []
+  },
+  {
+   "route": "/certificates/",
+   "os": "light",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": null,
+   "lpBtn": {
+    "label": "Переключить тему",
+    "title": "Светлая / тёмная тема",
+    "pressed": null,
+    "rect": {
+     "x": 330,
+     "y": 10,
+     "w": 40,
+     "h": 40
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "themeOpts": [],
+   "fnToggleTheme": "undefined",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 4112,
+   "pageErrors": []
+  },
+  {
+   "route": "/certificates/",
+   "os": "light",
+   "dataTheme": "dark",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(26, 17, 8)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "dark",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": null,
+   "lpBtn": {
+    "label": "Переключить тему",
+    "title": "Светлая / тёмная тема",
+    "pressed": null,
+    "rect": {
+     "x": 330,
+     "y": 10,
+     "w": 40,
+     "h": 40
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "themeOpts": [],
+   "fnToggleTheme": "undefined",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 4112,
+   "pageErrors": []
+  },
+  {
+   "route": "/certificates/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "(absent)",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": null,
+   "lpBtn": {
+    "label": "Переключить тему",
+    "title": "Светлая / тёмная тема",
+    "pressed": null,
+    "rect": {
+     "x": 330,
+     "y": 10,
+     "w": 40,
+     "h": 40
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "themeOpts": [],
+   "fnToggleTheme": "undefined",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 4112,
+   "pageErrors": []
+  },
+  {
+   "route": "/certificates/",
+   "os": "dark",
+   "dataTheme": "light",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(245, 240, 232)",
+   "rootColor": "rgb(0, 0, 0)",
+   "rootColorScheme": "light",
+   "bodyBg": "rgb(245, 240, 232)",
+   "stored": "light",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": null,
+   "lpBtn": {
+    "label": "Переключить тему",
+    "title": "Светлая / тёмная тема",
+    "pressed": null,
+    "rect": {
+     "x": 330,
+     "y": 10,
+     "w": 40,
+     "h": 40
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "themeOpts": [],
+   "fnToggleTheme": "undefined",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 4112,
+   "pageErrors": []
+  },
+  {
+   "route": "/certificates/",
+   "os": "dark",
+   "dataTheme": "dark",
+   "rootInlineStyle": "(none)",
+   "rootBg": "rgb(26, 17, 8)",
+   "rootColor": "rgb(255, 255, 255)",
+   "rootColorScheme": "dark",
+   "bodyBg": "rgb(14, 9, 5)",
+   "stored": "dark",
+   "metas": [
+    {
+     "content": "#c9934a",
+     "media": "(prefers-color-scheme: light)"
+    },
+    {
+     "content": "#3d2b1f",
+     "media": "(prefers-color-scheme: dark)"
+    }
+   ],
+   "medialessMeta": false,
+   "headBtn": null,
+   "lpBtn": {
+    "label": "Переключить тему",
+    "title": "Светлая / тёмная тема",
+    "pressed": null,
+    "rect": {
+     "x": 330,
+     "y": 10,
+     "w": 40,
+     "h": 40
+    },
+    "visible": true,
+    "pointerEvents": "auto"
+   },
+   "themeOpts": [],
+   "fnToggleTheme": "undefined",
+   "fnSetTheme": "undefined",
+   "fnSyncThemeControls": "undefined",
+   "antiFoucBlock": "html{background:#f5f0e8;color-scheme:light} html[data-theme=\"dark\"]{background:#1a1108;color-scheme:dark} body{background:inherit}",
+   "consentOpen": true,
+   "docH": 4112,
+   "pageErrors": []
+  }
+ ],
+ "B": [
+  {
+   "route": "/",
+   "selector": "#themeToggleBtn",
+   "steps": [
+    {
+     "step": "B0 as loaded, consent wall open",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "headLabel": "Включить тёмную тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [
+      {
+       "set": "light",
+       "pressed": "true"
+      },
+      {
+       "set": "dark",
+       "pressed": "false"
+      }
+     ],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": true,
+     "pageErrors": []
+    },
+    {
+     "step": "B1 hit-test at the button centre, wall open",
+     "centre": [
+      0,
+      0
+     ],
+     "hit": {
+      "tag": "DIV",
+      "id": "",
+      "cls": "mc-consent-overlay is-open"
+     }
+    },
+    {
+     "step": "B2 after a real tap on the button, wall still open",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "headLabel": "Включить тёмную тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [
+      {
+       "set": "light",
+       "pressed": "true"
+      },
+      {
+       "set": "dark",
+       "pressed": "false"
+      }
+     ],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B3 after dismissing the wall at (195,100)",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "headLabel": "Включить тёмную тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [
+      {
+       "set": "light",
+       "pressed": "true"
+      },
+      {
+       "set": "dark",
+       "pressed": "false"
+      }
+     ],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B4 hit-test at the button centre, wall dismissed",
+     "centre": [
+      0,
+      0
+     ],
+     "hit": {
+      "tag": "HEADER",
+      "id": "siteHeader",
+      "cls": "site-header"
+     }
+    },
+    {
+     "step": "B5 after the first real click on the toggle",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "headLabel": "Включить тёмную тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [
+      {
+       "set": "light",
+       "pressed": "true"
+      },
+      {
+       "set": "dark",
+       "pressed": "false"
+      }
+     ],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B6 after reload (does the choice persist, and is the label honest now?)",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "headLabel": "Включить тёмную тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [
+      {
+       "set": "light",
+       "pressed": "true"
+      },
+      {
+       "set": "dark",
+       "pressed": "false"
+      }
+     ],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B7 after clicking again (back the other way)",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light dark",
+     "headLabel": "Включить тёмную тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [
+      {
+       "set": "light",
+       "pressed": "true"
+      },
+      {
+       "set": "dark",
+       "pressed": "false"
+      }
+     ],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    }
+   ]
+  },
+  {
+   "route": "/prigorody/",
+   "selector": "#themeToggleBtn",
+   "steps": [
+    {
+     "step": "B0 as loaded, consent wall open",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": "Переключить тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": true,
+     "pageErrors": []
+    },
+    {
+     "step": "B1 hit-test at the button centre, wall open",
+     "centre": [
+      350,
+      36
+     ],
+     "hit": {
+      "tag": "DIV",
+      "id": "",
+      "cls": "mc-consent-overlay is-open"
+     }
+    },
+    {
+     "step": "B2 after a real tap on the button, wall still open",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": "Переключить тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B3 after dismissing the wall at (195,100)",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": "Переключить тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B4 hit-test at the button centre, wall dismissed",
+     "centre": [
+      350,
+      36
+     ],
+     "hit": {
+      "tag": "BUTTON",
+      "id": "themeToggleBtn",
+      "cls": "theme-toggle"
+     }
+    },
+    {
+     "step": "B5 after the first real click on the toggle",
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(14, 9, 5)",
+     "rootColorScheme": "light",
+     "headLabel": "Переключить тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B6 after reload (does the choice persist, and is the label honest now?)",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": "Переключить тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B7 after clicking again (back the other way)",
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(14, 9, 5)",
+     "rootColorScheme": "light",
+     "headLabel": "Переключить тему",
+     "headPressed": null,
+     "lpLabel": null,
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    }
+   ]
+  },
+  {
+   "route": "/certificates/",
+   "selector": ".lp-theme-toggle",
+   "steps": [
+    {
+     "step": "B0 as loaded, consent wall open",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": null,
+     "headPressed": null,
+     "lpLabel": "Переключить тему",
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": true,
+     "pageErrors": []
+    },
+    {
+     "step": "B1 hit-test at the button centre, wall open",
+     "centre": [
+      350,
+      30
+     ],
+     "hit": {
+      "tag": "DIV",
+      "id": "",
+      "cls": "mc-consent-overlay is-open"
+     }
+    },
+    {
+     "step": "B2 after a real tap on the button, wall still open",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": null,
+     "headPressed": null,
+     "lpLabel": "Переключить тему",
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B3 after dismissing the wall at (195,100)",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": null,
+     "headPressed": null,
+     "lpLabel": "Переключить тему",
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B4 hit-test at the button centre, wall dismissed",
+     "centre": [
+      350,
+      30
+     ],
+     "hit": {
+      "tag": "path",
+      "id": "",
+      "cls": "[object SVGAnimatedString]"
+     }
+    },
+    {
+     "step": "B5 after the first real click on the toggle",
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(26, 17, 8)",
+     "bodyBg": "rgb(14, 9, 5)",
+     "rootColorScheme": "dark",
+     "headLabel": null,
+     "headPressed": null,
+     "lpLabel": "Переключить тему",
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B6 after reload (does the choice persist, and is the label honest now?)",
+     "dataTheme": "light",
+     "stored": null,
+     "rootBg": "rgb(245, 240, 232)",
+     "bodyBg": "rgb(245, 240, 232)",
+     "rootColorScheme": "light",
+     "headLabel": null,
+     "headPressed": null,
+     "lpLabel": "Переключить тему",
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    },
+    {
+     "step": "B7 after clicking again (back the other way)",
+     "dataTheme": "dark",
+     "stored": "dark",
+     "rootBg": "rgb(26, 17, 8)",
+     "bodyBg": "rgb(14, 9, 5)",
+     "rootColorScheme": "dark",
+     "headLabel": null,
+     "headPressed": null,
+     "lpLabel": "Переключить тему",
+     "lpPressed": null,
+     "themeOpts": [],
+     "metas": [
+      {
+       "content": "#c9934a",
+       "media": "(prefers-color-scheme: light)"
+      },
+      {
+       "content": "#3d2b1f",
+       "media": "(prefers-color-scheme: dark)"
+      }
+     ],
+     "medialessMeta": false,
+     "consentOpen": false,
+     "pageErrors": []
+    }
+   ]
+  }
+ ],
+ "C": [
+  {
+   "asShipped": {
+    "selectorMatches": false,
+    "metas": [
+     {
+      "content": "#c9934a",
+      "media": "(prefers-color-scheme: light)"
+     },
+     {
+      "content": "#3d2b1f",
+      "media": "(prefers-color-scheme: dark)"
+     }
+    ],
+    "syncIsAFunction": "function"
+   },
+   "afterInject": {
+    "injectedContent": "#16100a",
+    "dataTheme": "dark",
+    "headLabel": "Включить светлую тему",
+    "pressed": [
+     "light=false",
+     "dark=true"
+    ]
+   },
+   "afterSetThemeLight": {
+    "injectedContent": "#f5f0e8",
+    "dataTheme": "light",
+    "headLabel": "Включить тёмную тему",
+    "shippedMetasUnchanged": [
+     "#c9934a@(prefers-color-scheme: light)",
+     "#3d2b1f@(prefers-color-scheme: dark)"
+    ]
+   },
+   "afterSetThemeDark": {
+    "injectedContent": "#16100a",
+    "headLabel": "Включить светлую тему"
+   }
+  }
+ ],
+ "D": [
+  {
+   "route": "/prigorody/",
+   "asShipped": {
+    "dataTheme": "dark",
+    "inlineStyle": "background:#f5f0e8;color-scheme:light",
+    "rootBg": "rgb(245, 240, 232)",
+    "rootColorScheme": "light",
+    "bodyBg": "rgb(14, 9, 5)"
+   },
+   "inlineStyleRemoved": {
+    "rootBg": "rgb(245, 240, 232)",
+    "rootColorScheme": "dark",
+    "bodyBg": "rgb(14, 9, 5)",
+    "dataThemeStill": "dark"
+   },
+   "restoredThenDarkVars": {
+    "rootBgWithInline": "rgb(245, 240, 232)",
+    "rootColorSchemeWithInline": "light",
+    "antiFoucDarkRule": "--wed-surface: var(--cream); --wed-ink: var(--text); --wed-copy: var(--text); --wed-muted: var(--brown-light); --wed-kicker: var(--gold-light); --wed-accent: var(--gold-light); --wed-kicker-rule: var(--gold-light); --wed-divider: rgba(212,167,106,.35); --wed-outline: rgba(212,167,106,.7); --wed-cta-outline: rgba(212,167,106,.9); --wed-link-outline: rgba(212,167,106,.55); --wed-field: rgba(26,17,8,.76); --wed-button: rgba(26,17,8,.76); --wed-hover: rgba(26,17,8,.92); --wed-badge-bg: rgba(61,43,31,.82); --wed-badge-ink: #f4e5c6; --wed-scrim: linear-gradient(90deg,rgba(18,12,8,.97) 0%,rgba(18,12,8,.85) 34%,rgba(18,12,8,.34) 63%,transparent 84%);"
+   }
+  },
+  {
+   "route": "/prigorody/murino/",
+   "asShipped": {
+    "dataTheme": "dark",
+    "inlineStyle": "(none)",
+    "rootBg": "rgb(14, 9, 5)",
+    "rootColorScheme": "dark",
+    "bodyBg": "rgb(14, 9, 5)"
+   },
+   "inlineStyleRemoved": {
+    "rootBg": "rgb(14, 9, 5)",
+    "rootColorScheme": "dark",
+    "bodyBg": "rgb(14, 9, 5)",
+    "dataThemeStill": "dark"
+   },
+   "restoredThenDarkVars": {
+    "rootBgWithInline": "rgb(14, 9, 5)",
+    "rootColorSchemeWithInline": "light",
+    "antiFoucDarkRule": "--wed-surface: var(--cream); --wed-ink: var(--text); --wed-copy: var(--text); --wed-muted: var(--brown-light); --wed-kicker: var(--gold-light); --wed-accent: var(--gold-light); --wed-kicker-rule: var(--gold-light); --wed-divider: rgba(212,167,106,.35); --wed-outline: rgba(212,167,106,.7); --wed-cta-outline: rgba(212,167,106,.9); --wed-link-outline: rgba(212,167,106,.55); --wed-field: rgba(26,17,8,.76); --wed-button: rgba(26,17,8,.76); --wed-hover: rgba(26,17,8,.92); --wed-badge-bg: rgba(61,43,31,.82); --wed-badge-ink: #f4e5c6; --wed-scrim: linear-gradient(90deg,rgba(18,12,8,.97) 0%,rgba(18,12,8,.85) 34%,rgba(18,12,8,.34) 63%,transparent 84%);"
+   }
+  }
+ ]
+}

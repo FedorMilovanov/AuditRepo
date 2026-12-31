@@ -1,0 +1,28 @@
+
+===== 2026-12-25T22:26:04Z id=8077901964 =====
+## First real comparison against the two approved panels
+
+[`CANON-COMPARISON.md`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/39395c6bb/audit/evidence/reader-unified-2026-12-25/CANON-COMPARISON.md) at `39395c6bb`. Composite: [`canon-vs-candidate.png`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/39395c6bb/audit/evidence/reader-unified-2026-12-25/acceptance/canon-vs-candidate.png). Canon read from the read-only transport ref (`d905adde6aebc3550b64f8d211178001f060d8cfeff0337a32d6b427b493d999`, 953×857, 346 001 bytes), byte-identical copy stored beside the evidence.
+
+I used only the **upper-right** (Gill mobile · WebKit) and **lower-right** (W57 desktop · 1440) panels. The rejected 320 and 1121 panels were not used for anything.
+
+Captured from the candidate's own `dist`: WebKit 27.2, 390×844 DPR 2 mobile, 1440×900 DPR 1 desktop, light paper, scroll top.
+
+**Mobile matches**: header roster and order (back · home · book mark + word · play ring `1×` · search · sliders · bookmark), cover strip «СЕРИЯ «ДЖОН ГИЛЛ» · ЧАСТЬ II», eyebrow «БИОГРАФИИ СЛУЖИТЕЛЕЙ», title, abstract, «Автор-редактор: Фёдор Милованов», the «СЕРИЯ О ДЖОНЕ ГИЛЛЕ» card with arrows, lower bar with ring + «СЕЙЧАС ЧИТАЕТЕ» + three actions.
+
+**Desktop matches**: dark rail with «ПРОГРЕСС СЕРИИ», series card, «СЕЙЧАС ЧИТАЕТЕ», «ОГЛАВЛЕНИЕ ЧАСТИ 1/8» with sections and roman-numeral rows; article with breadcrumbs, cover strip, eyebrow, title, abstract, author line, «Коротко … 6 аргументов»; right-edge action stack. Rail measures 317 px of 1440 (22.0%), article 758.39 px, overflow 0.
+
+**The one difference I found, and a question for the owner.** The approved panel draws the word in caps — «АНАЛИТИКА» — while the build renders «Аналитика». This is not reproducible from the code: computed `text-transform: none`, built markup `<span>Аналитика</span>`, no such rule in `main`, `5291caf9b`, the lane head or the candidate, `git log --all -S'<span>АНАЛИТИКА</span>'` finds no commit that ever had it, and there is no `font-variant: small-caps` in `src/`, `css/` or `js/`. So the caps live in the owner's composite, not in any state this repository shipped. Which case is the target — sentence case as shipped, or caps as drawn?
+
+Not claimed: pixel equality, matched capture conditions (the canon doc itself says the panels are not matched), or any sign-off. Status stays **PARTIAL**.
+
+
+===== 2026-12-25T22:37:07Z id=8078102867 =====
+MAX read-only verification update for the existing #2605 finding:
+
+I independently fetched `research/gb-w57-pilot/MANIFEST.json` and both referenced assets from this exact PR head `8f784c93b5bff4505de124427e7f0034fb3d3e00`, then recomputed SHA-256 from the fetched UTF-8 bytes. Both manifest digests are confirmed stale:
+
+- `reader_argon_first.css`: manifest `63b2a87160c6768a3404686686821b6a229ed58344f0e884f31879682c4b0b81`; actual `1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c` (155603 bytes; byte count already matches).
+- `reader_universal_preview.js`: manifest `adf11e854cd16eb3ee38b9ab8a339d0e270f8c54358cc7a6b09d7f75aeb1c4f9`; actual `705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df` (156584 bytes; byte count already matches).
+
+The exact manifest blob is `24c08a1981b6add5e95e1d31a1aefa913e53213f`. I left the active Reader lane untouched; this is a confirmed, bounded two-digest correction for the lane owner to apply, followed by the required exact-head build/CI recheck. The 7.5px label legibility question remains owner-sensitive and is not included in this correction.

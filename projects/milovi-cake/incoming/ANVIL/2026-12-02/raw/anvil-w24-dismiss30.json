@@ -1,0 +1,4874 @@
+{
+ "meta": {
+  "probe": "wave24-dismiss30.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T02:17:25.844Z",
+  "population": "all 30 routes of raw/anvil-w22-scroll.json (33 built .html minus 2 verification stubs minus /404.html)"
+ },
+ "cells": [
+  {
+   "route": "/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 12039
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-content"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 12708
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 12039
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SPAN",
+     "id": "",
+     "cls": "hero-sub-1"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 12708
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 12039
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SPAN",
+     "id": "",
+     "cls": "btn-hero-label"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 12708
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/bento-torty/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9412
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "lp-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9412
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/bento-torty/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9412
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9412
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/bento-torty/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9412
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9412
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/call/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": -20,
+     "y": 420,
+     "w": 430,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 892
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "BODY",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 892
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 48
+  },
+  {
+   "route": "/call/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": -20,
+     "y": 420,
+     "w": 430,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 892
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "BODY",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 892
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 48
+  },
+  {
+   "route": "/call/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": -20,
+     "y": 420,
+     "w": 430,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 892
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": -20,
+     "y": 420,
+     "w": 430,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 892
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 0
+  },
+  {
+   "route": "/certificates/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4112
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4112
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/certificates/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4112
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4112
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/certificates/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4112
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4112
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 0
+  },
+  {
+   "route": "/detskie-torty/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9501
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "lp-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9501
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/detskie-torty/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9501
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9501
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/detskie-torty/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9501
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9501
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/dostavka-i-oplata/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4425
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "info-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4425
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/dostavka-i-oplata/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4425
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4425
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/dostavka-i-oplata/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4425
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 4425
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/gallery/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6443
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "circle",
+     "id": "",
+     "cls": "[object SVGAnimatedString]"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6443
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/gallery/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6443
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "EM",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6443
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/gallery/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6443
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6443
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 0
+  },
+  {
+   "route": "/meringue-roll/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 10904
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-photo-overlay"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 10904
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/meringue-roll/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 10904
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-photo-overlay"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 10904
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/meringue-roll/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 10904
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 10904
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 0
+  },
+  {
+   "route": "/o-konditere/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6974
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "info-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6974
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/o-konditere/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6974
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6974
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/o-konditere/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6974
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 6974
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/otzyvy/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 5664
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "info-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 5664
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/otzyvy/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 5664
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 5664
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/otzyvy/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 5664
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 5664
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/prigorody/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 2709
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hub-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 2709
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 2709
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 2709
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 2709
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hub-grid"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 2709
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11525
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11525
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11525
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11525
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11525
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11525
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kolpino/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11413
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11413
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kolpino/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11413
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11413
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kolpino/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11413
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11413
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/krasnoe-selo/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11499
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11499
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/krasnoe-selo/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11499
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11499
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/krasnoe-selo/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11499
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11499
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kronshtadt/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11563
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11563
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kronshtadt/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11563
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11563
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kronshtadt/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11563
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11563
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kudrovo/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11475
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11475
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kudrovo/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11475
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11475
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/kudrovo/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11475
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11475
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/lomonosov/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11517
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11517
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/lomonosov/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11517
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11517
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/lomonosov/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11517
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11517
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/murino/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11427
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11427
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/murino/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11427
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11427
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/murino/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11427
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11427
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/pavlovsk/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11420
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11420
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/pavlovsk/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11420
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11420
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/pavlovsk/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11420
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11420
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/peterhof/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11469
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11469
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/peterhof/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11469
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11469
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/peterhof/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11469
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11469
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11791
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11791
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11791
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11791
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11791
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SPAN",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11791
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/sestroretsk/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11514
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11514
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/sestroretsk/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11514
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11514
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/sestroretsk/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11514
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SPAN",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11514
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/shushary/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11459
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11459
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/shushary/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11459
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11459
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/shushary/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11459
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11459
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/tosno/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11442
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11442
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/tosno/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11442
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11442
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/tosno/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11442
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11442
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/vsevolozhsk/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11457
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11457
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/vsevolozhsk/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11457
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "IMG",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11457
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/prigorody/vsevolozhsk/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "mc-consent-button mc-consent-button--deny is"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11457
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hero-features"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 11457
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/privacy/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 3946
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 3946
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/privacy/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 3946
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "P",
+     "id": "",
+     "cls": "privacy-page__lead"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 3946
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/privacy/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 3946
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 3946
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 14374
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "wed-hero-intro"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 14374
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 14374
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "wedHeroTitle",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 14374
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 14374
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 14374
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/tort-na-den-rozhdeniya/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9561
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "lp-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9561
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/tort-na-den-rozhdeniya/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9561
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9561
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/tort-na-den-rozhdeniya/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9561
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9561
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/tort-s-dostavkoy/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9253
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "lp-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9253
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/tort-s-dostavkoy/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9253
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "H1",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9253
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/tort-s-dostavkoy/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9253
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9253
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  },
+  {
+   "route": "/zakazat-tort-spb/",
+   "y": 100,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9302
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "",
+     "cls": "lp-hero"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9302
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/zakazat-tort-spb/",
+   "y": 200,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "mc-consent-overlay is-open"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9302
+   },
+   "after": {
+    "consentOpen": false,
+    "dialog": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": {
+     "tag": "DIV",
+     "id": "",
+     "cls": ""
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9302
+   },
+   "dismissed": true,
+   "storageChanged": false,
+   "wheelAfterDismissal": 600
+  },
+  {
+   "route": "/zakazat-tort-spb/",
+   "y": 700,
+   "error": null,
+   "before": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9302
+   },
+   "after": {
+    "consentOpen": true,
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    },
+    "hit": {
+     "tag": "SECTION",
+     "id": "mc-consent-dialog",
+     "cls": "mc-consent-dialog"
+    },
+    "stored": "denied",
+    "scrollY": 0,
+    "docH": 9302
+   },
+   "dismissed": false,
+   "storageChanged": false,
+   "wheelWallStillOpen": 600
+  }
+ ]
+}

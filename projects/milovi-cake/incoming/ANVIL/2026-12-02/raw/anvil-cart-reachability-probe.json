@@ -1,0 +1,288 @@
+{
+ "anchor": "025b9b2 local _site",
+ "viewport": "390x844 DPR2",
+ "firstScreen": {
+  "at": "scrollY=0",
+  "scrollY": 0,
+  "innerH": 844,
+  "headerNav": {
+   "w": 0,
+   "h": 0,
+   "x": 0,
+   "y": 0,
+   "display": "none",
+   "visibility": "visible",
+   "opacity": "1",
+   "pointerEvents": "auto"
+  },
+  "cartBtn": {
+   "w": 0,
+   "h": 0,
+   "x": 0,
+   "y": 0,
+   "display": "inline-flex",
+   "visibility": "visible",
+   "opacity": "0.85",
+   "pointerEvents": "auto"
+  },
+  "burgerBtn": {
+   "w": 44,
+   "h": 44,
+   "x": 322,
+   "y": 14,
+   "display": "flex",
+   "visibility": "visible",
+   "opacity": "1",
+   "pointerEvents": "auto"
+  },
+  "bodyVeiled": true,
+  "mcNav": {
+   "w": 366,
+   "h": 60,
+   "x": 12,
+   "y": 864,
+   "display": "flex",
+   "visibility": "visible",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "mcNavInert": true,
+  "mcNavAriaHidden": "true",
+  "mcBtnOrder": {
+   "w": 71,
+   "h": 48,
+   "x": 159,
+   "y": 870,
+   "display": "flex",
+   "visibility": "visible",
+   "opacity": "1",
+   "pointerEvents": "none"
+  },
+  "mcBtnOrderLabel": "Корзина",
+  "burgerItemCount": 20,
+  "burgerCartEntries": 0,
+  "cartCallers": [
+   "cartBtn",
+   "calcOpenCartBtn"
+  ],
+  "calcOpenCartBtn": {
+   "w": 52,
+   "h": 52,
+   "x": 308,
+   "y": 948,
+   "display": "flex",
+   "visibility": "hidden",
+   "opacity": "1",
+   "pointerEvents": "none"
+  }
+ },
+ "scrollLadder": [
+  {
+   "at": "scrollY=200",
+   "bodyVeiled": true,
+   "mcNav": {
+    "w": 366,
+    "h": 60,
+    "x": 12,
+    "y": 864,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "0",
+    "pointerEvents": "none"
+   },
+   "mcNavInert": true,
+   "mcBtnOrder": {
+    "w": 71,
+    "h": 48,
+    "x": 159,
+    "y": 870,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pointerEvents": "none"
+   },
+   "mcBtnOrderLabel": "Корзина",
+   "cartBtn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0,
+    "display": "inline-flex",
+    "visibility": "visible",
+    "opacity": "0.85",
+    "pointerEvents": "auto"
+   }
+  },
+  {
+   "at": "scrollY=300",
+   "bodyVeiled": true,
+   "mcNav": {
+    "w": 366,
+    "h": 60,
+    "x": 12,
+    "y": 864,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "0",
+    "pointerEvents": "none"
+   },
+   "mcNavInert": true,
+   "mcBtnOrder": {
+    "w": 71,
+    "h": 48,
+    "x": 159,
+    "y": 870,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pointerEvents": "none"
+   },
+   "mcBtnOrderLabel": "Корзина",
+   "cartBtn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0,
+    "display": "inline-flex",
+    "visibility": "visible",
+    "opacity": "0.85",
+    "pointerEvents": "auto"
+   }
+  },
+  {
+   "at": "scrollY=400",
+   "bodyVeiled": true,
+   "mcNav": {
+    "w": 366,
+    "h": 60,
+    "x": 12,
+    "y": 864,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "0",
+    "pointerEvents": "none"
+   },
+   "mcNavInert": true,
+   "mcBtnOrder": {
+    "w": 71,
+    "h": 48,
+    "x": 159,
+    "y": 870,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pointerEvents": "none"
+   },
+   "mcBtnOrderLabel": "Корзина",
+   "cartBtn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0,
+    "display": "inline-flex",
+    "visibility": "visible",
+    "opacity": "0.85",
+    "pointerEvents": "auto"
+   }
+  },
+  {
+   "at": "scrollY=500",
+   "bodyVeiled": false,
+   "mcNav": {
+    "w": 366,
+    "h": 60,
+    "x": 12,
+    "y": 776,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pointerEvents": "auto"
+   },
+   "mcNavInert": false,
+   "mcBtnOrder": {
+    "w": 71,
+    "h": 48,
+    "x": 159,
+    "y": 782,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pointerEvents": "auto"
+   },
+   "mcBtnOrderLabel": "Корзина",
+   "cartBtn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0,
+    "display": "inline-flex",
+    "visibility": "visible",
+    "opacity": "0.85",
+    "pointerEvents": "auto"
+   }
+  },
+  {
+   "at": "scrollY=700",
+   "bodyVeiled": false,
+   "mcNav": {
+    "w": 366,
+    "h": 60,
+    "x": 12,
+    "y": 776,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pointerEvents": "auto"
+   },
+   "mcNavInert": false,
+   "mcBtnOrder": {
+    "w": 71,
+    "h": 48,
+    "x": 159,
+    "y": 782,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pointerEvents": "auto"
+   },
+   "mcBtnOrderLabel": "Корзина",
+   "cartBtn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0,
+    "display": "inline-flex",
+    "visibility": "visible",
+    "opacity": "0.85",
+    "pointerEvents": "auto"
+   }
+  }
+ ],
+ "burgerOpen": {
+  "open": true,
+  "items": 20,
+  "labels": [
+   "",
+   "Каталог и ценыВыбрать торт и",
+   "Свадебные тортыДизайн, дегус",
+   "Галерея работРеальные заказы",
+   "Доставка и оплатаСПб и приго",
+   "Бенто-торты",
+   "Детские торты",
+   "Меренговый рулет",
+   "Пригороды",
+   "О кондитере",
+   "Отзывы",
+   "Сертификаты",
+   "Начинки",
+   "Контакты",
+   "WhatsApp",
+   "Telegram",
+   "MAX",
+   "+7 911 903 88 86",
+   "Светлая",
+   "Тёмная"
+  ],
+  "cartEntries": 0
+ }
+}

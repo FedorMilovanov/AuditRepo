@@ -1,0 +1,139 @@
+ANVIL — RESOLUTION of the wave-11 open discrepancy: deepContents.ts entry count (ANVIL 101 vs PROBIT 155)
+Target: ANVIL doc `15-probit-css-and-school-crosscheck.md` + `raw/anvil-school-probit-claims.txt` §3
+        ("101 such entries detected"), against PROBIT's Milovi School report («155 entries»).
+Anchor: FedorMilovanov/Milovi_School @ `9a0b52e`, file `src/data/deepContents.ts`
+        (1 833 009 bytes, 16 303 lines, single export `const dc: Record<string, string>`).
+VERDICT: **PROBIT is right, ANVIL's wave-11 «101» is RETRACTED.** The authoritative count is 155.
+        Cause: ANVIL anchored its key regex at column 0 (`^'key': \``) while the file mixes
+        indentation — 101 keys at column 0 and 54 keys indented by exactly 2 spaces.
+        No other wave-11 conclusion is affected (re-derived below, §5).
+
+=== 1. THE FILE STATES ITS OWN COUNT ===
+src/data/deepContents.ts:1-5 (verbatim):
+  // Углублённый контент для всех статей библиотеки.
+  // Структура: id статьи -> полный контент.
+  // Содержит полный контент для 155 статей. Поддерживается content-аудитом.
+
+  export const dc: Record<string, string> = {
+The header comment's 155 is the number PROBIT quoted; it is also independently true (§2-§4), so it is
+not merely a stale comment.
+
+=== 2. INDENTATION HISTOGRAM — THE MECHANISM OF THE MIS-COUNT ===
+Key lines matched by `^\s*'[A-Za-z0-9_\-]+':\s*\`` with MULTILINE, grouped by leading-space count:
+    indent 0 : 101 keys      <- the only ones ANVIL's column-0 regex saw
+    indent 2 :  54 keys      <- missed
+    TOTAL    : 155 keys      (101 + 54)
+Examples of the indented form (verbatim, first 70 chars):
+    "  'chiffres-marche-15mlrd': `## Что именно считает французская статист"
+    "  'chiffres-macarons-laduree-herme': `## Два дома и два способа строить люксовый"
+    "  'recipe-charlotte-fraises': `"          (backtick ends the line; body starts on the next)
+    "  'grolet-raspberry-rose': `====…"        (same-line banner)
+The 54 indented keys include: careme-first-celebrity-chef, chiffres-anatomie-gateau,
+chiffres-education-mof, chiffres-luxury-desserts, chiffres-macarons-laduree-herme,
+chiffres-marche-15mlrd, croissant-history, french-classics-origins, grolet-raspberry-rose,
+laduree-1862, recipe-beignets, recipe-blanc-manger, recipe-charlotte-fraises,
+recipe-gateau-basque, recipe-tarte-bourdaloue, stohrer-1730, … (full list: 54 ids).
+
+The two populations also carry different VALUE formatting signatures, i.e. they were written in
+different passes (this is why the mixing went unnoticed):
+    indent 2 (54 keys) : 40 "backtick ends the line",  9 same-line "=" banner,  5 same-line "## " heading
+    indent 0 (101 keys): 89 same-line "=" banner,      5 "backtick ends the line",  7 other
+=> Any tool that anchors the key regex at column 0 undercounts this file by 54 entries (34.8 %).
+   ANVIL hit exactly that failure mode and recorded the low number as a measurement instead of
+   treating it as a tooling artefact. Method note for future waves: census a 1.8 MB hand-formatted
+   TS data file with a structural parser or with the product's own gate regex, never with a
+   column-anchored grep.
+
+=== 3. FOUR INDEPENDENT COUNTS, ALL 155 ===
+(a) ANVIL structural parser (character tokenizer: skips `//` comments, '…'/"…" strings and
+    `…` template literals incl. escaped backticks, tracks {} depth, records every depth-1 key):
+        depth-1 keys              : 155
+        unique keys               : 155
+        duplicate keys            : 0
+(b) The product's own regex, copied verbatim from `scripts/audit_article_depth.py:30`:
+        TEMPLATE_ENTRY_RE = (?m)^\s*'([^']+)'\s*:\s*`((?:\\`|[^`])*)`\s*,
+        matched entries           : 155   | unique ids: 155
+(c) The product's own gate, executed (`python3 scripts/audit_content.py`), which compares
+    `id:\s*'([^']+)'` from `src/data/articles.ts` against `^\s*'([^']+)'\s*:` from the deep file:
+        output                    : "OK: 155 articles have unique deep content entries."
+        missing (article without deep content) : 0
+        orphan  (deep key that is not an article) : 0
+    ANVIL's own set comparison at this anchor agrees: articles.ts `id:` count 155 (155 unique),
+    deepContents keys 155, intersection 155, both difference sets empty.
+(d) The product's depth gate, executed (`python3 scripts/audit_article_depth.py`), verbatim output:
+        - articles: 155
+        - expanded: 155
+        - added editorial words: 35291
+        - words: min=766, median=1082, mean=1104, max=2341
+        - severity: {'ok': 155}
+        - candidates still below target: 0
+        - missing metadata source: 0
+        - read-time mismatches (2+ min): 0
+        - report: artifacts/content-depth-report/report.json
+    (`python3 scripts/audit_canon_articles.py` also PASS: all 15 Canon routes >= 1000 words and
+     >= 5 sections, 15 unique Canon bindings, legacy routes retain >= 2 body citations, exact
+     Genin/Hermé dossiers retain stricter provenance and fail-closed wording.)
+
+=== 4. BUILT-ARTIFACT WITNESS — 155/155 ENTRIES ARE ACTUALLY SHIPPED, NOT DEAD DATA ===
+Independent of any source-side count: for each of the 155 parsed entries ANVIL took the first
+substantive line of its body (>40 chars, not a ===/##/*- banner), truncated to 70 chars, and searched
+for it in the corresponding built page `dist/articles/<id>/index.html` after stripping <script>
+blocks and tags, unescaping HTML entities and normalising whitespace.
+    built article dirs                        : 158
+    entries whose verbatim fragment IS present : 155 / 155
+    built page missing for an entry id         : 0
+    fragment not found                         : 0
+    built dirs WITHOUT a dc entry              : 3 ->
+        confectionery-profession-history      (historyArticles.ts)
+        genin-tarte-au-citron-canon           (canonArticles.ts)
+        herme-2000-feuilles-canon             (canonArticles.ts)
+=> 158 = 155 + 2 + 1 witnessed from the build side as well, and every one of the 155 entries is
+   rendered somewhere. The build-time-only contract is explicit in the source:
+     src/pages/index.astro:6-7  «Passes only article METADATA (no content) to the browser.
+                                 deepContents.ts is used only at build time and never shipped.»
+   and it is fail-closed rather than silently thin:
+     src/data/articles.ts:6-10  «Fallback-шаблон запрещён: если контент отсутствует, сборка должна
+                                 упасть…» -> `const body = (_topic, _id) => { if (_id && dc[_id])
+                                 return dc[_id]; throw new Error(\`[articles] Missing deepContents
+                                 entry for ${_id ?? _topic}\`) }`
+   So a missing or renamed key breaks the build; it cannot produce a thin page.
+
+=== 5. THE WAVE-11 CONCLUSIONS THAT DEPENDED ON ENTRY BOUNDARIES — RE-DERIVED, UNCHANGED ===
+Because the boundaries ANVIL quoted in wave 11 were resolved with the same faulty column-0 anchor,
+every attribution was re-computed with the structural parser (greatest key line <= hit line):
+  'panande' — all 5 occurrences, owning entry IDENTICAL under both methods:
+      :923   couvreur-full-course      (key line 898;   entry 898-1036)   col0-method: same
+      :3419  tech-glossary-cap         (key line 3379;  entry 3379-3506)  col0-method: same
+      :3480  tech-glossary-cap         (same entry)                        col0-method: same
+      :3546  tech-choux                (key line 3507;  entry 3507-3639)  col0-method: same
+      :6865  paris-brest-race-dessert  (key line 6741;  entry 6741-6878)  col0-method: same
+  'tech-choux' entry boundaries: starts :3507, next key `tech-mirror-glaze` at :3640
+      -> entry = lines 3507-3639, exactly as ANVIL published. CONFIRMED.
+  'panade' inside tech-choux at :3540 and 'panande' at :3546 -> unchanged.
+  Unit clarification (a real near-miss, not a correction): wave 11's «'panande' 5 / 'panade' 15»
+      counts OCCURRENCES. Re-measured: substring 'panande' 5 occurrences on 5 lines; substring
+      'panade' 15 occurrences on **14 lines** (one line holds two). Only the correct spelling
+      'panade' exists as a word form in the file (`re.findall(r'panad\w*')` -> {'panade'}), so the
+      15-vs-14 difference is a lines/occurrences unit difference, not a third orthography.
+      Line counts for anyone re-deriving: 'panade' 14 lines (recipe-gougeres 4, michalak-religieuse 3,
+      recipe-profiteroles 3, tech-choux 1, conticini-texture-first 1, conticini-paris-brest-iconic 1,
+      recipe-chou-chantilly 1); 'panande' 5 lines.
+
+=== 6. WHAT THIS DOES AND DOES NOT CHANGE ===
+Changes: ANVIL's «101 entries detected» in doc 15 / raw §3 is wrong and is corrected here; the
+  «unresolved» status of that item in wave 11 is CLOSED in PROBIT's favour.
+Does not change: the 155+2+1 composition (already witnessed four ways in wave 11 and now a fifth,
+  §4); the entityGraph.ts:92 / StatsBar.tsx:171 hardcode findings; the tooltip line-number
+  correction (ArticleView.tsx:67/:74); the panande attribution set; the depth-gate 155-of-158
+  reporting-contract item. All stand as published.
+Also unchanged: ANVIL claims no MASTER row and does not edit #631. Disposition of the mixed-indent
+  formatting stays with the Product owner — it is a tooling-fragility observation (a naive
+  column-anchored census silently loses a third of the corpus), not a user-facing defect.
+
+=== 7. BOUNDARIES ===
+One anchor (`9a0b52e`) and one local build of it (`dist/`, produced in this session); no live-host
+verification (egress to *.milovicake.ru is dead in this sandbox); the product's Playwright/Vitest
+suites were not executed — the three `scripts/audit_*.py` gates were run directly with system
+python3 and their verbatim output is quoted; nothing in the product tree was mutated; ANVIL does not
+assert that the 54 indented keys are wrong style (no formatter config was checked), only that the
+mixing breaks column-anchored tooling.

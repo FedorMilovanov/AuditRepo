@@ -1,0 +1,82 @@
+ANVIL — cross-check of LATTICE follow-up PR #634 (readable live homepage LHR)
+Target: LATTICE `projects/milovi-cake/incoming/LATTICE/2026-12-02/evidence/lhr-live-home.txt`
+        (branch arena/be9e8f36-auditrepo @ 1fab1db; live LHCI run 46946665083, Product 025b9b2)
+ANVIL anchor: Product main@025b9b2 (= live release.json sha 025b9b241c0d51156157f54f7f65320918dc7179)
+Sandbox limit: storage.googleapis.com is NOT reachable from this environment, so the LHR itself was
+never opened by ANVIL; everything below is ANVIL-side measurement compared against LATTICE's quote.
+
+=== 1. LCP ELEMENT IDENTITY — INDEPENDENT SECOND WITNESS (matches) ===
+ANVIL source: raw/anvil-lcp-repin-025b9b2.json, run id "mobile-412"
+  local _site mirror via python http.server 8080, viewport 412 wide, CDP CPU throttle x4,
+  NO network throttling, Chromium 153 headless shell.
+  finalLcp: { startTime: 268 ms, size: 233604 px^2,
+              url: /img/hero-poster-cake.webp?v=20261116r22, tag: IMG }
+  heroState at settle:
+    .hero-bg   display:none,  0x0
+    .hero-art  display:block, 412 x 567        <- the painted box
+    img head_desktop.webp        loading=lazy, fetchpriority=high, complete=FALSE, naturalWidth=0
+    img hero-poster-cake.webp    loading=auto, fetchpriority=high, complete=TRUE,  naturalWidth=790
+  consoleErrors [] failedRequests []
+
+Arithmetic cross-checks against LATTICE's quote ("section#home > div.hero-art > picture > img,
+img/hero-poster-cake.webp, 790x1087, fetchpriority=high"):
+  412 * 567 = 233604 px^2   -> ANVIL's LCP size is EXACTLY the .hero-art box (no other element)
+  790/1087 = 0.72677 (LHR intrinsic)  vs  412/567 = 0.72663 (ANVIL painted)  -> same asset/aspect
+  naturalWidth 790 matches the LHR intrinsic width 790
+  head_desktop NOT loaded (complete=false, nw=0) while it carries fetchpriority=high and is the
+  preloaded picture -> corroborates CALIPER's mechanism note exactly as #634 states it.
+
+=== 2. TIMINGS ARE NOT COMPARABLE (no conflict, do not merge the numbers) ===
+  LHR (LATTICE quote): LCP 2509 ms simulated (Lantern), phases TTFB 780 / Load Delay 200 /
+                       Load Time 820 / Render Delay 710; FCP 1528; TBT 170; CLS 0; SI 2411; TTI 2998
+  ANVIL local mirror:  LCP startTime 268 ms, nav responseEnd 9 ms, DCL 774 ms, load 985 ms
+  Difference driver: live origin TTFB + simulated throttling vs localhost mirror with no network
+  throttling. Only the LHR speaks to MC-MOBILE-PERF-BUDGET-001; ANVIL's 268 ms must not be quoted
+  as an LCP result. ANVIL's boundary (budget unproven / keep open) is unchanged by #634.
+
+=== 3. DESKTOP AXIS IS DISTINCT — NOT COVERED AND NOT CONTRADICTED BY THE LIVE MOBILE LHR ===
+ANVIL repin run "desktop-1440" (CPU throttle x1):
+  .hero-art display:none; .hero-bg display:block 1440x900
+  head_desktop.avif complete=TRUE naturalWidth=1440
+  lcpCandidates: HEADER#siteHeader 168 ms / 7440 px^2 ; P#mc-consent-description.mc-consent-text
+                 428 ms / 42224 px^2  -> finalLcp = the consent paragraph
+Also: ANVIL doc 11 records that in the ANVIL harness the Cake hero IMG's element-timing/LCP entry
+is not emitted in certain configurations. That is an INSTRUMENTATION finding about the harness, and
+is explicitly NOT a claim that Lighthouse cannot record the hero IMG as LCP. #634's readable LHR
+(LCP element = hero-art IMG) and ANVIL doc 11 are therefore compatible; neither refutes the other.
+
+=== 4. UNIT GUARD ON "unused CSS est. 22 KiB (style.css)" ===
+ANVIL A10 census (raw/anvil-css-coverage-interaction-tail.json, CDP CSS coverage, 38 loads,
+5 routes, union incl. menu/cart/consent/form-fill/lightbox/hover states):
+  /css/style.css        total 206.6 KB  used 92.4 KB  unused 114.2 KB  (44.7% used)
+  all 9 sheets          total 545.9 KB  unused 290.3 KB (53%)
+Local gzip measurement at 025b9b2 (/tmp/mc):
+  css/style.css        raw 207.4 KiB -> gzip -9 39.8 KiB   ratio 0.192   sha256 88914ef2bbf170d5...
+  _site/css/style.css  raw 194.0 KiB -> gzip -9 36.3 KiB   ratio 0.187   sha256 c1af046f41121e4f...
+  all css/*.css        raw 539.0 KiB -> gzip -9 117.7 KiB  ratio 0.218
+  js/main.js           raw 216.9 KiB -> gzip 61.4 KiB (0.283); _site/js/main.js 127.4 -> 38.1 (0.299)
+
+  114.2 KiB unused (raw bytes) x 0.192 = 21.9 KiB  ~=  LHR "unused CSS est. 22 KiB (style.css)"
+
+Reading: the two figures are consistent if the LHR number is a COMPRESSED / potential-savings
+estimate of the same raw-byte unused mass, rather than a raw-byte census. Status: NUMERIC
+HYPOTHESIS ONLY — ANVIL could not open the LHR (host unreachable) and did not inspect Lighthouse
+audit internals, so the unit attribution is not proven. The practical consequence is proven either
+way: "22 KiB" must not be read as "the CSS prune lever is small". ANVIL's raw-byte union
+(290.3 KB of 545.9 KB dead; style.css 114.2 KB of 206.6 KB) remains the prune input, and it was
+measured with MORE interaction coverage than a single cold load, i.e. the unused mass is if
+anything understated, not overstated.
+JS symmetry note (context only, ANVIL has no JS coverage census): _site/js/main.js gzip total is
+38.1 KiB, so an "unused JS est. 24 KiB" compressed figure is the right order of magnitude too.
+
+=== 5. WHAT #634 ADDS THAT ANVIL COULD NOT OBTAIN ===
+A readable live-origin Lighthouse report (scores 94/100/100/100, main-thread 2.7 s breakdown,
+DOM 1818, render-blocking table style.css 300 ms / v20-dark-and-fixes.css 150 ms, 10 long tasks,
+longest 156 ms attributed to main.js at 2878 ms). ANVIL's package contains no LHR read: artifact
+LHR downloads are blocked in this sandbox and CI artifact transport failed. So #634 closes a gap
+ANVIL declared, and ANVIL's role here is corroboration of the element identity plus the unit guard.
+
+=== 6. BOUNDARIES ===
+- LHR not opened by ANVIL (host not permitted); all LHR figures are LATTICE's quote, unchecked.
+- ANVIL numbers come from a local mirror of 025b9b2, single environment per run id.
+- No Product file executed; no mutation; no MASTER row claimed by this cross-check.

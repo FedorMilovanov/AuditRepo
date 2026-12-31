@@ -1,0 +1,40 @@
+===============================================================================
+INDEPENDENT RECOUNT PASS — every quantitative claim in the report
+===============================================================================
+Product b3b054c. Each figure re-derived from source, not from the draft.
+
+CLAIM                         DRAFT    RECOUNT   VERDICT
+-------------------------------------------------------------------------------
+corpus damaged verses            23       25      WRONG -> fixed
+                                                  (23 class A + 2 class B)
+atomic citation spans            48       48      confirmed
+quotes / data-ref (6 pilots)  127/0    127/0      confirmed
+orphan conjunctions               7        7      confirmed
+scaffold files                   38       31      WRONG -> fixed
+scaffold index occurrences    34/10    30/8      WRONG -> fixed
+quote defects (of 25 FAILs)       4        3      WRONG -> fixed
+live routes opened                8        5      WRONG -> fixed
+glossary JSON terms             137      137      confirmed
+hand gtip pairs                  88       88      confirmed
+distinct hand terms              50       50      confirmed
+hand terms absent from JSON      44       44      confirmed
+terms in BOTH systems             3        6      WRONG -> fixed
+  (glossary overlap)
+"27 terms with divergent         27        6      WRONG -> retracted
+ definitions"
+title median / max / >65   51/80/17  51/80/17   confirmed
+desc median / max / >160 155/220/42 155/220/42  confirmed
+sitemap entries                 104      104      confirmed
+owned routes missing from         9        9      confirmed, but the naive
+ sitemap                                          set-difference gives 10;
+                                                  the 10th is a built-app
+                                                  asset, not a page
+MDX files / imported / unused  70/28/42  70/28/42 confirmed
+manifest fragments                1        1      confirmed
+                                              (/biografii/#dzhon-gill-series)
+
+-------------------------------------------------------------------------------
+TALLY: 15 confirmed, 7 wrong.
+Every wrong number was found by recomputation, not by review. The draft was
+written from working notes; the notes carried the errors forward.
+-------------------------------------------------------------------------------

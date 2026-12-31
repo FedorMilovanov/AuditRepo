@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2026-12-15-w20c-patch-verify-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "baseHead": "eaf9dc1384a3eff1355df090e5d106dc57209399",
+  "patch": "verification/arena-w20c-serialized-integration-2026-12-15/W20C_CHANGES.patch",
+  "patchSha256": "ea95f4ee2747493589314cc04b000dad9ea02a86e32db90b6a0803e4f18810f6",
+  "patchBytes": 163792,
+  "expectedIndexEntries": 5116,
+  "selfExcluded": [
+    "verification/arena-w20c-serialized-integration-2026-12-15/W20C_CHANGES.patch",
+    "verification/arena-w20c-serialized-integration-2026-12-15/manifest.json",
+    "verification/arena-w20c-serialized-integration-2026-12-15/results/check-summary.json",
+    "verification/arena-w20c-serialized-integration-2026-12-15/results/patch-verify.json",
+    "verification/arena-w20c-serialized-integration-2026-12-15/results/pr-intersections.json"
+  ],
+  "applyCheckReturnCode": 0,
+  "applyReturnCode": 0,
+  "mismatches": [],
+  "problems": []
+}

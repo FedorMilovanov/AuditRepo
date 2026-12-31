@@ -18,6 +18,7 @@ ALLOWED_ROOT_MD = {
     'MULTI_WITNESS_VERIFICATION_PROTOCOL.md',
     'SANDBOX-ENV-2026-06-21.md',
     'CONCURRENT_EDIT_PROTOCOL.md',
+    'LOCAL_EXECUTION_RESOURCE_PROTOCOL.md',
     # Permanent external-facing portfolio/security documents; no blanket root-MD admission.
     'SECURITY.md',
     'OWNER.md',
@@ -57,13 +58,22 @@ def load_changed_paths():
     if not CHANGED_PATHS_FILE:
         return set()
     source = Path(CHANGED_PATHS_FILE)
-    if not source.is_file():
-        return set()
-    return {
-        line.strip().replace('\\', '/')
-        for line in source.read_text(encoding='utf-8', errors='ignore').splitlines()
-        if line.strip()
-    }
+    # An explicitly supplied but unavailable scope is not an empty diff.
+    # Preserve the no-manifest legacy mode, but never silently downgrade an
+    # attempted changed-intake admission to the legacy rules.
+    try:
+        if not source.is_file():
+            raise OSError('not a regular file')
+        contents = source.read_text(encoding='utf-8')
+    except (OSError, UnicodeError) as exc:
+        raise SystemExit(
+            f'AUDITREPO VALIDATION: FAIL\n'
+            f'- invalid AUDITREPO_CHANGED_PATHS_FILE: {source}: {exc}'
+        ) from exc
+    # capture_changed_paths emits literal Git paths, already slash-delimited
+    # on every platform. A backslash can be a real filename character on POSIX.
+    # Do not normalize these names into a different intake identity.
+    return {line for line in contents.split('\n') if line}
 
 
 def intake_was_changed(date_dir, changed_paths):
@@ -245,9 +255,21 @@ ALLOWED_ROOT_DIRS = {
     '.git', '.github', 'projects', 'scripts', 'verification', 'references',
     '_OWNER_DOWNLOADS',
 }
-ALLOWED_ROOT_FILES = {'.gitattributes', '.gitignore', '.gitleaksignore'}  # tightly-scoped false-positive fingerprints only
+ALLOWED_ROOT_FILES = {'.gitattributes', '.gitignore', '.gitleaksignore'}
 for p in ROOT.iterdir():
-    if p.is_dir():
+    if p.name == '.git' and p.is_symlink():
+        fail(f'unexpected root symbolic link: {p.name}', errors)
+    elif p.name == '.git' and p.is_file():
+        # A linked worktree has a .git pointer file instead of a directory.
+        # Accept only Git's explicit pointer format; do not relax other root files.
+        try:
+            pointer = p.read_text(encoding='utf-8')
+        except (OSError, UnicodeError):
+            fail(f'invalid .git worktree pointer: {p.name}', errors)
+        else:
+            if not pointer.startswith('gitdir: '):
+                fail(f'invalid .git worktree pointer: {p.name}', errors)
+    elif p.is_dir():
         if p.name not in ALLOWED_ROOT_DIRS:
             fail(f'unexpected root directory: {p.name}/ (внесите в ALLOWED_ROOT_DIRS осознанно или уберите в projects/<proj>/)', errors)
     elif p.suffix != '.md' and p.name not in ALLOWED_ROOT_FILES:

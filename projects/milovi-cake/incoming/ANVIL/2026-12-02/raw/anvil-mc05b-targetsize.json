@@ -1,0 +1,438 @@
+{
+  "generated": "2026-12-03T03:13:53.458Z",
+  "base": "http://localhost:8080",
+  "phases": {
+    "A": [
+      {
+        "route": "/certificates/",
+        "tapMin": null,
+        "targetTotal": 23,
+        "smallTotal": 14,
+        "tally": {
+          "sub-24-spacing-ok": 1,
+          "CANDIDATE-2.5.8": 1,
+          "exempt-inline": 12
+        },
+        "candidates": [
+          {
+            "tag": "A",
+            "cls": "",
+            "txt": "Milovi Cake",
+            "w": 62.3,
+            "h": 16,
+            "display": "block",
+            "parentTag": "NAV",
+            "surroundingTextChars": 14,
+            "inlineException": false,
+            "uaDefault": false,
+            "spacingHits": 1,
+            "firstHits": [
+              {
+                "tag": "A",
+                "cls": "header-logo",
+                "txt": "Milovi Cakeчастный кондитер · СПб",
+                "w": 162,
+                "h": 32
+              }
+            ],
+            "verdict": "CANDIDATE-2.5.8"
+          }
+        ]
+      },
+      {
+        "route": "/gallery/",
+        "tapMin": null,
+        "targetTotal": 76,
+        "smallTotal": 8,
+        "tally": {
+          "sub-24-spacing-ok": 3,
+          "exempt-inline": 5
+        },
+        "candidates": []
+      },
+      {
+        "route": "/o-konditere/",
+        "tapMin": null,
+        "targetTotal": 32,
+        "smallTotal": 6,
+        "tally": {
+          "exempt-inline": 6
+        },
+        "candidates": []
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tapMin": "44px",
+        "targetTotal": 179,
+        "smallTotal": 24,
+        "tally": {
+          "sub-24-spacing-ok": 21,
+          "CANDIDATE-2.5.8": 2,
+          "exempt-inline": 1
+        },
+        "candidates": [
+          {
+            "tag": "BUTTON",
+            "cls": "lightbox-close",
+            "txt": "",
+            "w": 45,
+            "h": 18,
+            "display": "flex",
+            "parentTag": "DIV",
+            "surroundingTextChars": 5,
+            "inlineException": false,
+            "uaDefault": false,
+            "spacingHits": 3,
+            "firstHits": [
+              {
+                "tag": "BUTTON",
+                "cls": "burger-btn",
+                "txt": "",
+                "w": 44,
+                "h": 44
+              },
+              {
+                "tag": "BUTTON",
+                "cls": "mobile-menu-close",
+                "txt": "",
+                "w": 44,
+                "h": 44
+              }
+            ],
+            "verdict": "CANDIDATE-2.5.8"
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "lb-x",
+            "txt": "✕",
+            "w": 22,
+            "h": 22,
+            "display": "flex",
+            "parentTag": "DIV",
+            "surroundingTextChars": 6,
+            "inlineException": false,
+            "uaDefault": false,
+            "spacingHits": 3,
+            "firstHits": [
+              {
+                "tag": "BUTTON",
+                "cls": "burger-btn",
+                "txt": "",
+                "w": 44,
+                "h": 44
+              },
+              {
+                "tag": "BUTTON",
+                "cls": "mobile-menu-close",
+                "txt": "",
+                "w": 44,
+                "h": 44
+              }
+            ],
+            "verdict": "CANDIDATE-2.5.8"
+          }
+        ]
+      },
+      {
+        "route": "/meringue-roll/",
+        "tapMin": null,
+        "targetTotal": 74,
+        "smallTotal": 22,
+        "tally": {
+          "sub-24-spacing-ok": 21,
+          "exempt-inline": 1
+        },
+        "candidates": []
+      },
+      {
+        "route": "/",
+        "tapMin": "44px",
+        "targetTotal": 189,
+        "smallTotal": 16,
+        "tally": {
+          "CANDIDATE-2.5.8": 3,
+          "sub-24-spacing-ok": 13
+        },
+        "candidates": [
+          {
+            "tag": "A",
+            "cls": "hero-trust-badge",
+            "txt": "4.8",
+            "w": 84.3,
+            "h": 19,
+            "display": "flex",
+            "parentTag": "DIV",
+            "surroundingTextChars": 26,
+            "inlineException": false,
+            "uaDefault": false,
+            "spacingHits": 1,
+            "firstHits": [
+              {
+                "tag": "A",
+                "cls": "mm-sublink",
+                "txt": "О кондитере",
+                "w": 110,
+                "h": 44
+              }
+            ],
+            "verdict": "CANDIDATE-2.5.8"
+          },
+          {
+            "tag": "A",
+            "cls": "hero-trust-badge",
+            "txt": "4.7",
+            "w": 98.3,
+            "h": 19,
+            "display": "flex",
+            "parentTag": "DIV",
+            "surroundingTextChars": 26,
+            "inlineException": false,
+            "uaDefault": false,
+            "spacingHits": 1,
+            "firstHits": [
+              {
+                "tag": "A",
+                "cls": "mm-sublink",
+                "txt": "Отзывы",
+                "w": 110,
+                "h": 44
+              }
+            ],
+            "verdict": "CANDIDATE-2.5.8"
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "lb-x",
+            "txt": "✕",
+            "w": 22,
+            "h": 22,
+            "display": "flex",
+            "parentTag": "DIV",
+            "surroundingTextChars": 6,
+            "inlineException": false,
+            "uaDefault": false,
+            "spacingHits": 3,
+            "firstHits": [
+              {
+                "tag": "BUTTON",
+                "cls": "burger-btn",
+                "txt": "",
+                "w": 44,
+                "h": 44
+              },
+              {
+                "tag": "BUTTON",
+                "cls": "mobile-menu-close",
+                "txt": "",
+                "w": 44,
+                "h": 44
+              }
+            ],
+            "verdict": "CANDIDATE-2.5.8"
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "route": "/",
+        "revealTotal": 25,
+        "hidden": [
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "5Сертификатов об обучении",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "6Позиций в каталоге",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "14Направлений в пригороды",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item stat-item--text reveal",
+            "id": null,
+            "txt": "С душой Индивидуальный подход и внимание к каждой ",
+            "insideCalc": false,
+            "insideCart": false
+          }
+        ]
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "revealTotal": 23,
+        "hidden": [
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "5 Сертификатов об обучении",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "6 Позиций в каталоге",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "14 Направлений в пригороды",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item stat-item--text reveal",
+            "id": null,
+            "txt": "С душой Индивидуальный подход и внимание к каждой ",
+            "insideCalc": false,
+            "insideCart": false
+          }
+        ]
+      },
+      {
+        "route": "/prigorody/kolpino/",
+        "revealTotal": 23,
+        "hidden": [
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "5 Сертификатов об обучении",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "6 Позиций в каталоге",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item reveal",
+            "id": null,
+            "txt": "14 Направлений в пригороды",
+            "insideCalc": false,
+            "insideCart": false
+          },
+          {
+            "tag": "DIV",
+            "cls": "stat-item stat-item--text reveal",
+            "id": null,
+            "txt": "С душой Индивидуальный подход и внимание к каждой ",
+            "insideCalc": false,
+            "insideCart": false
+          }
+        ]
+      }
+    ],
+    "C": {
+      "count": 5,
+      "tapMin": null,
+      "sheets": [
+        "fonts.css",
+        "premium-overrides.css",
+        "v20-dark-and-fixes.css",
+        "v20-fixes.css",
+        "final-fixes.css",
+        "fonts-italic.css"
+      ],
+      "rows": [
+        {
+          "txt": "Сколько стоит меренговый рулет на заказ в Санкт-Пете",
+          "w": 312,
+          "h": 44,
+          "minH": "0px",
+          "padTop": "0px",
+          "padBot": "0px",
+          "lineHeight": "normal",
+          "fontSize": "18px",
+          "display": "flex",
+          "textRectCount": 2,
+          "parentMinH": "auto",
+          "parentPad": "16px 18px"
+        },
+        {
+          "txt": "Из чего сделан меренговый рулет Milovi Cake?",
+          "w": 312,
+          "h": 44,
+          "minH": "0px",
+          "padTop": "0px",
+          "padBot": "0px",
+          "lineHeight": "normal",
+          "fontSize": "18px",
+          "display": "flex",
+          "textRectCount": 2,
+          "parentMinH": "auto",
+          "parentPad": "16px 18px"
+        },
+        {
+          "txt": "Как заказать меренговый рулет с доставкой по СПб?",
+          "w": 312,
+          "h": 44,
+          "minH": "0px",
+          "padTop": "0px",
+          "padBot": "0px",
+          "lineHeight": "normal",
+          "fontSize": "18px",
+          "display": "flex",
+          "textRectCount": 2,
+          "parentMinH": "auto",
+          "parentPad": "16px 18px"
+        },
+        {
+          "txt": "Сколько хранится меренговый рулет?",
+          "w": 312,
+          "h": 22,
+          "minH": "0px",
+          "padTop": "0px",
+          "padBot": "0px",
+          "lineHeight": "normal",
+          "fontSize": "18px",
+          "display": "flex",
+          "textRectCount": 1,
+          "parentMinH": "auto",
+          "parentPad": "16px 18px"
+        },
+        {
+          "txt": "Есть ли доставка меренгового рулета в пригороды Пете",
+          "w": 312,
+          "h": 44,
+          "minH": "0px",
+          "padTop": "0px",
+          "padBot": "0px",
+          "lineHeight": "normal",
+          "fontSize": "18px",
+          "display": "flex",
+          "textRectCount": 2,
+          "parentMinH": "auto",
+          "parentPad": "16px 18px"
+        }
+      ]
+    }
+  },
+  "note": "Phase A: WCAG 2.5.8 exception classification for every sub-24px target on the routes that produced spacing hits. Phase B: identity of the .reveal nodes that stay at opacity:0 with JS disabled (CINNABAR negative finding). Phase C: why one /meringue-roll/ summary is 22px and its four siblings are 44px."
+}

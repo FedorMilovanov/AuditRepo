@@ -1,0 +1,976 @@
+{
+  "generated": "2026-12-03T02:59:14.990Z",
+  "axeVersion": "4.14.1",
+  "base": "http://localhost:8080",
+  "rule": "color-contrast only",
+  "routes": [
+    "/meringue-roll/",
+    "/call/",
+    "/404.html",
+    "/",
+    "/certificates/",
+    "/svadebnye-torty/"
+  ],
+  "runs": [
+    {
+      "theme": "light",
+      "route": "/meringue-roll/",
+      "violationNodes": 3,
+      "incompleteNodes": 203,
+      "violations": [
+        {
+          "target": ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(1) > .ingredient-name",
+          "html": "<div class=\"ingredient-name\" style=\"color:var(--gold)\">2 500 ₽ — один рулет</div>",
+          "data": {
+            "fgColor": "#c9934a",
+            "bgColor": "#fcf8ee",
+            "contrastRatio": 2.55,
+            "fontSize": "13.5pt (18px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 2.55 (foreground color: #c9934a, background color: #fcf8ee, font size: 13.5pt (18px), font weight: normal)."
+        },
+        {
+          "target": "p:nth-child(6)",
+          "html": "<p>Пн–Сб, 10:00–21:00</p>",
+          "data": {
+            "fgColor": "#837569",
+            "bgColor": "#f6efe3",
+            "contrastRatio": 3.89,
+            "fontSize": "9.8pt (13px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 3.89 (foreground color: #837569, background color: #f6efe3, font size: 9.8pt (13px), font weight: normal). "
+        },
+        {
+          "target": ".footer-col:nth-child(4) > p:nth-child(7)",
+          "html": "<p style=\"margin-top:4px\">Пулковская ул., 19, СПб</p>",
+          "data": {
+            "fgColor": "#837569",
+            "bgColor": "#f6efe3",
+            "contrastRatio": 3.89,
+            "fontSize": "9.8pt (13px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 3.89 (foreground color: #837569, background color: #f6efe3, font size: 9.8pt (13px), font weight: normal). "
+        }
+      ],
+      "incomplete": [
+        {
+          "target": ".hdr-logo",
+          "html": "<a href=\"https://milovicake.ru/\" class=\"hdr-logo\">\n    Milovi Cake\n    <span class=\"hdr-logo-sub\"><span class=",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "11.7pt (15.6px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".sub-w:nth-child(1)",
+          "html": "<span class=\"sub-w\">Частный кондитер</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "6.0pt (8px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".sub-w:nth-child(2)",
+          "html": "<span class=\"sub-w\">·</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "6.0pt (8px)",
+            "fontWeight": "normal",
+            "messageKey": "shortTextContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": ".sub-w:nth-child(3)",
+          "html": "<span class=\"sub-w\">СПб</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "6.0pt (8px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".hdr-order",
+          "html": "<a href=\"#order\" class=\"hdr-order\">Заказать</a>",
+          "data": {
+            "fontSize": "8.3pt (11px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": ".hero-eyebrow",
+          "html": "<div class=\"hero-eyebrow\">",
+          "data": {
+            "fgColor": "#c9934a",
+            "bgColor": "#f1e8d7",
+            "contrastRatio": 2.22,
+            "fontSize": "7.5pt (10px)",
+            "fontWeight": "normal",
+            "messageKey": "shortTextContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": "h1 > .ht-em",
+          "html": "<em class=\"ht-em\">рулет</em>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "27.0pt (36px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": ".hero-price-num",
+          "html": "<div class=\"hero-price-num\">2 500 ₽</div>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "45.0pt (60px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        }
+      ],
+      "dom": {
+        "themeAttr": "light",
+        "bodyBg": "rgb(241, 232, 215)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    },
+    {
+      "theme": "light",
+      "route": "/call/",
+      "violationNodes": 2,
+      "incompleteNodes": 0,
+      "violations": [
+        {
+          "target": "h1",
+          "html": "<h1 class=\"logo\">Milovi Cake</h1>",
+          "data": {
+            "fgColor": "#c9934a",
+            "bgColor": "#fdf6ee",
+            "contrastRatio": 2.52,
+            "fontSize": "16.5pt (22px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 2.52 (foreground color: #c9934a, background color: #fdf6ee, font size: 16.5pt (22px), font weight: normal)."
+        },
+        {
+          "target": "a[href=\"/\"]",
+          "html": "<a href=\"/\">← На главную</a>",
+          "data": {
+            "fgColor": "#c9934a",
+            "bgColor": "#fdf6ee",
+            "contrastRatio": 2.52,
+            "fontSize": "10.5pt (14px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 2.52 (foreground color: #c9934a, background color: #fdf6ee, font size: 10.5pt (14px), font weight: normal)."
+        }
+      ],
+      "incomplete": [],
+      "dom": {
+        "themeAttr": "light",
+        "bodyBg": "rgb(253, 246, 238)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    },
+    {
+      "theme": "light",
+      "route": "/404.html",
+      "violationNodes": 4,
+      "incompleteNodes": 0,
+      "violations": [
+        {
+          "target": "body > p",
+          "html": "<p>Кажется, этот торт уже съели.<br>Но у нас есть ещё много вкусного на главной.</p>",
+          "data": {
+            "fgColor": "#9a7a62",
+            "bgColor": "#f5f0e8",
+            "contrastRatio": 3.47,
+            "fontSize": "12.8pt (17px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 3.47 (foreground color: #9a7a62, background color: #f5f0e8, font size: 12.8pt (17px), font weight: normal)."
+        },
+        {
+          "target": ".btn-home",
+          "html": "<a class=\"btn-home\" href=\"/\">← На главную</a>",
+          "data": {
+            "fgColor": "#ffffff",
+            "bgColor": "#c9934a",
+            "contrastRatio": 2.7,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 2.7 (foreground color: #ffffff, background color: #c9934a, font size: 12.0pt (16px), font weight: normal). "
+        },
+        {
+          "target": ".btn-wa",
+          "html": "<a class=\"btn-wa\" href=\"https://wa.me/79119038886?text=Здравствуйте!%20Хочу%20сделать%20заказ\" target=\"_blank\"",
+          "data": {
+            "fgColor": "#25d366",
+            "bgColor": "#f5f0e8",
+            "contrastRatio": 1.74,
+            "fontSize": "11.3pt (15px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 1.74 (foreground color: #25d366, background color: #f5f0e8, font size: 11.3pt (15px), font weight: normal)."
+        },
+        {
+          "target": ".brand",
+          "html": "<div class=\"brand\">Milovi Cake · Санкт-Петербург</div>",
+          "data": {
+            "fgColor": "#9a7a62",
+            "bgColor": "#f5f0e8",
+            "contrastRatio": 3.47,
+            "fontSize": "10.5pt (14px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 3.47 (foreground color: #9a7a62, background color: #f5f0e8, font size: 10.5pt (14px), font weight: normal)."
+        }
+      ],
+      "incomplete": [],
+      "dom": {
+        "themeAttr": "light",
+        "bodyBg": "rgb(245, 240, 232)",
+        "hasThemeTokens": true,
+        "btnHome": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(201, 147, 74)"
+        },
+        "btnWa": {
+          "color": "rgb(37, 211, 102)",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "theme": "light",
+      "route": "/",
+      "violationNodes": 0,
+      "incompleteNodes": 125,
+      "violations": [],
+      "incomplete": [
+        {
+          "target": ".header-logo",
+          "html": "<a href=\"#home\" class=\"header-logo\">Milovi Cake<span class=\"header-logo-sub\">частный кондитер · СПб</span></a>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "15.0pt (20px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".header-logo-sub",
+          "html": "<span class=\"header-logo-sub\">частный кондитер · СПб</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "8.3pt (11px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".hero-sub-1",
+          "html": "<span class=\"hero-sub-1\">Авторские торты</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "30.4pt (40.56px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-sub-2",
+          "html": "<span class=\"hero-sub-2\">и десерты</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "30.4pt (40.56px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-sub-3",
+          "html": "<span class=\"hero-sub-3\">ручной работы</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "18.3pt (24.336px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-sub-4",
+          "html": "<span class=\"hero-sub-4\">с доставкой по Санкт‑Петербургу и Ленобласти</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "11.3pt (15px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-feature-item:nth-child(1) > span",
+          "html": "<span>Изготовление от 2 дней</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-feature-item:nth-child(2) > span",
+          "html": "<span>Доставка по СПб и Ленобласти</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        }
+      ],
+      "dom": {
+        "themeAttr": "light",
+        "bodyBg": "rgb(245, 240, 232)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "theme": "light",
+      "route": "/certificates/",
+      "violationNodes": 0,
+      "incompleteNodes": 3,
+      "violations": [],
+      "incomplete": [
+        {
+          "target": ".featured > .cert-info > .cert-year",
+          "html": "<div class=\"cert-year\">Октябрь 2022</div>",
+          "data": {
+            "fontSize": "7.5pt (10px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": ".featured > .cert-info > .cert-title",
+          "html": "<h2 class=\"cert-title\">«Торт на миллион 3.0»</h2>",
+          "data": {
+            "fontSize": "15.0pt (20px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": ".featured > .cert-info > .cert-issuer",
+          "html": "<p class=\"cert-issuer\">Трансформационный курс для кондитеров от Ксении Большан (@mafita.cakes). Полная програм",
+          "data": {
+            "fontSize": "9.0pt (12px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        }
+      ],
+      "dom": {
+        "themeAttr": "light",
+        "bodyBg": "rgb(245, 240, 232)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    },
+    {
+      "theme": "light",
+      "route": "/svadebnye-torty/",
+      "violationNodes": 0,
+      "incompleteNodes": 103,
+      "violations": [],
+      "incomplete": [
+        {
+          "target": ".wed-badge",
+          "html": "<span class=\"wed-badge\">Визуализация стиля</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "7.5pt (10px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".wed-btn > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">→</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": ".wed-link > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">→</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": ".wed-collection-backlink > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">↑</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": "a[href$=\"#wedStyles\"] > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">→</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": "#wedCalcTitle",
+          "html": "<h2 id=\"wedCalcTitle\">Сколько торта нужно вашим гостям</h2>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "25.5pt (34px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": ".bridal-panel > .lp-section-head > p",
+          "html": "<p>Ориентир — 170 г на гостя. Ползунок покажет вес с округлением до 0,1 кг, число ярусов и бюджет от&nbsp;3&nb",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": ".bridal-mini:nth-child(1) > strong",
+          "html": "<strong><span id=\"wedGuestsOut\">50</span> гостей</strong>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "19.5pt (26px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        }
+      ],
+      "dom": {
+        "themeAttr": "light",
+        "bodyBg": "rgb(245, 240, 232)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    },
+    {
+      "theme": "dark",
+      "route": "/meringue-roll/",
+      "violationNodes": 0,
+      "incompleteNodes": 208,
+      "violations": [],
+      "incomplete": [
+        {
+          "target": ".hdr-logo",
+          "html": "<a href=\"https://milovicake.ru/\" class=\"hdr-logo\">\n    Milovi Cake\n    <span class=\"hdr-logo-sub\"><span class=",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "11.7pt (15.6px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".sub-w:nth-child(1)",
+          "html": "<span class=\"sub-w\">Частный кондитер</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "6.0pt (8px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".sub-w:nth-child(2)",
+          "html": "<span class=\"sub-w\">·</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "6.0pt (8px)",
+            "fontWeight": "normal",
+            "messageKey": "shortTextContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": ".sub-w:nth-child(3)",
+          "html": "<span class=\"sub-w\">СПб</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "6.0pt (8px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".hdr-order",
+          "html": "<a href=\"#order\" class=\"hdr-order\">Заказать</a>",
+          "data": {
+            "fontSize": "8.3pt (11px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": ".breadcrumb > a[href$=\"milovicake.ru/\"]",
+          "html": "<a href=\"https://milovicake.ru/\">Главная</a>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "8.3pt (11px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": ".breadcrumb-current",
+          "html": "<span class=\"breadcrumb-current\">Меренговый рулет</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "8.3pt (11px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": ".hero-eyebrow",
+          "html": "<div class=\"hero-eyebrow\">",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "7.5pt (10px)",
+            "fontWeight": "normal",
+            "messageKey": "shortTextContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "dom": {
+        "themeAttr": "dark",
+        "bodyBg": "rgb(14, 9, 5)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    },
+    {
+      "theme": "dark",
+      "route": "/call/",
+      "violationNodes": 0,
+      "incompleteNodes": 0,
+      "violations": [],
+      "incomplete": [],
+      "dom": {
+        "themeAttr": "dark",
+        "bodyBg": "rgb(14, 9, 5)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    },
+    {
+      "theme": "dark",
+      "route": "/404.html",
+      "violationNodes": 1,
+      "incompleteNodes": 0,
+      "violations": [
+        {
+          "target": ".btn-home",
+          "html": "<a class=\"btn-home\" href=\"/\">← На главную</a>",
+          "data": {
+            "fgColor": "#ffffff",
+            "bgColor": "#d4a76a",
+            "contrastRatio": 2.2,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element has insufficient color contrast of 2.2 (foreground color: #ffffff, background color: #d4a76a, font size: 12.0pt (16px), font weight: normal). "
+        }
+      ],
+      "incomplete": [],
+      "dom": {
+        "themeAttr": "dark",
+        "bodyBg": "rgb(26, 17, 8)",
+        "hasThemeTokens": true,
+        "btnHome": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(212, 167, 106)"
+        },
+        "btnWa": {
+          "color": "rgb(37, 211, 102)",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "theme": "dark",
+      "route": "/",
+      "violationNodes": 0,
+      "incompleteNodes": 159,
+      "violations": [],
+      "incomplete": [
+        {
+          "target": ".header-logo",
+          "html": "<a href=\"#home\" class=\"header-logo\">Milovi Cake<span class=\"header-logo-sub\">частный кондитер · СПб</span></a>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "15.0pt (20px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".header-logo-sub",
+          "html": "<span class=\"header-logo-sub\">частный кондитер · СПб</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "8.3pt (11px)",
+            "fontWeight": "normal",
+            "messageKey": "bgOverlap",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because it is overlapped by another element"
+        },
+        {
+          "target": ".hero-sub-1",
+          "html": "<span class=\"hero-sub-1\">Авторские торты</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "30.4pt (40.56px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-sub-2",
+          "html": "<span class=\"hero-sub-2\">и десерты</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "30.4pt (40.56px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-sub-3",
+          "html": "<span class=\"hero-sub-3\">ручной работы</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "18.3pt (24.336px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-sub-4",
+          "html": "<span class=\"hero-sub-4\">с доставкой по Санкт‑Петербургу и Ленобласти</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "11.3pt (15px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-feature-item:nth-child(1) > span",
+          "html": "<span>Изготовление от 2 дней</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".hero-feature-item:nth-child(2) > span",
+          "html": "<span>Доставка по СПб и Ленобласти</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        }
+      ],
+      "dom": {
+        "themeAttr": "dark",
+        "bodyBg": "rgb(14, 9, 5)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": {
+          "color": "rgb(14, 9, 5)",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "theme": "dark",
+      "route": "/certificates/",
+      "violationNodes": 0,
+      "incompleteNodes": 3,
+      "violations": [],
+      "incomplete": [
+        {
+          "target": ".featured > .cert-info > .cert-year",
+          "html": "<div class=\"cert-year\">Октябрь 2022</div>",
+          "data": {
+            "fontSize": "7.5pt (10px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": ".featured > .cert-info > .cert-title",
+          "html": "<h2 class=\"cert-title\">«Торт на миллион 3.0»</h2>",
+          "data": {
+            "fontSize": "15.0pt (20px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": ".featured > .cert-info > .cert-issuer",
+          "html": "<p class=\"cert-issuer\">Трансформационный курс для кондитеров от Ксении Большан (@mafita.cakes). Полная програм",
+          "data": {
+            "fontSize": "9.0pt (12px)",
+            "fontWeight": "normal",
+            "messageKey": "pseudoContent",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a pseudo element"
+        }
+      ],
+      "dom": {
+        "themeAttr": "dark",
+        "bodyBg": "rgb(14, 9, 5)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    },
+    {
+      "theme": "dark",
+      "route": "/svadebnye-torty/",
+      "violationNodes": 0,
+      "incompleteNodes": 89,
+      "violations": [],
+      "incomplete": [
+        {
+          "target": ".wed-badge",
+          "html": "<span class=\"wed-badge\">Визуализация стиля</span>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "7.5pt (10px)",
+            "fontWeight": "normal",
+            "messageKey": "imgNode",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": ".wed-btn > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">→</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": ".wed-link > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">→</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": ".wed-collection-backlink > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">↑</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": "a[href$=\"#wedStyles\"] > span[aria-hidden=\"true\"]",
+          "html": "<span aria-hidden=\"true\">→</span>",
+          "data": {
+            "messageKey": "nonBmp"
+          },
+          "msg": "Element content contains only non-text characters"
+        },
+        {
+          "target": "#wedCalcTitle",
+          "html": "<h2 id=\"wedCalcTitle\">Сколько торта нужно вашим гостям</h2>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "25.5pt (34px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": ".bridal-panel > .lp-section-head > p",
+          "html": "<p>Ориентир — 170 г на гостя. Ползунок покажет вес с округлением до 0,1 кг, число ярусов и бюджет от&nbsp;3&nb",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "4.5:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": "#bridalRouteTitle",
+          "html": "<h2 id=\"bridalRouteTitle\">Как мы готовим свадебный заказ</h2>",
+          "data": {
+            "contrastRatio": 0,
+            "fontSize": "22.5pt (30px)",
+            "fontWeight": "normal",
+            "messageKey": "bgGradient",
+            "expectedContrastRatio": "3:1"
+          },
+          "msg": "Element's background color could not be determined due to a background gradient"
+        }
+      ],
+      "dom": {
+        "themeAttr": "dark",
+        "bodyBg": "rgb(26, 17, 8)",
+        "hasThemeTokens": true,
+        "btnHome": null,
+        "btnWa": null
+      }
+    }
+  ]
+}

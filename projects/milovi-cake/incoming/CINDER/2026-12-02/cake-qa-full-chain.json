@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-02",
+  "productHead": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "scope": "Whole-repo QA chain at the audited head, run in a writable copy /tmp/mc-audit-probe so the Product clone stays untouched.",
+  "setup": {
+    "node": "22.23.4 isolated",
+    "npmCi": "exit 0, 29 packages",
+    "installed": 54
+  },
+  "staticAndAuditChain": {
+    "command": "npm run qa (all stages up to test:playwright)",
+    "result": "every stage PASSED",
+    "stages": [
+      {
+        "name": "audit:js",
+        "result": "All JS valid"
+      },
+      {
+        "name": "audit:analytics",
+        "result": "Privacy/analytics contract OK"
+      },
+      {
+        "name": "audit:a11y",
+        "result": "Static accessibility/conformance guard OK: 34 HTML documents"
+      },
+      {
+        "name": "audit:html",
+        "result": "html-validate OK: 34 documents, no violations"
+      },
+      {
+        "name": "audit:release",
+        "result": "Release contract OK: 16 exact asset revisions across 14 labels"
+      },
+      {
+        "name": "audit:lighthouse-regressions",
+        "result": "pass"
+      },
+      {
+        "name": "audit:lighthouse-aggregation",
+        "result": "pass"
+      },
+      {
+        "name": "audit:ip-copy",
+        "result": "pass"
+      },
+      {
+        "name": "audit:video-schema",
+        "result": "9 VideoObject entries"
+      },
+      {
+        "name": "audit:video-sitemap",
+        "result": "16 videos"
+      },
+      {
+        "name": "audit:content-contracts",
+        "result": "pass"
+      },
+      {
+        "name": "audit:prigorody-idempotent",
+        "result": "14 pages idempotent"
+      },
+      {
+        "name": "audit:prigorody-uniqueness",
+        "result": "avg Jaccard 0.591, max 0.614, min 122 words"
+      },
+      {
+        "name": "audit:prigorody-sitemap",
+        "result": "pass"
+      },
+      {
+        "name": "audit:sitemap-lastmod",
+        "result": "29 URLs"
+      },
+      {
+        "name": "audit:security",
+        "result": "npm audit --audit-level=high -> exit 0, found 0 vulnerabilities"
+      },
+      {
+        "name": "audit (scripts/audit.py)",
+        "result": "AUDIT PASSED — site ready for deploy"
+      }
+    ]
+  },
+  "dependencyAudit": {
+    "command": "npm audit --audit-level=high",
+    "exitCode": 0,
+    "output": "found 0 vulnerabilities",
+    "fullAuditJson": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "note": "Cake has no eslint/typescript-eslint tree (dependencies empty; devDeps are playwright/esbuild/html-validate/terser), so the 2026-12-01 advisories that turn Milovi School's gate red do not reach Cake at all."
+  },
+  "playwright": {
+    "desktop": {
+      "command": "npx playwright test --project=chromium-desktop",
+      "result": "389 passed, 43 skipped, 0 failed (14.9m)"
+    },
+    "mobile": {
+      "command": "npx playwright test --project=chromium-mobile",
+      "result": "412 passed, 19 skipped, 1 flaky, 0 failed (17.3m)",
+      "flakyDetail": {
+        "test": "tests/protected-interactions.spec.js:417 '768px light: cart, lightbox and reviews hide the bar and give it back'",
+        "firstAttempt": "Error: review lightbox: Tab #1 stays inside the overlay (focused A) — focus-trap assertion at :458",
+        "retry": "passed",
+        "isolation": "8/8 consecutive isolated runs with --retries=0 passed, 0 failures",
+        "disposition": "test-side timing flake in a focus-trap assertion, not a reproduced product focus leak. Not promoted to a finding: no product witness exists, only a single non-reproducible assertion failure."
+      }
+    },
+    "layoutMatrix": {
+      "command": "npx playwright test --project=layout-matrix",
+      "result": "80 passed (3.1m)"
+    },
+    "totals": "432 tests across 25 files: 881 executed-and-green (389 + 412 + 80), 0 failed, 1 flaky that does not reproduce",
+    "previouslyStatedGap": "closed — chromium-mobile and layout-matrix were run to completion in this wave"
+  },
+  "decisiveTest": {
+    "file": "tests/protected-interactions.spec.js:1082",
+    "name": "mobile viewer keyboard gallery link opens actual gallery",
+    "result": "PASS",
+    "whatItAsserts": "viewer visible; .vview-close focused; Tab -> .vview-sound; Tab -> a.vview-gallery; href == /gallery/; Enter navigates to /gallery/",
+    "whatItDoesNotAssert": "the accessible name versus the visible text of that same link",
+    "consequence": "The suite proves the link is reachable and functional while it violates WCAG 2.1 SC 2.5.3. Coverage and conformance are different questions; the suite answers only the first."
+  },
+  "environmentGaps": {
+    "chromiumDownload": "npx playwright install chromium failed (Download failure code=1, Playwright chromium v1255) — same blocked-egress class as the earlier Firefox attempt",
+    "ffmpeg": "ffmpeg-linux binary absent; test:playwright would not launch until a stub was placed, because video recording is retain-on-failure",
+    "workaround": "local Chromium 153.0.8010.0 symlinked into the expected Playwright path; a sandbox workaround, not a product property",
+    "honesty": "The first full chain run reported 907 failed / 4 passed purely from the missing browser binary, not product defects; after the workaround the desktop suite was 389/389 green.",
+    "ffmpegNote": "Playwright required an ffmpeg binary only because video: 'retain-on-failure' is configured; a stub was placed at the expected path. The stub is never invoked on passing tests."
+  },
+  "conclusion": "False-green is systemic on the Cake side too, but by a different mechanism than School: the gate and the 389-test suite are healthy and complete for interaction behaviour, while no layer compares a control's accessible name with its visible text. That is why a 3-instance SC 2.5.3 defect survives a fully green qa chain.",
+  "decisiveTestUnchanged": true,
+  "sourceVerification": {
+    "addedAt": "2026-12-02, after fetching the product source at the exact head through the GitHub API",
+    "whyItWasNeeded": "The ecosystem conclusion ('Cake's own layer never compares accessible name with visible text') was stated from a passing run plus the harness's output messages. A passing run cannot prove the absence of a check. It is now verified against source at 025b9b241c0d51156157f54f7f65320918dc7179.",
+    "a11yStatic": {
+      "path": "scripts/a11y_static.py",
+      "blob": "770538018d50c1db194cc87c7c998bf097f95281",
+      "bytes": 6932,
+      "staticHtmlOnly": "line 63: for path in ROOT.rglob('*.html')",
+      "fileTypesRead": [
+        "*.html",
+        "css/mc-2026.css",
+        "css/style.css"
+      ],
+      "readsJavaScript": false,
+      "ariaLabelRulesAreClassAllowlists": [
+        "calc-result-collapsed-arrow:35",
+        "calc-approx-badge:37",
+        "map-badge-yandex:42",
+        "map-badge-google:44",
+        "mr-city-tag:49"
+      ],
+      "genericNameContainsVisibleTextRule": false,
+      "note": "mr-city-tag:49 only requires that the name is not empty — it does not compare it with visible text. The two map badges are the only rules that compare a name against visible text, and they hardcode an exact expected string for one class each."
+    },
+    "playwright": {
+      "specFilesAtHead": 26,
+      "filesUsingToHaveAccessibleName": 2,
+      "filesComparingNameWithVisibleText": 0,
+      "nearestExistingCheck": "tests/protected-interactions.spec.js:152 and :163 assert catalog items and FAQ questions have NO aria-label AND non-empty text (a no-redundant-label check), not that an existing aria-label contains the visible text",
+      "whyThatDoesNotCoverTheInstances": "All three instances carry an aria-label; a no-redundant-label check passes on them by construction. The missing check is containment.",
+      "targetLinkNotNameChecked": "a.vview-gallery is asserted focused at :917 and :1093, never name-checked"
+    },
+    "conclusion": "The gating claim is now source-verified rather than inferred: Cake's static gate parses HTML only and cannot see runtime-injected chrome, and no test in the suite performs a label-containment comparison. This does not change the finding count; it changes its evidentiary basis from observation to code inspection."
+  }
+}

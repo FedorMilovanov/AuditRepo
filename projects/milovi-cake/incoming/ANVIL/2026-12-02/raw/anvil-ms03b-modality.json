@@ -1,0 +1,902 @@
+{
+  "generated": "2026-12-03T03:07:59.782Z",
+  "note": "Paired Cake/School consent-modality probe #2. School dist rebuilt with synthetic PUBLIC_GA_ID=G-ANVILSYNTH00 so AnalyticsConsent.astro emits the shipped /analytics-consent.js. Tab measured BEFORE Escape. wheelCancelable captured from a real mouse wheel via a passive listener.",
+  "cells": [
+    {
+      "side": "school",
+      "viewport": "390x844",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog",
+        "ariaModal": "false",
+        "ariaModalWhere": ".prs-consent",
+        "dialogRect": {
+          "x": 14,
+          "y": 525.9,
+          "w": 362,
+          "h": 300.1
+        },
+        "dockRect": {
+          "x": 16,
+          "y": 760.5,
+          "w": 358,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 721.2,
+          "w": 167.6,
+          "h": 50.5
+        },
+        "h1Rect": {
+          "x": 16,
+          "y": 307.2,
+          "w": 358,
+          "h": 104
+        },
+        "dockCoveredByDialog": {
+          "pct": 100,
+          "ix": 358,
+          "iy": 63.5
+        },
+        "ctaCoveredByDock": {
+          "pct": 22.2,
+          "ix": 168,
+          "iy": 11.2
+        },
+        "ctaCoveredByDialog": {
+          "pct": 100,
+          "ix": 168,
+          "iy": 50.5
+        },
+        "dockTopAtCentre": {
+          "tag": "DIV",
+          "cls": "prs-consent__actions",
+          "selfOrChild": false
+        },
+        "ctaTopAtCentre": {
+          "tag": "P",
+          "cls": "",
+          "selfOrChild": false
+        },
+        "consentClearance": "331px",
+        "htmlInlineStyle": "color-scheme: light; --prs-consent-clearance: 331px;",
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "cls": "prs-consent__deny"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 0,
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeightEarly": 6876,
+        "settingsPill": null,
+        "closeBtn": null,
+        "dialogText": "Помочь улучшать библиотеку? Необязательная аналитика Google и Яндекса загружается только после согласия. Отказ не ограничивает чтение, поиск и сохранение материалов. Подр"
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 665,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить",
+          "insideDialog": true
+        },
+        {
+          "tag": "BODY",
+          "choice": null,
+          "txt": "Перейти к содержимомуast",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Перейти к содержимому",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Pâtisserie RusseFrench P",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "Поиск⌘K",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "",
+          "insideDialog": false
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": true,
+        "clearanceNow": "331px"
+      },
+      "docHeightLate": 6619,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    },
+    {
+      "side": "school",
+      "viewport": "375x667",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog",
+        "ariaModal": "false",
+        "ariaModalWhere": ".prs-consent",
+        "dialogRect": {
+          "x": 14,
+          "y": 342.9,
+          "w": 347,
+          "h": 306.1
+        },
+        "dockRect": {
+          "x": 16,
+          "y": 583.5,
+          "w": 343,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 605,
+          "w": 167.6,
+          "h": 50.5
+        },
+        "h1Rect": {
+          "x": 16,
+          "y": 191,
+          "w": 358,
+          "h": 104
+        },
+        "dockCoveredByDialog": {
+          "pct": 100,
+          "ix": 343,
+          "iy": 63.5
+        },
+        "ctaCoveredByDock": {
+          "pct": 83.2,
+          "ix": 168,
+          "iy": 42
+        },
+        "ctaCoveredByDialog": {
+          "pct": 87.2,
+          "ix": 168,
+          "iy": 44
+        },
+        "dockTopAtCentre": {
+          "tag": "DIV",
+          "cls": "prs-consent__actions",
+          "selfOrChild": false
+        },
+        "ctaTopAtCentre": {
+          "tag": "BUTTON",
+          "cls": "prs-consent__deny",
+          "selfOrChild": false
+        },
+        "consentClearance": "337px",
+        "htmlInlineStyle": "color-scheme: light; --prs-consent-clearance: 337px;",
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "cls": "prs-consent__deny"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 0,
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeightEarly": 6985,
+        "settingsPill": null,
+        "closeBtn": null,
+        "dialogText": "Помочь улучшать библиотеку? Необязательная аналитика Google и Яндекса загружается только после согласия. Отказ не ограничивает чтение, поиск и сохранение материалов. Подр"
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 510,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить",
+          "insideDialog": true
+        },
+        {
+          "tag": "BODY",
+          "choice": null,
+          "txt": "Перейти к содержимомуast",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Перейти к содержимому",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Pâtisserie RusseFrench P",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "Поиск⌘K",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "",
+          "insideDialog": false
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": true,
+        "clearanceNow": "337px"
+      },
+      "docHeightLate": 6708,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    },
+    {
+      "side": "school",
+      "viewport": "360x640",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog",
+        "ariaModal": "false",
+        "ariaModalWhere": ".prs-consent",
+        "dialogRect": {
+          "x": 14,
+          "y": 315.9,
+          "w": 332,
+          "h": 306.1
+        },
+        "dockRect": {
+          "x": 16,
+          "y": 556.5,
+          "w": 328,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 605,
+          "w": 167.6,
+          "h": 50.5
+        },
+        "h1Rect": {
+          "x": 16,
+          "y": 191,
+          "w": 358,
+          "h": 104
+        },
+        "dockCoveredByDialog": {
+          "pct": 100,
+          "ix": 328,
+          "iy": 63.5
+        },
+        "ctaCoveredByDock": {
+          "pct": 29.7,
+          "ix": 168,
+          "iy": 15
+        },
+        "ctaCoveredByDialog": {
+          "pct": 33.7,
+          "ix": 168,
+          "iy": 17
+        },
+        "dockTopAtCentre": {
+          "tag": "DIV",
+          "cls": "prs-consent__actions",
+          "selfOrChild": false
+        },
+        "ctaTopAtCentre": {
+          "tag": "A",
+          "cls": "inline-flex items-center justify-center border border-a",
+          "selfOrChild": true
+        },
+        "consentClearance": "337px",
+        "htmlInlineStyle": "color-scheme: light; --prs-consent-clearance: 337px;",
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "cls": "prs-consent__deny"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 0,
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeightEarly": 7184,
+        "settingsPill": null,
+        "closeBtn": null,
+        "dialogText": "Помочь улучшать библиотеку? Необязательная аналитика Google и Яндекса загружается только после согласия. Отказ не ограничивает чтение, поиск и сохранение материалов. Подр"
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 486,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить",
+          "insideDialog": true
+        },
+        {
+          "tag": "BODY",
+          "choice": null,
+          "txt": "Перейти к содержимомуast",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Перейти к содержимому",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Pâtisserie RusseFrench P",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "Поиск⌘K",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "",
+          "insideDialog": false
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": true,
+        "clearanceNow": "337px"
+      },
+      "docHeightLate": 6741,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    },
+    {
+      "side": "school",
+      "viewport": "320x568",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog",
+        "ariaModal": "false",
+        "ariaModalWhere": ".prs-consent",
+        "dialogRect": {
+          "x": 14,
+          "y": 220.6,
+          "w": 292,
+          "h": 329.4
+        },
+        "dockRect": {
+          "x": 16,
+          "y": 484.5,
+          "w": 288,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 605,
+          "w": 167.6,
+          "h": 50.5
+        },
+        "h1Rect": {
+          "x": 16,
+          "y": 191,
+          "w": 358,
+          "h": 104
+        },
+        "dockCoveredByDialog": {
+          "pct": 100,
+          "ix": 288,
+          "iy": 63.5
+        },
+        "ctaCoveredByDock": {
+          "pct": 0,
+          "ix": 168,
+          "iy": 0
+        },
+        "ctaCoveredByDialog": {
+          "pct": 0,
+          "ix": 168,
+          "iy": 0
+        },
+        "dockTopAtCentre": {
+          "tag": "DIV",
+          "cls": "prs-consent__actions",
+          "selfOrChild": false
+        },
+        "ctaTopAtCentre": null,
+        "consentClearance": "360px",
+        "htmlInlineStyle": "color-scheme: light; --prs-consent-clearance: 360px;",
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "cls": "prs-consent__deny"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 0,
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeightEarly": 7467,
+        "settingsPill": null,
+        "closeBtn": null,
+        "dialogText": "Помочь улучшать библиотеку? Необязательная аналитика Google и Яндекса загружается только после согласия. Отказ не ограничивает чтение, поиск и сохранение материалов. Подр"
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 423,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить",
+          "insideDialog": true
+        },
+        {
+          "tag": "BODY",
+          "choice": null,
+          "txt": "Перейти к содержимомуast",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Перейти к содержимому",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "Pâtisserie RusseFrench P",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "Поиск⌘K",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "",
+          "insideDialog": false
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": true,
+        "clearanceNow": "360px"
+      },
+      "docHeightLate": 7122,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    },
+    {
+      "side": "cake",
+      "viewport": "390x844",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalWhere": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "h1Rect": {
+          "x": 24,
+          "y": 162,
+          "w": 342,
+          "h": 169.6
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "consentClearance": null,
+        "htmlInlineStyle": null,
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 6,
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeightEarly": 14374,
+        "settingsPill": null,
+        "closeBtn": {
+          "w": 38,
+          "h": 38
+        },
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения и помогают понять, "
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 738,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить аналитику",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "×",
+          "insideDialog": true
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": false,
+        "clearanceNow": null
+      },
+      "docHeightLate": 14374,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    },
+    {
+      "side": "cake",
+      "viewport": "375x667",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalWhere": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 667
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "h1Rect": {
+          "x": 24,
+          "y": 162,
+          "w": 327,
+          "h": 169.6
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "consentClearance": null,
+        "htmlInlineStyle": null,
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 6,
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeightEarly": 15977,
+        "settingsPill": null,
+        "closeBtn": {
+          "w": 38,
+          "h": 38
+        },
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения и помогают понять, "
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 583,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить аналитику",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "×",
+          "insideDialog": true
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": false,
+        "clearanceNow": null
+      },
+      "docHeightLate": 15977,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    },
+    {
+      "side": "cake",
+      "viewport": "360x640",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalWhere": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 640
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "h1Rect": {
+          "x": 24,
+          "y": 162,
+          "w": 312,
+          "h": 169.6
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "consentClearance": null,
+        "htmlInlineStyle": null,
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 6,
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeightEarly": 16066,
+        "settingsPill": null,
+        "closeBtn": {
+          "w": 38,
+          "h": 38
+        },
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения и помогают понять, "
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 560,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить аналитику",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "×",
+          "insideDialog": true
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": false,
+        "clearanceNow": null
+      },
+      "docHeightLate": 16066,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    },
+    {
+      "side": "cake",
+      "viewport": "320x568",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalWhere": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "h1Rect": {
+          "x": 24,
+          "y": 162,
+          "w": 272,
+          "h": 169.6
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "consentClearance": null,
+        "htmlInlineStyle": null,
+        "activeOnLoad": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "fontStatus": "loaded",
+        "fontFaces": 6,
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeightEarly": 16544,
+        "settingsPill": null,
+        "closeBtn": {
+          "w": 38,
+          "h": 38
+        },
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения и помогают понять, "
+      },
+      "dWheel": 500,
+      "wheelCancelable": false,
+      "dPgDn": 497,
+      "dScrollBy": 500,
+      "tabSeq": [
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "granted",
+          "txt": "Разрешить аналитику",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": null,
+          "txt": "×",
+          "insideDialog": true
+        },
+        {
+          "tag": "A",
+          "choice": null,
+          "txt": "политике конфиденциально",
+          "insideDialog": true
+        },
+        {
+          "tag": "BUTTON",
+          "choice": "denied",
+          "txt": "Без аналитики",
+          "insideDialog": true
+        }
+      ],
+      "afterEscape": {
+        "stillInDom": true,
+        "visible": false,
+        "clearanceNow": null
+      },
+      "docHeightLate": 16544,
+      "analyticsRequests": [],
+      "analyticsRequestCount": 0
+    }
+  ]
+}

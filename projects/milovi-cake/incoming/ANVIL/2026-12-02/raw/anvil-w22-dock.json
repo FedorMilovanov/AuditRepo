@@ -1,0 +1,391 @@
+{
+ "probe": "wave22-dock",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "page": "/",
+ "consent": "granted (pre-set, no wall)",
+ "reference": "doc 22 §14 (W20-8), measured with a mouse wheel",
+ "rows": [
+  {
+   "scenario": "cold load, scrollY 0",
+   "state": {
+    "scrollY": 0,
+    "dockIdle": true,
+    "dockOut": true,
+    "dockShown": false,
+    "colPE": "none",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 119)",
+    "colRect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "colPxInViewport": 22,
+    "colHits": {
+     "n": 0,
+     "pts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     3078,
+     131,
+     116
+    ],
+    "cardInViewport": false,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      3136
+     ],
+     "hit": "null",
+     "ok": false
+    },
+    "active": "body.mc-home#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out"
+   }
+  },
+  {
+   "scenario": "after 7 real finger drags",
+   "drags": 7,
+   "state": {
+    "scrollY": 3395,
+    "dockIdle": true,
+    "dockOut": false,
+    "dockShown": false,
+    "colPE": "none",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 119)",
+    "colRect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "colPxInViewport": 22,
+    "colHits": {
+     "n": 0,
+     "pts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     352,
+     131,
+     116
+    ],
+    "cardInViewport": true,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      410
+     ],
+     "hit": "span.opt-label",
+     "ok": true
+    },
+    "active": "body.mc-home#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-ready"
+   }
+  },
+  {
+   "scenario": "after ONE finger tap on .calc-type-card",
+   "state": {
+    "scrollY": 3395,
+    "dockIdle": false,
+    "dockOut": false,
+    "dockShown": true,
+    "colPE": "auto",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "colRect": [
+     12,
+     703,
+     366,
+     95
+    ],
+    "colPxInViewport": 95,
+    "colHits": {
+     "n": 4,
+     "pts": [
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     352,
+     131,
+     116
+    ],
+    "cardInViewport": true,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      410
+     ],
+     "hit": "span.opt-label",
+     "ok": true
+    },
+    "active": "div.calc-opt#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home has-mc-nav mc-nav-ready mc-dock-shown"
+   }
+  },
+  {
+   "scenario": "after 10 real wheel steps",
+   "state": {
+    "scrollY": 3200,
+    "dockIdle": true,
+    "dockOut": false,
+    "dockShown": false,
+    "colPE": "none",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 119)",
+    "colRect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "colPxInViewport": 22,
+    "colHits": {
+     "n": 0,
+     "pts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     547,
+     131,
+     116
+    ],
+    "cardInViewport": true,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      605
+     ],
+     "hit": "span.opt-label",
+     "ok": true
+    },
+    "active": "body.mc-home#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-ready"
+   }
+  },
+  {
+   "scenario": "after 6 PageDown presses",
+   "presses": 6,
+   "state": {
+    "scrollY": 3588,
+    "dockIdle": true,
+    "dockOut": false,
+    "dockShown": false,
+    "colPE": "none",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 119)",
+    "colRect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "colPxInViewport": 22,
+    "colHits": {
+     "n": 0,
+     "pts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     159,
+     131,
+     116
+    ],
+    "cardInViewport": true,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      217
+     ],
+     "hit": "span.opt-label",
+     "ok": true
+    },
+    "active": "body.mc-home#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-ready"
+   }
+  },
+  {
+   "scenario": "after 80 Tab presses (focus inside #calcRightCol=false)",
+   "tabs": 80,
+   "inside": false,
+   "state": {
+    "scrollY": 2828,
+    "dockIdle": true,
+    "dockOut": false,
+    "dockShown": false,
+    "colPE": "none",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 119)",
+    "colRect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "colPxInViewport": 22,
+    "colHits": {
+     "n": 0,
+     "pts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     919,
+     131,
+     116
+    ],
+    "cardInViewport": false,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      977
+     ],
+     "hit": "null",
+     "ok": false
+    },
+    "active": "a.vtile#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-ready"
+   }
+  },
+  {
+   "scenario": "finger tap on card at 2 drags depth",
+   "tapAt": [
+    126,
+    2835
+   ],
+   "before": {
+    "scrollY": 970,
+    "dockIdle": true,
+    "dockOut": true,
+    "dockShown": false,
+    "colPE": "none",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 119)",
+    "colRect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "colPxInViewport": 22,
+    "colHits": {
+     "n": 0,
+     "pts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     2777,
+     131,
+     116
+    ],
+    "cardInViewport": false,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      2835
+     ],
+     "hit": "null",
+     "ok": false
+    },
+    "active": "body.mc-home#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-ready mc-dock-out"
+   },
+   "after": {
+    "scrollY": 970,
+    "dockIdle": true,
+    "dockOut": true,
+    "dockShown": false,
+    "colPE": "none",
+    "colTransform": "matrix(1, 0, 0, 1, 0, 119)",
+    "colRect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "colPxInViewport": 22,
+    "colHits": {
+     "n": 0,
+     "pts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cx": 195
+    },
+    "cardRect": [
+     60,
+     2777,
+     131,
+     116
+    ],
+    "cardInViewport": false,
+    "cardCentreHittable": {
+     "at": [
+      126,
+      2835
+     ],
+     "hit": "null",
+     "ok": false
+    },
+    "active": "body.mc-home#",
+    "inCalcRightCol": false,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-ready mc-dock-out"
+   }
+  }
+ ]
+}

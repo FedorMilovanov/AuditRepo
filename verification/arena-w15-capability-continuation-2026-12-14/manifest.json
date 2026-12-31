@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "2026-12-14-w15-1",
+  "generatedAt": "2026-12-14T20:18:28Z",
+  "purpose": "Additive W15 capability-continuation wave: six-language clean-prefix OCR, Google Drive metadata/download/export surfaces, WASI/cross-target objects, portable npm Chromium, npm package provenance, fresh clean replay and integration into existing profile instructions; no CORE rewrite, validator/workflow edits or MAIN merge.",
+  "repository": "FedorMilovanov/AuditRepo",
+  "repositoryOwner": "FedorMilovanov",
+  "ownerSource": "OWNER.md",
+  "agentName": "Линза-13",
+  "ownContribution": "W15 research wave, clean replay, canonical-doc integration and delivery on arena/c13e3c10-auditrepo",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "baseCommitFromBranchNote": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "actualMainHead": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "w15BaseHead": "c9354a4309f0e7368c7305a7f550e6e7b3793d24",
+  "historicalW14Head": "c9354a4309f0e7368c7305a7f550e6e7b3793d24",
+  "historicalW13ContinuationHead": "c89414221980ccf0f0073c9fa64bf59b1d740856",
+  "delivery": "workspace package prepared; final commit/push/readback is recorded in the owner answer",
+  "historicalArtifacts": "W11+, W12, W13 historical, W13 continuation and W14 packages frozen; no historical manifest, patch or receipt rewritten",
+  "patch": {
+    "path": "verification/arena-w15-capability-continuation-2026-12-14/W15_CHANGES.patch",
+    "relativeTo": "repository root",
+    "diffCommand": "git diff --cached --binary --full-index c9354a4309f0e7368c7305a7f550e6e7b3793d24 -- . ':(exclude)verification/arena-w15-capability-continuation-2026-12-14/W15_CHANGES.patch' ':(exclude)verification/arena-w15-capability-continuation-2026-12-14/manifest.json' ':(exclude)verification/arena-w15-capability-continuation-2026-12-14/results/pr-intersections.json' ':(exclude)verification/arena-w15-capability-continuation-2026-12-14/results/check-summary.json' ':(exclude)verification/arena-w15-capability-continuation-2026-12-14/results/patch-verify.json'",
+    "selfExcluded": true,
+    "selfExclusionReason": "a patch cannot contain its own final bytes; manifest, PR evidence, check summary and patch-verification output are also excluded from the patch",
+    "containsOnlyAgreedNewChanges": true,
+    "containsW15CommitHistory": false,
+    "patchBytes": 225827,
+    "patchSha256": "5ca7dbe37dd14fd9cc776ffad5e210489052c71eaf6f9c6aa78a62e3df3aa2b2"
+  },
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "markers": {
+    "NOT_REQUIRED": "applicability only",
+    "PENDING": "external owner/second-agent/integrator gate",
+    "NOT_REPRODUCIBLE": "failed or contradicted attempt, never automatically BLOCKED"
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING for independent WebKit point 08",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityMap": {
+    "path": "verification/arena-w15-capability-continuation-2026-12-14/results/capability-map.json",
+    "capabilityCount": 21,
+    "statusCounts": {
+      "VERIFIED": 0,
+      "VERIFIED_SESSION_SPECIFIC": 14,
+      "PARTIAL": 3,
+      "BLOCKED": 1,
+      "NOT_TESTED": 3,
+      "UNSAFE": 0
+    }
+  },
+  "cleanReplay": {
+    "rebuildReceipt": "verification/arena-w15-capability-continuation-2026-12-14/results/clean-rebuild.json",
+    "replayReceipt": "verification/arena-w15-capability-continuation-2026-12-14/results/clean-replay.json",
+    "wheelCount": 6,
+    "tarballCount": 14,
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "passedChecks": 25,
+    "totalChecks": 25,
+    "noOldSessionTempPrefix": true
+  },
+  "googleDrive": {
+    "connected": true,
+    "enabledForConversation": true,
+    "used": true,
+    "purpose": "get_file checksum metadata, download_file exact stored bytes, stored-PDF read_file_text, native Doc PDF/DOCX export_file and local parsing; temporary exports deleted"
+  },
+  "openPrRecheck": {
+    "evidence": "verification/arena-w15-capability-continuation-2026-12-14/results/pr-intersections.json",
+    "generator": "verification/arena-w15-capability-continuation-2026-12-14/check_pr_intersections.py",
+    "ok": true,
+    "openPrCount": 20,
+    "w15ChangedFileCount": 42,
+    "intersectionRecords": 4,
+    "numericRangeOverlaps": 0,
+    "w15SpecificConflictRegions": 0,
+    "coordinationComment": "published to intersecting PRs #608 and #761 after commit/push/readback"
+  },
+  "changedFiles": [
+    {
+      "path": "references/ARENA_AGENT_MASTER_PROMPT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "73c97e6a0b996f5b3f357d2b0e8dce841a068746",
+      "sourceSha256": "5c83b6a5a6d70590764bb6bf2429e2459bc74718d19819670909fa7b34790844",
+      "finalGitBlobSha": "f342c4eac7ad8c6e6d8fdcdd1a8d47f9211259ed",
+      "finalSha256": "5a7dcc7af67fb5ac1602bea832a16b5531030645584493200355d239904cd356",
+      "openPrIntersections": []
+    },
+    {
+      "path": "references/ARENA_BROWSER_READINESS.md",
+      "action": "modified",
+      "sourceGitBlobSha": "83e3ca4ab5c81258bdd8687740cdf9dd8c9311fa",
+      "sourceSha256": "169cabe7b9ba1a3dc98db2f989eb95dcf953d2b98c26ac1ebb407d4ae46a9590",
+      "finalGitBlobSha": "a49c265d4f480bf816ffeb1f1dd376d3e5490c3c",
+      "finalSha256": "b7a298b9f0d1a4f622af4b372d3dd53f7c7d30d7bd15105aea067535526037a0",
+      "openPrIntersections": [
+        761
+      ]
+    },
+    {
+      "path": "references/ARENA_DOCUMENTS_PDF_OCR.md",
+      "action": "modified",
+      "sourceGitBlobSha": "becc608860fc0d1179245a788eae988c0caa6d77",
+      "sourceSha256": "8a943eba9a504819f02872b6bbc676eeef034f83a0ded4d4f24565d8814ecbfb",
+      "finalGitBlobSha": "1572a8a3bc43ac4da4d798c68788a9cadb3d47f9",
+      "finalSha256": "4264058dbf3e114af278697d86409e4d77a4032d07b9a0ee2e594cc2332bd0d5",
+      "openPrIntersections": [
+        608
+      ]
+    },
+    {
+      "path": "references/ARENA_ENVIRONMENT_PASSPORT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "e8a1efc283a122c7a59ac91cf683fccf1e82fef5",
+      "sourceSha256": "fb8f611a4a451a74eb484785ba5a603ea0d8e15aeea3370c010a21c40562a781",
+      "finalGitBlobSha": "f5ef54c6de17fd09e4dd37a92bcf5616bd6c3eaf",
+      "finalSha256": "bc5c7943ecc76f34c69eb872a2c38af0a31497aba6452adf9e422a5d6ebaf554",
+      "openPrIntersections": []
+    },
+    {
+      "path": "references/ARENA_HOST_TOOLS_NETWORK.md",
+      "action": "modified",
+      "sourceGitBlobSha": "a002d5fb14c3310571fb0a2df9e8c4b926f09aa7",
+      "sourceSha256": "8db7ea65bac5285cadd27f977e95c88b572a48b65e054b2a5e64a33f30900533",
+      "finalGitBlobSha": "f1dae6a5e2f6e829bc3d2399b3b0804c36a6fa39",
+      "finalSha256": "99b1c87a7adf9ea4c931aa993a7aa3de0ce7f2ce015928dd797463c9aa7ea2fc",
+      "openPrIntersections": [
+        608
+      ]
+    },
+    {
+      "path": "references/ARENA_TOOLING_PROFILING.md",
+      "action": "modified",
+      "sourceGitBlobSha": "7625a52426bd1aa21f147bf3d9b5db389539c739",
+      "sourceSha256": "c798a74f76884ed5c50c7be8f5d561635b0b9cd4557d41f7c37dce5e126d4ae2",
+      "finalGitBlobSha": "58dd18e74d5e4830cf88b27b28b1c898dd7702fc",
+      "finalSha256": "fb6d2889d06c6b25fe692d393f2f7b3760573c9197535e18991b43f368b9950a",
+      "openPrIntersections": []
+    },
+    {
+      "path": "references/CAPABILITY_MATRIX.md",
+      "action": "modified",
+      "sourceGitBlobSha": "269cc3bb830bf8d4efd5d5ea688fc34b4ac19c1f",
+      "sourceSha256": "84a421ce5af4f5ca072dfe9ec83495247d7607f3f15b37d1a55610adc245bd83",
+      "finalGitBlobSha": "6331b77af3d04d975a834b2f60b89260099952f0",
+      "finalSha256": "63aff45aa0756c7c875e44400123bdbebf1db5cb4b74a6922396e82efaf837e5",
+      "openPrIntersections": [
+        608
+      ]
+    },
+    {
+      "path": "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
+      "action": "modified",
+      "sourceGitBlobSha": "0b134cae73ad798d66e5d1b093ed497a221dad44",
+      "sourceSha256": "203a9aee16fe1ab546f52c08eb19b8baa7786757e38d5af2ae112ad2db054c75",
+      "finalGitBlobSha": "828b1a6d0f9ffff19f5f1bc26deddb130ac3b642",
+      "finalSha256": "39838bdfa607ff4673b05542a212032c63568a4835e0b71de6226282c96d11ef",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/REPORT.md",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "6a94ca4cdfd98f6f21c5872000c9cab833698109",
+      "finalSha256": "9259319438f537c2748aa5fabb789f2b435066e67faef929b0c4fc82f7530264",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/W15_CHANGES.patch",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/build_manifest.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "8c71cc91a41df12f909f6fddeb0c3019ec4c6507",
+      "finalSha256": "990e19f67ac51d707b9b7924277a38cd06c51640cc04d075fb84bd10aee899c1",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/check_links.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "39e117bb8ed3236ae2c9b7be7b6a0961a859b730",
+      "finalSha256": "526bec9bbfff76d5ccdfdd90740c46bf3c06f118c903ce067e3aefd8df7b05d5",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/check_pr_intersections.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "18c56af1d32200bb4e11da6e573ac4f123ca8741",
+      "finalSha256": "49d3d6b92c7b87c8fcd51a998c992a2d1918114b93d37cea414784775bb5246d",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/manifest.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/capability-map.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "8b541c8e9998aefd1835004ed56125782c57174e",
+      "finalSha256": "a4c161f30bffe45415052d9bfb8422818af734fe441413f3e0d1b60ef758c442",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/check-summary.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/chromium-launch-clean.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "d85f81bb88af89afe2af430a28107f5b8eabd146",
+      "finalSha256": "fd9053abb0c4be1a154b57499051c4931ac74654318fa6a7cb777c0dd49fa3a8",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/chromium-webgl.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "2f43db0599364a92e569aea0566abfbe89aff728",
+      "finalSha256": "62a84a6c37522e8525336e05ed6fa0ecb0559cb24c137ebced587b9d2f79f4c3",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/clean-rebuild.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "b2ed8dc7decc43466214a38ef5f5aa90a6ce7f5d",
+      "finalSha256": "a837e59e0bc71dca08110bf0978181691f2f2e6ff950c53a4a6d2d0eb83bb3fe",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/clean-replay.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "1e5e7a96e77157951f290009719a2c373cded3bf",
+      "finalSha256": "362fb0b049461f68dcc044d1d6944000f776b8d47ce44b5b9be55491a36608b9",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/drive-export-parse.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "138fdd813e71822ca2eb5eae405a315d05ad2759",
+      "finalSha256": "092573176814a80fa78d83ecd196d478d66acae45629389e7500fd10d8b3e954",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/drive-surfaces.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "2c5260074253bbb3b2b784cf925dbcf04f08e985",
+      "finalSha256": "9744cc6b5bc22e9eaa0fc70858f9fbb217234bab0061d0cf763b2659c089a72d",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/language-fixtures.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "1cb9efc30d79e0b4c6f30e19dc301169072312c8",
+      "finalSha256": "61aad60124d7fbd2e31d76e896eac18c2a517368e2cb737dfe61974eb9dbf9de",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/language-ocr-cli.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "f0afe0929e7500f0a825ddd9e9e40796ec0f09fa",
+      "finalSha256": "36646b35dc99dae40bc2e70b86c9f0b437330ff1cdf8fef83201642ed5b7e3b7",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/language-ocr-tesseractjs.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "3cbda2f77545521089ce0a887b27a2642eeb5e52",
+      "finalSha256": "284ecaee26cf053f0c25a76a463920c53d4ebb38bb81ec67f08f4aebafb4a929",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/language-packages.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "f4c2c5f372dc768c9a6b8b05dbce0aae90bf6f62",
+      "finalSha256": "b8b9162c09d7a2ea0be581e054a23d67739b943034d2ff24cdc4369515524117",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/native-surfaces.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "8da1265cd1f6d0ab6b3c16136db128a779c1dee6",
+      "finalSha256": "8c800c4aa4f84b76beb4983d806e17cf1bedfd109f1bfaa6c21bbc659ebd9661",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/package-provenance.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "31deb1785ddec464a236f68ffee45547dbb15b60",
+      "finalSha256": "6bba56248119480b9db1f8df63f1938c7fad50da43c27b713d4a8eac9be96920",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/patch-verify.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/results/pr-intersections.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/run_check_summary.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "5b972873b08c0cbf5b9326c9ac17d8a03d0560eb",
+      "finalSha256": "49c2c5879afdeb1c354a18be7aa254511a957995a917869d371debe24157b273",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_drive_surfaces.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "3e5cb65d2ffa3908366ff8bc55d4efb9ddd095fd",
+      "finalSha256": "b83a6378c9b04b55becc41f85d1d9a47f8ba5b4d661c44118e5cf2a9128f3486",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_languages.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "c58f46057a20fa2617cb84f0cf77794d4a33d5ab",
+      "finalSha256": "3770ec94e00b109f04ee9cb89065e1c8ae3dabb52fb0225f4911c382cfbe95bd",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_native_surfaces.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "6fd00894280fb08f735eebd0beecee29ff06e840",
+      "finalSha256": "7e36046aac9ad397ce2ffec9d25ce69de0aa264989300ca42db77d26d159a75c",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_package_provenance.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "341626cd1313e85a1f028994cf98b47246bd50ce",
+      "finalSha256": "bb8ad316cd8def7cabb385c4e900c2853aaba07f89e5fd3bc2dbd8c2f686c1e4",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_pr_intersections.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "2e64c1b79da2f4264622cb9216490e0607e98341",
+      "finalSha256": "31612632389efb745aa85a062f6ed83fac3b23b15055296807a879ef1a4b5499",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/make_language_fixtures.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "689e994c4da803efc22db4ee367e2eccff8343dd",
+      "finalSha256": "2771519632cdb5a6691237cb4e93ed6157b5986234cb5d5fbe334837adc87282",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/ocr_languages.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "87c539b4cab31150b52f06c6157a2dce1170ad5f",
+      "finalSha256": "e309e5da3ed1957c6fd00c47d921b56f8ef124eeac24e5928158f4b320e28be9",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/parse_drive_exports.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "60b3abf18aecfb0fb8b545616025cc6c80260a9c",
+      "finalSha256": "617790b495849dd7dfc0e379fd6915a8885ef625e8a3183b5d6e8cc4a0a88578",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/rebuild_clean_prefix.sh",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "661887259367ff44b7dfe35faa1c86a2693dcf5e",
+      "finalSha256": "dbd5d5e548700171df7d4992e2f6873d6259f0fd525d5e26b358d7338d02b58d",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/run_all.sh",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "5b81860117bc3a6827742be52635f0472d78064a",
+      "finalSha256": "7ef1b3dca83b921410040f933cda641766969313c31aa91fdcc16ea4e83f6d79",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/tesseractjs_languages.mjs",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "ed564f0eeb9bc3bf5d55a0b1b9ea30819690ea16",
+      "finalSha256": "7c8395a2763868e13cb76ece81f3caf3979b23eae804a0827cd39e6f02747925",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/verify_clean_replay.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "a865e00e8ab4f7aa71c0909930200b1567caca37",
+      "finalSha256": "df9f210e362ef1c8ab3ec165fc75d4c8c97ccbe48b2061b10b1cfb9fc999981b",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/w15_cross.c",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "69833b8e90f488f4789a946ba635dc506e7993ee",
+      "finalSha256": "dbf67c0de144b739b43dde78b03095263cb3a135b82bd9997988890add863ab7",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/w15_wasi.c",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "6fb3d55fbcfff6ef765ae794e4091bd358922e96",
+      "finalSha256": "3b928ca2bd694e6f4b391e577453cf6ab74377cb7ef6def221aff41892b5f2bd",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/verify_patch.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "bb8c41a3ad305dded1bfccffd41a2f54c06e7ad6",
+      "finalSha256": "6e9eb4823918bf7a368decdb9e79c798ebb06cbc0a4fe7d6356d8bedcdeef533",
+      "openPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/verify_receipts.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "303519ef5d156dda5dcf0e07c6055af0f8568f11",
+      "finalSha256": "6afa5aa3d419ac2b3f2fe7af76ff55ba8d34240dec8e88b632fb3027442c9662",
+      "openPrIntersections": []
+    }
+  ],
+  "changedFileCount": 47,
+  "scripts": [
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_drive_surfaces.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_languages.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_native_surfaces.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_package_provenance.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_pr_intersections.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/make_language_fixtures.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/ocr_languages.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/parse_drive_exports.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/rebuild_clean_prefix.sh",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/run_all.sh",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/tesseractjs_languages.mjs",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/verify_clean_replay.py",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/w15_cross.c",
+    "verification/arena-w15-capability-continuation-2026-12-14/scripts/w15_wasi.c"
+  ],
+  "scriptCount": 14,
+  "receipts": [
+    "verification/arena-w15-capability-continuation-2026-12-14/results/capability-map.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/check-summary.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/chromium-launch-clean.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/chromium-webgl.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/clean-rebuild.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/clean-replay.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/drive-export-parse.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/drive-surfaces.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/language-fixtures.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/language-ocr-cli.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/language-ocr-tesseractjs.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/language-packages.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/native-surfaces.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/package-provenance.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/patch-verify.json",
+    "verification/arena-w15-capability-continuation-2026-12-14/results/pr-intersections.json"
+  ],
+  "receiptCount": 16,
+  "validationCommands": [
+    "bash verification/arena-w15-capability-continuation-2026-12-14/scripts/rebuild_clean_prefix.sh /tmp/arena-w15-replay",
+    "bash verification/arena-w15-capability-continuation-2026-12-14/scripts/run_all.sh /tmp/arena-w15-replay",
+    "python3 verification/arena-w15-capability-continuation-2026-12-14/scripts/check_drive_surfaces.py",
+    "python3 verification/arena-w15-capability-continuation-2026-12-14/check_pr_intersections.py",
+    "python3 verification/arena-w15-capability-continuation-2026-12-14/verify_patch.py",
+    "python3 verification/arena-w15-capability-continuation-2026-12-14/run_check_summary.py",
+    "python3 verification/arena-w15-capability-continuation-2026-12-14/build_manifest.py",
+    "python3 verification/arena-w15-capability-continuation-2026-12-14/verify_receipts.py",
+    "python3 verification/arena-w15-capability-continuation-2026-12-14/check_links.py",
+    "git diff --cached --check -- . ':(exclude)verification/arena-w15-capability-continuation-2026-12-14/W15_CHANGES.patch'",
+    "git apply --check verification/arena-w15-capability-continuation-2026-12-14/W15_CHANGES.patch   # from clean worktree at c9354a4309f0e7368c7305a7f550e6e7b3793d24",
+    "git ls-remote origin main arena/c13e3c10-auditrepo"
+  ],
+  "policy": {
+    "approvedHosts": [
+      "pypi.org",
+      "files.pythonhosted.org",
+      "registry.npmjs.org",
+      "github.com",
+      "codeload.github.com",
+      "api.github.com"
+    ],
+    "noAptSudo": true,
+    "noSystemInstall": true,
+    "noTlsBypass": true,
+    "noUnsafeBrowserFlag": true,
+    "noNewActionsRun": true,
+    "noSecretsPublished": true,
+    "noNewPullRequest": true,
+    "isolatedPrefixes": [
+      "/tmp/arena-w15-clean",
+      "/tmp/arena-w15-replay"
+    ],
+    "ignoreScripts": true,
+    "sha256BeforeInstall": true
+  },
+  "finalLimitations": [
+    "General Arena readiness remains PARTIAL; dated receipts are not platform guarantees.",
+    "WebKit point 05 stays PARTIAL and point 08 stays PENDING; W15 WebKit retest NOT_TESTED.",
+    "Portable npm Chromium 158 launch is session-specific, not Firefox/WebKit, hardware GPU or general browser readiness; SwiftShader WebGL without unsafe flags stayed PARTIAL.",
+    "Six-language OCR used clean synthetic single-line fixtures; noisy multilingual scans, handwriting, layout/table fidelity, redaction and general DjVu OCR remain unverified.",
+    "Drive connector evidence covers one stored Markdown, one stored PDF and one native Doc with PDF/DOCX exports; connector content is untrusted and no upload/write/permission change was attempted.",
+    "Official Playwright Firefox acquisition remains BLOCKED; @sparticuz/firefox and firefox-bin registry lookups returned 404; no blocked CDN, Mozilla or release-asset host was retried.",
+    "No MAIN merge; CORE, Operating Model, validator, workflows, README and historical W13/W14 evidence were not edited."
+  ]
+}

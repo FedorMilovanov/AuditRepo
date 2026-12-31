@@ -1,0 +1,84 @@
+[
+ {
+  "route": "/",
+  "bad": [
+   {
+    "tag": "IMG",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<img src=\"img/pavlova.webp\" alt=\"Пирожное \" Павлова\"\"=\"\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" onerror=\"this.outerHTML='&lt;div class=slide-img-fallback&gt;🍓&lt"
+   },
+   {
+    "tag": "IMG",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<img data-src=\"img/pavlova_2.webp\" alt=\"Пирожное \" Павлова\"\"=\"\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" onerror=\"this.outerHTML='&lt;div class=slide-img-fallback&g"
+   },
+   {
+    "tag": "IMG",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<img data-src=\"img/pavlova_3.webp\" alt=\"Пирожное \" Павлова\"\"=\"\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" onerror=\"this.outerHTML='&lt;div class=slide-img-fallback&g"
+   },
+   {
+    "tag": "BUTTON",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<button type=\"button\" class=\"slide-btn slide-prev\" onclick=\"sliderStep('5',-1)\" aria-label=\"Предыдущее фото — Пирожное \" Павлова\"\"=\"\">‹</button>"
+   },
+   {
+    "tag": "BUTTON",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<button type=\"button\" class=\"slide-btn slide-next\" onclick=\"sliderStep('5',1)\" aria-label=\"Следующее фото — Пирожное \" Павлова\"\"=\"\">›</button>"
+   }
+  ]
+ },
+ {
+  "route": "/prigorody/gatchina/",
+  "bad": [
+   {
+    "tag": "IMG",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<img src=\"../../img/pavlova.webp\" alt=\"Пирожное \" Павлова\"\"=\"\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" onerror=\"this.outerHTML='&lt;div class=slide-img-fallback&gt"
+   },
+   {
+    "tag": "IMG",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<img data-src=\"../../img/pavlova_2.webp\" alt=\"Пирожное \" Павлова\"\"=\"\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" onerror=\"this.outerHTML='&lt;div class=slide-img-fall"
+   },
+   {
+    "tag": "IMG",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<img data-src=\"../../img/pavlova_3.webp\" alt=\"Пирожное \" Павлова\"\"=\"\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" onerror=\"this.outerHTML='&lt;div class=slide-img-fall"
+   },
+   {
+    "tag": "BUTTON",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<button type=\"button\" class=\"slide-btn slide-prev\" onclick=\"sliderStep('5',-1)\" aria-label=\"Предыдущее фото — Пирожное \" Павлова\"\"=\"\">‹</button>"
+   },
+   {
+    "tag": "BUTTON",
+    "name": "Павлова\"\"",
+    "value": "",
+    "outer": "<button type=\"button\" class=\"slide-btn slide-next\" onclick=\"sliderStep('5',1)\" aria-label=\"Следующее фото — Пирожное \" Павлова\"\"=\"\">›</button>"
+   }
+  ]
+ },
+ {
+  "route": "/gallery/",
+  "bad": []
+ },
+ {
+  "route": "/svadebnye-torty/",
+  "bad": []
+ },
+ {
+  "route": "/meringue-roll/",
+  "bad": []
+ }
+]

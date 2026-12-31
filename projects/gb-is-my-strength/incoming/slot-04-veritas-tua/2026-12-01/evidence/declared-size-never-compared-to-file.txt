@@ -1,0 +1,27 @@
+G57 — DECLARED SIZE vs THE FILE IT POINTS AT (delivered astro pages)
+  <img> with width+height resolving to a local file : 128
+  declared size == real pixels (truthful)           : 51
+  declared != real, box fixed by CSS (no shift)     : 77
+  declared != real, box not fixed by CSS (a shift)  : 0
+  routes carrying an untruthful declaration         : 16
+
+G57's verdict, quoted from scripts/audit-pro.js
+  hasW = /\bwidth\s*=/.test(attrs)   : True
+  hasH = /\bheight\s*=/.test(attrs)  : True
+  if (hasW && hasH) continue           : True
+  the rule ever opens the image file   : False
+  => offenders reported: 0, for all 128 of them, truthful or not
+
+  worst disagreements (declared vs file):
+    /articles/kod-da-vinchi/                   (400, 136)   vs (400, 400)   aspect off   194%  hermenevtika-preview.webp
+    /articles/krajne-li-isporcheno-serdce/     (400, 136)   vs (400, 400)   aspect off   194%  hermenevtika-preview.webp
+    /articles/hermenevticheskaya-otsenka-hri   (400, 136)   vs (1360, 768)  aspect off    66%  ieremia-cover.jpg
+    /articles/kod-da-vinchi/                   (400, 136)   vs (1360, 768)  aspect off    66%  ieremia-cover.jpg
+    /articles/hermenevticheskaya-otsenka-hri   (400, 136)   vs (1200, 630)  aspect off    54%  hero-kod-da-vinchi.jpg
+    /articles/krajne-li-isporcheno-serdce/     (400, 136)   vs (1200, 630)  aspect off    54%  hero-kod-da-vinchi.jpg
+
+control A — -NNNw asset names match their own pixel width : OK (205/205)
+control B — G57 tests presence only, never the file       : OK
+control C — both truthful and untruthful sets are non-empty : OK (51 / 77)
+control D — the 'naked' count is measured, and is 0 : OK
+control E — the measured files are reachable and carry those pixels : OK

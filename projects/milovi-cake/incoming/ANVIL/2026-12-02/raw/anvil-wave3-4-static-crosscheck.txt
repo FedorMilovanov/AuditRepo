@@ -1,0 +1,364 @@
+ANVIL wave 16 — cross-check of PROBIT WAVE3-runtime.md (§1–§7) and WAVE4-cross-repo.md (§2–§5)
+========================================================================================================
+Cake anchor      : Milovi_Cake 025b9b24 — local clone /tmp/mc, _site rebuilt this session, served on :8080
+VCM anchor       : video-channel-manager 8b6f94b (PROBIT's cited anchor); origin HEAD df7c50f7 for the delta
+Peer artifact    : PROBIT intake read via `git show 2ef3351:projects/milovi-cake/incoming/probit/2026-12-02/…`
+Browser          : headless Chromium 153.0.8010.0 (playwright-core 1.59.1 + @sparticuz/chromium 153.0.0),
+                   TMPDIR=/tmp LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib
+Static censuses  : Python regex over built HTML (_site) and repo source. No live-domain traffic — egress to
+                   *.milovicake.ru is unavailable from the sandbox, so every figure is artifact-anchored.
+Generator        : raw/wave34crosscheck.py (this file) — every number below is computed, not transcribed.
+Committed probes : raw/geomprobe.mjs raw/ovfprobe.mjs raw/ctlprobe.mjs raw/culpritprobe.mjs raw/panel.mjs
+Committed outputs: raw/anvil-geom-matrix.json (336 states), raw/anvil-overflow-counterfactual.json (56),
+                   raw/anvil-target-size-visibility.json, raw/anvil-overflow-culprit.json,
+                   raw/anvil-privacy-panel-probe.json
+
+§1  WAVE3 §3 «Horizontal overflow: zero» — shipped matrix, 14 routes × 24 widths
+--------------------------------------------------------------------------------------------------------
+  states measured: 336  (PROBIT: 14 × 18 = 252; ANVIL widens the width set to 24)
+  `scrollWidth - innerWidth == 0` in 335 of 336 states
+  EXCEPTION   /call/                @320  ovf=+1  docSW=321
+  → PROBIT's «= 0 everywhere» has exactly one counterexample: /call/ at 320 px overflows by 1 px (docSW 321).
+
+§1b  Right-edge crossings — PROBIT: «no element crossed the right edge except deliberately parked fixed layers»
+--------------------------------------------------------------------------------------------------------
+  states carrying a right-edge census: 29 (the probe sampled widths 320/390/640/768/769/1440)
+  states where at least one element's rect.right exceeds the viewport width: 29 of 29
+  offender `position` distribution across all states: {'static': 41, 'relative': 20, 'absolute': 32, 'fixed': 9}
+  → the dominant offender is NOT a parked fixed layer: #mcVideoTrack.vstrip-track is position:static and
+    reaches 3502 px in document space (samples: /@320→3274(static), /@390→3274(static), /@640→3274(static), /@769→3502(static))
+  other crossers recorded by the census (label → position histogram):
+      img                                {'static': 18}
+      .style-band-grid                   {'absolute': 12}
+      .vtile                             {'relative': 6}
+      .blob.blob-2                       {'fixed': 6}
+      #card-2.product-card               {'relative': 5}
+      #slider-2.slider-wrap              {'relative': 5}
+      .slide-img.active                  {'absolute': 5}
+      .slide-img                         {'absolute': 5}
+      .vtile-play                        {'absolute': 4}
+  Conclusion: the document does not scroll horizontally because html/body clip it, not because nothing
+  crosses the right edge. The quoted sentence is measurably false; the quoted number (= 0) is true.
+
+§2  WAVE3 §3 — the overflow-x counterfactual PROBIT did not run: unclip html+body, re-measure
+--------------------------------------------------------------------------------------------------------
+  shipped computed `overflow-x` pairs across 56 probed states: {('clip', 'hidden'): 12, ('visible', 'hidden'): 16, ('hidden', 'hidden'): 28}
+  → three different clipping regimes are in use, so `scrollWidth` cannot exceed `innerWidth` by construction.
+  states with real (unclipped) overflow: 7 of 56
+  route                 width   shipped  unclipped  docSW  widest element as shipped
+  /privacy/             390          +0       +324    714  .privacy-page<main>
+  /privacy/             320          +0       +243    563  .privacy-page<main>
+  /                     1440         +0       +155   1595  #mcVideoTrack.vstrip-track<div>
+  /                     320          +0        +60    380  #mcVideoTrack.vstrip-track<div>
+  /prigorody/           320          +0        +50    370  .hub-card<a>
+  /privacy/             768          +0        +20    788  .privacy-page<main>
+  /call/                320          +1         +1    321  #mc-consent-dialog.mc-consent-dialog<sec
+  Worst case: /privacy/ at 390 px carries +324 px of suppressed overflow (the document would be 714 px wide).
+
+§2b  Culprit chain per unclipped-overflow case (hide one child at a time, re-measure document scrollWidth)
+--------------------------------------------------------------------------------------------------------
+  /privacy/ @390: shipped +0 → unclipped +324 (docSW 714)
+        inside body body.mc-consent-open
+            main.privacy-page                            carries  324 px (docSW without it: 390)
+        inside main main.privacy-page
+            div.privacy-page__panel                      carries  238 px (docSW without it: 476)
+        inside main>div div.privacy-page__panel
+            button.btn.btn-primary                       carries  238 px (docSW without it: 476)
+        widest by document-space right edge: main.privacy-page                      right=  390 w=  390 pos=static   ovX=visible
+        widest by document-space right edge: div.mc-consent-overlay.is-open         right=  390 w=  390 pos=fixed    ovX=visible
+        widest by document-space right edge: section#mc-consent-dialog.mc-consent-d right=  390 w=  390 pos=relative ovX=auto
+  /privacy/ @320: shipped +0 → unclipped +243 (docSW 563)
+        inside body body.mc-consent-open
+            main.privacy-page                            carries  243 px (docSW without it: 320)
+        inside main main.privacy-page
+            div.privacy-page__panel                      carries   87 px (docSW without it: 476)
+        inside main>div div.privacy-page__panel
+            button.btn.btn-primary                       carries   87 px (docSW without it: 476)
+        widest by document-space right edge: main.privacy-page                      right=  320 w=  320 pos=static   ovX=visible
+        widest by document-space right edge: div.mc-consent-overlay.is-open         right=  320 w=  320 pos=fixed    ovX=visible
+        widest by document-space right edge: section#mc-consent-dialog.mc-consent-d right=  320 w=  320 pos=relative ovX=auto
+  / @320: shipped +0 → unclipped +60 (docSW 380)
+        inside body body.mc-home.mc-dock-idle.has-mc-nav
+            main#main-content                            carries   60 px (docSW without it: 320)
+        inside main main#main-content
+            section.content-block                        carries   60 px (docSW without it: 320)
+        widest by document-space right edge: div#mcVideoTrack.vstrip-track          right= 3274 w= 3254 pos=static   ovX=visible
+        widest by document-space right edge: a.vtile                                right= 3274 w=   92 pos=relative ovX=hidden
+        widest by document-space right edge: img                                    right= 3274 w=   92 pos=static   ovX=clip
+  / @1440: shipped +0 → unclipped +147 (docSW 1587)
+        inside body body.mc-home.mc-consent-open.mc-dock-out
+            main#main-content                            carries  147 px (docSW without it: 1440)
+        inside main main#main-content
+            section.vstrip-section                       carries  147 px (docSW without it: 1440)
+        widest by document-space right edge: div#mcVideoTrack.vstrip-track          right= 3479 w= 3479 pos=static   ovX=visible
+        widest by document-space right edge: a.vtile                                right= 3479 w=  100 pos=relative ovX=hidden
+        widest by document-space right edge: img                                    right= 3479 w=  100 pos=static   ovX=clip
+  /prigorody/ @320: shipped +0 → unclipped +50 (docSW 370)
+        inside body body.has-mc-nav.mc-nav-veiled.mc-nav-ready
+            main#main                                    carries   50 px (docSW without it: 320)
+        inside main main#main
+            div.hub-grid                                 carries   50 px (docSW without it: 320)
+        widest by document-space right edge: a.hub-card                             right=  370 w=  171 pos=static   ovX=visible
+        widest by document-space right edge: a.hub-card                             right=  370 w=  171 pos=static   ovX=visible
+        widest by document-space right edge: a.hub-card                             right=  370 w=  171 pos=static   ovX=visible
+  /privacy/ @390 panel detail (raw/anvil-privacy-panel-probe.json):
+      .privacy-page__panel  scrollWidth 691 vs clientWidth 344, css width 346px, padding 22px/22px, overflow-x visible
+      its only element child («Открыть настройки аналитики») carries 238 px: rectW 300 but its own scrollWidth is 669 — content ~2.2× its own box, overflow-x visible
+      the residual 86 px at 390 px is not attributable to any single element child of
+      main.privacy-page (hiding each of them leaves docSW at 476), so it sits in non-element content.
+  run-to-run variance: the two probes are separate page loads, so the consent dialog's presence differs; on
+      / @1440 the counterfactual probe measured +155 (docSW 1595) and the contribution probe +147 (1587).
+      / @320 (+60) and /privacy/ @390 (+324) reproduce identically in both. Treat the desktop figure as
+      +147…+155, not as a single constant.
+
+§3  WAVE3 §1/§2 — breakpoint geometry (computed styles + rects, 24 widths × 14 routes)
+--------------------------------------------------------------------------------------------------------
+  #burgerBtn  <=768  boxes=[(44, 44)] display=['flex'] min-w/h=['44px/44px']
+  #burgerBtn  >=769  boxes=[(0, 0)] display=['none'] min-w/h=['0px/0px']
+  .header-nav <=768  boxes=[(0, 0)] display=['none'] min-w/h=['0px/0px']
+  .header-nav >=769  boxes=[(431, 36), (534, 36), (642, 38), (795, 40), (812, 38)] display=['flex'] min-w/h=['0px/auto', 'auto/auto']
+  #cartBtn    <=768  boxes=[(0, 0)] display=['inline-flex'] min-w/h=['44px/44px']
+  #cartBtn    >=769  boxes=[(34, 30)] display=['flex'] min-w/h=['auto/auto']
+  #mcNav      <=768  boxes=[(296, 60), (336, 60), (351, 60), (366, 60), (390, 60), (406, 60)] display=['flex'] min-w/h=['0px/0px']
+  #mcNav      >=769  boxes=[(0, 0)] display=['none'] min-w/h=['0px/0px']
+
+  #cartBtn on / at every width >=769 (PROBIT §2: «34×30 with min-width:auto on every desktop width»):
+      769:34×30(auto,auto), 800:34×30(auto,auto), 820:34×30(auto,auto), 900:34×30(auto,auto), 1024:34×30(auto,auto), 1180:34×30(auto,auto), 1280:34×30(auto,auto), 1440:34×30(auto,auto), 1920:34×30(auto,auto)
+  #cartBtn @1440 on / (raw/anvil-overflow-counterfactual.json cart block): top 21, bottom 51, 34×30;
+      #scroll-progress h=3 z-index 100; .site-header h=72 z-index 110; overlapWithProgress=false → nothing
+      intercepts the button, and the progress bar does not sit above it geometrically (y 0–3 vs 21–51).
+
+  #mcNav presence at >=769 by route (PROBIT §1: «0×0 (never built)»):
+      /                        @769 inDOM=True  display=none   | @1440 inDOM=True  display=none
+      /gallery/                @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /meringue-roll/          @769 inDOM=True  display=none   | @1440 inDOM=True  display=none
+      /prigorody/              @769 inDOM=True  display=none   | @1440 inDOM=True  display=none
+      /prigorody/pushkin/      @769 inDOM=True  display=none   | @1440 inDOM=True  display=none
+      /bento-torty/            @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /svadebnye-torty/        @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /o-konditere/            @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /otzyvy/                 @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /certificates/           @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /dostavka-i-oplata/      @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /call/                   @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /privacy/                @769 inDOM=False display=-      | @1440 inDOM=False display=-
+      /zakazat-tort-spb/       @769 inDOM=False display=-      | @1440 inDOM=False display=-
+  → the dock is absent from the DOM on 10 routes and present-but-`display:none` on 4; both yield the 0×0 box
+    PROBIT measured, so the observable claim holds while «never built» is wrong for those 4 routes.
+
+  --tap-min source census (all of css/**):
+      declared once: css/mc-2026.css:35  `--tap-min:   44px;`
+      every var(--tap-min) consumer sits inside ONE media block, `@media (max-width: 768px)` spanning
+      css/mc-2026.css:119–166 — declarations at :121 :122 (.btn-add), :129 :130 (.theme-toggle),
+      :137 :138 (.burger-btn, .header-cart-btn, .mobile-menu-close), :150 (.calc-opt), :154 (.geo-tag),
+      :162 (#cookieAccept, #cookieDecline). Nine declarations, six rules, one breakpoint.
+      NO `@media (max-width: 640px)` rule mentioning tap-min / burger / cart-btn / menu-close exists in any
+      css/*.css file. PROBIT §1 quotes `@media (max-width:640px)` and infers a 128-px «blind band» at
+      641–768 px plus a later layer that «re-applies the floor to the burger alone»; with the real 768px
+      block there is no band and no second layer — one rule already covers every width where the burger shows.
+
+  Sub-44px interactive controls in the first viewport of / (raw/anvil-target-size-visibility.json):
+    @390x844: raw 11 = 8 genuinely visible + 3 inside closed overlays (not reachable)
+        visible  header-logo               176×38  Milovi Cakeчастный кондитер · СПб
+        visible  btn-hero-messenger.btn-her 38×40  Написать в WhatsApp
+        visible  btn-hero-messenger.btn-her 38×40  Написать в Telegram
+        visible  btn-hero-messenger.btn-her 38×40  Написать в MAX
+        visible  hero-trust-badge           84×19  Яндекс Карты: рейтинг 4.8 из 5
+        visible  hero-trust-badge           98×19  Google Maps: рейтинг 4.7 из 5
+        visible  mc-consent-close           38×38  Закрыть настройки конфиденциальнос
+        visible  a                         185×19  политике конфиденциальности
+        hidden   lightbox-close            110×38  closed ancestor: .lightbox-close
+        hidden   lb-x                       22×22  closed ancestor: #lbX.lb-x
+        hidden   cart-step.active           42×46  closed ancestor: #cartDrawer.cart-drawer
+    @769x900: raw 21 = 17 genuinely visible + 4 inside closed overlays (not reachable)
+        visible  header-logo               176×38  Milovi Cakeчастный кондитер · СПб
+        visible  a                          38×18  О нас
+        visible  a                          51×18  Каталог
+        visible  a                          49×18  Галерея
+        visible  a                          60×18  Начинки
+        visible  a                          49×18  Отзывы
+        visible  a                          62×18  Контакты
+        visible  header-order.ripple-wrap   91×36  Заказать
+        visible  theme-toggle               32×32  Включить тёмную тему
+        visible  header-cart-btn            34×30  Корзина
+        visible  btn-hero-messenger.btn-her 40×40  Написать в WhatsApp
+        visible  btn-hero-messenger.btn-her 40×40  Написать в Telegram
+        visible  btn-hero-messenger.btn-her 40×40  Написать в MAX
+        visible  hero-trust-badge          121×34  Яндекс Карты: рейтинг 4.8 из 5
+        visible  hero-trust-badge          117×34  Google Maps: рейтинг 4.7 из 5
+        visible  mc-consent-close           38×38  Закрыть настройки конфиденциальнос
+        visible  a                         188×20  политике конфиденциальности
+        hidden   lightbox-close            110×38  closed ancestor: .lightbox-close
+        hidden   reviews-modal-close        38×38  closed ancestor: .reviews-modal-close
+        hidden   lb-x                       22×22  closed ancestor: #lbX.lb-x
+        hidden   cart-step.active           42×46  closed ancestor: #cartDrawer.cart-drawer
+    → PROBIT §2's «7 controls under 44×44 at 390 px / 16 at 769 px» is a lower bound taken with the consent
+      dialog suppressed. With the dialog present (a real first visit, no pre-denial) the counts are 8 and 17;
+      the deltas are the dialog's own .mc-consent-close 38×38 and its inline privacy link 185×19 / 188×20.
+
+§4  WAVE3 §4 — the hub's centre button (the nav.js hasCart branch)
+--------------------------------------------------------------------------------------------------------
+  js/nav.js:365  var hasCart = (typeof openCart === 'function') && !!document.getElementById('cartDrawer');
+  js/nav.js:366  orderBtn.setAttribute('aria-label', hasCart ? 'Корзина' : 'Заказать')
+  js/nav.js:387  if (typeof openCart === 'function' && hasCart) { …openCart()… }
+  js/nav.js:401  window.location.href = 'https://wa.me/79119038886?text=…Хочу сделать заказ'
+  runtime census — routes where #cartDrawer is in the DOM: 2 of 14 → /, /prigorody/pushkin/
+  source census — files containing id="cartDrawer": 16 → index.html, prigorody/_template.html, prigorody/gatchina/index.html, prigorody/kolpino/index.html, prigorody/krasnoe-selo/index.html, prigorody/kronshtadt/index.html, prigorody/kudrovo/index.html, prigorody/lomonosov/index.html, prigorody/murino/index.html, prigorody/pavlovsk/index.html, prigorody/peterhof/index.html, prigorody/pushkin/index.html, prigorody/sestroretsk/index.html, prigorody/shushary/index.html, prigorody/tosno/index.html, prigorody/vsevolozhsk/index.html
+  /prigorody/ (hub): #mcNav is built at every width <=768 and the centre button's aria-label AND visible text
+  are both «Заказать»; at >=769 the dock is display:none (0×0).
+  → «the same physical control is a basket on 15 pages and a messenger link on the hub» is CONFIRMED as a
+    behaviour split, but the «15 pages» half is not reproducible as a #cartDrawer census: the drawer ships in
+    16 source page(s) and is present in the DOM on 2 of 14 probed routes.
+
+§5  WAVE3 §5 — gates that are libraries, and the !important budget
+--------------------------------------------------------------------------------------------------------
+  scripts/faq_contract.py          __main__ blocks=0  direct run: exit 0, stdout 0 bytes, stderr 0 bytes
+  scripts/release_identity.py      __main__ blocks=0  direct run: exit 0, stdout 0 bytes, stderr 0 bytes
+  import site(s) in scripts/audit.py: [30]  → from faq_contract import compare_faq
+  call site(s)   in scripts/audit.py: [762]  → for issue in compare_faq(text, faq_nodes):
+  IMPORTANT_BUDGET lines in scripts/audit.py: [126, 1011]
+  → PROBIT's «faq_contract is imported by audit.py:762» conflates the two: the import is at :30, :762 is where compare_faq() is actually called.
+  baseline vs actual `!important` counts (regex over css/**, minified sheets included):
+      premium-overrides      baseline  639  actual  571  headroom  +68   (1111 declarations, 435 rule blocks, 76819 bytes)  css/premium-overrides.css
+      v20-dark-and-fixes     baseline  600  actual  584  headroom  +16   (725 declarations, 299 rule blocks, 52175 bytes)  css/v20-dark-and-fixes.css
+      mc-2026                baseline  191  actual  190  headroom   +1   (1280 declarations, 437 rule blocks, 63636 bytes)  css/mc-2026.css
+      style                  baseline  124  actual  110  headroom  +14   (5205 declarations, 1982 rule blocks, 212386 bytes)  css/style.css
+      final-fixes            baseline  308  actual  308  headroom   +0   (1159 declarations, 456 rule blocks, 104759 bytes)  css/final-fixes.css
+      gallery-2026           baseline   27  actual   26  headroom   +1   (1008 declarations, 269 rule blocks, 34964 bytes)  css/gallery/gallery-2026.css
+      v20-fixes              baseline  272  actual  259  headroom  +13   (558 declarations, 174 rule blocks, 35045 bytes)  css/v20-fixes.css
+  → 7 of 7 entries sit at or below baseline (PROBIT: «six of seven»). The entry with ZERO headroom is
+    final-fixes.css at 308/308 — its budget is fully consumed, so any new !important there fails the gate.
+  → «premium-overrides.css carries 571 declarations» mixes units: 571 is its `!important` count; the file
+    holds 1111 declarations in 435 rule blocks (73 475 bytes).
+
+§6  WAVE3 §6 — sitemap, canonical set, /call/, og:image and JSON-LD
+--------------------------------------------------------------------------------------------------------
+  sitemap.xml: 29 URLs | all https://milovicake.ru/: True | all slash-terminated: True | <lastmod>: 29
+  on-disk routes: 30 | omitted from sitemap: ['/call/']
+  /call/ robots meta: ['<meta name="robots" content="noindex, nofollow" />']
+  /call/ inbound: the single site-wide match is its own canonical at call/index.html:135, so there are 0
+      navigational inbound links across all 30 pages → CONFIRMED, intentional not accidental.
+  inbound distribution (exact slash-terminated hrefs, self-links excluded): [('/gallery/', 74), ('/prigorody/', 63), ('/privacy/', 60), ('/meringue-roll/', 59), ('/svadebnye-torty/', 58), ('/bento-torty/', 58), ('/detskie-torty/', 58), ('/zakazat-tort-spb/', 54)]
+  14 suburb pages: min 17, max 23 | pages below 17 inbound (excluding /call/): NONE
+  method sensitivity on PROBIT's «/gallery/ and /meringue-roll/ 73»: exact slash-terminated hrefs give
+      /meringue-roll/ 59 exact vs 73 including fragments/subpaths; /gallery/ 74 exact vs 74 inclusive.
+      Their 73 is the prefix-inclusive /meringue-roll/ count; the pair is top-of-distribution either way.
+  og:image / twitter:image / JSON-LD image+logo: 59 absolute milovicake.ru asset references resolve to an
+      existing file — 0 missing → CONFIRMED. A naive census that does not strip `#fragment` reports 15 false
+      positives, all of them `https://milovicake.ru/#catalog` (a same-page reference, not a file).
+  JSON-LD: 92 blocks across 30 pages, parse failures 0, distinct @id values 53, dangling @id references 0 → CONFIRMED.
+      shared ids present: ['https://milovicake.ru/#business', 'https://milovicake.ru/#catalog-list', 'https://milovicake.ru/#faq', 'https://milovicake.ru/#viktoria', 'https://milovicake.ru/#webpage', 'https://milovicake.ru/#website']
+
+§7  WAVE3 §7 — same-page fragment links
+--------------------------------------------------------------------------------------------------------
+  fragment links: 334 | missing targets: 0  → CONFIRMED exactly (PROBIT: 334 / 0).
+
+§8  WAVE4 §2 — the price table: single source? identical printing? format drift?
+--------------------------------------------------------------------------------------------------------
+  js/main.js `products` array — objects with numeric ids, each defined exactly once:
+      id=1   Бисквитный торт        price=от 2 800 ₽/кг    priceNum=2800  unit=кг  minKg=2
+      id=2   Бенто торт             price=1 600 ₽          priceNum=1600  unit=шт  minKg=-
+      id=3   3D Торт                price=5 000 ₽/кг       priceNum=5000  unit=кг  minKg=3
+      id=4   Меренговый рулет       price=2 500 ₽/шт       priceNum=2500  unit=шт  minKg=-
+      id=5   Пирожное "Павлова"     price=350 ₽/шт         priceNum=350   unit=шт  minKg=-
+      id=6   Капкейки               price=350 ₽/шт         priceNum=350   unit=шт  minKg=-
+  plus a 7th product object «Макси Бенто» (PROBIT's id `2m`) at js/main.js:246 — price 'от 3 000 ₽/шт', priceNum 3000, unit 'шт', minQty 1 — and a separate calculator config
+      carrying `fixedPrice: 3000`. So «six products» counts the six numeric ids; the module sells seven.
+  priceNum equals the digits of the visible price for all seven → no numeric self-contradiction in source.
+  SECOND SOURCE — calculator cards: `data-price` is hardcoded in 16 source HTML files (root index.html,
+      prigorody/_template.html and the 14 suburb pages) and occurs 0 times in js/main.js, i.e. it is not
+      generated from the products array. Built pages carry data-price 2800 / 1600 / 3000 / 5000, each on 15 pages.
+  THIRD SOURCE — JSON-LD Offer `price` in built pages: 1600 ×7, 2500 ×3, 3000 ×1 (all equal to priceNum).
+  FOURTH SOURCE — wedding inline literal `Math.round(weight * 3000)` at svadebnye-torty/index.html:1482
+      (a source file, not generated). Non-product bands: «от 3 000 ₽/кг» in 5 source HTML files (7 occurrences
+      in built pages); delivery tariff amounts found in the 300–2000 ₽ band are 600, 800, 900, 1000, 1200 and
+      1500 → PROBIT's «delivery tariffs 600–1 500 ₽ by suburb» CONFIRMED by enumeration.
+  DIGIT-FORMAT DRIFT: 74 unspaced occurrences exist (2800 ×15, 1600 ×23, 3000 ×17, 5000 ×16, 2500 ×3) and
+      every one is machine-readable: 60 data-price attributes, 11 JSON-LD price fields, one width="1600" image
+      attribute, one setTimeout(_hideLoader, 5000), one JS arithmetic literal. Visible text uses the spaced
+      form exclusively («1 600» ×66, «2 800» ×56, «2 500» ×42, «5 000» ×36, «3 000» ×33) → the «no format
+      drift» claim is CONFIRMED for digit grouping.
+  MODALITY DRIFT (ANVIL addition): the same product is printed both flat and with «от» on the same page —
+      «2 800 ₽/кг»               bare= 15   «от 2 800 ₽/кг»= 41   pages carrying BOTH: 15 ['/', '/prigorody/gatchina/', '/prigorody/kolpino/', '/prigorody/krasnoe-selo/', '/prigorody/kronshtadt/', '/prigorody/kudrovo/']
+      «1 600 ₽»               bare= 41   «от 1 600 ₽»= 25   pages carrying BOTH: 5 ['/', '/bento-torty/', '/gallery/', '/tort-na-den-rozhdeniya/', '/zakazat-tort-spb/']
+      «5 000 ₽/кг»               bare= 16   «от 5 000 ₽/кг»= 20   pages carrying BOTH: 2 ['/', '/prigorody/peterhof/']
+      «350 ₽/шт»               bare=  6   «от 350 ₽/шт»=  5   pages carrying BOTH: 1 ['/']
+      «3 000 ₽/шт»               bare= 15   «от 3 000 ₽/шт»=  0   pages carrying BOTH: 0 []
+      «2 500 ₽/шт»               bare=  1   «от 2 500 ₽/шт»=  0   pages carrying BOTH: 0 []
+      homepage example: the card reads «3D Торт 5 000 ₽/кг» and «Бенто-торт 1 600 ₽/шт» while the FAQ prose on
+      the same page reads «3D-торты от 5 000 ₽/кг» and «бенто-торты от 1 600 ₽/шт». No numeric conflict exists
+      anywhere; the drift is flat-price vs from-price — a promise difference a buyer can see on one screen.
+
+§9  WAVE4 §3 — FAQ structured data census
+--------------------------------------------------------------------------------------------------------
+  Question nodes: 101 (PROBIT 101) | pages with >=1 Question: 26 (PROBIT 26)
+  answer sentences checked (>24 chars after normalisation): 216 | name-or-answer mismatches: 0
+  → CONFIRMED exactly, including the negative half: no FAQ answer exists only in JSON-LD.
+
+§10  WAVE4 §5 — negatives: ratings and certificates
+--------------------------------------------------------------------------------------------------------
+  rating markup: `aggregateRating` occurrences 0, `Review` nodes 0 across all 30 pages → «there is none at all» CONFIRMED.
+  census trap: a naive substring scan for «4.8»/«4.7» reports 20 pages, because inline SVG path data contains
+      those sequences (e.g. `…18.8 11c0 4.8-6.8 9-6.8 9z…`). With <svg>/<script>/<style> stripped and an
+      attributed-pattern match, 18 pages carry a visible/aria rating and 16 of them carry both «Яндекс Карты 4.8» and «Google Maps 4.7».
+      only «★ 4.8»: ['/gallery/', '/prigorody/'] — every occurrence names its external source.
+  /otzyvy/ carries no numeric rating at all and links both external profiles (maps.app.goo.gl and
+      yandex.ru/maps/org/milovi_cake_torty_na_zakaz/89655951103/reviews/) — the evidence lives off-site.
+  certificates: «5 сертификатов» is claimed on 15 pages; /certificates/ documents exactly 5 courses:
+      - «Торт на миллион 3.0»
+      - Шоколадная флористика
+      - Детские торты
+      - Акварельная роспись по мастике. Барельеф
+      - Торт от А до Я
+      → «5 claims = 5 documented courses» CONFIRMED: the count claim matches the documented set exactly.
+
+§11  WAVE4 §4 — VCM docs/operations/current-state.md re-measured at the cited anchor 8b6f94b
+--------------------------------------------------------------------------------------------------------
+  metric                PROBIT claim          ANVIL measurement                                               verdict
+  bytes                 54 944                54944                                                           exact
+  lines                 180                   180 via splitlines (split('\n') gives 181)                      exact
+  words                 6 362                 6362                                                            exact
+  reading time          ~32 min               33 min @190 wpm                                                 same basis
+  sections              21                    22 heading lines - 1 H1 = 21                                    exact
+  non-heading lines     120                   120                                                             exact
+  links                 91                    57 markdown + 34 `https?://` tokens = 91                        arithmetic reproduced
+    de-duplicated       -                     57 markdown + 5 bare = 62 distinct occurrences                  91 double-counts the 34 http links
+  lines >1000 chars     11                    11                                                              exact
+  longest bullet        2 751 chars / 297 wordslongest LINE 2751/297 (line 112, a bold-lead paragraph); longe  figure exact, label wrong
+  bullets >200 words    4                     4 LINES >200 words (12, 104, 112, 118), of which 1 is a bullet  figure exact, label wrong
+  day-month mentions    21                    21 matches of `D Month` (English month names)                   exact
+  lexical signature:
+      historical   claim  55 | case-sensitive  47 | case-insensitive  55 | exact (case-insensitive)
+      remains      claim  26 | case-sensitive  26 | case-insensitive  26 | exact (case-sensitive)
+      never        claim  13 | case-sensitive  13 | case-insensitive  16 | exact (case-sensitive)
+      do not       claim   9 | case-sensitive   9 | case-insensitive  18 | exact (case-sensitive)
+      superseded   claim   4 | case-sensitive   4 | case-insensitive   5 | exact (case-sensitive)
+      no longer    claim   5 | case-sensitive   5 | case-insensitive   5 | exact (case-sensitive)
+      elapsed      claim   5 | case-sensitive   5 | case-insensitive   6 | exact (case-sensitive)
+      expired      claim   5 | case-sensitive   5 | case-insensitive   8 | exact (case-sensitive)
+      blocked      claim   3 | case-sensitive   3 | case-insensitive   3 | exact (case-sensitive)
+      HOLD         claim   3 | case-sensitive   3 | case-insensitive   4 | exact (case-sensitive)
+  → all ten reproduce; the convention is case-sensitive except `historical`, whose claim (55) matches only
+    case-insensitively (47 case-sensitive, the extra 8 being capitalised sentence starts).
+  the three supersession quotes are present verbatim at character offsets 124 («concise current operational
+      interpretation»), 749 («for navigation, not execution authority») and 8376 («22 November no-receipt
+      checkpoint is superseded») → the document-shape reading is anchored in real text.
+  anchor delta: origin HEAD df7c50f7 carries a byte-identical copy of the file (54 944 bytes at both refs),
+      so none of the above is revision-sensitive.
+
+§12  Method notes / traps recorded for the next wave
+--------------------------------------------------------------------------------------------------------
+  1. `overflow-x` clipping makes `scrollWidth` a suppression-masked signal: any «no horizontal overflow»
+     claim must be paired with the unclip counterfactual, or it is unfalsifiable in the shipped state.
+  2. Right-edge censuses must handle `margin: auto` — parseFloat('auto') is NaN and NaN comparisons are
+     always false, so the filter silently drops exactly the offenders being hunted (ANVIL's first culprit
+     probe returned an empty candidate set for /privacy/ while document scrollWidth said +324).
+  3. Bisect direction matters: descend into the child whose removal REDUCES scrollWidth the most.
+  4. Sub-44px target counts must be split into visible / closed-overlay classes: a raw querySelectorAll
+     sweep also counts #cartDrawer steps, lightbox and reviews-modal controls that are not reachable.
+  5. Rating and price substring censuses must strip <svg> and <script>: SVG path data contains «4.8» and
+     machine fields contain every unspaced price.
+  6. Asset censuses must strip `#fragment` before resolving a URL to a file, or `…/#catalog` reads as a
+     missing asset (15 false positives here).
+  7. Document-shape metrics must state their unit: «longest bullet» vs «longest line» and «links» vs «link
+     tokens» shift the numbers on the very file being measured, without any of them being fabricated.

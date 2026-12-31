@@ -1,0 +1,52 @@
+{
+  "kind": "discovery",
+  "input": "b3b054c3126a1f15f3a4107764127584c44932c0 git archive",
+  "chromiumPackage": "@sparticuz/chromium@152.0.0 (non Playwright-pinned)",
+  "browserVersion": "152.0.7977.0",
+  "pages": [],
+  "errors": [],
+  "mobile": [
+    {
+      "route": "/articles/petr-i-iuda-padenie-ili-otstuplenie/",
+      "status": 200,
+      "snapshot": {
+        "overviews": [],
+        "authoredShort": [
+          {
+            "text": "Коротко",
+            "visible": true
+          }
+        ]
+      },
+      "pageerrors": []
+    },
+    {
+      "route": "/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/",
+      "status": 200,
+      "snapshot": {
+        "overviews": [],
+        "authoredShort": [
+          {
+            "text": "Коротко",
+            "visible": true
+          }
+        ]
+      },
+      "pageerrors": []
+    },
+    {
+      "route": "/hard-texts/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit/",
+      "status": 200,
+      "snapshot": {
+        "overviews": [],
+        "authoredShort": [
+          {
+            "text": "Коротко",
+            "visible": true
+          }
+        ]
+      },
+      "pageerrors": []
+    }
+  ]
+}

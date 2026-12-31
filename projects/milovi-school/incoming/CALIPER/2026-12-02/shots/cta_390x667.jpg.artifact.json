@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 1,
+ "path": "projects/milovi-school/incoming/CALIPER/2026-12-02/shots/cta_390x667.jpg",
+ "sha256": "806accad4ae5db35e9fb4697d21ecbba6f042c2fdbf6598752a4cfe0d9c30b0f",
+ "sizeBytes": 120827,
+ "purpose": "iPhone SE 2 first screen (375x667 equivalent 390x667 capture): the primary CTA row sits under the fixed mobile dock (CALIPER-MS-03).",
+ "provenance": "CALIPER local Chromium 153.0.8010.0 capture of the Milovi_School dist build at 9a0b52e6bcfda5635694b83cf2ec88150b7901e6, served from 127.0.0.1:8090 on 2026-12-02; downscaled to 760px and re-encoded to JPEG q82 from the original PNG.",
+ "retention": "Keep with this intake package as the visual witness for the cited finding; superseded only by a re-capture at a newer anchor."
+}

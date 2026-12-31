@@ -1,0 +1,38 @@
+diff --git a/src/components/karty/ishod/IshodMap.astro b/src/components/karty/ishod/IshodMap.astro
+index f3a831615..a0be1a1f9 100644
+--- a/src/components/karty/ishod/IshodMap.astro
++++ b/src/components/karty/ishod/IshodMap.astro
+@@ -14,6 +14,33 @@ import IshodStaticProjection from '@/components/karty/ishod/IshodStaticProjectio
+ ---
+ <!-- Landmarks: page content (document heading, recovery surface and the map
+      stage) lives inside <main>; the engine owns only #stage inner markup. -->
++<a class="map-skip-link" data-map-skip-link href="#stage">Перейти к интерактивной карте</a>
++<style>
++  .map-skip-link {
++    position: fixed;
++    inset-block-start: max(10px, env(safe-area-inset-top));
++    inset-inline-start: max(10px, env(safe-area-inset-left));
++    z-index: 2147483647;
++    display: inline-flex;
++    min-height: 44px;
++    align-items: center;
++    padding: 10px 16px;
++    border: 1px solid rgba(232, 200, 121, .65);
++    border-radius: 10px;
++    background: #0d111a;
++    color: #e8c879;
++    font: 600 14px/1.35 system-ui, sans-serif;
++    text-decoration: none;
++    box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
++    transform: translateY(calc(-100% - 24px));
++  }
++  .map-skip-link:focus,
++  .map-skip-link:focus-visible {
++    transform: translateY(0);
++    outline: 3px solid #fff;
++    outline-offset: 3px;
++  }
++</style>
+ <main class="map-document">
+   <h1 class="sr-only" data-pagefind-body>Исход из Египта — интерактивная карта. Маршрут странствий народа Израиля от Раамсеса до Ханаана: 11 мест, 6 этапов, 40 лет, Синайский завет, Числа 33.</h1>
+ 

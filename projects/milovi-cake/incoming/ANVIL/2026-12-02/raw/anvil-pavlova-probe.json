@@ -1,0 +1,224 @@
+[
+ {
+  "route": "/",
+  "found": true,
+  "h3": "Пирожное \"Павлова\"",
+  "imgs": [
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   }
+  ],
+  "btns": [
+   {
+    "aria": "Предыдущее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   },
+   {
+    "aria": "Следующее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   }
+  ],
+  "strayAttrNames": [
+   "Павлова\"\""
+  ]
+ },
+ {
+  "route": "/prigorody/gatchina/",
+  "found": true,
+  "h3": "Пирожное \"Павлова\"",
+  "imgs": [
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   }
+  ],
+  "btns": [
+   {
+    "aria": "Предыдущее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   },
+   {
+    "aria": "Следующее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   }
+  ],
+  "strayAttrNames": [
+   "Павлова\"\""
+  ]
+ },
+ {
+  "route": "/prigorody/murino/",
+  "found": true,
+  "h3": "Пирожное \"Павлова\"",
+  "imgs": [
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   }
+  ],
+  "btns": [
+   {
+    "aria": "Предыдущее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   },
+   {
+    "aria": "Следующее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   }
+  ],
+  "strayAttrNames": [
+   "Павлова\"\""
+  ]
+ }
+]

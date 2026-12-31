@@ -1,0 +1,657 @@
+{
+ "base": "http://localhost:8899",
+ "started": "2026-12-02T17:23:55.336Z",
+ "pages": {
+  "mobile360 /": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 40,
+   "status": 200,
+   "metrics": {
+    "lcp": 188,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 360,
+    "innerWidth": 360,
+    "bodyScroll": 380,
+    "h1": "Milovi Cake\n— ЧАСТНЫЙ КОНДИТЕР В СПБ",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "statNums": [
+     {
+      "target": "5",
+      "text": "5"
+     },
+     {
+      "target": "6",
+      "text": "6"
+     },
+     {
+      "target": "14",
+      "text": "14"
+     }
+    ],
+    "statVisible": {
+     "top": 0,
+     "inView": false
+    },
+    "anchors": 142,
+    "imgs": 53,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 42
+   },
+   "afterScroll": {
+    "statNums": [
+     "5",
+     "6",
+     "14"
+    ],
+    "cls": 0.0118,
+    "lcp": 188
+   }
+  },
+  "mobile360 /svadebnye-torty/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 20,
+   "status": 200,
+   "metrics": {
+    "lcp": 116,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 360,
+    "innerWidth": 360,
+    "bodyScroll": 360,
+    "h1": "Свадебные торты, которые станут частью вашей истории",
+    "title": "Свадебные торты на заказ в СПб от 3 000 ₽/кг — Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 45,
+    "imgs": 10,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 0
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 2344
+   }
+  },
+  "mobile360 /prigorody/murino/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 33,
+   "status": 200,
+   "metrics": {
+    "lcp": 204,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 360,
+    "innerWidth": 360,
+    "bodyScroll": 360,
+    "h1": "Торты на заказ\nв Мурино\nот Milovi Cake",
+    "title": "Торты на заказ в Мурино с доставкой — Milovi Cake",
+    "statNums": [
+     {
+      "target": "5",
+      "text": "5"
+     },
+     {
+      "target": "6",
+      "text": "6"
+     },
+     {
+      "target": "14",
+      "text": "14"
+     }
+    ],
+    "statVisible": {
+     "top": 0,
+     "inView": false
+    },
+    "anchors": 106,
+    "imgs": 41,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 10
+   },
+   "afterScroll": {
+    "statNums": [
+     "5",
+     "6",
+     "14"
+    ],
+    "cls": 0.0021,
+    "lcp": 204
+   }
+  },
+  "mobile360 /meringue-roll/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 28,
+   "status": 200,
+   "metrics": {
+    "lcp": 208,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 360,
+    "innerWidth": 360,
+    "bodyScroll": 360,
+    "h1": "Меренговый\nрулет\nна заказ в СПб",
+    "title": "Меренговый рулет на заказ в СПб — 2 500 ₽ | Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 60,
+    "imgs": 16,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 4
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 208
+   }
+  },
+  "mobile360 /gallery/": {
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+    }
+   ],
+   "pageerrors": [],
+   "failed": [
+    {
+     "url": "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css",
+     "failure": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-02-spb-cakes.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-04-eclair.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-05-secret.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-06-bento-love.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-10-cupcakes.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-12-wedding-heart.mp4",
+     "failure": "net::ERR_ABORTED"
+    }
+   ],
+   "requests": 71,
+   "status": 200,
+   "metrics": {
+    "lcp": 124,
+    "cls": 0,
+    "lcpEl": "IMG.card-media",
+    "docScroll": 360,
+    "innerWidth": 360,
+    "bodyScroll": 360,
+    "h1": "Галерея тортов Milovi Cake",
+    "title": "Галерея тортов на заказ в СПб — фото и видео | Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 22,
+    "imgs": 28,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 27
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 124
+   }
+  },
+  "mobile390 /": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 40,
+   "status": 200,
+   "metrics": {
+    "lcp": 168,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 390,
+    "innerWidth": 390,
+    "bodyScroll": 390,
+    "h1": "Milovi Cake\n— ЧАСТНЫЙ КОНДИТЕР В СПБ",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "statNums": [
+     {
+      "target": "5",
+      "text": "5"
+     },
+     {
+      "target": "6",
+      "text": "6"
+     },
+     {
+      "target": "14",
+      "text": "14"
+     }
+    ],
+    "statVisible": {
+     "top": 0,
+     "inView": false
+    },
+    "anchors": 142,
+    "imgs": 53,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 42
+   },
+   "afterScroll": {
+    "statNums": [
+     "5",
+     "6",
+     "14"
+    ],
+    "cls": 0,
+    "lcp": 168
+   }
+  },
+  "mobile390 /svadebnye-torty/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 20,
+   "status": 200,
+   "metrics": {
+    "lcp": 144,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 390,
+    "innerWidth": 390,
+    "bodyScroll": 390,
+    "h1": "Свадебные торты, которые станут частью вашей истории",
+    "title": "Свадебные торты на заказ в СПб от 3 000 ₽/кг — Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 45,
+    "imgs": 10,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 0
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 2320
+   }
+  },
+  "mobile390 /prigorody/murino/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 33,
+   "status": 200,
+   "metrics": {
+    "lcp": 308,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 390,
+    "innerWidth": 390,
+    "bodyScroll": 390,
+    "h1": "Торты на заказ\nв Мурино\nот Milovi Cake",
+    "title": "Торты на заказ в Мурино с доставкой — Milovi Cake",
+    "statNums": [
+     {
+      "target": "5",
+      "text": "5"
+     },
+     {
+      "target": "6",
+      "text": "6"
+     },
+     {
+      "target": "14",
+      "text": "14"
+     }
+    ],
+    "statVisible": {
+     "top": 0,
+     "inView": false
+    },
+    "anchors": 106,
+    "imgs": 41,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 10
+   },
+   "afterScroll": {
+    "statNums": [
+     "5",
+     "6",
+     "14"
+    ],
+    "cls": 0,
+    "lcp": 308
+   }
+  },
+  "mobile390 /meringue-roll/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 28,
+   "status": 200,
+   "metrics": {
+    "lcp": 256,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 390,
+    "innerWidth": 390,
+    "bodyScroll": 390,
+    "h1": "Меренговый\nрулет\nна заказ в СПб",
+    "title": "Меренговый рулет на заказ в СПб — 2 500 ₽ | Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 60,
+    "imgs": 16,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 4
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 256
+   }
+  },
+  "mobile390 /gallery/": {
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+    }
+   ],
+   "pageerrors": [],
+   "failed": [
+    {
+     "url": "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css",
+     "failure": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-04-eclair.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-05-secret.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-06-bento-love.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-07-bento-bday.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-08-foxes.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-09-cupcakes-berry.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-11-bears.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-10-cupcakes.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-13-bunny.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-15-basketball.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-16-moon-stars.mp4",
+     "failure": "net::ERR_ABORTED"
+    }
+   ],
+   "requests": 71,
+   "status": 200,
+   "metrics": {
+    "lcp": 160,
+    "cls": 0,
+    "lcpEl": "IMG.card-media",
+    "docScroll": 390,
+    "innerWidth": 390,
+    "bodyScroll": 390,
+    "h1": "Галерея тортов Milovi Cake",
+    "title": "Галерея тортов на заказ в СПб — фото и видео | Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 22,
+    "imgs": 28,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 27
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 160
+   }
+  },
+  "desktop /": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 51,
+   "status": 200,
+   "metrics": {
+    "lcp": 496,
+    "cls": 0,
+    "lcpEl": "P.mc-consent-text",
+    "docScroll": 1440,
+    "innerWidth": 1440,
+    "bodyScroll": 1587,
+    "h1": "Milovi Cake\n— частный кондитер в СПб",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "statNums": [
+     {
+      "target": "5",
+      "text": "5"
+     },
+     {
+      "target": "6",
+      "text": "6"
+     },
+     {
+      "target": "14",
+      "text": "14"
+     }
+    ],
+    "statVisible": {
+     "top": 0,
+     "inView": false
+    },
+    "anchors": 136,
+    "imgs": 53,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 42
+   },
+   "afterScroll": {
+    "statNums": [
+     "5",
+     "6",
+     "14"
+    ],
+    "cls": 0,
+    "lcp": 2544
+   }
+  },
+  "desktop /svadebnye-torty/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 19,
+   "status": 200,
+   "metrics": {
+    "lcp": 160,
+    "cls": 0,
+    "lcpEl": "H1.",
+    "docScroll": 1440,
+    "innerWidth": 1440,
+    "bodyScroll": 1440,
+    "h1": "Свадебные торты, которые станут частью вашей истории",
+    "title": "Свадебные торты на заказ в СПб от 3 000 ₽/кг — Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 45,
+    "imgs": 10,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 0
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 2416
+   }
+  },
+  "desktop /prigorody/murino/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 51,
+   "status": 200,
+   "metrics": {
+    "lcp": 564,
+    "cls": 0.0002,
+    "lcpEl": "SPAN.hero-title-line hero-title-line--brand",
+    "docScroll": 1440,
+    "innerWidth": 1440,
+    "bodyScroll": 1440,
+    "h1": "Торты на заказ\nв Мурино\nот Milovi Cake",
+    "title": "Торты на заказ в Мурино с доставкой — Milovi Cake",
+    "statNums": [
+     {
+      "target": "5",
+      "text": "5"
+     },
+     {
+      "target": "6",
+      "text": "6"
+     },
+     {
+      "target": "14",
+      "text": "14"
+     }
+    ],
+    "statVisible": {
+     "top": 0,
+     "inView": false
+    },
+    "anchors": 100,
+    "imgs": 41,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 10
+   },
+   "afterScroll": {
+    "statNums": [
+     "5",
+     "6",
+     "14"
+    ],
+    "cls": 0.0002,
+    "lcp": 564
+   }
+  },
+  "desktop /meringue-roll/": {
+   "console": [],
+   "pageerrors": [],
+   "failed": [],
+   "requests": 29,
+   "status": 200,
+   "metrics": {
+    "lcp": 232,
+    "cls": 0,
+    "lcpEl": "IMG.",
+    "docScroll": 1440,
+    "innerWidth": 1440,
+    "bodyScroll": 1440,
+    "h1": "Меренговый\nрулет\nна заказ в СПб",
+    "title": "Меренговый рулет на заказ в СПб — 2 500 ₽ | Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 54,
+    "imgs": 16,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 4
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0,
+    "lcp": 232
+   }
+  },
+  "desktop /gallery/": {
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+    }
+   ],
+   "pageerrors": [],
+   "failed": [
+    {
+     "url": "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css",
+     "failure": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-05-secret.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-06-bento-love.mp4",
+     "failure": "net::ERR_ABORTED"
+    },
+    {
+     "url": "http://localhost:8899/img/gallery/videos/video-08-foxes.mp4",
+     "failure": "net::ERR_ABORTED"
+    }
+   ],
+   "requests": 68,
+   "status": 200,
+   "metrics": {
+    "lcp": 212,
+    "cls": 0.0278,
+    "lcpEl": "IMG.card-media",
+    "docScroll": 1440,
+    "innerWidth": 1440,
+    "bodyScroll": 1440,
+    "h1": "Галерея тортов Milovi Cake",
+    "title": "Галерея тортов на заказ в СПб — фото и видео | Milovi Cake",
+    "statNums": [],
+    "statVisible": null,
+    "anchors": 22,
+    "imgs": 28,
+    "imgsNoAlt": 0,
+    "imgsNoDim": 27
+   },
+   "afterScroll": {
+    "statNums": [],
+    "cls": 0.0278,
+    "lcp": 212
+   }
+  }
+ },
+ "finished": "2026-12-02T17:26:18.934Z"
+}

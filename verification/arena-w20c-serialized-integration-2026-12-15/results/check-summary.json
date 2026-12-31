@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "2026-12-15-w20c-check-summary-1",
+  "baseHead": "eaf9dc1384a3eff1355df090e5d106dc57209399",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "all_controls_pass": true,
+    "patch_apply": true,
+    "pr_hunk_ownership": true,
+    "owner_directives_read": true,
+    "writer_lease_serialized": true,
+    "integration_narrow": true,
+    "active_ci_recorded": true,
+    "real_agent_validation_pending": true
+  },
+  "limits": "Serialized integration is locally verified; real-agent empirical validation, independent W18/W16 acceptance, full W13 replay, exact-head CI for the new commit and integrator review remain external/PENDING."
+}

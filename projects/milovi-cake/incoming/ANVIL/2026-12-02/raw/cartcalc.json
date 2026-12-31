@@ -1,0 +1,263 @@
+{
+ "anchor": "025b9b2 local _site",
+ "question": "PROBIT wave 11: does the cart receive the calculator's number, and is the type card's data-price read at all?",
+ "steps": [
+  {
+   "step": "1. 3D at 4 kg, basic decor",
+   "state": {
+    "type": "cake3d",
+    "typeCardDataPrice": "5000",
+    "weightVal": "4 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 20 000 ₽",
+    "collapsed": "~ 20 000 ₽",
+    "note": "Сложный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "fill": {
+     "label": "Микс ягод",
+     "price": "0"
+    },
+    "minusDisabled": false,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "cartBadge": "0",
+    "localStorageKeys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "cartLikeStorage": {
+     "milovi_analytics_consent_v1": "denied"
+    }
+   }
+  },
+  {
+   "step": "2. add-button markup",
+   "markup": {
+    "text": "Добавить в корзину",
+    "onclick": "addCalcToCartOnly(this)",
+    "id": ""
+   }
+  },
+  {
+   "step": "3. after add to cart",
+   "state": {
+    "type": "cake3d",
+    "typeCardDataPrice": "5000",
+    "weightVal": "4 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 20 000 ₽",
+    "collapsed": "~ 20 000 ₽",
+    "note": "Сложный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "fill": {
+     "label": "Микс ягод",
+     "price": "0"
+    },
+    "minusDisabled": false,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "cartBadge": "1",
+    "localStorageKeys": [
+     "milovicake_cart",
+     "milovi_analytics_consent_v1"
+    ],
+    "cartLikeStorage": {
+     "milovicake_cart": "{\"3:regular:Молочная девочка:Базовый декор\":{\"qty\":4,\"mode\":\"regular\",\"fill\":\"Молочная девочка\",\"decor\":\"Базовый декор\",\"decorAdd\":0}}",
+     "milovi_analytics_consent_v1": "denied"
+    }
+   }
+  },
+  {
+   "step": "4. cart drawer after 3D 4kg",
+   "drawer": {
+    "drawer": true,
+    "visibility": "visible",
+    "display": "flex",
+    "open": "cart-drawer open",
+    "priceNodes": [
+     "5 000 ₽/кг",
+     "20 000 ₽",
+     "20 000 ₽",
+     "20 000 ₽"
+    ],
+    "totalMatch": "Итого:20 000 ₽",
+    "snippet": "Ваш заказ 1 Очистить 1Выбор 2Данные 3Отправка 3D Торт5 000 ₽/кг🎨 Базовый декорТип:БазовыйАвторскийНачинка:— уточнить —Молочная девочкаМедовикМолочная девочка + сливочный крем−4 кг+20 000 ₽Итого (предварительно):20 000 ₽Окончательная цена согласовывается после обсуждения декора — каждый торт индивидуален.Далее → Итого:"
+   }
+  },
+  {
+   "step": "click:type:bentomaxi",
+   "error": "TimeoutError: page.click: Timeout 4000ms exceeded."
+  },
+  {
+   "step": "click:qtyMinus",
+   "error": "TimeoutError: page.click: Timeout 4000ms exceeded."
+  },
+  {
+   "step": "5. bentomaxi at its quantity floor",
+   "state": {
+    "type": "cake3d",
+    "typeCardDataPrice": "5000",
+    "weightVal": "4 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 20 000 ₽",
+    "collapsed": "~ 20 000 ₽",
+    "note": "Сложный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "fill": {
+     "label": "Микс ягод",
+     "price": "0"
+    },
+    "minusDisabled": false,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "cartBadge": "1",
+    "localStorageKeys": [
+     "milovicake_cart",
+     "milovi_analytics_consent_v1"
+    ],
+    "cartLikeStorage": {
+     "milovicake_cart": "{\"3:regular:Молочная девочка:Базовый декор\":{\"qty\":4,\"mode\":\"regular\",\"fill\":\"Молочная девочка\",\"decor\":\"Базовый декор\",\"decorAdd\":0}}",
+     "milovi_analytics_consent_v1": "denied"
+    }
+   }
+  },
+  {
+   "step": "click:addToCartMaxi",
+   "error": "TimeoutError: page.click: Timeout 4000ms exceeded."
+  },
+  {
+   "step": "6. after adding bentomaxi qty 1",
+   "state": {
+    "type": "cake3d",
+    "typeCardDataPrice": "5000",
+    "weightVal": "4 кг",
+    "qtyVal": "1 шт",
+    "result": "~ 20 000 ₽",
+    "collapsed": "~ 20 000 ₽",
+    "note": "Сложный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "fill": {
+     "label": "Микс ягод",
+     "price": "0"
+    },
+    "minusDisabled": false,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "cartBadge": "1",
+    "localStorageKeys": [
+     "milovicake_cart",
+     "milovi_analytics_consent_v1"
+    ],
+    "cartLikeStorage": {
+     "milovicake_cart": "{\"3:regular:Молочная девочка:Базовый декор\":{\"qty\":4,\"mode\":\"regular\",\"fill\":\"Молочная девочка\",\"decor\":\"Базовый декор\",\"decorAdd\":0}}",
+     "milovi_analytics_consent_v1": "denied"
+    }
+   }
+  },
+  {
+   "step": "click:openCart2",
+   "error": "TimeoutError: page.click: Timeout 4000ms exceeded."
+  },
+  {
+   "step": "7. cart drawer with both lines",
+   "drawer": {
+    "drawer": true,
+    "visibility": "visible",
+    "display": "flex",
+    "open": "cart-drawer open",
+    "priceNodes": [
+     "5 000 ₽/кг",
+     "20 000 ₽",
+     "20 000 ₽",
+     "20 000 ₽"
+    ],
+    "totalMatch": "Итого:20 000 ₽",
+    "snippet": "Ваш заказ 1 Очистить 1Выбор 2Данные 3Отправка 3D Торт5 000 ₽/кг🎨 Базовый декорТип:БазовыйАвторскийНачинка:— уточнить —Молочная девочкаМедовикМолочная девочка + сливочный крем−4 кг+20 000 ₽Итого (предварительно):20 000 ₽Окончательная цена согласовывается после обсуждения декора — каждый торт индивидуален.Далее → Итого:"
+   }
+  },
+  {
+   "step": "8. after reload (cart restore validation main.js:520-545)",
+   "state": {
+    "type": "biscuit",
+    "typeCardDataPrice": "2800",
+    "weightVal": "2 кг",
+    "qtyVal": "1 шт",
+    "result": "5 600 ₽",
+    "collapsed": "5 600 ₽",
+    "note": "Дополнительный декор рассчитывается отдельно",
+    "decor": {
+     "label": "Базовый декор",
+     "price": "0"
+    },
+    "fill": {
+     "label": "Микс ягод",
+     "price": "0"
+    },
+    "minusDisabled": true,
+    "plusDisabled": false,
+    "qtyMinusDisabled": false,
+    "cartBadge": "1",
+    "localStorageKeys": [
+     "milovicake_cart",
+     "milovi_analytics_consent_v1"
+    ],
+    "cartLikeStorage": {
+     "milovicake_cart": "{\"3:regular:Молочная девочка:Базовый декор\":{\"qty\":4,\"mode\":\"regular\",\"fill\":\"Молочная девочка\",\"decor\":\"Базовый декор\",\"decorAdd\":0}}",
+     "milovi_analytics_consent_v1": "denied"
+    }
+   }
+  },
+  {
+   "step": "9. cart drawer after reload",
+   "drawer": {
+    "drawer": true,
+    "visibility": "visible",
+    "display": "flex",
+    "open": "cart-drawer open",
+    "priceNodes": [
+     "5 000 ₽/кг",
+     "20 000 ₽",
+     "20 000 ₽",
+     "20 000 ₽"
+    ],
+    "totalMatch": "Итого:20 000 ₽",
+    "snippet": "Ваш заказ 1 Очистить 1Выбор 2Данные 3Отправка 3D Торт5 000 ₽/кг🎨 Базовый декорТип:БазовыйАвторскийНачинка:— уточнить —Молочная девочкаМедовикМолочная девочка + сливочный крем−4 кг+20 000 ₽Итого (предварительно):20 000 ₽Окончательная цена согласовывается после обсуждения декора — каждый торт индивидуален.Далее → Итого:"
+   }
+  },
+  {
+   "step": "10. data-price counterfactual at a FIXED type",
+   "cf": {
+    "type": "biscuit",
+    "originalAttr": "2800",
+    "mutatedAttr": "9999",
+    "before": "5 600 ₽",
+    "mutated": "5 600 ₽",
+    "restored": "5 600 ₽",
+    "mutationHadEffect": false
+   }
+  },
+  {
+   "step": "11. decor data-price counterfactual (the attribute that IS read)",
+   "cf2": {
+    "decorLabel": "Авторский декор",
+    "originalAttr": "1000",
+    "mutatedAttr": "7000",
+    "before": "~ 6 600 ₽",
+    "mutated": "~ 6 600 ₽",
+    "restored": "~ 6 600 ₽",
+    "mutationHadEffect": false
+   }
+  }
+ ]
+}

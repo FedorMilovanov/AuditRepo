@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2026-12-15-w20-real-agent-status-1",
+  "status": "PENDING",
+  "submissionCount": 0,
+  "submissions": [],
+  "minimumIndependentAgentsPerArm": 2,
+  "arms": ["control", "command"],
+  "metrics": {
+    "completedVerifiedWork": "PENDING",
+    "wallSeconds": "PENDING",
+    "commands": "PENDING",
+    "credits": "PENDING",
+    "workPerMinute": "PENDING",
+    "workPerTenCommands": "PENDING",
+    "workPerCredit": "PENDING"
+  },
+  "policyReplay": {
+    "densityMultiplier": 12.5,
+    "classification": "POLICY_REPLAY_ONLY",
+    "empiricalEfficiencyClaimed": false
+  },
+  "protocol": "verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md",
+  "task": "verification/arena-w20-real-agent-validation-2026-12-15/task.json",
+  "validator": "verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py",
+  "limits": "No live-agent observation, time/command/credit measurement or cross-agent transfer is claimed. A pending delivery CI gate does not stop independent W20 work."
+}

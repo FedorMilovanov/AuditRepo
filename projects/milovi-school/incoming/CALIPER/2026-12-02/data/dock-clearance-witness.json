@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 1,
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "measured": "2026-12-02",
+ "purpose": "W2 source witness for CALIPER-MS-02, MS-03 and MS-05: the product already owns a 'lift above the mobile dock' expression and uses it in two places; the consent panel and its settings pill are the overlays that do not use it. This file records the source chain only — the runtime overlap is measured in browser-matrix.json F1/F6.",
+ "the_dock": {
+  "file": "src/components/MobileBottomBar.tsx:58",
+  "declaration": "fixed inset-x-4 bottom-5 z-40 md:hidden",
+  "shell_padding": "src/components/MobileBottomBar.tsx:65 — style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}",
+  "effective_footprint": "20 px (bottom-5) + 64 px measured pill height + env(safe-area-inset-bottom) => the 5.5rem the two lifted components below assume"
+ },
+ "existing_lift_expression": {
+  "value": "max-lg:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]",
+  "used_by": [
+   "src/components/ScrollToTop.tsx:14",
+   "src/components/Toast.tsx:73"
+  ],
+  "meaning": "below the lg breakpoint, sit above the dock instead of on top of it. This is the house convention."
+ },
+ "overlays_that_ignore_it": {
+  "consent_panel": {
+   "file": "public/analytics-consent.js:52",
+   "declaration": "bottom:max(18px,env(safe-area-inset-bottom))",
+   "consequence": "anchored to the viewport with no knowledge of the dock; at 390x844 the panel rect [14,526,362,300] fully covers the dock rect [16,761,358,64] (browser-matrix.json F6)."
+  },
+  "settings_pill": {
+   "file": "public/analytics-consent.js:55",
+   "declaration": "right:14px;bottom:max(14px,env(safe-area-inset-bottom))",
+   "note": "hidden below 1024 px (`analytics-consent.js:58`), so it does not currently collide with the dock — but if MS-05 is fixed by restoring it on mobile, it inherits the same collision unless it takes the lift above."
+  }
+ },
+ "z_ladder_is_deliberate_do_not_change_it": {
+  "consent_panel": 2147483000,
+  "settings_pill": 2147482000,
+  "dock": "z-40 (Tailwind = 40)",
+  "source": "public/analytics-consent.js:52, :55; src/components/MobileBottomBar.tsx:58",
+  "conclusion": "The panel is supposed to be on top. The defect is clearance (position/padding), not stacking order. Raising the dock above 2147483000 would be the wrong fix and would hide the panel's only two buttons."
+ },
+ "what_prs_consent_clearance_actually_does": {
+  "set_at": "public/analytics-consent.js:26 — document.documentElement.style.setProperty('--prs-consent-clearance', clearance + 'px')",
+  "consumed_at": [
+   "src/styles/global.css:886-887 (.gallery-preview-shell bottom + max-height)",
+   "src/styles/global.css:932 (.gallery-preview-layout height, inside @media (min-width:1024px))"
+  ],
+  "consumers_are_all_gallery_preview": true,
+  "correction_of_an_earlier_note": "This token measures the CONSENT PANEL's height so the gallery preview can stay clear of it. It does not describe the dock and is not a dock clearance. An earlier working note in this pass read it as a dock token; that reading is withdrawn. MS-03's fix must not be 'give the dock --prs-consent-clearance'."
+ },
+ "recommended_single_expression": "bottom: max(calc(5.5rem + env(safe-area-inset-bottom, 0px)), 18px)  /* panel; 14px for the pill */ — below 768 px, matching ScrollToTop/Toast one-for-one.",
+ "claim_boundary": "Source witness only. Does not re-measure the overlap; that is the W4 reading in browser-matrix.json F1 and F6."
+}

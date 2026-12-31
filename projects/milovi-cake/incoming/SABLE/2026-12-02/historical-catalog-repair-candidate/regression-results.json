@@ -1,0 +1,265 @@
+{
+  "status": "PASS",
+  "mode": "candidate",
+  "sourceSha256": "5228900af38543c87ac41cb67d5a5ffbc375aede446af38071c62a9d356414c6",
+  "boundary": "Runtime response substitution only; uncommitted candidate, not repaired/deployed Product and not closure evidence",
+  "baseProductSha": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "routes": 15,
+  "results": [
+    {
+      "route": "/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/gatchina/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/kolpino/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/krasnoe-selo/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/kronshtadt/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/kudrovo/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/lomonosov/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/murino/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/pavlovsk/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/peterhof/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/pushkin/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/sestroretsk/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/shushary/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/tosno/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    },
+    {
+      "route": "/prigorody/vsevolozhsk/",
+      "alts": [
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\"",
+        "Пирожное \"Павлова\""
+      ],
+      "labels": [
+        "Предыдущее фото — Пирожное \"Павлова\"",
+        "Следующее фото — Пирожное \"Павлова\""
+      ],
+      "malformed": [],
+      "axArrowNames": "PASS",
+      "axImageName": "PASS",
+      "quoteBearingVariant": "PASS",
+      "literalEntityVariant": "PASS"
+    }
+  ]
+}

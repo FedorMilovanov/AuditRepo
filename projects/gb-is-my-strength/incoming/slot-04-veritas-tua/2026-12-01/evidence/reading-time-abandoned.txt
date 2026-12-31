@@ -1,0 +1,77 @@
+§AU — EVIDENCE TRANSCRIPT
+
+Product b3b054c31, corpus 759c5380ced6c54c, read-only (git queries only).
+
+────────────────────────────────────────────────────────────────────────────
+ARM A — declared minutes vs the page the reader is served
+  script: abandoned-reading-time-fix.py     exit 0
+
+  dzhon-gill-istoricheskiy-kontekst    28 min ·  4001 words ≈  22 min · 1.26x
+  dzhon-gill-chast-1-chelovek          32 min ·  5798 words ≈  32 min · 0.99x
+  dzhon-gill-chast-2-uchenyi           39 min ·  7412 words ≈  41 min · 0.95x
+  dzhon-gill-chast-4-ekzeget           71 min ·  4186 words ≈  23 min · 3.05x  <-- off by >2x
+  dzhon-gill-chast-3-nasledie          54 min · 10313 words ≈  57 min · 0.94x
+  dzhon-gill-spravochnik               15 min ·  1944 words ≈  11 min · 1.39x
+
+  consistent 5 · outliers 1 · control (both kinds present) OK
+
+  Five of six parts sit within 0.94–1.39x of 180 words per minute. Part III
+  declares 71 minutes for 4 186 words of visible text — three times too long.
+  The page shows that number twice to the reader («71 мин» on its own series
+  card and in the reading-progress rail).
+
+────────────────────────────────────────────────────────────────────────────
+ARM B — the audit cannot see it
+  script: abandoned-reading-time-fix.py (arm B)
+
+  Canonical source: src/content/articles/dzhon-gill-*.mdx frontmatter.
+  The audit takes `readingTime:` as given, then verifies that series.json,
+  search-manifest, links-graph and all six legacy pages agree with it.
+  Does it ever count words: False.
+  Verdict on a tree where a 23-minute page declares 71: exit 0
+      «✅ Gill reading-time canonical audit passed»
+
+  So the gate proves the number is PROPAGATED, which it is: the frontmatter,
+  data/series.json, data/links-graph.json, data/search-manifest.json and all
+  six pages carry 71 consistently. Consistency of a false number is still a
+  false number.
+
+────────────────────────────────────────────────────────────────────────────
+ARM C — the fix exists, is correct, and is not in main
+  script: abandoned-reading-time-fix.py (arm C)
+
+  20f1d8b73  2026-11-13  fix(reading-time): align the Gill series with the body
+              actually on the page
+    changes part III                              : 71 -> 23
+    ancestor of HEAD (this Product)               : False
+    lives on                                      : remotes/origin/arena/4786e4e2-gb-is-my-strength
+    branch still present on origin                : True
+    merge-base with this Product                  : 9618e82  2026-11-11
+    main commits 11–16 Nov 2026                   : 105
+
+  The branch is alive on origin. It was not abandoned and deleted — it was
+  never merged. main moved 105 commits in the five days around it.
+
+  The commit also corrects the audit's own expectations:
+      -  '~28 мин',
+      +  // '~28 мин' снят 13.11.2026: после приведения частей к политике
+      +  // 180 слов/мин часть I действительно читается 28 минут, и литерал
+      +  // перестал быть устаревшим.
+  i.e. the author had already noticed that a hardcoded expectation had gone
+  stale, and fixed the staleness by measurement.
+
+────────────────────────────────────────────────────────────────────────────
+WHAT THIS IS
+
+  A reader-facing number on one article is three times what the article takes
+  to read, it is shown twice per page, it is propagated to two site-wide data
+  files, and every gate that touches it passes because they all agree with
+  each other and none of them looks at the text.
+
+  The correct fix is not a hypothesis: it is commit 20f1d8b73, authored
+  2026-11-13, sitting one branch away, four weeks old, on a ref that still
+  exists.
+
+  What was NOT checked and is not claimed: why the branch was not merged, and
+  whether it still applies cleanly. Both require write access to Product, which
+  this audit does not take.

@@ -1,0 +1,461 @@
+
+==============================================================================
+S0  PROVENANCE, ANCHOR AND METHOD
+==============================================================================
+  product checkout            : /tmp/mc
+  git HEAD                    : 025b9b241c0d51156157f54f7f65320918dc7179
+  git HEAD subject            : fix(perf): eliminate redundant scroll and dock layout work
+  declared ANVIL anchor       : 025b9b24 (waves 17-21); earlier waves 1-16: c02678ae
+  built artifact              : /tmp/mc/_site (present)
+  built pages                 : 33
+  local static server         : http://localhost:8080 (root = /tmp/mc/_site)
+  harness                     : /tmp/arena-browser
+  harness versions            : playwright-core ^1.59.1, @sparticuz/chromium ^153.0.0
+  viewport / modality         : 390x844, isMobile+hasTouch, mouse input only (no finger)
+
+  wave-21 witnesses in this directory:
+    anvil-w21-swcache.json          14943 bytes  loaded
+    anvil-w21-offline.json          15808 bytes  loaded
+    anvil-w21-icons.json            13823 bytes  loaded
+  wave-21 probes in this directory:
+    wave21-icons.mjs                 4835 bytes
+    wave21-lib.mjs                   2557 bytes
+    wave21-offline.mjs               5693 bytes
+    wave21-sw.mjs                    3934 bytes
+
+  three evidence classes are kept apart in every section below:
+    SOURCE   a file as committed in the product repo (sw.js, manifest.json, index.html)
+    BUILT    the same file inside _site, i.e. what the server hands the browser
+    RUNTIME  what a headless Chromium actually did, from the witnesses
+  Wave 21 exists because SOURCE and BUILT are not the same file for sw.js (S1), and
+  because both ANVIL wave 18 and PROBIT wave 13 reasoned from SOURCE only.
+
+==============================================================================
+S1  THE FILE THE BROWSER REGISTERS IS NOT THE FILE IN THE REPO
+==============================================================================
+  registration (BUILT index.html)
+    :1553  navigator.serviceWorker.register('/sw.js').catch(function() {});
+    :1551  if ('serviceWorker' in navigator) {
+    -> unconditional: no scope argument, no consent gate, no feature flag; every page
+       load of every route registers /sw.js, so the built file is what always runs.
+
+  sw.js SOURCE vs BUILT
+    bytes                     : source 4898   built 5168   identical: False
+    sha256[:16]               : source aef69f7f525b9f98   built 0bc001ac5e75194f
+    CACHE_NAME source         : milovi-cake-v2026.11.16-r195
+    CACHE_NAME built          : milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515
+    appended by the build     : -jshe5da0d5c4539-csh6f7f642d2515
+      js aggregate digest     : e5da0d5c4539
+      css aggregate digest    : 6f7f642d2515
+    PRECACHE entries          : source 24   built 24
+
+  entry-by-entry: what the build did to each PRECACHE URL
+    SOURCE                                               BUILT                                                delta
+    /                                                    /                                                    unchanged
+    /css/style.css?v=20261120r34                         /css/style.css?v=20261120r34&csh=c1af046f4112        +&csh=c1af046f4112
+    /css/fonts.css?v=20261102r01                         /css/fonts.css?v=20261102r01&csh=2d50fb03700a        +&csh=2d50fb03700a
+    /css/fonts-italic.css?v=20261102r01                  /css/fonts-italic.css?v=20261102r01&csh=95f3915037bf +&csh=95f3915037bf
+    /css/mc-2026.css?v=20261120r47                       /css/mc-2026.css?v=20261120r47&csh=f81f4771110d      +&csh=f81f4771110d
+    /css/premium-overrides.css?v=20261116r40             /css/premium-overrides.css?v=20261116r40&csh=9f59f82 +&csh=9f59f8260cf0
+    /css/v20-dark-and-fixes.css?v=20261120r28            /css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06 +&csh=2ddf06410c20
+    /css/v20-fixes.css?v=20261128r03                     /css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda    +&csh=83fe91ad6fda
+    /css/final-fixes.css?v=20261128r04                   /css/final-fixes.css?v=20261128r04&csh=b51c701885fc  +&csh=b51c701885fc
+    /css/gallery/gallery-2026.css?v=20261127r02          /css/gallery/gallery-2026.css?v=20261127r02&csh=f907 +&csh=f907f331ba25
+    /js/main.js?v=20261202r03                            /js/main.js?v=20261202r03&jsh=82a70b5732c6           +&jsh=82a70b5732c6
+    /js/nav.js?v=20261116r27                             /js/nav.js?v=20261116r27&jsh=31c94c2b4c6e            +&jsh=31c94c2b4c6e
+    /js/mc-2026.js?v=20261116r45                         /js/mc-2026.js?v=20261116r45&jsh=c6505ef46311        +&jsh=c6505ef46311
+    /js/v20-faq-fix.js?v=20260728r27                     /js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723    +&jsh=97ae196c8723
+    /js/gallery/main.js?v=20261128r01                    /js/gallery/main.js?v=20261128r01                    unchanged
+    /js/gallery/data.js?v=20261120r03                    /js/gallery/data.js?v=20261120r03                    unchanged
+    /js/consent-analytics.js?v=20261128r01               /js/consent-analytics.js?v=20261128r01&jsh=1584dd76c +&jsh=1584dd76c682
+    /img/head_mobile.avif                                /img/head_mobile.avif                                unchanged
+    /img/head_desktop.avif                               /img/head_desktop.avif                               unchanged
+    /img/head_mobile.webp                                /img/head_mobile.webp                                unchanged
+    /img/head_desktop.webp                               /img/head_desktop.webp                               unchanged
+    /manifest.json                                       /manifest.json                                       unchanged
+    /favicon.svg                                         /favicon.svg                                         unchanged
+    /gallery/                                            /gallery/                                            unchanged
+    rewritten by the build    : 14 of 24
+
+-- why exactly 14 entries are rewritten
+    scripts/minify_pages_js.cjs:14   const names     = ['main.js', 'nav.js', 'mc-2026.js', 'v20-faq-fix.js', 'consent-analytics.js']
+    scripts/minify_pages_js.cjs:18   const cssNames  = ['style.css', 'fonts.css', 'fonts-italic.css', 'mc-2026.css', 'premium-overrides.css', 'v20-dark-and-fixes.css', 'v20-fixes.css', 'final-fixes.css', 'gallery/gallery-2026.css']
+    -> 5 JS + 9 CSS = 14 entries get a content hash; the remaining 10 do not.
+    versioned but NOT hashed  : ['/js/gallery/main.js?v=20261128r01', '/js/gallery/data.js?v=20261120r03']
+      reason: transformSw only rewrites /js/<name> for name in `names` and /css/<name>
+      for name in `cssNames`; the two gallery scripts are outside both lists.
+
+==============================================================================
+S2  THE BUILD ALREADY DERIVES THE CACHE NAME, AND FAILS CLOSED IF IT DRIFTS
+==============================================================================
+    scripts/minify_pages_js.cjs:134   transformSw (rewrites PRECACHE, composes the name)
+        function transformSw(text, digests, aggregateHash, cssDigests, cssAggregateHash) {
+    scripts/minify_pages_js.cjs:162   cache-name composition
+        const cacheName = match[3] + '-jsh' + aggregateHash + '-csh' + cssAggregateHash;
+    scripts/minify_pages_js.cjs:168   auditSw (post-condition, throws)
+        function auditSw(sw, digests, cssDigests, cacheName) {
+    scripts/minify_pages_js.cjs:208   aggregateHash over the JS digests
+        const aggregateHash = sha256(Buffer.from(names.map(name => name + ':' + digests[name]).join('\n'))).slice(0, 12);
+    scripts/minify_pages_js.cjs:239   cssAggregateHash over the CSS digests
+        const cssAggregateHash = sha256(Buffer.from(cssNames.map(name =>
+    scripts/minify_pages_js.cjs:175   JS version assertion message
+        'SW stale/missing JS precache version for ' + name);
+    scripts/minify_pages_js.cjs:181   CSS version assertion message
+        'SW stale/missing CSS precache version for ' + name);
+    scripts/minify_pages_js.cjs:170   cache-name assertion message
+        ensure(match && match[2] === cacheName, 'SW cache namespace mismatch');
+
+  composition (read from the source line above):
+    CACHE_NAME(built) = CACHE_NAME(source) + '-jsh' + sha256(js name:digest lines)[:12]
+                                            + '-csh' + sha256(css name:digest lines)[:12]
+
+  what that covers, and what it does not:
+    covered     : the 5 JS files in `names` and the 9 CSS files in `cssNames`
+    NOT covered : HTML (/, /gallery/), every image, manifest.json, favicon.svg,
+                  and the two /js/gallery/*.js entries
+  consequence: a release that changes only HTML, images or the manifest leaves the
+    aggregate digests - and therefore CACHE_NAME - untouched; sw.js is then byte-identical,
+    the browser installs no new service worker, and nothing re-precachees.
+  measured here: sw.js source 4898 bytes -> built 5168 bytes (+270)
+
+==============================================================================
+S3  PRECACHE CENSUS (SOURCE, BUILT, RUNTIME)
+==============================================================================
+  entries total               : 24
+  versioned (?v=)             : 16
+  unversioned                 : 8 -> ['/', '/img/head_mobile.avif', '/img/head_desktop.avif', '/img/head_mobile.webp', '/img/head_desktop.webp', '/manifest.json', '/favicon.svg', '/gallery/']
+  version stamps              : min 20260728  max 20261202  distinct 7
+  stamp histogram             : {"20260728": 1, "20261102": 2, "20261116": 3, "20261120": 4, "20261127": 1, "20261128": 4, "20261202": 1}
+  html entries in the precache: ['/', '/gallery/']
+
+  RUNTIME (witness anvil-w21-swcache.json)
+    sw state                  : {"state": "activated", "scriptURL": "http://localhost:8080/sw.js"}
+    controller after reload   : http://localhost:8080/sw.js
+    cache stores              : 1 -> ['milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515']
+    store entries             : 24
+    store bytes               : 1147815 (1120.9 KiB)
+
+      cached URL (built form)                                         status     bytes % store
+      /css/style.css?v=20261120r34&csh=c1af046f4112                      200    198671   17.3
+      /                                                                  200    152649   13.3
+      /js/main.js?v=20261202r03&jsh=82a70b5732c6                         200    130490   11.4
+      /img/head_desktop.webp                                             200    104572    9.1
+      /img/head_desktop.avif                                             200     62554    5.4
+      /css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0          200     54469    4.7
+      /css/final-fixes.css?v=20261128r04&csh=b51c701885fc                200     50852    4.4
+      /js/gallery/main.js?v=20261128r01                                  200     43216    3.8
+      /css/mc-2026.css?v=20261120r47&csh=f81f4771110d                    200     42716    3.7
+      /css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20         200     40754    3.6
+      /img/head_mobile.webp                                              200     38558    3.4
+      /css/gallery/gallery-2026.css?v=20261127r02&csh=f907f331ba25       200     34964    3.0
+      /img/head_mobile.avif                                              200     33462    2.9
+      /gallery/                                                          200     29690    2.6
+      /js/mc-2026.js?v=20261116r45&jsh=c6505ef46311                      200     28332    2.5
+      /css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda                  200     26695    2.3
+      /js/nav.js?v=20261116r27&jsh=31c94c2b4c6e                          200     25545    2.2
+      /js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682            200     18144    1.6
+      /js/gallery/data.js?v=20261120r03                                  200     15467    1.3
+      /js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723                  200      6284    0.5
+      /css/fonts.css?v=20261102r01&csh=2d50fb03700a                      200      4848    0.4
+      /css/fonts-italic.css?v=20261102r01&csh=95f3915037bf               200      2311    0.2
+      /manifest.json                                                     200      2010    0.2
+      /favicon.svg                                                       200       562    0.0
+      TOTAL                                                                    1147815  100.0
+
+    precache entries matched at runtime : 24
+      exact caches.match() hit          : 24
+      hit only with {ignoreSearch:true} : 0  []
+      miss                              : 0  []
+    install misses reported by sw.js    : 0 (sw.js aborts activation on any
+                                          .js/.css miss or on >3 misses; the store
+                                          exists, so the install was clean)
+
+==============================================================================
+S4  PROBIT WAVE 13, CLAIM BY CLAIM, AT THE ANCHOR IT DECLARES
+==============================================================================
+  peer files                  : pwa-census.json (2570 bytes), WAVE13-pwa.md (3779 bytes)
+  peer anchor string          : 'Milovi_Cake@025b9b24 (live)'
+  peer scope                  : 'manifest.json, sw.js PRECACHE, icon/screenshot asset identity'
+  peer notCovered             : 'no offline run and no install-audit (Lighthouse PWA) in this wave; the claim is limited to asset identity and precache/version agreement'
+
+  The peer declares anchor 025b9b24 (= live) but quotes CACHE_NAME r192 and
+  /js/main.js?v=20261128r02. Both are the values of the PREVIOUS product commit:
+    c02678ae   CACHE_NAME milovi-cake-v2026.11.16-r192                   main.js /js/main.js?v=20261128r02
+    025b9b24   CACHE_NAME milovi-cake-v2026.11.16-r195                   main.js /js/main.js?v=20261202r03
+  -> the peer's two quoted strings are c02678ae's, not 025b9b24's. Either the census
+     was taken at the earlier revision, or it was taken from the live deployment and
+     the deployment lagged the repo; the file does not say which, and the difference
+     matters because the peer's only defect is about that string.
+
+  peer field                         peer value                                     ANVIL re-measurement at 025b9b24
+  sw/precacheEntries                 24                                             24
+  sw/versionedAssets                 16                                             16
+  sw/versionMismatches               0                                              see S3/S7: 0 in the BUILT artifact
+  sw/cacheName                       milovi-cake-v2026.11.16-r192                   milovi-cake-v2026.11.16-r195
+  icon /icon-192.png                 192x192 declared / 192x192 actual              192x192 declared / 192x192 actual
+  icon /icon-384.png                 384x384 declared / 384x384 actual              384x384 declared / 384x384 actual
+  icon /icon-512.png                 512x512 declared / 512x512 actual              512x512 declared / 512x512 actual
+  icon /icon-maskable.png            512x512 declared / 512x512 actual              512x512 declared / 512x512 actual
+  screenshot /img/head.webp          1440x960 declared / 1440x960 VP8 actual        1440x960 VP8
+  screenshot /img/head_mobile.webp   768x512 declared / 768x512 VP8 actual          768x512 VP8
+  shortcut /#catalog                 exists (fragment into /)                       see S6
+  shortcut /call/                    exists, but that page is noindex,nofollow and  see S6
+
+  the peer's stamp-range sentence, checked:
+    peer quote                : '20261120' .. '20261128'
+    actual stamp range        : 20260728 .. 20261202 (from the histogram in S3)
+    entries outside the peer's range: ['/css/fonts.css?v=20261102r01', '/css/fonts-italic.css?v=20261102r01', '/css/premium-overrides.css?v=20261116r40', '/js/main.js?v=20261202r03', '/js/nav.js?v=20261116r27', '/js/mc-2026.js?v=20261116r45', '/js/v20-faq-fix.js?v=20260728r27']
+
+  the peer's proposed fix, checked against what the build already does:
+    peer fix                  : derive the cache name from the newest `?v=` in `PRECACHE` (one `Math.max` over the parsed
+    built CACHE_NAME          : milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515
+    -> already content-derived (S1/S2), over 5 JS + 9 CSS digests, and asserted
+       fail-closed by auditSw. The peer's Math.max over ?v= would edit a constant the
+       browser never receives: the served sw.js carries the suffixed name.
+    -> what genuinely survives is the coverage gap (S2): HTML/image/manifest-only
+       releases do not rotate the generation, and /js/gallery/*.js are outside it.
+
+==============================================================================
+S5  ASSET IDENTITY, MEASURED FROM BYTES AND FROM A CANVAS
+==============================================================================
+  asset (SOURCE bytes)           bytes decoded          sha256[:16]        declared in manifest
+  icon-192.png                   25767 192x192 IHDR     85e1ecaccf2ca39d   192x192 any
+  icon-384.png                   81445 384x384 IHDR     828a2f189d7af200   384x384 any
+  icon-512.png                  132336 512x512 IHDR     e58cacf6d9868663   512x512 any
+  icon-maskable.png             132336 512x512 IHDR     e58cacf6d9868663   512x512 maskable
+  icon-apple.png                 23481 180x180 IHDR     31680019b8b59f5a   -
+  img/head.webp                 104572 1440x960 VP8     404b1f3e447a4218   1440x960 wide
+  img/head_desktop.webp         104572 1440x960 VP8     404b1f3e447a4218   -
+  img/head_mobile.webp           38558 768x512 VP8      c86d4be6539358f8   768x512 narrow
+  img/head_mobile.avif           33462 not png/webp     af407bfc07c570e0   -
+  img/head_desktop.avif          62554 not png/webp     ef6323e755069471   -
+  img/head_mobile-640.avif       18156 not png/webp     974d2e9909ddb713   -
+  img/hero-poster-cake.webp      58894 790x1087 VP8     cb73009f635a2c24   -
+
+  byte-identical pairs (same sha256 over the whole file):
+    e58cacf6d9868663 -> ['icon-512.png', 'icon-maskable.png']  (132336 bytes each)
+    404b1f3e447a4218 -> ['img/head.webp', 'img/head_desktop.webp']  (104572 bytes each)
+
+  RUNTIME canvas measurement (witness anvil-w21-icons.json): each asset was fetched
+  from the local server, decoded with createImageBitmap, drawn to an OffscreenCanvas
+  and scanned pixel by pixel for alpha.
+
+    asset                         w      h  opaque% opaque bbox              in inner80% alpha at corners / edge midpoints
+    /icon-192.png               192    192      100 [0, 0, 191, 191]         False      [255, 255, 255, 255] / [255, 255, 255, 255]
+    /icon-384.png               384    384      100 [0, 0, 383, 383]         False      [255, 255, 255, 255] / [255, 255, 255, 255]
+    /icon-512.png               512    512      100 [0, 0, 511, 511]         False      [255, 255, 255, 255] / [255, 255, 255, 255]
+    /icon-maskable.png          512    512      100 [0, 0, 511, 511]         False      [255, 255, 255, 255] / [255, 255, 255, 255]
+    /icon-apple.png             180    180      100 [0, 0, 179, 179]         False      [255, 255, 255, 255] / [255, 255, 255, 255]
+    /img/head.webp             1440    960      100 [0, 0, 1439, 959]        False      [255, 255, 255, 255] / [255, 255, 255, 255]
+    /img/head_desktop.webp     1440    960      100 [0, 0, 1439, 959]        False      [255, 255, 255, 255] / [255, 255, 255, 255]
+    /img/head_mobile.webp       768    512      100 [0, 0, 767, 511]         False      [255, 255, 255, 255] / [255, 255, 255, 255]
+
+  maskable safe-zone arithmetic for a 512x512 icon:
+    Android adaptive icons mask to a circle/squircle whose visible area is the
+    inner ~80% of the canvas, so artwork must stay inside [51, 461] on both axes.
+    measured opaque bbox      : {"minX": 0, "maxX": 511, "minY": 0, "maxY": 511, "w": 512, "h": 512}
+    measured padding          : 0 px on every side (alpha at all four corners = [255, 255, 255, 255])
+    -> padding is 0; the artwork reaches the very edge, so any circular mask
+       crops it. The declared purpose is 'maskable'.
+    -> and the file is byte-identical to /icon-512.png (S5 pairs above), i.e. there
+       is no maskable-specific artwork at all, only a second name for the same PNG.
+
+==============================================================================
+S6  SHORTCUTS, ROUTES AND THE /call/ BOUNDARY
+==============================================================================
+  shortcut Заказать       -> /#catalog
+      fragment target id='catalog' occurrences in BUILT /index.html : 1
+  shortcut Позвонить      -> /call/
+      built route directory call           : present
+      robots meta                    : noindex, nofollow
+      title                          : Позвонить — Milovi Cake
+      cross-reference                : ANVIL wave 17 measured /call/ as noindex,nofollow
+                                       and unreachable from the site UI; the shortcut is a
+                                       second entry point to that page (PROBIT WAVE13 §4).
+
+  routes probed offline (S8), and whether each exists as a built route:
+    /gallery/              built directory: yes      index.html: yes
+    /call/                 built directory: yes      index.html: yes
+    /privacy/              built directory: yes      index.html: yes
+    /prigorody/murino/     built directory: yes      index.html: yes
+    /catalog/              built directory: NO       index.html: NO
+    /no-such-page-404/     built directory: NO       index.html: NO
+    -> a route with no built directory is a 404 from any static host; S8 shows what the
+       service worker returns for it when the network is off.
+
+==============================================================================
+S7  RE-AUDIT OF ANVIL W18-1 (DOC 20 §12) - THE CLAIM IS WITHDRAWN
+==============================================================================
+  source of the withdrawn claim : 20-wave18-caliper-mc06-scroll-lock-page-census-and-precache.md
+    quote: | new | — | **ANVIL W18-1**: 14 of 24 `sw.js` precache entries (**649.5 KB**) can never be served, because the build appends `?jsh=`/`&csh=` and no `caches.match()` in `sw.js` ignores the qu
+    quote: | precache entries | count | bytes |
+    quote: | matched only by pathname — query differs by the build hash | **14** | **665 075 B (649.5 KB)** |
+    '649.5 KB' at doc 20 line 28
+
+  why it was believed: wave 18 compared the SOURCE PRECACHE strings with the request
+  URLs found in the BUILT HTML. Every one of the 14 hashed entries differs by the build
+  hash, so no caches.match() could ever hit - if the browser ran the SOURCE sw.js.
+
+  why it is false: the browser registers /sw.js from the served artifact (S1), where the
+  PRECACHE URLs already carry ?jsh=/&csh=, i.e. exactly the strings the pages request.
+    RUNTIME: 24/24 precache entries hit caches.match() exactly, 0 needed ignoreSearch,
+             0 missed.
+    RUNTIME after a full 12039 px scroll of /: 40 same-origin requests
+      exact cache hits                : 32 (of which 32 have cache bytes == network bytes)
+      hits needing ignoreSearch       : 0
+      absent from the cache           : 8
+          /fonts/cormorant-garamond-cyrillic-wght-normal.woff2          19380 bytes
+          /fonts/jost-cyrillic-wght-normal.woff2                         9848 bytes
+          /img/hero-poster-cake.webp?v=20261116r22                      58894 bytes
+          /fonts/jost-latin-wght-normal.woff2                           25016 bytes
+          /fonts/cormorant-garamond-latin-wght-normal.woff2             31428 bytes
+          /img/viktoria-480.avif                                        20012 bytes
+          /fonts/cormorant-garamond-latin-wght-italic.woff2             33168 bytes
+          /fonts/cormorant-garamond-cyrillic-wght-italic.woff2          19692 bytes
+      the absent list is measured immediately after the scroll; the offline witness
+      (taken later, after the stale-while-revalidate writes landed) finds the woff2
+      fonts and hero-poster-cake.webp present, so the absence is write lag, not a
+      permanent gap - except for assets no visited page ever requests.
+
+  corrected cost figures (RUNTIME bytes, not disk estimates):
+    whole precache store            : 1147815 bytes (1120.9 KiB) over 24 entries
+    the four hero variants          : 239146 bytes (20.8% of the store)
+        /img/head_mobile.avif                             33462 bytes
+        /img/head_desktop.avif                            62554 bytes
+        /img/head_mobile.webp                             38558 bytes
+        /img/head_desktop.webp                           104572 bytes
+    requested by / at 390x844       : none of the four (the mobile hero is
+      img/hero-poster-cake.webp, and #heroPhotoBg's desktop variant is provably
+      unloaded on mobile - ANVIL §A2, wave 1)
+    the mobile LCP image in PRECACHE: NO - absent
+      BUILT index.html marks it eager with fetchpriority=high and the site's own
+      comment calls it the mobile LCP; it is not precached, so a cold install that
+      goes offline before any online paint has no LCP image.
+
+  what survives of W18-1:
+    1. the method rule: for this product, any claim about sw.js must be taken from the
+       BUILT artifact; the SOURCE file is a template the build rewrites and audits.
+    2. one real residual of the same family - a second, unversioned URL form of a
+       precached file. From the offline witness's failed requests:
+         /js/consent-analytics.js?jsh=1584dd76c682
+       that form carries ?jsh= but no ?v=, so it is not the precached URL; online it
+       self-heals (the released-UI branch cache.put()s it), offline before any visit
+       to a page that requests it, it fails while a differently-queried copy of the
+       same file sits in the store. {ignoreSearch:true} at sw.js:119 would close it.
+
+==============================================================================
+S8  OFFLINE MATRIX - THE RUN PROBIT WAVE 13 EXPLICITLY DID NOT DO
+==============================================================================
+  witness                       : anvil-w21-offline.json (2026-12-03T21:04:38.867Z .. 2026-12-03T21:04:55.986Z)
+  sw active before going offline: {"state": "activated", "scriptURL": "http://localhost:8080/sw.js"}
+  cache keys while offline      : ["milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515"]
+  navigator.onLine while offline: False
+
+  A. offline reload of / (precached HTML)
+      navigation                : OK
+      field            online                                         offline                                        delta
+      title            Milovi Cake — Торты и десерты на заказ в Санкт Milovi Cake — Торты и десерты на заказ в Санкт same
+      h1               Milovi Cake — частный кондитер в СПб           Milovi Cake — частный кондитер в СПб           same
+      hasNav           True                                           True                                           same
+      navLinks         3                                              3                                              same
+      sections         15                                             15                                             same
+      stylesheets      13                                             13                                             same
+      bodyBg           rgb(245, 240, 232)                             rgb(245, 240, 232)                             same
+      bodyFont         Jost, sans-serif                               Jost, sans-serif                               same
+      consentGlobal    True                                           True                                           same
+      cartBtn          True                                           True                                           same
+      fonts loaded     online 6/8   offline 6/8
+      failed requests while offline on /: 0
+      -> the precached home page is a genuine offline page: styled, scripted, navigable.
+
+  B. offline navigation to routes that are NOT precached
+      requested              nav   status  served path            served title                           sections/stylesheets/#mcNav
+      /gallery/              ok    200     /gallery/              Галерея тортов на заказ в СПб — фото и 1/9/False
+      /call/                 ok    200     /call/                 Milovi Cake — Торты и десерты на заказ 15/10/False
+      /privacy/              ok    200     /privacy/              Milovi Cake — Торты и десерты на заказ 15/10/False
+      /prigorody/murino/     ok    200     /prigorody/murino/     Milovi Cake — Торты и десерты на заказ 15/10/False
+      /catalog/              ok    200     /catalog/              Milovi Cake — Торты и десерты на заказ 15/10/False
+      /no-such-page-404/     ok    200     /no-such-page-404/     Milovi Cake — Торты и десерты на заказ 15/10/False
+
+      the served title on every fallback route is the HOME title: 'Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге'
+      routes whose real content is different online (recovery check at the end of the
+      witness) therefore show home content at their own URL while offline.
+
+      why the fallback page is also unstyled - the home HTML's own asset URLs:
+        BUILT /index.html: relative css hrefs 3, absolute 6; relative js srcs 3, absolute 2
+        served at /privacy/, 'css/style.css?...' resolves to /privacy/css/style.css,
+        which is not in the store and cannot be fetched offline:
+          /privacy/css/style.css?v=20261120r34&csh=c1af046f4112          net::ERR_FAILED
+          /privacy/css/mc-2026.css?v=20261120r47&csh=f81f4771110d        net::ERR_FAILED
+          /privacy/css/premium-overrides.css?v=20261116r40&csh=9f59f8260 net::ERR_FAILED
+          /privacy/img/hero-poster-cake.webp?v=20261116r22               net::ERR_FAILED
+          /fonts/jost-cyrillic-wght-italic.woff2                         net::ERR_FAILED
+          /fonts/jost-latin-wght-italic.woff2                            net::ERR_FAILED
+
+  C. offline /gallery/ - precached HTML, no content
+      served its own title      : Галерея тортов на заказ в СПб — фото и видео | Milovi Cake
+      h1                        : Галерея тортов Milovi Cake
+      sections/stylesheets      : 1/9   #mcNav: False
+      fonts loaded              : 0/6
+      hero/gallery image naturalWidth : 0
+      failed requests (8):
+          /img/gallery/gallery-01.avif                                   net::ERR_FAILED
+          https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min. net::ERR_INTERNET_DISCONNECTED
+          /js/consent-analytics.js?jsh=1584dd76c682                      net::ERR_FAILED
+          /img/gallery/gallery-01.webp                                   net::ERR_FAILED
+          /img/gallery/video-01-knigi-poster.webp                        net::ERR_FAILED
+          /img/gallery/gallery-02.avif                                   net::ERR_FAILED
+          /img/gallery/gallery-03.avif                                   net::ERR_FAILED
+          /img/gallery/gallery-02.webp                                   net::ERR_FAILED
+      cross-origin failures     : ['https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css']
+      sw.js:73 returns early for any request whose origin is not the page origin,
+      so a CDN dependency can never be cached by this worker: the gallery's swiper
+      stylesheet is structurally unavailable offline, whatever the precache holds.
+
+  D. recovery
+      online again, /privacy/   : ok=True title='Политика конфиденциальности — Milovi Cake'
+      -> the fallback is not sticky; it is served only while the network is off.
+
+  E. offline cache lookups for assets that are NOT precached
+      /img/hero-poster-cake.webp?v=20261116r22       exact=58894    ignoreSearch=58894
+      /fonts/jost-latin-wght-normal.woff2            exact=25016    ignoreSearch=25016
+      /icon-192.png                                  exact=None     ignoreSearch=None
+      /img/head.webp                                 exact=None     ignoreSearch=None
+      -> the two that were visited online are in the store by stale-while-revalidate;
+         the two that no page requested (icon, manifest screenshot) are absent.
+
+==============================================================================
+S9  LIMITS OF THIS WAVE, AND HOW TO REPRODUCE IT
+==============================================================================
+ 1. Everything runtime was measured at 390x844 with a mouse. A desktop visitor's
+    precache economics differ: the four hero variants that a mobile viewport never
+    requests are exactly what a desktop viewport does request.
+ 2. The offline switch is Playwright's context.setOffline(true), which drops the
+    context's network. It is not a radio-level offline, not a DNS failure and not a
+    captive portal; a real device may differ in timing, not in which URLs resolve.
+ 3. The site was served by a directory-index http.server over plain HTTP on
+    localhost. Cache Storage requires a secure context and localhost qualifies, so the
+    service worker behaves as it would over HTTPS; but the local server's 404 for a
+    missing directory is not necessarily production's 404 body, and no claim here
+    depends on it - only on 'the route does not exist as a built page' (S6).
+ 4. Nothing was installed as a PWA. No Lighthouse PWA audit was run, no add-to-home-
+    screen flow, no manifest install prompt. PROBIT wave 13 excluded the same things;
+    wave 21 adds the offline navigation run and the cache census, not an install audit.
+ 5. No live production fetch: egress to *.milovicake.ru is unavailable in this sandbox,
+    so the peer's '(= live)' qualifier cannot be checked. All statements about the
+    deployed site are statements about the artifact built from the pinned commit.
+ 6. The maskable-icon measurement is geometric (alpha bounding box, corner samples).
+    It does not render an actual Android launcher mask; the safe-zone arithmetic quoted
+    in S5 is the documented inner-80% rule, applied to the measured bbox.
+ 7. The gallery's 44 works were not enumerated offline; the witness records the first
+    eight failed requests per route, so the gallery's absent-image count is a lower
+    bound, not a census.
+
+  reproduction (all paths as in S0):
+    cd /tmp/mc/_site && python3 -m http.server 8080 --bind 0.0.0.0   # root = _site
+    cd /tmp/arena-browser
+    for f in wave21-sw wave21-offline wave21-icons; do \
+      TMPDIR=/tmp LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node $f.mjs; done
+    python3 raw/wave21crosscheck.py
+
+generated by raw/wave21crosscheck.py; every figure above is computed at run time.

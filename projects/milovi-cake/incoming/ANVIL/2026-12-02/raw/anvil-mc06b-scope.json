@@ -1,0 +1,2280 @@
+{
+ "anchor": "025b9b2 local _site",
+ "part2": "fixed attribution + coverage while open + literal html-class variant + site-wide scope + nav-sheet generalisation",
+ "deep": [
+  {
+   "route": "/svadebnye-torty/",
+   "ruleAttribution": [
+    {
+     "source": "style#milovi-consent-fallback",
+     "sel": "body.mc-consent-open",
+     "css": "overflow: hidden;",
+     "media": null
+    }
+   ],
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 14374,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "geomWhileOpen": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   },
+   "coverageByWidth": [
+    {
+     "width": 320,
+     "viewport": {
+      "w": 320,
+      "h": 844
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 844,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 0,
+      "y": 364,
+      "w": 320,
+      "h": 480,
+      "areaPct": 56.9
+     },
+     "dialogHeightPctOfViewport": 56.9,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "div.mc-consent-overlay.is-open",
+      "y90": "button.mc-consent-button.mc-consent-button--deny"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    },
+    {
+     "width": 390,
+     "viewport": {
+      "w": 390,
+      "h": 844
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 0,
+      "y": 411,
+      "w": 390,
+      "h": 433,
+      "areaPct": 51.3
+     },
+     "dialogHeightPctOfViewport": 51.3,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "div.mc-consent-overlay.is-open",
+      "y90": "button.mc-consent-button.mc-consent-button--deny"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    },
+    {
+     "width": 768,
+     "viewport": {
+      "w": 768,
+      "h": 844
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 844,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 99,
+      "y": 242,
+      "w": 570,
+      "h": 359,
+      "areaPct": 31.6
+     },
+     "dialogHeightPctOfViewport": 42.6,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "#mc-consent-dialog",
+      "y90": "div.mc-consent-overlay.is-open"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    },
+    {
+     "width": 1440,
+     "viewport": {
+      "w": 1440,
+      "h": 900
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 435,
+      "y": 269,
+      "w": 570,
+      "h": 363,
+      "areaPct": 16
+     },
+     "dialogHeightPctOfViewport": 40.3,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "#mc-consent-dialog",
+      "y90": "div.mc-consent-overlay.is-open"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    }
+   ],
+   "cfD2_literalHtmlClass": {
+    "scrollYBefore": 500,
+    "scrollYAfter": 500,
+    "htmlOvY": "auto",
+    "bodyOvY": "auto",
+    "ruleStillMatchesBody": true
+   },
+   "cfD2_wheel": {
+    "before": 500,
+    "after": 1000,
+    "delta": 500
+   },
+   "cfD2_verdict": "INERT (page still scrolls)",
+   "wheelWhileOpen": {
+    "before": 1000,
+    "after": 1500,
+    "delta": 500
+   },
+   "pageDownWhileOpen": {
+    "before": 1500,
+    "after": 2238,
+    "delta": 738
+   },
+   "pageErrors": []
+  },
+  {
+   "route": "/",
+   "ruleAttribution": [
+    {
+     "source": "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+     "sel": "body.mc-consent-open",
+     "css": "overflow: hidden;",
+     "media": null
+    },
+    {
+     "source": "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+     "sel": "body.mc-consent-open #mcNav, body.mc-consent-open .mc-nav",
+     "css": "transform: translateY(115%) !important; pointer-events: none !important;",
+     "media": "(max-width: 768px)"
+    }
+   ],
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 12039,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "geomWhileOpen": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   },
+   "coverageByWidth": [
+    {
+     "width": 320,
+     "viewport": {
+      "w": 320,
+      "h": 844
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 844,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 0,
+      "y": 325,
+      "w": 320,
+      "h": 519,
+      "areaPct": 61.5
+     },
+     "dialogHeightPctOfViewport": 61.5,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "#mc-consent-dialog",
+      "y90": "button.mc-consent-button.mc-consent-button--allow"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    },
+    {
+     "width": 390,
+     "viewport": {
+      "w": 390,
+      "h": 844
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 0,
+      "y": 374,
+      "w": 390,
+      "h": 470,
+      "areaPct": 55.7
+     },
+     "dialogHeightPctOfViewport": 55.7,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "div.mc-consent-overlay.is-open",
+      "y90": "button.mc-consent-button.mc-consent-button--allow"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    },
+    {
+     "width": 768,
+     "viewport": {
+      "w": 768,
+      "h": 844
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 844,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 0,
+      "y": 415,
+      "w": 768,
+      "h": 429,
+      "areaPct": 50.9
+     },
+     "dialogHeightPctOfViewport": 50.9,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "div.mc-consent-overlay.is-open",
+      "y90": "button.mc-consent-button.mc-consent-button--allow"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    },
+    {
+     "width": 1440,
+     "viewport": {
+      "w": 1440,
+      "h": 900
+     },
+     "overlayOpen": true,
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "areaPct": 100
+     },
+     "dialog": {
+      "x": 435,
+      "y": 269,
+      "w": 570,
+      "h": 363,
+      "areaPct": 16
+     },
+     "dialogHeightPctOfViewport": 40.3,
+     "elementFromPoint": {
+      "y10": "div.mc-consent-overlay.is-open",
+      "y40": "#mc-consent-dialog",
+      "y90": "div.mc-consent-overlay.is-open"
+     },
+     "ariaModal": "true",
+     "role": "dialog",
+     "ariaHiddenOverlay": null
+    }
+   ],
+   "cfD2_literalHtmlClass": {
+    "scrollYBefore": 500,
+    "scrollYAfter": 500,
+    "htmlOvY": "visible",
+    "bodyOvY": "visible",
+    "ruleStillMatchesBody": true
+   },
+   "cfD2_wheel": {
+    "before": 500,
+    "after": 1000,
+    "delta": 500
+   },
+   "cfD2_verdict": "INERT (page still scrolls)",
+   "wheelWhileOpen": {
+    "before": 1000,
+    "after": 1500,
+    "delta": 500
+   },
+   "pageDownWhileOpen": {
+    "before": 1500,
+    "after": 2098,
+    "delta": 598
+   },
+   "pageErrors": []
+  }
+ ],
+ "scope": [
+  {
+   "route": "/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 12039,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/bento-torty/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 9412,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/call/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "visible",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 892,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "pageDown": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": -20,
+     "y": 420,
+     "w": 430,
+     "h": 424,
+     "areaPct": 55.4
+    },
+    "dialogHeightPctOfViewport": 50.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/certificates/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "visible",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 4112,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "pageDown": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424,
+     "areaPct": 50.3
+    },
+    "dialogHeightPctOfViewport": 50.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/detskie-torty/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 9501,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/dostavka-i-oplata/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 4425,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/gallery/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "visible",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 6443,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "pageDown": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508,
+     "areaPct": 60.2
+    },
+    "dialogHeightPctOfViewport": 60.2,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "#mc-consent-dialog",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/meringue-roll/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "visible",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 10904,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "pageDown": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 420,
+     "w": 390,
+     "h": 424,
+     "areaPct": 50.3
+    },
+    "dialogHeightPctOfViewport": 50.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/o-konditere/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 6974,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/otzyvy/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 5664,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 2709,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "pageDown": {
+    "before": 0,
+    "after": 612,
+    "delta": 612
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11525,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/kolpino/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11413,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/krasnoe-selo/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11499,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/kronshtadt/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11563,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/kudrovo/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11475,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/lomonosov/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11517,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/murino/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11427,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/pavlovsk/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11420,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/peterhof/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11469,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11791,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/sestroretsk/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11514,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/shushary/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11459,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/tosno/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11442,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/prigorody/vsevolozhsk/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 11457,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "function",
+    "unlockBodyType": "function"
+   },
+   "ruleSource": [
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "v20-fixes.css?v=20261128r03&csh=83fe91ad6fda@(max-width: 768px)"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1098,
+    "delta": 598
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 374,
+     "w": 390,
+     "h": 470,
+     "areaPct": 55.7
+    },
+    "dialogHeightPctOfViewport": 55.7,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--allow"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/privacy/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 3946,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 336,
+     "w": 390,
+     "h": 508,
+     "areaPct": 60.2
+    },
+    "dialogHeightPctOfViewport": 60.2,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "#mc-consent-dialog",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 14374,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/tort-na-den-rozhdeniya/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 9561,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/tort-s-dostavkoy/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 9253,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  },
+  {
+   "route": "/zakazat-tort-spb/",
+   "status": 200,
+   "open": true,
+   "state": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 9302,
+    "bodyInlineOverflow": "",
+    "bodyClassHasConsent": true,
+    "lockBodyType": "undefined",
+    "unlockBodyType": "undefined"
+   },
+   "ruleSource": [
+    "style#milovi-consent-fallback"
+   ],
+   "wheel": {
+    "before": 0,
+    "after": 500,
+    "delta": 500
+   },
+   "pageDown": {
+    "before": 500,
+    "after": 1238,
+    "delta": 738
+   },
+   "geom": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlayOpen": true,
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "areaPct": 100
+    },
+    "dialog": {
+     "x": 0,
+     "y": 411,
+     "w": 390,
+     "h": 433,
+     "areaPct": 51.3
+    },
+    "dialogHeightPctOfViewport": 51.3,
+    "elementFromPoint": {
+     "y10": "div.mc-consent-overlay.is-open",
+     "y40": "div.mc-consent-overlay.is-open",
+     "y90": "button.mc-consent-button.mc-consent-button--deny"
+    },
+    "ariaModal": "true",
+    "role": "dialog",
+    "ariaHiddenOverlay": null
+   }
+  }
+ ],
+ "navSheet": [
+  {
+   "route": "/prigorody/",
+   "hasSheetTrigger": true,
+   "lockBodyType": "undefined",
+   "sheetOpen": "1",
+   "bodyInlineOverflow": "hidden",
+   "bodyPos": "static",
+   "scrollYAfterOpen": 900,
+   "scrollYBeforeOpen": 900,
+   "wheelWithSheetOpen": {
+    "before": 900,
+    "after": 900,
+    "delta": 0
+   },
+   "scrollYAfterClose": 900,
+   "positionRestored": true
+  },
+  {
+   "route": "/",
+   "hasSheetTrigger": true,
+   "lockBodyType": "function",
+   "sheetOpen": "1",
+   "bodyInlineOverflow": "hidden",
+   "bodyPos": "fixed",
+   "scrollYAfterOpen": 0,
+   "scrollYBeforeOpen": 900,
+   "wheelWithSheetOpen": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "scrollYAfterClose": 900,
+   "positionRestored": true
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "hasSheetTrigger": false,
+   "lockBodyType": "undefined"
+  }
+ ]
+}

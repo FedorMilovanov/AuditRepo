@@ -1,0 +1,419 @@
+{
+ "product_main": "4d7e4ee2",
+ "rows": 24,
+ "rows_ok": 24,
+ "files_checked": 27,
+ "missing": [],
+ "detail": [
+  {
+   "id": "C4-01",
+   "locator": "`BaptistyRossiiSpravochnikBody.astro:47,48,49`",
+   "checks": [
+    {
+     "file": "BaptistyRossiiSpravochnikBody.astro",
+     "ok": true,
+     "path": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+     "lines": 130,
+     "cited": [
+      47,
+      48,
+      49
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-02",
+   "locator": "`KakMenyaetsyaBody.astro`, `StrahBozhijBody.astro`",
+   "checks": [
+    {
+     "file": "KakMenyaetsyaBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "lines": 141,
+     "cited": null
+    },
+    {
+     "file": "StrahBozhijBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+     "lines": 116,
+     "cited": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-03",
+   "locator": "`ChtoBibliyaBody.astro:63,69`; `SkrytyeIdolyBody.astro:33`; `SerdceTeloBody.astro:45`; `NagornayaChast4*`",
+   "checks": [
+    {
+     "file": "ChtoBibliyaBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "lines": 124,
+     "cited": [
+      63,
+      69
+     ]
+    },
+    {
+     "file": "SkrytyeIdolyBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+     "lines": 138,
+     "cited": [
+      33
+     ]
+    },
+    {
+     "file": "SerdceTeloBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+     "lines": 119,
+     "cited": [
+      45
+     ]
+    },
+    {
+     "file": "NagornayaChast4*",
+     "ok": true,
+     "matches": [
+      "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4PageChrome.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4PageFooter.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4PageHead.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4SectionI.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4SectionII.astro"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-04",
+   "locator": "`KakMenyaetsyaBody.astro:55`",
+   "checks": [
+    {
+     "file": "KakMenyaetsyaBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "lines": 141,
+     "cited": [
+      55
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-05",
+   "locator": "`KakMenyaetsyaBody.astro:122`",
+   "checks": [
+    {
+     "file": "KakMenyaetsyaBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "lines": 141,
+     "cited": [
+      122
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-06",
+   "locator": "`GillPart4ArticleBody.astro` vs `GillPart4HeaderHero.astro`",
+   "checks": [
+    {
+     "file": "GillPart4ArticleBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+     "lines": 240,
+     "cited": null
+    },
+    {
+     "file": "GillPart4HeaderHero.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/gill-part4/GillPart4HeaderHero.astro",
+     "lines": 19,
+     "cited": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-07",
+   "locator": "`evidence/reading-time-census.json`",
+   "checks": [
+    {
+     "file": "reading-time-census.json",
+     "ok": true,
+     "kind": "evidence",
+     "path": "evidence/reading-time-census.json"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-08",
+   "locator": "9 файлов, 7 маршрутов",
+   "checks": [],
+   "ok": true
+  },
+  {
+   "id": "C4-09",
+   "locator": "`BaptistyRossiiIniciativnayaGruppaBody.astro:7,41,58`",
+   "checks": [
+    {
+     "file": "BaptistyRossiiIniciativnayaGruppaBody.astro",
+     "ok": true,
+     "path": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+     "lines": 60,
+     "cited": [
+      7,
+      41,
+      58
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-10",
+   "locator": "`NagornayaChast4*` пункт 01",
+   "checks": [
+    {
+     "file": "NagornayaChast4*",
+     "ok": true,
+     "matches": [
+      "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4PageChrome.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4PageFooter.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4PageHead.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4SectionI.astro",
+      "src/components/nagornaya/chast-4/NagornayaChast4SectionII.astro"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-11",
+   "locator": "`NagornayaChast4MainShell.astro:35` — **исправлено продуктом** на `dba5733` (слот `modified` → `published`); остаются `BaptistyRossiiDvaSezda1884Body`, `GoneniyaISovest`, `NochNaKure`, `PeterburgskayaLiniya`, `YuzhnayaShtunda`, `HermenevtikaBody`, `KodDaVinchiArticleHeaderHero`, `KrajneBody`",
+   "checks": [
+    {
+     "file": "NagornayaChast4MainShell.astro",
+     "ok": true,
+     "path": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "lines": 294,
+     "cited": [
+      35
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-12",
+   "locator": "`data/bible/public-domain-russyn.json`",
+   "checks": [
+    {
+     "file": "public-domain-russyn.json",
+     "ok": true,
+     "path": "data/bible/public-domain-russyn.json",
+     "lines": 2,
+     "cited": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-13",
+   "locator": "`src/pages/articles/lot-i-sodom/index.astro:27`",
+   "checks": [
+    {
+     "file": "index.astro",
+     "ok": true,
+     "path": "src/pages/index.astro",
+     "lines": 136,
+     "cited": [
+      27
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-14",
+   "locator": "`KakMenyaetsyaBody.astro`",
+   "checks": [
+    {
+     "file": "KakMenyaetsyaBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "lines": 141,
+     "cited": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-15",
+   "locator": "`gillSeriesData.ts`; `projects/gb-is-my-strength/WORK_QUEUE.md:153` (источник в AuditRepo, не в продукте)",
+   "checks": [
+    {
+     "file": "gillSeriesData.ts",
+     "ok": true,
+     "path": "src/components/article-pilots/gill-series/gillSeriesData.ts",
+     "lines": 288,
+     "cited": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-16",
+   "locator": "`GillPart3ArticleBody.astro:649`",
+   "checks": [
+    {
+     "file": "GillPart3ArticleBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+     "lines": 650,
+     "cited": [
+      649
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-17",
+   "locator": "`SkrytyeIdolyBody.astro:119`",
+   "checks": [
+    {
+     "file": "SkrytyeIdolyBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+     "lines": 138,
+     "cited": [
+      119
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-18",
+   "locator": "`SerdceTeloBody.astro:29`",
+   "checks": [
+    {
+     "file": "SerdceTeloBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+     "lines": 119,
+     "cited": [
+      29
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-19",
+   "locator": "`lotQuiz.ts:14,34,54,74,94,114,134,154`",
+   "checks": [
+    {
+     "file": "lotQuiz.ts",
+     "ok": true,
+     "path": "src/components/article-pilots/lot/lotQuiz.ts",
+     "lines": 163,
+     "cited": [
+      14,
+      34,
+      54,
+      74,
+      94,
+      114,
+      134,
+      154
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-20",
+   "locator": "`NagornayaChast4MainShell.astro:120`",
+   "checks": [
+    {
+     "file": "NagornayaChast4MainShell.astro",
+     "ok": true,
+     "path": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "lines": 294,
+     "cited": [
+      120
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-21",
+   "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:1201`",
+   "checks": [
+    {
+     "file": "vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "ok": true,
+     "path": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "lines": 1226,
+     "cited": [
+      1201
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-22",
+   "locator": "`src/content/articles/{spravochnik,iniciativnaya-gruppa}.mdx`",
+   "checks": [],
+   "ok": true
+  },
+  {
+   "id": "C4-23",
+   "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:180`",
+   "checks": [
+    {
+     "file": "vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "ok": true,
+     "path": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "lines": 1226,
+     "cited": [
+      180
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4-03e",
+   "locator": "`ChtoBibliyaBody.astro:67`",
+   "checks": [
+    {
+     "file": "ChtoBibliyaBody.astro",
+     "ok": true,
+     "path": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "lines": 124,
+     "cited": [
+      67
+     ]
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "dark": {
+  "theme": "dark",
+  "before": {
+   "state": "idle",
+   "htmlDark": true,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": null
+  },
+  "afterClick1": {
+   "state": "idle",
+   "htmlDark": true,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": {
+    "paused": true,
+    "rate": 1
+   }
+  },
+  "afterClick3s": {
+   "state": "idle",
+   "htmlDark": true,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": {
+    "paused": true,
+    "rate": 1
+   }
+  },
+  "afterClick2": {
+   "state": "idle",
+   "htmlDark": true,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": {
+    "paused": true,
+    "rate": 1
+   }
+  }
+ },
+ "light": {
+  "theme": "light",
+  "before": {
+   "state": "idle",
+   "htmlDark": false,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": null
+  },
+  "afterClick1": {
+   "state": "idle",
+   "htmlDark": false,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": {
+    "paused": true,
+    "rate": 1
+   }
+  },
+  "afterClick3s": {
+   "state": "idle",
+   "htmlDark": false,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": {
+    "paused": true,
+    "rate": 1
+   }
+  },
+  "afterClick2": {
+   "state": "idle",
+   "htmlDark": false,
+   "animName": "none",
+   "animCount": "1",
+   "anims": [],
+   "pauseVisible": "none",
+   "media": {
+    "paused": true,
+    "rate": 1
+   }
+  }
+ }
+}

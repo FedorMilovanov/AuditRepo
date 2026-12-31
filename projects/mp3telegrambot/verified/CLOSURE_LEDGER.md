@@ -98,3 +98,34 @@
 - Regression witness: exact-head deterministic strengths and focused wave evidence retained.
 - Live evidence: current owner/PR census repeated; no Product mutation performed.
 - Detailed evidence: [`wave 9`](../verification/2026-10-29-wave-9-history-disposition/REPORT.md).
+
+## 2026-11-27 — current source reconciliation of nine repaired roots
+
+- Reviewed Product main: [`0ad3cd4a0e3504e1b77ea38e9e449a1fe821bd88`](https://github.com/FedorMilovanov/mp3telegrambot/commit/0ad3cd4a0e3504e1b77ea38e9e449a1fe821bd88). Original evidence remains anchored to `df1d6c67` (2026-10-29), not rewritten.
+- Product corrective chain: [#427](https://github.com/FedorMilovanov/mp3telegrambot/pull/427), [`8f86ddc6`](https://github.com/FedorMilovanov/mp3telegrambot/commit/8f86ddc6f71cfde73b4da145fc518d1dbd05b922), [`798268db`](https://github.com/FedorMilovanov/mp3telegrambot/commit/798268dbe43e9fcd332ea94c949bbe02509820e1) (standalone media preflight), [`441fceba`](https://github.com/FedorMilovanov/mp3telegrambot/commit/441fceba6d92e08e71cfbf746c25d76c298c0dd1) (canary JSON guard). Initial `8f86ddc6` CI was red; successor [CI 40895757635](https://github.com/FedorMilovanov/mp3telegrambot/actions/runs/40895757635), Windows full suite and bootstrap succeeded. Latest inspected main [CI 44150451367](https://github.com/FedorMilovanov/mp3telegrambot/actions/runs/44150451367) at `b137382a6601a8165da92368ac44ee4c785353f8`: Python 3.12/3.13 tests, full strict typecheck on 3.12, Windows safety, media provenance, package and dependency jobs all succeeded. Current main is two commits ahead, with only `AGENTS.md` and `docs/agent_direct_dubbing/YOUTUBE_PRESENTATION_BY_SURFACE.md` changed. No claim of a new exact-current full CI run or live provider execution.
+
+| Retired ID | Current implementation and regression witness |
+|---|---|
+| MP3-DEV-ENV-CONTRACT-001 | `AGENTS.md` documents `requirements-lock.txt` before `tools/verify_repo.py`; `tests/test_agent_contract.py::test_verifier_install_instructions_use_the_exact_lock`. |
+| MP3-DB-MIGRATION-FAILOPEN-001 | `core/sqlite_schema.py` introspects via PRAGMA, adds only missing columns, asserts resulting columns; database initialization and schema owners use the helper. `tests/test_database_migrations.py` covers unexpected ALTER failure, idempotency, startup and introspection failure. |
+| MP3-LIVEDUB-ROLLBACK-ORPHAN-001 | `services/livedub_delivery_coordinator.py` appends returned message before validating file_id; reverse rollback uses the owned list. `tests/test_explicit_livedub_delivery_transactions.py` tests empty file_id and explicit rollback failure. |
+| MP3-HEALTH-QUIET-TRAFFIC-001 | `core/health_report.py` uses polling age, traffic age is informational; `services/polling_reliability_runtime.py` records only successful getUpdates responses. Quiet, stalled, empty poll and failed transport tests in `tests/test_observability_runtime.py` and `tests/test_polling_heartbeat.py`. |
+| MP3-HTML-UTF16-LIMIT-001 | `handlers/commands.py` calls shared `safe_trim_caption` and `visible_length`; `tests/test_v3_patch25_archive_commands.py` tests astral emoji, entities, closing tags and archive output. |
+| MP3-BOOTSTRAP-ASSURANCE-001 | `pyproject.toml` coverage includes main, bot_new, bot; `tools/check_types.py` uses whole-repository default; executable lifecycle and failure witnesses in `tests/test_main_orchestration.py`, `tests/test_bot_new_orchestration.py`. This is not a real-provider canary. |
+| MP3-CI-RUNTIME-MAINT-001 | Current source census of all 20 workflow files found no mutable external action tags or moving hosted runner aliases; CodeQL v4, explicit Ubuntu 24.04/Windows 2025 and immutable pins. `tests/test_all_github_workflow_yaml.py` guards pins/runner labels. Future dependency updates are not revival of this old root. |
+| MP3-RELEASE-PROVENANCE-001 | `.github/workflows/release.yml` verifies requested tag checkout and checks out verify-job commit SHA for build/publish; `tests/test_release_tag_provenance.py` tests divergent default branch, moved tag and annotated/lightweight tag binding. No release dispatched. |
+| MP3-MEDIA-INTEGRATION-OPTIONAL-001 | CI installs and verifies pinned FFmpeg/FFprobe, sets `MP3_REQUIRE_MEDIA_INTEGRATION=1`; `tests/test_livedub_audio_media_integration.py` fails rather than skips missing tools in authoritative mode; `tests/test_media_tool_ci_contract.py` guards provenance/fail-closed behavior. Successful CI media and test steps observed. |
+
+Disposition: nine bounded roots retired, `MP3-REFACTOR-CANARY-001` remains as the single narrowed residual. No credentials, real Telegram sends, provider billing, release or Product mutation performed. Current source/CI evidence does not establish a deployed runtime canary. Historical reports and original closure entries are preserved.
+
+## 2026-12-30 — wave-18 `Pillow==13.0.0` blocking advisory admission (`ff6c731b`)
+
+- Scope: full `requirements-lock.txt` (`90` distributions) PyPI OSV scan, `tools/audit_requirements_lock.py` exception boundary, `PR #501`/`#500`/`#497` `Dependency audit` blockers, and `MP3-NAME-SPROUL-CANONICAL-001` re-confirmation.
+- Signal class: Product / supply-chain / CI.
+- Exact anchor: `FedorMilovanov/mp3telegrambot@ff6c731b11cbe18a410e5e8b7958305d398b26be`.
+- Result: remaining (`3 -> 4` active units: `+1 direct` `MP3-LOCK-PILLOW-ADVISORY-001`; `3` direct + `1` narrowed residual).
+- Source-repo evidence: `requirements-lock.txt:57` pins `Pillow==13.0.0` (`GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940`, `fixed_in: []`); `tools/audit_requirements_lock.py` sets `ALLOWED_ADVISORIES = {}`, causing `Dependency audit / Dependency audit` and `Required PR Gate` to fail even on `PR #501` (`52004868931`, where `filelock==4.3.0` is already fixed) as well as `PR #500`, `PR #497`, and scheduled `main` runs (`52532405849`, `52315079004`).
+- Regression witness: `audit_wave18_mp3_facts.py` confirms `filelock==4.2.5` (`30` advisories) + `Pillow==13.0.0` (`1` advisory), `0` `ImageMath` references across `.py` files, and `normalize_person_names('Р.Ч. Спрол') == 'Р. Ч. Спрол'`.
+- Live evidence: not required (GitHub Actions run metadata observed via `gh`).
+- Detailed evidence: [`wave 18`](../verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md).
+

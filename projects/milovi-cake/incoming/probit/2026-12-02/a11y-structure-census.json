@@ -1,0 +1,35 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "corpus": {
+  "pages": 30,
+  "h1PerPage": "1 on all 30",
+  "headingLevelJumps": 0,
+  "danglingAriaRefs": 0,
+  "dialogs": 77,
+  "unlabelledDialogs": 0,
+  "skipLinks": "17/30 (every page except the 13 oldest)"
+ },
+ "faqFormats": {
+  "nativeDetails": {
+   "items": 51,
+   "pages": 11,
+   "keyboard": "free, browser-native"
+  },
+  "contentBlock": {
+   "items": 9,
+   "page": "/",
+   "control": ".cb-faq-q gets role=button + tabindex=0 + aria-expanded by js/v20-faq-fix.js:319-341, with an explicit Enter/Space keydown handler"
+  }
+ },
+ "homepageFaqNoJs": {
+  "answersInDom": 9,
+  "answersVisible": 0,
+  "cause": "the answer panel is collapsed by CSS and only cbFaq() (JS) can open it; unlike the 51 <details> items on 11 other pages there is no native fallback",
+  "whyItMatters": "the homepage is the one page where all 9 questions are also FAQPage markup; the visible text of those answers is therefore absent for a visitor without JS, while the structured data still declares them",
+  "boundary": "CINNABAR-MC-NOJS-CERTS-001 / -GALLERY-001 cover /certificates/ and /gallery/ cards; this is the homepage FAQ and was not covered"
+ },
+ "refuted": [
+  "18 div-based accordion items without role/tabindex: FALSE for the live DOM - js/v20-faq-fix.js promotes .cb-faq-q to role=button tabindex=0 aria-expanded, verified 9/9 in the DOM and by keyboard activation",
+  "click handlers on 454 non-interactive elements: FALSE - .calc-opt carries role=button + tabindex=0 in markup (seen in source and confirmed focusable)"
+ ]
+}

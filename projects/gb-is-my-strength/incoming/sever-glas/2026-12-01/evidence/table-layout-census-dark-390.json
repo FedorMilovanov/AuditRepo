@@ -1,0 +1,2777 @@
+{
+  "auditedAt": "2026-12-01T16:35:56.873Z",
+  "productHead": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "buildMode": "strangler:build:production-like",
+  "sourceCensus": "initial-render-crawl.json",
+  "browser": {
+    "playwright": "1.64.1",
+    "chromiumPackage": "153.0.0",
+    "chromium": "153.0.8010.0",
+    "bundledLibraryPath": "/tmp/al2023/lib",
+    "executableResolved": true
+  },
+  "navigationMode": "?reader-pilot=0; production-like local dist only",
+  "theme": "dark",
+  "routeFilter": [
+    "/articles/dzhon-gill-istoricheskiy-kontekst/",
+    "/nagornaya/chast-1/"
+  ],
+  "viewportFilter": [
+    "390x844"
+  ],
+  "viewports": [
+    {
+      "id": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "hasTouch": true,
+      "deviceScaleFactor": 2
+    }
+  ],
+  "routeCount": 2,
+  "expectedTableInstances": 11,
+  "tableInstancesByViewport": {
+    "390x844": 11
+  },
+  "layoutSummary": {
+    "390x844": {
+      "instances": 11,
+      "stackedProse": 7,
+      "visuallyStacked": 7,
+      "wideTableOverflow": 0,
+      "scrollableParentOverflow": 4,
+      "noSemanticLabel": 0,
+      "tablesWithoutScopedHeaders": 11,
+      "documentRootOverflowRoutes": []
+    }
+  },
+  "mismatchRoutes": [],
+  "routeInventory": {
+    "/articles/dzhon-gill-istoricheskiy-kontekst/": {
+      "expectedTableCount": 7,
+      "source": "src/pages/articles/dzhon-gill-istoricheskiy-kontekst/index.astro",
+      "renderSource": "src/pages/articles/dzhon-gill-istoricheskiy-kontekst/index.astro",
+      "contentSourceMode": "astro-native-entry",
+      "tablesByViewport": {
+        "390x844": 7
+      }
+    },
+    "/nagornaya/chast-1/": {
+      "expectedTableCount": 4,
+      "source": "src/pages/nagornaya/chast-1/index.astro",
+      "renderSource": null,
+      "contentSourceMode": null,
+      "tablesByViewport": {
+        "390x844": 4
+      }
+    }
+  },
+  "externalAttempts": {
+    "mc.yandex.ru": 2
+  },
+  "pageErrors": 0,
+  "localHttpErrors": 0,
+  "localRequestFailures": 0,
+  "rawPageErrors": [],
+  "rawLocalHttpErrors": [],
+  "rawLocalFailures": [],
+  "screenshotCases": [
+    {
+      "key": "/articles/dzhon-gill-istoricheskiy-kontekst/|390x844",
+      "filename": "gill-context-dark-390x844-table-2.png",
+      "tableIndex": 1
+    },
+    {
+      "key": "/nagornaya/chast-1/|390x844",
+      "filename": "nagornaya-chast-1-dark-390x844-table-1.png",
+      "tableIndex": 0
+    }
+  ],
+  "results": [
+    {
+      "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+      "owner": "astro",
+      "ownerSource": "src/pages/articles/dzhon-gill-istoricheskiy-kontekst/index.astro",
+      "status": "production-dist",
+      "profile": {
+        "currentStatus": "production-dist",
+        "migrationLane": "content",
+        "routeType": "article",
+        "surface": "series",
+        "seriesShape": "flat",
+        "section": "articles",
+        "slug": "dzhon-gill-istoricheskiy-kontekst",
+        "risk": 2,
+        "source": "src/pages/articles/dzhon-gill-istoricheskiy-kontekst/index.astro",
+        "renderSource": "src/pages/articles/dzhon-gill-istoricheskiy-kontekst/index.astro",
+        "contentSourceMode": "astro-native-entry",
+        "metadataSourceMode": "astro-head-import",
+        "hasMDX": false,
+        "mdxStatus": "reference-only",
+        "mdxPath": "src/content/articles/dzhon-gill-istoricheskiy-kontekst.mdx",
+        "legacyStatus": "reference-only",
+        "legacyPath": "articles/dzhon-gill-istoricheskiy-kontekst/index.html"
+      },
+      "viewport": "390x844",
+      "expectedTableCount": 7,
+      "responseStatus": 200,
+      "finalUrl": "http://127.0.0.1:33753/articles/dzhon-gill-istoricheskiy-kontekst/?reader-pilot=0",
+      "navigationError": null,
+      "elapsedMs": 654,
+      "documentFacts": {
+        "title": "Джон Гилл: исторический контекст — мир пуритан и баптистов XVIII века | Господь Бог — Сила Моя",
+        "canonical": "https://gospod-bog.ru/articles/dzhon-gill-istoricheskiy-kontekst/",
+        "robots": "index, follow",
+        "readyState": "complete",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 2
+        },
+        "documentScrollWidth": 390,
+        "documentClientWidth": 390,
+        "rootHorizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "dark": true,
+        "readerTheme": "dark"
+      },
+      "tables": [
+        {
+          "index": 0,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": "table",
+          "classList": [
+            "compare-table"
+          ],
+          "responsiveLayout": "stacked-prose",
+          "keyType": null,
+          "sectionHeading": "I. От пуританского спора к устойчивому миру диссента",
+          "headerTexts": [
+            "ГОД",
+            "СОБЫТИЕ",
+            "ЧТО МЕНЯЛОСЬ"
+          ],
+          "rowCount": 8,
+          "columnCounts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 3,
+          "tableStyle": {
+            "display": "block",
+            "width": "310.797px",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 39.6,
+              "y": 6127.9,
+              "width": 310.8,
+              "height": 2266.5,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "block",
+          "bodyDisplay": "grid",
+          "rowDisplay": "grid",
+          "firstCellDisplay": "block",
+          "labelCells": [
+            {
+              "text": "1559",
+              "dataLabel": "Год",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Елизаветинское религиозное урегулирование",
+              "dataLabel": "Событие",
+              "beforeContent": "\"Событие\"",
+              "display": "block"
+            },
+            {
+              "text": "Церковь Англии получает восстановленную государственную форму; спор о пределах дальнейшей реформы продолжается внутри и вне неё.",
+              "dataLabel": "Что менялось",
+              "beforeContent": "\"Что менялось\"",
+              "display": "block"
+            },
+            {
+              "text": "1609",
+              "dataLabel": "Год",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Община Джона Смита в Амстердаме",
+              "dataLabel": "Событие",
+              "beforeContent": "\"Событие\"",
+              "display": "block"
+            },
+            {
+              "text": "Английские сепаратисты принимают крещение исповедующих веру. Это ранняя английская баптистская община, находившаяся в изгнании в Нидерландах",
+              "dataLabel": "Что менялось",
+              "beforeContent": "\"Что менялось\"",
+              "display": "block"
+            },
+            {
+              "text": "1611–1612",
+              "dataLabel": "Год",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Возвращение Томаса Хелвиса",
+              "dataLabel": "Событие",
+              "beforeContent": "\"Событие\"",
+              "display": "block"
+            },
+            {
+              "text": "Хелвис и его единомышленники создают раннее баптистское собрание на английской земле и публично защищают свободу совести.",
+              "dataLabel": "Что менялось",
+              "beforeContent": "\"Что менялось\"",
+              "display": "block"
+            },
+            {
+              "text": "1630-е–1644",
+              "dataLabel": "Год",
+              "beforeContent": "none",
+              "display": "block"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "table-scroll",
+              "reveal"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 39.6,
+              "y": 6127.9,
+              "width": 310.8,
+              "height": 2266.5,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "overflowX": "visible",
+            "horizontalOverflow": false
+          },
+          "scrollAncestor": null,
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "table-scroll",
+                "reveal"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 6127.9,
+                "width": 310.8,
+                "height": 2266.5,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "article",
+              "id": null,
+              "classes": [
+                "article-body"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 626.8,
+                "width": 310.8,
+                "height": 46927.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 72,
+                "width": 310.8,
+                "height": 47619.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": "content",
+              "classes": [
+                "page-wrap"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 15.6,
+                "y": 0,
+                "width": 358.8,
+                "height": 47829.2,
+                "right": 374.4
+              },
+              "clientWidth": 359,
+              "scrollWidth": 359,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "gbs2-world"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 47829.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": "table",
+          "classList": [
+            "compare-table"
+          ],
+          "responsiveLayout": "stacked-prose",
+          "keyType": null,
+          "sectionHeading": "II. Партикулярные и генеральные баптисты: две традиции, а не две монолитные партии",
+          "headerTexts": [
+            "ВОПРОС",
+            "ПАРТИКУЛЯРНЫЕ БАПТИСТЫ",
+            "ГЕНЕРАЛЬНЫЕ БАПТИСТЫ"
+          ],
+          "rowCount": 5,
+          "columnCounts": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 3,
+          "tableStyle": {
+            "display": "block",
+            "width": "310.797px",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 39.6,
+              "y": 9838.3,
+              "width": 310.8,
+              "height": 1682.8,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "block",
+          "bodyDisplay": "grid",
+          "rowDisplay": "grid",
+          "firstCellDisplay": "block",
+          "labelCells": [
+            {
+              "text": "Искупление и избрание",
+              "dataLabel": "Вопрос",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Реформатское учение об избрании и особом искуплении: смерть Христа спасительно предназначена для избранных.",
+              "dataLabel": "Партикулярные баптисты",
+              "beforeContent": "\"Партикулярные баптисты\"",
+              "display": "block"
+            },
+            {
+              "text": "Общее искупление: Христос умер за всех, а спасительный ответ человека связывается с действием благодати и верой.",
+              "dataLabel": "Генеральные баптисты",
+              "beforeContent": "\"Генеральные баптисты\"",
+              "display": "block"
+            },
+            {
+              "text": "Ранние исповедные ориентиры",
+              "dataLabel": "Вопрос",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Первое лондонское исповедание 1644/1646; Второе лондонское исповедание 1677/1689; местные декларации отдельных общин.",
+              "dataLabel": "Партикулярные баптисты",
+              "beforeContent": "\"Партикулярные баптисты\"",
+              "display": "block"
+            },
+            {
+              "text": "«Стандартное исповедание» 1660 года и другие собственные исповедные документы; внутри традиции также существовали различия.",
+              "dataLabel": "Генеральные баптисты",
+              "beforeContent": "\"Генеральные баптисты\"",
+              "display": "block"
+            },
+            {
+              "text": "Церковная форма",
+              "dataLabel": "Вопрос",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Самостоятельные поместные общины, связанные перепиской, ассоциациями, фондами и совместными собраниями, но без единого центрального управлен",
+              "dataLabel": "Партикулярные баптисты",
+              "beforeContent": "\"Партикулярные баптисты\"",
+              "display": "block"
+            },
+            {
+              "text": "Сходная конгрегациональная основа и собственные генеральные собрания; степень объединения менялась по времени и региону.",
+              "dataLabel": "Генеральные баптисты",
+              "beforeContent": "\"Генеральные баптисты\"",
+              "display": "block"
+            },
+            {
+              "text": "Внутреннее разнообразие",
+              "dataLabel": "Вопрос",
+              "beforeContent": "none",
+              "display": "block"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "table-scroll",
+              "reveal"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 39.6,
+              "y": 9838.3,
+              "width": 310.8,
+              "height": 1682.8,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "overflowX": "visible",
+            "horizontalOverflow": false
+          },
+          "scrollAncestor": null,
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "table-scroll",
+                "reveal"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 9838.3,
+                "width": 310.8,
+                "height": 1682.8,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "article",
+              "id": null,
+              "classes": [
+                "article-body"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 626.8,
+                "width": 310.8,
+                "height": 46927.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 72,
+                "width": 310.8,
+                "height": 47619.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": "content",
+              "classes": [
+                "page-wrap"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 15.6,
+                "y": 0,
+                "width": 358.8,
+                "height": 47829.2,
+                "right": 374.4
+              },
+              "clientWidth": 359,
+              "scrollWidth": 359,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "gbs2-world"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 47829.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": "table",
+          "classList": [
+            "compare-table"
+          ],
+          "responsiveLayout": "stacked-prose",
+          "keyType": null,
+          "sectionHeading": "IV. После терпимости: три разных стены",
+          "headerTexts": [
+            "МЕРА",
+            "ГОД",
+            "ОСНОВНОЙ ПРЕДМЕТ"
+          ],
+          "rowCount": 6,
+          "columnCounts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 3,
+          "tableStyle": {
+            "display": "block",
+            "width": "310.797px",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 39.6,
+              "y": 16048.8,
+              "width": 310.8,
+              "height": 1664.2,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "block",
+          "bodyDisplay": "grid",
+          "rowDisplay": "grid",
+          "firstCellDisplay": "block",
+          "labelCells": [
+            {
+              "text": "Корпорационный акт Corporation Act",
+              "dataLabel": "Мера",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "1661",
+              "dataLabel": "Год",
+              "beforeContent": "\"Год\"",
+              "display": "block"
+            },
+            {
+              "text": "Муниципальные корпорации, присяги и англиканское причащение как условие занятия должности.",
+              "dataLabel": "Основной предмет",
+              "beforeContent": "\"Основной предмет\"",
+              "display": "block"
+            },
+            {
+              "text": "Акт о единообразии Act of Uniformity",
+              "dataLabel": "Мера",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "1662",
+              "dataLabel": "Год",
+              "beforeContent": "\"Год\"",
+              "display": "block"
+            },
+            {
+              "text": "Требования к служителям, богослужебному порядку и ряду образовательных функций в установленной системе.",
+              "dataLabel": "Основной предмет",
+              "beforeContent": "\"Основной предмет\"",
+              "display": "block"
+            },
+            {
+              "text": "Акт о молитвенных собраниях Conventicle Act",
+              "dataLabel": "Мера",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "1664",
+              "dataLabel": "Год",
+              "beforeContent": "\"Год\"",
+              "display": "block"
+            },
+            {
+              "text": "Неангликанские религиозные собрания сверх домашнего круга; наказания усиливались при повторных нарушениях.",
+              "dataLabel": "Основной предмет",
+              "beforeContent": "\"Основной предмет\"",
+              "display": "block"
+            },
+            {
+              "text": "Акт о пяти милях Five Mile Act",
+              "dataLabel": "Мера",
+              "beforeContent": "none",
+              "display": "block"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "table-scroll",
+              "reveal"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 39.6,
+              "y": 16048.8,
+              "width": 310.8,
+              "height": 1664.2,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "overflowX": "visible",
+            "horizontalOverflow": false
+          },
+          "scrollAncestor": null,
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "table-scroll",
+                "reveal"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 16048.8,
+                "width": 310.8,
+                "height": 1664.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "article",
+              "id": null,
+              "classes": [
+                "article-body"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 626.8,
+                "width": 310.8,
+                "height": 46927.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 72,
+                "width": 310.8,
+                "height": 47619.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": "content",
+              "classes": [
+                "page-wrap"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 15.6,
+                "y": 0,
+                "width": 358.8,
+                "height": 47829.2,
+                "right": 374.4
+              },
+              "clientWidth": 359,
+              "scrollWidth": 359,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "gbs2-world"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 47829.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": "table",
+          "classList": [
+            "compare-table"
+          ],
+          "responsiveLayout": "stacked-prose",
+          "keyType": null,
+          "sectionHeading": "V. Диссентерские академии: не один подпольный университет, а целая экосистема",
+          "headerTexts": [
+            "ИНСТИТУЦИЯ",
+            "ЧТО ИЗВЕСТНО",
+            "ЧЕГО НЕ СЛЕДУЕТ УТВЕРЖДАТЬ"
+          ],
+          "rowCount": 3,
+          "columnCounts": [
+            3,
+            3,
+            3
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 3,
+          "tableStyle": {
+            "display": "block",
+            "width": "310.797px",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 39.6,
+              "y": 21499,
+              "width": 310.8,
+              "height": 933.9,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "block",
+          "bodyDisplay": "grid",
+          "rowDisplay": "grid",
+          "firstCellDisplay": "block",
+          "labelCells": [
+            {
+              "text": "Фонд партикулярных баптистов (Particular Baptist Fund)",
+              "dataLabel": "Институция",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Организован в 1717 году шестью лондонскими общинами для поддержки служителей и церквей; книги и образование рано вошли в круг помощи.",
+              "dataLabel": "Что известно",
+              "beforeContent": "\"Что известно\"",
+              "display": "block"
+            },
+            {
+              "text": "Нельзя автоматически считать его тем безымянным фондом, который отказал юному Гиллу, пока не проверены его протоколы и переписка.",
+              "dataLabel": "Чего не следует утверждать",
+              "beforeContent": "\"Чего не следует утверждать\"",
+              "display": "block"
+            },
+            {
+              "text": "Бристольская образовательная линия",
+              "dataLabel": "Институция",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Связана с традицией общины Бродмид, фондом Террилла и подготовкой служителей в начале XVIII века.",
+              "dataLabel": "Что известно",
+              "beforeContent": "\"Что известно\"",
+              "display": "block"
+            },
+            {
+              "text": "Не следует описывать её как простой филиал лондонского фонда или как учреждение, возникшее в один день и без предыстории.",
+              "dataLabel": "Чего не следует утверждать",
+              "beforeContent": "\"Чего не следует утверждать\"",
+              "display": "block"
+            },
+            {
+              "text": "Линия Степни — Риджентс-Парк",
+              "dataLabel": "Институция",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "В XIX веке образовательная поддержка партикулярных баптистов получает более устойчивую институциональную форму.",
+              "dataLabel": "Что известно",
+              "beforeContent": "\"Что известно\"",
+              "display": "block"
+            },
+            {
+              "text": "Эту позднюю линию нельзя переносить без оговорки в 1710-е годы.",
+              "dataLabel": "Чего не следует утверждать",
+              "beforeContent": "\"Чего не следует утверждать\"",
+              "display": "block"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "table-scroll",
+              "reveal"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 39.6,
+              "y": 21499,
+              "width": 310.8,
+              "height": 933.9,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "overflowX": "visible",
+            "horizontalOverflow": false
+          },
+          "scrollAncestor": null,
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "table-scroll",
+                "reveal"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 21499,
+                "width": 310.8,
+                "height": 933.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "article",
+              "id": null,
+              "classes": [
+                "article-body"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 626.8,
+                "width": 310.8,
+                "height": 46927.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 72,
+                "width": 310.8,
+                "height": 47619.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": "content",
+              "classes": [
+                "page-wrap"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 15.6,
+                "y": 0,
+                "width": 358.8,
+                "height": 47829.2,
+                "right": 374.4
+              },
+              "clientWidth": 359,
+              "scrollWidth": 359,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "gbs2-world"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 47829.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": "table",
+          "classList": [
+            "compare-table"
+          ],
+          "responsiveLayout": "stacked-prose",
+          "keyType": null,
+          "sectionHeading": "VI. Солтерс-Холл, 1719: Троица, подписка и власть церковной формулы",
+          "headerTexts": [
+            "ПОЗИЦИЯ",
+            "ЧТО ОНА МОГЛА ОЗНАЧАТЬ",
+            "ЧЕГО ОНА НЕ ДОКАЗЫВАЕТ АВТОМАТИЧЕСКИ"
+          ],
+          "rowCount": 3,
+          "columnCounts": [
+            3,
+            3,
+            3
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 3,
+          "tableStyle": {
+            "display": "block",
+            "width": "310.797px",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 39.6,
+              "y": 24115.5,
+              "width": 310.8,
+              "height": 868.1,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "block",
+          "bodyDisplay": "grid",
+          "rowDisplay": "grid",
+          "firstCellDisplay": "block",
+          "labelCells": [
+            {
+              "text": "Subscription",
+              "dataLabel": "Позиция",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Готовность публично подтвердить тринитарную формулу как уместную защиту ортодоксии в момент кризиса.",
+              "dataLabel": "Что она могла означать",
+              "beforeContent": "\"Что она могла означать\"",
+              "display": "block"
+            },
+            {
+              "text": "Что каждый subscriber одинаково понимал церковную власть, исповедания или пределы обязательной подписки.",
+              "dataLabel": "Чего она не доказывает автоматически",
+              "beforeContent": "\"Чего она не доказывает автоматически\"",
+              "display": "block"
+            },
+            {
+              "text": "Non-subscription",
+              "dataLabel": "Позиция",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Отказ делать внебиблейскую формулу обязательным условием совместного совета или церковного доверия.",
+              "dataLabel": "Что она могла означать",
+              "beforeContent": "\"Что она могла означать\"",
+              "display": "block"
+            },
+            {
+              "text": "Что каждый non-subscriber отрицал Божество Сына или Святого Духа.",
+              "dataLabel": "Чего она не доказывает автоматически",
+              "beforeContent": "\"Чего она не доказывает автоматически\"",
+              "display": "block"
+            },
+            {
+              "text": "Heterodoxy",
+              "dataLabel": "Позиция",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "У некоторых участников действительно существовали или позднее проявились арианские и иные антитринитарные взгляды.",
+              "dataLabel": "Что она могла означать",
+              "beforeContent": "\"Что она могла означать\"",
+              "display": "block"
+            },
+            {
+              "text": "Что последующая история позволяет ретроспективно объявить всех non-subscribers скрытыми арианами.",
+              "dataLabel": "Чего она не доказывает автоматически",
+              "beforeContent": "\"Чего она не доказывает автоматически\"",
+              "display": "block"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "table-scroll",
+              "reveal"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 39.6,
+              "y": 24115.5,
+              "width": 310.8,
+              "height": 868.1,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "overflowX": "visible",
+            "horizontalOverflow": false
+          },
+          "scrollAncestor": null,
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "table-scroll",
+                "reveal"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 24115.5,
+                "width": 310.8,
+                "height": 868.1,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "article",
+              "id": null,
+              "classes": [
+                "article-body"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 626.8,
+                "width": 310.8,
+                "height": 46927.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 72,
+                "width": 310.8,
+                "height": 47619.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": "content",
+              "classes": [
+                "page-wrap"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 15.6,
+                "y": 0,
+                "width": 358.8,
+                "height": 47829.2,
+                "right": 374.4
+              },
+              "clientWidth": 359,
+              "scrollWidth": 359,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "gbs2-world"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 47829.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": "table",
+          "classList": [
+            "compare-table"
+          ],
+          "responsiveLayout": "stacked-prose",
+          "keyType": null,
+          "sectionHeading": "VII. Лондонские сети: кофейни, письма, фонды и лекции",
+          "headerTexts": [
+            "КАНАЛ СВЯЗИ",
+            "ПРАКТИЧЕСКАЯ ФУНКЦИЯ",
+            "ОГРАНИЧЕНИЕ"
+          ],
+          "rowCount": 4,
+          "columnCounts": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 3,
+          "tableStyle": {
+            "display": "block",
+            "width": "310.797px",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 39.6,
+              "y": 27811.9,
+              "width": 310.8,
+              "height": 1138.6,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "block",
+          "bodyDisplay": "grid",
+          "rowDisplay": "grid",
+          "firstCellDisplay": "block",
+          "labelCells": [
+            {
+              "text": "Письма и рекомендации",
+              "dataLabel": "Канал связи",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Поиск пасторов, обмен новостями, советы общинам, распространение репутации проповедников.",
+              "dataLabel": "Практическая функция",
+              "beforeContent": "\"Практическая функция\"",
+              "display": "block"
+            },
+            {
+              "text": "Сохранились неравномерно; поздняя биография может преувеличивать согласие сети.",
+              "dataLabel": "Ограничение",
+              "beforeContent": "\"Ограничение\"",
+              "display": "block"
+            },
+            {
+              "text": "Рукоположения и визиты",
+              "dataLabel": "Канал связи",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Публичное признание служения и участие соседних пасторов без передачи им окончательной власти над общиной.",
+              "dataLabel": "Практическая функция",
+              "beforeContent": "\"Практическая функция\"",
+              "display": "block"
+            },
+            {
+              "text": "Форма и степень authority различались между церквами.",
+              "dataLabel": "Ограничение",
+              "beforeContent": "\"Ограничение\"",
+              "display": "block"
+            },
+            {
+              "text": "Фонды",
+              "dataLabel": "Канал связи",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Поддержка бедных служителей, провинциальных церквей, книг и обучения.",
+              "dataLabel": "Практическая функция",
+              "beforeContent": "\"Практическая функция\"",
+              "display": "block"
+            },
+            {
+              "text": "Финансовая помощь могла создавать влияние, но не делала фонд центральным церковным правительством.",
+              "dataLabel": "Ограничение",
+              "beforeContent": "\"Ограничение\"",
+              "display": "block"
+            },
+            {
+              "text": "Кофейни и книжные лавки",
+              "dataLabel": "Канал связи",
+              "beforeContent": "none",
+              "display": "block"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "table-scroll",
+              "reveal"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 39.6,
+              "y": 27811.9,
+              "width": 310.8,
+              "height": 1138.6,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "overflowX": "visible",
+            "horizontalOverflow": false
+          },
+          "scrollAncestor": null,
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "table-scroll",
+                "reveal"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 27811.9,
+                "width": 310.8,
+                "height": 1138.6,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "article",
+              "id": null,
+              "classes": [
+                "article-body"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 626.8,
+                "width": 310.8,
+                "height": 46927.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 72,
+                "width": 310.8,
+                "height": 47619.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": "content",
+              "classes": [
+                "page-wrap"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 15.6,
+                "y": 0,
+                "width": 358.8,
+                "height": 47829.2,
+                "right": 374.4
+              },
+              "clientWidth": 359,
+              "scrollWidth": 359,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "gbs2-world"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 47829.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": "table",
+          "classList": [
+            "compare-table"
+          ],
+          "responsiveLayout": "stacked-prose",
+          "keyType": null,
+          "sectionHeading": "IX. Кеттерингская книжная лавка: что действительно сообщает Риппон",
+          "headerTexts": [
+            "ЧТО РАССКАЗЫВАЮТ О ЮНОМ ГИЛЛЕ",
+            "ЧТО ГОВОРИТ ИСТОЧНИК"
+          ],
+          "rowCount": 5,
+          "columnCounts": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 2,
+          "tableStyle": {
+            "display": "block",
+            "width": "310.797px",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 39.6,
+              "y": 35844.5,
+              "width": 310.8,
+              "height": 825.9,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "block",
+          "bodyDisplay": "grid",
+          "rowDisplay": "grid",
+          "firstCellDisplay": "block",
+          "labelCells": [
+            {
+              "text": "Лавка по рыночным дням и местная поговорка",
+              "dataLabel": "Что рассказывают о юном Гилле",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Прямо у Риппона — принимается как его свидетельство.",
+              "dataLabel": "Что говорит источник",
+              "beforeContent": "\"Что говорит источник\"",
+              "display": "block"
+            },
+            {
+              "text": "Иврит по Буксторфу «без живой помощи»",
+              "dataLabel": "Что рассказывают о юном Гилле",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Прямо у Риппона — принимается как его свидетельство.",
+              "dataLabel": "Что говорит источник",
+              "beforeContent": "\"Что говорит источник\"",
+              "display": "block"
+            },
+            {
+              "text": "Два дня в неделю, торг за книгу, просьбы о редких томах",
+              "dataLabel": "Что рассказывают о юном Гилле",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "В тексте Риппона не найдено — позднее украшение рассказа.",
+              "dataLabel": "Что говорит источник",
+              "beforeContent": "\"Что говорит источник\"",
+              "display": "block"
+            },
+            {
+              "text": "Собственная крупная библиотека уже к 1719 году",
+              "dataLabel": "Что рассказывают о юном Гилле",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Документально не подтверждено.",
+              "dataLabel": "Что говорит источник",
+              "beforeContent": "\"Что говорит источник\"",
+              "display": "block"
+            },
+            {
+              "text": "«Одна из крупнейших частных библиотек Лондона»",
+              "dataLabel": "Что рассказывают о юном Гилле",
+              "beforeContent": "none",
+              "display": "block"
+            },
+            {
+              "text": "Сравнительной статистики нет; см. ниже аукционный каталог 1772 года.",
+              "dataLabel": "Что говорит источник",
+              "beforeContent": "\"Что говорит источник\"",
+              "display": "block"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "table-scroll",
+              "reveal"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 39.6,
+              "y": 35844.5,
+              "width": 310.8,
+              "height": 825.9,
+              "right": 350.4
+            },
+            "clientWidth": 311,
+            "scrollWidth": 311,
+            "overflowX": "visible",
+            "horizontalOverflow": false
+          },
+          "scrollAncestor": null,
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "table-scroll",
+                "reveal"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 35844.5,
+                "width": 310.8,
+                "height": 825.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "article",
+              "id": null,
+              "classes": [
+                "article-body"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 626.8,
+                "width": 310.8,
+                "height": 46927.9,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 39.6,
+                "y": 72,
+                "width": 310.8,
+                "height": 47619.2,
+                "right": 350.4
+              },
+              "clientWidth": 311,
+              "scrollWidth": 311,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": "content",
+              "classes": [
+                "page-wrap"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 15.6,
+                "y": 0,
+                "width": 358.8,
+                "height": 47829.2,
+                "right": 374.4
+              },
+              "clientWidth": 359,
+              "scrollWidth": 359,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "gbs2-world"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 47829.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        }
+      ],
+      "pageErrorCount": 0,
+      "localHttpErrorCount": 0,
+      "localFailureCount": 0,
+      "tableScreenshot": "/tmp/arena-browser/table-dark-preflight-screenshots/gill-context-dark-390x844-table-2.png",
+      "tableScreenshotIndex": 1
+    },
+    {
+      "route": "/nagornaya/chast-1/",
+      "owner": "astro",
+      "ownerSource": "src/pages/nagornaya/chast-1/index.astro",
+      "status": "production-dist",
+      "profile": {
+        "currentStatus": "production-dist",
+        "migrationLane": "content",
+        "routeType": "series-chapter",
+        "surface": "series",
+        "seriesShape": "flat",
+        "section": "nagornaya",
+        "slug": "chast-1",
+        "risk": 2,
+        "source": "src/pages/nagornaya/chast-1/index.astro",
+        "renderSource": null,
+        "contentSourceMode": null,
+        "metadataSourceMode": null,
+        "hasMDX": false,
+        "mdxStatus": null,
+        "mdxPath": null,
+        "legacyStatus": "reference-only",
+        "legacyPath": "nagornaya/chast-1/index.html"
+      },
+      "viewport": "390x844",
+      "expectedTableCount": 4,
+      "responseStatus": 200,
+      "finalUrl": "http://127.0.0.1:33753/nagornaya/chast-1/?reader-pilot=0",
+      "navigationError": null,
+      "elapsedMs": 708,
+      "documentFacts": {
+        "title": "Два текста, один Иисус — Нагорная проповедь I | Господь Бог — Сила Моя",
+        "canonical": "https://gospod-bog.ru/nagornaya/chast-1/",
+        "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+        "readyState": "complete",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 2
+        },
+        "documentScrollWidth": 390,
+        "documentClientWidth": 390,
+        "rootHorizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "dark": true,
+        "readerTheme": "dark"
+      },
+      "tables": [
+        {
+          "index": 0,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": null,
+          "classList": [
+            "w-full",
+            "text-sm",
+            "min-w-96",
+            "border-collapse",
+            "bg-white",
+            "rounded-xl",
+            "overflow-hidden",
+            "shadow-sm",
+            "border",
+            "border-stone-200"
+          ],
+          "responsiveLayout": null,
+          "keyType": null,
+          "sectionHeading": "II. Параметры сравнения: Матфей и Лука",
+          "headerTexts": [
+            "Параметр",
+            "Матфей",
+            "Лука"
+          ],
+          "rowCount": 10,
+          "columnCounts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 3,
+          "tableStyle": {
+            "display": "table",
+            "width": "384px",
+            "minWidth": "384px",
+            "maxWidth": "none",
+            "whiteSpace": "normal",
+            "overflowX": "hidden",
+            "rect": {
+              "x": 16,
+              "y": 6034.9,
+              "width": 384,
+              "height": 806,
+              "right": 400
+            },
+            "clientWidth": 384,
+            "scrollWidth": 384,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "table-header-group",
+          "bodyDisplay": "table-row-group",
+          "rowDisplay": "table-row",
+          "firstCellDisplay": "table-cell",
+          "labelCells": [
+            {
+              "text": "Место",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Гора (eis to oros)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Ровное место / плато (topos pedinos)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Объём (речь)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "107 стихов",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "30 стихов",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженства",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "8 (+9-е расширенное)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "4",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "«Горе вам»",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            }
+          ],
+          "wrapper": null,
+          "scrollAncestor": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "overflow-x-auto"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 16,
+              "y": 6034.9,
+              "width": 358,
+              "height": 806,
+              "right": 374
+            },
+            "clientWidth": 358,
+            "scrollWidth": 384,
+            "horizontalOverflow": true,
+            "overflowX": "auto"
+          },
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "overflow-x-auto"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 16,
+                "y": 6034.9,
+                "width": 358,
+                "height": 806,
+                "right": 374
+              },
+              "clientWidth": 358,
+              "scrollWidth": 384,
+              "horizontalOverflow": true,
+              "overflowX": "auto"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "max-w-4xl",
+                "mx-auto",
+                "px-4",
+                "py-8",
+                "pt-20",
+                "lg:pt-8",
+                "space-y-6"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 23400.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [
+                "lg:pl-64"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 24358.7,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": null,
+          "classList": [],
+          "responsiveLayout": null,
+          "keyType": null,
+          "sectionHeading": "Что видно в тексте и какие объяснения остаются моделями",
+          "headerTexts": [
+            "Наблюдение",
+            "Возможное объяснение",
+            "Конкурирующее объяснение",
+            "Уверенность"
+          ],
+          "rowCount": 4,
+          "columnCounts": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 4,
+          "tableStyle": {
+            "display": "table",
+            "width": "768px",
+            "minWidth": "768px",
+            "maxWidth": "none",
+            "whiteSpace": "normal",
+            "overflowX": "visible",
+            "rect": {
+              "x": 17,
+              "y": 7097.7,
+              "width": 768,
+              "height": 432.9,
+              "right": 785
+            },
+            "clientWidth": 768,
+            "scrollWidth": 768,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "table-header-group",
+          "bodyDisplay": "table-row-group",
+          "rowDisplay": "table-row",
+          "firstCellDisplay": "table-cell",
+          "labelCells": [
+            {
+              "text": "Матфей помещает речь на горе; Лука — на ровном месте.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Одно событие на ровной площадке горного склона.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Два близких эпизода или повторение сходного учения.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Наблюдение: высокая; реконструкция: средняя.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Матфей передаёт значительно больший объём материала, чем Лука.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Различный отбор и сокращение одной проповеди.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Повторное обучение либо литературная композиция из близких речений.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Объём: высокая; механизм: средняя/низкая.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "После речевого блока оба повествования переходят к исцелению слуги сотника.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Общий последующий контекст поддерживает связь рассказов.",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            }
+          ],
+          "wrapper": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "ng-observation-matrix__scroll"
+            ],
+            "role": "region",
+            "tabIndex": "0",
+            "ariaLabel": "Прокручиваемая таблица наблюдений и объяснений",
+            "rect": {
+              "x": 17,
+              "y": 7097.7,
+              "width": 356,
+              "height": 432.9,
+              "right": 373
+            },
+            "clientWidth": 356,
+            "scrollWidth": 768,
+            "overflowX": "auto",
+            "horizontalOverflow": true
+          },
+          "scrollAncestor": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "ng-observation-matrix__scroll"
+            ],
+            "role": "region",
+            "tabIndex": "0",
+            "ariaLabel": "Прокручиваемая таблица наблюдений и объяснений",
+            "rect": {
+              "x": 17,
+              "y": 7097.7,
+              "width": 356,
+              "height": 432.9,
+              "right": 373
+            },
+            "clientWidth": 356,
+            "scrollWidth": 768,
+            "horizontalOverflow": true,
+            "overflowX": "auto"
+          },
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "ng-observation-matrix__scroll"
+              ],
+              "role": "region",
+              "tabIndex": "0",
+              "ariaLabel": "Прокручиваемая таблица наблюдений и объяснений",
+              "rect": {
+                "x": 17,
+                "y": 7097.7,
+                "width": 356,
+                "height": 432.9,
+                "right": 373
+              },
+              "clientWidth": 356,
+              "scrollWidth": 768,
+              "horizontalOverflow": true,
+              "overflowX": "auto"
+            },
+            {
+              "tag": "section",
+              "id": "nagornaya-matthew-luke-observation-matrix",
+              "classes": [
+                "ng-observation-matrix"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 16,
+                "y": 6864.9,
+                "width": 358,
+                "height": 666.6,
+                "right": 374
+              },
+              "clientWidth": 356,
+              "scrollWidth": 356,
+              "horizontalOverflow": false,
+              "overflowX": "hidden"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "max-w-4xl",
+                "mx-auto",
+                "px-4",
+                "py-8",
+                "pt-20",
+                "lg:pt-8",
+                "space-y-6"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 23400.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [
+                "lg:pl-64"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 24358.7,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": null,
+          "classList": [
+            "w-full",
+            "text-sm",
+            "min-w-96",
+            "border-collapse",
+            "bg-white",
+            "rounded-xl",
+            "overflow-hidden",
+            "shadow-sm",
+            "border",
+            "border-stone-200"
+          ],
+          "responsiveLayout": null,
+          "keyType": null,
+          "sectionHeading": "VII. Блаженства: Матфей против Луки?",
+          "headerTexts": [
+            "Матфей",
+            "Лука"
+          ],
+          "rowCount": 5,
+          "columnCounts": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 2,
+          "tableStyle": {
+            "display": "table",
+            "width": "384px",
+            "minWidth": "384px",
+            "maxWidth": "none",
+            "whiteSpace": "normal",
+            "overflowX": "hidden",
+            "rect": {
+              "x": 16,
+              "y": 15475.7,
+              "width": 384,
+              "height": 374,
+              "right": 400
+            },
+            "clientWidth": 384,
+            "scrollWidth": 384,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "table-header-group",
+          "bodyDisplay": "table-row-group",
+          "rowDisplay": "table-row",
+          "firstCellDisplay": "table-cell",
+          "labelCells": [
+            {
+              "text": "Блаженны нищие духом (Мф 5:3)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженны вы, нищие (Лк 6:20)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженны плачущие (Мф 5:4)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженны плачущие ныне (Лк 6:21б)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженны алчущие и жаждущие правды (Мф 5:6)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженны алчущие ныне (Лк 6:21а)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженны гонимые за правду (Мф 5:10–12)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Блаженны вы, когда возненавидят вас люди за Сына Человеческого (Лк 6:22)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "8 блаженств (в 3-м лице) + расширение 9-го (во 2-м)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "4 блаженства (во 2-м лице) + 4 «горе вам»",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            }
+          ],
+          "wrapper": null,
+          "scrollAncestor": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "overflow-x-auto"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 16,
+              "y": 15475.7,
+              "width": 358,
+              "height": 374,
+              "right": 374
+            },
+            "clientWidth": 358,
+            "scrollWidth": 384,
+            "horizontalOverflow": true,
+            "overflowX": "auto"
+          },
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "overflow-x-auto"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 16,
+                "y": 15475.7,
+                "width": 358,
+                "height": 374,
+                "right": 374
+              },
+              "clientWidth": 358,
+              "scrollWidth": 384,
+              "horizontalOverflow": true,
+              "overflowX": "auto"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "max-w-4xl",
+                "mx-auto",
+                "px-4",
+                "py-8",
+                "pt-20",
+                "lg:pt-8",
+                "space-y-6"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 23400.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [
+                "lg:pl-64"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 24358.7,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "visible": true,
+          "caption": "",
+          "ariaLabel": null,
+          "ariaDescribedBy": null,
+          "role": null,
+          "classList": [
+            "w-full",
+            "text-sm",
+            "min-w-96",
+            "border-collapse",
+            "bg-white",
+            "rounded-xl",
+            "overflow-hidden",
+            "shadow-sm",
+            "border",
+            "border-stone-200"
+          ],
+          "responsiveLayout": null,
+          "keyType": null,
+          "sectionHeading": "VIII. «Горе вам» у Луки (Лк 6:24–26)",
+          "headerTexts": [
+            "Блаженство",
+            "«Горе вам»"
+          ],
+          "rowCount": 4,
+          "columnCounts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "scopedColumnHeaders": 0,
+          "scopedRowHeaders": 0,
+          "headerCellsMissingScope": 2,
+          "tableStyle": {
+            "display": "table",
+            "width": "384px",
+            "minWidth": "384px",
+            "maxWidth": "none",
+            "whiteSpace": "normal",
+            "overflowX": "hidden",
+            "rect": {
+              "x": 16,
+              "y": 17238.8,
+              "width": 384,
+              "height": 238,
+              "right": 400
+            },
+            "clientWidth": 384,
+            "scrollWidth": 384,
+            "horizontalOverflow": false
+          },
+          "headerDisplay": "table-header-group",
+          "bodyDisplay": "table-row-group",
+          "rowDisplay": "table-row",
+          "firstCellDisplay": "table-cell",
+          "labelCells": [
+            {
+              "text": "Нищие получают Царство",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Богатые уже получили утешение (ἀπέχετε)",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Алчущие насытятся",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Пресыщенные будут голодать",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Плачущие воссмеются",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Смеющиеся будут рыдать",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Гонимые как пророки",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            },
+            {
+              "text": "Восхваляемые как лжепророки",
+              "dataLabel": null,
+              "beforeContent": "none",
+              "display": "table-cell"
+            }
+          ],
+          "wrapper": null,
+          "scrollAncestor": {
+            "tag": "div",
+            "id": null,
+            "classes": [
+              "overflow-x-auto"
+            ],
+            "role": null,
+            "tabIndex": null,
+            "ariaLabel": null,
+            "rect": {
+              "x": 16,
+              "y": 17238.8,
+              "width": 358,
+              "height": 238,
+              "right": 374
+            },
+            "clientWidth": 358,
+            "scrollWidth": 384,
+            "horizontalOverflow": true,
+            "overflowX": "auto"
+          },
+          "parentChain": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "overflow-x-auto"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 16,
+                "y": 17238.8,
+                "width": 358,
+                "height": 238,
+                "right": 374
+              },
+              "clientWidth": 358,
+              "scrollWidth": 384,
+              "horizontalOverflow": true,
+              "overflowX": "auto"
+            },
+            {
+              "tag": "div",
+              "id": null,
+              "classes": [
+                "max-w-4xl",
+                "mx-auto",
+                "px-4",
+                "py-8",
+                "pt-20",
+                "lg:pt-8",
+                "space-y-6"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 23400.2,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            },
+            {
+              "tag": "main",
+              "id": "main-content",
+              "classes": [
+                "lg:pl-64"
+              ],
+              "role": null,
+              "tabIndex": null,
+              "ariaLabel": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 390,
+                "height": 24358.7,
+                "right": 390
+              },
+              "clientWidth": 390,
+              "scrollWidth": 390,
+              "horizontalOverflow": false,
+              "overflowX": "visible"
+            }
+          ]
+        }
+      ],
+      "pageErrorCount": 0,
+      "localHttpErrorCount": 0,
+      "localFailureCount": 0,
+      "tableScreenshot": "/tmp/arena-browser/table-dark-preflight-screenshots/nagornaya-chast-1-dark-390x844-table-1.png",
+      "tableScreenshotIndex": 0
+    }
+  ],
+  "constraints": [
+    "This is a rendered HTML-table geometry census, not an editorial certification of table contents or a full structured-content/layout audit.",
+    "reader-pilot=0 forces the Classic/native presentation path; default desktop Reader behaviour is covered separately by the public-surface browser matrix.",
+    "All requests to origins other than the local production-like dist server were blocked; the resulting font/assets and external integration boundary is recorded.",
+    "All dimensions are CSS pixels; mobile-sized contexts use touch emulation; there is no physical-device/browser-engine comparison here.",
+    "The built-app route is included when present in the table inventory but is excluded from the Product public-surface matrix."
+  ]
+}

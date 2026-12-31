@@ -1,0 +1,98 @@
+{
+ "peer": "SAFFRON PR #626 SAFFRON-MC-GALLERY-FILTER-CLS-001",
+ "audited_sha": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+ "tool": "lighthouse 12.6.1",
+ "profile": {
+  "formFactor": "mobile",
+  "width": 412,
+  "height": 915,
+  "deviceScaleFactor": 1.75,
+  "throttlingMethod": "simulate"
+ },
+ "server": "local http://127.0.0.1:8899 exact source (uncompressed python http.server)",
+ "runs": [
+  {
+   "run": 1,
+   "performance": 0.94,
+   "cls": 0.06881791354761611,
+   "lcp_ms": 2595.161,
+   "tbt_ms": 22.5,
+   "cls_items": [
+    {
+     "node": {
+      "type": "node",
+      "lhId": "page-1-DIV",
+      "path": "1,HTML,1,BODY,2,DIV,1,MAIN,0,DIV",
+      "selector": "body.mc-consent-open > div.gx-page > main.gx-main > div#galleryGrid",
+      "boundingRect": {
+       "top": 525,
+       "bottom": 5103,
+       "left": 8,
+       "right": 404,
+       "width": 396,
+       "height": 4578
+      },
+      "snippet": "<div class=\"gallery-grid\" id=\"galleryGrid\" data-static-lcp-root=\"true\">",
+      "nodeLabel": "\u0428\u041e\u041a\u041e\u041b\u0410\u0414\u041d\u042b\u0419 \u0422\u041e\u0420\u0422 \u0421 \u0424\u0418\u0413\u0423\u0420\u041a\u0410\u041c\u0418 \u0416\u0418\u0412\u041e\u0422\u041d\u042b\u0425\n\u0412\u0418\u0414\u0415\u041e: 3D-\u0422\u041e\u0420\u0422 \u00ab\u041a\u041d\u0418\u0413\u0418\u00bb\n\u0420\u041e\u0417\u041e\u0412\u042b\u0419 \u0422\u041e\u0420\u0422 \u0421 \u0426\u0412\u0415\u0422\u2026"
+     },
+     "score": 0.06881791354761611
+    }
+   ],
+   "lcp_element": "div#galleryGrid > button.card > picture > img.card-media (gallery-01.avif)"
+  },
+  {
+   "run": 2,
+   "performance": 0.93,
+   "cls": 0.06881791354761611,
+   "lcp_ms": 2593.7430000000004,
+   "tbt_ms": 120.50000000000045,
+   "cls_items": [
+    {
+     "node": {
+      "type": "node",
+      "lhId": "page-1-DIV",
+      "path": "1,HTML,1,BODY,2,DIV,1,MAIN,0,DIV",
+      "selector": "body.mc-consent-open > div.gx-page > main.gx-main > div#galleryGrid",
+      "boundingRect": {
+       "top": 525,
+       "bottom": 5103,
+       "left": 8,
+       "right": 404,
+       "width": 396,
+       "height": 4578
+      },
+      "snippet": "<div class=\"gallery-grid\" id=\"galleryGrid\" data-static-lcp-root=\"true\">",
+      "nodeLabel": "\u0428\u041e\u041a\u041e\u041b\u0410\u0414\u041d\u042b\u0419 \u0422\u041e\u0420\u0422 \u0421 \u0424\u0418\u0413\u0423\u0420\u041a\u0410\u041c\u0418 \u0416\u0418\u0412\u041e\u0422\u041d\u042b\u0425\n\u0412\u0418\u0414\u0415\u041e: 3D-\u0422\u041e\u0420\u0422 \u00ab\u041a\u041d\u0418\u0413\u0418\u00bb\n\u0420\u041e\u0417\u041e\u0412\u042b\u0419 \u0422\u041e\u0420\u0422 \u0421 \u0426\u0412\u0415\u0422\u2026"
+     },
+     "score": 0.06881791354761611
+    }
+   ],
+   "lcp_element": "div#galleryGrid > button.card > picture > img.card-media (gallery-01.avif)"
+  },
+  {
+   "run": 3,
+   "performance": 0.84,
+   "cls": 0,
+   "lcp_ms": 3766.88,
+   "tbt_ms": 184.77999999999997,
+   "cls_items": [],
+   "lcp_element": "div#galleryGrid > button.card > picture > img.card-media (gallery-01.avif)"
+  }
+ ],
+ "summary": {
+  "runs_with_cls": 2,
+  "cls_values": [
+   0.06881791354761611,
+   0.06881791354761611,
+   0
+  ],
+  "lcp_values_ms": [
+   2595.161,
+   2593.7430000000004,
+   3766.88
+  ]
+ },
+ "note": "Local uncompressed server; not production field data and not a release-gate verdict. Full LHR files retained outside Git at /tmp/lh/.",
+ "control_run_note": "Run 3 had zero CLS; mechanism is intermittent under this local harness (hydration timing), not guaranteed every run. Local server was uncompressed Python http.server, not a production/CDN equivalent.",
+ "disposition": "Independent Lighthouse confirmation of SAFFRON mechanism in 2/3 runs at Product CI profile: gallery filter insertion shifts #galleryGrid (0.0688179 at 412x915 DPR1.75). At 390x844 DPR2 direct trace measured 0.09412901661503445 matching SAFFRON, with hadRecentInput=true due synthetic navigation timing. This is a candidate confirmation for existing gallery CLS row; not a new CINDER-invented MASTER row and not field/CrUX proof."
+}

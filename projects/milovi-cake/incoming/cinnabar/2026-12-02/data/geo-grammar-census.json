@@ -1,0 +1,178 @@
+{
+  "_meta": {
+    "anchor": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+    "source": "_cities.csv -> build.py -> _template.html -> meta keywords + .geo-tag",
+    "total_suburbs": 14,
+    "total_chips": 125,
+    "total_product_accusative": 56,
+    "total_meta_keywords_pages": 27
+  },
+  "gatchina": {
+    "city_accusative": "Гатчину",
+    "h1_city": "Гатчине",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Гатчину",
+      "Меренговый рулет в Гатчину",
+      "Бенто торт в Гатчину",
+      "Павлова в Гатчину"
+    ]
+  },
+  "kolpino": {
+    "city_accusative": "Колпино",
+    "h1_city": "Колпино",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Колпино",
+      "Меренговый рулет в Колпино",
+      "Бенто торт в Колпино",
+      "Павлова в Колпино"
+    ]
+  },
+  "krasnoe-selo": {
+    "city_accusative": "Красное Село",
+    "h1_city": "Красном Селе",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Красное Село",
+      "Меренговый рулет в Красное Село",
+      "Бенто торт в Красное Село",
+      "Павлова в Красное Село"
+    ]
+  },
+  "kronshtadt": {
+    "city_accusative": "Кронштадт",
+    "h1_city": "Кронштадте",
+    "chip_count": 8,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Кронштадт",
+      "Меренговый рулет в Кронштадт",
+      "Бенто торт в Кронштадт",
+      "Павлова в Кронштадт"
+    ]
+  },
+  "kudrovo": {
+    "city_accusative": "Кудрово",
+    "h1_city": "Кудрово",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Кудрово",
+      "Меренговый рулет в Кудрово",
+      "Бенто торт в Кудрово",
+      "Павлова в Кудрово"
+    ]
+  },
+  "lomonosov": {
+    "city_accusative": "Ломоносов",
+    "h1_city": "Ломоносове",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Ломоносов",
+      "Меренговый рулет в Ломоносов",
+      "Бенто торт в Ломоносов",
+      "Павлова в Ломоносов"
+    ]
+  },
+  "murino": {
+    "city_accusative": "Мурино",
+    "h1_city": "Мурино",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Мурино",
+      "Меренговый рулет в Мурино",
+      "Бенто торт в Мурино",
+      "Павлова в Мурино"
+    ]
+  },
+  "pavlovsk": {
+    "city_accusative": "Павловск",
+    "h1_city": "Павловске",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Павловск",
+      "Меренговый рулет в Павловск",
+      "Бенто торт в Павловск",
+      "Павлова в Павловск"
+    ]
+  },
+  "peterhof": {
+    "city_accusative": "Петергоф",
+    "h1_city": "Петергофе",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Петергоф",
+      "Меренговый рулет в Петергоф",
+      "Бенто торт в Петергоф",
+      "Павлова в Петергоф"
+    ]
+  },
+  "pushkin": {
+    "city_accusative": "Пушкин",
+    "h1_city": "Пушкине",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Пушкин",
+      "Меренговый рулет в Пушкин",
+      "Бенто торт в Пушкин",
+      "Павлова в Пушкин"
+    ]
+  },
+  "sestroretsk": {
+    "city_accusative": "Сестрорецк",
+    "h1_city": "Сестрорецке",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Сестрорецк",
+      "Меренговый рулет в Сестрорецк",
+      "Бенто торт в Сестрорецк",
+      "Павлова в Сестрорецк"
+    ]
+  },
+  "shushary": {
+    "city_accusative": "Шушары",
+    "h1_city": "Шушарах",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Шушары",
+      "Меренговый рулет в Шушары",
+      "Бенто торт в Шушары",
+      "Павлова в Шушары"
+    ]
+  },
+  "tosno": {
+    "city_accusative": "Тосно",
+    "h1_city": "Тосно",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт в Тосно",
+      "Меренговый рулет в Тосно",
+      "Бенто торт в Тосно",
+      "Павлова в Тосно"
+    ]
+  },
+  "vsevolozhsk": {
+    "city_accusative": "Всеволожск",
+    "h1_city": "Всеволожске",
+    "chip_count": 9,
+    "product_accusative_count": 4,
+    "product_accusative": [
+      "Детский торт во Всеволожск",
+      "Меренговый рулет во Всеволожск",
+      "Бенто торт во Всеволожск",
+      "Павлова во Всеволожск"
+    ]
+  }
+}

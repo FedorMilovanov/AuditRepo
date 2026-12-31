@@ -1,0 +1,133 @@
+{
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "when": "2026-12-02T18:19:43.399Z",
+  "contrast": {
+    "light/gatchina": 0,
+    "light/kolpino": 0,
+    "light/krasnoe-selo": 0,
+    "light/kronshtadt": 0,
+    "light/kudrovo": 0,
+    "light/lomonosov": 0,
+    "light/murino": 0,
+    "light/pavlovsk": 0,
+    "light/peterhof": 0,
+    "light/pushkin": 0,
+    "light/sestroretsk": 0,
+    "light/shushary": 0,
+    "light/tosno": 0,
+    "light/vsevolozhsk": 0,
+    "dark/gatchina": 3,
+    "dark/kolpino": 3,
+    "dark/krasnoe-selo": 3,
+    "dark/kronshtadt": 3,
+    "dark/kudrovo": 3,
+    "dark/lomonosov": 3,
+    "dark/murino": 3,
+    "dark/pavlovsk": 3,
+    "dark/peterhof": 3,
+    "dark/pushkin": 3,
+    "dark/sestroretsk": 3,
+    "dark/shushary": 3,
+    "dark/tosno": 3,
+    "dark/vsevolozhsk": 3
+  },
+  "contrast_sample": [
+    {
+      "rule": "color-contrast",
+      "target": [
+        ".city-story__lead"
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "data": [
+        {
+          "fgColor": "#2a1d14",
+          "bgColor": "#0e0905",
+          "contrastRatio": 1.21,
+          "fontSize": "13.7pt (18.24px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "rule": "color-contrast",
+      "target": [
+        ".city-story__text > p:nth-child(2)"
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    },
+    {
+      "rule": "color-contrast",
+      "target": [
+        ".city-story__text > p:nth-child(3)"
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "data": [
+        {
+          "fgColor": "#5b4636",
+          "bgColor": "#0e0905",
+          "contrastRatio": 2.23,
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": null,
+          "expectedContrastRatio": "4.5:1"
+        }
+      ]
+    }
+  ],
+  "nojs": {
+    "/": {
+      "hidden": 4,
+      "photos": null,
+      "videos": null,
+      "staticCards": 0,
+      "certCards": 0,
+      "certVisible": 0
+    },
+    "/prigorody/gatchina/": {
+      "hidden": 4,
+      "photos": null,
+      "videos": null,
+      "staticCards": 0,
+      "certCards": 0,
+      "certVisible": 0
+    },
+    "/certificates/": {
+      "hidden": 5,
+      "photos": null,
+      "videos": null,
+      "staticCards": 0,
+      "certCards": 5,
+      "certVisible": 0
+    },
+    "/gallery/": {
+      "hidden": 0,
+      "photos": "0 фото",
+      "videos": "0 видео",
+      "staticCards": 1,
+      "certCards": 0,
+      "certVisible": 0
+    },
+    "/meringue-roll/": {
+      "hidden": 0,
+      "photos": null,
+      "videos": null,
+      "staticCards": 0,
+      "certCards": 0,
+      "certVisible": 0
+    }
+  },
+  "note": "Current mixed WCAG rerun is used for dark-story and no-JS confirmation. Structural claims use the structural-only matrix in landmark-axe.json because the mixed rerun also includes ordinary color contrast."
+}

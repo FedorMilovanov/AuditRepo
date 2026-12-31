@@ -1,0 +1,80 @@
+{
+ "schemaVersion": 1,
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "measured": "2026-12-02",
+ "purpose": "W3 artifact / W2 source spot-witness for CALIPER-MS-08, independent of the browser harness: (a) exactly one of 158 article routes carries a transactional call to action in the article body; (b) on that route the body also self-links to the site the visitor is already on; (c) the page's own byline, rendered BELOW the CTA, states the opposite of the CTA; (d) the string is inherited verbatim from the Telegraph original, where the direction of the cross-link was correct.",
+ "scope_enumeration": {
+  "article_routes": 158,
+  "routes_with_body_cta": 1,
+  "routes_with_self_referential_absolute_link_inside_article": 1,
+  "routes_with_absolute_milovicake_link_inside_article": 158,
+  "note": "The other 157 routes are clean: their only milovicake.ru links are the sanctioned cross-links in the byline and footer, both of which carry the 'not a menu' boundary text.",
+  "routes_with_telegraph_citation": 1,
+  "transactional_verb_sweep": {
+   "verbs": [
+    "заказать",
+    "закажи",
+    "купить",
+    "в корзину",
+    "оформить заказ",
+    "на заказ"
+   ],
+   "routes_with_any_hit": 3,
+   "hits": {
+    "confectionery-profession-history": {
+     "match": "заказать",
+     "quote": "Загляните в MILOVI CAKE … здесь можно выбрать и заказать подходящий вариант.",
+     "verdict": "DEFECT — second person, imperative, reader-directed, links to the commercial site"
+    },
+    "genin-autodidact": {
+     "match": "на заказ",
+     "quote": "mille-feuille, который делают на заказ",
+     "verdict": "legitimate — describes a third-party patisserie (Jacques Genin), third person"
+    },
+    "mercotte-macarons": {
+     "match": "купить",
+     "quote": "Стандартная ошибка: купить дешёвую миндальную муку «для выпечки»",
+     "verdict": "legitimate — pedagogical advice to a baker, not a call to the reader"
+    }
+   },
+   "discriminator": "A bare verb list produces 2 false positives in 158 routes. The reliable test is co-occurrence: an order verb in the same paragraph as an href to milovicake.ru — that fires on exactly one paragraph in the corpus."
+  }
+ },
+ "route": "articles/confectionery-profession-history/index.html",
+ "source_of_truth": [
+  "src/data/historyArticles.ts:117 (self-link 'продолжить чтение в образовательной библиотеке [Milovi School](https://french.milovicake.ru/)' — this page IS that library)",
+  "src/data/historyArticles.ts:119 (transactional CTA '🎂 Нужен торт к празднику... Загляните в [MILOVI CAKE](https://milovicake.ru/) — здесь можно выбрать и заказать подходящий вариант.')"
+ ],
+ "on_page_contradiction": {
+  "rendered_order": [
+   "1. body CTA paragraph, byte offset 27769 in dist/articles/confectionery-profession-history/index.html",
+   "2. MiloviCakeArticleNote aside (ArticleView.tsx:126-150), offset 48891 — 'без меню и обещаний'",
+   "3. 'Источники и проверка фактов' heading, offset 84262",
+   "4. byline 'Этот материал — учебный разбор ..., а не коммерческое меню', offset 95586"
+  ],
+  "claim": "The CTA tells the reader to order a cake; 67 KB later the same page says the material is 'а не коммерческое меню'. Both are visible on one continuous scroll, CTA first."
+ },
+ "house_convention_the_cta_contradicts": {
+  "src/data/entityGraph.ts:7-9": "Milovi Cake ... is the related confectionery brand. The educational recipes are NOT its order menu or production recipes.",
+  "src/data/entityGraph.ts:18-24": "EDUCATIONAL_DISCLAIMER — 'Учебные материалы не являются меню или производственными технологическими картами кондитерской Milovi Cake.'",
+  "note": "The disclaimer ships in the JSON-LD of the same page, so the page asserts both the boundary (schema + byline + aside) and a transactional invitation (body)."
+ },
+ "pattern_is_inconsistent_not_sitewide": {
+  "observation": "Every other cross-link to the bakery in the corpus is a non-transactional hand-off ('Коммерческий сайт кондитерской: milovicake.ru', 'Milovi Cake ↗', '/zakazat-tort-spb/'). The order-shaped verb 'заказать' appears in article body data exactly once, here.",
+  "grep_basis": "grep -rc 'заказать' src/data/*.ts -> historyArticles.ts:1, every other data file 0. grep '🎂' -> same single line."
+ },
+ "provenance": {
+  "original": "https://telegra.ph/Kto-pridumal-konditerskoe-delo-Ot-myasnyh-pirogov-do-iskusstva-desertov-11-07-2",
+  "cited_by_the_page_as": "the 'Первоначальная публикация' link in the article's Источник block",
+  "finding": "The original carries the identical paragraph, verbatim, including the emoji. In the original (published under MILOVI CAKE) both links point OUT of the page — to the School and back to the bakery — so the pair is coherent. Transplanted into the School article, the same paragraph becomes circular (School -> School) plus transactional (School -> shop).",
+  "consequence": "This is an inheritance/transplant artefact, not an editorial decision taken on the School corpus. It is the mechanism by which a defect can enter a curated library unnoticed, which is why it is filed as SYSTEM ROOT."
+ },
+ "claim_boundary": "Static artifact and source witness only. No runtime measurement is claimed here, and no judgement is offered on whether a commercial CTA is acceptable in principle — that is an owner decision. What is claimed is the internal contradiction, the circular link, and the divergence from the project's own documented boundary.",
+ "surviving_axes": {
+  "note": "Three cheap axes were enumerated over all 158 rendered bodies; only the first two produced findings. The third is recorded as measured-and-clean so a later pass does not re-run it blind.",
+  "axis_1_transactional_verb": "3 hits / 1 defect (above).",
+  "axis_2_absolute_self_link": "1 hit / 1 defect (same route).",
+  "axis_3_unsubstantiated_claim_about_the_bakery": "not established as a finding. The bakery is described in the corpus only in the sanctioned byline/footer/note forms, which use the project's own educational-boundary language (entityGraph.ts EDUCATIONAL_DISCLAIMER). No body asserts a specific commercial fact about the bakery that School cannot substantiate. Recorded as checked, not as clean-by-omission.",
+  "transplant_provenance": "Exactly 1 of 158 routes carries a telegra.ph citation, and it is the defect route — so this is not a systemic import pipeline, it is a single inherited article. That materially narrows the root cause: the admission gap is real, but it has produced one instance, not a class."
+ }
+}

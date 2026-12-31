@@ -1,0 +1,61 @@
+ALT TEXT ACROSS THE TRACKED TREE
+  pages scanned                       : 55
+  <img> tags                          : 431
+    without an alt attribute          : 0
+    alt=""                            : 51
+      of which the 1x1 Yandex counter : 29
+      genuinely decorative (explicit) : 0
+      reported above as content      : 20
+      empty-src placeholders (filled at runtime, alt proven present in data): 2
+      CONTENT IMAGES WITH NO ALT TEXT : 20
+
+THE ONES THAT CARRY MEANING
+  3x  /articles/krajne-li-isporcheno-serdce/               og-krajne-isporcheno-600w.webp
+  3x  /articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/ og-rimlyanam-7-600w.webp
+  2x  /articles/krajne-li-isporcheno-serdce/               og-rimlyanam-7-600w.webp
+  2x  /articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/ og-krajne-isporcheno-600w.webp
+  1x  /audit/atlas-preview/                                atlas-avraam-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-ishod-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-early-church-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-maccabim-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-melachim-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-pavel-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-revelation-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-shoftim-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-shvatim-scene-600w.webp
+  1x  /audit/atlas-preview/                                atlas-yeshua-scene-600w.webp
+
+  on delivered pages (not /audit/ or /_build-tools/): 10
+
+THE TEXT IS ALREADY ON THE PAGE — IT IS JUST NOT IN THE ALT
+  /articles/krajne-li-isporcheno-serdce/
+     alt=""  src=og-krajne-isporcheno-600w.webp
+     next text: Тайны человеческого сердца I · Испорчено ли сердце? · ~41 мин
+  /articles/krajne-li-isporcheno-serdce/
+     alt=""  src=og-krajne-isporcheno-600w.webp
+     next text: I · 41 мин
+  /articles/krajne-li-isporcheno-serdce/
+     alt=""  src=og-rimlyanam-7-600w.webp
+     next text: II · 12 мин
+  /articles/krajne-li-isporcheno-serdce/
+     alt=""  src=og-krajne-isporcheno-600w.webp
+     next text: I · Испорчено ли сердце верующего? Иеремия 17 · 41 мин
+  /articles/krajne-li-isporcheno-serdce/
+     alt=""  src=og-rimlyanam-7-600w.webp
+     next text: II · Римлянам 7 Верующий или неверующий? · 12 мин
+  /karty/avraam/
+     alt=""  src=
+     next text: (none found in 900 chars)
+  /karty/avraam/
+     alt=""  src=
+     next text: (none found in 900 chars)
+
+THE RULE (scripts/audit-pro.js, G74)
+  skips empty alt with that comment : True
+  checks for aria-hidden/role       : False
+  prints                            : Image alt text: no "image of…" / filename / too-short patterns
+
+control A — the tree is otherwise complete on alt : OK (0 of 431 missing the attribute)
+control B — the empty alts are not marked decorative anywhere : OK (20 content images, 0 explicit decorative, 2 proven placeholders)
+control C — the defect reaches delivered pages : OK (10)
+control D — the rule accepts empty alt without checking for decoration : OK

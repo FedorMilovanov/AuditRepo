@@ -1,0 +1,31 @@
+THE SINGLE WRITER (src/runtime/reader-controls-a11y.js)
+  writes aria-controls  : True
+  writes aria-expanded  : True
+  writes aria-haspopup  : True
+  relations in the table: 6
+
+THE CHECK (scripts/reader-controls-a11y-browser-contract.mjs)
+  references the registry file at all : False
+  relations typed by hand             : 7
+
+THE DRIFT
+  runtime only : 2
+      #hMobileMenuBtn  ->  #hMobileNav
+      #mobTocBtn  ->  #seriesTocOverlay
+  contract only: 2
+      #mobSettingsBtn  ->  #gillSettingsOverlay
+      .mobile-top-bar [data-gill-marginalia-open]  ->  #partTocOverlay
+
+IS THE TABLE ITSELF HONEST? (does every runtime row resolve to markup?)
+  DEAD ROW: #mobTocBtn -> #seriesTocOverlay   (no element in src/ matches)
+  dead rows : 1 of 6
+
+IS TODAY'S USER-VISIBLE ATTRIBUTE STILL RIGHT?
+  #mobSettingsBtn declares aria-controls in its own markup : True
+  -> the contract's contract-only row is satisfied by markup, not by the registry
+
+control A — the registry is the single writer of these attributes : OK
+control B — the check does not read the writer : OK
+control C — the two tables differ : OK (4 of 13 pair-slots)
+control D — at least one runtime row is dead and unseen : OK (['#mobTocBtn'])
+control E — no live user-visible error today : OK

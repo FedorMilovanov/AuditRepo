@@ -1,0 +1,38 @@
+SKIP LINKS ACROSS THE PRODUCT (measured through the import graph)
+  page routes                 : 113
+  rendering a skip link       : 94
+  rendering none              : 19
+
+  map routes rendering none   : 11
+      src/pages/karty/early-church/index.astro
+      src/pages/karty/index.astro
+      src/pages/karty/ishod/index.astro
+      src/pages/karty/maccabim/index.astro
+      src/pages/karty/melachim/index.astro
+      src/pages/karty/pavel/index.astro
+      src/pages/karty/revelation/index.astro
+      src/pages/karty/shoftim/index.astro
+      src/pages/karty/shvatim/index.astro
+      src/pages/karty/yeshua/index.astro
+      src/pages/map/index.astro
+  map routes rendering one    : 1 -> ['src/pages/karty/avraam/index.astro']
+
+DO THE NINE HAVE A LANDMARK TO SKIP TO?
+  KartyHoldingPage.astro     <main>: 1   skip-link: no
+  IshodMap.astro             <main>: 2   skip-link: no
+  AvraamMap.astro            <main>: 2   skip-link: yes
+
+IS THE ONE IN ITS OWN COMPONENT OR IN THE SHELL?
+  AvraamMap.astro has the link        : True
+  MapPageShell.astro         has it: False
+  KartyHoldingPage.astro     has it: False
+  AvraamMap skip link targets         : ['stage']
+  that target exists in the file      : ['stage']
+
+control A — the split is real (1 : 11) : OK
+
+  <main> per body component : {'KartyHoldingPage.astro': 1, 'IshodMap.astro': 2, 'AvraamMap.astro': 2}
+control B — the nine have a <main> to skip to : OK
+control C — the link lives in one page component, not the shell : OK
+control D — measured on all routes, not a sample : OK (113 pages, 19 without, 11 maps)
+control E — the existing link resolves, so nothing is broken today : OK

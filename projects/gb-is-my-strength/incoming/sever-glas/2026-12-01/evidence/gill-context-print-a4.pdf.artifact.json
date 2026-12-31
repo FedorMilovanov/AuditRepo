@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "projects/gb-is-my-strength/incoming/sever-glas/2026-12-01/evidence/gill-context-print-a4.pdf",
+  "sha256": "99a1380aaadc6c25a7ffdcbbd6786ad08edf52f49862c80c457d6c219360187b",
+  "sizeBytes": 8071298,
+  "purpose": "Historical W61 Gill print evidence; 29-page A4 PDF, not current print acceptance.",
+  "provenance": "Original exact AuditRepo donor 7479446de282df2c046843d444449ee492f8d2f5 at projects/gb-is-my-strength/incoming/sever-glas/2026-12-01/evidence/gill-context-print-a4.pdf; Product audit anchor b3b054c3126a1f15f3a4107764127584c44932c0.",
+  "retention": "Preserve non-reproducible historical measurement/capture and cross-agent review trace, with immutable byte identity."
+}

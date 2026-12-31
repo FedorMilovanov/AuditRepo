@@ -1,0 +1,41 @@
+A. THE DECLARATION AGAINST THE BYTES
+   ASSET_VERSIONS entries : 45
+   match md5(file)[:8]    : 45
+   MISMATCH               : 0
+   file absent            : 0
+
+B. HARD-CODED REVISIONS IN THE DELIVERED LAYER
+   distinct (asset, ver)  : 5
+   current                : 5
+   stale                  : 0
+     css/command-palette.css    page=3b88813f md5=3b88813f   OK    (src/components/articles/ArticlesPageChrome.astro)
+     css/mobile-hotfix.css      page=9cfd6aee md5=9cfd6aee   OK    (src/components/articles/ArticlesPageChrome.astro)
+     css/site.css               page=a0716ec7 md5=a0716ec7   OK    (src/components/articles/ArticlesPageChrome.astro)
+     fonts/fonts.css            page=14332eea md5=14332eea   OK    (src/components/articles/ArticlesPageChrome.astro)
+     js/sw-register.js          page=921dd6a2 md5=921dd6a2   OK    (src/components/articles/ArticlesPageFooter.astro)
+
+C. HOW THE DELIVERED LAYER NAMES REVISIONS
+   assetUrl() calls in .astro : 549
+   literal `?v=` pairs        : 5
+   -> the literals are the exception; the helper is the rule
+
+D. WHERE §BB'S STALE REFERENCES ACTUALLY LIVE
+   root shadow references  : 789
+   of them stale           : 739
+   (shadow pages are never copied into dist — §BL, §CN73)
+
+E. THE GUARD THAT DECLINES TO FIX THEM
+   cache-bust.js exists              : True
+   refuses protected 'reference-only': True
+   throws on 404.html                : True
+
+control A — the declaration is complete against the bytes (45/45) : OK
+control B — every hard-coded revision is current (5/5) : OK
+control C — the helper is the rule (549 assetUrl() calls vs 5 literals) : OK
+control D — the stale ones live in the root shadows (739 of 789), which are not delivered : OK
+control E — cache-bust.js declines protected paths on purpose : OK
+
+VERDICT: the delivered layer is clean — 45/45 declared revisions and
+         5/5 literal ones are current. §BB's 739 stale
+         references are all in root shadows that are never copied into dist.
+         The open question is why the product keeps them, not whether they ship.

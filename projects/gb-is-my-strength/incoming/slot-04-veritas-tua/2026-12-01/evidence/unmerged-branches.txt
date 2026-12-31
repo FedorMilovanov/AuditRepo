@@ -1,0 +1,88 @@
+§AV — EVIDENCE TRANSCRIPT
+
+Product b3b054c31, corpus 759c5380ced6c54c. This wave fetched branch refs
+(`git fetch origin '+refs/heads/*:refs/remotes/origin/*'`) but wrote nothing to
+the working tree; diff/show/rev-list only.
+
+────────────────────────────────────────────────────────────────────────────
+A — HOW MUCH CODE IS STRANDED OFF MAIN
+
+  remote branches                                        : 72
+  not merged into origin/main                            : 69
+    of those, touching src/ scripts/ data/ js/ css/     : 48
+
+  Top of the list by product files changed:
+    201  origin/arena/4786e4e2-gb-is-my-strength        97 commits ahead
+    227  origin/arena/1d569906-gb-is-my-strength        39 commits ahead
+    100  origin/arena/7b785a3b-gb-is-my-strength        27 commits ahead
+     82  origin/arena/a5fb5b75-gb-is-my-strength        29 commits ahead
+     78  origin/arena/653ec58b-gb-is-my-strength        19 commits ahead
+     72  origin/arena/49cd0103-gb-is-my-strength        21 commits ahead
+     67  origin/arena/a9995426-gb-is-my-strength        49 commits ahead
+
+────────────────────────────────────────────────────────────────────────────
+B — ONE BRANCH CARRIES A COMPLETE, DOCUMENTED POLICY
+
+  scripts/lib/reading-time-policy.js           main=no   branch=YES
+  scripts/native-route-reading-time.js         main=no   branch=YES
+  scripts/reading-time-audit.js                main=no   branch=YES
+  scripts/reading-time-dist-crosscheck.js      main=no   branch=YES
+  scripts/lib/reader-main-words.cjs            main=no   branch=YES
+
+  Its own header: «Единая политика времени чтения (решение владельца, ноябрь
+  2026). ОРИЕНТИР: 180 русских слов в минуту. ОКРУГЛЕНИЕ: вверх. МИНИМУМ: 1
+  минута.» — with an explicit definition of what counts as reader text and what
+  does not (frontmatter, MDX/HTML comments, tag names and attributes, script/
+  style/template, hidden elements, closed <details>, fenced code).
+
+  native-route-reading-time.js explains why it exists: native routes have no MDX,
+  their text is spread across components, and counting imports differs from the
+  built page by «2–4 минуты». So the branch measures `dist`, not sources.
+
+────────────────────────────────────────────────────────────────────────────
+C — WHAT THE POLICY SAYS ABOUT MAIN, APPLIED TO MAIN
+
+  The branch's own readerWordCount()/minutesForWords() were loaded from the
+  branch tree and run against the pages main serves:
+
+  series         part                                      decl  policy  words    dev
+  dzhon-gill     dzhon-gill-chast-4-ekzeget                  71      26   4667   173%  <--
+  hard-texts     rimlyanam-7-veruyushchiy-ili-neveruyushchiy 45      18   3224   150%  <--
+  hard-texts     krajne-li-isporcheno-serdce                 41      56   9946    27%  <--
+  dzhon-gill     dzhon-gill-spravochnik                      15      12   2128    25%  <--
+  pastor-series  20-antisovetov-pastoru                      67      84  15034    20%  <--
+  dzhon-gill     dzhon-gill-chast-2-uchenyi                  39      47   8311    17%
+  dzhon-gill     dzhon-gill-chast-3-nasledie                 54      64  11446    16%
+  dzhon-gill     dzhon-gill-istoricheskiy-kontekst           28      25   4419    12%
+  dzhon-gill     dzhon-gill-chast-1-chelovek                 32      36   6411    11%
+
+  within 20%: 4 · off by more than 20%: 5
+  control A (criterion finds both kinds)      : OK
+  control B (at least two parts off by >2x)   : OK — ekzeget 173%, rimlyanam 150%
+  mutation: BRANCH := origin/main             -> REFUSED, exit 1
+  mutation: control B threshold raised to 5x  -> BROKEN (0: []), exit 1
+
+  §AU reported ONE wrong Gill part because it compared declarations to a naive
+  180 wpm count on the whole document. The branch's policy, which is stricter
+  and documented, finds FIVE parts across three series wrong — including a
+  second 2.5x case (`rimlyanam`: 45 declared, 18 by policy) that §AU did not
+  surface.
+
+────────────────────────────────────────────────────────────────────────────
+D — AND ALL THREE GATES STILL PASS
+
+  npm run gill:reading-time:audit → ✅ (it asserts propagation, §AU2)
+  npm run readable-audit          → ✅ Readable/publication layer passed
+  npm run article:qa              → 0 error(s), 0 warning(s)
+
+────────────────────────────────────────────────────────────────────────────
+WHAT THIS IS
+
+  Not «the project has branches». It is that one of them is a finished,
+  documented, owner-decided policy with five scripts and an explicit statement
+  that source-counting is wrong and the built page must be measured — and main
+  does not contain it, while the numbers it governs drift by up to 173%.
+
+  Not claimed: why any branch was not merged; whether 4786e4e2 still applies
+  cleanly; whether its policy is the policy the owner currently wants. Those are
+  decisions, not measurements, and none of them can be made by reading a diff.

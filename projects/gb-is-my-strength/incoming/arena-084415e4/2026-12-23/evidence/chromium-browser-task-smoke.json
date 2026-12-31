@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "executablePath": "/tmp/arena-heb-job.CVwDm6/chromium",
+  "browserVersion": "153.0.8010.0",
+  "expectedVersion": "153.0.8010.0",
+  "title": "HEB arena smoke",
+  "text": "Arena browser readyDOM verified by HEB",
+  "dom": {
+    "hasH1": true,
+    "p": "DOM verified by HEB",
+    "readyState": "complete"
+  },
+  "screenshot": "/tmp/arena-heb-smoke/browser/browser-task-smoke.png",
+  "pid": 1737
+}

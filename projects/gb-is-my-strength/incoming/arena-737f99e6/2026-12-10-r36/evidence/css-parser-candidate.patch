@@ -1,0 +1,662 @@
+diff --git a/package-lock.json b/package-lock.json
+index 74dee0b..75002b1 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -23,6 +23,7 @@
+         "pixelmatch": "^7.2.0",
+         "playwright": "^1.62.1",
+         "pngjs": "^7.0.0",
++        "postcss": "8.5.33",
+         "react": "^19.3.1",
+         "react-dom": "^19.3.1",
+         "typescript": "^6.0.3"
+diff --git a/package.json b/package.json
+index b6eb6c2..b3e5434 100644
+--- a/package.json
++++ b/package.json
+@@ -182,6 +182,7 @@
+     "pixelmatch": "^7.2.0",
+     "playwright": "^1.62.1",
+     "pngjs": "^7.0.0",
++    "postcss": "8.5.33",
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
+     "typescript": "^6.0.3"
+diff --git a/scripts/css-layer-baselines-contract-test.js b/scripts/css-layer-baselines-contract-test.js
+index b94d025..1d9b841 100644
+--- a/scripts/css-layer-baselines-contract-test.js
++++ b/scripts/css-layer-baselines-contract-test.js
+@@ -10,15 +10,32 @@ const cp = require('node:child_process');
+ const fs = require('node:fs');
+ const os = require('node:os');
+ const path = require('node:path');
++const {
++  collectLayerBlocks,
++  countImportant,
++  findLayerDeclaration,
++  measureLayeredChars,
++  parseStylesheet,
++} = require('./css-layer-syntax');
+
+ const ROOT = path.join(__dirname, '..');
+ const VALIDATOR = path.join(ROOT, 'scripts', 'css-layer-validator.js');
+
++function repeatedValidRule(rule, targetChars) {
++  assert.ok(targetChars >= rule.length, 'fixture target must fit one complete rule');
++  // Keep the requested character budget without slicing a rule in half. The
++  // remainder is whitespace, which is valid CSS and preserves the ratchet test.
++  return rule.repeat(Math.floor(targetChars / rule.length)) +
++    ' '.repeat(targetChars % rule.length);
++}
++
+ function writeFixture(dir, layeredChars, unlayeredChars) {
+   const file = path.join(dir, 'fixture.css');
+-  const layered = `@layer components{${'.a{color:red}'.repeat(Math.ceil(layeredChars / 13)).slice(0, layeredChars)}}`;
+-  const unlayered = '.b{color:blue}'.repeat(Math.ceil(unlayeredChars / 15)).slice(0, unlayeredChars);
++  const layered = `@layer components{${repeatedValidRule('.a{color:red}', layeredChars)}}`;
++  const unlayered = repeatedValidRule('.b{color:blue}', unlayeredChars);
+   fs.writeFileSync(file, `${layered}\n${unlayered}\n`);
++  // A strict parser must be able to consume every fixture used by the suite.
++  parseStylesheet(fs.readFileSync(file, 'utf8'), file);
+   return file;
+ }
+
+@@ -106,7 +123,8 @@ try {
+   const siteFile = path.join(governedDir, 'css/site.css');
+
+   function count(file) {
+-    return (fs.readFileSync(file, 'utf8').match(/!important/g) || []).length;
++    const { root } = parseStylesheet(fs.readFileSync(file, 'utf8'), file);
++    return countImportant(root);
+   }
+   function exceed(file) {
+     const target = path.join(governedDir, file);
+@@ -192,4 +210,163 @@ try {
+   fs.rmSync(governedDir, { recursive: true, force: true });
+ }
+
+-console.log('PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)');
++const syntaxDir = fs.mkdtempSync(path.join(os.tmpdir(), 'css-syntax-contract-'));
++const syntaxBase = '@layer reset, base;\n@layer reset { .a { color: red; } }\n';
++function syntaxFixture(name, css) {
++  const file = path.join(syntaxDir, `${name}.css`);
++  fs.writeFileSync(file, css);
++  return file;
++}
++function runSyntax(file, args) {
++  return run(syntaxDir, [file, '--single', ...args]);
++}
++
++try {
++  // 16. Closed comments cannot manufacture braces, layers, or priorities.
++  for (const [name, css] of [
++    ['comment_braces', `${syntaxBase}/* } { @layer fake{} !important */\n.b { color: blue; }\n`],
++    ['comment_important', `${syntaxBase}/* !important */\n.b { color: blue; }\n`],
++  ]) {
++    const file = syntaxFixture(name, css);
++    const syntaxResult = runSyntax(file, ['--floor=0', '--ceiling=0']);
++    assert.equal(syntaxResult.status, 0, syntaxResult.stdout + syntaxResult.stderr);
++    assert.match(syntaxResult.stdout, /!important count: 0/);
++    assert.doesNotMatch(syntaxResult.stdout, /fake|Unbalanced|undeclared/);
++  }
++
++  // 17. A real priority remains a negative control at a zero ceiling.
++  const actualPriority = syntaxFixture(
++    'actual_important',
++    `${syntaxBase}.b { color: blue !important; }\n`
++  );
++  let syntaxResult = runSyntax(actualPriority, ['--floor=0', '--ceiling=0']);
++  assert.equal(syntaxResult.status, 1, syntaxResult.stdout + syntaxResult.stderr);
++  assert.match(syntaxResult.stdout, /!important count 1 exceeds ceiling 0/);
++
++  // 18. Braces, layer/priority/media tokens, and comment markers in strings
++  // are data, not CSS structure or governance debt.
++  const stringTokens = syntaxFixture(
++    'string_tokens',
++    `${syntaxBase}.b { content: "} @layer fake{} !important @media /* not a comment */"; }\n`
++  );
++  syntaxResult = runSyntax(stringTokens, ['--floor=0', '--ceiling=0']);
++  assert.equal(syntaxResult.status, 0, syntaxResult.stdout + syntaxResult.stderr);
++  assert.match(syntaxResult.stdout, /!important count: 0/);
++  assert.match(syntaxResult.stdout, /@media queries: 0/);
++  assert.doesNotMatch(syntaxResult.stdout, /fake|Unbalanced|undeclared/);
++
++  // 19. Escaped quotes do not end a string early and expose fake tokens.
++  const escapedString = syntaxFixture(
++    'escaped_string',
++    `${syntaxBase}.b { content: "\\\" } /* !important @media"; }\n`
++  );
++  syntaxResult = runSyntax(escapedString, ['--floor=0', '--ceiling=0']);
++  assert.equal(syntaxResult.status, 0, syntaxResult.stdout + syntaxResult.stderr);
++  assert.match(syntaxResult.stdout, /!important count: 0/);
++  assert.match(syntaxResult.stdout, /@media queries: 0/);
++
++  // 20. Invalid CSS fails closed instead of silently passing or being
++  // partially measured. These are parser negative witnesses, not floor tests.
++  for (const [name, css, message] of [
++    ['unclosed_comment', `${syntaxBase}/* unclosed\n.b { color: blue; }\n`, /Unclosed comment/],
++    ['unclosed_string', `${syntaxBase}.b { content: "unterminated; }\n`, /Unclosed string/],
++    ['unclosed_block', `${syntaxBase}.b { color: blue;\n`, /Unclosed block/],
++    ['extra_close', `${syntaxBase}.b { color: blue; } }\n`, /Unexpected \}/],
++  ]) {
++    const file = syntaxFixture(name, css);
++    syntaxResult = runSyntax(file, ['--floor=0', '--ceiling=1000']);
++    assert.equal(syntaxResult.status, 1, syntaxResult.stdout + syntaxResult.stderr);
++    assert.match(syntaxResult.stderr, /CSS syntax error/);
++    assert.match(syntaxResult.stderr, message);
++  }
++
++  // 21. Invalid layer blocks fail even without an order declaration; an
++  // invalid name must not become an implicit single-layer pass.
++  for (const [name, css] of [
++    ['invalid_layer_block', '@layer reset, base;\n@layer reset, base { .a { color: red; } }\n'],
++    ['invalid_single_block', '@layer reset, base { .a { color: red; } }\n'],
++  ]) {
++    const file = syntaxFixture(name, css);
++    syntaxResult = runSyntax(file, ['--floor=0', '--ceiling=0']);
++    assert.equal(syntaxResult.status, 1, syntaxResult.stdout + syntaxResult.stderr);
++    assert.match(syntaxResult.stdout, /Invalid @layer block name/);
++  }
++
++  // 22. Comments preserve token boundaries: they cannot join `@lay` + `er`
++  // into a layer keyword or join two pieces of a layer name.
++  const splitKeyword = parseStylesheet('@lay/* inert */er foo;', 'split-keyword.css');
++  let splitKeywordLayers = 0;
++  splitKeyword.root.walkAtRules('layer', () => { splitKeywordLayers += 1; });
++  assert.equal(splitKeywordLayers, 0);
++  const splitName = parseStylesheet(
++    '@layer re/* inert */set, base; @layer reset { .a { color: red; } }',
++    'split-name.css'
++  );
++  const splitDeclaration = findLayerDeclaration(splitName.root);
++  assert.equal(splitDeclaration.valid, false);
++  assert.notDeepEqual(splitDeclaration.names, ['reset', 'base']);
++
++  // 23. A comment between an at-rule keyword and its valid parameters is
++  // legal and must not invalidate the declaration.
++  const commentInAtRule = syntaxFixture(
++    'comment_in_atrule',
++    '@layer/* inert */ reset, base;\n@layer reset { .a { color: red; } }\n'
++  );
++  syntaxResult = runSyntax(commentInAtRule, ['--floor=0', '--ceiling=0']);
++  assert.equal(syntaxResult.status, 0, syntaxResult.stdout + syntaxResult.stderr);
++  assert.match(syntaxResult.stdout, /Declared layer order: reset → base/);
++
++  // 24. The original dilution/padding pair remains a negative control: an
++  // inert comment cannot turn a below-floor diluted stylesheet into a pass.
++  const controlFile = writeFixture(syntaxDir, 600, 400);
++  const controlCss = fs.readFileSync(controlFile, 'utf8');
++  const dilutedCss = `${controlCss}\n${'.d{color:red}'.repeat(1000)}\n`;
++  const dilutedFile = syntaxFixture('diluted', dilutedCss);
++  const paddedFile = syntaxFixture(
++    'diluted_padded',
++    dilutedCss.replace('@layer components{', '@layer components{/* inert padding */')
++  );
++  syntaxResult = runSyntax(controlFile, ['--floor=50', '--ceiling=1000']);
++  assert.equal(syntaxResult.status, 0, syntaxResult.stdout + syntaxResult.stderr);
++  for (const file of [dilutedFile, paddedFile]) {
++    syntaxResult = runSyntax(file, ['--floor=50', '--ceiling=1000']);
++    assert.equal(syntaxResult.status, 1, syntaxResult.stdout + syntaxResult.stderr);
++    assert.match(syntaxResult.stdout, /under the ratchet floor 50%/);
++  }
++
++  // 25. A comment-only @layer token is not a discovered project root.
++  const discoveryDir = fs.mkdtempSync(path.join(os.tmpdir(), 'css-discovery-contract-'));
++  try {
++    for (const file of ['css/site.css', 'css/home.css', 'css/floating-cluster.css', 'data/css-cascade-baselines.json']) {
++      const target = path.join(discoveryDir, file);
++      fs.mkdirSync(path.dirname(target), { recursive: true });
++      fs.copyFileSync(path.join(ROOT, file), target);
++    }
++    fs.writeFileSync(
++      path.join(discoveryDir, 'css/comment-only.css'),
++      '/* @layer fake{} */ .x { color: red; }\n'
++    );
++    syntaxResult = run(discoveryDir, ['css/site.css', '--ceiling=200']);
++    assert.equal(syntaxResult.status, 0, syntaxResult.stdout + syntaxResult.stderr);
++    assert.match(syntaxResult.stdout, /CSS @layer project coverage: 3 file\(s\)/);
++    assert.doesNotMatch(syntaxResult.stdout, /comment-only\.css/);
++  } finally {
++    fs.rmSync(discoveryDir, { recursive: true, force: true });
++  }
++
++  // 26. Nested layer source ranges are a union, not a double-counted sum.
++  const nested = parseStylesheet(
++    '@layer reset, base;@layer reset{@media screen{@layer base{.a{color:red}}}}',
++    'nested-layers.css'
++  );
++  const nestedBlocks = collectLayerBlocks(nested.root);
++  const outer = nestedBlocks[0];
++  assert.equal(
++    measureLayeredChars(nested.root),
++    outer.node.source.end.offset - outer.node.source.start.offset - 1
++  );
++} finally {
++  fs.rmSync(syntaxDir, { recursive: true, force: true });
++}
++
++console.log('PASS css layer baselines contract test (26 groups, incl. priority, syntax, string, nested-range, and discovery negative witnesses)');
+diff --git a/scripts/css-layer-syntax.js b/scripts/css-layer-syntax.js
+new file mode 100644
+index 0000000..1ffa84b
+--- /dev/null
++++ b/scripts/css-layer-syntax.js
+@@ -0,0 +1,191 @@
++#!/usr/bin/env node
++/*
++ * CSS syntax helpers for the cascade-layer validator.
++ *
++ * PostCSS owns CSS tokenization and source offsets. In particular, comments
++ * and quoted strings are not fed back through regular expressions: a comment
++ * is replaced by one space only when PostCSS identifies it as a comment node.
++ * The normalized stylesheet is parsed again so every subsequent structural
++ * and metric operation consumes the same syntax tree.
++ */
++'use strict';
++
++const postcss = require('postcss');
++
++const LAYER_NAME_PATTERN = '[A-Za-z_][\\w-]*(?:\\.[A-Za-z_][\\w-]*)*';
++const LAYER_NAME_RE = new RegExp(`^${LAYER_NAME_PATTERN}$`);
++
++function parseStylesheet(cssText, from = 'inline.css') {
++  const originalRoot = postcss.parse(cssText, { from });
++  const commentSpans = [];
++  originalRoot.walkComments(node => {
++    commentSpans.push({
++      start: node.source.start.offset,
++      // PostCSS source offsets are exclusive at the end of a node.
++      end: node.source.end.offset,
++    });
++  });
++
++  let normalizedCss = cssText;
++  if (commentSpans.length > 0) {
++    let result = '';
++    let cursor = 0;
++    for (const span of commentSpans) {
++      result += cssText.slice(cursor, span.start);
++      // A space preserves token boundaries instead of joining neighbouring
++      // identifiers. Strings were never comment nodes and remain untouched.
++      result += ' ';
++      cursor = span.end;
++    }
++    result += cssText.slice(cursor);
++    normalizedCss = result;
++  }
++
++  const root = normalizedCss === cssText
++    ? originalRoot
++    : postcss.parse(normalizedCss, { from });
++  return { originalRoot, root, normalizedCss };
++}
++
++function parseLayerNameList(params) {
++  let names;
++  try {
++    names = postcss.list.comma(params || '').map(name => name.trim());
++  } catch {
++    return null;
++  }
++  if (names.length === 0 || names.some(name => !LAYER_NAME_RE.test(name))) {
++    return null;
++  }
++  return names;
++}
++
++function findLayerDeclaration(root) {
++  let declaration = null;
++  root.walkAtRules('layer', node => {
++    // A block is a layer rule, not an order statement. Empty block node arrays
++    // are truthy in JavaScript and therefore deliberately handled here.
++    if (declaration || node.nodes) return;
++    const names = parseLayerNameList(node.params);
++    declaration = {
++      names,
++      pos: node.source.start.offset,
++      valid: names !== null,
++      node,
++    };
++  });
++  return declaration;
++}
++
++function collectLayerBlocks(root) {
++  const blocks = [];
++  root.walkAtRules('layer', node => {
++    if (!node.nodes) return;
++    const names = parseLayerNameList(node.params);
++    const valid = names !== null && names.length === 1;
++    blocks.push({
++      name: valid ? names[0] : node.params,
++      pos: node.source.start.offset,
++      valid,
++      node,
++    });
++  });
++  return blocks;
++}
++
++function validateLayerContract(declaration, foundLayers) {
++  const errors = [];
++  const warnings = [];
++  if (!declaration) return { errors, warnings };
++
++  if (!declaration.valid) {
++    errors.push('Invalid @layer order declaration');
++  }
++  const declared = declaration.names || [];
++  const declaredSet = new Set(declared);
++  if (declaredSet.size !== declared.length) {
++    errors.push('Duplicate layer name in @layer order declaration');
++  }
++
++  const firstBlock = foundLayers[0];
++  if (firstBlock && declaration.pos > firstBlock.pos) {
++    errors.push(
++      `@layer order declaration appears after the first named layer block ` +
++      `(declaration pos ${declaration.pos}, first block @layer ${firstBlock.name} at pos ${firstBlock.pos})`
++    );
++  }
++
++  for (const layer of foundLayers) {
++    if (!layer.valid) {
++      errors.push(`Invalid @layer block name (at pos ${layer.pos})`);
++    } else if (!declaredSet.has(layer.name)) {
++      errors.push(`@layer ${layer.name} used but not declared in order (at pos ${layer.pos})`);
++    }
++  }
++
++  return { errors, warnings };
++}
++
++function countImportant(root) {
++  let count = 0;
++  root.walkDecls(declaration => {
++    if (declaration.important) count += 1;
++  });
++  return count;
++}
++
++function countMedia(root) {
++  let count = 0;
++  root.walkAtRules('media', () => { count += 1; });
++  return count;
++}
++
++function measureLayeredChars(root) {
++  const ranges = [];
++  root.walkAtRules('layer', node => {
++    if (!node.nodes) return;
++    const start = node.source.start.offset;
++    const end = node.source.end.offset - 1;
++    // Keep the established char-span convention: the closing brace is
++    // excluded. Merge ranges so a nested layer is counted only once.
++    ranges.push([start, Math.max(start, end)]);
++  });
++  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
++  let layeredChars = 0;
++  let current = null;
++  for (const range of ranges) {
++    if (!current || range[0] > current[1]) {
++      if (current) layeredChars += current[1] - current[0];
++      current = range;
++    } else {
++      current[1] = Math.max(current[1], range[1]);
++    }
++  }
++  if (current) layeredChars += current[1] - current[0];
++  return layeredChars;
++}
++
++function duplicateSelectors(root) {
++  const selectors = new Map();
++  root.walkRules(rule => {
++    const selector = rule.selector.trim();
++    if (selector.length <= 2 || selector.length >= 80 || /[;}]/.test(selector)) return;
++    selectors.set(selector, (selectors.get(selector) || 0) + 1);
++  });
++  return [...selectors.entries()]
++    .filter(([, count]) => count > 2)
++    .sort((a, b) => b[1] - a[1]);
++}
++
++module.exports = {
++  LAYER_NAME_PATTERN,
++  collectLayerBlocks,
++  countImportant,
++  countMedia,
++  duplicateSelectors,
++  findLayerDeclaration,
++  measureLayeredChars,
++  parseLayerNameList,
++  parseStylesheet,
++  validateLayerContract,
++};
+diff --git a/scripts/css-layer-validator.js b/scripts/css-layer-validator.js
+index b4be42b..0fb3a2f 100755
+--- a/scripts/css-layer-validator.js
++++ b/scripts/css-layer-validator.js
+@@ -25,9 +25,18 @@
+ const fs = require('fs');
+ const path = require('path');
+ const { spawnSync } = require('child_process');
++const {
++  collectLayerBlocks: collectLayerBlocksFromRoot,
++  countImportant,
++  countMedia,
++  duplicateSelectors,
++  findLayerDeclaration,
++  measureLayeredChars,
++  parseStylesheet,
++  validateLayerContract: validateLayerContractSyntax,
++} = require('./css-layer-syntax');
+
+ const LAYERED_TARGET_PCT = 80;
+-const LAYER_NAME_PATTERN = '[A-Za-z_][\\w-]*(?:\\.[A-Za-z_][\\w-]*)*';
+ // Immutable genesis caps; active thresholds live in the JSON registry.
+ const PROJECT_LAYER_ROOTS = new Map([
+   ['css/site.css', 200],
+@@ -94,60 +103,35 @@ function loadCascadeBaselines(projectRoot) {
+   return floors;
+ }
+
+-function stripCssComments(cssText) {
+-  return cssText.replace(/\/\*[\s\S]*?\*\//g, '');
++function parseForValidation(cssText, from = 'inline.css') {
++  try {
++    return parseStylesheet(cssText, from);
++  } catch (error) {
++    console.error(`CSS syntax error in ${from}: ${error.message}`);
++    console.error('❌ VALIDATION FAILED — invalid CSS syntax');
++    process.exit(1);
++  }
+ }
+
+-function hasLayerSyntax(cssText) {
+-  return /@layer\b/.test(stripCssComments(cssText));
++function hasLayerSyntax(cssText, from = 'inline.css') {
++  const { root } = parseForValidation(cssText, from);
++  let found = false;
++  root.walkAtRules('layer', () => { found = true; });
++  return found;
+ }
+
+ function parseDeclaredLayers(cssText) {
+-  const orderRegex = new RegExp(`@layer\\s+(${LAYER_NAME_PATTERN}(?:\\s*,\\s*${LAYER_NAME_PATTERN})*)\\s*;`);
+-  const match = orderRegex.exec(cssText);
+-  if (!match) return null;
+-  return {
+-    names: match[1].split(',').map(s => s.trim()).filter(Boolean),
+-    pos: match.index,
+-  };
++  const { root } = parseForValidation(cssText);
++  return findLayerDeclaration(root);
+ }
+
+ function collectLayerBlocks(cssText) {
+-  const blockRegex = new RegExp(`@layer\\s+(${LAYER_NAME_PATTERN})\\s*\\{`, 'g');
+-  const blocks = [];
+-  let match;
+-  while ((match = blockRegex.exec(cssText)) !== null) {
+-    blocks.push({ name: match[1], pos: match.index });
+-  }
+-  return blocks;
++  const { root } = parseForValidation(cssText);
++  return collectLayerBlocksFromRoot(root);
+ }
+
+ function validateLayerContract(declaration, foundLayers) {
+-  const errors = [];
+-  const warnings = [];
+-  if (!declaration) return { errors, warnings };
+-
+-  const declared = declaration.names;
+-  const declaredSet = new Set(declared);
+-  if (declaredSet.size !== declared.length) {
+-    errors.push('Duplicate layer name in @layer order declaration');
+-  }
+-
+-  const firstBlock = foundLayers[0];
+-  if (firstBlock && declaration.pos > firstBlock.pos) {
+-    errors.push(
+-      `@layer order declaration appears after the first named layer block ` +
+-      `(declaration pos ${declaration.pos}, first block @layer ${firstBlock.name} at pos ${firstBlock.pos})`
+-    );
+-  }
+-
+-  for (const layer of foundLayers) {
+-    if (!declaredSet.has(layer.name)) {
+-      errors.push(`@layer ${layer.name} used but not declared in order (at pos ${layer.pos})`);
+-    }
+-  }
+-
+-  return { errors, warnings };
++  return validateLayerContractSyntax(declaration, foundLayers);
+ }
+
+ function runInternalContractChecks() {
+@@ -364,36 +348,33 @@ if (!singleFileMode && inProjectCss) {
+ }
+
+ const css = fs.readFileSync(cssPath, 'utf8');
++const { root, normalizedCss } = parseForValidation(css, cssPath);
+ const errors = [];
+ const warnings = [];
+ const info = [];
+
+-// 1. Brace balance
+-let depth = 0;
+-for (let i = 0; i < css.length; i++) {
+-  if (css[i] === '{') depth++;
+-  else if (css[i] === '}') depth--;
+-  if (depth < 0) {
+-    errors.push(`Unbalanced brace at position ${i}: closing brace without opening`);
+-    break;
+-  }
+-}
+-if (depth > 0) errors.push(`Unbalanced braces: ${depth} unclosed`);
+-if (depth === 0) info.push('Brace balance: OK');
++// PostCSS has already validated comments, strings, and balanced blocks.
++info.push('Brace balance: OK');
+
+ // 2. Find @layer order declaration and validate the named-layer contract.
+-const foundLayers = collectLayerBlocks(css);
+-const declaration = parseDeclaredLayers(css);
++const foundLayers = collectLayerBlocksFromRoot(root);
++const declaration = findLayerDeclaration(root);
+ if (!declaration) {
+   const layerNames = [...new Set(foundLayers.map(layer => layer.name))];
+-  if (layerNames.length === 1) {
++  const invalidBlocks = foundLayers.filter(layer => !layer.valid);
++  if (invalidBlocks.length > 0) {
++    for (const layer of invalidBlocks) {
++      errors.push(`Invalid @layer block name (at pos ${layer.pos})`);
++    }
++  }
++  if (layerNames.length === 1 && invalidBlocks.length === 0) {
+     info.push(`Implicit single-layer order: ${layerNames[0]} (no precedence ambiguity)`);
+     info.push(`Layer blocks found: ${foundLayers.length}`);
+-  } else {
++  } else if (invalidBlocks.length === 0) {
+     errors.push('No @layer order declaration found');
+   }
+ } else {
+-  info.push(`Declared layer order: ${declaration.names.join(' → ')}`);
++  info.push(`Declared layer order: ${(declaration.names || []).join(' → ') || 'invalid'}`);
+
+   const layerResult = validateLayerContract(declaration, foundLayers);
+   errors.push(...layerResult.errors);
+@@ -409,8 +390,8 @@ if (!declaration) {
+   }
+ }
+
+-// 3. !important count
+-const importantCount = (css.match(/!important/g) || []).length;
++// 3. !important count — declarations only; strings and comments are inert.
++const importantCount = countImportant(root);
+ info.push(`!important count: ${importantCount}`);
+ if (ceiling !== null && importantCount > ceiling) {
+   errors.push(`!important count ${importantCount} exceeds ceiling ${ceiling}`);
+@@ -418,27 +399,9 @@ if (ceiling !== null && importantCount > ceiling) {
+   info.push(`!important ceiling ${ceiling}: OK (using ${importantCount})`);
+ }
+
+-// 4. Layered vs unlayered ratio
+-function findMatchingBrace(cssText, start) {
+-  let d = 0;
+-  for (let i = start; i < cssText.length; i++) {
+-    if (cssText[i] === '{') d++;
+-    else if (cssText[i] === '}') {
+-      d--;
+-      if (d === 0) return i;
+-    }
+-  }
+-  return -1;
+-}
+-
+-let layeredChars = 0;
+-const layerBlockRe = new RegExp(`@layer\\s+${LAYER_NAME_PATTERN}\\s*\\{`, 'g');
+-let m;
+-while ((m = layerBlockRe.exec(css)) !== null) {
+-  const end = findMatchingBrace(css, m.index + m[0].length - 1);
+-  if (end > 0) layeredChars += (end - m.index);
+-}
+-const totalChars = css.length;
++// 4. Layered vs unlayered ratio on the comment-normalized syntax tree.
++const layeredChars = measureLayeredChars(root);
++const totalChars = normalizedCss.length;
+ const unlayeredChars = totalChars - layeredChars;
+ const layeredPctValue = totalChars > 0 ? layeredChars / totalChars * 100 : 0;
+ const layeredPct = layeredPctValue.toFixed(1);
+@@ -463,25 +426,14 @@ if (layeredPctValue < LAYERED_TARGET_PCT) {
+   warnings.push(`Only ${layeredPct}% of CSS is in @layer blocks (target: ≥${LAYERED_TARGET_PCT}%)`);
+ }
+
+-// 5. Report @media queries
+-const mediaCount = (css.match(/@media/g) || []).length;
++// 5. Report @media queries from actual at-rules, not string contents.
++const mediaCount = countMedia(root);
+ info.push(`@media queries: ${mediaCount}`);
+
+-// 6. Check for duplicate selectors (cheap heuristic).
+-// Keep this deliberately linear: site.css is large, and broad regexes over
+-// minified CSS can become a CI timeout. Architecture validation above is the
+-// blocking part; duplicate selector reporting is informational only.
++// 6. Duplicate selector reporting remains informational, but now consumes
++// rule nodes rather than trying to infer selectors with a raw-CSS regex.
+ if (css.length < 250000) {
+-  const selectorRegex = /(^|})\s*([^{}@][^{}]{1,120})\{/g;
+-  const selectors = {};
+-  let sm;
+-  while ((sm = selectorRegex.exec(css)) !== null) {
+-    const sel = sm[2].trim();
+-    if (sel.length > 2 && sel.length < 80 && !/[;}]/.test(sel)) {
+-      selectors[sel] = (selectors[sel] || 0) + 1;
+-    }
+-  }
+-  const dupes = Object.entries(selectors).filter(([, c]) => c > 2).sort((a, b) => b[1] - a[1]);
++  const dupes = duplicateSelectors(root);
+   if (dupes.length > 0) {
+     info.push(`Selectors defined >2 times: ${dupes.length}`);
+     for (const [sel, count] of dupes.slice(0, 5)) info.push(`  ${sel}: ${count}x`);

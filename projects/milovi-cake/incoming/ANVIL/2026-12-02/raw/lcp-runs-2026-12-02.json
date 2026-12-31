@@ -1,0 +1,179 @@
+[
+  {
+    "id": "mobile-412",
+    "url": "http://localhost:8080/",
+    "cpuThrottle": 4,
+    "wallMs": 6673,
+    "nav": {
+      "domContentLoaded": 1014,
+      "loadEvent": 1327,
+      "responseEnd": 7
+    },
+    "lcpCandidates": [
+      {
+        "startTime": 424,
+        "size": 233604,
+        "url": "http://localhost:8080/img/hero-poster-cake.webp?v=20261116r22",
+        "tag": "IMG",
+        "id": null,
+        "cls": ""
+      }
+    ],
+    "finalLcp": {
+      "startTime": 424,
+      "size": 233604,
+      "url": "http://localhost:8080/img/hero-poster-cake.webp?v=20261116r22",
+      "tag": "IMG",
+      "id": null,
+      "cls": ""
+    },
+    "heroState": {
+      "bg": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "h": 0
+      },
+      "art": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 412,
+        "h": 567
+      },
+      "imgs": [
+        {
+          "src": "http://localhost:8080/img/head_desktop.webp",
+          "loading": "lazy",
+          "fp": "high",
+          "complete": false,
+          "nw": 0
+        },
+        {
+          "src": "http://localhost:8080/img/hero-poster-cake.webp?v=20261116r22",
+          "loading": "auto",
+          "fp": "high",
+          "complete": true,
+          "nw": 790
+        }
+      ]
+    },
+    "consoleErrors": [],
+    "failedRequests": [],
+    "screenshot": "/tmp/arena-browser/shot-mobile-412.png"
+  },
+  {
+    "id": "desktop-1440",
+    "url": "http://localhost:8080/",
+    "cpuThrottle": 1,
+    "wallMs": 4767,
+    "nav": {
+      "domContentLoaded": 289,
+      "loadEvent": 382,
+      "responseEnd": 3
+    },
+    "lcpCandidates": [
+      {
+        "startTime": 248,
+        "size": 7440,
+        "url": null,
+        "tag": "HEADER",
+        "id": "siteHeader",
+        "cls": "site-header"
+      },
+      {
+        "startTime": 524,
+        "size": 42224,
+        "url": null,
+        "tag": "P",
+        "id": "mc-consent-description",
+        "cls": "mc-consent-text"
+      }
+    ],
+    "finalLcp": {
+      "startTime": 524,
+      "size": 42224,
+      "url": null,
+      "tag": "P",
+      "id": "mc-consent-description",
+      "cls": "mc-consent-text"
+    },
+    "heroState": {
+      "bg": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 1440,
+        "h": 900
+      },
+      "art": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "h": 0
+      },
+      "imgs": [
+        {
+          "src": "http://localhost:8080/img/head_desktop.avif",
+          "loading": "lazy",
+          "fp": "high",
+          "complete": true,
+          "nw": 1440
+        },
+        {
+          "src": "http://localhost:8080/img/hero-poster-cake.webp?v=20261116r22",
+          "loading": "auto",
+          "fp": "high",
+          "complete": true,
+          "nw": 790
+        }
+      ]
+    },
+    "consoleErrors": [],
+    "failedRequests": [],
+    "screenshot": "/tmp/arena-browser/shot-desktop-1440.png"
+  },
+  {
+    "id": "mobile-412-meringue",
+    "url": "http://localhost:8080/meringue-roll/",
+    "cpuThrottle": 4,
+    "wallMs": 5795,
+    "nav": {
+      "domContentLoaded": 817,
+      "loadEvent": 885,
+      "responseEnd": 9
+    },
+    "lcpCandidates": [
+      {
+        "startTime": 464,
+        "size": 131840,
+        "url": "http://localhost:8080/img/meringue_roll-hero-m2x.avif",
+        "tag": "IMG",
+        "id": null,
+        "cls": ""
+      }
+    ],
+    "finalLcp": {
+      "startTime": 464,
+      "size": 131840,
+      "url": "http://localhost:8080/img/meringue_roll-hero-m2x.avif",
+      "tag": "IMG",
+      "id": null,
+      "cls": ""
+    },
+    "heroState": {
+      "bg": null,
+      "art": null,
+      "imgs": [
+        {
+          "src": "http://localhost:8080/img/meringue_roll-hero-m2x.avif",
+          "loading": "auto",
+          "fp": "high",
+          "complete": true,
+          "nw": 412
+        }
+      ]
+    },
+    "consoleErrors": [],
+    "failedRequests": [],
+    "screenshot": "/tmp/arena-browser/shot-mobile-412-meringue.png"
+  }
+]

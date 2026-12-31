@@ -1,0 +1,33 @@
+ANVIL — School «-166 материалов» negative SSR counter: source-level verification
+Repo: /tmp/mschool (School clone), built at 9a0b52e; artifact dist/index.html (169 pages build)
+Question: earlier live observation on https://french.milovicake.ru/ reported a pre-animation
+stats value rendered as «-166 материалов» (negative). Is it reproducible from source?
+
+=== 1. SSR ARTIFACT CENSUS (dist/index.html) ===
+- Stat span for «материалов»: data-stat-target="158", aria-label="158", content = three
+  aria-hidden «luxury-letter» spans rendering "1","5","8" — i.e. SSR already paints the
+  final positive value 158 (matches live post-animation «158 материалов»).
+- All four counters: материалов target 158, разделов 19, шеф-кондитеров 14, на русском 100(%).
+- grep for negative rendered numbers in the whole file: `>\s*-\d` -> 0 occurrences.
+
+=== 2. SOURCE CENSUS (src/components/StatsBar.tsx @ 9a0b52e) ===
+- :16  const [count, setCount] = useState(target)        — initial state IS the target
+       (comment :14: animation starts only after viewport entry; no-JS clients keep target)
+- :39-41 progress = Math.min(elapsed/duration, 1); eased = 1 - Math.pow(1-progress, 3);
+       setCount(Math.round(eased * target))              — cubic ease-out from 0 upward,
+       monotonic non-decreasing for target > 0; can never go negative
+- :23-24 reduced-motion/reset path re-pins count to target
+- :134-137 the only negative-capable math is parallax tilt clamping (px/deg), unrelated to digits
+- Rendered string (:76) is `${prefix}${count}${suffix}` split into letter spans; prefix/suffix
+  are empty or "%".
+
+=== 3. VERDICT ===
+At 9a0b52e a negative «-166 материалов» is structurally impossible: SSR ships 158 as digits,
+hydration state starts at target, and the animation only counts UP from 0. The earlier live
+observation is therefore either (a) from an older deployed revision, or (b) a transient
+artifact of a different stats implementation on that host. It cannot be re-checked live from
+this sandbox (no outbound access to french.milovicake.ru), and it is NOT recorded as a defect:
+no reproduction, no source mechanism. Item closed as source-negative.
+
+Boundary: single artifact (dist/index.html) + single source file read; no browser run for this
+item; live host unreachable from sandbox.

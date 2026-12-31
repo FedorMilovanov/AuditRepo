@@ -1,0 +1,73 @@
+{
+  "wave": 26,
+  "product": "milovi-cake",
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "measured": "2026-12-03",
+  "viewport": "390x844 DPR2, /tmp/mc on :8081 (gzip)",
+  "headline": "The delivery-date field shows US month-first format to a Russian customer on a page that tells them dag/month/year; Chrome shows no locale behaviour to fix it",
+
+  "verdict": "defect (small, low-frequency, high-annoyance)",
+
+  "the_defect": {
+    "field": "#cdate, the delivery-date input in the cart form",
+    "markup": "<input type=\"date\" id=\"cdate\" ... aria-describedby=\"cdateHint\">",
+    "hint_text": "дд.мм.гггг",
+    "rendered_placeholder": "mm/dd/yyyy",
+    "document_lang": "ru",
+    "contradiction": "the visible hint promises day.month.year; the field's own placeholder shows month/day/year"
+  },
+
+  "measurements": [
+    { "context_locale": "ru-RU", "navigator_language": "ru-RU", "document_lang": "ru", "input_lang_attr": null, "placeholder": "mm/dd/yyyy", "hint": "дд.мм.гггг" },
+    { "context_locale": "en-US", "navigator_language": "en-US", "document_lang": "ru", "input_lang_attr": null, "placeholder": "mm/dd/yyyy", "hint": "дд.мм.гггг" }
+  ],
+
+  "why_it_happens": {
+    "standard_behaviour": "the HTML spec requires a date input to render in a format 'localized based on the user's locale'",
+    "browser_behaviour": "Chromium (the bundled @sparticuz build used here) renders mm/dd/yyyy for a date input under both ru-RU and en-US contexts, so the field is not picking up Russian formatting",
+    "what_is_missing": "the input carries no lang attribute of its own; setting lang=\"ru\" on #cdate is the standards-supported way to request Russian formatting where the engine honours it",
+    "honest_limit": "this is engine-dependent. Chromium's date input is well known to ignore locale. On a real Russian Android/iOS browser the native picker may already read dd.mm.yyyy, so I make no claim about every engine"
+  },
+
+  "why_it_matters": {
+    "who": "a Russian customer picking a delivery date two or more days ahead",
+    "failure_mode": "a customer who follows the hint and types 06.12.2026 into a month-first field either gets a rejected/invalid entry, or has 6 December silently reinterpreted as 12 June - which for a cake is a delivery on the wrong date",
+    "already_latent_in_the_codebase": "main.js already guards the reverse mistake: buildMessage re-checks the chosen date against spbDatePlusDays(2) and refuses a past date. So the form expects one format and the widget displays another",
+    "frequency": "only fires on manual typing. Customers who use the calendar picker are unaffected, which is exactly why it survives: the picker is the common path"
+  },
+
+  "fix": {
+    "cheapest": "add lang=\"ru\" to #cdate (and to the form) so format-requesting engines honour it",
+    "most_robust": "replace the native input with three selects (day / month / year) or a masked text field that enforces dd.mm.yyyy, since no browser guarantees the localized rendering of type=date",
+    "make_the_hint_true": "whichever is chosen, the hint «дд.мм.гггг» must describe what the field actually accepts, or be removed"
+  },
+
+  "refuted_while_probing": {
+    "order_message_truncation": {
+      "test": "41 distinct cart lines, submitted through the real WhatsApp button",
+      "result": "url 4051 chars (under the 4096 limit), 15 items listed + '…и ещё 26 поз.', total 229 600 ₽ which equals 41 x 2 x 2800 exactly, phone and name preserved, no mid-word cut",
+      "recovery_panel": "via the real path (openCart -> goToFormStep -> submit) the #cartHandoffText textarea renders 350x145, visible, readonly, 4809 chars, 41 bullets, with status 'Заказ очень длинный - состав сокращён, контакты и итог сохранены'",
+      "verdict": "truncation is honest and the full text is genuinely available; NOT a defect"
+    },
+    "school_known_dead_registry": {
+      "test": "scanned the whole corpus for all 47 URLs in KNOWN_DEAD_URLS",
+      "result": "0 present; 0 cited URLs appear in the dead registry",
+      "verdict": "the registry is doing its job; a 'same-host-and-section' heuristic produced 142 false positives by matching shared /recettes/ path prefixes, and was discarded"
+    }
+  },
+
+  "probe_error_correction": {
+    "what_i_first_reported": "'full order text is not in the DOM' and 'panel visible: false'",
+    "why_wrong": "I clicked #btnWA without first opening the cart and advancing to the form step, so the panel was built inside a hidden #cartFooter. Through the real path it renders correctly",
+    "action": "discarded and re-measured, as with the offline image count in wave 25"
+  },
+
+  "boundaries": [
+    "Chromium only, one engine. The native date-input format is engine-specific and I could not test WebKit/Firefox or a real device.",
+    "No live re-read: milovicake.ru unreachable from this sandbox.",
+    "I did not test what happens when a customer actually types a Russian-format date; I verified the display contradiction and the code that consumes the value, not an end-to-end mis-entry.",
+    "41-line cart is a lab construct; a real 41-line order is implausible, so the truncation test is a stress test of the code path, not of typical use."
+  ],
+
+  "evidence": ["22-date-input-ru-390.png"]
+}

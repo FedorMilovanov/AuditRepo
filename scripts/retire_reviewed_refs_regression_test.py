@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -58,6 +59,8 @@ class FakeClient:
             return {"status": "ahead", "ahead_by": 1, "behind_by": 0, "files": []}
         if (base, head) == ("main-sha", "old-sha"):
             return {"status": "behind", "ahead_by": 0, "behind_by": 1, "files": []}
+        if (base, head) == ("merged-sha", "main-sha"):
+            return {"status": "ahead", "ahead_by": 1, "behind_by": 0, "files": []}
         raise AssertionError(f"unexpected compare {base}...{head}")
 
     def merged_pr(self, number: int) -> dict[str, object]:
@@ -67,6 +70,10 @@ class FakeClient:
         if "/pulls?state=all&head=" in api_path:
             return []
         raise AssertionError(f"unexpected paged request: {api_path}")
+
+    def delete_ref(self, branch: str, expected: str) -> None:
+        require(self.refs.get(branch) == expected, "lease rejected changed branch")
+        self.request("DELETE", self.ref_path(branch, plural=True), allow=(204,))
 
     def ref_path(self, branch: str, *, plural: bool = False) -> str:
         encoded = urllib.parse.quote(f"heads/{branch}", safe="")
@@ -167,6 +174,7 @@ class MergedSourceFakeClient(FakeClient):
                 {
                     "number": 12,
                     "merged_at": "2026-08-06T00:00:00Z",
+                    "merge_commit_sha": "merged-sha",
                     "head": {"sha": "execution-sha", "ref": "execution-branch"},
                 }
             ]
@@ -385,6 +393,28 @@ def main() -> int:
         require(manifest["targets"][0]["branch"] == "old-work", "wrapper changed target request")
         require(metadata["requestRef"] == "original.json", "wrapper metadata missing")
 
+        symlink_manifest = wrapper_dir / "linked-manifest.json"
+        symlink_manifest.symlink_to(original)
+        wrapper.write_text(
+            json.dumps({"schemaVersion": 1, "execute": True, "requestRef": symlink_manifest.name}) + "\n",
+            encoding="utf-8",
+        )
+        try:
+            module.load_request(wrapper)
+        except module.RetirementError as error:
+            require("must not be a symbolic link" in str(error), "symlink manifest error drifted")
+        else:
+            raise AssertionError("symlinked retirement manifest was accepted")
+
+        symlink_wrapper = wrapper_dir / "linked-wrapper.json"
+        symlink_wrapper.symlink_to(wrapper)
+        try:
+            module.load_request(symlink_wrapper)
+        except module.RetirementError as error:
+            require("must not be a symbolic link" in str(error), "symlink wrapper error drifted")
+        else:
+            raise AssertionError("symlinked retirement wrapper was accepted")
+
         for invalid_ref in ("../original.json", "wrapper.json"):
             wrapper.write_text(
                 json.dumps({"schemaVersion": 1, "execute": True, "requestRef": invalid_ref}) + "\n",
@@ -396,6 +426,58 @@ def main() -> int:
                 pass
             else:
                 raise AssertionError(f"invalid wrapper reference passed: {invalid_ref}")
+
+        wrapper.write_text(
+            json.dumps({"schemaVersion": True, "execute": True, "requestRef": "original.json"}) + "\n",
+            encoding="utf-8",
+        )
+        try:
+            module.load_request(wrapper)
+        except module.RetirementError as error:
+            require("unsupported or disabled" in str(error), "boolean wrapper schema error drifted")
+        else:
+            raise AssertionError("boolean wrapper schemaVersion passed as integer 1")
+
+        wrapper.write_text(
+            '{"schemaVersion":0,"schemaVersion":1,"execute":true,"requestRef":"original.json"}\n',
+            encoding="utf-8",
+        )
+        try:
+            module.load_request(wrapper)
+        except module.RetirementError as error:
+            require("duplicate JSON object key" in str(error), "duplicate wrapper key error drifted")
+        else:
+            raise AssertionError("duplicate wrapper schemaVersion passed")
+
+        duplicate_manifest = wrapper_dir / "duplicate-manifest.json"
+        duplicate_manifest.write_text(
+            request.read_text(encoding="utf-8").replace(
+                '"schemaVersion": 1,', '"schemaVersion": 0, "schemaVersion": 1,', 1,
+            ),
+            encoding="utf-8",
+        )
+        duplicate_fake = FakeClient()
+        try:
+            run_engine(module, duplicate_fake, duplicate_manifest, root / "duplicate-manifest-evidence.json", execute=True)
+        except module.RetirementError as error:
+            require("duplicate JSON object key" in str(error), "duplicate manifest key error drifted")
+        else:
+            raise AssertionError("duplicate retirement manifest schemaVersion passed")
+        require(duplicate_fake.delete_calls == [], "duplicate manifest was rejected only after deletion")
+
+        boolean_manifest = wrapper_dir / "boolean-manifest.json"
+        boolean_manifest.write_text(
+            request.read_text(encoding="utf-8").replace('"schemaVersion": 1,', '"schemaVersion": true,', 1),
+            encoding="utf-8",
+        )
+        boolean_fake = FakeClient()
+        try:
+            run_engine(module, boolean_fake, boolean_manifest, root / "boolean-manifest-evidence.json", execute=True)
+        except module.RetirementError as error:
+            require("unsupported or disabled" in str(error), "boolean manifest schema error drifted")
+        else:
+            raise AssertionError("boolean retirement schemaVersion passed as integer 1")
+        require(boolean_fake.delete_calls == [], "boolean manifest was rejected only after deletion")
 
         # Superseded mode: a non-ancestor target may be deleted only while its
         # comparison base is an ancestor of main, the ahead count, the exact
@@ -453,6 +535,51 @@ def main() -> int:
         else:
             raise AssertionError("superseded target without replacement PR unexpectedly passed")
         require(no_replacement_fake.delete_calls == [], "missing replacement still deleted the target")
+
+        coerced_ahead_request = write_superseded_request(root)
+        coerced_ahead_request.write_text(
+            coerced_ahead_request.read_text(encoding="utf-8").replace(
+                '"expectedAhead": 2', '"expectedAhead": true', 1,
+            ),
+            encoding="utf-8",
+        )
+        coerced_ahead_fake = SupersededFakeClient(ahead_by=1)
+        try:
+            run_engine(
+                module, coerced_ahead_fake, coerced_ahead_request,
+                root / "superseded-coerced-ahead.json", execute=True,
+            )
+        except module.RetirementError as error:
+            require("expectedAhead must be a non-negative integer" in str(error), "coerced ahead count error drifted")
+        else:
+            raise AssertionError("boolean expectedAhead passed as integer 1")
+        require(coerced_ahead_fake.delete_calls == [], "boolean expectedAhead allowed deletion")
+
+        coerced_pr_request = write_superseded_request(root, replacements=[7.0])
+        coerced_pr_fake = SupersededFakeClient()
+        try:
+            run_engine(
+                module, coerced_pr_fake, coerced_pr_request,
+                root / "superseded-coerced-pr.json", execute=True,
+            )
+        except module.RetirementError as error:
+            require("array of positive integers" in str(error), "coerced PR number error drifted")
+        else:
+            raise AssertionError("float replacement PR number was truncated to integer")
+        require(coerced_pr_fake.delete_calls == [], "float PR number allowed deletion")
+
+        duplicate_pr_request = write_superseded_request(root, replacements=[7, 7])
+        duplicate_pr_fake = SupersededFakeClient()
+        try:
+            run_engine(
+                module, duplicate_pr_fake, duplicate_pr_request,
+                root / "superseded-duplicate-pr.json", execute=True,
+            )
+        except module.RetirementError as error:
+            require("must not contain duplicates" in str(error), "duplicate PR number error drifted")
+        else:
+            raise AssertionError("duplicate replacement PR number passed")
+        require(duplicate_pr_fake.delete_calls == [], "duplicate PR numbers allowed deletion")
 
         unmerged_replacement_request = write_superseded_request(root, replacements=[8])
         unmerged_replacement_fake = SupersededFakeClient(
@@ -580,7 +707,78 @@ def main() -> int:
             "execution-branch" in mismatched_fake.refs,
             "mismatched source branch was deleted despite refusing",
         )
-        require(mismatched_fake.delete_calls == ["old-work"], "mismatched-source run deleted outside the target")
+        require(mismatched_fake.delete_calls == [], "mismatched-source run deleted before full preflight")
+
+        # A protected source alias is never a cleanup target.
+        for protected in ("main", "archive/evidence"):
+            protected_request = root / "protected-source.json"
+            payload = json.loads(request.read_text(encoding="utf-8"))
+            payload["sourceBranch"] = protected
+            protected_request.write_text(json.dumps(payload), encoding="utf-8")
+            fake = FakeClient()
+            try:
+                run_engine(module, fake, protected_request, root / "protected.json", execute=True)
+            except module.RetirementError as error:
+                require("protected/retained source" in str(error), "wrong protected-source error")
+            else:
+                raise AssertionError("protected source passed")
+            require(not fake.delete_calls, "protected source triggered deletion")
+
+        class DriftClient(FakeClient):
+            def __init__(self, kind):
+                super().__init__()
+                self.kind = kind
+                self.main_reads = 0
+
+            def get_ref(self, branch):
+                if branch == "main":
+                    self.main_reads += 1
+                    if self.main_reads == 2:
+                        if self.kind == "head":
+                            self.refs["old-work"] = "new-agent-sha"
+                        elif self.kind == "pr":
+                            self.open_heads.add("old-work")
+                        elif self.kind == "main":
+                            self.refs["main"] = "new-main-sha"
+                return super().get_ref(branch)
+
+        for kind in ("head", "pr", "main"):
+            fake = DriftClient(kind)
+            try:
+                run_engine(module, fake, request, root / f"drift-{kind}.json", execute=True)
+            except module.RetirementError:
+                pass
+            else:
+                raise AssertionError(f"post-preflight {kind} drift passed")
+            require(not fake.delete_calls, f"{kind} drift triggered deletion")
+
+        # Real local Git receive-pack: a stale lease cannot delete a newer ref.
+        local = root / "git-work"
+        remote = root / "git-remote"
+        local.mkdir()
+        remote.mkdir()
+        def git(cwd, *args):
+            return subprocess.check_output(
+                ["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", *args],
+                cwd=cwd, stderr=subprocess.STDOUT, text=True,
+            ).strip()
+        git(remote, "init", "--bare", "-q")
+        git(local, "init", "-q")
+        git(local, "commit", "--allow-empty", "-qm", "old")
+        old_sha = git(local, "rev-parse", "HEAD")
+        git(local, "push", str(remote), "HEAD:refs/heads/old-work")
+        git(local, "commit", "--allow-empty", "-qm", "new agent work")
+        new_sha = git(local, "rev-parse", "HEAD")
+        git(local, "push", str(remote), "HEAD:refs/heads/old-work")
+        try:
+            module.delete_ref_with_lease(str(remote), "old-work", old_sha, cwd=local)
+        except module.RetirementError:
+            pass
+        else:
+            raise AssertionError("real Git stale lease deleted newer work")
+        require(git(remote, "rev-parse", "refs/heads/old-work") == new_sha, "new work lost")
+        module.delete_ref_with_lease(str(remote), "old-work", new_sha, cwd=local)
+        require(not git(remote, "for-each-ref", "--format=%(refname)", "refs/heads/old-work"), "matching lease did not delete")
 
     print("AUDITREPO REF RETIREMENT REGRESSION: PASS")
     return 0

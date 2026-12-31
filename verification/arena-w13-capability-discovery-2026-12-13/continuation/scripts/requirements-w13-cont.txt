@@ -1,0 +1,9 @@
+cffi==2.1.1
+clr-loader==0.3.1
+go-bin==1.27.5
+jdk4py==25.0.5.1
+pdfplumber==0.11.11
+pypandoc-binary==1.17
+pythonnet==3.2.1
+rustc-bin==1.100.1
+rustup==1.29.3

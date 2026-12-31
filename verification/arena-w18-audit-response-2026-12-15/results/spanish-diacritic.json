@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2026-12-15-w18-spanish-diacritic-1",
+  "status": "PARTIAL",
+  "generatedAt": "2026-12-15T10:08:39Z",
+  "finding": "W16-AUDIT-11",
+  "evidence": {
+    "cli": {
+      "expected": "MADRID ESPANA ARENA",
+      "observed": "MADRID ESPAÑA ARENA",
+      "rawExactHit": false,
+      "normalizedDiacriticStrippedHit": true,
+      "compactHit": true,
+      "falseSubstitution": true
+    },
+    "tesseractjs": {
+      "expected": "MADRID ESPANA ARENA",
+      "observed": "MADRID ESPAÑA ARENA",
+      "rawExactHit": false,
+      "normalizedDiacriticStrippedHit": true,
+      "compactHit": true,
+      "falseSubstitution": true
+    }
+  },
+  "interpretation": "The historical Spanish fixture had no Ñ in the source image, but both OCR receipts observed ESPAÑA. The normalized 6/6 compact hit therefore is not literal Spanish recognition evidence; raw exact equality is false.",
+  "limits": "Historical receipts are preserved unchanged; precise diacritic recognition remains NOT_TESTED for these fixtures."
+}

@@ -1,0 +1,17 @@
+group_index,route,route_id,section,route_type,mdx_status,actual_renderer,rendered_words,tables_count,quiz_count,proof_state,verified_defects
+4,/articles/diotrefy-nashego-vremeni/,articles-diotrefy-nashego-vremeni,articles,article,absent,src/pages/articles/diotrefy-nashego-vremeni/index.astro,5379,0,1,PASS,"DEF-01,DEF-04"
+9,/articles/dzhon-gill-istoricheskiy-kontekst/,articles-dzhon-gill-istoricheskiy-kontekst,articles,article,reference-only,src/pages/articles/dzhon-gill-istoricheskiy-kontekst/index.astro,10791,7,0,PASS,0
+14,/articles/kod-da-vinchi/,articles-kod-da-vinchi,articles,article,reference-only,src/pages/articles/kod-da-vinchi/index.astro,18468,0,1,PASS,DEF-05
+19,/articles/myslennaya-zhizn-serdca/,articles-myslennaya-zhizn-serdca,articles,article,reference-only,src/pages/articles/myslennaya-zhizn-serdca/index.astro,1305,0,0,PASS,DEF-02
+24,/articles/otstuplenie-chto-govorit-bibliya/,articles-otstuplenie-chto-govorit-bibliya,articles,series-article,canonical,src/pages/articles/otstuplenie-chto-govorit-bibliya/index.astro,3906,0,0,PASS,DEF-03
+29,/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/,articles-podrostok-za-kadrom-roditelyam-posle-razoblacheniya,articles,series-article,canonical,src/pages/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/index.astro,8946,0,0,PASS,DEF-03
+34,/articles/serdce-hrista-k-nemoshchnym/,articles-serdce-hrista-k-nemoshchnym,articles,article,reference-only,src/pages/articles/serdce-hrista-k-nemoshchnym/index.astro,1387,0,0,PASS,0
+39,/articles/serdce-i-yazyk/,articles-serdce-i-yazyk,articles,article,reference-only,src/pages/articles/serdce-i-yazyk/index.astro,1298,0,0,PASS,0
+44,/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/,articles-sovershennoletie-roditelskaya-vlast-chto-menyaetsya,articles,series-article,canonical,src/pages/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/index.astro,6521,1,0,PASS,0
+49,/articles/svoboda-vo-hriste/,articles-svoboda-vo-hriste,articles,article,reference-only,src/pages/articles/svoboda-vo-hriste/index.astro,1335,0,0,PASS,0
+54,/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/,articles-vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya,articles,series-article,canonical,src/pages/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/index.astro,5983,0,0,PASS,0
+59,/baptisty-rossii/noch-na-kure/,baptisty-rossii-noch-na-kure,baptisty-rossii,series-article,reference-only,src/pages/baptisty-rossii/noch-na-kure/index.astro,1002,0,0,PASS,0
+64,/baptisty-rossii/vsehib-1944/,baptisty-rossii-vsehib-1944,baptisty-rossii,series-article,reference-only,src/pages/baptisty-rossii/vsehib-1944/index.astro,999,0,0,PASS,0
+69,/hard-texts/enoh-prorochestvoval-iuda-14-15-4q204/,hard-texts-enoh-prorochestvoval-iuda-14-15-4q204,hard-texts,series-article,canonical,src/pages/hard-texts/enoh-prorochestvoval-iuda-14-15-4q204/index.astro,1999,0,0,PASS,0
+74,/journal/dossiers/g3/history/,journal-dossiers-g3-history,journal,journal-history,absent,src/pages/journal/dossiers/g3/history/index.astro,4446,0,0,PASS,0
+79,/nagornaya/chast-5/,nagornaya-chast-5,nagornaya,series-chapter,absent,src/pages/nagornaya/chast-5/index.astro,27923,0,1,PASS,0

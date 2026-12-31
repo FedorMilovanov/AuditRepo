@@ -1,0 +1,734 @@
+{
+ "product_main": "4d7e4ee2",
+ "previous_ref": "4d7e4ee2",
+ "rows": [
+  {
+   "id": "C4-01",
+   "cited_lines": [
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+     "line": 47,
+     "sha1": "b184cbad9428",
+     "text": "<h2 id=\"people\">Люди: кто уже введён в серию, кого держать на карте</h2>"
+    },
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+     "line": 48,
+     "sha1": "3d3e5ac88647",
+     "text": "<p>Ниже — не биографический словарь, а редакционный список персон. Отметка «в серии» означает, что человек уже не просто"
+    },
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+     "line": 49,
+     "sha1": "8a440ef9388b",
+     "text": "<ul><li><strong>Никита Исаевич Воронин</strong> — в серии; для карты. Ключевой узел Тифлиса: молоканская среда, беседы о"
+    }
+   ]
+  },
+  {
+   "id": "C4-02",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-03",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "line": 63,
+     "sha1": "eb158e6e4312",
+     "text": "<p>И этот источник у падшего человека отравлен. Проблема человека — не только в недостатке знания или в дурных обстоятел"
+    },
+    {
+     "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "line": 69,
+     "sha1": "a10ad02b21eb",
+     "text": "<p>Наконец, новое сердце не отменяет бдительности, а впервые делает её возможной и нужной. «Больше всего хранимого храни"
+    },
+    {
+     "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+     "line": 33,
+     "sha1": "e544cf04620f",
+     "text": "<p>Первая и наибольшая заповедь обращена не к рукам, а к сердцу: «возлюби Господа Бога твоего всем сердцем твоим, и всею"
+    },
+    {
+     "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+     "line": 45,
+     "sha1": "07c8f7346110",
+     "text": "<p>Отсюда апостол делает вывод, который многие смягчают до неузнаваемости: «Не знаете ли, что тела ваши суть храм живуще"
+    }
+   ]
+  },
+  {
+   "id": "C4-04",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "line": 55,
+     "sha1": "673304c358ec",
+     "text": "<div class=\"quote-box\">Закон не даёт силы против греха, не сообщает духовной свободы и не предлагает побуждений, способн"
+    }
+   ]
+  },
+  {
+   "id": "C4-05",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "line": 122,
+     "sha1": "4b5c623307d3",
+     "text": "<p><strong>Прямые цитаты (верифицированы по первоисточнику, Level A):</strong> John Owen, <em>A Treatise of the Dominion"
+    }
+   ]
+  },
+  {
+   "id": "C4-06",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-07",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-08",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-09",
+   "cited_lines": [
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+     "line": 7,
+     "sha1": "08c05cf8bee1",
+     "text": "<main id=\"main-content\"><figure class=\"gbs2-hero\" id=\"gbs2Hero\" data-n=\"8\"><img src=\"../../images/baptisty-rossii/archiv"
+    },
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+     "line": 41,
+     "sha1": "5234beb4a7ee",
+     "text": "<h2 id=\"orgkomitet\">От Инициативной группы к Оргкомитету</h2><p>25 февраля 1962 года по итогам расширенного совещания Ин"
+    },
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+     "line": 58,
+     "sha1": "19e9f0e2f507",
+     "text": "<h2 id=\"awakening-or-split\">Пробуждение или раскол?</h2><p>Сторона Совета Церквей будет говорить: это движение возрожден"
+    }
+   ]
+  },
+  {
+   "id": "C4-10",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-11",
+   "cited_lines": [
+    {
+     "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "line": 35,
+     "sha1": "554c41af0152",
+     "text": "<p class=\"article-updated text-stone-400 text-xs mt-1 font-mono\" data-editorial-slot=\"published\">Опубликовано: <time dat"
+    }
+   ]
+  },
+  {
+   "id": "C4-12",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-13",
+   "cited_lines": [
+    {
+     "file": "src/pages/index.astro",
+     "line": 27,
+     "sha1": "03483cdd173c",
+     "text": "вне main он остаётся «содержимым вне ориентиров» (axe: region). */}"
+    }
+   ]
+  },
+  {
+   "id": "C4-14",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-15",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-16",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+     "line": 649,
+     "sha1": "c28cff99a29b",
+     "text": "<div aria-hidden=\"true\" class=\"gbs2-vignette\"></div><nav aria-label=\"Соседние части серии\" class=\"gbs2-next\"><a class=\"g"
+    }
+   ]
+  },
+  {
+   "id": "C4-17",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+     "line": 119,
+     "sha1": "d5e87437e837",
+     "text": "<p><strong>Первоисточники:</strong> Августин, <em>Исповедь</em> I.1 («не знает покоя сердце наше»); Жан Кальвин, <em>Нас"
+    }
+   ]
+  },
+  {
+   "id": "C4-18",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+     "line": 29,
+     "sha1": "0983113eb4c7",
+     "text": "<p>Эта статья продолжает Движение о том, как сердце выходит наружу, начатое в <a href=\"../serdce-i-yazyk/\">«Сердце и язы"
+    }
+   ]
+  },
+  {
+   "id": "C4-19",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 14,
+     "sha1": "5b01cc0fd0ff",
+     "text": "answer: 0,"
+    },
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 34,
+     "sha1": "e7d40fcb56b8",
+     "text": "answer: 1,"
+    },
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 54,
+     "sha1": "c002add498b6",
+     "text": "answer: 2,"
+    },
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 74,
+     "sha1": "c002add498b6",
+     "text": "answer: 2,"
+    },
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 94,
+     "sha1": "e7d40fcb56b8",
+     "text": "answer: 1,"
+    },
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 114,
+     "sha1": "e7d40fcb56b8",
+     "text": "answer: 1,"
+    },
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 134,
+     "sha1": "e7d40fcb56b8",
+     "text": "answer: 1,"
+    },
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 154,
+     "sha1": "e7d40fcb56b8",
+     "text": "answer: 1,"
+    }
+   ]
+  },
+  {
+   "id": "C4-20",
+   "cited_lines": [
+    {
+     "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "line": 120,
+     "sha1": "539eb908accb",
+     "text": "<p class=\"text-stone-700 text-[16px] leading-relaxed mb-5 text-justify\">Чикагское заявление — документ, составленный и п"
+    }
+   ]
+  },
+  {
+   "id": "C4-21",
+   "cited_lines": [
+    {
+     "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "line": 1201,
+     "sha1": "5635b2961d5e",
+     "text": "- Samuel Stennett, [*Discourses on Domestic Duties* (London, 1783)](https://archive.org/details/discoursesondome00stenia"
+    }
+   ]
+  },
+  {
+   "id": "C4-22",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-23",
+   "cited_lines": [
+    {
+     "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "line": 180,
+     "sha1": "c26205b9bc77",
+     "text": "Но когда возникает вопрос немедленного отъезда, Ревекку спрашивают непосредственно: «Пойдёшь ли с этим человеком?» Она о"
+    }
+   ]
+  },
+  {
+   "id": "C4-03e",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "line": 67,
+     "sha1": "0436ea76d9a4",
+     "text": "<p>Раз сердце — весь внутренний человек, то и вера живёт не в одном рассудке, а в сердце. «Сердцем веруют к праведности»"
+    }
+   ]
+  },
+  {
+   "id": "C4-03a#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "line": 63,
+     "sha1": "eb158e6e4312",
+     "text": "<p>И этот источник у падшего человека отравлен. Проблема человека — не только в недостатке знания или в дурных обстоятел"
+    }
+   ]
+  },
+  {
+   "id": "C4-03b#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+     "line": 33,
+     "sha1": "e544cf04620f",
+     "text": "<p>Первая и наибольшая заповедь обращена не к рукам, а к сердцу: «возлюби Господа Бога твоего всем сердцем твоим, и всею"
+    }
+   ]
+  },
+  {
+   "id": "C4-03c#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "line": 69,
+     "sha1": "a10ad02b21eb",
+     "text": "<p>Наконец, новое сердце не отменяет бдительности, а впервые делает её возможной и нужной. «Больше всего хранимого храни"
+    }
+   ]
+  },
+  {
+   "id": "C4-03d#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+     "line": 45,
+     "sha1": "07c8f7346110",
+     "text": "<p>Отсюда апостол делает вывод, который многие смягчают до неузнаваемости: «Не знаете ли, что тела ваши суть храм живуще"
+    }
+   ]
+  },
+  {
+   "id": "C4-03e#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "line": 67,
+     "sha1": "0436ea76d9a4",
+     "text": "<p>Раз сердце — весь внутренний человек, то и вера живёт не в одном рассудке, а в сердце. «Сердцем веруют к праведности»"
+    }
+   ]
+  },
+  {
+   "id": "C4-EDITION-VARIANCE#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+     "line": 42,
+     "sha1": "73cfa9504dac",
+     "text": "<p>Первое, что нужно увидеть: эти слова во многом <em>пересекаются</em>. Писание приписывает одни и те же движения то се"
+    }
+   ]
+  },
+  {
+   "id": "C4-04#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "line": 55,
+     "sha1": "673304c358ec",
+     "text": "<div class=\"quote-box\">Закон не даёт силы против греха, не сообщает духовной свободы и не предлагает побуждений, способн"
+    }
+   ]
+  },
+  {
+   "id": "C4-02a#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "line": 122,
+     "sha1": "4b5c623307d3",
+     "text": "<p><strong>Прямые цитаты (верифицированы по первоисточнику, Level A):</strong> John Owen, <em>A Treatise of the Dominion"
+    }
+   ]
+  },
+  {
+   "id": "C4-02b#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+     "line": 97,
+     "sha1": "181cbbbfd926",
+     "text": "<p><strong>Прямые цитаты (верифицированы по первоисточнику, Level A):</strong> John Bunyan, <em>A Treatise of the Fear o"
+    }
+   ]
+  },
+  {
+   "id": "C4-02c#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "line": 124,
+     "sha1": "b9c25ff904e3",
+     "text": "<p>Все библейские цитаты — по Синодальному переводу; иноязычные названия трудов даны как идентификатор источника. Грамма"
+    }
+   ]
+  },
+  {
+   "id": "C4-05#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "line": 122,
+     "sha1": "4b5c623307d3",
+     "text": "<p><strong>Прямые цитаты (верифицированы по первоисточнику, Level A):</strong> John Owen, <em>A Treatise of the Dominion"
+    }
+   ]
+  },
+  {
+   "id": "C4-06#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+     "line": 56,
+     "sha1": "b5e11f7360d4",
+     "text": "<p class=\"reveal\">Главный труд Гилла-полемиста — четырёхчастный <strong><em lang=\"en\">The Cause of God and Truth</em></s"
+    }
+   ]
+  },
+  {
+   "id": "C4-07#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-08#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-09#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+     "line": 8,
+     "sha1": "7303e73eba03",
+     "text": "<main id=\"main-content\"><figure class=\"gbs2-hero\" id=\"gbs2Hero\" data-n=\"10\"><img src=\"../../images/baptisty-rossii/archi"
+    }
+   ]
+  },
+  {
+   "id": "C4-10#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+     "line": 58,
+     "sha1": "19e9f0e2f507",
+     "text": "<h2 id=\"awakening-or-split\">Пробуждение или раскол?</h2><p>Сторона Совета Церквей будет говорить: это движение возрожден"
+    }
+   ]
+  },
+  {
+   "id": "C4-11#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "line": 26,
+     "sha1": "37a12b2e6d77",
+     "text": "<li class=\"summary-card__item\"><span class=\"summary-card__num\" aria-hidden=\"true\" data-num=\"01\"></span><p class=\"summary"
+    }
+   ]
+  },
+  {
+   "id": "C4-12#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "line": 35,
+     "sha1": "554c41af0152",
+     "text": "<p class=\"article-updated text-stone-400 text-xs mt-1 font-mono\" data-editorial-slot=\"published\">Опубликовано: <time dat"
+    }
+   ]
+  },
+  {
+   "id": "C4-13#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-14#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/pages/index.astro",
+     "line": 27,
+     "sha1": "03483cdd173c",
+     "text": "вне main он остаётся «содержимым вне ориентиров» (axe: region). */}"
+    }
+   ]
+  },
+  {
+   "id": "C4-15#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/gill-series/gillSeriesData.ts",
+     "line": 228,
+     "sha1": "bd0637d5bb92",
+     "text": "part4: {"
+    }
+   ]
+  },
+  {
+   "id": "C4-16#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+     "line": 649,
+     "sha1": "c28cff99a29b",
+     "text": "<div aria-hidden=\"true\" class=\"gbs2-vignette\"></div><nav aria-label=\"Соседние части серии\" class=\"gbs2-next\"><a class=\"g"
+    }
+   ]
+  },
+  {
+   "id": "C4-17#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+     "line": 119,
+     "sha1": "d5e87437e837",
+     "text": "<p><strong>Первоисточники:</strong> Августин, <em>Исповедь</em> I.1 («не знает покоя сердце наше»); Жан Кальвин, <em>Нас"
+    }
+   ]
+  },
+  {
+   "id": "C4-02/14-scope#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "NEG-verified-dates#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-18#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+     "line": 29,
+     "sha1": "0983113eb4c7",
+     "text": "<p>Эта статья продолжает Движение о том, как сердце выходит наружу, начатое в <a href=\"../serdce-i-yazyk/\">«Сердце и язы"
+    }
+   ]
+  },
+  {
+   "id": "NEG-ROM-6-13#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+     "line": 39,
+     "sha1": "a5aabbfbb7f1",
+     "text": "<p>Павел даёт этому сильнейший язык: «не предавайте членов ваших греху в орудия неправды, но представьте себя Богу... и "
+    }
+   ]
+  },
+  {
+   "id": "NEG-internal-links-08#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "NEG-route-10-clean#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-19#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/lot/lotQuiz.ts",
+     "line": 14,
+     "sha1": "5b01cc0fd0ff",
+     "text": "answer: 0,"
+    }
+   ]
+  },
+  {
+   "id": "C4-20#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "line": 120,
+     "sha1": "539eb908accb",
+     "text": "<p class=\"text-stone-700 text-[16px] leading-relaxed mb-5 text-justify\">Чикагское заявление — документ, составленный и п"
+    }
+   ]
+  },
+  {
+   "id": "C4-03-5th#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+     "line": 139,
+     "sha1": "eb78191a84a2",
+     "text": "<div class=\"bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs\"><div class=\"font-bold text-stone-800 mb-1\">2. Св"
+    }
+   ]
+  },
+  {
+   "id": "NEG-nagornaya-citations#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "NEG-route-06-clean#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-21#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "line": 1201,
+     "sha1": "5635b2961d5e",
+     "text": "- Samuel Stennett, [*Discourses on Domestic Duties* (London, 1783)](https://archive.org/details/discoursesondome00stenia"
+    }
+   ]
+  },
+  {
+   "id": "NEG-g3-cover-caption#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/journal/G3Dossier.astro",
+     "line": 216,
+     "sha1": "9de12d7e905f",
+     "text": "<figcaption><span>G3 Ministries</span> {cover.caption}</figcaption>"
+    }
+   ]
+  },
+  {
+   "id": "REANCHOR-CHECK#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "NEG-anchor-integrity#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "NEG-images-links-headings#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-22#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/content/articles/spravochnik.mdx",
+     "line": 1,
+     "sha1": "58b63e273b96",
+     "text": "---"
+    }
+   ]
+  },
+  {
+   "id": "FIX-scaffolding-patch#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "EXT-baptisty-podpolnaya-pechat#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatBody.astro",
+     "line": 87,
+     "sha1": "5ea0c05a4b94",
+     "text": "<h2 id=\"what-printed\">Что печатали</h2><p>Печатались Евангелия, Библии, Новые Заветы, сборники духовных гимнов, «Братски"
+    }
+   ]
+  },
+  {
+   "id": "NEG-baptisty-hub-openness#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/baptisty-rossii/BaptistyRossiiBody.astro",
+     "line": 11,
+     "sha1": "689c8ac6beae",
+     "text": "<a class=\"skip-link\" href=\"#main-content\">Перейти к содержимому</a><header class=\"gbs2-mobile-head\"><img alt=\"\" height=\""
+    }
+   ]
+  },
+  {
+   "id": "C4-22-inertness#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-22-root-cause#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/content/articles/spravochnik.mdx",
+     "line": 36,
+     "sha1": "312d921f68b5",
+     "text": "<h2>Исторические связи для 3D-карты</h2>"
+    }
+   ]
+  },
+  {
+   "id": "C4-23#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+     "line": 180,
+     "sha1": "c26205b9bc77",
+     "text": "Но когда возникает вопрос немедленного отъезда, Ревекку спрашивают непосредственно: «Пойдёшь ли с этим человеком?» Она о"
+    }
+   ]
+  },
+  {
+   "id": "QUANT-C4-07-CORRECTION#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "QUANT-C4-08-CORRECTION#jsonl",
+   "cited_lines": []
+  },
+  {
+   "id": "C4-19-runtime-chain#jsonl",
+   "cited_lines": [
+    {
+     "file": "src/components/article-pilots/hermenevtika/HermenevtikaMobileBar.astro",
+     "line": 48,
+     "sha1": "e624799e7875",
+     "text": "<ReaderActionsRuntime />"
+    }
+   ]
+  }
+ ],
+ "cited_lines": 62,
+ "changed_since_previous": [],
+ "changed_vs_previous_ref": [
+  {
+   "id": "C4-11",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line": 35
+  },
+  {
+   "id": "C4-12#jsonl",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line": 35
+  }
+ ],
+ "previous_ref_of_drift": "6542c9b2",
+ "method": "sha1 обрезанной строки; changed_since_previous — с прошлым запуском, changed_vs_previous_ref — с предыдущим чекпойнтом, переживает перепрогоны"
+}

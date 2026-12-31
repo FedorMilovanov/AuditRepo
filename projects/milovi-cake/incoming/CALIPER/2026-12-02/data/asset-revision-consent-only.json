@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "purpose": "Mutation-test proof that the Milovi Cake asset-revision gates cannot see a consent-loader revision that the live pages do not request (exemption is live, not hypothetical).",
+ "provenance": "CALIPER, 2026-12-02, scratch copy of FedorMilovanov/Milovi_Cake @ c02678ae8229ccae88116e71231e2d97c0748b7b (/tmp/mut, never pushed). Mutation applied to a copy only: in prigorody/gatchina/index.html the literal 'consent-analytics.js?v=20261128r01' was replaced by 'consent-analytics.js?v=20269999r98'; sw.js and every other page left untouched.",
+ "methods": [
+  "python3 scripts/audit.py  → CHECK 3 'Version Sync (sw.js ↔ HTML)' compares each HTML revision against the SET of revisions in sw.js PRECACHE (contains-check), not per asset.",
+  "python3 scripts/release_contract.py → line 118 explicitly skips js/consent-analytics.js when the HTML reference carries no version.",
+  "Every live page loads the loader without ?v= (30/30 pages carry <script defer src=\"/js/consent-analytics.js\">); only the home page has a versioned reference, and it uses a different script.",
+  "The loader is therefore always fetched from the network and never matched against its PRECACHE entry (sw.js serves it with fetch cache:reload), so the drift has no runtime effect today — but nothing detects it either."
+ ],
+ "observed": {
+  "audit_py": "AUDIT PASSED — 0 errors (exit 0) despite the fabricated 20269999r98 revision in the HTML",
+  "release_contract_py": "Release contract OK: 16 exact asset revisions across 14 revision label(s) (exit 0)",
+  "git_cleanup_note": "scripts/audit.py writes an additional report into audit/ (git-ignored, EXCLUDED in validators); it does not dirty the working tree."
+ },
+ "why_it_matters": "AGENTS.md §6.2/§6.3 and §7 declare the pair asset→revision, synced with sw.js, a mandatory invariant and 'audit:release' the proof. For the one asset that governs consent/analytics the proof is vacuous: the check is either exemption-based or set-membership-based. A future real drift (e.g. loader bumped in HTML but its PRECACHE entry forgotten, or the loader accidentally versioned again the way the home page once did) produces a green pipeline.",
+ "reproduction": [
+  "cp -r Milovi_Cake /tmp/mut && cd /tmp/mut",
+  "sed -i 's#consent-analytics.js?v=20261128r01#consent-analytics.js?v=20269999r98#' prigorody/gatchina/index.html",
+  "python3 scripts/audit.py; echo $?      # 0, AUDIT PASSED",
+  "python3 scripts/release_contract.py; echo $?   # 0, contract OK"
+ ],
+ "limitations": [
+  "This is a gap in the verification of an invariant, not a user-visible defect at c02678a (the loader is unversioned everywhere, so the live request URL is identical to what sw.js lists).",
+  "The mutation ran on a scratch copy; no Product file was modified and no branch was pushed."
+ ]
+}

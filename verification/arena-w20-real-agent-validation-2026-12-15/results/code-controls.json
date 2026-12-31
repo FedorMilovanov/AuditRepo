@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "2026-12-15-w20-code-controls-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "generatedAt": "2026-12-15T16:19:28Z",
+  "baseHead": "c47bf95ee1aec8851d2fa76f3a7b10ba31664128",
+  "controlCount": 36,
+  "controls": {
+    "runtime_prefixSymlinkRejectedBeforeResolve": true,
+    "runtime_parentSymlinkRejectedBeforeResolve": true,
+    "runtime_danglingSymlinkRejected": true,
+    "runtime_ordinaryFreshPrefixExclusive": true,
+    "runtime_parallelPrefixExclusive": true,
+    "runtime_staleSmokeResultsRejected": true,
+    "runtime_zeroExitNoOutputCannotInheritReceipts": true,
+    "native_preexistingSentinelsUnchanged": true,
+    "native_parallelNativeRunsUseUniqueOwnedPaths": true,
+    "native_diskReadBackMatches": true,
+    "native_parallelNativeRunsComplete": true,
+    "source_realDecodedGitBlobVerified": true,
+    "source_twoIdenticalDecodedBlobsVerified": true,
+    "source_corruptSecondDecodedBlobBlocked": true,
+    "source_secondResponse302Blocked": true,
+    "source_wrongExpectedShaBlocked": true,
+    "source_headWithoutBytesPartial": true,
+    "reinstall_originalTargetSymlinkRejectedBeforeRealpath": true,
+    "reinstall_parentSymlinkComponentRejected": true,
+    "reinstall_danglingTargetSymlinkRejected": true,
+    "reinstall_ordinaryFreshTargetStopsAtTrustedPins": true,
+    "sandbox_activeRunnerCreatesAndPassesUniqueHostMarker": true,
+    "sandbox_reverseInvisibilityFailureDetected": true,
+    "buildCatalog_initialHttpRejectedBeforeOpen": true,
+    "buildCatalog_allowedHttpsOpens": true,
+    "buildCatalog_forbiddenRedirectRejected": true,
+    "ci_ciConclusionDerivedFromSelectedRun": true,
+    "w17_validColdProvenanceAccepted": true,
+    "w17_validMainProvenanceAccepted": true,
+    "w17_unrelatedTenChecksRejected": true,
+    "w17_truncatedChecksRejected": true,
+    "w17_renamedMainChecksRejected": true,
+    "w13_unsafeW13ReplaysRetiredFailClosed": true,
+    "w13_missingUvCannotProduceVerified": true,
+    "docMap_htmlCommentLinksIgnored": true,
+    "docMap_tenRealDocMapsStillPass": true
+  },
+  "details": {
+    "runtime": {
+      "parallelOutcomes": [
+        [
+          "error",
+          "RuntimeError"
+        ],
+        [
+          "ok",
+          "/tmp/arena-w20-controls-g06vgohj/parallel-prefix"
+        ]
+      ],
+      "staleRc": 1,
+      "freshRc": 1,
+      "freshRunIds": {
+        "results": "0a02c9a5596a94f068a4d530ea02f29d",
+        "work": "e3938d9de6b99836cfe6ada2edea5dd4"
+      }
+    },
+    "native": {
+      "returnCodes": [
+        0,
+        0
+      ],
+      "diskPaths": [
+        "/tmp/arena-w11-disk-tmp-so6slktl",
+        "/tmp/arena-w20-controls-g06vgohj/native-work/native-build-deq5q1uy/arena-w11-disk-workspace-oeh3v98w",
+        "/tmp/arena-w11-disk-tmp-r7aa2o_5",
+        "/tmp/arena-w20-controls-g06vgohj/native-work/native-build-49rxk43y/arena-w11-disk-workspace-nfuph7xy"
+      ],
+      "sentinelWasCreatedByControl": true
+    },
+    "source": {
+      "realBlob": {
+        "status": "VERIFIED_SESSION_SPECIFIC",
+        "hashOk": true,
+        "sha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd",
+        "bytes": 7391,
+        "hashVerification": "decoded Git blob",
+        "allSemanticHashOk": true
+      },
+      "mocked": {
+        "identical": "VERIFIED_SESSION_SPECIFIC",
+        "corruptSecond": "BLOCKED",
+        "second302": "BLOCKED",
+        "wrongSha": "BLOCKED",
+        "head": {
+          "status": "PARTIAL",
+          "hashOk": null
+        }
+      }
+    },
+    "reinstall": {
+      "returnCodes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "ordinaryErrorTail": "ZIP SHA mismatch: d2fd474da40aecae8db34f6618038c543ab7806322ac15d0983a4f5118679d04\n"
+    },
+    "sandbox": {
+      "positiveRc": 0,
+      "negativeRc": 2,
+      "realBwrapBrowserE2E": "NOT_TESTED",
+      "controlMethod": "disposable fake bwrap records argv and, in the negative arm, simulates one internal-marker leak; no real browser launched"
+    },
+    "buildCatalog": {
+      "openCalls": 1
+    },
+    "ci": {
+      "success": "Official API metadata, check-run output, annotations and artifact sizes were recovered read-only. The latest listed workflow run id=1, branch=feature, conclusion=success; 0 failing check-run(s) for head abc. Raw job log and artifact bytes were not downloaded because their routes redirect outside the approved shell egress set. This is not W11+ validation.",
+      "failure": "Official API metadata, check-run output, annotations and artifact sizes were recovered read-only. The latest listed workflow run id=2, branch=main, conclusion=failure; 1 failing check-run(s) for head def. Raw job log and artifact bytes were not downloaded because their routes redirect outside the approved shell egress set. This is not W11+ validation."
+    },
+    "w17": {
+      "requiredColdChecks": 14,
+      "requiredMainChecks": 13
+    },
+    "w13": {
+      "scriptOutcomes": {
+        "dependency_recovery.py": {
+          "returnCode": 2,
+          "retired": true
+        },
+        "documents_data.py": {
+          "returnCode": 2,
+          "retired": true
+        },
+        "media_graphics.py": {
+          "returnCode": 2,
+          "retired": true
+        },
+        "native_engineering.py": {
+          "returnCode": 2,
+          "retired": true
+        },
+        "parallel_execution.py": {
+          "returnCode": 2,
+          "retired": true
+        },
+        "run_media_graphics.sh": {
+          "returnCode": 2,
+          "retired": true
+        }
+      }
+    },
+    "docMap": {
+      "commentOnlyLinks": [],
+      "visibleLinks": [
+        "../../README.md"
+      ]
+    }
+  },
+  "limits": "Narrow reproducible controls in disposable prefixes; fake-bwrap argv control is not real browser E2E; retired W13 replay is not re-certified; independent W18 acceptance remains external."
+}

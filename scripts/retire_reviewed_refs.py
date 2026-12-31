@@ -2,7 +2,7 @@
 """Retire reviewed AuditRepo refs from an immutable request.
 
 The command is dry-run by default. Destructive execution requires --execute.
-It performs a complete live preflight before the first DELETE and writes
+It performs a complete live preflight before the first leased deletion and writes
 machine-readable evidence throughout execution.
 """
 
@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,6 +21,49 @@ from typing import Any
 
 class RetirementError(RuntimeError):
     """Fail-closed retirement error."""
+
+
+class DuplicateJSONKeyError(ValueError):
+    """Reject parser-dependent request and retirement manifest identities."""
+
+
+def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateJSONKeyError(f"duplicate JSON object key {key!r}")
+        result[key] = value
+    return result
+
+
+def load_json_object(path: Path, label: str) -> dict[str, Any]:
+    if path.is_symlink():
+        raise RetirementError(f"{label} must not be a symbolic link: {path}")
+    try:
+        value = json.loads(
+            path.read_text(encoding="utf-8"),
+            object_pairs_hook=reject_duplicate_json_keys,
+        )
+    except (OSError, UnicodeError, json.JSONDecodeError, DuplicateJSONKeyError) as error:
+        raise RetirementError(f"invalid {label} JSON at {path}: {error}") from error
+    if not isinstance(value, dict):
+        raise RetirementError(f"{label} must be a JSON object: {path}")
+    return value
+
+
+def delete_ref_with_lease(remote: str, branch: str, expected: str, *, cwd: Path | None = None) -> None:
+    """Let Git's receive-pack enforce the exact reviewed old object ID."""
+    ref = f"refs/heads/{branch}"
+    if branch == "main" or branch.startswith("archive/"):
+        raise RetirementError(f"protected branch cannot be deleted: {branch}")
+    result = subprocess.run(
+        ["git", "push", "--porcelain", f"--force-with-lease={ref}:{expected}",
+         remote, f":{ref}"],
+        cwd=cwd, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    if result.returncode:
+        raise RetirementError(f"leased deletion rejected for {branch}: {result.stderr.strip()[:500]}")
 
 
 class GitHubClient:
@@ -90,6 +134,11 @@ class GitHubClient:
             return None
         return payload["object"]["sha"]
 
+    def delete_ref(self, branch: str, expected: str) -> None:
+        # Use the explicit repository URL; do not trust a mutable local origin.
+        # Actions checkout provides the authenticated Git transport.
+        delete_ref_with_lease(f"https://github.com/{self.repository}.git", branch, expected)
+
     def compare(self, base: str, head: str) -> dict[str, Any]:
         encoded_base = urllib.parse.quote(base, safe="")
         encoded_head = urllib.parse.quote(head, safe="")
@@ -137,13 +186,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--execute",
         action="store_true",
-        help="Perform DELETE calls after the complete preflight.",
+        help="Perform leased Git ref deletions after the complete preflight.",
     )
     return parser.parse_args()
 
 
 def load_request(request_path: Path) -> tuple[dict[str, Any], Path, dict[str, Any]]:
-    wrapper = json.loads(request_path.read_text(encoding="utf-8"))
+    wrapper = load_json_object(request_path, "retirement request")
     request_ref = wrapper.get("requestRef")
     if not request_ref:
         return wrapper, request_path, {}
@@ -154,9 +203,13 @@ def load_request(request_path: Path) -> tuple[dict[str, Any], Path, dict[str, An
     resolved = request_path.parent / ref_path.name
     if resolved == request_path or not resolved.is_file():
         raise RetirementError(f"requestRef is missing or self-referential: {request_ref}")
-    if wrapper.get("schemaVersion") != 1 or wrapper.get("execute") is not True:
+    if (
+        type(wrapper.get("schemaVersion")) is not int
+        or wrapper["schemaVersion"] != 1
+        or wrapper.get("execute") is not True
+    ):
         raise RetirementError("Execution wrapper is unsupported or disabled")
-    return json.loads(resolved.read_text(encoding="utf-8")), resolved, wrapper
+    return load_json_object(resolved, "retirement manifest"), resolved, wrapper
 
 
 def main() -> int:
@@ -202,7 +255,11 @@ def main() -> int:
         if wrapper:
             evidence["executionWrapper"] = wrapper
 
-        if manifest.get("schemaVersion") != 1 or manifest.get("execute") is not True:
+        if (
+            type(manifest.get("schemaVersion")) is not int
+            or manifest["schemaVersion"] != 1
+            or manifest.get("execute") is not True
+        ):
             raise RetirementError("Retirement request is unsupported or disabled")
 
         live_main = client.get_ref("main")
@@ -238,6 +295,8 @@ def main() -> int:
         source_branch = manifest.get("sourceBranch")
         if not source_branch:
             raise RetirementError("sourceBranch is required")
+        if source_branch == "main" or source_branch.startswith("archive/") or source_branch in retained_names:
+            raise RetirementError(f"protected/retained source branch: {source_branch}")
 
         for name in names:
             if name == "main" or name.startswith("archive/"):
@@ -308,11 +367,16 @@ def main() -> int:
                     raise RetirementError(
                         f"comparisonBase {base} is not an ancestor of current main"
                     )
+                expected_ahead = item.get("expectedAhead")
+                if type(expected_ahead) is not int or expected_ahead < 0:
+                    raise RetirementError(
+                        f"{branch} expectedAhead must be a non-negative integer"
+                    )
                 relation = client.compare(str(base), actual)
-                if relation.get("ahead_by") != item.get("expectedAhead"):
+                if relation.get("ahead_by") != expected_ahead:
                     raise RetirementError(
                         f"{branch} ahead count drifted: "
-                        f"expected {item.get('expectedAhead')}, "
+                        f"expected {expected_ahead}, "
                         f"found {relation.get('ahead_by')}"
                     )
                 actual_paths = sorted(
@@ -324,12 +388,27 @@ def main() -> int:
                         f"{branch} changed-path set drifted: "
                         f"expected {expected_paths}, found {actual_paths}"
                     )
+                replacement_numbers = item.get("replacementPullRequests", [])
+                if not isinstance(replacement_numbers, list) or any(
+                    type(number) is not int or number <= 0
+                    for number in replacement_numbers
+                ):
+                    raise RetirementError(
+                        f"{branch} replacementPullRequests must be an array of positive integers"
+                    )
+                if len(set(replacement_numbers)) != len(replacement_numbers):
+                    raise RetirementError(
+                        f"{branch} replacementPullRequests must not contain duplicates"
+                    )
                 replacements = [
-                    client.merged_pr(int(number))
-                    for number in item.get("replacementPullRequests") or []
+                    client.merged_pr(number) for number in replacement_numbers
                 ]
                 if not replacements:
                     raise RetirementError(f"{branch} has no merged replacement PR")
+                for replacement in replacements:
+                    merged = replacement.get("mergeCommit")
+                    if not merged or client.compare(merged, args.current_main).get("behind_by") != 0:
+                        raise RetirementError(f"replacement PR #{replacement['number']} is not integrated into current main")
                 record["replacementPullRequests"] = replacements
                 record["comparison"] = {
                     "base": base,
@@ -372,6 +451,39 @@ def main() -> int:
                 )
             evidence["preflight"].append(record)
 
+        def current_guard(branch: str, expected: str) -> None:
+            if client.get_ref("main") != args.current_main:
+                raise RetirementError("main moved after preflight")
+            heads = client.open_pr_heads()
+            if branch in heads:
+                raise RetirementError(f"branch acquired an open PR after preflight: {branch}")
+            live_branches = client.branch_names()
+            if live_branches - (retained_names | heads | target_names | {source_branch}):
+                raise RetirementError("unreviewed remote branches appeared after preflight")
+            if any(item.get("required") and item["branch"] not in live_branches for item in retained):
+                raise RetirementError("required retained ref disappeared after preflight")
+            if client.get_ref(branch) != expected:
+                raise RetirementError(f"head mismatch after preflight: {branch}")
+
+        def source_proof(head: str) -> list[int]:
+            encoded_head = urllib.parse.quote(f"{client.owner}:{source_branch}", safe="")
+            pull_requests = client.list_paged(f"/repos/{repository}/pulls?state=all&head={encoded_head}")
+            matching = [
+                pr["number"] for pr in pull_requests
+                if pr.get("merged_at") and pr.get("head", {}).get("sha") == head
+                and pr.get("merge_commit_sha")
+                and client.compare(pr["merge_commit_sha"], args.current_main).get("behind_by") == 0
+            ]
+            if not matching:
+                raise RetirementError(f"source branch head {head} is not the exact head of a merged PR")
+            return matching
+
+        # Validate a non-open source before deleting any target. A bad source
+        # must not produce a partial retirement merely because it was checked last.
+        source_before = client.get_ref(source_branch)
+        if source_before is not None and source_branch not in open_heads:
+            source_proof(source_before)
+
         evidence["initialBranches"] = sorted(initial_branches)
         evidence["openPullRequestHeads"] = sorted(open_heads)
         evidence["status"] = "preflight-passed"
@@ -384,63 +496,57 @@ def main() -> int:
 
         for record in evidence["preflight"]:
             branch = record["branch"]
-            status, _ = client.request(
-                "DELETE", client.ref_path(branch, plural=True), allow=(204,)
-            )
-            if status != 204:
-                raise RetirementError(f"deletion returned {status} for {branch}")
+            current_guard(branch, record["head"])
+            archive = record.get("archivePreservation")
+            if archive and client.get_ref(archive["archiveRef"]) != archive["archiveHead"]:
+                raise RetirementError(f"archive-preserved head changed after preflight: {branch}")
+            client.delete_ref(branch, record["head"])
             evidence["deleted"].append(
                 {"branch": branch, "head": record["head"]}
             )
             write_evidence()
+            if archive and client.get_ref(archive["archiveRef"]) != archive["archiveHead"]:
+                raise RetirementError(f"archive-preserved head changed during deletion: {branch}")
 
         source_head = client.get_ref(source_branch)
         if source_head is None:
             evidence["alreadyAbsent"].append(source_branch)
-        elif source_branch in open_heads:
+        elif source_branch in client.open_pr_heads():
             evidence["deferredSourceBranch"] = {
                 "branch": source_branch,
                 "head": source_head,
                 "reason": "Source branch still owns an open pull request.",
             }
         else:
-            encoded_head = urllib.parse.quote(
-                f"{client.owner}:{source_branch}", safe=""
-            )
-            pull_requests = client.list_paged(
-                f"/repos/{repository}/pulls?state=all&head={encoded_head}"
-            )
-            matching_merged = [
-                pr
-                for pr in pull_requests
-                if pr.get("merged_at")
-                and pr.get("head", {}).get("sha") == source_head
-            ]
-            if not matching_merged:
-                raise RetirementError(
-                    f"source branch head {source_head} is not the exact head "
-                    "of a merged PR"
-                )
-            client.request(
-                "DELETE", client.ref_path(source_branch, plural=True), allow=(204,)
-            )
+            if source_head != source_before:
+                raise RetirementError("source branch head changed after preflight")
+            matching_merged = source_proof(source_head)
+            current_guard(source_branch, source_head)
+            client.delete_ref(source_branch, source_head)
             evidence["deleted"].append(
                 {
                     "branch": source_branch,
                     "head": source_head,
                     "mode": "merged-maintenance-source",
-                    "pullRequests": [pr["number"] for pr in matching_merged],
+                    "pullRequests": matching_merged,
                 }
             )
+            write_evidence()
 
         for branch in names:
             if client.get_ref(branch) is not None:
                 raise RetirementError(f"absence verification failed for {branch}")
-        if source_branch not in open_heads and client.get_ref(source_branch) is not None:
+        if source_branch not in client.open_pr_heads() and client.get_ref(source_branch) is not None:
             raise RetirementError(
                 f"absence verification failed for source branch {source_branch}"
             )
 
+        if client.get_ref("main") != args.current_main:
+            raise RetirementError("main moved during execution")
+        for record in evidence["preflight"]:
+            archive = record.get("archivePreservation")
+            if archive and client.get_ref(archive["archiveRef"]) != archive["archiveHead"]:
+                raise RetirementError(f"archive-preserved head changed during execution: {record['branch']}")
         final_branches = client.branch_names()
         current_open_heads = client.open_pr_heads()
         allowed_after = retained_names | current_open_heads

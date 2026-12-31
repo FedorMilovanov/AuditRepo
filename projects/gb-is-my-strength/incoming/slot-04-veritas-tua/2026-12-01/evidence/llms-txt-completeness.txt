@@ -1,0 +1,43 @@
+THE TWO DISCOVERY FILES
+  llms.txt         56 URLs
+  sitemap.xml     104 <loc>
+  sitemap -> llms  49 pages the sitemap advertises that llms.txt omits
+  llms -> sitemap   0 llms.txt URLs absent from the sitemap
+
+SERIES PARTS: declared vs listed in llms.txt
+  nagornaya             5 parts  5 listed
+  dzhon-gill            6 parts  5 listed  absent 1
+  pastor-series         9 parts  9 listed
+  hard-texts            6 parts  2 listed  absent 4
+  russian-baptism      10 parts 10 listed
+  genesis-6             6 parts  0 listed  absent 6
+  teen-double-life      7 parts  0 listed  absent 7
+  apostasy-series       5 parts  0 listed  absent 5
+  TOTAL                54 parts 31 listed, 23 absent
+
+WHOLE SERIES WITH NO LINE IN llms.txt
+  genesis-6            6 parts, 0 in llms.txt
+  teen-double-life     7 parts, 0 in llms.txt
+  apostasy-series      5 parts, 0 in llms.txt
+  -> 18 pages advertised to no machine, and all of them are in sitemap.xml
+
+PREMISES CLEARED (checked, not assumed)
+  sitemap <loc> with no producer in the tree : 0 of 104
+  two sitemaps, 3 shared URLs         : 2 same instant, 1 genuinely different
+     DIFFERENT  https://gospod-bog.ru/articles/20-antisovetov-pastoru/
+                sitemap.xml=2026-05-21T20:09:05+00:00  pastor=2026-08-02T00:00:00+03:00  (72 days)
+
+llms.txt self-declared date : 2026-10-24
+  last commit to the file   : 2026-10-29 (d19c4c781)
+  pages that existed BEFORE that commit and are still absent:
+       apostasy series  added 2026-10-03, 5 parts, 0 listed
+       teen series      added 2026-09-09, 7 parts, 0 listed
+       genesis-6        added 2026-07-24, 6 parts, 0 listed
+  -> the file was edited after these pages existed and did not learn them.
+  What WAS added on 2026-10-29: one series line pointing at /otstupniki/,
+  describing the series by count — not one of its five parts by URL.
+
+control A — whole series really are missing, not just parts : OK (3 series, 18 pages)
+control B — the gap is in llms.txt, not in the build      : OK (0 sitemap orphans)
+control C — at least one date clash survives timezones   : OK (1 of 3 shared URLs)
+control D — the omission set is non-empty and is a subset : OK (23 absent parts, all in sitemap: True)

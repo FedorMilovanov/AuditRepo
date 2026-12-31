@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "2026-12-15-w20d-1",
+  "generatedAt": "2026-12-15T19:51:49Z",
+  "purpose": "Close the late independent W20C cleanup-identity control, record the independent positive W13 dependency-recovery result, and check the W20D staged tree against the actual new AuditRepo MAIN without leaving the PR #762 writer lane.",
+  "repository": "FedorMilovanov/AuditRepo",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "baseHead": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "headShaAtPackageBuild": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "actualMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "expectedMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "deliveryPullRequest": 762,
+  "newPullRequestOpened": false,
+  "newWriterOrBranchOpened": false,
+  "historicalArtifacts": "W11–W20C packages frozen; no historical manifest, patch or JSON receipt rewritten. Only active W16/W20C reports, README and Guide received additive dated W20D routing. CORE/Operating Model/validator/workflows untouched.",
+  "patch": {
+    "path": "verification/arena-w20d-cleanup-identity-2026-12-15/W20D_CHANGES.patch",
+    "diffCommand": "git diff --cached --binary --full-index --no-renames db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3 -- . ':(exclude)verification/arena-w20d-cleanup-identity-2026-12-15/W20D_CHANGES.patch' ':(exclude)verification/arena-w20d-cleanup-identity-2026-12-15/manifest.json' ':(exclude)verification/arena-w20d-cleanup-identity-2026-12-15/results/check-summary.json' ':(exclude)verification/arena-w20d-cleanup-identity-2026-12-15/results/main-integration.json' ':(exclude)verification/arena-w20d-cleanup-identity-2026-12-15/results/patch-verify.json' ':(exclude)verification/arena-w20d-cleanup-identity-2026-12-15/results/pr-intersections.json'",
+    "selfExcluded": true,
+    "patchBytes": 102567,
+    "patchSha256": "3ffca4d37baef7417b8a6bcf3cd39801e368266b683253a836086c5fcc1f0bbd"
+  },
+  "lateIndependentControls": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/late-comments.json",
+    "ids": [
+      7747002219,
+      7747047017
+    ],
+    "readFully": true,
+    "positiveW13RecoveryReceiptSha256": "ee28813d3247af72ddfac38d510e18bbf57594a9a551388192c716c48ad38e1e",
+    "positiveW13RecoveryStatus": "VERIFIED_SESSION_SPECIFIC",
+    "closedDefect": "atexit cleanup deleted a replacement empty file by saved path without reserved-descriptor inode identity"
+  },
+  "cleanupIdentity": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/cleanup-identity.json",
+    "ok": true,
+    "controls": {
+      "sourceBindsFstatLstatIdentity": true,
+      "emptyReplacementPreserved": true,
+      "symlinkReplacementPreserved": true,
+      "ordinaryCleanupStillWorks": true,
+      "successfulReceiptPreserved": true,
+      "writeRefusesReplacement": true,
+      "coldStartSyntax": true
+    }
+  },
+  "repositoryGates": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/repository-gates.json",
+    "ok": true,
+    "gates": {
+      "validatorPass": true,
+      "artifactAdmissionPass": true,
+      "structurePass": true,
+      "workflowSyntaxPass": true,
+      "sevenRootRegressionsPass": true,
+      "cleanupIdentityRegressionPass": true,
+      "stagedWhitespacePass": true
+    }
+  },
+  "boundaryControls": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/boundary-controls.json",
+    "ok": true,
+    "controls": {
+      "protectedFilesUntouched": true,
+      "coreAndOperatingModelUntouched": true,
+      "workflowsUntouched": true,
+      "validatorAndRootRegressionsUntouched": true,
+      "historicalJsonReceiptsUntouched": true,
+      "historicalPatchesAndManifestsUntouched": true,
+      "onlyAuthorizedPathsChanged": true,
+      "oneOpenDeliveryPr": true,
+      "mainUnchanged": true,
+      "noDriveContentCommitted": true
+    }
+  },
+  "mainIntegration": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/main-integration.json",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "cleanMergeTree": true,
+    "mergedTreeAtReceipt": "accc4c86eae61d0599eb4a0fb70bbff0e2f0a628",
+    "finalExactHeadRecheck": "PENDING_AFTER_COMMIT",
+    "rebaseOrMerge": false
+  },
+  "patchVerify": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/patch-verify.json",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "mismatches": 0,
+    "patchSha256": "3ffca4d37baef7417b8a6bcf3cd39801e368266b683253a836086c5fcc1f0bbd"
+  },
+  "openPrRecheck": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/pr-intersections.json",
+    "ok": true,
+    "openPrCount": 22,
+    "externalOpenPrCount": 21
+  },
+  "state": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/state.json",
+    "upstream": "origin/arena/c13e3c10-auditrepo",
+    "remoteDeliveryHeadBeforeNewCommit": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+    "pullRequest": {
+      "headRefOid": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+      "mergeStateStatus": "BEHIND",
+      "mergeable": "MERGEABLE",
+      "reviewDecision": "",
+      "state": "OPEN",
+      "title": "Arena W16–W20C: deliver accessible accumulated tooling to MAIN"
+    }
+  },
+  "previousExactHeadCI": [
+    {
+      "name": "preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "id": 152784928081
+    },
+    {
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "id": 152784927538
+    }
+  ],
+  "checkSummary": {
+    "receipt": "verification/arena-w20d-cleanup-identity-2026-12-15/results/check-summary.json",
+    "ok": true,
+    "status": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING exact-head CI for the new W20D commit, final-tree merge-tree recheck, real-agent submissions, independent W18/W16 acceptance and independent integrator review/merge",
+  "crossAgentTransfer": "NOT_TESTED",
+  "causalAttribution": "NOT_TESTED",
+  "policyReplayMultiplier": 12.5,
+  "policyReplayClassification": "POLICY_REPLAY_ONLY",
+  "realAgentValidation": {
+    "status": "PENDING",
+    "submissionCount": 0,
+    "empiricalEfficiencyClaimed": false
+  },
+  "changedFiles": [
+    {
+      "path": "README.md",
+      "action": "modified",
+      "sourceGitBlobSha": "6a26e18bfe32277c37b0fbde38c1a1eeff5363d1",
+      "sourceSha256": "0448a3a83fe4aaad10ef326c404533c211bca2a2952b02537bbd4aadaac80897",
+      "finalGitBlobSha": "1758e4f33de888a84f4dce29a182d6f39ce50fed",
+      "finalSha256": "8b4fe8098d724247dc00ec0faab5a3a5032c181af25e9ab6bf74d3a4a74f906c"
+    },
+    {
+      "path": "references/ARENA_AGENT_MASTER_PROMPT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "ccdc2afaa6fb48d570b45e9c395af9026eeb7cc7",
+      "sourceSha256": "af3da66b81cc5f49df952f504328135450d7de970570261a13d9a262ee67d473",
+      "finalGitBlobSha": "f4dfeeb1ff6b758bab1029b86a5207a9d0122b67",
+      "finalSha256": "f4b058d1e5e8cd9fe3c6100cc8a2eb72c00213a12458cf1c146d38647ab12ce1"
+    },
+    {
+      "path": "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "1cd8ecbfe7a69de3da66578f29caf0c58a277264",
+      "sourceSha256": "ec2c787cde12e72371c6f01280901e52d30820d6125f6a2d9ec3ef142b0c0732",
+      "finalGitBlobSha": "6bcaeb30919757d4ee72c6281c9848895e6304b5",
+      "finalSha256": "a1f7aa33421ef3ec715ad5121e4da23b1aaca99a88c3a1e50b03553b705d826f"
+    },
+    {
+      "path": "verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py",
+      "action": "modified",
+      "sourceGitBlobSha": "36bdf1adf29c5264cffd70960ade1354a98c5849",
+      "sourceSha256": "a6f535f851db5a3ff44ebfd8093857268e50608a61debea091478b289e4d3525",
+      "finalGitBlobSha": "baaa311a63df94517cde44eb114e53cb6a9d4266",
+      "finalSha256": "179854eabe4cd1a3e367a0b65560eb3f80ff78904b0c4bb7da4739180d42c87b"
+    },
+    {
+      "path": "verification/arena-w20c-serialized-integration-2026-12-15/REPORT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "2e71f460cf7b237c92336228e4d23b53dd49504c",
+      "sourceSha256": "5db855aac66579fd42158b03521b2da4ef5d9587fd130733675099b858320f76",
+      "finalGitBlobSha": "9bbed2f95e590c64c5429d8c8bee8ebfb027a587",
+      "finalSha256": "9d729c6d7d8131758b948dd6ca36c9aee444f9cb92f08144658427da8e567577"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/REPORT.md",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "cfddf8b1dc069d3526aff75126646348684109f9",
+      "finalSha256": "de5b6b2649ea357e27dd614e41ed7d401baa79218d4eb7dd4b3490c3bf326838"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/W20D_CHANGES.patch",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/build_manifest.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "13db8a22385db2b4c52eb14f6e87278bdacbd1a8",
+      "finalSha256": "75083e1f7956d4b3e11f19576c5f10309b4d56bbe61bad0c5f09ea8b66727951"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/check_pr_intersections.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "82210fc5ba49f90659f66512942038985c758dae",
+      "finalSha256": "c219a344bf65a54318436b1f553134ebddc377ee5af431f7854a9706b7b686a1"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/manifest.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/record_main_integration.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "44ff76bb77c896661d1acb1594a8214f4fb4b581",
+      "finalSha256": "347790f486e9652b0e8a877a20b5c1d7fec48fe6ead35ad66f5359f3ac256349"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/boundary-controls.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "29d4f47b089bbe49c6202f5a7c9c7f9684ebbe3e",
+      "finalSha256": "dabe48b60128a69010a2b5c09251e6e4b4b1c7d044bcd1cac75df9e5bbbf04b6"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/check-summary.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/cleanup-identity.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "67a0c4c45969c054ec85827648e70fd114dc73d1",
+      "finalSha256": "973c27c6f81dcff01daea6586ace875800230f3d43cdab73c97da24539eaadb3"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/late-comments.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "be221484234c36d666fbcf7e86b1ce3761b97ff9",
+      "finalSha256": "357fbd2780a94e36cfaee5265a55119e37989f5f233f4e6a47e032f01ea540ce"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/main-integration.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/patch-verify.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/pr-intersections.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/repository-gates.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "29133f5337bcc8dd2bf0421bf285709dc0e13de3",
+      "finalSha256": "3618ffabf45ae560326799c0745d1997d757710695c05e4ff5b27ecaeae8dc3c"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/results/state.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "3e472c2f41f380e1ba05eb4443bde53f1ded963f",
+      "finalSha256": "7b346b884a7721c81b5d21e47c81933d61e533a624fc85918052bc03bdefc8c2"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/run_all.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "63a36d9c630bc2ba3aa4c9ee02302fb69e666c5c",
+      "finalSha256": "4acdb60fa59846a28834412dbbc847d222605898f326a769fce0bad4ef83a4fd"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/run_check_summary.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "9bbc028e455180147ce23c227bfe77c3ef3666a6",
+      "finalSha256": "c5103fac98dee7d946ef19bfb0b07cf05f5585ee10ae351e3ab9db0cd4b612b9"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/scripts/test_cleanup_identity.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "f3585cfeec99d8515d68c4e6f886fafe78acdd70",
+      "finalSha256": "38ae9a3689edae5c5eb1f1f0f01cdfe8a6a45acb59cc7e35e51eb8cfbda0893e"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/verify_patch.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "310fbc0c0a41abb27844e7641fb890327e67c996",
+      "finalSha256": "60c35a785f7699ac9eccbec911bd58ec3424c237efdb6ea5e28f822d70579657"
+    },
+    {
+      "path": "verification/arena-w20d-cleanup-identity-2026-12-15/w20d_common.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "3b068889a2a1c28d4ad030339eb08defaad95d56",
+      "finalSha256": "2c3ab0c8db656783f1b7b8d277e370e65f2ef28940eceed777d95bef196dbf79"
+    }
+  ],
+  "changedFileCount": 25,
+  "validationCommands": [
+    "python3 verification/arena-w20d-cleanup-identity-2026-12-15/run_all.py",
+    "python3 verification/arena-w20d-cleanup-identity-2026-12-15/check_pr_intersections.py",
+    "python3 verification/arena-w20d-cleanup-identity-2026-12-15/verify_patch.py",
+    "python3 verification/arena-w20d-cleanup-identity-2026-12-15/record_main_integration.py",
+    "python3 verification/arena-w20d-cleanup-identity-2026-12-15/run_check_summary.py",
+    "python3 verification/arena-w20d-cleanup-identity-2026-12-15/build_manifest.py",
+    "python3 -m unittest discover -s verification/arena-w20d-cleanup-identity-2026-12-15/scripts -p 'test_*.py' -v",
+    "python3 scripts/validate_audit_repo.py",
+    "git apply --check verification/arena-w20d-cleanup-identity-2026-12-15/W20D_CHANGES.patch   # from clean worktree at db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3"
+  ],
+  "finalLimitations": [
+    "W20D is a narrow local safety correction after two late independent controls; it does not claim W18/W16 independent acceptance, live-agent validation or product acceptance.",
+    "The positive real W13 dependency recovery is a narrow independent result from a synthetic base prefix; it is not a full Runtime Manager restore, browser/sandbox E2E, hosted CI or merge certificate.",
+    "W19 causal attribution remains NOT_TESTED and 12.5x remains deterministic policy replay only; real-agent validation remains PENDING with zero valid submissions.",
+    "AuditRepo MAIN moved to c4306861d2d6da31cc1f8eb25ef239fbea2739f5 after PR #764 merged; PR #762 is BEHIND but the staged-tree merge-tree against new MAIN is clean. No rebase, merge, force-push or direct MAIN write was performed.",
+    "Exact-head hosted CI for the new commit and the final-tree merge-tree recheck are external post-commit gates, not a stop for independent mission work.",
+    "CORE, Operating Model, validator, root regression suites and workflows were not edited; other open PRs and Product lanes remained read-only."
+  ]
+}

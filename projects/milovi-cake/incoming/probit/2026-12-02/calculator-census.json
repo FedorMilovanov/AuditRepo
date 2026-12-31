@@ -1,0 +1,77 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "config": {
+  "source": "js/main.js CAKE_CONFIGS (L348-351)",
+  "biscuit": {
+   "pricePerKg": 2800,
+   "weightMin": 2,
+   "weightMax": 10,
+   "weightStep": 0.5
+  },
+  "bento": {
+   "fixedPrice": 1600,
+   "qty": true
+  },
+  "bentomaxi": {
+   "fixedPrice": 3000,
+   "qty": true
+  },
+  "cake3d": {
+   "pricePerKg": 5000,
+   "weightMin": 3,
+   "weightMax": 15,
+   "weightStep": 0.5
+  }
+ },
+ "runtimeProbe": {
+  "method": "Chromium 158, :8081, 390x844 and 1440x900; real clicks on #calcWeightPlus/#calcWeightMinus, then addCalcToCart() and openCart()",
+  "minWeightEnforced": {
+   "biscuit": "2 kg, minus button disabled at the floor",
+   "cake3d": "3 kg, minus button disabled at the floor"
+  },
+  "stepping": {
+   "biscuit": [
+    "2",
+    "2.5",
+    "3",
+    "3.5",
+    "3",
+    "2.5"
+   ],
+   "cake3d": [
+    "3",
+    "3.5",
+    "4",
+    "4.5",
+    "4",
+    "3.5"
+   ]
+  },
+  "arithmetic": {
+   "biscuit2": "5 600 = 2800 x 2 (result element and collapsed bar agree)",
+   "biscuit2.5": "7 000 = 2800 x 2.5",
+   "biscuit3": "8 400 = 2800 x 3",
+   "cake3d3": "~ 15 000 = 5000 x 3",
+   "cake3d4": "~ 20 000 = 5000 x 4"
+  },
+  "cartHandoff": {
+   "cake3d4kg": {
+    "cartLine": "3D Торт | 5 000 ₽/кг | 4 кг | 20 000 ₽",
+    "total": "20 000 ₽"
+   },
+   "bento2": {
+    "cartLine": "Бенто торт | 1 600 ₽ | 2 шт. | 3 200 ₽",
+    "total": "3 200 ₽"
+   },
+   "storageKey": "3:regular:Молочная девочка:Базовый декор",
+   "qty": 4
+  }
+ },
+ "verdict": "PASS - the calculator, its per-type minimums and the cart arithmetic agree with js/main.js and with each other",
+ "nit": {
+  "title": "The preliminary-price marker is applied to one product family and not the other",
+  "detail": "3D results render with a tilde ('~ 15 000 ₽', '~ 20 000 ₽'); biscuit results render without one ('5 600 ₽', '7 000 ₽'), although both are exact multiplications and both carts carry the same caveat 'Окончательная цена согласовывается после обсуждения декора'.",
+  "impact": "cosmetic; a reader cannot tell whether the tilde means 'rounded' or 'this family is negotiable'",
+  "fix": "either drop the tilde or apply it to every pre-discussion price, and say once in the summary what it means"
+ }
+}

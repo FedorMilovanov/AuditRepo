@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "aliases": {
+    "MC-LIGHTHOUSE-TBT-DIVERGENCE-001": {
+      "status": "retired",
+      "reason": "2026-11-21 narrowed into MC-MOBILE-PERF-BUDGET-001; that investigation closed as completed on 2026-12-09 (Milovi_Cake #100). Historical disposition retained in CLOSURE_LEDGER.md; strict lab budgets and field p75 are not certified."
+    },
+    "MC-WEBKIT-RESILIENCE-001": {
+      "status": "retired",
+      "reason": "PR #107 (9d623c0d) merged and PR #181 (174524cc) resolved WebKit cart/gallery test overload without retries or weakened contracts; Browser compatibility passed all 4 WebKit and 2 Firefox jobs on PR #182 (ccb2972f -> main@8c67865d)."
+    },
+    "MC-MOBILE-PERF-BUDGET-001": {
+      "status": "retired",
+      "reason": "2026-12-09 terminal investigation completed (Milovi_Cake #100); no repeatable specific LCP runtime cause supported. See CLOSURE_LEDGER.md, terminal performance disposition. Measured residual is not a mandatory active work unit; strict lab budgets and field p75 remain unproven."
+    },
+    "MC-CART-CAPACITY-AUTHORITY-001": {
+      "status": "retired",
+      "reason": "2026-12-09 Product #222 merged and released as 1f885befe465603755ac9c5a827a2ace046234c9; exact-head and resulting-main browser QA, Pages artifact and live release smoke PASS. See CLOSURE_LEDGER.md, cart identity and final root contracts."
+    }
+  }
+}

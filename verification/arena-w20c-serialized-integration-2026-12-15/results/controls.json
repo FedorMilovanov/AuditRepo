@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "2026-12-15-w20c-controls-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "generatedAt": "2026-12-15T18:12:24Z",
+  "baseHead": "eaf9dc1384a3eff1355df090e5d106dc57209399",
+  "controlCount": 35,
+  "controls": {
+    "state_allOwnerDirectivesRead": true,
+    "state_lateIndependentControlsRead": true,
+    "state_writerLeaseSerialized": true,
+    "state_integrationDecisionNarrow": true,
+    "state_actualStateMatches": true,
+    "state_pr762OpenAtExpectedHead": true,
+    "state_mainReconciledAndMergeTreeClean": true,
+    "state_assistantHeadAndPatchExact": true,
+    "state_otherLaneHeadsRead": true,
+    "state_activeCiRecorded": true,
+    "boundaries_protectedFilesUntouched": true,
+    "boundaries_noNewRegistryOrCommandDoc": true,
+    "boundaries_noHistoricalJsonReceiptsModified": true,
+    "boundaries_noHistoricalPatchOrManifestModified": true,
+    "boundaries_oneOpenDeliveryPr": true,
+    "boundaries_noDriveContentCommitted": true,
+    "boundaries_mainUnchanged": true,
+    "documentation_allEditedDocsAdditive": true,
+    "documentation_w20cDatedCorrectionsPresent": true,
+    "documentation_w20cReportLinksResolve": true,
+    "dependencyRecovery_safeExtensionStaticContract": true,
+    "dependencyRecovery_freshPrefixCreatesOnlyOwnExtension": true,
+    "dependencyRecovery_existingExtensionRejected": true,
+    "dependencyRecovery_symlinkBaseRejected": true,
+    "w19Methodology_w19ActiveCheckersRefuseCertification": true,
+    "w19Methodology_w19HistoricalReceiptsUnchanged": true,
+    "coldStartOutput_historicalReceiptRejected": true,
+    "coldStartOutput_cliOutRejectsHistoricalReceipt": true,
+    "coldStartOutput_privatePartialReceiptExclusive": true,
+    "coldStartOutput_parallelReservationExclusive": true,
+    "coldStartOutput_reservedDescriptorRejectsReplacement": true,
+    "receiptWriters_w20ReceiptWriterSafe": true,
+    "w13Import_w13ImportsFailClosedBeforeDestruction": true,
+    "validatorMethodology_realAgentValidatorSeparatesSelfDeclaration": true,
+    "prHunkOwnership": true
+  },
+  "gates": {
+    "validatorPass": true,
+    "artifactAdmissionPass": true,
+    "structurePass": true,
+    "workflowSyntaxPass": true,
+    "sevenRegressionsPass": true,
+    "stagedWhitespacePass": true
+  },
+  "details": {
+    "state": {
+      "laterCommentIds": [
+        7743329859,
+        7743347221,
+        7743372676
+      ],
+      "lateControlsRecorded": true,
+      "assistantPatchSha256": "cdb15bd1422c2cb3bcbee50aadd6b4bc28404d3e342ad36e52ec121427ce30d4",
+      "gbMain": "7de3dfafc06a7b47a8902dd52b565997db2fbcff",
+      "pr763Head": "a7d79c36582e6623c8f59a00a22240c6fe77a3cb",
+      "pr764Head": "7dac7b80b2244fec30d1e3372bef2832b802fb68",
+      "aheadBehind": "1\t91",
+      "mergeTreeClean": true,
+      "mergeTreeOutputHead": "6b2dcfae406526d14b1f71b57035c8e09fe884e8",
+      "pr762Mergeable": "MERGEABLE",
+      "pr762MergeStateStatus": null,
+      "checkRunConclusions": [
+        "success",
+        "success"
+      ]
+    },
+    "boundaries": {
+      "protected": [],
+      "coreOrOperatingModel": [],
+      "workflows": [],
+      "historicalReceipts": [],
+      "immutable": [],
+      "openPrNumbers": [
+        762
+      ]
+    },
+    "documentation": {
+      "docsAdditiveOnly": {
+        "references/ARENA_AGENT_MASTER_PROMPT.md": true,
+        "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md": true,
+        "verification/arena-w13-capability-discovery-2026-12-13/REPORT.md": true,
+        "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md": true,
+        "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md": true,
+        "verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md": true,
+        "verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md": true,
+        "verification/arena-w20b-late-comments-2026-12-15/REPORT.md": true
+      },
+      "phrases": {
+        "w13": true,
+        "w16": true,
+        "w19": true,
+        "w20": true,
+        "w20b": true,
+        "runtime": true,
+        "guide": true,
+        "guideLateControls": true,
+        "w13ImportAmendment": true,
+        "w16DescriptorAmendment": true,
+        "w20ProtocolCorrection": true,
+        "w20ReportLateControls": true,
+        "w20cLateControls": true
+      },
+      "brokenLinks": []
+    },
+    "dependencyRecovery": {
+      "freshPrefix": "/tmp/arena-w20c-controls-w13w122k/fresh",
+      "existingPrefix": "/tmp/arena-w20c-controls-w13w122k/existing",
+      "symlinkBase": "/tmp/arena-w20c-controls-w13w122k/alias",
+      "networkReplay": "NOT_TESTED"
+    },
+    "w19Methodology": {
+      "runAllRc": 1,
+      "summaryRc": 1,
+      "runAllStatus": "PARTIAL",
+      "summaryStatus": "PARTIAL",
+      "receiptDir": "/tmp/arena-w20c-controls-w13w122k/w19-receipts"
+    },
+    "coldStartOutput": {
+      "cliRc": 1,
+      "cliStderrTail": "refusing to overwrite tracked historical evidence: /home/user/AuditRepo/verification/arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json\n",
+      "parallelOutcomes": [
+        [
+          "ok",
+          "/tmp/arena-w20c-controls-w13w122k/parallel.json"
+        ],
+        [
+          "error",
+          "refusing to overwrite existing output: /tmp/arena-w20c-controls-w13w122k/parallel.json"
+        ]
+      ],
+      "replacementSentinelPreserved": true
+    },
+    "receiptWriters": {
+      "w20_common": {
+        "defaultFreshTemp": true,
+        "trackedRequiresAllowance": true
+      },
+      "w20b_common": {
+        "defaultFreshTemp": true,
+        "trackedRequiresAllowance": true
+      }
+    },
+    "w13Import": {
+      "moduleOutcomes": {
+        "documents_data.py": true,
+        "media_graphics.py": true,
+        "native_engineering.py": true,
+        "parallel_execution.py": true
+      },
+      "interceptedRmtreeCalls": [],
+      "realSharedPathsCreated": false
+    },
+    "validatorMethodology": {
+      "blockedRc": 1,
+      "blockedEligible": false,
+      "blockedVerified": 11,
+      "blockedSelfDeclared": 12,
+      "blockedLocalRecomputeUnit01": "BLOCKED",
+      "positiveRc": 0,
+      "positiveEligible": true,
+      "positiveVerified": 12,
+      "liveAgentResult": false
+    }
+  },
+  "gateDetails": {
+    "commands": {
+      "validator": {
+        "args": [
+          "python3",
+          "scripts/validate_audit_repo.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO VALIDATION: PASS\n",
+        "stderrTail": ""
+      },
+      "artifactAdmission": {
+        "args": [
+          "python3",
+          "scripts/check_artifact_admission.py",
+          "--changed-paths",
+          "/tmp/tmpjx8g90z5.txt"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION: PASS\n",
+        "stderrTail": ""
+      },
+      "structure": {
+        "args": [
+          "python3",
+          "scripts/check_auditrepo_structure.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO STRUCTURE CHECK: PASS\n",
+        "stderrTail": ""
+      },
+      "workflowSyntax": {
+        "args": [
+          "python3",
+          "scripts/check_workflow_syntax.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT: PASS (6 workflows; PyYAML 6.0.3 checksum verified)\n",
+        "stderrTail": ""
+      }
+    },
+    "regressions": {
+      "check_artifact_admission_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/check_artifact_admission_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION REGRESSION: PASS\n",
+        "stderrTail": "fatal: bad object ffffffffffffffffffffffffffffffffffffffff\n"
+      },
+      "check_auditrepo_structure_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/check_auditrepo_structure_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO STRUCTURE REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "check_workflow_syntax_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/check_workflow_syntax_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "matrix_coverage_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/matrix_coverage_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "matrix coverage regression tests: PASS\n",
+        "stderrTail": ""
+      },
+      "retire_reviewed_refs_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/retire_reviewed_refs_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO REF RETIREMENT REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "scaffold_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/scaffold_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "Created project scaffold: /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project\nCreated:\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/evidence/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/artifacts/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/README.md\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/REPORT.md\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/commands.log\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/comment-on-OTHER-AGENT-BUG-ID.md  ← SAMPLE\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/proposal-TARGET-BUG-ID.md        ← SAMPLE\n/tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/reverify/CURRENT_HEAD_REVERIFY_2026-08-06_1e57c6b.md\n/tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nAUDITREPO SCAFFOLD REGRESSION: PASS\n",
+        "stderrTail": "en: '.'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-02-31'\nERROR: date must use zero-padded YYYY-MM-DD format: '2026-8-6'\nERROR: date must be a real YYYY-MM-DD value: 'not-a-date'\nERROR: project not found: /tmp/auditrepo-scaffold-e7_xcojr/projects/no-such-project\nERROR: retirement review already exists and will not be overwritten: /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-13-99'\nERROR: project not found: /tmp/auditrepo-scaffold-e7_xcojr/projects/no-such-project\n"
+      },
+      "validate_audit_repo_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/validate_audit_repo_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO VALIDATOR REGRESSION: PASS\n",
+        "stderrTail": ""
+      }
+    },
+    "whitespace": {
+      "args": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":(exclude)verification/arena-w20c-serialized-integration-2026-12-15/W20C_CHANGES.patch"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    "changedPathCountFromMain": 483
+  },
+  "limits": "Serialized integration and narrow output-contract controls only. Full online W13 restore, real bwrap/browser E2E, live-agent validation, independent W18 acceptance and integrator review remain external/NOT_TESTED/PENDING."
+}

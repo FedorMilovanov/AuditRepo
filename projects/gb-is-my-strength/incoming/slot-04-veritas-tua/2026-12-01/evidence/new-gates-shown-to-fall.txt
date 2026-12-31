@@ -1,0 +1,45 @@
+A. mutation entries
+   gate 71  five-carriers-of-one-number-and-the-guard-that-reads-neither.py entry:yes result:yes
+   gate 72  offline-fallback-tells-the-reader-the-page-does-not-exist.py entry:yes result:yes
+   gate 73  publication-date-in-two-components-with-no-meeting-place.py entry:yes result:yes
+
+B. the mutated gates are still live
+   gate 71  script on disk: yes registered: yes
+   gate 72  script on disk: yes registered: yes
+   gate 73  script on disk: yes registered: yes
+
+C. what the record says it did not cover
+   numbered gates in the script: 17 (70..86)
+   mutated: 3   unmutated: 14
+   the record claims unmutated: 14
+
+OK: 3 of the 17 numbered gates are shown to fall, one per class, and
+    the record states the 14 it does not cover — which is §2e's caveat,
+    kept true instead of left standing.
+
+--- mutation, run 2026-12-01 ---
+MUTATIONS.md restored after each run.
+
+1. claim «не мутировано: 9» where the script has 14   -> exit 1
+       C: the record says 9 unmutated, the script has 14
+2. delete the gate 72 section                          -> exit 1
+       A: 2 of 3 gates have an entry with a result (gate 71, gate 73)
+3. restore                                             -> exit 0
+
+Two errors in this gate, found by its first runs:
+  - «gate 71» as a plain string is present, but the SCRIPT names were written
+    without .py, so every entry read as missing until MUTATIONS.md was fixed
+    to carry the full filename — the gate was right and the document was not;
+  - the «exit 1» proof was searched within 400 characters of the heading.
+    Gate 73's section records TWO mutations before it reports exit 1, so the
+    window cut off its own evidence and the gate reported it missing. The
+    window is now the gate's own section, bounded by the next heading.
+
+--- mutation, run 2026-12-01 (second pass, after gate 87 was registered) ---
+The record said 14 unmutated; registering gate 87 made it 18 numbered gates,
+so the true number became 15. The full run caught this, not review:
+
+  RESULT: 88 passed, 1 failed, 0 skipped, 0 not run
+  C: the record says 14 unmutated, the script has 15
+
+MUTATIONS.md corrected to 15 -> gate 87 exit 0, full run 89/0.

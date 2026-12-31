@@ -1,0 +1,21 @@
+data/scripture-search-index.json — scaffolding phrase in occurrences[].context
+input file: {"searchManifest": "data/search-manifest.json", "pageOwnership": "migration/page-ownership.json", "bibleRegistry": "data/bible/books.json", "bibleResolver": "sr
+
+A  оговорка «…без сверки локатора»     occurrences=  30  urls=8
+B  точная базовая фраза                occurrences=  29  urls=7
+C  «прямые цитаты не приводятся…»      occurrences=  31  urls=9
+D  любое «Первоисточник»               occurrences=  36  urls=10
+
+Route breakdown for definition A (the defect):
+    9  /articles/serdce-i-duh/
+    8  /articles/novoe-serdce/
+    7  /articles/osvobozhdennoe-serdce/
+    2  /articles/serdce-ne-v-odinochku/
+    1  /articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/
+    1  /articles/serdce-i-iskushenie/
+    1  /articles/serdce-i-sokrovishche/
+    1  /articles/serdce-i-yazyk/
+
+NOTE: the earlier report figure "34 occurrences / 10 routes" reproduces under
+no definition and has been corrected. 36/10 (all mentions) includes the legitimate
+bare label «Первоисточники (тезис)», which is NOT a defect.

@@ -1,0 +1,34 @@
+{
+ "wave": 44,
+ "kind": "combined-wrapper",
+ "productAnchor": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+ "auditRepoMainAtOrientation": "d62648f35025 (Merge PR #952; matrix 66 units)",
+ "date": "2026-12-29",
+ "distProvenance": "/tmp/gb-w41/dist (clone @1577c857191c, re-verified; served :8788)",
+ "purpose": "targeted boundary measurements at unchanged anchor: expanded-host occlusion (44b), all-rates optical matrix desktop+mobile painted pill (44b+44c), series settings theme contrast (44g); PR #2633 source witness",
+ "legs": {
+  "A_expandedOcclusion": {
+   "chromium": "probe44b-chromium.json",
+   "webkit": "probe44b-webkit.json",
+   "result": "0 overlaps vs 180 candidates, host in #npUResearch (277x292 @1366, 246x292 @1121), static; 1366 light+dark + 1121 light, both engines"
+  },
+  "C_desktopOptical": {
+   "chromium": "probe44b-chromium.json",
+   "webkit": "probe44b-webkit.json",
+   "result": "badge centreX constant all 6 rates both themes (Chromium 1300.7 exact; WebKit 1300.46-1300.83)"
+  },
+  "C_mobilePaintedPill": {
+   "chromium": "probe44c-chromium.json",
+   "webkit": "probe44c-webkit.json",
+   "result": ".reader-mobile-speed-chip 9px/700 centreX 242.0 constant all rates/themes/engines (WebKit one 242.24); legacy corner badge 0x0 DOM-only at 390px"
+  },
+  "B_seriesSettingsNight": {
+   "chromium": "probe44g-chromium.json",
+   "webkit": "probe44g-webkit.json",
+   "result": "Ночь text button (no SVG path) writes canonical dark, persists after reload, both engines"
+  },
+  "supersededIterations": "probe44 (v1: wrong expand button 'Писание', mouse-only rate clicks blocked by overlay, mobile scrollIntoView zero-rect) and probe44d/44e (settings button matched hidden desktop rail-foot twin with same aria-label prefix) were method iterations; final receipts above supersede them; narrated in FORENSICS-W44"
+ },
+ "pr2633Witness": "OPEN head 622202b1; files: js/site.js + scripts/tts-speed-label-contract.cjs + sw/version bumps + workflow; no css/geometry files -> geometry re-witness not triggered on merge; accessible-name re-witness would be (F5/DARK notes)",
+ "arithmetic": "unchanged by this wave (66 at orientation)"
+}

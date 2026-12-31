@@ -1,0 +1,247 @@
+{
+ "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+ "coverage_note": "group 4 = 16 of 82 article-like routes; same group as Veritas Tua (#606 peer) — count coverage once, evidence separately",
+ "rows": [
+  {
+   "id": "C4-01",
+   "what": "рабочий список редакции в тексте",
+   "locator": "`BaptistyRossiiSpravochnikBody.astro:47,48,49`",
+   "tier": "T1",
+   "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` (расширение)",
+   "peer": "Wave 8 #613 — иные поверхности той же строки",
+   "next_owner": "редактор series `baptisty-rossii`",
+   "closure": "в читаемом тексте нет маркеров рабочего регистра редакции; проверка — поиск этих строк по рендеру статьи"
+  },
+  {
+   "id": "C4-02",
+   "what": "«Level A» + сквозной шаблон «как шла работа»",
+   "locator": "`KakMenyaetsyaBody.astro`, `StrahBozhijBody.astro`",
+   "tier": "T1",
+   "bucket": "**новый кандидат** (Хартия/шкала доказательств)",
+   "peer": "—",
+   "next_owner": "редакционный owner серии «Тайны сердца»",
+   "closure": "шкала «Level A» определена один раз в публичном методологическом тексте, статья ссылается на него; голых «Level A» без определения нет"
+  },
+  {
+   "id": "C4-03",
+   "what": "5 расхождений цитат",
+   "locator": "`ChtoBibliyaBody.astro:63,69`; `SkrytyeIdolyBody.astro:33`; `SerdceTeloBody.astro:45`; `NagornayaChast4*`",
+   "tier": "T1+T2",
+   "bucket": "**новый кандидат** (класс F1–F3)",
+   "peer": "Уззиэль-7 #607: 4 подтверждения, 1 снятие; владелец подтвердил C4-03b",
+   "next_owner": "редактор 4 маршрутов",
+   "closure": "каждая из пяти цитат совпадает с корпусом посимвольно; проверяется скриптом, а не глазом (C4-03a…e)"
+  },
+  {
+   "id": "C4-04",
+   "what": "«во законе» в переводе цитаты",
+   "locator": "`KakMenyaetsyaBody.astro:55`",
+   "tier": "T1",
+   "bucket": "**новый кандидат**",
+   "peer": "—",
+   "next_owner": "редактор",
+   "closure": "цитата совпадает с корпусным чтением («в законе») либо расхождение объяснено сноской"
+  },
+  {
+   "id": "C4-05",
+   "what": "Оуэн «(посмертно, ок. 1683)»",
+   "locator": "`KakMenyaetsyaBody.astro:122`",
+   "tier": "T1",
+   "bucket": "**HOLD** — нужен внешний локатор тома",
+   "peer": "—",
+   "next_owner": "координатор (внешний ресурс)",
+   "closure": "внешний локатор тома с датой издания; без него помета «ок. 1683» снята"
+  },
+  {
+   "id": "C4-06",
+   "what": "Уитби: «Дэниел/Дэниелу» в теле и библиографии против «Даниэль/Даниэля» в шапке и метаданных (фамилия не различается)",
+   "locator": "`GillPart4ArticleBody.astro` vs `GillPart4HeaderHero.astro`",
+   "tier": "T1",
+   "bucket": "**новый кандидат**",
+   "peer": "—",
+   "next_owner": "редактор Gill",
+   "closure": "одно написание в обоих файлах либо явный алиас с указанием источника"
+  },
+  {
+   "id": "C4-07",
+   "what": "время чтения заявлено как выведенное из текста (`docs/BAPTISTY-ROSSII-BOOK-AUTHORITY-V2.md:197`), но при едином делителе подразумеваемая скорость расходится в 3.87 раза (60.1 и 232.5 слова в минуту), а делителя в репозитории нет",
+   "locator": "`evidence/reading-time-census.json`",
+   "tier": "T0",
+   "bucket": "**новый кандидат, HOLD** без документированного стандарта",
+   "peer": "Slot3/Group3 #610: не филится без стандарта; это иное измерение, чем `GBS-READING-TIME-CARRIER-DIVERGENCE`",
+   "next_owner": "владелец (стандарт чтения)",
+   "closure": "в репозитории есть делитель, все носители из него выведены, либо утверждение в docs снято"
+  },
+  {
+   "id": "C4-08",
+   "what": "греческий без `lang`",
+   "locator": "9 файлов, 7 маршрутов",
+   "tier": "T0",
+   "bucket": "**существующая строка** `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT`",
+   "peer": "—",
+   "next_owner": "owner этого SYS",
+   "closure": "каждый греческий фрагмент несёт `lang=\"el\"` — то же значение, что у 513 мест в проекте (`lang=\"grc\"` в проекте нет); проверка — по разметке, а не по тексту"
+  },
+  {
+   "id": "C4-09",
+   "what": "архивные состояния редакции в тексте",
+   "locator": "`BaptistyRossiiIniciativnayaGruppaBody.astro:7,41,58`",
+   "tier": "T1",
+   "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`",
+   "peer": "#613 (иное семейство)",
+   "next_owner": "редактор series",
+   "closure": "архивных состояний редакции в читаемом тексте нет"
+  },
+  {
+   "id": "C4-10",
+   "what": "оглавление в «Коротко»",
+   "locator": "`NagornayaChast4*` пункт 01",
+   "tier": "T1",
+   "bucket": "**новый кандидат**",
+   "peer": "—",
+   "next_owner": "редактор Нагорной",
+   "closure": "пункты оглавления соответствуют фактическим разделам статьи"
+  },
+  {
+   "id": "C4-11",
+   "what": "«Опубликовано» стоит в слоте `data-editorial-slot=\"modified\"`: дата публикации объявлена датой изменения. Одна строка исправлена продуктом, восемь живых файлов держат то же",
+   "locator": "`NagornayaChast4MainShell.astro:35` — **исправлено продуктом** на `dba5733` (слот `modified` → `published`); остаются `BaptistyRossiiDvaSezda1884Body`, `GoneniyaISovest`, `NochNaKure`, `PeterburgskayaLiniya`, `YuzhnayaShtunda`, `HermenevtikaBody`, `KodDaVinchiArticleHeaderHero`, `KrajneBody`",
+   "tier": "T1",
+   "bucket": "**дубль** `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`",
+   "peer": "#613 (dateline lane)",
+   "next_owner": "owner этого SYS",
+   "closure": "слоты published и modified различаются и подписаны разными метками"
+  },
+  {
+   "id": "C4-12",
+   "what": "23 смешанных токена в PD-корпусе",
+   "locator": "`data/bible/public-domain-russyn.json`",
+   "tier": "T0",
+   "bucket": "**существующая строка** `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE`",
+   "peer": "Veritas Tua / slot-04 — **точный дубль-свидетель**: пересечение 23/23 по (USFM, стих, токен), моих уникальных 0, их уникальных класса A 0; плюс 2 локуса класса B (1CO 4:21, 11:29) в той же строке",
+   "next_owner": "owner этого SYS",
+   "closure": "каждый смешанный токен отрендерен в одном скрипте; способ — нормализация в производной проекции или исправленный апстрим-релиз, с кодпоинтами до/после и дайджестом входа, ровно 25 ожидаемых правок"
+  },
+  {
+   "id": "C4-13",
+   "what": "`data-pagefind-meta=\"author\"` без роли: **12 файлов**, из них 2 шаблона (`ArticleLayout`, `SeriesArticleLayout`) и страница об авторе; прежние «8 файлов» были занижены",
+   "locator": "`src/pages/articles/lot-i-sodom/index.astro:27`",
+   "tier": "T1",
+   "bucket": "**новый кандидат**",
+   "peer": "—",
+   "next_owner": "owner поиска",
+   "closure": "у автора в поисковой карточке есть роль либо поле удалено"
+  },
+  {
+   "id": "C4-14",
+   "what": "«сверена поисковым прогоном…»",
+   "locator": "`KakMenyaetsyaBody.astro`",
+   "tier": "T1",
+   "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`",
+   "peer": "—",
+   "next_owner": "редактор",
+   "closure": "фраза о происхождении совпадает с тем, что действительно прогонялось"
+  },
+  {
+   "id": "C4-15",
+   "what": "перевёрнутая нумерация Gill III/IV",
+   "locator": "`gillSeriesData.ts`; `projects/gb-is-my-strength/WORK_QUEUE.md:153` (источник в AuditRepo, не в продукте)",
+   "tier": "T1",
+   "bucket": "**дубль / parked** `GILL-SLUG-NUMBERING-LEGACY` — это пункт `WORK_QUEUE.md:153`, **не строка MASTER**",
+   "peer": "Slot3/Group3 #610 (`G3-04`) — то же решение",
+   "next_owner": "никому (parked)",
+   "closure": "решение владельца по редиректам/слою URL принято в WORK_QUEUE; строка не переносится в MASTER",
+   "cost_measured": "366 вхождений адресов в 122 файлах; механизма редиректов в проекте нет (`evidence/url-layer-cost.json`)"
+  },
+  {
+   "id": "C4-16",
+   "what": "«~8 мин» против 15",
+   "locator": "`GillPart3ArticleBody.astro:649`",
+   "tier": "T1",
+   "bucket": "**новый кандидат** — привязка к **предложенной, но не принятой** строке `GBS-READING-TIME-CARRIER-DIVERGENCE` (#613); ждёт admission",
+   "peer": "#610 `G3-02`, #613 `F7`",
+   "next_owner": "координатор (admission), затем редактор Gill",
+   "closure": "одно каноническое значение минут на маршрут во всех носителях (байлайн, карточка, подписи)"
+  },
+  {
+   "id": "C4-17",
+   "what": "Чалмерс «ок. 1855» при смерти 1847",
+   "locator": "`SkrytyeIdolyBody.astro:119`",
+   "tier": "T1+T3(внешн.)",
+   "bucket": "**новый кандидат**",
+   "peer": "Факел-8 #608 — исторические даты поддерживает",
+   "next_owner": "редактор",
+   "closure": "дата совпадает с внешним локатором (смерть 1847) либо помета снята"
+  },
+  {
+   "id": "C4-18",
+   "what": "«продолжает Движение о том…»",
+   "locator": "`SerdceTeloBody.astro:29`",
+   "tier": "T1",
+   "bucket": "**новый кандидат**",
+   "peer": "—",
+   "next_owner": "редактор",
+   "closure": "предложение грамматически завершено и не обрывается на «о том…»"
+  },
+  {
+   "id": "C4-19",
+   "what": "распределение верных ответов в квизе Лота (наблюдение, не дефект)",
+   "locator": "`lotQuiz.ts:14,34,54,74,94,114,134,154`",
+   "tier": "T1",
+   "bucket": "**наблюдение** — строка MASTER не требуется (контраргумент MAX принят в ревизии 37)",
+   "peer": "MAX #609 (2026-12-02): C4-19 не установленный функциональный дефект — восемь валидных индексов и ответов, позиции [1,5,2,0], options/correct index передаются неизменными, требования перемешивания в CONTENT-QUALITY-STANDARD §4.3 нет",
+   "next_owner": "я → затем editorial owner",
+   "closure": "распределение позиций верных ответов выровнено (сейчас 5 из 8 — позиция 2, позиция 4 не используется) либо владелец объявляет его допустимым; функциональной связи «вопрос↔ответ по позиции» в коде нет"
+  },
+  {
+   "id": "C4-20",
+   "what": "МакАртур в CSBI",
+   "locator": "`NagornayaChast4MainShell.astro:120`",
+   "tier": "T3 (чужой)",
+   "bucket": "**частично закрыт**: подпись CONFIRMED внешним свидетелем, авторство («составленный») UNPROVEN — узкая P3-находка остаётся",
+   "peer": "Уззиэль-7 #607 (подпись), MAX (разделение подписи и авторства)",
+   "next_owner": "редактор «Нагорной»",
+   "closure": "глаголы разделены: «составленный» относится к составителям, «подписанный» — к подписантам"
+  },
+  {
+   "id": "C4-21",
+   "what": "«ARENA AUDIT-2 Rev.4»",
+   "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:1201`",
+   "tier": "T1",
+   "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`",
+   "peer": "#613 (иное семейство)",
+   "next_owner": "редактор",
+   "closure": "внутренний аудиторский регистр («ARENA AUDIT-2 Rev.4») отсутствует в читаемом тексте"
+  },
+  {
+   "id": "C4-22",
+   "what": "неиспользуемые исходники: **42 mdx из 70** и **78 astro из 625** (около 1.8 МБ), включая прежние два примера; правки в них не доходят до читателя",
+   "locator": "`src/content/articles/{spravochnik,iniciativnaya-gruppa}.mdx`",
+   "tier": "T0",
+   "bucket": "**существующая строка** `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT`",
+   "peer": "Slot3/Group3 #610 `W65-03` — тот же класс с другой стороны",
+   "next_owner": "владелец (имя каталога черновиков)",
+   "closure": "дубли исходников удалены либо объявлены единственным источником истины"
+  },
+  {
+   "id": "C4-23",
+   "what": "«далее следует проверить по 1689 и Гиллу»",
+   "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:180`",
+   "tier": "T1",
+   "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`",
+   "peer": "—",
+   "next_owner": "редактор",
+   "closure": "редакторская помета «далее следует проверить…» отсутствует в публикации"
+  },
+  {
+   "id": "C4-03e",
+   "what": "Рим. 10:9",
+   "locator": "`ChtoBibliyaBody.astro:67`",
+   "tier": "T1",
+   "bucket": "**снято (RETRACTED)**",
+   "peer": "#607 согласен",
+   "next_owner": "никому",
+   "closure": "снято и остаётся снятым: правка Рим. 10:9 не вносится, пункт закрыт отзывом"
+  }
+ ]
+}

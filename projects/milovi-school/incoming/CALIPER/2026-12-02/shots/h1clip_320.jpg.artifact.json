@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 1,
+ "path": "projects/milovi-school/incoming/CALIPER/2026-12-02/shots/h1clip_320.jpg",
+ "sha256": "4735acec780490d48d90ea2eb341417683ea45fd8dbd4991448aea44be3d8cbb",
+ "sizeBytes": 37113,
+ "purpose": "Hero H1 line 1 at 320px with the webfont blocked: the last letter is cut by the section overflow-hidden (CALIPER-MS-07).",
+ "provenance": "CALIPER local Chromium 153.0.8010.0 capture of the Milovi_School dist build at 9a0b52e6bcfda5635694b83cf2ec88150b7901e6, served from 127.0.0.1:8090 on 2026-12-02; downscaled to 760px and re-encoded to JPEG q82 from the original PNG.",
+ "retention": "Keep with this intake package as the visual witness for the cited finding; superseded only by a re-capture at a newer anchor."
+}

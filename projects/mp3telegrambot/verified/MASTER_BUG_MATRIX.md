@@ -6,23 +6,21 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **10** |
-| Direct current defects | **5** |
+| Active work units | **4** |
+| Direct current defects | **3** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **1** |
-| System verification lanes | **4** |
+| System verification lanes | **0** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 5
+## CURRENT DEFECTS — 3
 
 | ID | Current problem | Closure boundary | Evidence |
 |---|---|---|---|
-| `MP3-DEV-ENV-CONTRACT-001` | The documented `requirements-dev.txt` install does not reproduce the verifier environment: `colorama` is absent on Linux and the lock-metadata test false-reds; installing the exact lock makes the complete verifier pass. | Provide one documented clean install that passes `tools/verify_repo.py`, or make the metadata proof platform-aware without weakening CI lock closure. | [`wave 1`](../verification/2026-10-29-wave-1-baseline/REPORT.md) |
-| `MP3-DB-MIGRATION-FAILOPEN-001` | Required SQLite column migrations suppress every `OperationalError` as “already exists,” so lock/read-only/I/O/schema failures can be hidden until a later user path assumes the missing column. | Introspect/version schema, migrate missing columns transactionally, propagate unexpected failures and assert the post-migration schema before healthy startup. | [`wave 3`](../verification/2026-10-29-wave-3-process-persistence/REPORT.md) |
-| `MP3-LIVEDUB-ROLLBACK-ORPHAN-001` | A sent companion message with a missing `audio.file_id` raises before ownership enters the rollback list; the transaction reports `rolled back=0/0` while the message remains visible. | Own the returned message before metadata validation, delete it on invalid identity, report deletion failure explicitly and add a no-file-ID regression test. | [`wave 5`](../verification/2026-10-29-wave-5-publication-transactions/REPORT.md) |
-| `MP3-HEALTH-QUIET-TRAFFIC-001` | `/healthz` treats five minutes without an inbound user update as failed processing, so a healthy polling bot becomes 503 after ordinary traffic silence. | Use polling/transport or loop heartbeat for readiness; keep inbound-update age informational and test quiet, stalled and never-used states separately. | [`wave 6`](../verification/2026-10-29-wave-6-operability-health/REPORT.md) |
-| `MP3-HTML-UTF16-LIMIT-001` | Shared HTML message trimming uses Python code-point length, so emoji-heavy archive output can remain below 3900 locally while exceeding Telegram's 4096 UTF-16-unit boundary. | Unify message/caption trimming on one UTF-16-aware, entity/tag-preserving primitive and add astral-emoji boundary tests. | [`wave 7`](../verification/2026-10-29-wave-7-telegram-html/REPORT.md) |
+| `MP3-LOCK-FILELOCK-VULN-001` | **OPEN — verified on Product `main@ff6c731b` (2026-12-30 wave-14; open fix candidate [`PR #501`](https://github.com/FedorMilovanov/mp3telegrambot/pull/501)).** `requirements-lock.txt:26` pins vulnerable `filelock==4.2.5` (`30` PyPI advisories fixed in `4.3.0`), while `requirements.txt` specifies no `filelock>=4.3.0,<5.0.0` floor. Scheduled `Dependency audit` (`.github/workflows/dependency-audit.yml` -> `tools/audit_requirements_lock.py`) keeps failing daily on `main@ff6c731b` (`52532405849`, `52315079004`, `52104289801`, `51942904610`, `51783960175`). | Pin `filelock>=4.3.0,<5.0.0` (e.g. `4.3.0`) in `requirements.txt` and `requirements-lock.txt`, add floor/lock regressions, and pass `Dependency audit` (`tools/audit_requirements_lock.py`) together with `MP3-LOCK-PILLOW-ADVISORY-001`. | [`wave 14`](../verification/2026-12-30-wave14-mp3-main-ff6c731b-audit/REPORT.md) · [`wave 18`](../verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md) |
+| `MP3-LOCK-PILLOW-ADVISORY-001` | **OPEN — verified on Product `main@ff6c731b` + `PR #501` (`52004868931`, 2026-12-30 wave-18).** `requirements-lock.txt:57` pins `Pillow==13.0.0`, which PyPI OSV reports under `GHSA-rr9w-vmjp-9cg9` (`CVE-2026-137940`, `ImageMath` `INT32_MIN / -1`, `fixed_in: []`). Because `tools/audit_requirements_lock.py` enforces `ALLOWED_ADVISORIES = {}`, `Dependency audit` and `Required PR Gate` STILL FAIL (`52004868931`) even on `PR #501` where `filelock==4.3.0` is fixed — blocking `PR #497` (`yt-dlp`), `PR #500` (`MP3-NAME-SPROUL-CANONICAL-001`), and `PR #501`. Exact repo scan confirms `0` `ImageMath` calls. | Upgrade `Pillow` once an upstream patch ships, or add a dated, justified `ALLOWED_ADVISORIES` entry for `GHSA-rr9w-vmjp-9cg9` in `tools/audit_requirements_lock.py` backed by the `ImageMath` non-usage invariant, restoring green `Dependency audit` on `main`. | [`wave 18`](../verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md) |
+| `MP3-NAME-SPROUL-CANONICAL-001` | **OPEN — runtime-reproduced on Product `main@ff6c731b` (2026-12-30 wave-14; open fix candidate [`PR #500`](https://github.com/FedorMilovanov/mp3telegrambot/pull/500), currently blocked on `Dependency audit`).** `core/prompts.py` instructs `'Р.Ч. Спрол'` / `'Спрол'` at `6` lines (`2336`, `2373`, `2375`, `2377`, `2380`, `2504`), and live execution of `core.person_names.normalize_person_names('Р.Ч. Спрол')` returns `'Р. Ч. Спрол'` (wrong surname) because `("Р. Ч. Спрол", "Р. Ч. Спроул")` (`core/person_names.py:11`) runs before initials spacing polish (`:107`). | Update `core/prompts.py` to canonical `'Р. Ч. Спроул'` / `'Спроул'` and move/add `("Р.Ч. Спрол", "Р. Ч. Спроул")` in `core/person_names.py` so both spaced and unspaced variants normalize to `'Р. Ч. Спроул'`, backed by regression tests. | [`wave 14`](../verification/2026-12-30-wave14-mp3-main-ff6c731b-audit/REPORT.md) · [`wave 18`](../verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
@@ -35,14 +33,10 @@
 |---|---|---|---|
 | `MP3-REFACTOR-CANARY-001` | Deterministic exact-head evidence strongly rejects a wholesale rollback, but current-SHA real-provider end-to-end behavior is not independently witnessed. | Reuse sanitized current-SHA production telemetry or run an operator-safe canary across Telegram, Local Bot API, media, provider, publication/delivery and restart boundaries. Never store credentials or user media here. | [`wave 1`](../verification/2026-10-29-wave-1-baseline/REPORT.md) |
 
-## SYSTEM VERIFICATION LANES — 4
+## SYSTEM VERIFICATION LANES — 0
 
 | ID | Verified work package | Next boundary | Evidence |
 |---|---|---|---|
-| `MP3-BOOTSTRAP-ASSURANCE-001` | The strict 241-module and 71.94% coverage claims omit root production entrypoints; `main.py` retains a 974-line orchestration function with little executable boundary coverage. | Add executable orchestration witnesses and bring the supported root path under typing/coverage, or establish a small typed/tested facade without fake readiness. | [`wave 1`](../verification/2026-10-29-wave-1-baseline/REPORT.md) |
-| `MP3-CI-RUNTIME-MAINT-001` | Exact-main annotations prove Node 20 action debt, CodeQL v3 deprecation, moving runner aliases and 55 mutable action tags. | Resolve current releases to immutable commits, pin a proven runner image and require completely green exact-head CI; do not import stale PR #203/#224 wholesale. | [`wave 1`](../verification/2026-10-29-wave-1-baseline/REPORT.md) |
-| `MP3-RELEASE-PROVENANCE-001` | Manual release rebuild accepts a tag string but checks out/builds the workflow run ref; same-version divergent `main` can pass tag/version checks without proving artifact bytes came from the tag commit. | Checkout and peel the requested tag, bind verify/build/publish to one exact SHA, and add a negative divergent-ref test. | [`wave 2`](../verification/2026-10-29-wave-2-security-release/REPORT.md) |
-| `MP3-MEDIA-INTEGRATION-OPTIONAL-001` | Real FFmpeg media integration silently becomes a successful pytest skip when FFmpeg/FFprobe are absent; required CI does not provision or fail-fast on the tool boundary. | Pin/prove media-tool provenance and make the authoritative integration lane fail when real encode/probe execution is unavailable. | [`wave 4`](../verification/2026-10-29-wave-4-media-runtime/REPORT.md) |
 
 ## OWNER DECISIONS — 0
 
@@ -50,5 +44,12 @@
 |---|---|---|
 
 ## Current disposition
+
+2026-12-30 (wave-18 exact-head & `PR #501` audit at Product `main@ff6c731b`): admitted `MP3-LOCK-PILLOW-ADVISORY-001` (`Pillow==13.0.0` `GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940`, `fixed_in: []`, blocking `PR #501`/`#500`/`#497` and daily `Dependency audit` despite `0` `ImageMath` calls); `3 → 4` active work units (`3` direct + `0` improvements + `1` residual `MP3-REFACTOR-CANARY-001`). See [`wave 18`](../verification/2026-12-30-wave18-mp3-main-ff6c731b-pillow-advisory-audit/REPORT.md).
+
+2026-12-30 (wave-14 exact-head reverify at Product `main@ff6c731b`): `MP3-LOCK-FILELOCK-VULN-001` and `MP3-NAME-SPROUL-CANONICAL-001` admitted as direct current defects (`1 → 3` active work units: `2` direct + `0` improvements + `1` residual `MP3-REFACTOR-CANARY-001`). See [`wave 14`](../verification/2026-12-30-wave14-mp3-main-ff6c731b-audit/REPORT.md).
+
+2026-11-27: nine previously active engineering rows retired after current-source reconciliation at Product `0ad3cd4a` and source/test/CI proof of the corrective chain; see [closure ledger](CLOSURE_LEDGER.md#2026-11-27--current-source-reconciliation-of-nine-repaired-roots). The latest successful full CI was `b137382a`, with only two documentation paths changed afterward. The remaining real-provider canary is not proven by this deterministic evidence.
+
 
 The recent refactor is not a rollback candidate on available evidence. Product mutation must remain collision-aware because another agent is active; re-read current Product heads and owners before every repair or merge decision.

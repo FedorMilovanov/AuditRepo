@@ -1,0 +1,2982 @@
+{
+ "meta": {
+  "probe": "wave24-buttons.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T02:40:08.287Z",
+  "note": "geometry only; no taps, consent unset, wall open on every route"
+ },
+ "rows": [
+  {
+   "route": "/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/bento-torty/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 9355,
+     "bottom": 9378,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/call/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 420,
+    "bottom": 844,
+    "h": 424,
+    "w": 430,
+    "left": -20,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 437,
+      "bottom": 475,
+      "h": 38,
+      "w": 38,
+      "left": 356,
+      "cx": 375
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 715,
+      "bottom": 765,
+      "h": 50,
+      "w": 390,
+      "left": 0,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 774,
+      "bottom": 824,
+      "h": 50,
+      "w": 390,
+      "left": 0,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 715,
+    "bottom": 765,
+    "h": 50,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "allow": {
+    "top": 774,
+    "bottom": 824,
+    "h": 50,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/certificates/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 420,
+    "bottom": 844,
+    "h": 424,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 437,
+      "bottom": 475,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 715,
+      "bottom": 765,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 774,
+      "bottom": 824,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 715,
+    "bottom": 765,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 774,
+    "bottom": 824,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "(no id)",
+     "len": 14710,
+     "selectors": [
+      ".mc-consent-trigger"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 0,
+     "bottom": 0,
+     "h": 0,
+     "w": 0,
+     "left": 0,
+     "cx": 0
+    },
+    "minHeight": "24px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/detskie-torty/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 9444,
+     "bottom": 9467,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/dostavka-i-oplata/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 4368,
+     "bottom": 4391,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/gallery/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 336,
+    "bottom": 844,
+    "h": 508,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 353,
+      "bottom": 391,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "gallery-stable-fonts",
+     "len": 870,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-eyebrow",
+      ".mc-consent-text",
+      ".mc-consent-status-label",
+      ".mc-consent-status-value",
+      ".mc-consent-button",
+      ".mc-consent-title"
+     ]
+    },
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book ",
+    "fontSize": "26px",
+    "h": 56
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 6353,
+     "bottom": 6377,
+     "h": 24,
+     "w": 210,
+     "left": 90,
+     "cx": 195
+    },
+    "minHeight": "24px",
+    "fontFamily": "system-ui, -apple-system, Blin",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/meringue-roll/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 420,
+    "bottom": 844,
+    "h": 424,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 437,
+      "bottom": 475,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 715,
+      "bottom": 765,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 774,
+      "bottom": 824,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 715,
+    "bottom": 765,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 774,
+    "bottom": 824,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/o-konditere/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 6917,
+     "bottom": 6940,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/otzyvy/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 5607,
+     "bottom": 5630,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/prigorody/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/kolpino/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/krasnoe-selo/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/kronshtadt/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/kudrovo/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/lomonosov/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/murino/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/pavlovsk/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/peterhof/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/sestroretsk/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/shushary/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/tosno/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/prigorody/vsevolozhsk/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 374,
+    "bottom": 844,
+    "h": 470,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 391,
+      "bottom": 429,
+      "h": 38,
+      "w": 38,
+      "left": 336,
+      "cx": 355
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 687,
+      "bottom": 737,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 746,
+      "bottom": 796,
+      "h": 50,
+      "w": 350,
+      "left": 20,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 687,
+    "bottom": 737,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "allow": {
+    "top": 746,
+    "bottom": 796,
+    "h": 50,
+    "w": 350,
+    "left": 20,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "BUTTON#-.mc-consent-button",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "31.2px",
+    "h": 34
+   },
+   "trigger": null
+  },
+  {
+   "route": "/privacy/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 336,
+    "bottom": 844,
+    "h": 508,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 353,
+      "bottom": 391,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 56
+   },
+   "trigger": null
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "lp-theme-toggle-css",
+     "len": 20991,
+     "selectors": [
+      ".mc-consent-trigger"
+     ]
+    },
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 14296,
+     "bottom": 14340,
+     "h": 44,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "44px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/tort-na-den-rozhdeniya/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 9504,
+     "bottom": 9527,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/tort-s-dostavkoy/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 9196,
+     "bottom": 9219,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  },
+  {
+   "route": "/zakazat-tort-spb/",
+   "consentOpen": true,
+   "dialog": {
+    "top": 411,
+    "bottom": 844,
+    "h": 433,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "children": 7,
+   "textLen": 340,
+   "buttons": [
+    {
+     "label": "×",
+     "cls": "mc-consent-close",
+     "rect": {
+      "top": 428,
+      "bottom": 466,
+      "h": 38,
+      "w": 38,
+      "left": 335,
+      "cx": 354
+     }
+    },
+    {
+     "label": "Без аналитики",
+     "cls": "mc-consent-button mc-consent-button--deny is-sel",
+     "rect": {
+      "top": 717,
+      "bottom": 765,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    },
+    {
+     "label": "Разрешить аналитику",
+     "cls": "mc-consent-button mc-consent-button--allow",
+     "rect": {
+      "top": 775,
+      "bottom": 823,
+      "h": 48,
+      "w": 348,
+      "left": 21,
+      "cx": 195
+     }
+    }
+   ],
+   "deny": {
+    "top": 717,
+    "bottom": 765,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "allow": {
+    "top": 775,
+    "bottom": 823,
+    "h": 48,
+    "w": 348,
+    "left": 21,
+    "cx": 195
+   },
+   "at100": "DIV#-.mc-consent-overlay",
+   "at200": "DIV#-.mc-consent-overlay",
+   "at700": "SECTION#mc-consent-dialog.mc-consent-dialog",
+   "overlay": {
+    "top": 0,
+    "bottom": 844,
+    "h": 844,
+    "w": 390,
+    "left": 0,
+    "cx": 195
+   },
+   "localStyleBlocks": [
+    {
+     "id": "milovi-consent-fallback",
+     "len": 3578,
+     "selectors": [
+      ".mc-consent-trigger",
+      ".mc-consent-overlay",
+      "-mc-consent-surface",
+      "-mc-consent-surface-",
+      "-mc-consent-ink",
+      "-mc-consent-muted",
+      "-mc-consent-border",
+      "-mc-consent-accent",
+      ".mc-consent-dialog",
+      ".mc-consent-close"
+     ]
+    }
+   ],
+   "title": {
+    "text": "Настройки аналитики",
+    "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
+    "fontSize": "26px",
+    "h": 28
+   },
+   "trigger": {
+    "text": "Настройки конфиденциальности",
+    "rect": {
+     "top": 9245,
+     "bottom": 9268,
+     "h": 23,
+     "w": 176,
+     "left": 24,
+     "cx": 112
+    },
+    "minHeight": "0px",
+    "fontFamily": "Jost, system-ui, sans-serif",
+    "inDialog": false
+   }
+  }
+ ]
+}

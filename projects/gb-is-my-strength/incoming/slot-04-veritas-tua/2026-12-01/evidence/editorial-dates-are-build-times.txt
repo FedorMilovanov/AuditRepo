@@ -1,0 +1,33 @@
+page heads publishing a JSON-LD dateModified : 48
+distinct values                              : 8
+
+dateModified (as published)  UTC                   pages  matching commit
+2026-06-13T12:00:00+03:00    2026-06-13 09:00:00       9  — no commit at that instant
+2026-06-22T16:21:02+03:00    2026-06-22 13:21:02       5  1af174a18 fix(audit): close current recheck bugs and h
+2026-07-09T02:34:58+03:00    2026-07-08 23:34:58       9  27ab9a544 chore: auto-update meta, cache-bust [skip ci
+2026-07-09T12:00:00+03:00    2026-07-09 09:00:00       1  — no commit at that instant
+2026-07-11T00:00:00+03:00    2026-07-10 21:00:00       8  — no commit at that instant
+2026-07-12T00:00:00+03:00    2026-07-11 21:00:00      14  — no commit at that instant
+2026-07-30T00:00:00+03:00    2026-07-29 21:00:00       1  — no commit at that instant
+2026-08-20T00:00:00+03:00    2026-08-19 21:00:00       1  — no commit at that instant
+
+dates that are an exact commit instant : 14 of 48 pages (29%)
+  2026-06-22T16:21:02+03:00  x 5  <- fix(audit): close current recheck bugs and harden guards
+  2026-07-09T02:34:58+03:00  x 9  <- chore: auto-update meta, cache-bust [skip ci]
+
+the origin of 2026-07-09T02:34:58+03:00:
+  commit  27ab9a544
+  author  github-actions[bot]
+  subject chore: auto-update meta, cache-bust [skip ci]
+  -> a bot commit is itself the editorial publication date.
+
+the self-referential step, from the commit that wrote the value:
+  article:modified_time  2026-07-09T00:50:48+03:00  ->  2026-07-09T02:34:58+03:00
+  the commit that makes that edit is stamped 2026-07-09T02:34:58+03:00
+  so each run writes the previous run's clock into the article's date.
+
+the registry's own policy: {"model": "editorial-time-is-not-build-time", "freezeMode": "observed-projections-with-review-status", "approvedRecordsRequireProjectionConvergence": true, "technicalCommitsMayChangeEditorialDates": false}
+
+control A — both kinds present (machine and human dates) : OK (14 machine, 34 human)
+control B — not every published date is machine time     : OK (14 of 48)
+control C — the violated policy is still stated in-tree  : OK

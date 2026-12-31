@@ -1,0 +1,168 @@
+{
+ "witness": {
+  "browser": "Chromium 153.0.8010.0 (same stack)",
+  "productHead": "2dfd80191f27c777f329a7507d6994ae9d978ffc",
+  "fixture": "real fonts/fonts.css + real woff2 from clone served via route-fulfilled https://gbs-fixture.test (no writes to clone); DOM width of span in family vs span in 'ZzNoSuchFamilyZz' (same weight/size) vs family at 400"
+ },
+ "domWidthProbe": [
+  {
+   "family": "Playfair Display",
+   "weight": "400",
+   "text": "Latin",
+   "widthFamily": 99,
+   "widthFallbackOnly": 99,
+   "widthFamilyAt400": 99,
+   "familyApplies": false,
+   "verdict": "FALLBACK (no face for these glyphs)"
+  },
+  {
+   "family": "Playfair Display",
+   "weight": "400",
+   "text": "Кириллица",
+   "widthFamily": 216,
+   "widthFallbackOnly": 235,
+   "widthFamilyAt400": 216,
+   "familyApplies": true,
+   "verdict": "APPLIES (nearest/synthesized weight)"
+  },
+  {
+   "family": "Inter",
+   "weight": "700",
+   "text": "Latin",
+   "widthFamily": 113,
+   "widthFallbackOnly": 113,
+   "widthFamilyAt400": 99,
+   "familyApplies": false,
+   "verdict": "FALLBACK (no face for these glyphs)"
+  },
+  {
+   "family": "Inter",
+   "weight": "400",
+   "text": "Latin",
+   "widthFamily": 99,
+   "widthFallbackOnly": 99,
+   "widthFamilyAt400": 99,
+   "familyApplies": false,
+   "verdict": "FALLBACK (no face for these glyphs)"
+  },
+  {
+   "family": "Inter",
+   "weight": "700",
+   "text": "Кириллица",
+   "widthFamily": 224,
+   "widthFallbackOnly": 261,
+   "widthFamilyAt400": 216,
+   "familyApplies": true,
+   "verdict": "APPLIES (own weight face)"
+  },
+  {
+   "family": "Source Sans 3",
+   "weight": "600",
+   "text": "Latin",
+   "widthFamily": 113,
+   "widthFallbackOnly": 113,
+   "widthFamilyAt400": 84,
+   "familyApplies": false,
+   "verdict": "FALLBACK (no face for these glyphs)"
+  },
+  {
+   "family": "Source Sans 3",
+   "weight": "400",
+   "text": "Latin",
+   "widthFamily": 84,
+   "widthFallbackOnly": 99,
+   "widthFamilyAt400": 84,
+   "familyApplies": true,
+   "verdict": "APPLIES (nearest/synthesized weight)"
+  },
+  {
+   "family": "Source Sans 3",
+   "weight": "600",
+   "text": "Кириллица",
+   "widthFamily": 204,
+   "widthFallbackOnly": 261,
+   "widthFamilyAt400": 198,
+   "familyApplies": true,
+   "verdict": "APPLIES (own weight face)"
+  },
+  {
+   "family": "Lora",
+   "weight": "700",
+   "text": "Latin",
+   "widthFamily": 98,
+   "widthFallbackOnly": 113,
+   "widthFamilyAt400": 95,
+   "familyApplies": true,
+   "verdict": "APPLIES (own weight face)"
+  },
+  {
+   "family": "Lora",
+   "weight": "700",
+   "text": "Кириллица",
+   "widthFamily": 229,
+   "widthFallbackOnly": 261,
+   "widthFamilyAt400": 220,
+   "familyApplies": true,
+   "verdict": "APPLIES (own weight face)"
+  }
+ ],
+ "sourceSans3Weights": {
+  "rows": [
+   {
+    "w": 400,
+    "ss3": 84,
+    "ss3NoSynth": 84,
+    "fallback": 99
+   },
+   {
+    "w": 500,
+    "ss3": 99,
+    "ss3NoSynth": 99,
+    "fallback": 99
+   },
+   {
+    "w": 600,
+    "ss3": 113,
+    "ss3NoSynth": 113,
+    "fallback": 113
+   },
+   {
+    "w": 700,
+    "ss3": 113,
+    "ss3NoSynth": 113,
+    "fallback": 113
+   }
+  ],
+  "faces": [
+   {
+    "family": "Source Sans 3",
+    "weight": "400",
+    "style": "normal",
+    "status": "unloaded",
+    "unicodeRange": "U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116"
+   },
+   {
+    "family": "Source Sans 3",
+    "weight": "500",
+    "style": "normal",
+    "status": "unloaded",
+    "unicodeRange": "U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116"
+   },
+   {
+    "family": "Source Sans 3",
+    "weight": "600",
+    "style": "normal",
+    "status": "unloaded",
+    "unicodeRange": "U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116"
+   },
+   {
+    "family": "Source Sans 3",
+    "weight": "400",
+    "style": "normal",
+    "status": "loaded",
+    "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+"
+   }
+  ]
+ },
+ "reading": "width(family)==width(no-such-family) => family does NOT apply to those glyphs (fallback). Playfair Latin, Inter Latin 400/700, Source Sans 3 Latin 500/600/700 => fallback. Mechanism for SS3 >=500 not established (spec nearest-weight would predict Latin-400 face + synthesis)."
+}

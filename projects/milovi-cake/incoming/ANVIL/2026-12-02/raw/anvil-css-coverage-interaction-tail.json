@@ -1,0 +1,71 @@
+{
+ "loads": 38,
+ "errs": [],
+ "rows": [
+  {
+   "sheet": "/css/final-fixes.css",
+   "totalKB": 86.8,
+   "usedKB": 34.9,
+   "unusedKB": 52,
+   "usedPct": 40.2
+  },
+  {
+   "sheet": "/css/fonts-italic.css",
+   "totalKB": 1.6,
+   "usedKB": 0,
+   "unusedKB": 1.6,
+   "usedPct": 0
+  },
+  {
+   "sheet": "/css/fonts.css",
+   "totalKB": 4.4,
+   "usedKB": 0,
+   "unusedKB": 4.4,
+   "usedPct": 0.6
+  },
+  {
+   "sheet": "/css/gallery/gallery-2026.css",
+   "totalKB": 33.5,
+   "usedKB": 21.3,
+   "unusedKB": 12.1,
+   "usedPct": 63.7
+  },
+  {
+   "sheet": "/css/mc-2026.css",
+   "totalKB": 58.3,
+   "usedKB": 25.2,
+   "unusedKB": 33.1,
+   "usedPct": 43.2
+  },
+  {
+   "sheet": "/css/premium-overrides.css",
+   "totalKB": 71.8,
+   "usedKB": 36.9,
+   "unusedKB": 34.9,
+   "usedPct": 51.4
+  },
+  {
+   "sheet": "/css/style.css",
+   "totalKB": 206.6,
+   "usedKB": 92.4,
+   "unusedKB": 114.2,
+   "usedPct": 44.7
+  },
+  {
+   "sheet": "/css/v20-dark-and-fixes.css",
+   "totalKB": 50.1,
+   "usedKB": 25.1,
+   "unusedKB": 25,
+   "usedPct": 50.1
+  },
+  {
+   "sheet": "/css/v20-fixes.css",
+   "totalKB": 32.8,
+   "usedKB": 19.7,
+   "unusedKB": 13,
+   "usedPct": 60.2
+  }
+ ],
+ "totalsKB": 545.9,
+ "unusedKB": 290.3
+}

@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "measured": "2026-12-02",
+ "purpose": "Re-verification of MS-06 with a visible-text count instead of a raw grep, plus two sub-facts found while doing it.",
+ "method": "Strip script and style blocks, then tags, then count the two spellings per page. Raw grep -ro over dist also matches serialised hydration payloads and over-counts the correct spelling.",
+ "source_of_truth": {
+  "wrong": [
+   "src/components/Hero.tsx:47 — { name: 'Николя Пасьелло', id: 'nicolas-paciello' }"
+  ],
+  "right": [
+   "src/data/categories.ts:19 — { id: 'nicolas-paciello', name: 'Николя Пачелло' }"
+  ],
+  "only_hit_in_src": "grep -rn 'Пасьелло' src/ -> exactly one line"
+ },
+ "visible_counts": {
+  "/": {
+   "wrong": 2,
+   "right": 1
+  },
+  "/materials/": {
+   "wrong": 0,
+   "right": 8
+  },
+  "/articles/paciello-childhood/": {
+   "wrong": 0,
+   "right": 23
+  },
+  "/articles/paciello-cinqsens/": {
+   "wrong": 0,
+   "right": 18
+  },
+  "/articles/paciello-praline-art/": {
+   "wrong": 0,
+   "right": 18
+  },
+  "/articles/paciello-flan-parisien/": {
+   "wrong": 0,
+   "right": 15
+  },
+  "/articles/paris-brest-race-dessert/": {
+   "wrong": 0,
+   "right": 4
+  },
+  "visible_totals": {
+   "wrong": 2,
+   "right": 87,
+   "pages_with_either": 7
+  }
+ },
+ "raw_grep_for_comparison": {
+  "Пасьелло": 5,
+  "Пачелло": 265,
+  "explanation": "5 = 4 in dist/index.html (two marquee tracks x name + title attribute) + 1 in dist/_astro/HomeApp.*.js. 265 = 256 html + 8 article-index.json + 1 js bundle; the html figure includes the hydration payloads embedded in script tags, which are not visible text.",
+  "correction": "The published '265' was a raw grep and is replaced by '87 in visible text across 7 pages; 265 across all of dist including payloads'. Both are true; only the second was stated, without the caveat."
+ },
+ "sub_fact_title_on_aria_hidden": {
+  "markup": "Hero.tsx:181-190 — the loop track is rendered twice; track 2 has aria-hidden and tabIndex -1, but BOTH tracks pass title with the chef name",
+  "claim": "aria-hidden suppresses content and focus, but title remains an accessible description/name source in several AT+browser pairings, so the misspelled name can be encountered twice in the accessible-name space while the visible duplicate is suppressed.",
+  "bounded": true,
+  "confidence": "medium — mechanism is documented AT behaviour, not measured on a specific screen reader in this pass"
+ },
+ "sub_fact_first_name_dropped": {
+  "observation": "3 of the 7 pages plus the materials listing use the surname alone, while / uses the full Николя Пасьелло.",
+  "consequence": "A reader searching the full name meets it in one form, in its only incorrect version, on /."
+ },
+ "fix_direction": "Derive MARQUEE_CHEFS from categories.ts (which already holds name+id for every chef) instead of hand-maintaining a parallel array, and put title only on the non-aria-hidden track."
+}

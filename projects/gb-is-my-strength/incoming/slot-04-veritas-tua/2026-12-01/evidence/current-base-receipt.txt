@@ -1,0 +1,75 @@
+================================================================================
+CURRENT-BASE RECEIPT — refreshed 2026-12-01 after coordinator crosswalk (23:00Z)
+================================================================================
+
+The coordinator crosswalk correctly listed Slot 4 under «refresh current-base
+receipts». It was stale. This is the refreshed receipt, produced by running the
+commands, not by editing a date.
+
+BASE
+    AuditRepo main ....... bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d
+    merge ................ 37f25c59 (ort, no conflicts)
+    ahead / behind ....... 28 ahead / 0 BEHIND
+    delta absorbed ....... AUDITREPO_OPERATING_MODEL.md, LOCAL_EXECUTION_RESOURCE_PROTOCOL.md
+    path overlap with mine ... 0 (both files at repo root, my package is in
+                               projects/gb-is-my-strength/incoming/slot-04-veritas-tua/)
+    force-push used ...... NO. rebase used ...... NO. main merged as a commit.
+
+GATES, STRICT FORM, ON THE MERGED TREE
+    validate_audit_repo.py (AUDITREPO_CHANGED_PATHS_FILE, 33 paths) ... PASS
+    check_auditrepo_structure.py ..................................... PASS
+    check_matrix_coverage.py .......................... OK (39 active ids)
+    check_artifact_admission.py --changed-paths ....................... PASS
+
+PRODUCT
+    audited anchor ....... b3b054c3126a1f15f3a4107764127584c44932c0
+    current main ......... c2170148a5 (two drifts absorbed and RE-EXECUTED)
+    sha256 public-domain-russyn.json ..... 759c5380ced6c54c at all three points
+    product modifications ................ 0 (read-only at b3b054c31)
+
+WHAT «REFRESH» MEANS HERE. The base moved by two policy files. I merged rather
+than rebased, because rebasing eleven published commits to absorb two documents
+that touch nothing of mine buys nothing and rewrites history other agents may
+have already cited. The receipt states ahead/behind as a number so the next
+reader does not have to reconstruct it.
+
+================================================================================
+AND ONE CORRECTION TO THE CROSSWALK ITSELF
+================================================================================
+
+The crosswalk says, under «Publication language / mixed script»:
+
+    «Keep units separate: Tua's 25 verse cases are not the same denominator as
+     Klement's 23 mixed tokens.»
+
+The instruction to keep the units separate is RIGHT and I endorse it. But the
+attribution inside it is wrong in a way that matters, because it assigns the
+larger number to the coarser unit:
+
+    MY 23 = TOKENS (class A), 12 distinct   <- the same unit as Klement's 23
+    MY 25 = VERSES (class A 23 + class B 2, disjoint)   <- the coarser unit
+
+So the sentence happens to pair my coarse number with his fine number. If those
+two 23s are ever compared as if they were one quantity, the error is 25 vs 23 —
+a 2-verse difference that looks like disagreement and is actually a UNIT
+difference. This is not a hypothetical: two different 23s already sit in the
+same column of the crosswalk table.
+
+THE EXACT DENOMINATORS, from the artefacts:
+    corpus class A ......... 23 tokens / 12 distinct / 23 verses
+    corpus class B .........  2 chars / 2 distinct / 2 verses
+    union, verses only ..... 25,  A n B = 0,  max 1 token per verse
+    reader surface class A . 0
+    reader surface class B . 869 (over-broad by design, adjudicated 869/869)
+
+RECOMMENDED WORDING, so the crosswalk cannot be misread later:
+    «Tua: 23 mixed TOKENS in 23 verses (class A) plus 2 single-letter cases in
+     2 further verses (class B) = 25 VERSES. Klement: 23 mixed tokens.
+     Equal token-style counts, different verse denominators.»
+
+NOT CLAIMED: that Klement's 23 and mine are the same defect. They are the same
+UNIT and a similar shape, discovered independently; whether they share a row is
+the coordinator's decision, and my disposition table still records «new MASTER
+rows: 0».
+
+Reproduce: python3 evidence/surface-glyph-scan.py from the Product root.

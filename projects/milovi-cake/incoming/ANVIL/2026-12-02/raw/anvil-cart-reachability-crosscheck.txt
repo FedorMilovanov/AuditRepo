@@ -1,0 +1,125 @@
+ANVIL — cross-check of PROBIT's wave-1 Cake finding: cart entry unreachable at 390 px (15 pages)
+Target: PROBIT #631 wave-1 finding + `NOTES-WAVE2.md` §"Cart reachability, counted from the DOM"
+        and the remedy text in their Cake `REPORT.md` §"Cart entry at the top of selling pages".
+ANVIL anchor: Milovi_Cake `025b9b2` (= live release.json), local `_site` build, http.server :8080,
+        Chromium 153 headless shell, 390x844 DPR2 mobile context, consent pre-denied,
+        wa.me/analytics hosts route-aborted. Probe: `raw/cartprobe.mjs`,
+        output `raw/anvil-cart-reachability-probe.json`.
+Verdict: FINDING CONFIRMED — mechanism, page scope, first-screen geometry, burger-menu content and
+        the reveal threshold all reproduce exactly. TWO corrections: (a) the CI-guard mechanism claim
+        (line number and viewport) is wrong, and the real gap is absence of coverage, not a masking
+        click; (b) PROBIT's own "20 items" vs "17 links" burger counts are both right under different
+        definitions — reconciled below.
+
+=== 1. SOURCE MECHANISM — CONFIRMED, EXACT ANCHORS ===
+css/style.css, single occurrence file-wide (char 11299):
+  @media (max-width:768px){.burger-btn{display:flex}.header-nav{display:none} ...}
+index.html:
+  :469  <nav class="header-nav" aria-label="Основная навигация">
+  :485  <button type="button" class="header-cart-btn" id="cartBtn" onclick="openCart()" aria-label="Корзина">
+  -> #cartBtn IS inside nav.header-nav; PROBIT's :485 anchor is EXACT.
+css/mc-2026.css:135-139:
+  .header-cart-btn,
+  .mobile-menu-close{
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    display: inline-flex;
+  -> the 44x44 tap-target rule exists and does apply as a computed style, but the box is 0x0 because
+     the PARENT is display:none. Confirmed at runtime (§2): #cartBtn computed display=inline-flex,
+     opacity .85, pointer-events auto, yet w=0 h=0.
+js/nav.js:605-617 setVeiled(next):
+  toggles body.mc-nav-veiled; when veiled sets nav.inert + aria-hidden="true" (source comment cites
+  WCAG 2.4.7: off-screen buttons without inert become invisible tab stops). PROBIT's description of
+  the veiled bar is EXACT and their note that this part is done correctly stands.
+
+=== 2. PAGE SCOPE — 15 PAGES CONFIRMED EXACTLY ===
+Built artifact census (_site, all .html):
+  pages containing id="cartBtn"                        : 15
+  of those, #cartBtn inside <nav class="header-nav">   : 15  (100%)
+  /index.html
+  /prigorody/{gatchina,kolpino,krasnoe-selo,kronshtadt,kudrovo,lomonosov,murino,pavlovsk,
+              peterhof,pushkin,sestroretsk,shushary,tosno,vsevolozhsk}/index.html   (14)
+So PROBIT's "15 pages" is exact, and the set is the homepage plus all 14 suburb pages — the same
+15-page family as the review-modal block (ANVIL wave 8d), i.e. one shared header template.
+
+=== 3. RUNTIME FIRST SCREEN (scrollY = 0, 390x844) — CONFIRMED ===
+  .header-nav                    display:none, box 0x0
+  #cartBtn                       display:inline-flex, opacity .85, pointer-events auto, box 0x0  <- unreachable
+  #burgerBtn                     44x44 at (322,14), display:flex                                 <- reachable
+  #mcNav (mobile dock)           366x60 at y=864 (viewport height 844 -> below the fold),
+                                 opacity 0, pointer-events none, inert=true, aria-hidden="true",
+                                 body.mc-nav-veiled = true                                       <- unreachable
+  #mcNav .mc-btn--order          71x48 at y=870, pointer-events none, aria-label "Корзина"
+  #calcOpenCartBtn               52x52 at y=948, visibility hidden, pointer-events none          <- unreachable
+  [onclick*="openCart"] callers  exactly 2: #cartBtn, #calcOpenCartBtn   (PROBIT: 2 -> EXACT)
+  burger menu open at scrollY 0  20 interactive items, 0 cart entries    (PROBIT: 20 items / 0 -> EXACT)
+  => at the first screen a mobile visitor has NO element that opens the cart. Confirmed.
+
+=== 4. REVEAL THRESHOLD — CONFIRMED AS max(50vh, 200px) ===
+Scroll ladder (programmatic scrollTo, 900 ms settle each):
+  scrollY=200  veiled=true  inert=true  dock y=870  pointer-events=none
+  scrollY=300  veiled=true  inert=true  dock y=870  pointer-events=none
+  scrollY=400  veiled=true  inert=true  dock y=870  pointer-events=none
+  scrollY=500  veiled=false inert=false dock y=782  pointer-events=auto  aria-label="Корзина"
+  scrollY=700  veiled=false inert=false dock y=782  pointer-events=auto
+Threshold lies between 400 and 500 px; 50vh of 844 = 422 px, so max(50vh,200)=422 exactly predicts
+the transition. PROBIT's "hides the bottom bar until max(50vh, 200)px of scroll" is CONFIRMED.
+
+=== 5. BURGER MENU CENSUS — RECONCILING PROBIT'S "20 items" AND "17 links" ===
+_site/index.html #mobileMenu block (9 461 chars): <a> = 17, <button> = 3, total interactive = 20,
+cart-related tokens (openCart / "Корзин") = 0.
+  17 anchors: #catalog, /svadebnye-torty/, /gallery/, /dostavka-i-oplata/, /bento-torty/,
+    /meringue-roll/, /o-konditere/, /certificates/, #contacts (+ suburb/chip anchors),
+    https://wa.me/79119038886?text=..., https://t.me/milovi_cake, https://max.ru/u/..., tel:+79119038886
+  3 buttons: close, "Светлая", "Тёмная" (theme toggles)
+=> PROBIT's wave-1 "Burger menu: 20 items, 0 cart entries" counts all interactive elements; their
+   remedy text "#mobileMenu (17 links today, none of them cart)" counts anchors only. Both are
+   correct under their own definition; there is no internal contradiction, and the operative fact is
+   the same either way: ZERO cart entries in the menu.
+
+=== 6. CORRECTION — THE CI-GUARD CLAIM (line number AND mechanism) ===
+PROBIT: "Guard: extend `tests/cart-accessibility.spec.js` — it currently tests `#mcNav .mc-btn--order`
+for mobile and `#cartBtn` for desktop, and line 1199 clicks `#cartBtn` unconditionally at 390 px
+after a viewport resize, which is why the gap is invisible to CI."
+Measured at 025b9b2:
+  - Line 1199 is inside the dock-geometry test (calcRightCol/navTop/addBottom assertions); there is
+    no `#cartBtn` reference on that line.
+  - `grep -n '#cartBtn' tests/cart-accessibility.spec.js` -> :226, :303, :606, :1280, :1319.
+    Four of the five are mobile-conditional (`mobile ? '#mcNav .mc-btn--order' : '#cartBtn'`), via
+    `openCartByUser()` (:603-610), which for `-mobile` projects first calls `revealMobileAppBar()`
+    (:555-567: returns early when width>768 or the body is not veiled; otherwise disables smooth
+    scrolling and scrolls to max(520, 80% vh)).
+  - The ONLY unconditional `#cartBtn` click is :1280, inside
+    'mobile calculator resize clears its backdrop before desktop and on return', and it executes
+    AFTER `page.setViewportSize({ width: 1440, height: 900 })` at :1276 — i.e. at DESKTOP width,
+    where `.header-nav` is displayed and the click is legitimate. The test then resizes back to 390
+    (:1282) and reaches the cart through `#calcOpenCartBtn` (:1288).
+  => The mechanism PROBIT proposes ("an unconditional click at 390 px masks the gap") does not exist.
+     The real gap is ABSENCE OF COVERAGE: no test in the suite asserts what a first-screen mobile
+     visitor can reach, because every mobile path programmatically reveals the dock first
+     (`revealMobileAppBar`) and then clicks the dock button. The suite is therefore green by
+     construction, not by masking.
+  => Consequence for the remedy: editing an existing line cannot close this. A NEW assertion is
+     required, e.g. at 390x844 with scrollY 0 assert that some reachable element opens `#cartDrawer`
+     (if the owner wants a first-screen cart entry), or assert the owner's deliberate decision
+     explicitly (no bottom bar on the first screen) so the trade-off is pinned by a test instead of
+     being invisible. PROBIT's substantive remedy options (move `#cartBtn` out of the collapsing
+     `.header-nav` next to `#burgerBtn`, or add a cart row to `#mobileMenu`) both remain valid and
+     both preserve the owner's "no bottom bar on the first screen" decision.
+
+=== 7. WHAT ANVIL DID NOT RE-DERIVE ===
+  - PROBIT's returning-buyer sequence (real UI add, back to top, `cartItemCount()===1`, dock badge 1,
+    dock at y=864 with opacity 0 / pointer-events none / inert, body mc-nav-veiled at 300 px,
+    dock visible at 700 px): ANVIL's independent ladder reproduces the geometry and the inert/veiled
+    states at the same offsets (864 at scrollY 0-400, visible at 500+), but ANVIL did not add a real
+    cart item in this pass, so the badge/count half stays PROBIT's.
+  - Routes other than `/` were not probed at runtime; their inclusion rests on the built-artifact
+    census in §2 (identical header markup in all 15 pages).
+  - No analytics/field data (no GA/CrUX access), so no claim about how many real users are affected.
+
+=== 8. BOUNDARIES ===
+One lab environment (local `_site` at 025b9b2, plain http.server, no network throttling, consent
+pre-denied, DPR2 mobile context); product Playwright suite not executed (permanent sandbox dead
+end) — all test claims come from reading the spec sources; nothing mutated; no real WhatsApp
+message sent; no MASTER row claimed. Disposition stays with the Product owner / authorised
+synthesiser.
