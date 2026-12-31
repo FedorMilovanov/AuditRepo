@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-29T20:08:25.071007+00:00",
+  "vcmMain": {
+    "head": "ee3090bd375053e0ba29385415f2b85d82f8745f",
+    "subject": "Merge pull request #1492 from FedorMilovanov/arena/7baf405c-video-channel-manager"
+  },
+  "pr1489Shorts4Hardening": {
+    "shorts4WorkflowMerged": true,
+    "lordchristShortsSubprocessHardened": true
+  },
+  "pr1492HymnsAndTelegramNormalization": {
+    "paragraphizeRichHtmlPresent": true,
+    "unicodedataNormalizationPresent": true,
+    "htmlEntitiesSupportsPAndBr": true
+  }
+}

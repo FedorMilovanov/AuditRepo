@@ -12,3 +12,6 @@
 - `evidence/` — 15 файлов: JSON-результаты проб, логи их контракта (Chromium/WebKit, обе головы), CI-факты.
 
 **Evidence:** `REPORT.md` §1–8; `evidence/ce-noah-result.json`, `evidence/ce-noah-l2-result.json`, `evidence/ce-noah-l2-chromium-result.json`, `evidence/ce-noah-zoom-result.json`, `evidence/ce-splitview2-result.json`, `evidence/ce-history-result-ce89328e.json`, `evidence/their-contract-*.log`, `evidence/wk-ce89328-200ms-try*.log`, `evidence/ci-facts-ce89328e.txt`.
+
+
+> **Примечание (волна 36, r34):** `.log`-evidence этого пакета не были закоммичены в git из-за `.gitignore:*.log` с base-коммита. Точные дословные фрагменты приведены в `2026-12-24-r30/evidence/LOGBACKFILL.md` (MAIN). Ссылки на `.log` в тексте — исторические указатели на те фрагменты.

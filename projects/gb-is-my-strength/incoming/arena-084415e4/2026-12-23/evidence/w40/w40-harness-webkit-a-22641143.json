@@ -1,0 +1,531 @@
+{
+ "schemaVersion": 2,
+ "harnessVersion": "w36",
+ "generatedAt": "2026-12-30T00:09:30.732Z",
+ "base": "http://127.0.0.1:8788",
+ "anchor": "Product 226411435dc5343749f000c1eb2e98833df13a8f, strangler production-like build",
+ "engines": {
+  "chromium": {
+   "error": "Error: browserType.launch: Failed to launch chromium because executable doesn't exist at /nonexistent-w40"
+  },
+  "webkit": {
+   "version": "webkit-launcher /tmp/webkit-w40/launcher.sh",
+   "ran": true
+  }
+ },
+ "findings": {
+  "F1": {
+   "legs": [
+    {
+     "engine": "webkit",
+     "theme": "light",
+     "scenario": "F1 mobile speed rail @390x844",
+     "rail": {
+      "overflowX": "auto",
+      "scrollWidth": 274,
+      "clientWidth": 126,
+      "scrollLeft": 5,
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(100% - 10px), rgba(0, 0, 0, 0) 100%)",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 126,
+       "h": 44
+      },
+      "chips": [
+       {
+        "v": "0.75",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.25",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.5",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "gb-ember__glyph"
+       },
+       {
+        "v": "1.75",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": ""
+       },
+       {
+        "v": "2",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "reader-mobile-action gb-icon reader-mobile"
+       }
+      ],
+      "visibleCount": 3
+     },
+     "reproducedClipped": true,
+     "tapAtClipped2xPosition": {
+      "settingsOpen": true,
+      "searchOpen": false,
+      "settingsVisible": true,
+      "chipText": "1×"
+     },
+     "reproducedTapHazard": true,
+     "afterDrag": {
+      "x": 192,
+      "y": 29,
+      "inBox": true,
+      "hitSelf": true
+     },
+     "dragTap2xSelects": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     }
+    },
+    {
+     "engine": "webkit",
+     "theme": "dark",
+     "scenario": "F1 mobile speed rail @390x844",
+     "rail": {
+      "overflowX": "auto",
+      "scrollWidth": 274,
+      "clientWidth": 126,
+      "scrollLeft": 5,
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(100% - 10px), rgba(0, 0, 0, 0) 100%)",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 126,
+       "h": 44
+      },
+      "chips": [
+       {
+        "v": "0.75",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.25",
+        "centerInRailBox": true,
+        "hitIsSelf": true,
+        "hitOwner": "mobile-speed reader-mobile-speed-rate"
+       },
+       {
+        "v": "1.5",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "gb-ember__glyph"
+       },
+       {
+        "v": "1.75",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": ""
+       },
+       {
+        "v": "2",
+        "centerInRailBox": false,
+        "hitIsSelf": false,
+        "hitOwner": "reader-mobile-action gb-icon reader-mobile"
+       }
+      ],
+      "visibleCount": 3
+     },
+     "reproducedClipped": true,
+     "tapAtClipped2xPosition": {
+      "settingsOpen": true,
+      "searchOpen": false,
+      "settingsVisible": true,
+      "chipText": "1×"
+     },
+     "reproducedTapHazard": true,
+     "afterDrag": {
+      "x": 192,
+      "y": 29,
+      "inBox": true,
+      "hitSelf": true
+     },
+     "dragTap2xSelects": {
+      "chipText": "2×",
+      "badgeAria": "Выбрать скорость, сейчас 2×"
+     }
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 320,
+      "height": 568
+     },
+     "scenario": "F1 small-screen speed rail visibility",
+     "rail": {
+      "clientWidth": 100,
+      "scrollWidth": 274,
+      "visibleRates": [
+       "0.75",
+       "1",
+       "1.25"
+      ],
+      "hiddenRates": [
+       "1.5",
+       "1.75",
+       "2"
+      ],
+      "chip2xCenterX": 322
+     },
+     "reproducedClipped": true,
+     "tapAtHidden2x": {
+      "positionOnScreen": false,
+      "x": 322,
+      "changedState": false
+     },
+     "reproducedTapHazard": true
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 360,
+      "height": 640
+     },
+     "scenario": "F1 small-screen speed rail visibility",
+     "rail": {
+      "clientWidth": 128,
+      "scrollWidth": 274,
+      "visibleRates": [
+       "0.75",
+       "1",
+       "1.25"
+      ],
+      "hiddenRates": [
+       "1.5",
+       "1.75",
+       "2"
+      ],
+      "chip2xCenterX": 342
+     },
+     "reproducedClipped": true,
+     "reproducedTapHazard": true
+    }
+   ]
+  },
+  "F2": {
+   "legs": [
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 390,
+      "height": 600
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 35135,
+      "maxScroll": 37676,
+      "summary": {
+       "x": 50.6,
+       "y": 554.8,
+       "w": 288.8,
+       "h": 44
+      },
+      "bar": {
+       "y": 528,
+       "h": 72,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 48,
+       "y": 538,
+       "w": 190,
+       "h": 54
+      },
+      "hitAtSummaryCenter": "mobile-btoc-section",
+      "hitIsBtoc": true,
+      "hitIsBar": true,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": true,
+     "afterRealTap": {
+      "scrollY": 0,
+      "quizOpen": false
+     },
+     "reproducedHijack": true,
+     "reproducedSwallowed": false
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 390,
+      "height": 844
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 34891,
+      "maxScroll": 37432,
+      "summary": {
+       "x": 50.6,
+       "y": 798.8,
+       "w": 288.8,
+       "h": 44
+      },
+      "bar": {
+       "y": 772,
+       "h": 72,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 48,
+       "y": 782,
+       "w": 190,
+       "h": 54
+      },
+      "hitAtSummaryCenter": "mobile-btoc-section",
+      "hitIsBtoc": true,
+      "hitIsBar": true,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": true,
+     "afterRealTap": {
+      "scrollY": 0,
+      "quizOpen": false
+     },
+     "reproducedHijack": true,
+     "reproducedSwallowed": false
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 320,
+      "height": 568
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 43474,
+      "maxScroll": 46402,
+      "summary": {
+       "x": 47.8,
+       "y": 522.4,
+       "w": 224.4,
+       "h": 44
+      },
+      "bar": {
+       "y": 506,
+       "h": 62,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 43,
+       "y": 516,
+       "w": 92,
+       "h": 44
+      },
+      "hitAtSummaryCenter": "[object SVGAnimatedString]",
+      "hitIsBtoc": false,
+      "hitIsBar": true,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": true,
+     "afterRealTap": {
+      "scrollY": 43474,
+      "quizOpen": false
+     },
+     "reproducedHijack": false,
+     "reproducedSwallowed": true
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 360,
+      "height": 640
+     },
+     "scenario": "F2 quiz summary under fixed Gill bottom bar at natural scroll end",
+     "geometry": {
+      "scrollY": 38088,
+      "maxScroll": 40818,
+      "summary": {
+       "x": 49.4,
+       "y": 595,
+       "w": 261.2,
+       "h": 44
+      },
+      "bar": {
+       "y": 578,
+       "h": 62,
+       "pos": "fixed"
+      },
+      "btocRect": {
+       "x": 43,
+       "y": 588,
+       "w": 123,
+       "h": 44
+      },
+      "hitAtSummaryCenter": "[object SVGAnimatedString]",
+      "hitIsBtoc": false,
+      "hitIsBar": true,
+      "quizOpenBeforeTap": false
+     },
+     "reproducedCovered": true,
+     "afterRealTap": {
+      "scrollY": 38088,
+      "quizOpen": false
+     },
+     "reproducedHijack": false,
+     "reproducedSwallowed": true
+    }
+   ]
+  },
+  "F3": {
+   "legs": [
+    {
+     "engine": "webkit",
+     "route": "standalone-kak-hranit-serdce",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "studyHostPresent": false,
+     "error": "quiz summary not found on this route — studyHostPresent=false (route premise: standalone routes without the study host error loudly and count as not-reproduced)"
+    },
+    {
+     "engine": "webkit",
+     "route": "series-gill",
+     "scenario": "F3 quiz drawer direction @1366x768 default state (np-u-hide-right)",
+     "bodyClasses": {
+      "body": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chr",
+      "root": "np-u-argon np-u-hide-right"
+     },
+     "studyHostPresent": true,
+     "clickProbe": {
+      "x": 682.9921875,
+      "y": 383.8125,
+      "self": true,
+      "hitCls": "gb-analytics-study__title gbr-marginalia",
+      "rectY": 361.8,
+      "scrollY": 24851
+     },
+     "defaultState": {
+      "open": true,
+      "summaryY": 361.8,
+      "innerRect": {
+       "y": 405.8,
+       "bottom": 776.6
+      },
+      "viewportH": 768,
+      "hideRight": true
+     },
+     "reproducedDownward": true,
+     "expandedState": {
+      "open": true,
+      "summaryY": 702,
+      "innerRect": {
+       "y": 410.2,
+       "bottom": 702
+      },
+      "hideRight": false
+     },
+     "upwardWhenExpanded": true
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 1366,
+      "height": 768
+     },
+     "route": "standalone-kod-da-vinchi-inline-quiz",
+     "scenario": "F3 inline quiz open direction on a non-series article",
+     "openState": {
+      "panelHidden": false,
+      "panelDocTop": 23506.9,
+      "panelDocBottom": 23904.5,
+      "panelViewport": {
+       "y": 297.9,
+       "bottom": 695.5
+      },
+      "launchDocTopBeforeClick": 23502.9,
+      "launchDocBottomBeforeClick": 23548.9,
+      "viewportH": 768
+     },
+     "reproducedInlineDownward": true
+    },
+    {
+     "engine": "webkit",
+     "viewport": {
+      "width": 390,
+      "height": 600
+     },
+     "route": "standalone-kod-da-vinchi-inline-quiz",
+     "scenario": "F3 inline quiz open direction on a non-series article",
+     "openState": {
+      "panelHidden": false,
+      "panelDocTop": 31261.3,
+      "panelDocBottom": 31640.9,
+      "panelViewport": {
+       "y": 148.3,
+       "bottom": 527.9
+      },
+      "launchDocTopBeforeClick": 31257.3,
+      "launchDocBottomBeforeClick": 31305.3,
+      "viewportH": 600
+     },
+     "reproducedInlineDownward": true
+    }
+   ]
+  },
+  "F4": {
+   "legs": []
+  },
+  "F5": {
+   "legs": []
+  }
+ },
+ "verdict": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsRun": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true,
+   "enginesRan": [
+    "webkit"
+   ]
+  },
+  "F2": {
+   "legsRecorded": 4,
+   "legsRun": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true,
+   "enginesRan": [
+    "webkit"
+   ]
+  },
+  "F3": {
+   "legsRecorded": 4,
+   "legsRun": 4,
+   "legsErrored": 1,
+   "reproducedIn": 3,
+   "allReproduced": false,
+   "enginesRan": [
+    "webkit"
+   ],
+   "warnings": [
+    "1 leg(s) errored — counted as NOT reproduced (see legs[].error)"
+   ]
+  },
+  "coverageNote": "Chromium NOT RUN"
+ }
+}

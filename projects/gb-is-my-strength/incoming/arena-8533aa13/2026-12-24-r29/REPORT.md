@@ -101,3 +101,6 @@ regressions, stable under theme cycles), while the owner head `056f3d5feb` still
 exactly as before. Remaining blocker for a fully green WebKit run on their branch: the
 pre-existing Split View reopen race (:591) — present on the fix branch too and healed by a
 200ms wait. Product repository untouched; all runs on local probe clones.
+
+
+> **Примечание (волна 36, r34):** `.log`-evidence этого пакета не были закоммичены в git из-за `.gitignore:*.log` с base-коммита. Точные дословные фрагменты приведены в `2026-12-24-r30/evidence/LOGBACKFILL.md` (MAIN). Ссылки на `.log` в тексте — исторические указатели на те фрагменты.

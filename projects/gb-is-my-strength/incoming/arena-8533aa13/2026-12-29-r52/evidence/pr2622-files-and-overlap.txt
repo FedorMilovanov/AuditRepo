@@ -1,0 +1,63 @@
+PR #2622 (MAX lane/reader-shared-rail-20261228) base=4c46b1693 head=f8daa4e08 files=22
+modified data/scripture-search-index.json (+1/-1)
+modified research/reader-w57-pilot/MANIFEST.json (+10/-10)
+modified research/reader-w57-pilot/assets/reader_argon_first.css (+82/-23)
+modified research/reader-w57-pilot/assets/reader_universal_preview.css (+0/-18)
+modified research/reader-w57-pilot/assets/reader_universal_preview.js (+48/-50)
+modified research/reader-w57-pilot/assets/reader_w57.css (+2/-2)
+modified research/reader-w57-pilot/assets/reader_w57_annotations.js (+36/-6)
+modified scripts/gill-canonical-chrome-guard.js (+9/-2)
+modified scripts/lib/note-registry.mjs (+19/-9)
+modified scripts/note-registry-contract-test.mjs (+18/-0)
+modified scripts/reader-controls-residual-browser-contract.mjs (+79/-0)
+modified src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro (+13/-8)
+modified src/components/article-pilots/_shared/ReaderMobileActions.astro (+2/-6)
+modified src/components/article-pilots/_shared/ReaderRail.astro (+6/-53)
+added src/components/article-pilots/_shared/ReaderRailFrame.astro (+51/-0)
+modified src/components/article-pilots/_shared/ReaderRailMoreActions.astro (+11/-6)
+added src/components/article-pilots/_shared/ReaderShareIcon.astro (+6/-0)
+modified src/components/article-pilots/gill-part1/GillPart1SectionIntro.astro (+1/-1)
+modified src/components/article-pilots/gill-part2/GillPart2ArticleBody.astro (+6/-6)
+modified src/components/article-pilots/gill-series/GillSeriesRail.astro (+3/-37)
+modified src/runtime/note-registry.css (+63/-0)
+modified src/styles/reader-integrated-rail.css (+55/-1)
+
+PR #2575 files=36; intersection with #2622: 0
+
+PR2575 files:
+.github/workflows/home-scroll-lifecycle-browser-contract.yml
+.github/workflows/site-consent-browser-contract.yml
+404.html
+css/floating-cluster.css
+data/legacy-reference-ledger/manifest.json
+docs/BROWSER-READINESS-HOSTED-CI.md
+docs/DEPENDENCY-AUDIT-2026-12-14.md
+js/enhancements.js
+js/floating-cluster-controller.js
+js/site-consent.js
+js/site.js
+scripts/article-capability-owner-contract.mjs
+scripts/astro-cache-bust-postbuild.js
+scripts/atlas-browser-contract.mjs
+scripts/audit-pro.js
+scripts/cache-bust-assets.js
+scripts/emitted-retired-code-guard-test.cjs
+scripts/home-ambient-cls-contract.mjs
+scripts/home-browser-contract.mjs
+scripts/home-browser-lifecycle-contract.mjs
+scripts/home-design-audit-pro.mjs
+scripts/home-progressive-enhancement-browser-test.js
+scripts/home-responsive-evidence-contract.mjs
+scripts/lib/emitted-retired-code-guard.cjs
+scripts/lib/home-scroll-top-diagnostic.js
+scripts/lib/metrika-fixture-core.mjs
+scripts/series-layout-browser-contract.mjs
+scripts/site-consent-browser-contract.mjs
+scripts/tts-reader-runtime-browser-test.js
+scripts/tts-route-crawl-browser-test.js
+src/components/article-pilots/novoe-serdce/NovoeSerdceLivingIllustration.astro
+src/components/home/HomeVisualAuditFixes.astro
+src/lib/asset-version.js
+src/runtime/article-heading-anchors.js
+src/runtime/reader-tts.js
+sw.js

@@ -1,0 +1,84 @@
+{
+  "audited_at_utc": "2026-12-30T08:52:27.825Z",
+  "product_repo": "FedorMilovanov/gb-is-my-strength",
+  "product_head_sha": "1577c857191c0ca705576b20959d66cd4a7c59e0",
+  "pr2627_map_engine": {
+    "source_markers": {
+      "has_intervals_set": true,
+      "has_stop_interval": true,
+      "has_touchcancel": true,
+      "has_pointercancel": true,
+      "has_window_blur": true,
+      "has_window_pagehide": true,
+      "has_destroy_clear": true,
+      "has_correctness_workflow": true,
+      "has_correctness_browser_test": true
+    },
+    "intervalsBeforeInteraction": [
+      150
+    ],
+    "intervalsDuringHold": [
+      150,
+      120
+    ],
+    "intervalsAfterTouchCancel": [
+      150
+    ],
+    "intervalsDuringMouseHold": [
+      150,
+      120
+    ],
+    "intervalsAfterWindowBlur": [
+      150
+    ],
+    "intervalsAfterDestroy": [],
+    "leakedProgressInterval150msAfterDestroy": false,
+    "leakedZoomRepeat120msAfterTouchCancel": false,
+    "leakedZoomRepeat120msAfterWindowBlur": false,
+    "leakedZoomRepeat120msAfterDestroy": false,
+    "zoomTickExecutedAfterDestroy": false
+  },
+  "pr2631_source_links": {
+    "biblegateway_live_url_removed": true,
+    "biblegateway_wayback_present": true,
+    "lilys_href_removed": true,
+    "sermonaudio_href_present": true,
+    "penelope_ammian_present": true,
+    "penelope_josephus_present_in_both": true,
+    "auditor_incomplete_chain_reprobe_present": true,
+    "contract_tests_pass": true,
+    "contract_tests_summary": "pass=2 fail=0"
+  },
+  "glossary_recovery": {
+    "fetchCallsInitial": 2,
+    "onlineListenersCount": 0,
+    "visibilityListenersCount": 0,
+    "autoRetriedOnOnline": false
+  },
+  "genealogy_and_w13_and_remaining": {
+    "live_route_uses_publishable": true,
+    "v1_persons_count": 154,
+    "v2_publishable_persons_count": 154,
+    "v2_publishable_relations_count": 181,
+    "v1_nahor_haran_present": false,
+    "v1_nahor_serug_children": [
+      "terah",
+      "bethuel"
+    ],
+    "v1_bethuel_father": "nahor_serug",
+    "v1_dangling_children_refs": 59,
+    "v1_mother_child_asymmetry": 0,
+    "v2_nahor_haran_present": false,
+    "v2_bethuel_present": true,
+    "v2_bethuel_parent_edges": [
+      "nahor--gen-11-22"
+    ],
+    "v2_unresolved_terah_to_nahor_haran": false,
+    "main_contract_has_noah_l0_assertion": true,
+    "w13_avraam_loads_pinned_engine": true,
+    "w13_unbound_refresh_labels_calls": 2,
+    "skip_link_landmark_gap_baseline": 7,
+    "lockfile_parse5_version": "7.3.0",
+    "lockfile_svgo_version": "4.1.0"
+  }
+}

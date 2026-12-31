@@ -1,0 +1,120 @@
+workflow runs @main merge 67426ef82a6058baed056f3bee00da08af93f7d5 (our recount, wave49)
+total=117 by_conclusion={'skipped': 66, 'success': 51} by_status={'completed': 117}
+
+success	attempt1	2026-12-26T18:55:43Z	Article Capability Completeness
+success	attempt1	2026-12-26T18:55:43Z	Bible Reference Contract
+skipped	attempt1	2026-12-26T18:56:07Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T18:56:54Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T18:59:27Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:02:47Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T19:05:28Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:05:55Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:06:18Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T19:06:18Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:07:18Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:07:28Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:07:52Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:09:09Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:09:09Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:09:09Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:09:09Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:09:09Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:09:09Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:09:19Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:10:36Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:17:43Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:17:59Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:17:59Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:17:59Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:18:00Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:18:04Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:18:05Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T19:18:14Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:22:30Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:25:02Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:25:02Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:25:02Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:25:02Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:25:03Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:25:03Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:28:22Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T19:30:25Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:05Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:05Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:05Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:05Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:05Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:06Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:09Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:13Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T19:31:29Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:31:32Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:32:43Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:38:31Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:43:50Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T19:44:46Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:46:04Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:51:22Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:52:01Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:52:12Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T19:57:06Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:00:21Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:09:25Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:15:45Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:17:22Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:18:04Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:19:43Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T20:21:59Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:22:46Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:23:54Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:30:18Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:33:13Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:40:17Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:40:35Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:42:54Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:46:36Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:47:31Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:50:10Z	CI Failure Diagnostics
+skipped	attempt1	2026-12-26T20:56:21Z	CI Failure Diagnostics
+success	attempt1	2026-12-26T18:55:43Z	Content Authoring Publication Contract
+success	attempt1	2026-12-26T18:55:43Z	Content Source Truth Coverage
+success	attempt1	2026-12-26T18:55:43Z	Deploy to GitHub Pages
+success	attempt1	2026-12-26T19:52:01Z	Deployment Witness Ledger
+success	attempt1	2026-12-26T19:52:01Z	Diotrophes Live Release Extension
+success	attempt1	2026-12-26T18:55:43Z	Document Authority
+success	attempt1	2026-12-26T18:55:43Z	Editorial Dateline Contract
+success	attempt1	2026-12-26T18:55:43Z	Favorite Store Contract
+success	attempt1	2026-12-26T18:55:43Z	Gill Final Source Reconciliation
+success	attempt1	2026-12-26T18:55:43Z	Gill pre-v16 submenu contract
+success	attempt1	2026-12-26T18:55:43Z	Glossary Contract
+success	attempt1	2026-12-26T18:55:43Z	Grok Hermeneutics Product Pilot
+success	attempt1	2026-12-26T18:55:43Z	Head Asset Authority Contract
+success	attempt1	2026-12-26T18:55:43Z	Home SearchAction Contract
+success	attempt1	2026-12-26T18:55:43Z	Journal G3 historical publication browser and PDF QA
+success	attempt1	2026-12-26T19:52:01Z	Live Mobile PDF Print Witness
+success	attempt1	2026-12-26T18:55:43Z	MapEngine Intro Focus Contract
+success	attempt1	2026-12-26T18:55:43Z	Metadata & IndexNow Readiness
+success	attempt1	2026-12-26T18:55:43Z	Metadata SSOT Closure
+success	attempt1	2026-12-26T18:55:43Z	Native Source Contract
+success	attempt1	2026-12-26T18:55:43Z	Node Toolchain Contract
+success	attempt1	2026-12-26T18:55:43Z	Reader Controls Accessibility
+success	attempt1	2026-12-26T18:55:43Z	Reader Linear Text Projection Contract
+success	attempt1	2026-12-26T18:55:43Z	Reader Projection Contract
+success	attempt1	2026-12-26T18:55:43Z	Runtime Interactive Audit
+success	attempt1	2026-12-26T18:55:43Z	Scripture Occurrence Index Contract
+success	attempt1	2026-12-26T18:55:43Z	Search Cold Bootstrap Contract
+success	attempt1	2026-12-26T18:55:43Z	Search Manifest Policy
+success	attempt1	2026-12-26T18:55:43Z	Search Modal Contract
+success	attempt1	2026-12-26T18:55:43Z	Search Scripture Occurrence Runtime
+success	attempt1	2026-12-26T18:55:43Z	Search Scripture Suggestion Contract
+success	attempt1	2026-12-26T18:55:43Z	Secret scanning
+success	attempt1	2026-12-26T18:55:43Z	Shared Files Guard
+success	attempt1	2026-12-26T18:55:43Z	Site Sections Menu Contract
+success	attempt1	2026-12-26T18:55:43Z	Source Authority Contract
+success	attempt1	2026-12-26T18:55:43Z	TTS Download Consent
+success	attempt1	2026-12-26T18:55:43Z	TTS Reader Polish
+success	attempt1	2026-12-26T18:55:43Z	TTS SharedWorker Client Lifecycle
+success	attempt1	2026-12-26T18:55:43Z	Visual Parity Guard — pixel-diff
+success	attempt1	2026-12-26T18:55:43Z	Vosk Loader Failure State
+success	attempt1	2026-12-26T18:55:43Z	Writer Lease Contract
+success	attempt1	2026-12-26T18:56:57Z	github_actions in / for actions/checkout, actions/setup-node, actions/upload-artifact, actions/download-artifact, actions/upload-pages-artifact - Update #1825718098

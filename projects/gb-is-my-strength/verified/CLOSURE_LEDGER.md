@@ -988,3 +988,156 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Disposition: **CLOSED as verified-current at `19b752f5`.** Residuals routed, not lost: REF04 fit 62→64 % / rail 242→218 px / fan-leaf medallions = optional polish in [`../WORK_QUEUE.md`](../WORK_QUEUE.md) («2026-12-22 G09 REF04 polish candidates»); classic-view consistency stays open as its own narrowed row `GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION` (substance fixed @`19b752f5`, one stable-head reconfirm left; head moved to `65667499` with 4 failing checks, unverified). If the next stable #2536 head regresses any witnessed number, re-open with a fresh admission — this entry alone does not restore the row.
 - Arithmetic: systems 22→21, active 56→55, direct unchanged 30.
 - Evidence: `../incoming/ce1a1eed/2026-12-10/evidence/g09-delta-19b752f5-2026-12-23.txt`; frames `../incoming/ce1a1eed/2026-12-10/evidence/img/g10-{family,tribes,classic-jacob,classic-landing,mv-first,mv-scene}-*.jpg` (md5s in receipt); prior recheck chain `g09-reverify-3160388-2026-12-17.txt`, `g09-residuals-3160388-2026-12-17.txt`, `g09-delta-eceb7e3-2026-12-17.txt`, `matrix-intake-g09-w13-2026-12-22.md`.
+
+## Home mobile brand clipping — Product #2611, exact resulting-main reverify
+
+- Scope: retire `GBS-HOME-MOBILE-BRAND-CLIPPED` only; original [W2 evidence](../incoming/arena-3530d132/2026-12-16/REPORT.md) remains intact.
+- Product evidence: [#2611](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2611) merged as `2c0a9bb7c91ed7cb1173c8488177877aeb79373b`; authored by another agent. Its PR head and resulting main have identical tree `fdf7915c04dc05b292921b4400ee86f9382aedcf`.
+- Regression witness: exact resulting-main local production-like Chromium, 28/28 width/theme/font-loading profiles, menu Escape/focus 4/4. Product [hosted Home Chromium/WebKit job](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/52281069537/job/161681226645) passed at identical-tree PR head; detailed limits and screenshots in [independent reverify](../incoming/arena-b9b667e8/2026-12-28/REPORT.md).
+- Result: **closed-by-fix, local resulting-main**. No live/physical-device/owner visual acceptance claim; Reader remains HOLD and Product read-only.
+
+## G09 classic stale composition — closed by cycle-11 stable-head reconfirm, Product #2536 `462af36f`
+
+- Scope: retire `GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION` only. The cycle-10 narrowing left exactly one boundary item: a same-head side-by-side reconfirm of both views at the next stable #2536 head, showing no contradictory absence claims.
+- Product evidence: #2536 head `462af36f17395d738391245877bba01a5eea9e38` (unchanged 2026-12-28T08:56Z through probe time; Candidate Merge Gate / witness / Build-and-audit-production-like SUCCESS, 0 check failures); local production-like build PASS (dist avraam 109389 B). Same build: atlas family 147 leaf-text boxes / 0 overlaps, group headers «Сыны Лии (6)» / «Сыны Рахили (2)» / Валла / Зелфа, honest Дина note; classic after «Классический граф» + Иаков search-focus «Показано 154 из 154», 154 nodes / 170 edges, 12/12 sons among node labels, superseded footnote («…пока отсутствуют в сертифицированном срезе… / здесь не отображаются») absent document-wide, 0 errors.
+- Disposition: **CLOSED as verified-current at `462af36f`.** If a future head regresses the classic composition or reintroduces a contradictory absence claim, re-open with a fresh admission — this entry alone does not restore the row.
+- Arithmetic (with the W13 entry below): direct 39→37, active 64→62; improvements 3 / residual 1 / systems 21 unchanged (recomputed after sync with main `951e8c59`: HEB PR #737 added 9 direct Reader rows to the 30/55 base meanwhile).
+- Evidence: `../incoming/ce1a1eed/2026-12-10/evidence/g09-reconfirm-462af36f-2026-12-28.txt`; frames `../incoming/ce1a1eed/2026-12-10/evidence/img/g11-family-462af36f.jpg`, `../incoming/ce1a1eed/2026-12-10/evidence/img/g11-classic-jacob-462af36f.jpg`, `../incoming/ce1a1eed/2026-12-10/evidence/img/g11-classic-landing-462af36f.jpg` (md5s in receipt); cycle-10 chain `g09-delta-19b752f5-2026-12-23.txt` remains the narrowing record.
+
+## W13 artwork glue unbound map — closed by cycle-11 boundary re-verify, Product #2536 `462af36f`
+
+- Scope: retire `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP` only; historical token `F-W13-1` remains an alias to this retired canonical in `MATRIX_ID_ALIASES.json`.
+- Product evidence: same stable head `462af36f17395d738391245877bba01a5eea9e38` and production-like dist. Live on `/karty/avraam/`: artwork switch H·Графит→A·Рельеф flips `body[data-art]` H→A with 0 errors (0 «map is not defined»); `afterprint` dispatch 0 new errors; museum/close control click 0 new errors. Source of `dist/karty/avraam/atlas-w13/6f8cd126bad3ca8f-map-engine.js`: `artwork.onchange` now calls glue-scoped `atlasMap?.refreshLabels()` (`let atlasMap` set in `attach(map)`), instance defines `refreshLabels: scheduleLabelDeclutter`; the `afterprint` handler's `map` is the destructured `mountCollection` parameter — bound in scope, confirmed by the error-free live dispatch.
+- Disposition: **CLOSED as verified-current at `462af36f`** — boundary (0 errors on switch/afterprint/museum-close, `refreshLabels()` invoked from glue scope, `body[data-art]` theming correct) received at the then-current head. Re-open requires a fresh admission with a reproduced ReferenceError at a then-current head.
+- Arithmetic (with the classic entry above): direct 39→37, active 64→62 (same post-sync recomputation).
+- Evidence: `../incoming/ce1a1eed/2026-12-10/evidence/g09-reconfirm-462af36f-2026-12-28.txt` §3 (live runs + source segments); no frame claimed for this console-level boundary.
+
+
+
+
+## Current-main Atlas gate recheck — Product `6bc57ac44278699898bb8bca739a5b6462beefb1`
+
+- **Scope:** update the existing `GBS-ATLAS-LABEL-MARKER-COLLISIONS-AND-GATE-UNWIRED` row only. No Product mutation, no new ID, no retirement, and no arithmetic change.
+- **Executable result:** on the exact Product `main@6bc57ac44278699898bb8bca739a5b6462beefb1`, `node scripts/atlas-gate.js <slug>` across all 11 routes gives **5/11 PASS and 6/11 G2 FAIL**. The red maps retain **43 marker pairs**, split by the current model into **27 `dot-overlap` and 16 `decoration-clash`**.
+- **Classification boundary:** `node scripts/atlas-marker-pile-audit.mjs --check` independently passes **43 intentional / 0 unintentional piles**, while the same structural geometry reports 0 label↔label, label↔marker, clipped-label, and safe-area findings. The current evidence therefore proves a reproducible G2 policy/allowlist gap and unresolved CI wiring, not 43 proven user-visible label defects. Four close pairs lack explicit anchor/leader metadata and remain a required Product decision boundary: `melachim` (`shechem_kings × samaria`, `megiddo_kings × jezreel`), `shoftim` (`timnah × sorek`), and `yeshua` (`nazareth × nain`).
+- **CI scope:** `.github/workflows/map-archaeology-source-registry.yml` contains only the `atlas-gate.js` syntax check plus `atlas-gate-enrich-contract-test.js`; no live per-map gate invocation is wired. The placement browser contract dynamically inventories route fixtures but mounts them on `/karty/ishod/`, so it is not native live-route acceptance.
+- **Disposition:** keep the row **OPEN**. Product should make intentional-pile metadata/allowlisting explicit, keep unannotated pairs red until annotated or repaired, wire the 11-map gate into CI, and separately verify native routes. No browser or owner acceptance is claimed because no browser executable is available in this environment.
+- **Evidence:** `projects/gb-is-my-strength/verification/current-main-atlas-gate-recheck/REPORT.md` and `evidence/atlas-current-main.json`; AuditRepo main at audit `c2da9a3d9beaba4fd66b5fb5614fab75013b5b19`.
+
+## 2026-12-29 — Reader header-label current-main carry-forward
+
+- **Scope:** update the existing `GBS-READER-MOBILE-HEADER-LABEL-HIT-ZONE-OVERFLOW` row only; no new finding, no Product mutation, and no resurrection of the retired `SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE` lane.
+- **Current identity:** Product `main@6bc57ac44278699898bb8bca739a5b6462beefb1`; the exact delta from the wave-37 anchor `077097203acb57556fc18fbc50c70e0763cafb4c` is one unrelated `scripts/atlas-placement-browser-contract.mjs` path, with no Reader mechanism, contract, or workflow path changes.
+- **Disposition:** the retained wave-37 Chromium 158 and WebKit 27.2 header-label matrix remains applicable at the current source tree: 8/8 per engine across 375/390/401/430 × Light/Dark, with no speed overlap and Analytics-owned end/centre taps. The row remains **OPEN-CURRENT but mechanically narrowed**; only owner visual acceptance and final-head identity remain. This is not live acceptance and does not close the row.
+- **Authority:** `projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W37-HEADERLABEL-WEBKIT-AND-2622-REFRESH.md`, `evidence/w37/w37-source-and-probe-witness.json`, and the exact Product-main delta census above.
+
+## Reader PR #2583 exact-head acceptance lane — retired as stale/absorbed post-merge, Product `07709720`
+
+- Scope: retire `SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE` only (`MATRIX_ID_ALIASES.json` status `retired`).
+- Product evidence: Product PR `#2583` (`5291caf9b76a8ff94021127a8ea02ed3c3e5388e`, «fix(reader): align Gill controls with W57 desktop and mobile baseline») merged on `2026-12-25T01:01:02Z`, and Product `main` has since advanced through `2c0a9bb7`, `475e575d`, `4c46b169`, and `07709720`. The retired row still described `#2583` as «Draft/open at `1fc27564…` with four in-progress hosted checks».
+- Absorbing owners: all five owner symptoms (`GBS-READER-OWNER-VISUAL-BATCH`) and all nine decomposed browser findings (`GBS-READER-MOBILE-HEADER-LABEL-HIT-ZONE-OVERFLOW`, `GBS-READER-ANALYTICS-QUIZ-DRAWER-SCROLLPORT-OCCLUSION`, `GBS-READER-W57-SERIES-PANEL-DESKTOP-SYNC`, `GBS-READER-SPEED-BADGE-DARK-GEOMETRY`, `GBS-READER-MOBILE-SPEED-RATE-OPTIONS-INTERCEPTED`, `GBS-READER-MOBILE-BTOC-COVERS-QUIZ-SUMMARY-AT-BOTTOM-EDGE`, `GBS-READER-QUIZ-UPWARD-DRAWER-SCOPED-TO-HIDDEN-RIGHT-COLUMN`, `GBS-READER-SPEED-BADGE-PAPER-ROUTE-LEGACY-GEOMETRY`, `GBS-READER-SPEED-KEYBOARD-MOBILE-BROKEN-AND-INVISIBLE-FOCUS`) are tracked directly in `CURRENT DEFECTS` and continuously re-verified through waves 34–37 on both Chromium 158 and WebKit 27.2 at `07709720`.
+- Disposition: **RETIRED as stale/superseded and absorbed** into `GBS-READER-OWNER-VISUAL-BATCH` + the nine `GBS-READER-*` rows (no closure of the underlying owner-visual or browser boundaries is claimed).
+- Arithmetic (combined with the Wave 8 admission of `GBS-ATLAS-LABEL-MARKER-COLLISIONS-AND-GATE-UNWIRED`): systems 21→20, direct 38→39, active total 63→63.
+- Evidence: `../verification/2026-12-29-wave8-matrix-consolidation-and-reverify/REPORT.md` and `evidence/wave8-matrix-facts.json`.
+
+
+## 2026-12-29 — main→live promotion pipeline stall admission (ЛОЦМАН, wave 57)
+
+- Scope: admit `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` only (systems lane); no other row changed, no closure claimed.
+- Product evidence: seven consecutive deployable main heads `fcf0510df` → `6bc57ac44` with no successful `Deploy to GitHub Pages` — runs 52272290174, 52287415286, 52339319830, 52445982225, 52450994680, 52513883625 completed/failure and 52384233755 cancelled; every completed failure red at the single job `Promote exact readiness candidate` (fresh jobs-API readback). Last successful deploy run 51993192221 @`67426ef82`; live pointer last verified at that release 2026-12-28 (sandbox live-fetch HTTP 000 since). Governed pairs direct-recount intact on every head (css/sw `dc88e38e`, argon/preview == MANIFEST) — stall localized to the promotion step, cause unattributed without logs.
+- Disposition: **ADMITTED as a fresh systems row** for the current pipeline regression; the historical closure of `SYS-STRICT-NATIVE-PUBLICATION-COMPLETION` (12 successful deploys in an earlier era) is not reopened and its evidence stands.
+- Arithmetic: systems 20→21, active 63→64 (direct 39, improvements 3, residual 1 unchanged); `MASTER_BUG_MATRIX.md` summary table + section header updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-29-r55/REPORT.md` and `evidence/deploy-chain.txt`; lane context waves r49–r54.
+
+## 2026-12-29 — promotion pipeline stall narrowed: deploys succeed again at `63c832e92` (ЛОЦМАН, wave 58)
+
+- Scope: narrow `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` only; no closure, arithmetic unchanged (systems 21, active 64).
+- Product evidence: `Deploy to GitHub Pages` runs 52553050977 and 52558041663 @`63c832e926de6eacf8ea929f5be7c4dacd225cb5` completed/success (attempt 1, 2 jobs, 0 failures each); deployments API `github-pages` record 8935275636 sha=`63c832e92` created 2026-12-29T15:56:37Z. Governed pairs direct-recount intact at the promoted head (css 245545B md5 `9719796a` == sw literal `?v=9719796a`; argon `df763beb…` 155948B and preview `705e20db…` 156584B == MANIFEST).
+- Disposition: **NARROWED** — promotion step demonstrably succeeds again; row stays open because the closure boundary (live `current.json` pointer == promoted release) could not be read back (observer egress to gospod-bog.ru unavailable, HTTP 000) and sustained success across subsequent heads is not yet witnessed.
+- Evidence: `../incoming/arena-8533aa13/2026-12-29-r56/REPORT.md` and `evidence/deploy-recovery.txt`; admission evidence in r55.
+
+## 2026-12-29 — main→live promotion pipeline stall closed as verified-current at `63c832e92` (ЛОЦМАН, wave 59)
+
+- Scope: close `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED` only (admitted wave 57, narrowed wave 58).
+- Product evidence: closure boundary received in full — (1) `Deploy to GitHub Pages` runs 52553050977 and 52558041663 @`63c832e926de6eacf8ea929f5be7c4dacd225cb5` completed/success (attempt 1, 2 jobs, 0 failures); (2) live `current.json` read back 2026-12-29 via platform fetch: `releaseSha` == `controlPlaneSha` == `63c832e926de6eacf8ea929f5be7c4dacd225cb5` (current Product main), runId 52553050977 attempt 1, digest `sha256:a12558dc6b2df560f64c32ab5a7553a4bb45730e23404c202225ad483e63bbce`; immutable record `52553050977-1.json` generatedAt 2026-12-29T15:56:31.718Z (1564 files, node 22.23.4); (3) governed pairs direct-recount intact at the promoted head (css 245545B md5 `9719796a` == sw literal; argon `df763beb…` / preview `705e20db…` == MANIFEST; wave-58 evidence).
+- Disposition: **CLOSED as verified-current at `63c832e92`** — main→live delivery demonstrably restored and pointed at current main. Re-open requires a fresh admission with reproduced `Promote exact readiness candidate` failures at a current head; the 7-head stall evidence (r55) remains the regression fingerprint.
+- Arithmetic: systems 21→20, active 64→63 (direct 39, improvements 3, residual 1 unchanged); summary table + section header + this ledger + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-29-r57/REPORT.md`, `evidence/live-current.json`, `evidence/live-immutable-52553050977-1.json`; admission r55, narrowing r56.
+
+## 2026-12-29 — Wave 11 current-main defect admissions at `63c832e9` (skip-link target focus, map-engine intervals, glossary recovery)
+
+- Scope: admit `+3 direct` rows on `main@63c832e9`: `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`, `GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK`, `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`. No closure claimed.
+- Product evidence:
+  - `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`: `32` `.astro` files emit `.skip-link`, while `83` target `<main>`/`<div>` nodes (`id="main-content"`/`"content"`, incl. `HomeMain.astro:23`) omit `tabindex="-1"` vs `10` with `tabindex` (`0` JS skip-link focus handlers in `js/`); open candidate `PR #2626`.
+  - `GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK`: Node VM reproducer on shipped `karty/_engine/map-engine.js` (`:1808-1820`, `:4044-4052`, `:4165-4176`) proves `150ms` `progressInterval` and `120ms` `zoomRepeatTimer` leak past `touchcancel` and `instance.destroy()` (`zoomTickExecutedAfterDestroy: true`); open candidate `PR #2627`.
+  - `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`: Node VM reproducer on shipped `js/glossary.js` (`:6,12`) proves transient `fetch("/data/glossary.json")` failure leaves `hasDict: false` with `0` `online`/`visibilitychange` retry listeners (`autoRetriedOnOnline: false`); open candidate `PR #2619`.
+- Arithmetic: direct `39 → 42`, active `63 → 66` (`3` improvements, `1` residual, `20` systems unchanged after wave-59 closure); `MASTER_BUG_MATRIX.md` summary table, section header, and top note updated together.
+- Evidence: `../verification/2026-12-29-wave11-gb-main-63c832e9-new-defects/REPORT.md` and `evidence/wave11-gb-new-defects.json`.
+
+## 2026-12-29 — Product current-main reconciliation supersedes candidate-only G09/W13 closure witnesses
+
+- **Scope:** reconcile the canonical matrix against Product `main@63c832e926de6eacf8ea929f5be7c4dacd225cb5`; no Product source mutation and no blind synchronization.
+- **Current-head boundary:** Product #2536 head `462af36f17395d738391245877bba01a5eea9e38` is divergent/open and is not an ancestor of current main. Its G09 SpatialAtlas/classic composition and atlas-to-classic history/back closure witnesses therefore remain candidate-only provenance. Current main lacks the candidate SpatialAtlas/classic implementation and toggle, so those witnesses neither close current-main defects nor establish a current-main classic-history defect; both IDs are retained as informational aliases.
+- **W13 disposition:** current main still loads `66c6ad36a9d15d33-map-engine.js`, whose artwork-change and `afterprint` paths retain free `map.refreshLabels()` calls. `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP` is restored to **OPEN-CURRENT** in `MASTER_BUG_MATRIX.md`; the former #2536 closure entry above remains historical candidate provenance and does not close this current-head row. `F-W13-1` remains the historical token alias.
+- **Live/promotion boundary:** the independent wave-59 live `current.json` witness at `63c832e9` remains valid and independently closed `SYS-MAIN-LIVE-PROMOTION-PIPELINE-STALLED`; successful promotion and live-pointer equality are not used to close W13 or the candidate-only G09 rows.
+- **Arithmetic:** current active matrix is **42 direct + 3 improvements + 1 residual + 20 systems = 66**. Evidence: `../verification/2026-12-10-current-main-reconciliation/REPORT.md` and `evidence/current-main-facts.json`.
+
+## 2026-12-30 — source-link audit hard errors on main admission (ЛОЦМАН, wave 61)
+
+- Scope: admit `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` only (direct defect); no other row changed.
+- Product evidence: `Source Link Audit` runs 52553050843 @`63c832e92` (7 `source-link hard error` annotations) and 52635047477 @`226411435` (4) via check-run annotations API — HTTP 404 biblegateway.com Col.1.23 + lilys.ai note 913688 (both corroborated dead by independent platform fetch), `UNABLE_TO_VERIFY_LEAF_SIGNATURE` penelope.uchicago.edu ×2 (content alive by independent fetch — runner TLS-chain class). Three nature/doi 404s present @`63c832e92` since repaired in delta.
+- Disposition: **ADMITTED** as a fresh direct row; distinct from `GBS-JOURNAL-READER-SOURCE-LOCATORS-MISSING` (locator presence) and preserved `_blank`/`noopener` boundary. Closure requires a green `Source Link Audit` run on resulting main with zero hard-error annotations.
+- Arithmetic: direct 43→44, active 67→68 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r59/REPORT.md` and `evidence/source-link-annotations.txt`.
+
+## 2026-12-30 — source-link audit hard errors closed as verified-current at `1577c857` (ЛОЦМАН, wave 62)
+
+- Scope: close `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` only (admitted wave 61); genealogy rows untouched (witness note in matrix only).
+- Product evidence: PR #2631 merged 2026-12-30T01:32:14Z, merge commit `1577c857191c0ca705576b20959d66cd4a7c59e0` == current Product main. Dead links replaced: biblegateway Col.1.23 → Wayback Machine snapshot 2024-03-15 marked as archive copy in the article; lilys.ai note 913688 → SermonAudio 1211172035597 (same Lawson session, boundary rewritten to verbatim quote). TLS class: auditor now retries once with verification disabled solely to confirm reachability and downgrades to `warn` (code `incomplete-chain`, never `pass`) only when the leaf is unexpired, hostname-matching (`checkServerIdentity`) and not self-signed; expired/foreign/self-signed/404-on-probe stays hard; contract tests added in PR (+97 lines `source-link-audit-contract-test.cjs`). `Source Link Audit` run 52655323669 @`1577c8571` completed/success.
+- Disposition: **CLOSED as verified-current** — boundary (green audit on resulting main, zero hard errors, no blanket ignore: identity/expiry-gated warn only) received. Re-open requires a fresh admission with reproduced hard errors at a current head.
+- Arithmetic: direct 44→43, active 68→67 (improvements 3, residual 1, systems 20 unchanged); summary + section header + ledger + `MATRIX_ID_ALIASES.json` (`retired`) in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r60/REPORT.md` and `evidence/wave62-facts.txt`; admission r59, wave-60 passive witness.
+
+## 2026-12-30 — Wave 15 `main@1577c857` closures & genealogy legacy reset (`67 → 65`)
+
+- Scope: re-verify `main@1577c857191c0ca705576b20959d66cd4a7c59e0` (`PR #2627` + `PR #2631`) on top of `AuditRepo/main@dec61c0` (`PR #931`, `67` active) and reconcile legacy genealogy candidate `PR #2536` / `PR #2614` rejection against live `main` and draft lab `PR #2632`.
+- Result:
+  - closed-by-fix: `GBS-MAP-ENGINE-HOLD-ZOOM-AND-PROGRESS-INTERVAL-LEAK` (`PR #2627` `58fc13ca` → `1577c857`; `karty/_engine/map-engine.js` `_intervals`/`_stopInterval` + `touchcancel`/`pointercancel`/`window.blur`/`window.pagehide`/`destroy()`, VM execution confirms 0 leaked intervals / 0 post-destroy ticks; `Map Engine Correctness` `52646614658`, `Deploy to GitHub Pages` `52655323707`, `Runtime Interactive Audit` `52655323754` all `success`). Also independently corroborated `GBS-SOURCE-LINK-AUDIT-HARD-ERRORS-ON-MAIN` (already closed in `PR #931`): `2/2` local contract suites pass and both dead 404 hrefs are confirmed replaced.
+  - stale/invalid: `GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED` (branch-only defect confined to rejected legacy `PR #2536` `462af36f`; `scripts/genealogy-browser-contract.mjs:1337` passes on main-identical genealogy tree in `52647769744` @`f2563e0d` and 4 prior full-matrix runs).
+  - remaining independent: live classic `/rodosloviye/` rows, `GBS-GENEALOGY-NAHOR-BETHUEL-LINEAGE-MISATTRIBUTED` (`154/181` on `1577c857`), `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP`, `GBS-GLOSSARY-HYDRATION-NETWORK-FAILURE-NO-RECOVERY`, `GBS-SKIP-LINK-TARGET-FOCUS-OMITTED`, and `SYS-DEPENDENCY-ADVISORY-LIFECYCLE` stay `OPEN` on `1577c857`.
+- Arithmetic: direct `43 → 41`, active `67 → 65` (`3` improvements, `1` residual, `20` systems unchanged); `MASTER_BUG_MATRIX.md` + `MATRIX_ID_ALIASES.json` (`retired`) updated in the same commit.
+- Evidence: `../verification/2026-12-30-wave15-gb-main-1577c857-reverify-and-genealogy-reset/REPORT.md` and `evidence/wave15-gb-facts.json`.
+
+## 2026-12-30 — reader theme SVG-detached-target reconcile admission (ЛОЦМАН, wave 64)
+
+- Scope: admit `GBS-READER-THEME-SVG-DETACHED-TARGET-RECONCILE` only (direct defect); no other row changed.
+- Product evidence: owner reproduction (Product PR #2622 comment 2026-12-29T12:31:27Z; confirmed-current readback 17:01:06Z) — `.gb-fc-theme path` click sets `html.dark` + legacy `localStorage.theme=dark` but canonical `gb:reader-preferences:v1.theme` stays `light` (reload reverts); `event.target` detached (`isConnected=false`), `closest('.gb-fc-theme')` null, `composedPath()` contains the button; `scheduleLegacyThemeReconcile` early-returns. Edge-hit + keyboard Space negative controls persist. Persistence @Product main `1577c857` verified by ЛОЦМАН direct blob read: `js/reader-preferences.js` sha `5c2fd5123230f5585cbb8b179b534d225898633d` (16444B) == regression blob.
+- Disposition: **ADMITTED** — no pre-existing canonical row owned this signal (wave-58 parenthetical only). Closure requires the composedPath fallback in the single canonical owner plus persisted-preference proof by real SVG-path taps across reload, exact-head and live.
+- Arithmetic: direct 41→42, active 65→66 (improvements 3, residual 1, systems 20 unchanged); `MASTER_BUG_MATRIX.md` summary + section header updated in the same commit.
+- Evidence: `../incoming/arena-8533aa13/2026-12-30-r62/REPORT.md` and `evidence/svg-detach-witness.txt`.
+
+## 2026-12-30 — Wave 16 `main@1577c857` targeted matrix reverify & narrowing (66 active)
+
+- Scope: exact-source and pure-Node contract re-verification of legacy `SYS-*`, `GBS-CHROME-*`, `GBS-LIBRARY-*`, `GBS-BAPTIST-*`, and `GBS-READER-*` rows in `projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` on Product `main@1577c857191c0ca705576b20959d66cd4a7c59e0` (`PR #2631`), alongside `projects/milovi-cake/verified/MASTER_BUG_MATRIX.md` @ `5db70778f8`.
+- Result:
+  - narrowed-in-place (active arithmetic unchanged at `66` = `42 direct + 3 improvements + 1 residual + 20 systems`, pending residual runtime/source completion):
+    - `SYS-READING-TIME-PROGRESS-AUTHORITY`: `4/5` prior drifts closed at `1577c857` (`6/6` core heart-book wrappers migrated to `HARD_TEXTS_SERIES` with `0` `heartProgress` callers in `src/`, `0/18` `hardTextsSeriesConfig`↔MDX drifts incl. `tma-na-serdce` `34`, `GillSpravochnikHeaderHero` `15 мин`, `DiotrophesDraft` `35 мин`); `/baptisty-rossii/` dual `#gbs2Pct`/`#gbs2MobPct` writers (`js/enhancements.js` + `js/floating-cluster-controller.js`) remain OPEN.
+    - `SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY`: `js/search.js` UI mislabeling («Точное вхождение») fixed (`Переход к разделу` vs `Упоминание в материале`, `search-scripture-occurrence-card-contract.mjs` PASS); `data/scripture-search-index.json` retains `1,630 / 3,573` unanchored occurrences (`810 / 1,398` first-occurrence unanchored).
+    - `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` & `SYS-SERIES-DISCOVERY-CURRENT-AUTHORITY`: `.github/workflows/content-authoring-publication.yml` now enforces `content-authoring-publication-contract.mjs` (`71` MDX / `54` series parts PASS) and `series-membership-contract.mjs` (`8` series / `54` parts PASS); `9` `/baptisty-rossii/` Astro routes remain decoupled from MDX and `pastor-series` discovery still drifts (`10` hub vs `9` `series.json` vs `2` `feed-pastor-series.xml` vs `3` `sitemap-pastor-series.xml`).
+    - `SYS-READER-PRINT-ACTION-LABEL-SEMANTICS`: direct `data-action="print"` source labels outside `reader-actions.js`/`GillPartTocOverlay` narrow to `GillSeriesRail.astro:240` (`Скачать страницу`) and `ReaderRail.astro:98` (`Скачать PDF`).
+  - confirmed-open & PR-refreshed: `GBS-CHROME-LABEL-IN-NAME-MISMATCH` (`js/site.js:269` still `aria-label="Скорость"`, open `PR #2633`), `GBS-LIBRARY-DAILY-QUOTE-SAME-PAGE-HANDOFF` (`#2525` merged `2026-12-26`, `js/reader-library-v3.js:594-597` unchanged), `GBS-BAPTIST-NARROW-READER-FONT-SCALE-OVERRIDDEN`, `GBS-BAPTIST-LANDING-SHEET-CHAPTER-CARD-COLLAPSE`, `SYS-REVERSIBLE-CARD-DESCENDANT-ACTIVATION-COLLISION`, and `GBS-READER-OWNER-VISUAL-BATCH` (`#2583`/`#2525` `MERGED`, `#2575` `CLOSED`).
+- Product evidence: `8/8` pure-Node contract scripts PASS on `1577c857` (no Product mutation).
+- Live evidence: not claimed; source and pure-Node contracts only.
+- Detailed evidence: `../verification/2026-12-30-wave16-gb-main-1577c857-matrix-reverify/REPORT.md` and `evidence/wave16-gb-facts.json`.
+
+## 2026-12-30 — Wave 17 `main@1577c857` system-lane refresh & `PR #2634` review (66 active)
+
+- Scope: exact-source re-verification of four non-`#922`-colliding `SYS-*` lanes in `projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` at `main@1577c857191c0ca705576b20959d66cd4a7c59e0`, plus review of open `PR #2634` (`19ee4ad9`).
+- Result:
+  - `SYS-READER-PRINT-EXCLUSION-POLICY-PARITY`: narrowed at source (`TeenSeriesCorrectionBoundary.astro:4` & `ApostasySeriesCorrectionBoundary.astro:4` now declare `data-print-policy="include"`; `reader-export.css:89-101` collapses `figure.gbs2-hero.gbs2-noimg`; `reader-projection.js` & `print-pagination-geometry.js` `v3`); full-route PDF/hidden-node runtime verification remains open.
+  - `SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY`: `src/runtime/article-tooltips.js` advanced to `VERSION = 23` (`0` legacy `_tooltipControllers`, `setTipInert`, opener `Tab` bridge, locked mobile sheet cycling, `document.body.appendChild(tip)`); `v23` 23-route browser re-measure required.
+  - `SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY`: `AntisovetovBody.astro` now has `37` `.map-trigger` (`34` unique `data-tip` `1..44`), `css/site.css` retains `.fn-marker { min-width:0!important;min-height:unset }` (`44×44` `::after`).
+  - `SYS-PRINT-LINKED-CARD-ATOMICITY`: source parity confirmed (`css/site.css` `.gbs2-next-card`, `reader-export.css`, `print-pagination-geometry.js` `v3`, `print-reversible-card-contract.mjs`); native Gill PDF annotation-geometry gate remains open.
+  - `PR #2634` (`19ee4ad9`): expands `scripts/map-engine-correctness-browser-test.mjs` (`70 → 82`) and stages `02-engine-study-rebased.patch` (`19` hunks) while `metadata-ssot-closure` and `production-like-contract` fail on `19ee4ad9` and frozen `/karty/avraam/` on `1577c857` remains un-synced.
+- Arithmetic: unchanged (`66` active = `42` direct + `3` improvements + `1` residual + `20` systems).
+- Evidence: `../verification/2026-12-30-wave17-gb-main-1577c857-system-reverify/REPORT.md` and `evidence/wave17-gb-facts.json`.

@@ -1,0 +1,112 @@
+{
+  "generated_at_utc": "2026-12-30T00:20:14.484Z",
+  "product_repo": "FedorMilovanov/gb-is-my-strength",
+  "product_head_sha": "226411435dc5343749f000c1eb2e98833df13a8f",
+  "ci_workflow": ".github/workflows/source-links.yml",
+  "ci_run_id": 52635047477,
+  "ci_conclusion": "failure",
+  "workflow_triggers_on_main_push": true,
+  "auditor_transport_hard_rule": {
+    "file": "scripts/source-link-audit.js",
+    "line": 316,
+    "text": "if (/CERT|SSL|HOSTNAME|SELF_SIGNED|UNABLE_TO_VERIFY|DEPTH_ZERO|ENOTFOUND|EAI_AGAIN|INVALID_URL/i.test(code)) return 'hard';"
+  },
+  "failing_urls_count": 4,
+  "all_source_locations_verified": true,
+  "failing_urls": [
+    {
+      "id": "biblegateway-col-1-23",
+      "url": "https://www.biblegateway.com/resources/reformation-study-bible/Col.1.23",
+      "ciRun": 52635047477,
+      "ciFailure": "HTTP 404",
+      "locations": [
+        {
+          "file": "src/content/articles/otstuplenie-ot-very-iuda-evreyam-6.mdx",
+          "line": 327
+        }
+      ],
+      "allLocationsVerified": true,
+      "verifiedLocations": [
+        {
+          "file": "src/content/articles/otstuplenie-ot-very-iuda-evreyam-6.mdx",
+          "line": 327,
+          "containsUrl": true,
+          "snippet": "- **Reformation Study Bible, Кол. 1:23:** [пребывание в вере как свойство спасительной веры](https://www.biblegateway.com/resources/reformation-study-bible/Col.1.23)."
+        }
+      ]
+    },
+    {
+      "id": "lilys-ai-913688",
+      "url": "https://lilys.ai/en/notes/913688",
+      "ciRun": 52635047477,
+      "ciFailure": "HTTP 404",
+      "locations": [
+        {
+          "file": "src/components/article-pilots/lawson/sourceRegistry.ts",
+          "line": 190
+        }
+      ],
+      "allLocationsVerified": true,
+      "verifiedLocations": [
+        {
+          "file": "src/components/article-pilots/lawson/sourceRegistry.ts",
+          "line": 190,
+          "containsUrl": true,
+          "snippet": "href: 'https://lilys.ai/en/notes/913688',"
+        }
+      ]
+    },
+    {
+      "id": "penelope-ammian-22",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/22%2A.html",
+      "ciRun": 52635047477,
+      "ciFailure": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "locations": [
+        {
+          "file": "src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx",
+          "line": 284
+        }
+      ],
+      "allLocationsVerified": true,
+      "verifiedLocations": [
+        {
+          "file": "src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx",
+          "line": 284,
+          "containsUrl": true,
+          "snippet": "- Аммиан Марцеллин, кн. 22.5: [LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/22%2A.html)."
+        }
+      ]
+    },
+    {
+      "id": "penelope-josephus-ant-4",
+      "url": "https://penelope.uchicago.edu/josephus/ant-4.html",
+      "ciRun": 52635047477,
+      "ciFailure": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "locations": [
+        {
+          "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiSectionSummaryTitleAuto.astro",
+          "line": 46
+        },
+        {
+          "file": "src/content/articles/kod-da-vinchi.mdx",
+          "line": 308
+        }
+      ],
+      "allLocationsVerified": true,
+      "verifiedLocations": [
+        {
+          "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiSectionSummaryTitleAuto.astro",
+          "line": 46,
+          "containsUrl": true,
+          "snippet": "<li data-num=\"7\">Иосиф Флавий, <a href=\"https://penelope.uchicago.edu/josephus/ant-4.html\" target=\"_blank\" rel=\"noopener\"><em>Иудейские древности</em> IV.8.15</a>; Ориген, <a href=\"https://www.newadvent.org/fathers/04162"
+        },
+        {
+          "file": "src/content/articles/kod-da-vinchi.mdx",
+          "line": 308,
+          "containsUrl": true,
+          "snippet": "7. Иосиф Флавий, [*Иудейские древности* IV.8.15](https://penelope.uchicago.edu/josephus/ant-4.html); Ориген, [*Против Цельса* II.55](https://www.newadvent.org/fathers/04162.htm) — по восприятию свидетельства женщин в ант"
+        }
+      ]
+    }
+  ]
+}

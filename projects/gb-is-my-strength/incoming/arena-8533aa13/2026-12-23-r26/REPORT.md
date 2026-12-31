@@ -63,3 +63,6 @@ ce-verify на `efd98e64` (WebKit 27.2, мой замер):
 - Все три — воспроизводимые, с JSON-выходом; прогоняются на любой новой голове Product без изменений кода.
 
 **Evidence:** `evidence/ce-history-result-efd98e64.json` (8 шагов CE-H), `evidence/ce-homeend-result-tree.json` (End→genealogy-search-option-zebulun, Home→abel), `evidence/ce-homeend-result-spatial.json` (End/Home→g09-search-opt-abel при 6 опциях), `evidence/ce-verify-efd98e64.json` (CE-R1/R2/R4/A1), `evidence/their-contract-webkit-efd98e64.log` («390x844: expected=154… Genealogy browser contract: PASS» + отказ 1440×1000).
+
+
+> **Примечание (волна 36, r34):** `.log`-evidence этого пакета не были закоммичены в git из-за `.gitignore:*.log` с base-коммита. Точные дословные фрагменты приведены в `2026-12-24-r30/evidence/LOGBACKFILL.md` (MAIN). Ссылки на `.log` в тексте — исторические указатели на те фрагменты.

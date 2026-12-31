@@ -1,0 +1,184 @@
+{
+ "generatedAt": "2026-12-23T15:52:48.182Z",
+ "engine": "WebKit 27.2",
+ "gillBadgeTiming": [
+  {
+   "theme": "light",
+   "samples": [
+    {
+     "t": 400,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 198,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    },
+    {
+     "t": 1200,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 214,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    },
+    {
+     "t": 2500,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 214,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    },
+    {
+     "t": 4000,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 214,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    }
+   ],
+   "afterHover": {
+    "id": "gbsRailSpdBadge",
+    "fontSize": "9px",
+    "weight": "700",
+    "variant": "lining-nums tabular-nums",
+    "y": 214,
+    "x": 1289.9,
+    "w": 21.8
+   }
+  },
+  {
+   "theme": "dark",
+   "samples": [
+    {
+     "t": 400,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 198,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    },
+    {
+     "t": 1200,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 214,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    },
+    {
+     "t": 2500,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 214,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    },
+    {
+     "t": 4000,
+     "id": "gbsRailSpdBadge",
+     "text": "1×",
+     "fontSize": "9px",
+     "weight": "700",
+     "variant": "lining-nums tabular-nums",
+     "y": 214,
+     "x": 1289.9,
+     "w": 21.8,
+     "h": 15,
+     "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-"
+    }
+   ],
+   "afterHover": {
+    "id": "gbsRailSpdBadge",
+    "fontSize": "9px",
+    "weight": "700",
+    "variant": "lining-nums tabular-nums",
+    "y": 214,
+    "x": 1289.9,
+    "w": 21.8
+   }
+  }
+ ],
+ "mobile125": [
+  {
+   "theme": "light",
+   "result": {
+    "chipText": "1.25×",
+    "badgeAria": "Выбрать скорость, сейчас 1.25×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44
+    }
+   }
+  },
+  {
+   "theme": "dark",
+   "result": {
+    "chipText": "1.25×",
+    "badgeAria": "Выбрать скорость, сейчас 1.25×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44
+    }
+   }
+  }
+ ]
+}

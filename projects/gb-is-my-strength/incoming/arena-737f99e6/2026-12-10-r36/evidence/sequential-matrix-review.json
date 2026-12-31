@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "review": {
+    "agent": "arena-737f99e6",
+    "date": "2026-12-10",
+    "product_main": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+    "auditrepo_review_base": "f3b2c990e9ee7c46f1ff69188343c56b6044dd6b",
+    "auditrepo_base_policy": "review anchor only; synchronize with latest origin/main before push and merge",
+    "closures": 0,
+    "matrix_edit_applied": false,
+    "foreign_owner": {
+      "pr": 901,
+      "state": "merged",
+      "head": "57c52cf06073fd5953a6882a1739a3c859fd5464",
+      "merge_commit": "f3b2c990e9ee7c46f1ff69188343c56b6044dd6b",
+      "branch": "arena/f2bcb980-auditrepo",
+      "touches": [
+        "projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md",
+        "SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING",
+        "SYS-DEPENDENCY-ADVISORY-LIFECYCLE"
+      ]
+    },
+    "rows": [
+      {
+        "id": "SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING",
+        "disposition": "candidate handoff only; shared matrix row left unchanged after PR #901 merged; proposed row not applied",
+        "proposed_row": "evidence/css-row-proposed.md",
+        "candidate_patch": "evidence/css-parser-candidate.patch",
+        "metric_compatibility_gate": "PostCSS comment normalization changes the denominator; raw-source and normalized layered percentages require an owner-reviewed policy before baseline acceptance."
+      },
+      {
+        "id": "SYS-DEPENDENCY-ADVISORY-LIFECYCLE",
+        "disposition": "scheduled run failure verified; merged PR #901 records it on main; no closure or fresh npm audit claimed",
+        "scheduled_runs": [
+          {"id": 52306975619, "conclusion": "failure", "head": "2c0a9bb7c91ed7cb1173c8488177877aeb79373b", "failed_step": "Enforce dependency security contract"},
+          {"id": 50799117420, "conclusion": "failure", "head": "c0200e456a509fc445cf3243c86ef641698e2123", "failed_step": "Enforce dependency security contract"},
+          {"id": 49398628934, "conclusion": "failure", "head": "6473f70f35be2761335b0d34d34fbd81ae37aafe", "failed_step": "Enforce dependency security contract"},
+          {"id": 47863887539, "conclusion": "success", "head": "bce90037dea14fe9352e9f4016b8ad3cfe5d833b"}
+        ],
+        "raw_log_download": "blocked by sandbox blob transport (EOF); no vulnerability cause inferred",
+        "failed_head_file_identity": "workflow, npm security contract/test, disposition ledger, package.json and package-lock.json have identical SHA-256 blobs at failed head 2c0a9bb7 and current main 6bc57ac",
+        "ancestry_note": "The Product clone is grafted/shallow; no ancestry claim is made from merge-base results.",
+        "existing_owner_pr": 2579,
+        "fresh_npm_audit_performed": false
+      },
+      {
+        "id": "SYS-MATERIAL-TYPOGRAPHY-GATE-FAILOPEN",
+        "disposition": "still open on current main; strict parser exists but publication commands do not invoke strict checking",
+        "typograf_dry_command": "node scripts/typograf.js --dry-run",
+        "strict_command_available": "node scripts/typograf.js --check --root=DIR",
+        "strict_gate_wired": false,
+        "fresh_built_corpus_count_asserted": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+PR #2622 head 9377cbd9afe1412288bc29c718e75bfa10a47fe1 (base 077097203) — wave55 snapshot
+runs total=32 by_conclusion={'success': 31, None: 1} by_status={'completed': 31, 'in_progress': 1}
+PENDINGRUN Reader Controls Accessibility id52493827262
+checks total=46 by_conclusion={'success': 42, 'skipped': 3, None: 1}
+
+Product MAIN 077097203acb57556fc18fbc50c70e0763cafb4c — wave55 recount
+runs total=47 by_conclusion={'skipped': 28, 'success': 18, 'failure': 1}
+FAILRUN Deploy to GitHub Pages attempt1 id52450994680
+checks total=61 by_conclusion={'skipped': 36, 'success': 24, 'failure': 1}
+FAILCHECK Promote exact readiness candidate
