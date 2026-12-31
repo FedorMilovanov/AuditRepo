@@ -1,0 +1,46 @@
+[
+  {
+    "w": 320,
+    "tab": "parts",
+    "before": {
+      "columns": "62px 194px",
+      "cardWidth": 288,
+      "cardHeight": 139.6875,
+      "titleWidth": 62,
+      "titleHeight": 94.375,
+      "text": "1. Воронин и ночь на Куре\n18 мин",
+      "image": "none"
+    },
+    "after": {
+      "columns": "268px",
+      "cardWidth": 288,
+      "cardHeight": 64.1875,
+      "titleWidth": 268,
+      "titleHeight": 18.875,
+      "text": "1. Воронин и ночь на Куре\n18 мин",
+      "image": "none"
+    }
+  },
+  {
+    "w": 390,
+    "tab": "parts",
+    "before": {
+      "columns": "62px 264px",
+      "cardWidth": 358,
+      "cardHeight": 139.6875,
+      "titleWidth": 62,
+      "titleHeight": 94.375,
+      "text": "1. Воронин и ночь на Куре\n18 мин",
+      "image": "none"
+    },
+    "after": {
+      "columns": "338px",
+      "cardWidth": 358,
+      "cardHeight": 64.1875,
+      "titleWidth": 338,
+      "titleHeight": 18.875,
+      "text": "1. Воронин и ночь на Куре\n18 мин",
+      "image": "none"
+    }
+  }
+]

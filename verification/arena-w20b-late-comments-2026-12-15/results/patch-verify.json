@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "2026-12-15-w20b-patch-verify-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "baseHead": "608f0eb0bded5dfddf77a6a0001c0988d97c49b0",
+  "patch": "verification/arena-w20b-late-comments-2026-12-15/W20B_CHANGES.patch",
+  "patchSha256": "8249d5832842923fd744d16993cfaf295bf54ad065d4ce41e382f1acedfb5272",
+  "patchBytes": 67684,
+  "expectedIndexEntries": 5100,
+  "selfExcluded": [
+    "verification/arena-w20b-late-comments-2026-12-15/W20B_CHANGES.patch",
+    "verification/arena-w20b-late-comments-2026-12-15/manifest.json",
+    "verification/arena-w20b-late-comments-2026-12-15/results/check-summary.json",
+    "verification/arena-w20b-late-comments-2026-12-15/results/patch-verify.json"
+  ],
+  "applyCheckReturnCode": 0,
+  "applyReturnCode": 0,
+  "mismatches": [],
+  "problems": []
+}

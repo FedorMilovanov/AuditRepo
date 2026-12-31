@@ -1,0 +1,130 @@
+{
+ "passed": 0,
+ "failed": 4,
+ "results": [
+  {
+   "engine": "chromium",
+   "theme": "light",
+   "c1": {
+    "activeIsChip": false,
+    "activeCls": "reader-mobile-speed-badge mobile-spdbadge"
+   },
+   "c2": {
+    "activeVal": null,
+    "centerInRailBox": true,
+    "focusX": 186,
+    "railRight": 214
+   },
+   "c3": {
+    "anchor": {
+     "which": "anchor",
+     "visibleIndicator": true,
+     "opacity": "0.9",
+     "boxShadow": "color(srgb 0.478431 0.180392 0.180392 / 0.2) 0px 0px 0px 3px",
+     "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.06)"
+    },
+    "gterm": {
+     "which": "gterm",
+     "visibleIndicator": true,
+     "opacity": "1",
+     "boxShadow": "none",
+     "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.09)"
+    }
+   },
+   "ok": false
+  },
+  {
+   "engine": "chromium",
+   "theme": "dark",
+   "c1": {
+    "activeIsChip": false,
+    "activeCls": "reader-mobile-speed-badge mobile-spdbadge"
+   },
+   "c2": {
+    "activeVal": null,
+    "centerInRailBox": true,
+    "focusX": 186,
+    "railRight": 214
+   },
+   "c3": {
+    "anchor": {
+     "which": "anchor",
+     "visibleIndicator": true,
+     "opacity": "0.9",
+     "boxShadow": "color(srgb 0.831373 0.647059 0.454902 / 0.2) 0px 0px 0px 3px",
+     "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.1)"
+    },
+    "gterm": {
+     "which": "gterm",
+     "visibleIndicator": true,
+     "opacity": "1",
+     "boxShadow": "none",
+     "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.12)"
+    }
+   },
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "theme": "light",
+   "c1": {
+    "activeIsChip": false,
+    "activeCls": "reader-mobile-speed-badge mobile-spdbadge"
+   },
+   "c2": {
+    "activeVal": null,
+    "centerInRailBox": true,
+    "focusX": 186,
+    "railRight": 214
+   },
+   "c3": {
+    "anchor": {
+     "which": "anchor",
+     "visibleIndicator": true,
+     "opacity": "0.875006",
+     "boxShadow": "color(srgb 0.478431 0.180392 0.180392 / 0.2) 0px 0px 0px 3px",
+     "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.06)"
+    },
+    "gterm": {
+     "which": "gterm",
+     "visibleIndicator": true,
+     "opacity": "1",
+     "boxShadow": "none",
+     "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.09)"
+    }
+   },
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "theme": "dark",
+   "c1": {
+    "activeIsChip": false,
+    "activeCls": "reader-mobile-speed-badge mobile-spdbadge"
+   },
+   "c2": {
+    "activeVal": null,
+    "centerInRailBox": true,
+    "focusX": 186,
+    "railRight": 214
+   },
+   "c3": {
+    "anchor": {
+     "which": "anchor",
+     "visibleIndicator": true,
+     "opacity": "0.862431",
+     "boxShadow": "color(srgb 0.831373 0.647059 0.454902 / 0.2) 0px 0px 0px 3px",
+     "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.1)"
+    },
+    "gterm": {
+     "which": "gterm",
+     "visibleIndicator": true,
+     "opacity": "1",
+     "boxShadow": "none",
+     "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.12)"
+    }
+   },
+   "ok": false
+  }
+ ]
+}

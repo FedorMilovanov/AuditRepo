@@ -1,0 +1,343 @@
+{
+ "meta": {
+  "wave": 38,
+  "productAnchor": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+  "engine": "chromium",
+  "date": "2026-12-29"
+ },
+ "engineVersion": "chromium",
+ "headerLabel": [
+  {
+   "theme": "light",
+   "width": 375,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 155,
+    "w": 67
+   },
+   "ink": {
+    "x": 105,
+    "right": 155,
+    "w": 50
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 155,
+    "right": 199
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 153,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 375,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 155,
+    "w": 67
+   },
+   "ink": {
+    "x": 105,
+    "right": 155,
+    "w": 50
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 155,
+    "right": 199
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 153,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "light",
+   "width": 390,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 170,
+    "w": 82
+   },
+   "ink": {
+    "x": 111,
+    "right": 170,
+    "w": 59
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 170,
+    "right": 214
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 168,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 390,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 88,
+    "right": 170,
+    "w": 82
+   },
+   "ink": {
+    "x": 111,
+    "right": 170,
+    "w": 59
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 170,
+    "right": 214
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 168,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "light",
+   "width": 401,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 91.5,
+    "right": 174,
+    "w": 82.5
+   },
+   "ink": {
+    "x": 115.3,
+    "right": 174.3,
+    "w": 59
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 175.8,
+    "right": 219.8
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 172,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 401,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 91.5,
+    "right": 174,
+    "w": 82.5
+   },
+   "ink": {
+    "x": 115.3,
+    "right": 174.3,
+    "w": 59
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 175.8,
+    "right": 219.8
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 172,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "light",
+   "width": 430,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 96,
+    "right": 194,
+    "w": 98
+   },
+   "ink": {
+    "x": 135,
+    "right": 194,
+    "w": 59
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 198,
+    "right": 242
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 192,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  },
+  {
+   "theme": "dark",
+   "width": 430,
+   "triggerFound": true,
+   "triggerRect": {
+    "x": 96,
+    "right": 194,
+    "w": 98
+   },
+   "ink": {
+    "x": 135,
+    "right": 194,
+    "w": 59
+   },
+   "inkText": "Аналитика",
+   "inkInsideTrigger": true,
+   "speedRect": {
+    "x": 198,
+    "right": 242
+   },
+   "inkOverlapsSpeed": false,
+   "hitEnd": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "hitCentre": {
+    "cls": "reader-mobile-menu-trigger",
+    "inTrigger": true,
+    "isSpeed": false
+   },
+   "tapPoint": {
+    "x": 192,
+    "y": 29
+   },
+   "afterTap": {
+    "railOpen": false,
+    "researchFound": false,
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+   }
+  }
+ ],
+ "summary": {
+  "cells": 8,
+  "pass": 8
+ }
+}

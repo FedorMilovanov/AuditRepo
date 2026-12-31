@@ -1,0 +1,389 @@
+{
+  "repo": "FedorMilovanov/mp3telegrambot",
+  "headSha": "ff6c731b11cbe18a410e5e8b7958305d398b26be",
+  "auditedAtUtc": "2026-12-30T10:24:18.745685+00:00",
+  "lockedPackageCount": 90,
+  "filelockSpecInRequirements": [],
+  "pillowSpecInRequirements": [
+    "Pillow>=13.0.0,<14.0.0"
+  ],
+  "filelockLocked": "4.2.5",
+  "pillowLocked": "13.0.0",
+  "allowedAdvisoriesInAuditTool": "{}",
+  "pypiVulnerabilities": {
+    "filelock==4.2.5": [
+      {
+        "id": "GHSA-v72p-9mx4-gh3c",
+        "aliases": [
+          "CVE-2026-144352"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-v72p-9mx4-gh3c",
+        "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both acquire a write lock if the shared SQLite database advertises a write format that SQLite treats as read-only. Another account needs "
+      },
+      {
+        "id": "GHSA-qg3h-xpfc-449f",
+        "aliases": [
+          "CVE-2026-144336"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-qg3h-xpfc-449f",
+        "summary": "## Impact\n\nIf another local account can create or modify a SQLite lock database, loading its schema can consume CPU past the acquisition timeout even when the lock is free. Both `R"
+      },
+      {
+        "id": "GHSA-qhq2-c99f-cqjv",
+        "aliases": [
+          "CVE-2026-144404"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-qhq2-c99f-cqjv",
+        "summary": "## Impact\n\nOn Windows, a process with read access to strict-lock claims can cause `StrictSoftFileLock.release()` to fail. A published claim can continue blocking later acquisitions"
+      },
+      {
+        "id": "GHSA-q5j8-xrw5-8mhf",
+        "aliases": [
+          "CVE-2026-144391"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-q5j8-xrw5-8mhf",
+        "summary": "## Impact\n\nOn POSIX, a new `StrictSoftFileLock` sentinel can inherit group or other write permission. An account with that access can change the sentinel so that a `SoftFileLock` c"
+      },
+      {
+        "id": "GHSA-jw9g-h6rh-jp8v",
+        "aliases": [
+          "CVE-2026-144393"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-jw9g-h6rh-jp8v",
+        "summary": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock locatio"
+      },
+      {
+        "id": "GHSA-x3f4-g3q6-f985",
+        "aliases": [
+          "CVE-2026-144386"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-x3f4-g3q6-f985",
+        "summary": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rena"
+      },
+      {
+        "id": "GHSA-vggp-mrgc-7g8j",
+        "aliases": [
+          "CVE-2026-144385"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-vggp-mrgc-7g8j",
+        "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the databa"
+      },
+      {
+        "id": "GHSA-f65c-c2qh-wf3m",
+        "aliases": [
+          "CVE-2026-144333"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-f65c-c2qh-wf3m",
+        "summary": "## Impact\n\nIf another local account can write to a `StrictSoftFileLock` claims directory, a crowded directory can delay nonblocking and timed acquisitions and increase the caller's"
+      },
+      {
+        "id": "GHSA-7mx6-8qvh-pvc4",
+        "aliases": [
+          "CVE-2026-144382"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-7mx6-8qvh-pvc4",
+        "summary": "## Impact\n\nA Linux user namespace can report the same overflow UID for unrelated host accounts. When the namespace shares a sticky lock directory with the host, `SoftReadWriteLock`"
+      },
+      {
+        "id": "GHSA-cx2x-xp53-fq3w",
+        "aliases": [
+          "CVE-2026-144335"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-cx2x-xp53-fq3w",
+        "summary": "## Impact\n\nOn POSIX, an `AsyncReadWriteLock` constructor failure could prevent a forked child from resetting unrelated locks, including locks in private directories. The process ha"
+      },
+      {
+        "id": "GHSA-jcqr-c9r9-vgjh",
+        "aliases": [
+          "CVE-2026-144342"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-jcqr-c9r9-vgjh",
+        "summary": "## Impact\n\nOn Windows, a local account with read access to a shared strict-lock claims directory can delay a later `StrictSoftFileLock` acquisition beyond its timeout. This require"
+      },
+      {
+        "id": "GHSA-gvhc-qmqx-22pq",
+        "aliases": [
+          "CVE-2026-144350"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-gvhc-qmqx-22pq",
+        "summary": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the"
+      },
+      {
+        "id": "GHSA-22wc-j8c9-7gxg",
+        "aliases": [
+          "CVE-2026-144395"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-22wc-j8c9-7gxg",
+        "summary": "## Impact\n\nOn POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed `ReadWriteLock` operation to a file writable by the lock"
+      },
+      {
+        "id": "GHSA-6w8w-m5rc-xhvp",
+        "aliases": [
+          "CVE-2026-144403"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-6w8w-m5rc-xhvp",
+        "summary": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a sh"
+      },
+      {
+        "id": "GHSA-hjx8-83j4-9x3q",
+        "aliases": [
+          "CVE-2026-144353"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-hjx8-83j4-9x3q",
+        "summary": "## Impact\n\nA `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file t"
+      },
+      {
+        "id": "GHSA-c7vg-7rqj-fjhq",
+        "aliases": [
+          "CVE-2026-144340"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-c7vg-7rqj-fjhq",
+        "summary": "## Impact\n\nConcurrent `AsyncSoftReadWriteLock` waits could occupy every worker in the default executor and delay the release of an unrelated private lock in the same process. This "
+      },
+      {
+        "id": "GHSA-fff3-xpx8-wvvv",
+        "aliases": [
+          "CVE-2026-144394"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-fff3-xpx8-wvvv",
+        "summary": "## Impact\n\nOn Linux, two processes can both hold a `SoftReadWriteLock` write lock after its protocol directory is removed while a lock instance remains alive. This requires another"
+      },
+      {
+        "id": "GHSA-jcf5-mpj4-xfg8",
+        "aliases": [
+          "CVE-2026-144349"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-jcf5-mpj4-xfg8",
+        "summary": "## Impact\n\nOn POSIX, `ReadWriteLock` can remove empty directories from an unrelated directory owned by the locking account. This requires a shared parent without the sticky bit whe"
+      },
+      {
+        "id": "GHSA-j77v-qg7h-37qr",
+        "aliases": [
+          "CVE-2026-144387"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-j77v-qg7h-37qr",
+        "summary": "## Impact\n\nAn account with write access to a `SoftReadWriteLock` generation directory can keep an acquisition scanning beyond its timeout and consume CPU. The overrun was confirmed"
+      },
+      {
+        "id": "GHSA-386w-3w6q-9c53",
+        "aliases": [
+          "CVE-2026-144405"
+        ],
+        "fixed_in": [
+          "4.2.12"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-386w-3w6q-9c53",
+        "summary": "## Summary\n\nOn Unix, `FileLock` locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as `/tmp` that"
+      },
+      {
+        "id": "GHSA-8gxc-gmm5-cjc4",
+        "aliases": [
+          "CVE-2026-144383"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-8gxc-gmm5-cjc4",
+        "summary": "## Impact\n\nAn async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the"
+      },
+      {
+        "id": "GHSA-h4mc-mqxc-5vrm",
+        "aliases": [
+          "CVE-2026-144384"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-h4mc-mqxc-5vrm",
+        "summary": "## Impact\n\nOn Linux, a soft lock can mistake a live holder for a stale one when the locking processes see a `/proc` mount from a different PID namespace. If the same numeric PID id"
+      },
+      {
+        "id": "GHSA-6hxh-7x44-pwfg",
+        "aliases": [
+          "CVE-2026-144389"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-6hxh-7x44-pwfg",
+        "summary": "## Impact\n\nOn Windows, a local account with read access to a stale soft-lock marker can delay recovery beyond the caller’s acquisition timeout. This affects `SoftFileLock`, `Marker"
+      },
+      {
+        "id": "GHSA-f37p-fqrx-f498",
+        "aliases": [
+          "CVE-2026-144392"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-f37p-fqrx-f498",
+        "summary": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (o"
+      },
+      {
+        "id": "GHSA-69rv-9gxw-r2jh",
+        "aliases": [
+          "CVE-2026-144351"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-69rv-9gxw-r2jh",
+        "summary": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesys"
+      },
+      {
+        "id": "GHSA-57mc-wxv7-332q",
+        "aliases": [
+          "CVE-2026-144339"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-57mc-wxv7-332q",
+        "summary": "## Impact\n\nOn Windows, a local account with read access to a native lock file can delay a nonblocking or short-timeout `FileLock` acquisition. With `AsyncFileLock(run_in_executor=F"
+      },
+      {
+        "id": "GHSA-fmp2-7mgr-gp5h",
+        "aliases": [
+          "CVE-2026-144334"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-fmp2-7mgr-gp5h",
+        "summary": "## Impact\n\nOn Windows, a local account allowed to create drive-root directories can influence the owner identity recorded by `SoftFileLock` and `MarkerSoftFileLock`, including for "
+      },
+      {
+        "id": "GHSA-5qxg-3g64-7g62",
+        "aliases": [
+          "CVE-2026-144338"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-5qxg-3g64-7g62",
+        "summary": "## Impact\n\nOn POSIX, another account with write access to the parent directory of a SQLite lock database can make `ReadWriteLock` initialization and acquisition run past their requ"
+      },
+      {
+        "id": "GHSA-gqj6-5294-r46r",
+        "aliases": [
+          "CVE-2026-144381"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-gqj6-5294-r46r",
+        "summary": "## Impact\n\nIn a group-writable directory without the sticky bit, `StrictSoftFileLock` can mistake an unrelated directory owned by the locking account for its coordination directory"
+      },
+      {
+        "id": "GHSA-8f2v-28m2-26xx",
+        "aliases": [
+          "CVE-2026-144388"
+        ],
+        "fixed_in": [
+          "4.3.0"
+        ],
+        "link": "https://osv.dev/vulnerability/GHSA-8f2v-28m2-26xx",
+        "summary": "## Impact\n\nOn Unix, temporary-directory exhaustion during filelock import can disable a safeguard in `StrictSoftFileLock` publication. A local account with rename access to entries"
+      }
+    ],
+    "Pillow==13.0.0": [
+      {
+        "id": "GHSA-rr9w-vmjp-9cg9",
+        "aliases": [
+          "CVE-2026-137940"
+        ],
+        "fixed_in": [],
+        "link": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9",
+        "summary": "### Summary\nImageMath's integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide e"
+      }
+    ]
+  },
+  "imageMathReferencesCount": 0,
+  "imageMathReferences": [],
+  "pilUsageCount": 12,
+  "pilUsagesSample": [
+    "core/globals.py:126:import PIL  # noqa: F401",
+    "core/utils.py:36:# FIX #21: PIL Image — импортируем только если Pillow установлен",
+    "core/utils.py:38:from PIL import Image",
+    "core/utils.py:212:# Resampling — актуальное имя с Pillow 9.1; floor проекта 13.x.",
+    "core/utils.py:220:# Без Pillow: читаем файл, но проверяем что это действительно JPEG",
+    "core/utils.py:228:logger.warning(f\"prepare_thumbnail: {thumb_path.name} не является JPEG (нет Pillow для конвертации)\")",
+    "pipelines/thumbnail_stage.py:27:\"\"\"Внешние границы стадии; тесты не запускают yt-dlp и Pillow.\"\"\"",
+    "services/shorts_video_impl.py:1473:Создаёт стильный постер для short (PIL):",
+    "services/shorts_video_impl.py:1478:Требует Pillow (HAS_PILLOW). При любой ошибке возвращает False.",
+    "services/shorts_video_impl.py:1485:from PIL import Image, ImageDraw, ImageFont",
+    "tests/test_shorts_video_impl_async.py:20:from PIL import Image",
+    "tests/test_thumbnail_stage.py:2:\"\"\"Обложка необязательна: файловые сценарии fresh/cache без сети и Pillow.\"\"\""
+  ],
+  "normalizePersonNamesSamples": {
+    "Р.Ч. Спрол": "Р. Ч. Спрол",
+    "Спрол": "Спрол",
+    "Р. Ч. Спрол": "Р. Ч. Спроул",
+    "Р. Ч. Спроул": "Р. Ч. Спроул"
+  },
+  "promptsSprolLineNumbers": [
+    2336,
+    2373,
+    2375,
+    2377,
+    2380,
+    2504
+  ]
+}

@@ -1,0 +1,66 @@
+G09 cycle-16 — matrix audit of own genealogy lane (AuditRepo, 2026-12-29, ШТУРМАН)
+Mechanical recount + witness/evidence integrity + historical-ID registry repair.
+No Product behaviour retested this cycle (anchors unchanged: #2536 OPEN
+@462af36f17395d738391245877bba01a5eea9e38; Product main @077097203acb).
+========================================================================
+
+1) Section recount (MASTER_BUG_MATRIX.md, rows = lines starting "| `")
+----------------------------------------------------------------------
+CURRENT DEFECTS: header 38, actual 38. VERIFIED NECESSARY IMPROVEMENTS:
+3 = 3. NARROWED RESIDUALS: 1 = 1. SYSTEM VERIFICATION LANES: 21 = 21.
+Total active = 63. Duplicate active IDs: none. Arithmetic intact.
+
+2) Genealogy lane rows (8 active)
+---------------------------------
+GBS-GENEALOGY-L0-STORY-ANCHOR-NOAH-SUPPRESSED (L258)
+GBS-GENEALOGY-SEARCH-TOUCH-SCROLL-SELECTS (L267)
+GBS-GENEALOGY-SEARCH-KEYBOARD-ACTIVE-HIDDEN (L268)
+GBS-GENEALOGY-EDGE-KEYBOARD-TRAVERSAL (L269)
+GBS-GENEALOGY-PANEL-OFFSCREEN-FOCUS (L270)
+GBS-GENEALOGY-TOUR-UNREACHABLE-AND-CONTROL-OCCLUSION (L271)
+GBS-GENEALOGY-SPLIT-SHORT-VIEWPORT-CLIPPING (L273)
+GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE (L305, added cycle-12)
+
+Witness semantics checked against canonical scripts/matrix_coverage_lib.py
+row_direct_witness: a row passes with EITHER an existing evidence path on
+its line OR an immutable verified-* full-SHA witness. The 7 legacy rows
+pass via existing paths; HISTORY-BACK carries verified-build + full SHA.
+Canonical coverage gate green; no retroactive witness stamps added
+(stamping unearned witnesses would be fabrication, not repair).
+
+3) Evidence integrity (own lane)
+--------------------------------
+All 7 g09 receipts present (reconfirm, deep-acceptance, realpath,
+cycle14, main-anchor, delta-19b752f5, reverify-3160388). Frame md5s:
+18/18 cycle frames g11-g15 md5s present in receipts; reverse check over
+all 50 img files: zero orphan claimed md5s. (img/ also contains a
+foreign tactile/ subdir — untouched.)
+
+4) Historical-ID registry repair (the fix)
+------------------------------------------
+Canonical build_report unregisteredEvidence listed 23 genealogy-family
+tokens. Three have exact documented dispositions in
+reverify/2026-10-28-genealogy-atlas-resulting-main.md (wave-10, Product
+main f72dc54b1a860658fbd0c4c52bb45e1256c9c9b8, runtime anchor
+4b0cc8a0eae848afcbdb6ae4d63a67f9fb9d8e53, sections 3/4/5 FIXED-CURRENT,
+section 8 reconciliation "removed as FIXED-CURRENT"):
+- GBS-GENEALOGY-OVERVIEW-SEMANTICS (section 3)
+- GBS-GENEALOGY-POINTER-PANEL-STATE-DESYNC (section 4)
+- GBS-GENEALOGY-RELATION-LABEL-DIRECTION (section 5)
+Registered in verified/MATRIX_ID_ALIASES.json as status "retired" with
+reasons citing the above (aliases 104 -> 107). Canonical recount after
+repair: unresolved total 2185 -> 2182; genealogy-family 23 -> 20; the
+three IDs no longer unresolved.
+
+Observation (not fixed here): 20 genealogy-family tokens remain
+unresolved (e.g. CI-GENEALOGY-SCOPE, GENEALOGY-ARCHITECTURE-2026-06-19,
+SYS-GENEALOGY-WEBKIT-WITNESS) and 2182 IDs repo-wide. Per the canonical
+model each needs its own exact forensic disposition via
+scripts/matrix_coverage_contexts.py review; mass-registration without
+per-ID evidence would violate the model. Fleet backlog, recorded here.
+
+Verdict
+-------
+Matrix counts, witnesses and frame integrity clean; one registry gap
+(3 IDs) repaired with sourced dispositions. No row or arithmetic
+changes (direct 38 / active 63). No Product PASS claimed.

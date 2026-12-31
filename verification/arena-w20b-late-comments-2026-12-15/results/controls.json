@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "2026-12-15-w20b-controls-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "generatedAt": "2026-12-15T16:41:15Z",
+  "baseHead": "608f0eb0bded5dfddf77a6a0001c0988d97c49b0",
+  "controlCount": 18,
+  "controls": {
+    "historicalTrackedReceiptRejected": true,
+    "defaultOutputsUniqueOutsideTrackedTree": true,
+    "explicitPartialReceiptPreserved": true,
+    "parallelExplicitReservationsExclusive": true,
+    "documentation_allEditedDocsAdditive": true,
+    "documentation_w20ReportAddendumPresent": true,
+    "documentation_w16ReportCorrectionPresent": true,
+    "documentation_masterSection20Present": true,
+    "documentation_w20bMarkdownLinksResolve": true,
+    "boundaries_nineLateCommentsReadFully": true,
+    "boundaries_externalOwnerAuthorizationNotExecuted": true,
+    "boundaries_assistantHandoffNotIntegrated": true,
+    "boundaries_w16HistoricalReceiptPreserved": true,
+    "boundaries_realAgentValidationStillPending": true,
+    "boundaries_protectedFilesUntouched": true,
+    "boundaries_noDriveContentCommitted": true,
+    "boundaries_mainStillAtBranchBase": true,
+    "prPathRecheckOk": true
+  },
+  "gates": {
+    "validatorPass": true,
+    "artifactAdmissionPass": true,
+    "structurePass": true,
+    "workflowSyntaxPass": true,
+    "sevenRegressionsPass": true,
+    "stagedWhitespacePass": true
+  },
+  "details": {
+    "outputContract": {
+      "historicalSha256": "6b344e64d42dd84a58f805929d7071fa0847c93851dea542991adb35ad7f5d92",
+      "defaultOutputs": [
+        "/tmp/arena-w16-cold-start-receipts-zy4g5elm/cold-start-restore.json",
+        "/tmp/arena-w16-cold-start-receipts-2bis5i3g/cold-start-restore.json"
+      ],
+      "parallelOutcomes": [
+        [
+          "error",
+          "refusing to overwrite existing output: /tmp/arena-w20b-controls-969ngvai/parallel-receipt.json"
+        ],
+        [
+          "ok",
+          "/tmp/arena-w20b-controls-969ngvai/parallel-receipt.json"
+        ]
+      ]
+    },
+    "documentation": {
+      "docsAdditiveOnly": {
+        "references/ARENA_AGENT_MASTER_PROMPT.md": true,
+        "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md": true,
+        "verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md": true
+      },
+      "brokenLinks": []
+    },
+    "boundaries": {
+      "protected": [],
+      "coreOrOperatingModel": [],
+      "workflows": []
+    }
+  },
+  "gateDetails": {
+    "commands": {
+      "validator": {
+        "args": [
+          "python3",
+          "scripts/validate_audit_repo.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO VALIDATION: PASS\n",
+        "stderrTail": ""
+      },
+      "artifactAdmission": {
+        "args": [
+          "python3",
+          "scripts/check_artifact_admission.py",
+          "--changed-paths",
+          "/tmp/tmpaha9aylb.txt"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION: PASS\n",
+        "stderrTail": ""
+      },
+      "structure": {
+        "args": [
+          "python3",
+          "scripts/check_auditrepo_structure.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO STRUCTURE CHECK: PASS\n",
+        "stderrTail": ""
+      },
+      "workflowSyntax": {
+        "args": [
+          "python3",
+          "scripts/check_workflow_syntax.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT: PASS (6 workflows; PyYAML 6.0.3 checksum verified)\n",
+        "stderrTail": ""
+      }
+    },
+    "regressions": {
+      "check_artifact_admission_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/check_artifact_admission_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION REGRESSION: PASS\n",
+        "stderrTail": "fatal: bad object ffffffffffffffffffffffffffffffffffffffff\n"
+      },
+      "check_auditrepo_structure_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/check_auditrepo_structure_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO STRUCTURE REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "check_workflow_syntax_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/check_workflow_syntax_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "matrix_coverage_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/matrix_coverage_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "matrix coverage regression tests: PASS\n",
+        "stderrTail": ""
+      },
+      "retire_reviewed_refs_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/retire_reviewed_refs_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO REF RETIREMENT REGRESSION: PASS\n",
+        "stderrTail": ""
+      },
+      "scaffold_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/scaffold_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "p/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/\n  /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/evidence/\n  /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/artifacts/\n  /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/README.md\n  /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/REPORT.md\n  /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/commands.log\n  /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/comment-on-OTHER-AGENT-BUG-ID.md  ← SAMPLE\n  /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/proposal-TARGET-BUG-ID.md        ← SAMPLE\n/tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/reverify/CURRENT_HEAD_REVERIFY_2026-08-06_1e57c6b.md\n/tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nAUDITREPO SCAFFOLD REGRESSION: PASS\n",
+        "stderrTail": "en: '.'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-02-31'\nERROR: date must use zero-padded YYYY-MM-DD format: '2026-8-6'\nERROR: date must be a real YYYY-MM-DD value: 'not-a-date'\nERROR: project not found: /tmp/auditrepo-scaffold-__bbipo_/projects/no-such-project\nERROR: retirement review already exists and will not be overwritten: /tmp/auditrepo-scaffold-__bbipo_/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-13-99'\nERROR: project not found: /tmp/auditrepo-scaffold-__bbipo_/projects/no-such-project\n"
+      },
+      "validate_audit_repo_regression_test.py": {
+        "args": [
+          "python3",
+          "scripts/validate_audit_repo_regression_test.py"
+        ],
+        "returncode": 0,
+        "stdoutTail": "AUDITREPO VALIDATOR REGRESSION: PASS\n",
+        "stderrTail": ""
+      }
+    },
+    "whitespace": {
+      "args": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":(exclude)verification/arena-w20b-late-comments-2026-12-15/W20B_CHANGES.patch"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    }
+  },
+  "limits": "Narrow output-contract and boundary controls only; full OCR replay, assistant WIP integration, real-agent validation, exact-head CI and independent integrator review remain external/PENDING."
+}

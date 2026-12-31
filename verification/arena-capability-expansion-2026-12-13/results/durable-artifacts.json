@@ -1,0 +1,196 @@
+{
+  "artifacts": [
+    {
+      "bytes": 12825,
+      "name": "chromium-screenshot.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/chromium-screenshot.png",
+      "sha256": "cc0826a4362aca59455eda6e2c466d2b37a4dc41831ec1a9caf3e29974bfedb6",
+      "source": "/tmp/arena-w11-runtime-smoke/browsers/chromium-screenshot.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 16210,
+      "name": "webkit-screenshot.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/webkit-screenshot.png",
+      "sha256": "7fddbeb94968b6047910233b0425706bde72fb4460b9f93c5f1fd62faa2cdb9a",
+      "source": "/tmp/arena-w11-runtime-smoke/browsers/webkit-screenshot.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 18193,
+      "name": "ocr-input.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/ocr-input.png",
+      "sha256": "36714d40784581cfb62c14cdd096685015cdeacf4207ef2bed1a38f82951655f",
+      "source": "/tmp/arena-w11-runtime-smoke/documents/ocr-input.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 20874,
+      "name": "image-only-render.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/image-only-render.png",
+      "sha256": "d16e8e6ced9b0db18dca4072b25a893b9ee8983f331a626bd1ff98df267923f0",
+      "source": "/tmp/arena-w11-runtime-smoke/documents/image-only-render.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 2692,
+      "name": "real-text-report.pdf",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/real-text-report.pdf",
+      "sha256": "22bbf2143bfc8268845c53d10a6c25249d008d3533d6d85d0c363bbdb854d646",
+      "source": "/tmp/arena-w11-runtime-smoke/documents/real-text-report.pdf",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 99869,
+      "name": "real-text-report-page1.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/real-text-report-page1.png",
+      "sha256": "d5522a3a1d050f7bd5133adb5a510a29ccb8f6d1fce5c31c9b20efff75af5ac1",
+      "source": "/tmp/arena-w11-runtime-smoke/documents/real-text-report-page1.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 36918,
+      "name": "arena-projects.docx",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/arena-projects.docx",
+      "sha256": "346fb85f3985df7e9e70c00fba10b73d49a5a070fc1317383babef35d5211729",
+      "source": "/tmp/arena-w11-runtime-smoke/documents/arena-projects.docx",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 5550,
+      "name": "arena-capabilities.xlsx",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/arena-capabilities.xlsx",
+      "sha256": "dc45da3346d0827d112f4a2e6e2fcdab1c34ec5ef044764efadbfb72b8f715de",
+      "source": "/tmp/arena-w11-runtime-smoke/documents/arena-capabilities.xlsx",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 28612,
+      "name": "arena-projects.pptx",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/arena-projects.pptx",
+      "sha256": "4513b011151e1df5874cc8f273f6e1d91ef1a954524fb3eaeda598521f1b1f90",
+      "source": "/tmp/arena-w11-runtime-smoke/documents/arena-projects.pptx",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 70208,
+      "name": "tts.wav",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/tts.wav",
+      "sha256": "3cf469f2166e3abf53cdffc8e218a24ec486a158e3b6d46087b17082015e2f8b",
+      "source": "/tmp/arena-w11-runtime-smoke/node/tts.wav",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 31899,
+      "name": "spectrum.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/spectrum.png",
+      "sha256": "7228f824fb959206771b72a4b6abedc03ebc0d08779b0bf7894699e57959ab1f",
+      "source": "/tmp/arena-w11-runtime-smoke/media/spectrum.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 354,
+      "name": "waveform.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/waveform.png",
+      "sha256": "b6b44a555c809eef95979fa724590b7d8d9d9e298b58fe8c0079d084d1931046",
+      "source": "/tmp/arena-w11-runtime-smoke/media/waveform.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 42932,
+      "name": "large-4000x3000.png",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/large-4000x3000.png",
+      "sha256": "bcded774564655aad0007e39c8011c9da96099ccae9d5d7d94e7180b04da3dcc",
+      "source": "/tmp/arena-w11-runtime-smoke/media/large-4000x3000.png",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 23810,
+      "name": "large-4000x3000.webp",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/large-4000x3000.webp",
+      "sha256": "ecbd947aa51d86d648f7fac9e9c3df5e33d0474c10daa1936c7f580e7863722b",
+      "source": "/tmp/arena-w11-runtime-smoke/media/large-4000x3000.webp",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 1315,
+      "name": "large-4000x3000.avif",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/large-4000x3000.avif",
+      "sha256": "5f9401ce5a23df9ba79b8cd553c53b193b703a3fc1d75b8dd2f83d6dd2e81663",
+      "source": "/tmp/arena-w11-runtime-smoke/media/large-4000x3000.avif",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 261119,
+      "name": "large-4000x3000.jpg",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/large-4000x3000.jpg",
+      "sha256": "72a29894e54d502643efde5881b2609aa1c8a303e898c3ff33b898e59ef8187c",
+      "source": "/tmp/arena-w11-runtime-smoke/media/large-4000x3000.jpg",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 3152,
+      "name": "images-to-h264.mp4",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/images-to-h264.mp4",
+      "sha256": "07dcefc6cf8f72a5d8ca5ade5a6905cb6655e80a24d5b97b393d2f4ed6df35f4",
+      "source": "/tmp/arena-w11-runtime-smoke/media/images-to-h264.mp4",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 2585,
+      "name": "scaled-80x46.mp4",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/scaled-80x46.mp4",
+      "sha256": "acb4801666490723ec4b0303c49bd1e99a13551f0aaefbf378ee6f4683bdb010",
+      "source": "/tmp/arena-w11-runtime-smoke/media/scaled-80x46.mp4",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 13289,
+      "name": "av-sync.mp4",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/av-sync.mp4",
+      "sha256": "9c37e89e20fe9e4019b8e20d77921a7aaa5100375386f6fe0ce7fa6891d53e7d",
+      "source": "/tmp/arena-w11-runtime-smoke/media/av-sync.mp4",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 44178,
+      "name": "tone-44100.wav",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/tone-44100.wav",
+      "sha256": "fb101ed3a2880a85847eb4314ace9da6cb2bab2b73c419aec5f102b0d6cf1f37",
+      "source": "/tmp/arena-w11-runtime-smoke/media/tone-44100.wav",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 4614,
+      "name": "tone.mp3",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/tone.mp3",
+      "sha256": "729bbc3380903279d28558a6b38d7a1f2c45b25166b1bcff1b6020b4a42ce337",
+      "source": "/tmp/arena-w11-runtime-smoke/media/tone.mp3",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 14275,
+      "name": "tone.flac",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/tone.flac",
+      "sha256": "f9293b623a4bd53c30acfb1b34b1ab747927109bb93ccab3b6158567d34d9bf1",
+      "source": "/tmp/arena-w11-runtime-smoke/media/tone.flac",
+      "status": "COPIED"
+    },
+    {
+      "bytes": 4964,
+      "name": "tone.ogg",
+      "path": "arena-capability-expansion-2026-12-13/results/artifacts/tone.ogg",
+      "sha256": "15807d557da5fc8d12a75432ab206cddbb09516c74d97e56600c791dc5c412af",
+      "source": "/tmp/arena-w11-runtime-smoke/media/tone.ogg",
+      "status": "COPIED"
+    }
+  ],
+  "generatedAt": "2026-12-13T22:10:07Z",
+  "limits": [
+    "The runtime prefixes in /tmp remain reconstructible; only these selected fixture bytes and the receipts are durable in Git.",
+    "The real Google Drive PDF raw bytes were not downloaded; see drive-document-probe.json for connector text extraction.",
+    "No 35 MB TIFF or large video/audio matrices were committed."
+  ],
+  "purpose": "Small, Git-tracked copies of session-generated smoke fixtures. These are evidence artifacts, not product deliverables and not durable runtime binaries.",
+  "status": "VERIFIED_SESSION_SPECIFIC"
+}

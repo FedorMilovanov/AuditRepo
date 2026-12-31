@@ -1,0 +1,41 @@
+[
+  {
+    "width": 320,
+    "height": 640,
+    "mode": "tap",
+    "after": {
+      "hash": "#chapter-ii",
+      "y": 2919,
+      "open": true,
+      "hidden": "false",
+      "locked": null,
+      "targetTop": 87.8125
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "tap",
+    "after": {
+      "hash": "#chapter-ii",
+      "y": 2535,
+      "open": true,
+      "hidden": "false",
+      "locked": null,
+      "targetTop": 87.78125
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "enter",
+    "after": {
+      "hash": "#chapter-ii",
+      "y": 2535,
+      "open": true,
+      "hidden": "false",
+      "locked": null,
+      "targetTop": 87.78125
+    }
+  }
+]

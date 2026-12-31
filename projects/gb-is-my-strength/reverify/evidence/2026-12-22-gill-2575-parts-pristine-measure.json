@@ -1,0 +1,386 @@
+[
+  {
+    "part": 1,
+    "w": 320,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 288,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 320,
+      "cw": 320
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 1,
+    "w": 390,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 358,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 390,
+      "cw": 390
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 1,
+    "w": 430,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 398,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 430,
+      "cw": 430
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 2,
+    "w": 320,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 288,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 320,
+      "cw": 320
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 2,
+    "w": 390,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 358,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 390,
+      "cw": 390
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 2,
+    "w": 430,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 398,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 430,
+      "cw": 430
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 3,
+    "w": 320,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 288,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 320,
+      "cw": 320
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 3,
+    "w": 390,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 358,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 390,
+      "cw": 390
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 3,
+    "w": 430,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 398,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 430,
+      "cw": 430
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 4,
+    "w": 320,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 288,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 320,
+      "cw": 320
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 4,
+    "w": 390,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 358,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 390,
+      "cw": 390
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  },
+  {
+    "part": 4,
+    "w": 430,
+    "open": true,
+    "handle": {
+      "w": 48,
+      "h": 3.77
+    },
+    "sm": {
+      "w": 16.41,
+      "h": 13
+    },
+    "lg": {
+      "w": 26.5,
+      "h": 21
+    },
+    "track": {
+      "w": 398,
+      "h": 40
+    },
+    "overflow": {
+      "sw": 430,
+      "cw": 430
+    },
+    "focusVisible": {
+      "outline": "solid 2px rgb(122, 46, 46)",
+      "boxShadow": "none"
+    },
+    "plus": "105%",
+    "minus": "100%",
+    "errors": 0
+  }
+]

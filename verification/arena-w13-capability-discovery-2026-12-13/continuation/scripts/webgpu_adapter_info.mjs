@@ -1,0 +1,10 @@
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+const WORK = process.env.WORK || '/tmp/arena-w13-cont';
+const pkg = path.join(WORK, 'npm/node_modules/webgpu/index.js');
+const { create } = await import(pathToFileURL(pkg).href);
+const gpu = create(['backend=vulkan']);
+const adapter = await gpu.requestAdapter();
+const i = adapter.info || {};
+console.log(JSON.stringify({vendor:i.vendor,architecture:i.architecture,device:i.device,description:i.description,subgroupMinSize:i.subgroupMinSize,subgroupMaxSize:i.subgroupMaxSize}));
+process.exit(0);

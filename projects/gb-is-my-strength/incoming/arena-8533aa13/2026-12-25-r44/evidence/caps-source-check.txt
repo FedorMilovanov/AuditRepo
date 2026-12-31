@@ -1,0 +1,13 @@
+arena-8533aa13 caps-source-check — wave46/r44 — 2026-12-25T22:38Z
+claim (a7200f4c CANON-COMPARISON): approved panel draws «АНАЛИТИКА» caps; build renders «Аналитика»; caps not reproducible from code.
+method: contents-API raw @7f42656f4 (candidate) — GillSeriesMobileBar.astro (fetched r43), _shared/ReaderMobileMenuTrigger.astro, src/styles/reader-mobile-canonical.css
+
+ReaderMobileMenuTrigger.astro lines with Аналитика/<span>:
+  aria-label={mode === 'research' ? 'Открыть раздел «Аналитика»: определения и контекст статьи' : 'Открыть оглавление и поиск'}
+  <span>{mode === 'research' ? 'Аналитика' : 'Оглавление'}</span>
+  <span>{mode === 'research' ? 'Аналитика' : 'Оглавление'}</span>
+
+text-transform/font-variant occurrences: trigger=0, canonical.css text-transform=0, GillBar text-transform=0
+«АНАЛИТИКА» occurrences: trigger=0, canonical.css=0, GillBar(cand)=0, GillBar(integ)=0
+
+verdict (scoped): in the three candidate files that render/styled the label, the word is sentence-case «Аналитика» (trigger line 27: mode==='research' ? 'Аналитика' : 'Оглавление') and no uppercase/small-caps mechanism exists. Broader claims (no commit in history via git log -S; computed text-transform:none in browser) are a7200f4c's, not re-run here.

@@ -1,0 +1,17 @@
+Wave62 evidence (ЛОЦМАН, 2026-12-30)
+--- PR2631 merged ---
+merged=true merged_at=2026-12-30T01:32:14Z merge_commit=1577c857191c0ca705576b20959d66cd4a7c59e0
+--- SLA run @1577c857 ---
+run 52655323669 head=1577c8571 completed/success attempt=1
+--- live pointer (platform fetch) ---
+releaseSha==controlPlaneSha==1577c857191c0ca705576b20959d66cd4a7c59e0 (== current Product main), run 52655323707-1, digest sha256:e5ca43d06b821800ee4f59d40b6bff2a806fcdba4b92456ca4d6def90182a6f7
+--- governed @1577c857 direct recount ---
+ css 245545B md5[:8]=9719796a == sw literal ?v=9719796a
+ argon df763beb233af0cc32862393ed3098050eb13bafae63d563e4ad9c7b5fd24816 == MANIFEST
+--- genealogy structure @1577c857 (tree recursive) ---
+ legacy-named paths: 23 (pre-existing migration artifacts: docs/refactor-2026, scripts/legacy-*, data/legacy-reference-ledger)
+ genealogy paths: 195 (data/genealogy incl. v2 build, src/components/genealogy on main)
+ main deltas 077097203->226411435 and 226411435->1577c857: ZERO genealogy/legacy files
+--- PR2536 ---
+state=open draft=false merged=false head=462af36f17395d738391245877bba01a5eea9e38 base=8d88d3849 commits=98 files=44 updated=2026-12-29T21:16:53Z
+PR2536 files include src/components/genealogy/{GenealogyTree,SpatialAtlasView,SplitView,semanticGraph,...} + genealogy contracts; NO legacy paths in its file list

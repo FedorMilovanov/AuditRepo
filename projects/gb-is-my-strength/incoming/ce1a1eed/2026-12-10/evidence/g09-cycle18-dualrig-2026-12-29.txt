@@ -1,0 +1,109 @@
+G09 CYCLE-18 DUAL-RIG REVERIFY — 2026-12-29 (AuditRepo ШТУРМАН, independent genealogy auditor)
+
+Scope: six OPEN genealogy interaction rows (MASTER L276 SEARCH-TOUCH,
+L277 SEARCH-KEYBOARD, L278 EDGE-KEYBOARD, L279 PANEL-OFFSCREEN,
+L280 TOUR, L282 SPLIT-SHORT) re-probed on two rigs:
+  MAIN rig  /tmp/g09main @ Product main 077097203acb57556fc18fbc50c70e0763cafb4c
+            (stale vs product main 6bc57ac44278; genealogy paths unchanged at
+            6bc57ac4 per owner #2625 — dual-rig contrast unaffected)
+  CAND rig  /tmp/g09 @ Product PR #2536 head 462af36f17395d738391245877bba01a5eea9e38
+Probes: probe-c18-branch.mjs, probe-c18-main.mjs (INVALID first run, see below),
+probe-c18-main2.mjs, probe-c18-branch2.mjs, probe-c18c.mjs, probe-c18d.mjs.
+All runs exit 0, console/page errors []. No Product PASS claimed; rig evidence only.
+
+METHOD CORRECTIONS THIS CYCLE (honest-invalid runs discarded, not reported):
+- Main-rig probe v1 clicked the search input at y=1878 (desktop) / y=3371
+  (320x568): input never scrolled into view -> ad=null, 0 options. INVALID.
+  Fixed by scrollIntoView(input)+focus verify (v2).
+- Branch S4 v1/v2 located no Adam node (wheel overshoot); v3 click reported
+  nodeRect top=-126 because the first .react-flow__node match was offscreen.
+  Final c18d run (gentle wheel 220) clicked the in-view Adam node.
+- Main S5 v1 tapped the offscreen Тур button (y=3371): no-op. Fixed by
+  scrollIntoView + re-measure (c18d).
+- Split-dialog global text search matched page elements behind the dialog;
+  final measurements are dialog-scoped + visual frames read directly.
+
+RESULTS (MAIN vs CANDIDATE):
+
+L276 GBS-GENEALOGY-SEARCH-TOUCH-SCROLL-SELECTS
+  MAIN: PRESENT. 390x844 touch emulation, CDP touch-drag (6x22px up) on first
+  option «Иоаким (Елиаким)»: mid-drag listOpen=false (list closed during drag),
+  end listOpen=false val=«Ио», detail panel for Иоаким opened -> drag selects.
+  CAND: FIXED-candidate. Same gesture: mid-drag listOpen=true scrollTop 0->59,
+  end listOpen=true val=«Ио» -> drag scrolls, no selection.
+
+L277 GBS-GENEALOGY-SEARCH-KEYBOARD-ACTIVE-HIDDEN
+  MAIN: PRESENT. «Ио» + 8xArrowDown -> aria-activedescendant =
+  genealogy-search-option-jehoshaphat («Иосафат»), list scrollTop stays 0:
+  - 1440x999: optRect 850-895 vs list 528-888 -> 37.8px of 45px visible (clipped).
+  - 320x568: optRect 734-794 vs list 312-585 -> 0px visible.
+  - 667x375: optRect 538-583 vs list 215-395 -> 0px visible.
+  CAND: FIXED-candidate. Active option fully inside list at all three sizes;
+  list scrolls to active (scrollTop 110 @320x568, 188 @667x375, 8 @1440x999).
+
+L278 GBS-GENEALOGY-EDGE-KEYBOARD-TRAVERSAL
+  BOTH: PRESENT. After search «Адам» (full detail): 324 tabbable elements,
+  170 focusable React Flow edges before the first person node (Adam idx 170).
+  MAIN edge aria-label: «Edge from noah to shem» (English, unlocalized).
+  CAND edge aria-label: empty.
+  Overview (pre-search) differs: only 9 tabbable, 4 folded edges before Adam,
+  MAIN aria «Адам — Ной: через 8 скрытых персон» (localized folded label);
+  the 170-edge burden appears once full detail is shown.
+
+L279 GBS-GENEALOGY-PANEL-OFFSCREEN-FOCUS
+  MAIN: PRESENT. Click in-view node (aria «Ева: открыть сведения и семью»,
+  rect 350-462 @innerH 900) -> focus stays on node, visible. Enter opens
+  panel: focus moves to button aria «Закрыть панель» rect top=-42 bottom=2
+  @innerH 900 (44px overlap above viewport; panel .genealogy-details top=-56
+  h=899) -> focused close control mostly offscreen above the fold.
+  CAND: FIXED-candidate. Click Adam node (rect 154-289): focus =
+  «Закрыть панель» rect top=74 bottom=118 (fully visible), panel top=60
+  h=840. Enter parity on node also visible. (Honest detail: the c18d click
+  first hit the node whose wrapper rect included the panel; final Enter
+  measurement confirms node focus visible 154-289.)
+
+L280 GBS-GENEALOGY-TOUR-UNREACHABLE-AND-CONTROL-OCCLUSION
+  MAIN @320x568: PRESENT (occlusion arm). «Шаг 1 из 75» opens, but the
+  «Следующий» control rect top=756 bottom=800 vs innerH=568 -> below fold;
+  tour chrome scrolls with the page (frame g09-c18m-s5-tour-320x568.png
+  shows no step bar in view). MAIN @667x375 not probed this cycle.
+  CAND: FIXED-candidate @320x568 and @667x375: step controls in view
+  (411-455 @568; 277-321 @375); centre tap with tour open reaches the
+  «Подробнее» detail panel while tour stays open (both sizes).
+
+L282 GBS-GENEALOGY-SPLIT-SHORT-VIEWPORT-CLIPPING
+  Dialog heights identical on both rigs: 266px @568x320, 318px @667x375.
+  Footer-margin leak arm: computed margin-top of dialog footer = 0 on MAIN
+  (v1 probe) -> leak not reproduced on current main either (fixed upstream
+  or absent at this SHA; row text at 7d98a58c described it as present).
+  Name-row arm @667x375: MAIN frame shows «Родословие по Матфею / по Луке»
+  headers, then footnote — first name row below dialog fold (needs inner
+  scroll); CAND probe measured «Давид» rect 250-272 inside 375 viewport
+  (in view). @568x320 CAND «Давид» 222-244 in view.
+  Disposition: leak arm not reproduced anywhere; name-row visibility still
+  differs MAIN (below fold @667) vs CAND (in view). PARTIAL/NARROWED.
+
+L314 GBS-GENEALOGY-CLASSIC-HISTORY-BACK-EXITS-PAGE: unchanged this cycle
+(branch-only defect, no toggle on main). #2536 head unchanged @462af36f.
+
+FRAMES (evidence/img/, md5 recorded in git):
+  g09-c18m-s1-320x568.png      b74b66cfb72a5575effe2f3dcd16cc8d (main, active hidden)
+  g09-c18b-s1-320x568.png      750c814d920c6477a9d700d70af8c762 (cand, active visible)
+  g09-c18m-s5-tour-320x568.png 192ccbc44d95cc51ce757fa10ca04732 (main, tour ctrl offscreen)
+  g09-c18b-s5-tour-320x568.png 1eb5f58ae4035174725315062296d16d (cand, panel reached under tour)
+  g09-c18m-s4-panel.png        129a2cd5c6b9a32794ca3e173c99e3a7 (main panel open)
+  g09-c18b-s4-panel.png        d0b1134e078ba129a71512fbbd0b3e09 (cand panel open)
+
+COLLEAGUE #2536 NOTES (2026-12-24, FedorMilovanov) — not re-probed this cycle,
+recorded for post-merge reverify: (a) L0 fan «+N» overcounts visible spine
+anchor on candidate review; (b) genealogy theme toggle inert on strict-native
+route — correction comment states the candidate already includes the fix.
+Both require delta reverify if/when #2536 merges (head may change first).
+
+DISPOSITION SUMMARY (no arithmetic change; rows stay OPEN as product-main
+defects until product main carries the fixes):
+  L276, L277, L279, L280: PRESENT on main rig, FIXED-candidate on #2536 rig.
+  L278: PRESENT on both rigs (170 edges; aria EN on main / empty on cand).
+  L282: PARTIAL/NARROWED (leak arm gone; name-row below fold @667 on main).
+MASTER row-text delta queued behind open wave9 reconcile PR #901 (same file);
+this receipt lands in the own lane first per CONCURRENT_EDIT_PROTOCOL.

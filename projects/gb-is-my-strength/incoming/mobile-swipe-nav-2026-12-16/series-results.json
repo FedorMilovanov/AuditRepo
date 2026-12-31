@@ -1,0 +1,192 @@
+[
+  {
+    "name": "gill",
+    "dir": "prev",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "title": "Джон Гилл (1697–1771). Часть II: Учёный",
+      "expected": "/articles/dzhon-gill-chast-1-chelovek/",
+      "linkText": "НАЗАД ПО СЕРИИ · 2 ИЗ 6 · ~32 МИН\nЧасть I. Человек\nКеттеринг, обращение, Лондон, Декларация 1729 года, семья и утраты."
+    },
+    "point": {
+      "x": 195,
+      "y": 339.78125,
+      "dx": 155
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "title": "Джон Гилл (1697–1771). Часть I: Человек",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-2-uchenyi/",
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+    ],
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "dir": "next",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "title": "Джон Гилл (1697–1771). Часть II: Учёный",
+      "expected": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "linkText": "ДАЛЬШЕ ПО СЕРИИ · 4 ИЗ 6 · ~71 МИН\nЧасть III. Экзегет\nЭкзегетический метод Гилла: семь спорных «универсальных» текстов, провозглашение против предложения, отвержение и долг веры."
+    },
+    "point": {
+      "x": 195,
+      "y": 339.78125,
+      "dx": -155
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "title": "Джон Гилл (1697–1771). Часть III: Экзегет",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-2-uchenyi/",
+      "http://127.0.0.1:8765/articles/dzhon-gill-chast-4-ekzeget/"
+    ],
+    "errors": []
+  },
+  {
+    "name": "nag",
+    "dir": "prev",
+    "before": {
+      "path": "/nagornaya/chast-2/",
+      "title": "Как это записывалось",
+      "expected": null
+    },
+    "point": {
+      "x": 195,
+      "y": 182.59375,
+      "dx": 155
+    },
+    "after": {
+      "path": "/nagornaya/chast-2/",
+      "title": "Как это записывалось",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/nagornaya/chast-2/"
+    ],
+    "errors": []
+  },
+  {
+    "name": "nag",
+    "dir": "next",
+    "before": {
+      "path": "/nagornaya/chast-2/",
+      "title": "Как это записывалось",
+      "expected": null
+    },
+    "point": {
+      "x": 195,
+      "y": 182.59375,
+      "dx": -155
+    },
+    "after": {
+      "path": "/nagornaya/chast-2/",
+      "title": "Как это записывалось",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/nagornaya/chast-2/"
+    ],
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "dir": "prev",
+    "before": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "title": "Крайне ли испорчено сердце верующего?",
+      "expected": null
+    },
+    "point": {
+      "x": 195,
+      "y": 304.53125,
+      "dx": 155
+    },
+    "after": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "title": "Крайне ли испорчено сердце верующего?",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/krajne-li-isporcheno-serdce/"
+    ],
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "dir": "next",
+    "before": {
+      "path": "/articles/krajne-li-isporcheno-serdce/",
+      "title": "Крайне ли испорчено сердце верующего?",
+      "expected": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+      "linkText": "ДАЛЬШЕ ПО СЕРИИ · 2 ИЗ 4 · ~45 МИН\nРимлянам 7: верующий, неверующий или человек под законом?\nТри главные позиции, Ллойд-Джонс, TMSJ и пастырский вывод о войне внутри христианина."
+    },
+    "point": {
+      "x": 195,
+      "y": 304.53125,
+      "dx": -155
+    },
+    "after": {
+      "path": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+      "title": "Римлянам 7: верующий, неверующий или человек под законом?",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/krajne-li-isporcheno-serdce/",
+      "http://127.0.0.1:8765/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/"
+    ],
+    "errors": []
+  },
+  {
+    "name": "pastor",
+    "dir": "prev",
+    "before": {
+      "path": "/articles/anatomiya-padeniya-pyat-stadiy/",
+      "title": "Анатомия падения: пять стадий институционального разложения",
+      "expected": null
+    },
+    "point": {
+      "x": 195,
+      "y": 208.625,
+      "dx": 155
+    },
+    "after": {
+      "path": "/articles/anatomiya-padeniya-pyat-stadiy/",
+      "title": "Анатомия падения: пять стадий институционального разложения",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/anatomiya-padeniya-pyat-stadiy/"
+    ],
+    "errors": []
+  },
+  {
+    "name": "pastor",
+    "dir": "next",
+    "before": {
+      "path": "/articles/anatomiya-padeniya-pyat-stadiy/",
+      "title": "Анатомия падения: пять стадий институционального разложения",
+      "expected": null
+    },
+    "point": {
+      "x": 195,
+      "y": 208.625,
+      "dx": -155
+    },
+    "after": {
+      "path": "/articles/anatomiya-padeniya-pyat-stadiy/",
+      "title": "Анатомия падения: пять стадий институционального разложения",
+      "peek": false
+    },
+    "docs": [
+      "http://127.0.0.1:8765/articles/anatomiya-padeniya-pyat-stadiy/"
+    ],
+    "errors": []
+  }
+]

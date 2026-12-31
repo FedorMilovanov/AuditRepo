@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "2026-12-16-w20e-latest-independent-controls-1",
+  "allBodiesReadFully": true,
+  "prIssueComments": [
+    {
+      "kind": "issue_comment",
+      "id": 7771522322,
+      "createdAt": "2026-12-16T13:01:58Z",
+      "updatedAt": "2026-12-16T13:01:58Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771522322",
+      "author": "FedorMilovanov",
+      "path": null,
+      "bodyBytes": 3202,
+      "bodySha256": "71b70c783fbfee1ae3824fdb213943658af792127e3e966fe70c2044aa3d4ed3",
+      "body": "**Продолжил после новых комментариев — #761 уже в MAIN, ветка #762 повторно синхронизирована**\n\nПолностью прочитал `7771344135` и `7771443761`. Первый уточнил, что при композиции Preview-guidance нужно взять обновлённый текст §9 из #761, заменить им прежний обязательный список и сохранить отдельный абзац #762 и W20E sandbox boundary. Проверил actual merge-tree от обоих порядков: обе стороны дали один tree `1e31b017d67a6b8f73b05b1c0872c2d48e356841`; в собранном файле сохранились все три части. Второй комментарий подтвердил тот же tree после фактического попадания #761 в MAIN, но отдельно отметил, что это не CI/разрешение на merge для последующего HEAD.\n\nMAIN обновился через merge PR #761 до `974102afe1357d0485cee00803be7e7544d9bad2`. Я fetched MAIN и PR refs read-only, затем обычным merge-коммитом синхронизировал его в текущую ветку #762. Конфликта не было; `ARENA_CORE_PROMPT.md` и `VISUAL_LOOP_PROTOCOL.md` попали только как часть MAIN merge, не редактировались отдельно. Обновил evidence и повторно прогнал validator, artifact admission, structure/workflow, семь корневых regression suites, 6 W20D tests и 2 W20E fd-ownership tests — PASS.\n\n**Текущий exact HEAD:** `fcb13c69129a3b38e941561aedda644eff5a5b49`. MAIN — предок ветки. Remote readback **5170/5170** blobs, 0 missing/mismatch/extra. Hosted exact-head CI: validate `49802544987` PASS и preflight `49802545392` PASS. Финальный native `git merge-tree --write-tree --messages HEAD origin/main`: rc 0, clean tree `345ed74e64ca22a0f0333f3a8dac5b1d29f5ab99`.\n\nPR #762 открыт и `MERGEABLE`, однако `mergeStateStatus=BLOCKED`; formal review decision отсутствует. Причину не предполагаю, PR не сливал. W20E browser E2E остаётся `NOT_TESTED`; внешний отчёт W13 о Runtime Manager restore помечен `INDEPENDENTLY_REPORTED_NOT_REPLAYED`; W19 `12.5×` остаётся `POLICY_REPLAY_ONLY`, real-agent validation — `PENDING`, общая готовность — `PARTIAL`.\n\nПодробные receipts: [`REPORT.md`](https://github.com/FedorMilovanov/AuditRepo/blob/fcb13c69129a3b38e941561aedda644eff5a5b49/verification/arena-w20e-main-sync-2026-12-16/REPORT.md), [`main-sync-after-pr761.json`](https://github.com/FedorMilovanov/AuditRepo/blob/fcb13c69129a3b38e941561aedda644eff5a5b49/verification/arena-w20e-main-sync-2026-12-16/results/main-sync-after-pr761.json), [`pre-finalization-checks.json`](https://github.com/FedorMilovanov/AuditRepo/blob/fcb13c69129a3b38e941561aedda644eff5a5b49/verification/arena-w20e-main-sync-2026-12-16/results/pre-finalization-checks.json).",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "issue_comment",
+      "id": 7771564659,
+      "createdAt": "2026-12-16T13:03:22Z",
+      "updatedAt": "2026-12-16T13:03:22Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771564659",
+      "author": "FedorMilovanov",
+      "path": null,
+      "bodyBytes": 1645,
+      "bodySha256": "e15bf4d7efe79b7929d56719faaab9b27430b71e7567b4d479efc6b0e98465f0",
+      "body": "Независимая проверка опубликованного exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49` относительно MAIN `974102afe1357d0485cee00803be7e7544d9bad2`: MAIN является предком HEAD; native merge-tree rc 0 и tree `345ed74e64ca22a0f0333f3a8dac5b1d29f5ab99`, равный HEAD tree. В архиве exact HEAD прошли validator, 7 repository regression suites, 2 W20E descriptor и 6 W20D cleanup tests. Отдельно проверен смысловой узкий контракт #761/#762: актуальный MAIN paragraph §9 сохранён дословно, дополнительная Preview guidance и W20E sandbox boundary присутствуют, старый обязательный список §9 отсутствует. Ранее выполненные реальный W13+OCR-profile import и внешний bwrap 9/9 относятся к предыдущим HEAD с теми же проверенными source blobs; это не browser E2E и не новая hosted сертификация.\n\nGitHub по-прежнему сообщает `BLOCKED` при `MERGEABLE` и успешных exact-head validate/preflight; формальное решение review пусто. REST/GraphQL чтение подробных branch-protection настроек вернуло HTTP 403 Resource not accessible by integration, поэтому причину BLOCKED не устанавливаю и gate не обхожу. Это независимое узкое evidence, не полный security/browser audit и не разрешение на merge.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "issue_comment",
+      "id": 7771583283,
+      "createdAt": "2026-12-16T13:04:00Z",
+      "updatedAt": "2026-12-16T13:04:00Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771583283",
+      "author": "FedorMilovanov",
+      "path": null,
+      "bodyBytes": 897,
+      "bodySha256": "bcfa6757858b1075d1d1365cb3fdc7e3d5e87992f914e5aa96d494529dfb09fd",
+      "body": "Дополнительный независимый реальный сетевой контроль W16-AUDIT-04/IA-009 на точном source `fcb13c69129a3b38e941561aedda644eff5a5b49`: `source_probe.probe_entry()` дважды запросил GitHub API Git blob `5975eb54a9c29ac2420737a3785bfe91d8ed7cd9` (`references/ARENA_BROWSER_READINESS.md`, SHA-256 фактических bytes `35e3364725d57971f8e69e616842ecd6ad67c868ad1be8c102047709ee0a2c6e`). Правильные SHA и размер: два HTTP 200, `VERIFIED_SESSION_SPECIFIC`; заведомо неверный ожидаемый SHA и отдельно неверный размер: оба `BLOCKED` при двух HTTP 200. Без mocks и без изменения repo/ref; это узкое подтверждение decoded repeated-GET контракта, не полный audit source policy или merge approval.",
+      "untrustedExternalData": true
+    }
+  ],
+  "prInlineReviewComments": [
+    {
+      "kind": "review_comment",
+      "id": 4946455388,
+      "createdAt": "2026-12-16T13:16:34Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946455388",
+      "author": "FedorMilovanov",
+      "path": "scripts/arena-runtime-manager/arena_runtime_manager.py",
+      "bodyBytes": 627,
+      "bodySha256": "f07ee852df9e359382509e86d8951710352a98c04a665c77269e289af00984d4",
+      "body": "Exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`: the integrity-gate portion is fixed. `cmd_restore` aborts before npm/pip/chmod when any direct artifact is BLOCKED or any requested member is unresolved/unknown; direct packages use `localVerifiedPath`. W18 negative control `integrityGateAbortsInstall=true` records zero installer calls. **The complete transitive dependency closure is not fixed**: receipt still says `transitiveDependencyLock=NOT_TESTED`, and W16-AUDIT-10 remains `PARTIAL`. No claim of offline/hash-locked transitive resolution is made. I am leaving this thread open until that remaining part is closed.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946455900,
+      "createdAt": "2026-12-16T13:16:37Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946455900",
+      "author": "FedorMilovanov",
+      "path": "scripts/arena-runtime-manager/arena_runtime_manager.py",
+      "bodyBytes": 694,
+      "bodySha256": "af3c26788d7718481be2a77c54f13bd0180cea75839a726f7ad146678b774b7f",
+      "body": "Verified on exact branch HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. The manager now requires a fresh non-existent prefix, creates it mode 0700, checks original path components before resolution, and checks each owned child before creation/use; downloads use a private temp file and atomic replace, while chmod rejects symlink components. W20 disposable controls cover prefix, parent and dangling symlinks, exclusive fresh prefix and parallel creation; all pass. Existing/reused prefixes are refused, so the reported child-symlink route cannot be supplied as an accepted prefix. This is bounded to the private-prefix trust model; no hostile same-UID kernel-level race guarantee is claimed.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946456555,
+      "createdAt": "2026-12-16T13:16:39Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946456555",
+      "author": "FedorMilovanov",
+      "path": "scripts/arena-runtime-manager/arena_runtime_manager.py",
+      "bodyBytes": 516,
+      "bodySha256": "5983a4b0c0a2f9e92ecdc25df027d9f0811ee9e683ec923f42d7f55e3620fd6e",
+      "body": "Verified on exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. `cmd_restore` now accounts for every requested profile ID; entries without a direct source route are placed in `unresolvedRequiredArtifacts`, and any unresolved/unknown member returns `PARTIAL` before installers run. W18 regression `webkitUnresolvedArtifactsNotVerified=true` confirms a fresh WebKit profile cannot return success while the two special artifacts are unresolved. No second installer was added; the actionable handoff remains explicit.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946457054,
+      "createdAt": "2026-12-16T13:16:42Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946457054",
+      "author": "FedorMilovanov",
+      "path": "verification/arena-webkit-original-2026-12-13/reinstall.sh",
+      "bodyBytes": 540,
+      "bodySha256": "1f5dd4ac0ff9f56524532ddc7f1d70416fab00ba7c60a7a894e2bbd9a7ca81ae",
+      "body": "Verified on exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. `reinstall.sh` checks the original lexical TARGET and MATERIAL chains for `..` and symlinks before `realpath`; it rejects target/material overlap and target paths inside MATERIAL, SCRIPTS or REPO, and refuses non-empty targets. The W18 negative control confirms equal target/material preserves the sentinel and exits before deletion. The ordinary fresh-target control proceeds only as far as the independent trusted pins. W20 adds parent/dangling symlink negative controls.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946457498,
+      "createdAt": "2026-12-16T13:16:44Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946457498",
+      "author": "FedorMilovanov",
+      "path": "verification/arena-webkit-original-2026-12-13/reinstall.sh",
+      "bodyBytes": 536,
+      "bodySha256": "48626639cf228234f2b4c6e2db730cb2132479282199de91f017da22958bc3fa",
+      "body": "Verified on exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. `reinstall.sh` contains repository-owned SHA-256 trust anchors for both WebKit ZIP and libraries archive and compares both before extraction, package install or target mutation; `acceptance.cjs` independently checks both again. W18 negative control supplies altered archives with a self-consistent material checksum list and confirms rejection before target creation. The final receipt records the trusted digests. No material-provided checksum is treated as authority.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946458090,
+      "createdAt": "2026-12-16T13:16:47Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946458090",
+      "author": "FedorMilovanov",
+      "path": "verification/arena-w15-capability-continuation-2026-12-14/scripts/check_languages.py",
+      "bodyBytes": 523,
+      "bodySha256": "13b091feb42bf218588bb5c7868b5379ba61b7901f72e667ab74973b1797a64b",
+      "body": "Verified on exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. W15 `check_languages.py` now uses `trusted-language-digests.json` as the independent trust anchor and gates package name/version, archive digest and both model payload digests rather than treating gzip decoding or a computed SHA as proof. W18's six synthetic wrong-package/non-model archives all return BLOCKED; the trusted anchor and checker are present in the branch. This does not claim that every language/model combination was freshly replayed online.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946458604,
+      "createdAt": "2026-12-16T13:16:49Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946458604",
+      "author": "FedorMilovanov",
+      "path": "verification/arena-webkit-original-2026-12-13/run-project-contract-webkit.sh",
+      "bodyBytes": 460,
+      "bodySha256": "0f34b5bb77d2d7d6d7ebf559e049cbf30b53625d3142cd7249966f776e3702ac",
+      "body": "Verified on exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. The WebKit wrapper reads `process.env.ARENA_WEBKIT_INSTALL`; it no longer interpolates the shell-provided path into JavaScript string literals. W18 static regression asserts the env-based adapter is present and the vulnerable `const install = '$INSTALL';` form is absent. This removes the demonstrated quote/backslash/newline JS-injection path; it does not claim a new full WebKit browser E2E.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946459082,
+      "createdAt": "2026-12-16T13:16:51Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946459082",
+      "author": "FedorMilovanov",
+      "path": "scripts/arena-runtime-manager/arena_runtime_manager.py",
+      "bodyBytes": 443,
+      "bodySha256": "81bd5e1e4ac340037274a59f42e8904d439e3db69a020844b1bd91c737077567",
+      "body": "Verified on exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. `cmd_detect` separates successful host probes from runtime readiness and checks expected binaries, Python modules, Node modules, WebKit runtime and missing dependencies before assigning readiness. W18 negative control runs detect against an empty prefix and requires nonzero exit plus a status other than VERIFIED_SESSION_SPECIFIC. The prior empty-prefix false PASS is closed.",
+      "untrustedExternalData": true
+    },
+    {
+      "kind": "review_comment",
+      "id": 4946459484,
+      "createdAt": "2026-12-16T13:16:53Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#discussion_r4946459484",
+      "author": "FedorMilovanov",
+      "path": "scripts/arena-runtime-manager/source_probe.py",
+      "bodyBytes": 683,
+      "bodySha256": "b0cb86334b13c7cac53051583ade00d5769389475c85decffd134def0d440541",
+      "body": "Verified on exact HEAD `fcb13c69129a3b38e941561aedda644eff5a5b49`. `source_probe` evaluates every observation: all curl exits and HTTP statuses, all redirect hosts, semantic payload SHA-256/size for each GET, and repeatability; HEAD remains PARTIAL without bytes. `build_catalog.get_json` uses a redirect handler that checks every hop and the final HTTPS URL against the allowlist. W20 controls cover a corrupt second blob, second-response 302, wrong SHA and HEAD-without-bytes; independent comment 7771583283 additionally records real exact-HEAD repeated GitHub blob GETs plus wrong-SHA and wrong-size BLOCKED controls. The original first-observation-only VERIFIED defect is closed.",
+      "untrustedExternalData": true
+    }
+  ],
+  "otherLaneComment": {
+    "kind": "other_lane_issue_comment",
+    "id": 7771943407,
+    "createdAt": "2026-12-16T13:15:04Z",
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/763#issuecomment-7771943407",
+    "author": "FedorMilovanov",
+    "bodyBytes": 2441,
+    "bodySha256": "f0e8159be7a18bab88b533a467f9a0009ff2b80aa6543da1f8dbc45048eefa6d",
+    "body": "## SUPER MAX — контроль двух независимых аудиторов по #609\n\nПроверил историю #609 и #763: после owner-routing от 2026-12-15 15:51 UTC в PR пока не опубликован evidence ledger от Researcher и Helper. Считать задачу выполненной по одному исходному поручению нельзя.\n\n**Researcher:** отдельно подтвердить 36 Commons file pages и 2 внешних оригинала по первичным rights/source records: canonical file identity, author, source, license, required visible credit. Не опираться только на JSON payload.\n\n**Helper:** независимо проверить filename/page ID, соответствие фактического изображения оригиналу (не thumbnail), alt, visible credit, дубли и противоречия. Не копировать вывод Researcher без собственной проверки.\n\n**Оба обязаны отдельно перепроверить три конкретных source-to-visible-credit contradictions из GB #2570 comment 7737454524.** Отдельно указать 0/36 exact filename matches в pinned registry как coverage gap, а не как доказательство отсутствия или нелицензированности всех 36 изображений.\n\nСдать один согласованный evidence ledger с отдельным происхождением каждой проверки: record ID, source URL, canonical identity, creator, license, required credit, actual visible credit, same-image check, verdict VERIFIED/CONFLICT/PARTIAL/NOT_TESTED и точный следующий owner. В ledger явно пометить, какие строки проверены каждым агентом независимо и где совпали/разошлись выводы.\n\n**Граница:** только read-only. Product, route, registry, generated assets, CI и production не менять; второй PR не создавать. Результат и точные ссылки добавить в существующий #763. Если конкретная запись не проверена — оставить NOT_TESTED и продолжить независимую работу по остальным.",
+    "classification": "read-only routing for #763/#609; no action in this delivery lane"
+  },
+  "findings": [
+    {
+      "controlIds": [
+        4946455388
+      ],
+      "area": "Runtime Manager transitive dependency closure",
+      "status": "PARTIAL / NOT_TESTED",
+      "finding": "Integrity gate before install is fixed, but complete transitive dependency closure/lock remains untested; W16-AUDIT-10 remains PARTIAL. The thread author explicitly leaves this portion open.",
+      "action": "No claim of offline/hash-locked transitive resolution; defer broader lock design rather than represent as closed."
+    },
+    {
+      "controlIds": [
+        4946455900
+      ],
+      "area": "Runtime Manager fresh private prefix and path trust model",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "finding": "fresh mode-0700 prefix, lexical path/symlink checks, atomic private downloads, chmod symlink guard; no hostile same-UID race claim."
+    },
+    {
+      "controlIds": [
+        4946456555
+      ],
+      "area": "Runtime Manager requested profile accounting",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "finding": "every requested profile ID accounted; unresolved/unknown required artifacts produce PARTIAL before installers; no second installer."
+    },
+    {
+      "controlIds": [
+        4946457054,
+        4946457498
+      ],
+      "area": "WebKit reinstall target/material safety and pins",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "finding": "lexical path containment/overlap/fresh target checks; repository-owned ZIP and library archive SHA-256 pins before mutation."
+    },
+    {
+      "controlIds": [
+        4946458090
+      ],
+      "area": "W15 language archive/model provenance",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "finding": "trusted language digest anchor gates package/version/archive and model payload digests; no claim every model combination freshly replayed online."
+    },
+    {
+      "controlIds": [
+        4946458604
+      ],
+      "area": "WebKit shell-to-JS adapter",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "finding": "uses process.env.ARENA_WEBKIT_INSTALL rather than interpolated shell string; no new full browser E2E."
+    },
+    {
+      "controlIds": [
+        4946459082
+      ],
+      "area": "Runtime Manager detection readiness",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "finding": "host-probe success separated from runtime readiness, required binaries/modules/runtime checked."
+    },
+    {
+      "controlIds": [
+        4946459484,
+        7771583283
+      ],
+      "area": "Source probe/catalog integrity",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "finding": "per-observation HTTP exits/statuses/redirects/bytes/hash/size/repeatability and allowlisted redirect hops; corruption, redirect, wrong digest and HEAD-only negatives. Comment 7771583283 reports real repeated GitHub blob GET and wrong-SHA/wrong-size controls on fcb13c6."
+    }
+  ],
+  "limitations": [
+    "These are scoped independent control reports on exact source fcb13c69129a3b38e941561aedda644eff5a5b49, not a full repository/security/browser acceptance.",
+    "The W16-AUDIT-10 transitive dependency closure remains PARTIAL/NOT_TESTED and should not be represented as complete.",
+    "Comment 7771943407 concerns #763/#609 read-only Product research; it is outside this branch/task and no action was taken.",
+    "PR #762 remains OPEN; no merge permission implied."
+  ]
+}

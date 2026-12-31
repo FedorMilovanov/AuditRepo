@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "2026-12-14-w16-patch-verify-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "baseHead": "95b5c1275c838ea066e8277760f9db75f11e1bd3",
+  "patch": "verification/arena-w16-tooling-accessibility-2026-12-14/W16_CHANGES.patch",
+  "patchSha256": "7249d1749e0f4c47a62cf79976216e76ec012bbeee053099c440aca50a7a5eff",
+  "patchBytes": 564409,
+  "changedFileCount": 69,
+  "comparableFileCount": 63,
+  "selfExcluded": [
+    "verification/arena-w16-tooling-accessibility-2026-12-14/W16_CHANGES.patch",
+    "verification/arena-w16-tooling-accessibility-2026-12-14/manifest.json",
+    "verification/arena-w16-tooling-accessibility-2026-12-14/results/check-summary.json",
+    "verification/arena-w16-tooling-accessibility-2026-12-14/results/main-integration.json",
+    "verification/arena-w16-tooling-accessibility-2026-12-14/results/patch-verify.json",
+    "verification/arena-w16-tooling-accessibility-2026-12-14/results/pr-intersections.json"
+  ],
+  "applyCheckReturnCode": 0,
+  "applyReturnCode": 0,
+  "mismatches": [],
+  "problems": []
+}

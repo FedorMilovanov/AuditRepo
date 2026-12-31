@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-12-13T20:14:27.864Z",
+  "engine": "webkit",
+  "diagnosticLibsRoot": "/home/user/arena-webkit-clean3/.cache/diagnostic-libs",
+  "forcedPortalEnv": "1",
+  "launcherExportsDisableSandboxFlag": false,
+  "portalProbeMode": "baseline",
+  "environment": {
+    "flatpakInfoPresent": false,
+    "flatpakSpawnOnPath": "",
+    "webkitDisableSandboxInEnv": false
+  },
+  "binaryFindings": {
+    "note": "GTK build exports WTF::shouldUseBubblewrap() compiled as xor eax,eax; ret; WPE build does not export it.",
+    "wpePortalEnvStringPresent": true
+  },
+  "checks": [
+    {
+      "name": "launch succeeded without WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS",
+      "status": "PASS",
+      "detail": {
+        "version": "27.2"
+      }
+    },
+    {
+      "name": "Flatpak portal prerequisites recorded",
+      "status": "PASS",
+      "detail": {
+        "flatpakInfoPresent": false,
+        "flatpakSpawnOnPath": "",
+        "webkitDisableSandboxInEnv": false
+      }
+    },
+    {
+      "name": "WEBKIT_USE_PORTAL=1 does not spawn bwrap / xdg-dbus-proxy",
+      "status": "PASS",
+      "detail": {
+        "helperCalls": 0,
+        "bwrapOrDbusProxyCalls": 0
+      }
+    },
+    {
+      "name": "flatpak-spawn shim invocation checked",
+      "status": "PASS",
+      "detail": {
+        "flatpakSpawnCalls": 0,
+        "calls": []
+      }
+    },
+    {
+      "name": "all WebKit children share the launcher namespaces",
+      "status": "PASS",
+      "detail": {
+        "childCount": 3,
+        "namespacesIdentical": true
+      }
+    },
+    {
+      "name": "no seccomp filter / no capability drop on WebKit children",
+      "status": "PASS",
+      "detail": {
+        "seccompModes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeSeccomp": 0,
+        "note": "Seccomp 0 means no seccomp filter was applied."
+      }
+    }
+  ],
+  "ok": true,
+  "browserVersion": "27.2",
+  "processes": [
+    "      1       0 /home/user/arena-webkit-clean3/libs/usr/bin/bwrap --die-with-parent --new-session --unshare-all --share-net --hostname arena-webkit-portal-probe --clearenv --setenv PATH /usr/local/bin:/usr/bin:/bin:/home/user/arena-webkit-clean3/libs/usr/bin --setenv HOME /home/user/arena-webkit-clean3 --setenv TMPDIR /home/user/arena-webkit-clean3/.cache/tmp --setenv LANG C.UTF-8 --setenv LC_ALL C.UTF-8 --setenv NODE_PATH /home/user/arena-webkit-clean3/node/node_modules --setenv PLAYWRIGHT_BROWSERS_PATH /home/user/arena-webkit-clean3/browsers --setenv ARENA_WEBKIT_INSTALL /home/user/arena-webkit-clean3 --setenv ARENA_WEBKIT_DIAG_LIBS /home/user/arena-webkit-clean3/.cache/diagnostic-libs --setenv ARENA_WEBKIT_STATE_DIR /home/user/arena-webkit-clean3/.cache --setenv WEBKIT_USE_PORTAL 1 --setenv G_MESSAGES_DEBUG all --setenv DEBUG pw:browser --setenv ARENA_PORTAL_PROBE baseline --setenv ARENA_SANDBOX_AUDIT_OUT internal-sandbox-audit-baseline.json --ro-bind /usr /usr --ro-bind /usr/local /usr/local --ro-bind /etc /etc --ro-bind /sys /sys --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/sbin /sbin --proc /proc --dev /dev --tmpfs /dev/shm --tmpfs /tmp --tmpfs /run --bind /home/user /home/user --chdir /home/user/arena-webkit-clean3 -- node /home/user/AuditRepo/verification/arena-webkit-original-2026-12-13/internal-sandbox-audit.cjs",
+    "     16       2 /home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/bin/MiniBrowser --inspector-pipe --headless --no-startup-window",
+    "     28      16 /home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/bin/WPENetworkProcess 2 11",
+    "     30      16 /home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/bin/WPEWebProcess 4 14"
+  ],
+  "childInfo": [
+    {
+      "pid": 1,
+      "ns": {
+        "user": "user:[4026532090]",
+        "pid": "pid:[4026532088]",
+        "mnt": "mnt:[4026532085]",
+        "net": "net:[4026531840]",
+        "ipc": "ipc:[4026532087]",
+        "uts": "uts:[4026532086]",
+        "cgroup": "cgroup:[4026532089]"
+      },
+      "status": {
+        "seccomp": 0,
+        "noNewPrivs": 1,
+        "capEff": "0000000000000000"
+      }
+    },
+    {
+      "pid": 16,
+      "ns": {
+        "user": "user:[4026532090]",
+        "pid": "pid:[4026532088]",
+        "mnt": "mnt:[4026532085]",
+        "net": "net:[4026531840]",
+        "ipc": "ipc:[4026532087]",
+        "uts": "uts:[4026532086]",
+        "cgroup": "cgroup:[4026532089]"
+      },
+      "status": {
+        "seccomp": 0,
+        "noNewPrivs": 1,
+        "capEff": "0000000000000000"
+      }
+    },
+    {
+      "pid": 28,
+      "ns": {
+        "user": "user:[4026532090]",
+        "pid": "pid:[4026532088]",
+        "mnt": "mnt:[4026532085]",
+        "net": "net:[4026531840]",
+        "ipc": "ipc:[4026532087]",
+        "uts": "uts:[4026532086]",
+        "cgroup": "cgroup:[4026532089]"
+      },
+      "status": {
+        "seccomp": 0,
+        "noNewPrivs": 1,
+        "capEff": "0000000000000000"
+      }
+    },
+    {
+      "pid": 30,
+      "ns": {
+        "user": "user:[4026532090]",
+        "pid": "pid:[4026532088]",
+        "mnt": "mnt:[4026532085]",
+        "net": "net:[4026531840]",
+        "ipc": "ipc:[4026532087]",
+        "uts": "uts:[4026532086]",
+        "cgroup": "cgroup:[4026532089]"
+      },
+      "status": {
+        "seccomp": 0,
+        "noNewPrivs": 1,
+        "capEff": "0000000000000000"
+      }
+    }
+  ],
+  "shimCalls": [],
+  "nodeNamespaces": {
+    "user": "user:[4026532090]",
+    "pid": "pid:[4026532088]",
+    "mnt": "mnt:[4026532085]",
+    "net": "net:[4026531840]",
+    "ipc": "ipc:[4026532087]",
+    "uts": "uts:[4026532086]",
+    "cgroup": "cgroup:[4026532089]"
+  },
+  "nodeStatus": {
+    "seccomp": 0,
+    "noNewPrivs": 1,
+    "capEff": "0000000000000000"
+  },
+  "flatpakSpawnShimInvoked": false,
+  "namespaceMismatches": [],
+  "seccompModes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "internalSandboxEstablished": false,
+  "conclusion": "NOT ESTABLISHED: WPE build has no bubblewrap sandbox; Flatpak portal is unavailable; WEBKIT_USE_PORTAL=1 does not create an OS-level sandbox. External bwrap wrapper is separate."
+}

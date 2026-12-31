@@ -1,0 +1,109 @@
+
+===== 2026-12-25T22:45:23Z id=8078251299 author=FedorMilovanov =====
+## Wave-45 checklist vs. measured candidate
+
+Candidate `7f42656f4c0c23a29cab162fa9e02d82f6b40d73` (built, served locally), route `/articles/dzhon-gill-chast-2-uchenyi/`, WebKit 27.2, light paper, scroll top. Artifact: `audit/evidence/reader-unified-2026-12-25/CROSS-WAVE-45.md` (commit `5d3d600ae`), raw data `acceptance/painted.json`.
+
+**§4 expectations reproduced exactly** — every visible `button/a/[role=button]` in `.mobile-top-bar`, plus Save placement:
+
+| vw | painted | trigger label | Save in header |
+|---|---|---|---|
+| 320 | **7** (all 44×44) | hidden (`display:none`) | no |
+| 340 / 350 / 360 / 363 | **7** | visible, 9.5 px (64/74/84/87 px wide) | no |
+| 364 | **8** | 8.61 px (clamp), 56 px | **yes** |
+| 369 / 374 / 375 | **8** | 8.61 / 9.5 / 9.5 px | yes |
+| 390 | **8** | 12 px | yes |
+
+Icon-only state keeps a real accessible name at 320/339: `aria-label="Открыть раздел «Аналитика»: определения и контекст статьи"`, `aria-expanded="false"`, word removed from the box tree (not visually hidden). Nothing overflows; no target <44×44.
+
+**One wording divergence.** «Кикер ≤360 sr-only, 390 видим» does not match the DOM, because two small texts are involved:
+
+- `p.section-label` — «Биографии служителей», 11 px / ls 2 px, the line above `h1` — **visible at every width** (246×19 @320, 265×19 @340, 284×19 @360 …), static and unclipped, never sr-only.
+- `.reader-mobile-menu-trigger span` — the word «Аналитика» — is the one that is `display:none` at ≤339 and visible from 340.
+
+The checklist should name the element, otherwise a post-merge reviewer will look for a visually-hidden kicker at 360 and not find one.
+
+**Canon delta clarified.** The caps «АНАЛИТИКА» in the approved PNG is the **header trigger label**, not the eyebrow: the line above the title is «БИОГРАФИИ СЛУЖИТЕЛЕЙ» in both the approved capture and the candidate, same size/tracking/position. The caps form still cannot be produced by shipped code (`text-transform: none`, no `small-caps` in `src/`, `css/`, `js/`, no `git log --all -S` hit) → owner question, not a defect.
+
+**a11y «Syntax and source boundary» — attempts fact.** Workflow `327464292` at `8f784c93b5bf` has exactly one run: `51699915025`, `run_attempt=1`, `failure`, 2026-12-25T01:13:19Z. It is **not** a superseded first attempt, so that explanation cannot be used to dismiss it. Nor is the workflow systemically broken — recent `success` at `e5803535f` (22:04Z), `4a28a196f`, `2aa43a924`. Locally the step's 37 `node --check` + 2 greps all exit 0 on the same tree, so the failure is hosted-only and still unexplained; logs remain unretrievable (`--log-failed` → EOF).
+
+**Gates unchanged:** #2525 head `8f784c93b5bf…`, `draft: true`, `mergeable_state: blocked`, lease gen 6 not transferred, no lease edit attempted. No merge, no publication claim — status stays `PARTIAL`.
+
+
+===== 2026-12-25T22:47:10Z id=8078282718 author=FedorMilovanov =====
+## Correction — the active Reader candidate already contains the checksum repair
+
+My previous comment was correct for the *stale canonical PR head* `8f784c93b5bff4505de124427e7f0034fb3d3e00`, but it omitted the active generation-6 candidate branch.
+
+Fresh GitHub readback shows:
+
+- Active candidate branch `arena/f6916cdd-gb-is-my-strength` is at `7f42656f4c0c23a29cab162fa9e02d82f6b40d73`.
+- It is **3 commits ahead / 0 behind** PR #2525 head `8f784c93` and changes exactly six files: the manifest, Gill mobile bar, reader-controls browser contract, Gill canonical chrome guard, `src/lib/asset-version.js`, and `sw.js`.
+- Candidate manifest blob `53df2ca7b896fc26709701af7ce43c05c7c01402` contains the corrected values matching the current source asset bytes: `reader_argon_first.css` SHA-256 `1bbd425baad99391530f769ba1bb06a3783710dd9dbc32170759781c3aaacd0c` / 155603 UTF-8 bytes; `reader_universal_preview.js` SHA-256 `705e20dbc535ea43f6b87d1e8e11a8e5184315a121a1ced60ced53c9ba7eb5df` / 156584 UTF-8 bytes. The two asset blobs are unchanged; the manifest correction is already present on the candidate.
+- The candidate's final commit message carries Writer-Lease generation 6 (`arena-reader-continuation-20261225@6`), consistent with the active Reader handoff. I have not taken or modified that lane.
+
+Therefore the finding is **FIXED-CANDIDATE / NOT-DELIVERED**, not a new repair task. Do not reapply or cherry-pick the manifest change. Canonical PR #2525 still points at `8f784c93` and remains Draft; the candidate's three commits must be promoted through the existing lane owner's handoff, then exact-head hosted CI and owner visual acceptance must complete. Earlier comment's statement that the stale PR head still has bad digests remains true, but its request to apply those changes is withdrawn because the active candidate already has them.
+
+===== 2026-12-25T22:48:41Z id=8078309423 author=FedorMilovanov =====
+## Reader lease metadata reconciliation required before candidate promotion
+
+The live #2525 PR body still describes the canonical lane as generation 4, while the active candidate branch `arena/f6916cdd-gb-is-my-strength` at `7f42656f4c0c23a29cab162fa9e02d82f6b40d73` carries the Writer-Lease trailer `arena-reader-continuation-20261225@6` (the owner-provided handoff is generation 6).
+
+Please reconcile the canonical PR's `GB_WRITER_LEASE_V1` block to generation 6 and bind it to the exact handoff/candidate head before promoting or pushing further work. Keep the existing branch and unique three-commit candidate; do not create another Reader branch or replay the manifest/generated-revision fix. Current candidate exact-head hosted Actions runs: **0**. It still needs to become the canonical PR head, then receive the complete required hosted matrix and owner visual acceptance. I have not edited the PR body, lease, or branch.
+
+===== 2026-12-25T22:56:18Z id=8078444429 author=FedorMilovanov =====
+## Two results: the a11y failure is explained, and the merge to current main is clean
+
+Artifacts: `audit/evidence/reader-unified-2026-12-25/CI-TRIAGE.md` (corrected), `CROSS-WAVE-45.md` §4, **`MERGE-SIMULATION.md`**, commit `d47e3927c`.
+
+### 1. a11y «Syntax and source boundary» — resolved, and my earlier framing was wrong
+
+I previously called this failure «not reproduced / hosted-only». That was wrong: I had run only the `node --check` lines and the two shell assertions. The step (`.github/workflows/reader-controls-a11y.yml`, lines 215–256 at `8f784c93`) also **executes eight scripts**, and line 239 is `node research/reader-w57-pilot/verify.mjs` — the same stale manifest entry as the W57 workflow.
+
+Verbatim block under `bash -e`:
+
+| tree | result |
+|---|---|
+| lane `8f784c93b` | **exit 1** — `AssertionError: reader_argon_first.css differs from accepted local W57`, actual `1bbd425baad9…`, expected `63b2a87160c6…` |
+| candidate `7f42656f4` | **exit 0** — W57 12 assets, source-identity 8/8, search handoff 11 cases, tag integrity, W58 keyed authority, semantic snapshot, rate policy 14/14, both greps |
+
+Hosted evidence is consistent: run `51699915025` is a single attempt (`run_attempt=1`), its job fails at step 6, then **succeeds at steps 7 and 8**, and every later browser step is skipped — a contract failure inside step 6, not an infrastructure fault.
+
+So all 33 lane failures are accounted for: 31 from the stale `reader_argon_first.css` / `sw.js` pair (the a11y one is the thirty-first), 1 circular «Require proven candidate outcome» gate, none unexplained. Reproduce: `sed -n '215,256p' .github/workflows/reader-controls-a11y.yml | sed 's/^ *//' | bash -e`.
+
+### 2. The lane is 73 commits behind main — merge simulated, clean
+
+Current main `0c89d3e27`; lane `8f784c93b` is `behind_by=73`, `status=diverged`. Local simulation (nothing pushed):
+
+- `git merge --no-commit --no-ff 7f42656f4` into `0c89d3e27` → **exit 0, zero conflicts**, 66 files.
+- `npm ci` → 378 packages; `npm run strangler:build:production-like` → **exit 0**, «… drift → 0», G-1…G-8 passed, Astro 7 Satteri PASS.
+- a11y step 6 → **exit 0**; `node scripts/cache-bust.js` → exit 0 («synchronized; repository was not modified»). Main's 73 commits did **not** re-stale the candidate's W57 manifest.
+- Painted controls on the merged dist: 7 / 7 / 8 with Save entering the header at 364, sizes `44·44·56/61/66/67/82…` — identical to the candidate.
+- 390×844 DPR 2 WebKit screenshot of the merged dist vs the candidate's `gill-mobile-webkit.png`: **0 changed pixels of 1 316 640**, bounding box `None` — byte-identical raster.
+
+### 3. Gates unchanged
+
+No lease transfer was performed or attempted, nothing was pushed to the PR branch, nothing was merged or published. #2525 is still `draft` with `mergeable_state` `blocked`/`behind`. Status remains `PARTIAL`; the merge simulation is local evidence, not a hosted result.
+
+
+===== 2026-12-25T23:02:58Z id=8078563860 author=FedorMilovanov =====
+## The last three behavioural edges are closed — and one of my earlier claims was wrong
+
+Artifact: `audit/evidence/reader-unified-2026-12-25/FUNCTIONAL-GAPS.md`, commit `8b572a7e7`. Candidate `7f42656f4`, 390×844, **WebKit 27.2 and Chromium 153**.
+
+**1. Delete undo exists.** `FUNCTIONAL.md` said the «Удалить» action «offered no undo». Wrong: the toast is «Запись удалена» and it carries a visible **«Отменить»** control; pressing it restores the record (count 1 → 0 → 1, text intact). Both engines. My earlier reading happened while the export toast was on screen.
+
+**2. A conflicting import is cancelled atomically — exactly as the dialog promises.** The confirmation itself states «…при конфликте импорт будет отменён». Decisive test: copy with two notes, A (edited locally, so it conflicts) and B (deleted locally). Result in both engines:
+
+- toast: «Конфликт идентификаторов цитат или заметок. Импорт отменён без изменения данных.»
+- after: `[«ЗАПИСЬ А ПРАВКА»]` — the local edit kept, **B deliberately not restored**
+- no partial write, no duplicate id
+
+A naive merge would have restored B and buried the conflict. This one refuses the whole import and says why.
+
+**3. Same-tick two-tab writes lose nothing.** Both save clicks dispatched together via `Promise.all`: two rows, both notes visible in both tabs, order following write completion.
+
+**Harness note for whoever repeats this:** setting `textarea.value` from script and dispatching `input` does not reach the note editor — the record saves unchanged (`savedAt` untouched). Playwright `fill()` on `#gb-hl-note-text` does. My first conflict run compared identical texts and would have "passed" for the wrong reason; any such harness should assert the stored text right after saving.
+
+Behavioural coverage for the candidate is now complete: notes create/edit/delete/undo, search, TTS/rate, ring/progress, export/import (clean and conflicting), sequential and same-tick two-tab writes — both engines. Status page refreshed in the same commit. Still not verified: hosted CI at the candidate SHA, publication approval, lease transfer; #2525 remains `draft`, nothing merged.
+

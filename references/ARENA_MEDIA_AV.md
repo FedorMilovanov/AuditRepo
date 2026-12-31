@@ -39,3 +39,62 @@ Before committing to any media path: (1) `npm view <pkg>` / `pip index` reachabl
 ## Claim boundary
 
 All results are synthetic fixtures in temp directories on one 2026-12-01 instance; nothing here shows throughput, quality, licensing clearance, or suitability for user media. Do not process third-party media without owner approval; do not assume any of this persists across session recreation.
+
+## 6. Dated append 2026-12-13 — W11+ media stack
+
+**Status:** `VERIFIED_SESSION_SPECIFIC` for the tested synthetic fixtures; `PARTIAL` as a general media capability.
+
+- [`media-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/media-stack.json): 40/40 real checks with `imageio-ffmpeg` 7.0.2, npm `ffmpeg`/`ffprobe`, Pillow 11.3.0 and a restored `/tmp` prefix.
+- Verified: 12-frame PNG sequence → H.264; 80×46 scale; frame extraction; H.264/H.265/AV1/VP9/VP8 encode + ffprobe + decode; AAC/MP3/FLAC/Opus/Vorbis/PCM audio round trips; 44.1→48 kHz resampling; A/V mux with both streams; spectrum/waveform PNGs; 4000×3000 PNG/JPEG/WebP/TIFF/AVIF round trips.
+- `espeak-ng` WASM produced IPA phonemes and a 70,208-byte RIFF WAV; ffprobe reported `pcm_s16le`, 22050 Hz, mono, 1.591 s. See [`node-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/node-stack.json) and [`durable-artifacts.json`](../verification/arena-capability-expansion-2026-12-13/results/durable-artifacts.json).
+- Limits: synthetic fixtures only; static software encoders; no GPU codec offload, real microphone/camera capture, real-device playback, speech recognition, arbitrary web media or browser media compatibility claim.
+
+
+## 7. W12 ready recipe — task routing, smoke and limits
+
+This section assumes the `media` profile has already been prepared through the single canonical restore point, [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md). It deliberately does **not** repeat restore commands. Use it for a real media task only: transcode/probe, image format conversion, audio round trip, waveform/spectrum or A/V mux inspection.
+
+| Task | Use when | Do not claim |
+|---|---|---|
+| FFmpeg encode/decode, ffprobe stream facts | an owned fixture needs a real codec operation and independent probe | GPU offload, capture-device input, real playback or arbitrary user-media quality |
+| Images PNG/JPEG/WebP/TIFF/AVIF | Pillow/FFmpeg round trip is the required artifact | visual parity, licensing clearance or large-scale throughput |
+| Audio/TTS WAV, resampling, mux | espeak-ng/FFmpeg output needs a task-relevant decode/probe | speech recognition, microphone capture or browser media compatibility |
+
+### Task-specific smoke (one-second H.264 + ffprobe assertion)
+
+Use the same owned prefix selected in the canonical restore point. This is one bounded real operation, not the 40/40 research matrix:
+
+```bash
+export PREFIX=/tmp/arena-w12-runtime
+export WORK=/tmp/arena-w12-smoke/media
+mkdir -p "$WORK"
+"$PREFIX/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+  -hide_banner -loglevel error \
+  -f lavfi -i testsrc=duration=1:size=80x46:rate=12 \
+  -c:v libx264 -pix_fmt yuv420p "$WORK/one-second.mp4"
+"$PREFIX/node_modules/@ffprobe-installer/linux-x64/ffprobe" \
+  -v error -select_streams v:0 \
+  -show_entries stream=codec_name,width,height \
+  -of json "$WORK/one-second.mp4" > "$WORK/media-task-smoke.json"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); s=d["streams"][0]; assert s["codec_name"]=="h264" and s["width"]==80 and s["height"]==46, s; print(json.dumps({"ok":True,"status":"VERIFIED_SESSION_SPECIFIC","stream":s}))' "$WORK/media-task-smoke.json" | tee "$WORK/media-task-smoke.assertion.json"
+```
+
+Save the small MP4/JSON receipt in the task's evidence directory when evidence must persist; `/tmp` is not durable. Exact pinned versions and SHA-256 provenance are in the canonical restore point, not copied here.
+
+### Boundaries
+
+- W11+ `media_stack_test.py` (40/40) and the generated fixture artifacts are **dated research harnesses/receipts**, not routine acceptance. Use one task-relevant operation above, then process the real owned fixture.
+- Verified in W11+: H.264/H.265/AV1/VP9/VP8, AAC/MP3/FLAC/Opus/Vorbis/PCM, 44.1→48 kHz resampling, spectrum/waveform, 4000×3000 image round trips. All were software codecs on synthetic fixtures.
+- Still `NOT_TESTED`: GPU codec offload, real camera/microphone capture, real-device playback, speech recognition, arbitrary web media and browser compatibility. Connector text/bytes are not a substitute for local processing.
+- Recheck RAM/CPU/disk before a heavy batch; one heavy job at a time. Do not bypass network, TLS, system or platform restrictions. If the task cannot finish, hand off the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and remaining work.
+
+
+## 8. W13 media, graphics and headless rendering — dated append 2026-12-13
+
+**Ownership:** appended after W12 §7; no open-PR owner for this file. W11+ 40/40 media harness was not repeated.
+
+Exact restored/extended versions: `@ffmpeg-installer/linux-x64@4.1.0`, `@ffprobe-installer/linux-x64@5.2.0`, `imageio-ffmpeg@0.6.0`, `Pillow@11.3.0`, `espeak-ng@1.0.2` WASM, `opencv-python-headless==5.1.0.95`, `sharp==0.35.6` (libvips `8.18.8`), `three==0.187.0`. All were installed into isolated prefixes; no system install.
+
+Real smoke: H.264 `testsrc` encode, ffprobe stream assertion, PNG frame extraction, 44.1→48 kHz PCM resample, Pillow PNG/JPEG/resize round trip, OpenCV rectangle/gray/Canny, sharp/libvips resize, espeak-ng WASM WAV (`RIFF`, 76,882 B), Canvas 2D pixel readback, SVG `getBBox()`, WebGL context and three.js `WebGLRenderer` cube render with screenshot. Chromium WebGL renderer was `ANGLE ... SwiftShader`; WebKit reported `Apple GPU` under software Mesa surfaceless. `navigator.gpu` was absent in both engines: WebGPU compute is `NOT_TESTED`, while the API observation itself is `PARTIAL`.
+
+Hard limits: no `/dev/dri`, NVIDIA, Vulkan tool, DISPLAY/WAYLAND or Xvfb; no GPU offload, camera/microphone capture, real-device playback, headful display, print parity or arbitrary web-media compatibility claim. Connector text/bytes are not local processing. Receipts: [`media-graphics.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics.json), [`media-graphics-chromium.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics-chromium.json), [`media-graphics-webkit.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics-webkit.json).

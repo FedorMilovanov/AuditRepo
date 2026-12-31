@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "2026-12-16-w20e-pre-finalization-1",
+  "testedHead": "1fe05b68a078252a515c092136d971b5cd9a3fe9",
+  "tree": "9bac7fbdb0ee1d00f0222e2c6fdc579c0e818699",
+  "main": "974102afe1357d0485cee00803be7e7544d9bad2",
+  "cleanMainMergeTree": "9bac7fbdb0ee1d00f0222e2c6fdc579c0e818699",
+  "remoteReadback": {
+    "blobCount": 5169,
+    "localCount": 5169,
+    "missing": 0,
+    "mismatch": 0,
+    "extra": 0
+  },
+  "exactHeadCI": [
+    {
+      "name": "validate",
+      "runId": 49802261968,
+      "checkRunId": 153437237708,
+      "conclusion": "success"
+    },
+    {
+      "name": "preflight",
+      "runId": 49802261976,
+      "checkRunId": 153437238394,
+      "conclusion": "success"
+    }
+  ],
+  "prState": {
+    "number": 762,
+    "state": "OPEN",
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "BLOCKED",
+    "formalReviewDecision": ""
+  },
+  "interpretation": "HEAD was non-force pushed to the same branch. Current MAIN is a direct ancestor; merge-tree clean. CI success applies only to testedHead and not subsequent commits. PR mergeStateStatus=BLOCKED reason not inferred.",
+  "newExternalConfirmationComment": {
+    "id": 7771443761,
+    "readFully": true,
+    "boundary": "Confirms same tree for current MAIN and prior tested head; explicitly not hosted CI for the subsequent merge commit and not merge permission."
+  }
+}

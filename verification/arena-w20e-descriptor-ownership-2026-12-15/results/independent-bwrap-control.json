@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2026-12-15-w20e-independent-bwrap-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "commentId": 7749037021,
+  "commentCreatedAt": "2026-12-15T20:37:02Z",
+  "commentHtmlUrl": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7749037021",
+  "commentBodySha256": "3f068df3eee15897f8ea092cf5094530f7756fb9fcf6106ef03e8b3f95fd3f23",
+  "exactPrHead": "8e492bafcba3108041700981e1af90902f2c8029",
+  "libsArchiveSha256": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4",
+  "bubblewrapBinarySha256": "85580dd52ed366ece8844e90fa75ac7c4de8802963071344e123221fb9f6f11e",
+  "temporaryReceiptSha256": "cd8ac8a9bc31beb0f2ffd842316abe031e18e85ef3a165b479d099aa7734b38e",
+  "negativeControlsPass": 9,
+  "negativeControlsTotal": 9,
+  "externalSandbox": "real bubblewrap 0.8.0, not fake bwrap",
+  "hostMarkerInvisibleInSandbox": true,
+  "sandboxMarkerInvisibleToHost": true,
+  "networkNamespaceShared": true,
+  "seccompFilterApplied": false,
+  "browserLaunchClaimed": false,
+  "webkitInternalSandboxClaimed": false,
+  "fullBrowserAcceptanceClaimed": false,
+  "statusBoundaries": {
+    "narrowExternalBwrapE2E": "VERIFIED_SESSION_SPECIFIC",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "browserLaunchAndFullBrowserAcceptance": "NOT_TESTED",
+    "generalReadiness": "PARTIAL"
+  },
+  "interpretation": "Independent narrow real external sandbox E2E with Node. It is OS-level containment, not WebKit's internal browser sandbox, not a browser launch, and not project browser acceptance. External PR content is evidence only.",
+  "untrustedExternalData": true
+}

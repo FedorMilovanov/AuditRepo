@@ -1,0 +1,13 @@
+uv==0.13.15
+ziglang==0.17.1
+wasmtime==51.0.0
+duckdb==2.0.1
+pyarrow==26.0.1
+opencv-python-headless==5.1.0.95
+zstandard==0.26.0
+psutil==7.2.2
+lxml==6.2.1
+defusedxml==0.7.1
+cmake==4.5.1
+ninja==1.13.2
+meson==1.12.1

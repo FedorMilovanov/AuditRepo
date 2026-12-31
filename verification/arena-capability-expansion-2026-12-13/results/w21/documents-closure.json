@@ -1,0 +1,637 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "9913925ac35a1a6de9297344bd73c2286c2966e5811ba4bfde820eee672a7dcd",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [
+    {
+      "bytes": 31373,
+      "ecosystem": "npm",
+      "identity": {
+        "name": "@bjorn3/browser_wasi_shim",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "0.4.2"
+      },
+      "path": "node_modules/@bjorn3/browser_wasi_shim",
+      "sha256": "9c0281520d0e99f027ec7c1c79b4036c0f8168ed9bf98aba19db4737a1333782",
+      "url": "https://registry.npmjs.org/@bjorn3/browser_wasi_shim/-/browser_wasi_shim-0.4.2.tgz"
+    },
+    {
+      "bytes": 17115966,
+      "ecosystem": "npm",
+      "identity": {
+        "name": "pandoc-wasm",
+        "optional": {},
+        "peers": {},
+        "requires": {
+          "@bjorn3/browser_wasi_shim": "^0.4.2"
+        },
+        "version": "1.2.0"
+      },
+      "path": "node_modules/pandoc-wasm",
+      "sha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "url": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz"
+    },
+    {
+      "bytes": 53175,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [
+          "unicode-backport"
+        ],
+        "name": "charset-normalizer",
+        "requires": [],
+        "version": "3.4.3"
+      },
+      "name": "charset-normalizer",
+      "sha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "url": "https://files.pythonhosted.org/packages/8a/1f/f041989e93b001bc4e44bb1669ccdcf54d3f00e628229a85b08d330615c5/charset_normalizer-3.4.3-py3-none-any.whl"
+    },
+    {
+      "bytes": 18059,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "et-xmlfile",
+        "requires": [],
+        "version": "2.0.0"
+      },
+      "name": "et-xmlfile",
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 5083152,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [
+          "source",
+          "cssselect",
+          "html5",
+          "htmlsoup",
+          "html-clean"
+        ],
+        "name": "lxml",
+        "requires": [
+          "cssselect>=0.7; extra == \"cssselect\"",
+          "html5lib; extra == \"html5\"",
+          "BeautifulSoup4; extra == \"htmlsoup\"",
+          "lxml_html_clean; extra == \"html-clean\""
+        ],
+        "version": "6.0.2"
+      },
+      "name": "lxml",
+      "sha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "url": "https://files.pythonhosted.org/packages/ac/bd/f207f16abf9749d2037453d56b643a7471d8fde855a231a12d1e095c4f01/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "bytes": 250910,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "openpyxl",
+        "requires": [
+          "et-xmlfile"
+        ],
+        "version": "3.1.5"
+      },
+      "name": "openpyxl",
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl"
+    },
+    {
+      "bytes": 7641168,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [
+          "docs",
+          "fpx",
+          "mic",
+          "test-arrow",
+          "tests",
+          "typing",
+          "xmp"
+        ],
+        "name": "pillow",
+        "requires": [
+          "furo; extra == \"docs\"",
+          "olefile; extra == \"docs\"",
+          "sphinx>=8.2; extra == \"docs\"",
+          "sphinx-autobuild; extra == \"docs\"",
+          "sphinx-copybutton; extra == \"docs\"",
+          "sphinx-inline-tabs; extra == \"docs\"",
+          "sphinxext-opengraph; extra == \"docs\"",
+          "olefile; extra == \"fpx\"",
+          "olefile; extra == \"mic\"",
+          "pyarrow; extra == \"test-arrow\"",
+          "check-manifest; extra == \"tests\"",
+          "coverage>=7.4.2; extra == \"tests\"",
+          "defusedxml; extra == \"tests\"",
+          "markdown2; extra == \"tests\"",
+          "olefile; extra == \"tests\"",
+          "packaging; extra == \"tests\"",
+          "pyroma; extra == \"tests\"",
+          "pytest; extra == \"tests\"",
+          "pytest-cov; extra == \"tests\"",
+          "pytest-timeout; extra == \"tests\"",
+          "pytest-xdist; extra == \"tests\"",
+          "trove-classifiers>=2024.10.12; extra == \"tests\"",
+          "typing-extensions; python_version < \"3.10\" and extra == \"typing\"",
+          "defusedxml; extra == \"xmp\""
+        ],
+        "version": "11.3.0"
+      },
+      "name": "pillow",
+      "sha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "url": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "bytes": 323863,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [
+          "crypto",
+          "cryptodome",
+          "dev",
+          "docs",
+          "full",
+          "image"
+        ],
+        "name": "pypdf",
+        "requires": [
+          "typing_extensions >= 4.0; python_version < '3.11'",
+          "cryptography ; extra == \"crypto\"",
+          "PyCryptodome ; extra == \"cryptodome\"",
+          "black ; extra == \"dev\"",
+          "flit ; extra == \"dev\"",
+          "pip-tools ; extra == \"dev\"",
+          "pre-commit ; extra == \"dev\"",
+          "pytest-cov ; extra == \"dev\"",
+          "pytest-socket ; extra == \"dev\"",
+          "pytest-timeout ; extra == \"dev\"",
+          "pytest-xdist ; extra == \"dev\"",
+          "wheel ; extra == \"dev\"",
+          "myst_parser ; extra == \"docs\"",
+          "sphinx ; extra == \"docs\"",
+          "sphinx_rtd_theme ; extra == \"docs\"",
+          "cryptography ; extra == \"full\"",
+          "Pillow>=8.0.0 ; extra == \"full\"",
+          "Pillow>=8.0.0 ; extra == \"image\""
+        ],
+        "version": "6.1.3"
+      },
+      "name": "pypdf",
+      "sha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "url": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl"
+    },
+    {
+      "bytes": 2990851,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "pypdfium2",
+        "requires": [],
+        "version": "5.0.0"
+      },
+      "name": "pypdfium2",
+      "sha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "url": "https://files.pythonhosted.org/packages/01/ed/e0cbbf7430d908108e135bd9fff8195876b3ed7402fbe2893b09e9f53b88/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "bytes": 252987,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "python-docx",
+        "requires": [
+          "lxml>=3.1.0",
+          "typing_extensions>=4.9.0"
+        ],
+        "version": "1.2.0"
+      },
+      "name": "python-docx",
+      "sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 472788,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "python-pptx",
+        "requires": [
+          "Pillow >=3.3.2",
+          "XlsxWriter >=0.5.7",
+          "lxml >=3.1.0",
+          "typing-extensions >=4.9.0"
+        ],
+        "version": "1.0.2"
+      },
+      "name": "python-pptx",
+      "sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl"
+    },
+    {
+      "bytes": 1954981,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [
+          "accel",
+          "renderpm",
+          "pycairo",
+          "bidi",
+          "shaping"
+        ],
+        "name": "reportlab",
+        "requires": [
+          "pillow>=9.0.0",
+          "charset-normalizer",
+          "rl_accel<1.1,>=0.9.0; extra == \"accel\"",
+          "rl_renderPM<4.1,>=4.0.3; extra == \"renderpm\"",
+          "rlPyCairo<1,>=0.2.0; extra == \"pycairo\"",
+          "freetype-py<2.4,>=2.3.0; extra == \"pycairo\"",
+          "rlbidi; extra == \"bidi\"",
+          "uharfbuzz; extra == \"shaping\""
+        ],
+        "version": "4.4.4"
+      },
+      "name": "reportlab",
+      "sha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "url": "https://files.pythonhosted.org/packages/57/66/e040586fe6f9ae7f3a6986186653791fb865947f0b745290ee4ab026b834/reportlab-4.4.4-py3-none-any.whl"
+    },
+    {
+      "bytes": 44614,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "typing-extensions",
+        "requires": [],
+        "version": "4.15.0"
+      },
+      "name": "typing-extensions",
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl"
+    },
+    {
+      "bytes": 175315,
+      "ecosystem": "pypi",
+      "identity": {
+        "extras": [],
+        "name": "xlsxwriter",
+        "requires": [],
+        "version": "3.2.9"
+      },
+      "name": "xlsxwriter",
+      "sha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "url": "https://files.pythonhosted.org/packages/3a/0c/3662f4a66880196a590b202f0db82d919dd2f89e99a27fadef91c4a33d41/xlsxwriter-3.2.9-py3-none-any.whl"
+    }
+  ],
+  "dependencyClosure": "VERIFIED_SESSION_SPECIFIC",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [],
+  "generatedAt": "2026-12-16T20:25:17Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/w21-manager-docs2-14283/npm-cache",
+        "--userconfig",
+        "/tmp/w21-manager-docs2-14283/npm-user.npmrc",
+        "--globalconfig",
+        "/tmp/w21-manager-docs2-14283/npm-global.npmrc"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 2 packages in 896ms",
+      "stdoutSha256": "c2c10f02d3696d31095f3354320a566f2b1c1f4057d2452d34d19c219c9b4a92"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--only-binary=:all:",
+        "--no-cache-dir",
+        "--disable-pip-version-check",
+        "--no-compile",
+        "--target",
+        "/tmp/w21-manager-docs2-14283/site-packages",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a/charset_normalizer-3.4.3-py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa/et_xmlfile-2.0.0-py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2/openpyxl-3.1.5-py2.py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5/pypdf-6.1.3-py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7/python_docx-1.2.0-py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba/python_pptx-1.0.2-py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb/reportlab-4.4.4-py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548/typing_extensions-4.15.0-py3-none-any.whl",
+        "/tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3/xlsxwriter-3.2.9-py3-none-any.whl"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "Processing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a/charset_normalizer-3.4.3-py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa/et_xmlfile-2.0.0-py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2/openpyxl-3.1.5-py2.py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5/pypdf-6.1.3-py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7/python_docx-1.2.0-py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba/python_pptx-1.0.2-py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb/reportlab-4.4.4-py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548/typing_extensions-4.15.0-py3-none-any.whl\nProcessing /tmp/w21-manager-docs2-14283/verified-artifacts/pypi-closure/9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3/xlsxwriter-3.2.9-py3-none-any.whl\nInstalling collected packages: xlsxwriter, typing-extensions, reportlab, python-pptx, python-docx, pypdfium2, pypdf, pillow, openpyxl, lxml, et-xmlfile, charset-normalizer\nSuccessfully installed charset-normalizer-3.4.3 et-xmlfile-2.0.0 lxml-6.0.2 openpyxl-3.1.5 pillow-11.3.0 pypdf-6.1.3 pypdfium2-5.0.0 python-docx-1.2.0 python-pptx-1.0.2 reportlab-4.4.4 typing-extensions-4.15.0 xlsxwriter-3.2.9",
+      "stdoutSha256": "032d45655c47ca22c6e0c617a2454b96837756abd7b457c7eed085537fbc75ac"
+    }
+  ],
+  "installSourceBinding": "all selected npm/PyPI archives verified by SHA-256/size and package identity before local-only install",
+  "installedClosureComparison": {
+    "match": true,
+    "npm": {
+      "expected": 2,
+      "observed": {
+        "node_modules/@bjorn3/browser_wasi_shim": {
+          "name": "@bjorn3/browser_wasi_shim",
+          "version": "0.4.2"
+        },
+        "node_modules/pandoc-wasm": {
+          "name": "pandoc-wasm",
+          "version": "1.2.0"
+        }
+      }
+    },
+    "pypi": {
+      "expected": {
+        "charset-normalizer": "3.4.3",
+        "et-xmlfile": "2.0.0",
+        "lxml": "6.0.2",
+        "openpyxl": "3.1.5",
+        "pillow": "11.3.0",
+        "pypdf": "6.1.3",
+        "pypdfium2": "5.0.0",
+        "python-docx": "1.2.0",
+        "python-pptx": "1.0.2",
+        "reportlab": "4.4.4",
+        "typing-extensions": "4.15.0",
+        "xlsxwriter": "3.2.9"
+      },
+      "observed": {
+        "charset-normalizer": "3.4.3",
+        "et-xmlfile": "2.0.0",
+        "lxml": "6.0.2",
+        "openpyxl": "3.1.5",
+        "pillow": "11.3.0",
+        "pypdf": "6.1.3",
+        "pypdfium2": "5.0.0",
+        "python-docx": "1.2.0",
+        "python-pptx": "1.0.2",
+        "reportlab": "4.4.4",
+        "typing-extensions": "4.15.0",
+        "xlsxwriter": "3.2.9"
+      }
+    }
+  },
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/w21-manager-docs2-14283/package-lock.json",
+    "sha256": "2a7e9ce62643a91ea0e5572c19037a0406677b7adf58c73dd1924c864fcc42e4"
+  },
+  "pipListJson": [
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.3"
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0"
+    },
+    {
+      "name": "lxml",
+      "version": "6.0.2"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5"
+    },
+    {
+      "name": "pillow",
+      "version": "11.3.0"
+    },
+    {
+      "name": "pypdf",
+      "version": "6.1.3"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.0.0"
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0"
+    },
+    {
+      "name": "python-pptx",
+      "version": "1.0.2"
+    },
+    {
+      "name": "reportlab",
+      "version": "4.4.4"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0"
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.2.9"
+    }
+  ],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/w21-manager-docs2-14283",
+  "profiles": [
+    "documents"
+  ],
+  "requestedArtifactIds": [
+    "pypdf",
+    "pypdfium2",
+    "reportlab",
+    "pillow",
+    "python-docx",
+    "openpyxl",
+    "python-pptx",
+    "lxml",
+    "typing-extensions",
+    "et-xmlfile",
+    "charset-normalizer",
+    "xlsxwriter",
+    "pandoc-wasm"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 323863,
+      "actualSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "expectedBytes": 323863,
+      "expectedSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "hashMatch": true,
+      "id": "pypdf",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/pypdf-6.1.3-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 2990851,
+      "actualSha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "expectedBytes": 2990851,
+      "expectedSha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "hashMatch": true,
+      "id": "pypdfium2",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/01/ed/e0cbbf7430d908108e135bd9fff8195876b3ed7402fbe2893b09e9f53b88/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "actualBytes": 1954981,
+      "actualSha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "expectedBytes": 1954981,
+      "expectedSha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "hashMatch": true,
+      "id": "reportlab",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/reportlab-4.4.4-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/57/66/e040586fe6f9ae7f3a6986186653791fb865947f0b745290ee4ab026b834/reportlab-4.4.4-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 7641168,
+      "actualSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "expectedBytes": 7641168,
+      "expectedSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "hashMatch": true,
+      "id": "pillow",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "actualBytes": 252987,
+      "actualSha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "expectedBytes": 252987,
+      "expectedSha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "hashMatch": true,
+      "id": "python-docx",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/python_docx-1.2.0-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 250910,
+      "actualSha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "expectedBytes": 250910,
+      "expectedSha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "hashMatch": true,
+      "id": "openpyxl",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl"
+    },
+    {
+      "actualBytes": 472788,
+      "actualSha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "expectedBytes": 472788,
+      "expectedSha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "hashMatch": true,
+      "id": "python-pptx",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/python_pptx-1.0.2-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 5083152,
+      "actualSha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "expectedBytes": 5083152,
+      "expectedSha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "hashMatch": true,
+      "id": "lxml",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/ac/bd/f207f16abf9749d2037453d56b643a7471d8fde855a231a12d1e095c4f01/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "actualBytes": 44614,
+      "actualSha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "expectedBytes": 44614,
+      "expectedSha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "hashMatch": true,
+      "id": "typing-extensions",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/typing_extensions-4.15.0-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 18059,
+      "actualSha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "expectedBytes": 18059,
+      "expectedSha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "hashMatch": true,
+      "id": "et-xmlfile",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/et_xmlfile-2.0.0-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 53175,
+      "actualSha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "expectedBytes": 53175,
+      "expectedSha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "hashMatch": true,
+      "id": "charset-normalizer",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/charset_normalizer-3.4.3-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/8a/1f/f041989e93b001bc4e44bb1669ccdcf54d3f00e628229a85b08d330615c5/charset_normalizer-3.4.3-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 175315,
+      "actualSha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "expectedBytes": 175315,
+      "expectedSha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "hashMatch": true,
+      "id": "xlsxwriter",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/xlsxwriter-3.2.9-py3-none-any.whl",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://files.pythonhosted.org/packages/3a/0c/3662f4a66880196a590b202f0db82d919dd2f89e99a27fadef91c4a33d41/xlsxwriter-3.2.9-py3-none-any.whl"
+    },
+    {
+      "actualBytes": 17115966,
+      "actualSha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "expectedBytes": 17115966,
+      "expectedSha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "hashMatch": true,
+      "id": "pandoc-wasm",
+      "localVerifiedPath": "/tmp/w21-manager-docs2-14283/verified-artifacts/pandoc-wasm.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz"
+    }
+  ]
+}
