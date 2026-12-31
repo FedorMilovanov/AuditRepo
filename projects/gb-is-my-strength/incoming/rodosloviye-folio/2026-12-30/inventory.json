@@ -1,0 +1,1260 @@
+{
+  "source": "FedorMilovanov/gb-is-my-strength",
+  "head": "488b0b5b9e5bf64a64a24d098484f7887bbe3a73",
+  "mode": "Standalone browser prototype",
+  "input": "43fa248f67549b8226029ee78add5715deccb8a5",
+  "browser": "Chromium 143.0.7499.0 WebGL2 SwiftShader",
+  "prototypeSha256": "5c9850c801230be70db4a70ea00f18aecc39908df5417752febc28d71a7a165b",
+  "printSha256": "fc9547e72e406413a721f498bca74b5e20e2863594cb80f38dfcb50e1d6771a2",
+  "frames": [
+    {
+      "filename": "desktop-light-2d-overview.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Общая линия",
+      "section": "main",
+      "sha256": "a2758c1c1fda70b04b6c364d7d5ecb09af4227fa1010237ee2aad68b5cd90683",
+      "webp": "frames/desktop-light-2d-overview.webp",
+      "webpSha256": "e82ec591ed0efe5498cd2482275211cbffaa3da9407cbd71bad442c0498ee1bc"
+    },
+    {
+      "filename": "desktop-light-story-abram.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "storybook",
+        "story": "abram"
+      },
+      "caption": "Авраам. Под звёздами",
+      "section": "main",
+      "sha256": "973f1d68b8277935132c152888ced5e6f33336bad7e902bd6df2814fa289fa56",
+      "webp": "frames/desktop-light-story-abram.webp",
+      "webpSha256": "bbe7e3775b587d611e6e71433a0a9ecb5a50592d005b650e3ccc72b1df1f6b63"
+    },
+    {
+      "filename": "desktop-light-story-jacob.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "storybook",
+        "story": "jacob"
+      },
+      "caption": "Иаков. До рассвета",
+      "section": "main",
+      "sha256": "efedf538bd714553987e34e4b95622eddac174609fc03ff03e8dcc0322c86277",
+      "webp": "frames/desktop-light-story-jacob.webp",
+      "webpSha256": "3c50945d40e1e99699cd38e258fe046fa2fecdf5f063873372733f4538c42c08"
+    },
+    {
+      "filename": "desktop-light-2d-person.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": "jacob",
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Ближайшее родство Иакова",
+      "section": "main",
+      "sha256": "3ba90126698423513f8d664b8d5abda23cc439d058604e64ade6db37c9aa637a",
+      "webp": "frames/desktop-light-2d-person.webp",
+      "webpSha256": "57072959df29028789608e734afb132c5f1aed43f84f3ae30145d6a2f1c31c2a"
+    },
+    {
+      "filename": "desktop-light-2d-ring.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": true,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Двенадцать сыновей Иакова",
+      "section": "main",
+      "sha256": "a958b6a6a1cf37bebcca7cae4d04e8caec526c76c7f4e0a5313a09c1b5ebe53b",
+      "webp": "frames/desktop-light-2d-ring.webp",
+      "webpSha256": "31ddc50f2f0d0fd30605cf6dcf611a0adea1b53efbbdb82e29f60f97158cf7c0"
+    },
+    {
+      "filename": "desktop-light-sheet.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "spread",
+        "story": null
+      },
+      "caption": "Семья Иакова. Пятый лист из тринадцати",
+      "section": "main",
+      "sha256": "4815f9228eda06feb08518b7c8fb5b33dd2e82e95c3f565925c955f677101564",
+      "webp": "frames/desktop-light-sheet.webp",
+      "webpSha256": "42da096e27c827245ea7f63e4d74c51ca2339599bf451cba4753fda425cc1700"
+    },
+    {
+      "filename": "desktop-light-3d-overview.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Древо поколений",
+      "section": "main",
+      "sha256": "134a9d1467140a474f2e92f4d3da17b6039cee3a686515f5c4c9d5c1d7dbad7b",
+      "webp": "frames/desktop-light-3d-overview.webp",
+      "webpSha256": "26964bbe0f450f76fe004d201f48a94a0175d21ec66667f804882eb0eac54b97"
+    },
+    {
+      "filename": "desktop-light-3d-person.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Семья Иакова",
+      "section": "main",
+      "sha256": "e76796b4f54e8ee0f29da4556d98dfa249a25d06f97a6745c602cce7d533aabf",
+      "webp": "frames/desktop-light-3d-person.webp",
+      "webpSha256": "54cc34656e243c51d0a56f691aca4777aca83d105b4200b1d1ed636576445569"
+    },
+    {
+      "filename": "desktop-light-3d-unknown.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "layer": "unknown",
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "В срезе нет связи с матерью",
+      "section": "main",
+      "sha256": "d5c108ddfdc51407f2d5aee0b7d71983b955b932c4799dd0e8a8ccff99b870ba",
+      "webp": "frames/desktop-light-3d-unknown.webp",
+      "webpSha256": "2a506b139927046cfcd68e1819d4d758e11e5e91f22b4019f81ba4ebbc0ca674"
+    },
+    {
+      "filename": "desktop-light-3d-comparison.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 1,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Порядок после Давида",
+      "section": "main",
+      "sha256": "10a0299f1577355e9b3e02bc1ddef6ca3aa7b981c47dcdf525c08a4fd8cbfb63",
+      "webp": "frames/desktop-light-3d-comparison.webp",
+      "webpSha256": "1c72ae18cd38457e907c98cd046d3fa5b5503877819ceadf3944a71e5a582ae9"
+    },
+    {
+      "filename": "desktop-dark-2d-overview.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Общая линия",
+      "section": "main",
+      "sha256": "41ddefe0ffda1134b0e2a6944a1372dcd745fabd9b385934f4465e2ff011265f",
+      "webp": "frames/desktop-dark-2d-overview.webp",
+      "webpSha256": "6f956d0ab878d7e618c0feb28cdd9366ece16f2182fe9024d17cf0983e63e3e1"
+    },
+    {
+      "filename": "desktop-dark-story-abram.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "storybook",
+        "story": "abram"
+      },
+      "caption": "Авраам. Под звёздами",
+      "section": "main",
+      "sha256": "d5ae840ef10bea73bfc533d104c3a6ec4390b7b4def626da6d599ca4206f35bd",
+      "webp": "frames/desktop-dark-story-abram.webp",
+      "webpSha256": "e89925a2d970380a706ad071de9d87bbc2119895754ab4356ef0a3bbf092493c"
+    },
+    {
+      "filename": "desktop-dark-2d-person.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "jacob",
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Ближайшее родство Иакова",
+      "section": "main",
+      "sha256": "4e6ac1a82fb010258f69c3320f67007df4ea20fdbf5016efe5885f0a0f900676",
+      "webp": "frames/desktop-dark-2d-person.webp",
+      "webpSha256": "f6b62a584980373214224d2224ca86a7eee2bc9f3ac9335f8b91f8a6a1649a28"
+    },
+    {
+      "filename": "desktop-dark-2d-lineage.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "thread",
+        "story": null
+      },
+      "caption": "От Иакова до Давида",
+      "section": "main",
+      "sha256": "e26f1fa665bff8bb1ee4060201e6b82c7c5d8ec00c6b22d08fd933858b990f86",
+      "webp": "frames/desktop-dark-2d-lineage.webp",
+      "webpSha256": "d5e1636331dd4bc880a1619f7e6f2a7af436ed36e0d17b52edd3a7d74e5af7fc"
+    },
+    {
+      "filename": "desktop-dark-3d-overview.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Древо поколений",
+      "section": "main",
+      "sha256": "cd357740d4b75737f481379fd564764c5895d33bafbf0fcb4132db36de783cbc",
+      "webp": "frames/desktop-dark-3d-overview.webp",
+      "webpSha256": "518858c2ff3a025c0d2da2693d1985eae56f5ace9fbdae3a1bc98d1e314f9557"
+    },
+    {
+      "filename": "desktop-dark-3d-lines.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": true,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Открытые линии",
+      "section": "main",
+      "sha256": "bc4168d0a11f985912116220de9b74536e00c62d767a627d9ee65540feb683ac",
+      "webp": "frames/desktop-dark-3d-lines.webp",
+      "webpSha256": "edd71abf45d5e76c1b8983b5090a6fd81a3ca46ace6c43a9ccca875c89167abb"
+    },
+    {
+      "filename": "desktop-dark-3d-orbit.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Поворот кроны",
+      "section": "main",
+      "sha256": "af727ed8c8f71ca3480c83d114f73ab0407d8f58c317ba6fcf59b4628f34be1c",
+      "webp": "frames/desktop-dark-3d-orbit.webp",
+      "webpSha256": "0b4f04fd9c874670f1428b812a1e673fbb11ae1433866b28af1d4dcf594ae926"
+    },
+    {
+      "filename": "desktop-dark-3d-person.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Семья Иакова",
+      "section": "main",
+      "sha256": "348c6a1abf723d270bf9356d2607f333251799a3449f486ac93516056980b2d5",
+      "webp": "frames/desktop-dark-3d-person.webp",
+      "webpSha256": "25cb4051ad416070bf2ca2e011155723b30c3f097b4b565f3e825f124cf86706"
+    },
+    {
+      "filename": "desktop-dark-3d-above.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "layer": "",
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Три группы сверху",
+      "section": "main",
+      "sha256": "388ae44b4a999fa84f5dcd786ebc9afa0e3e20be820b61385451bbf7ee621097",
+      "webp": "frames/desktop-dark-3d-above.webp",
+      "webpSha256": "aadd3279ba9ec2e6434442016a3a64eaa6cd6f675f2f2a395d3e98e364c1d076"
+    },
+    {
+      "filename": "desktop-dark-3d-leah.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "layer": "leah",
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Выбрана Лия",
+      "section": "main",
+      "sha256": "f46f7e59abaaab845c702fb43f730a03b607edb205670dcba3a65f21b9cb85ef",
+      "webp": "frames/desktop-dark-3d-leah.webp",
+      "webpSha256": "8885b7055b3bf1a0807cf9459b9bb0e457e59432edabf49ed435796ef8433981"
+    },
+    {
+      "filename": "desktop-dark-3d-comparison.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 1,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Две последовательности от Давида",
+      "section": "main",
+      "sha256": "dff2c510e3b0826ba555486d46f2ed764254f004a53d7ebaa60b9db2615dd65a",
+      "webp": "frames/desktop-dark-3d-comparison.webp",
+      "webpSha256": "9063dc6b4f82d2a4b15b5533e8c4a49f74d90c69d9c6c4acc14ddb9e2b0eb695"
+    },
+    {
+      "filename": "desktop-dark-interpretation.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "mary",
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Илий и Мария. Показано основание толкования",
+      "section": "main",
+      "sha256": "9a95f3235fe123d68289174a113c489a57e5928c2defc9aaaecbf06c91561b63",
+      "webp": "frames/desktop-dark-interpretation.webp",
+      "webpSha256": "22ed308c0e79c362f6670891668d6e672c2630eb9f5a0f320dc58ffc31edad0a"
+    },
+    {
+      "filename": "phone-light-2d-overview.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Общая линия",
+      "section": "main",
+      "sha256": "6536a070ec84ba5ca00844885320db9f1c4d118ec60db515870532a66109b342",
+      "webp": "frames/phone-light-2d-overview.webp",
+      "webpSha256": "aaa816ad475ebc2c948b207ccb61487f287e5492970be736f08a855b827d0079"
+    },
+    {
+      "filename": "phone-light-story-abram.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "storybook",
+        "story": "abram"
+      },
+      "caption": "Авраам",
+      "section": "main",
+      "sha256": "966a6e29470d7f6246ef0870860953f9429aa5d33fe09673bd10ced1a7c103cb",
+      "webp": "frames/phone-light-story-abram.webp",
+      "webpSha256": "43f2661d3b5c01382d1e1dd866d6a878afc2ef05f2ae7c8978e91f194c4aa064"
+    },
+    {
+      "filename": "phone-light-2d-person.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": "jacob",
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Новая схема",
+      "section": "main",
+      "sha256": "2557f7ccc50ddf4095263eac504fa1c8cf716329abc8d2c82d65a6a9728627d4",
+      "webp": "frames/phone-light-2d-person.webp",
+      "webpSha256": "613f49f26d5d5a4714f60b6eafd69dc91a8385dc363d4e8df7c5aa879db01ef6"
+    },
+    {
+      "filename": "phone-light-2d-ring.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": true,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Двенадцать сыновей",
+      "section": "main",
+      "sha256": "24df92ba8051b17e2e3dc2064e96285021f2a1e3b73320e3175433eddf7309cd",
+      "webp": "frames/phone-light-2d-ring.webp",
+      "webpSha256": "68fb0d4d93967696732a3dc9b213352a74c62ae59e0de81336f8c780072dd578"
+    },
+    {
+      "filename": "phone-light-sheet.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "spread",
+        "story": null
+      },
+      "caption": "Перемещение по листу",
+      "section": "main",
+      "sha256": "77ad62466611ebbeb73fbd48eff18322a374a41fecb0672f602a2e18cd4a5738",
+      "webp": "frames/phone-light-sheet.webp",
+      "webpSha256": "ad7bd563407f96e84c71b357dc009fefafbe6db61cc9895359c9ceefe8f31253"
+    },
+    {
+      "filename": "phone-light-source.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "gospel",
+        "story": null
+      },
+      "caption": "Порядок в тексте",
+      "section": "main",
+      "sha256": "758dba976442460caa8d38d4d7c953dd7f9d93d256f567e8feb386897da9b06d",
+      "webp": "frames/phone-light-source.webp",
+      "webpSha256": "518e195976e57e8d70852af68444c721a54a6e86f8859310a723a122603d018b"
+    },
+    {
+      "filename": "phone-light-3d-overview.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Древо поколений",
+      "section": "main",
+      "sha256": "83a1197d7b534aaf9c62397ac208b736515636ff5acfa9af994de2d919ab7666",
+      "webp": "frames/phone-light-3d-overview.webp",
+      "webpSha256": "ef7f917b56708860d7c6769c2889097989c85c29112fdaf7d98b11b66be06388"
+    },
+    {
+      "filename": "phone-light-3d-person.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Новое древо",
+      "section": "main",
+      "sha256": "76035e0bd8227d46e566fbb5bb4b3bc7495a447381e6a3c2c8f39e8b6ef1d25b",
+      "webp": "frames/phone-light-3d-person.webp",
+      "webpSha256": "8720f140fb6d942e5cb7353e32af0d853afe7bd7a022d24005dd59c9279430f4"
+    },
+    {
+      "filename": "phone-light-3d-unknown.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "layer": "unknown",
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Без записи о матери",
+      "section": "main",
+      "sha256": "bac4ec1f966bf5ecf2162985d790a7fb8fde775326703d98e49c154e93ea06e3",
+      "webp": "frames/phone-light-3d-unknown.webp",
+      "webpSha256": "14b1718e11b47e77ccdb8c486f283a9f34e624e4fdfd30ddb9c27cf9f8585197"
+    },
+    {
+      "filename": "phone-light-3d-comparison.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 1,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "От Давида к Христу",
+      "section": "main",
+      "sha256": "a471243d573650b9b4c01e4623aaa678bae834d3819f8969d9d3f8f32a9b1e4d",
+      "webp": "frames/phone-light-3d-comparison.webp",
+      "webpSha256": "c386a18e2d5abd5b726037d87d11749e156aac193832f02bc175010767568c7d"
+    },
+    {
+      "filename": "phone-light-legal.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": "jesus",
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Законное отцовство Иосифа",
+      "section": "main",
+      "sha256": "2477cfdc439343fb11523ba19be0982507a8615f76e89a27d716a111294a37f8",
+      "webp": "frames/phone-light-legal.webp",
+      "webpSha256": "6a1c65110d12d8ff06a4a223254d9b401b94e06eeaccc103d2d38cd6816c92c4"
+    },
+    {
+      "filename": "phone-light-size-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Схема",
+      "section": "main",
+      "sha256": "2890ae80e72ac49a4727047acf9d30e9e4f0945fa43e53f2e5712ec804d277c6",
+      "webp": "frames/phone-light-size-320.webp",
+      "webpSha256": "e7d0d24aed667c43c12bb550dd2da162c03ed65d49e2e9d23e4912e6d45c355e"
+    },
+    {
+      "filename": "phone-light-size-667.png",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Схема в альбомной ориентации",
+      "section": "main",
+      "sha256": "ed3aba7b4edcccaf9a0f574725b10553ea7b1a3160f1a963942c5379ffcadd2f",
+      "webp": "frames/phone-light-size-667.webp",
+      "webpSha256": "83725f86b3801e36252781e1b415eb01cfbc33233adc56d4efccdcf9e835eaa6"
+    },
+    {
+      "filename": "phone-light-size-844.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Общий вид",
+      "section": "main",
+      "sha256": "aa4adb1695927a6d1c6f5dd99870d8b3a56f4147a9dc06d592588e42e6247fbe",
+      "webp": "frames/phone-light-size-844.webp",
+      "webpSha256": "536bb3607473c8788f5f0ab96f49a9543cdb6d0b186c6ef8dbe7a661a633f309"
+    },
+    {
+      "filename": "phone-light-size-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "colorScheme": "light",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Схема на планшете",
+      "section": "main",
+      "sha256": "703337e4cdf675f4903a36a7a5ab9d5bbc5d95e33c78670717e91ea263e0caba",
+      "webp": "frames/phone-light-size-768.webp",
+      "webpSha256": "0025a7f5b0593847d8f7ee7cdeadf3223ac8dcad8d175ef9c9d3e3dcd7d2fa68"
+    },
+    {
+      "filename": "phone-dark-2d-overview.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Общая линия",
+      "section": "main",
+      "sha256": "150019ccb618000666c54b873324d0cdb52570aafd6fa839abebc0f313bd272b",
+      "webp": "frames/phone-dark-2d-overview.webp",
+      "webpSha256": "da2539053dd89b28a56f675eb1888cffbd02475b2f5b7774c0a018c7977f6017"
+    },
+    {
+      "filename": "phone-dark-story-abram.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "storybook",
+        "story": "abram"
+      },
+      "caption": "Авраам",
+      "section": "main",
+      "sha256": "faec40b2b377422739495c322feb7f90f285d515a446ebf9e64c043185be65dd",
+      "webp": "frames/phone-dark-story-abram.webp",
+      "webpSha256": "47791e4bde68c7dcffe803c69f429eb2e1df96102ebc3751da9c14cb9e23e139"
+    },
+    {
+      "filename": "phone-dark-story-ruth.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "storybook",
+        "story": "ruth"
+      },
+      "caption": "Руфь",
+      "section": "main",
+      "sha256": "79213a89302d1cdf4ec587a622a078707547151d5a5f1603b60206171af3896e",
+      "webp": "frames/phone-dark-story-ruth.webp",
+      "webpSha256": "d47d9cde6af40c43c17616d6b10c11a8ad6715e802104882a71141b828ce3a34"
+    },
+    {
+      "filename": "phone-dark-2d-person.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "jacob",
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Ближайшее родство Иакова",
+      "section": "main",
+      "sha256": "b64f3643dc41e7b9561be6667f7221371614b22128b7ece05fecd395c1e30f8f",
+      "webp": "frames/phone-dark-2d-person.webp",
+      "webpSha256": "c957e8c3249e6fd84327c89a31a9e6af0bce12abafbe5b95a0886ab01d380ce9"
+    },
+    {
+      "filename": "phone-dark-2d-lineage.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "2d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": "thread",
+        "story": null
+      },
+      "caption": "Матери в цепочке",
+      "section": "main",
+      "sha256": "dc2a073287c7c012b796547d9dd99aa6d419d88ef56aa32571e3bc87ec37d95f",
+      "webp": "frames/phone-dark-2d-lineage.webp",
+      "webpSha256": "5ae62a6d0a2db27ab96aadb9bb424f9889c71286aa5784a8f53461091e476a4a"
+    },
+    {
+      "filename": "phone-dark-3d-overview.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Древо поколений",
+      "section": "main",
+      "sha256": "c1373583f11bbaa628656215b1a7ee87e04b79debdceeba982048b6d04e6bd27",
+      "webp": "frames/phone-dark-3d-overview.webp",
+      "webpSha256": "afcc020a9a3e5b84dd99d4e23e8c048187974585d7bae21f607618326a25123c"
+    },
+    {
+      "filename": "phone-dark-3d-lines.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": true,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Открытые линии",
+      "section": "main",
+      "sha256": "3b92b76de8046e7995505d7f1d9485040c099acd9290304057fbd8ba938b446e",
+      "webp": "frames/phone-dark-3d-lines.webp",
+      "webpSha256": "32aab45daac060ab2b38689bf54a69bc3b4acd9aea2ebf690f0f8936e67036be"
+    },
+    {
+      "filename": "phone-dark-3d-person.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Семья Иакова",
+      "section": "main",
+      "sha256": "a620887d5cba2b704b506270ab72b2bd59cdf275fb7e7db47d0fe8a86e30f985",
+      "webp": "frames/phone-dark-3d-person.webp",
+      "webpSha256": "63f6625242c055dba48044cb00744c903a5c58c0fc2480d46c6bee3fd6227c7d"
+    },
+    {
+      "filename": "phone-dark-3d-leah.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": "jacob",
+        "mode": "3d",
+        "chapter": 0,
+        "layer": "leah",
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Лия",
+      "section": "main",
+      "sha256": "c7b134cb97b333653f72a63817495855180ae6c685d8d8a0e95d158ae24fbcb7",
+      "webp": "frames/phone-dark-3d-leah.webp",
+      "webpSha256": "d936d0d14fe5abd1c71f9472c5d1d2ad13623229ae276832205c6b3ec98ad039"
+    },
+    {
+      "filename": "phone-dark-3d-comparison.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "state": {
+        "person": null,
+        "mode": "3d",
+        "chapter": 1,
+        "ring": false,
+        "bare": false,
+        "dialog": null,
+        "story": null
+      },
+      "caption": "Два перечня",
+      "section": "main",
+      "sha256": "1e8ad2904a567e2775755771f18e82236e1fbc2b85da6151a3fdbaa3e0e7c54c",
+      "webp": "frames/phone-dark-3d-comparison.webp",
+      "webpSha256": "d5d0047a5959e5ec80f40744b6b3de7f84a3148c238edf1e67c54933957ed374"
+    },
+    {
+      "filename": "opening.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "colorScheme": "light",
+      "entry": "",
+      "state": "opening",
+      "caption": "Новый вход",
+      "section": "matches",
+      "sha256": "90e41f7157d1e8e7a79a02ac3aa18df80ac130d9ffc785fc3c5857ba26b88a2b",
+      "webp": "frames/opening.webp",
+      "webpSha256": "e18e65fda99ecc2e5d2f7d7c198fcc7804023f8165eb02c5ff0e634741944a79"
+    },
+    {
+      "filename": "jacob-2d.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "colorScheme": "light",
+      "entry": "person=jacob",
+      "state": "jacob-2d",
+      "caption": "Иаков. Схема 2D",
+      "section": "matches",
+      "sha256": "4b2352b89257c0aebb9255a5a3a2741fb94163ae0fe63770eade577ebfce10fd",
+      "webp": "frames/jacob-2d.webp",
+      "webpSha256": "ea4f09d0e2ddff0f44ad3e51dd402329a61aa8275a75f49b2120ec84db37b80e"
+    },
+    {
+      "filename": "jacob-3d.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "colorScheme": "light",
+      "entry": "person=jacob&mode=3d",
+      "state": "jacob-3d",
+      "caption": "Иаков. Древо 3D",
+      "section": "matches",
+      "sha256": "56aaff8310efe55857a9c434f85ea23ff57eafaecfc95515583a1f6b35648c09",
+      "webp": "frames/jacob-3d.webp",
+      "webpSha256": "63ff801d7c07c8e6c50beed1be3300046da37a13262231fa0af406e82d11c768"
+    },
+    {
+      "filename": "tree.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "colorScheme": "light",
+      "entry": "mode=3d",
+      "state": "tree",
+      "caption": "Древо поколений",
+      "section": "matches",
+      "sha256": "f5b53b29a62913e01c4d6c7d6ee04375b576055e47acbef0f85b6af994ace334",
+      "webp": "frames/tree.webp",
+      "webpSha256": "c10bd30ff3942d96fc925168b07fb9d94f648346e1fcfcd59fa5618c1376cc95"
+    },
+    {
+      "filename": "jacob-3d-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "colorScheme": "light",
+      "entry": "mode=3d&person=jacob",
+      "state": "jacob-3d-320",
+      "caption": "Иаков",
+      "section": "matches",
+      "sha256": "632c7c6c592cc00f4a5b049733c88dff8b1a388ffedaa26dcca7328cd9521781",
+      "webp": "frames/jacob-3d-320.webp",
+      "webpSha256": "45d73be9af09076c8900a4e0a30b7a24f3f5d4c73518ac616f1c44ba2f55b4a1"
+    },
+    {
+      "filename": "tree-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "colorScheme": "dark",
+      "entry": "mode=3d",
+      "state": "tree-320",
+      "caption": "Древо",
+      "section": "matches",
+      "sha256": "2559dad26b940fadffb5fdbd3280dd953d1e823667d64d173245cb9f2bf14ba4",
+      "webp": "frames/tree-320.webp",
+      "webpSha256": "a5fb1deaf1b48d978979a4e5e651b36e48b716855e17d6d8b932e270015ad628"
+    },
+    {
+      "filename": "tree-667.png",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "colorScheme": "light",
+      "entry": "mode=3d",
+      "state": "tree-667",
+      "caption": "Древо в альбомной ориентации",
+      "section": "matches",
+      "sha256": "2744c12421bab2f891618e03b07697120d5216d888484731dd5059cd2ea527fd",
+      "webp": "frames/tree-667.webp",
+      "webpSha256": "18592fb0ea1a52bd0560d7a763f085a658f7915c59c472efd582aa53dbc19bf5"
+    },
+    {
+      "filename": "family-844.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "colorScheme": "dark",
+      "entry": "person=jacob&mode=3d",
+      "state": "family-844",
+      "caption": "Иаков",
+      "section": "matches",
+      "sha256": "df2aad1e34a7ea55e9ff81d329309b95e8ec94537b2e8e658a14d456e8ada172",
+      "webp": "frames/family-844.webp",
+      "webpSha256": "82169baac7be1615e1ea744d24ae8eb5b2d4db1c202fa6c7b3a98f6d141682f1"
+    },
+    {
+      "filename": "tree-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "colorScheme": "dark",
+      "entry": "mode=3d",
+      "state": "tree-768",
+      "caption": "Древо на планшете",
+      "section": "matches",
+      "sha256": "f501765517f5036211253170bb5a551a926d600c218d30be6ee7267fde1d9f10",
+      "webp": "frames/tree-768.webp",
+      "webpSha256": "9ddb8203ada286a6a6c286550ab2846c12d092f088eba59b876fa884f76aa783"
+    },
+    {
+      "filename": "mt-667.png",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "colorScheme": "dark",
+      "entry": "compare=gospels&mode=3d",
+      "state": "mt-667",
+      "caption": "Два перечня",
+      "section": "matches",
+      "sha256": "077654cf8bab23e11bec5239f77aa8d5b829d2d666c5d97c0336db139c2f3419",
+      "webp": "frames/mt-667.webp",
+      "webpSha256": "afcd624dcb298a545324b5ffb01e261c86e9bc7bacde79ab1e5c0215e9c26b5d"
+    },
+    {
+      "filename": "focus.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "colorScheme": "dark",
+      "entry": "",
+      "state": "focus",
+      "caption": "Перемещение фокуса клавишей Tab",
+      "section": "matches",
+      "sha256": "bb988122fea253b09e0b3202ccf14998690900e15c76d6c98b7dfaf6fdb1314e",
+      "webp": "frames/focus.webp",
+      "webpSha256": "670adaefe263d2066ebd6ee44e5fb2851ea886214dc504638052ad4bdebeba5b"
+    },
+    {
+      "filename": "search.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "entry": "",
+      "state": "search",
+      "caption": "Тёзки. Два Нахора",
+      "section": "matches",
+      "sha256": "4ccbf2492e75a11c3ef172f98a0dd8d86e02d128da332a7be0202a111dc31b94",
+      "webp": "frames/search.webp",
+      "webpSha256": "1ee8ed14b0b489c8d8b43b21b0ec8aefa2dfad415481fb6a266643f0e2ef046c"
+    },
+    {
+      "filename": "path.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "entry": "",
+      "state": "path",
+      "caption": "Путь родства до Давида",
+      "section": "matches",
+      "sha256": "7351d4aeb8d6e1da125daef061792873f67c8cd41fb64f8590eb1bb0e526202e",
+      "webp": "frames/path.webp",
+      "webpSha256": "7291985a0a82d17c776d146b4bc2953b39fabde0932ba2488aa6c1458f8a065c"
+    },
+    {
+      "filename": "ruth.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "colorScheme": "dark",
+      "entry": "story=ruth",
+      "state": "ruth",
+      "caption": "Руфь. В начале жатвы",
+      "section": "matches",
+      "sha256": "d4ac5b28f1d21f698f91dc7033befea3202c0cda21c7b95186ec6bd80971094a",
+      "webp": "frames/ruth.webp",
+      "webpSha256": "72ca73871c4ab4b88a7db86c55073a2417566fe5e1c1dd82207f2f4290752ad3"
+    }
+  ]
+}
