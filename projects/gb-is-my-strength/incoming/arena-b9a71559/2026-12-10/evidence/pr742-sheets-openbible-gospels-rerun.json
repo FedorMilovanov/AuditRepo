@@ -1,0 +1,130 @@
+{
+  "recordedOnUtcDate": "2026-12-10",
+  "purpose": "Read-only peer rerun of the newly added PR #742 sheet/OpenBible/Gospels source audit at the pinned Product anchor.",
+  "source": {
+    "repository": "FedorMilovanov/AuditRepo",
+    "pullRequest": 742,
+    "state": "OPEN",
+    "headSha": "70cc80e464c41ecf95ce7672936bba0f412ef1ee",
+    "productRepository": "FedorMilovanov/gb-is-my-strength",
+    "productAnchorSha": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+    "productCheckoutReadOnly": true,
+    "productCheckoutCleanAtEnd": true,
+    "pr742ModifiedByThisRun": false,
+    "currentHeadChecks": {
+      "preflight": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:13Z"
+      },
+      "validate": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:28Z"
+      }
+    },
+    "auditScript": {
+      "path": "projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/audit_sheets_openbible_and_gospels.mjs",
+      "gitBlobSha": "73b4c44cc4f7a15e172aa1d974070e44a572ad9b",
+      "sha256": "5f084482e031737634775052a2d8f367feb1d8badd7d3a4b01b44964ab516a01"
+    },
+    "submittedAudit": {
+      "path": "projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/sheets-openbible-gospels-audit.json",
+      "gitBlobSha": "090481a9934c40f59036f1c37a7846f529f45f79",
+      "sha256": "d16692e22e3965182014f54b43217f02717d391626c73aba57153f7d38d0ac1b"
+    },
+    "commitsSincePreviousPeerCheck": [
+      "70cc80e464c41ecf95ce7672936bba0f412ef1ee"
+    ]
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "architecture": "x86_64",
+    "nodeVersion": "v22.22.3"
+  },
+  "comparisonToSubmitted": {
+    "stableFieldsMatch": true,
+    "onlyMeasuredAtChanged": true,
+    "submittedMeasuredAt": "2026-12-10T17:27:37.666Z",
+    "rerunMeasuredAt": "2026-12-10T17:36:48.211Z"
+  },
+  "rerunSummary": {
+    "sheetsAudit": {
+      "sheetCount": 11,
+      "totalHtmlBytes": 1598016,
+      "totalSvgBytes": 752658,
+      "sheetsWithFilters": 11
+    },
+    "atlasSupportingData": {
+      "openbibleOverridesCount": 49,
+      "openbibleNoMatchCount": 18,
+      "placesDraftStats": {
+        "occurrences": 133,
+        "canonical": 115,
+        "crossMap": 13,
+        "enrichment": {
+          "matchedAuto": 48,
+          "matchedCurated": 49,
+          "noMatchDocumented": 18,
+          "unmapped": 0,
+          "withGeo": 97,
+          "withWikidata": 92
+        }
+      },
+      "placesDraftCount": 115,
+      "reviewDecisionsCounts": {
+        "confirmedMerges": 13,
+        "mergeInto": 2,
+        "splits": 1,
+        "typeOverrides": 33,
+        "parentOverrides": 5,
+        "autoConfirmRule": 1,
+        "idRenames": 11,
+        "curatedConfirm": 4,
+        "manualGeo": 6,
+        "dossierConfirmed": 2
+      },
+      "pihahirothCandidateIds": [
+        "PH-CAND-NORTH",
+        "PH-CAND-BALLAH",
+        "PH-CAND-BITTER"
+      ]
+    },
+    "gospelsAndAssertions": {
+      "matthewCount": 42,
+      "lukeCount": 76,
+      "sharedPersonIdsCount": 16,
+      "sharedPersonIds": [
+        "abraham--gen-11-26",
+        "isaac--gen-17-19",
+        "israel--gen-25-26",
+        "judah--gen-29-35",
+        "perez--gen-38-29",
+        "hezron--gen-46-12",
+        "ram--rut-4-19",
+        "amminadab--exo-6-23",
+        "nahshon--exo-6-23",
+        "salmon--rut-4-20",
+        "boaz--rut-2-1",
+        "obed--rut-4-17",
+        "jesse--rut-4-17",
+        "david--rut-4-17",
+        "joseph--mat-1-16",
+        "jesus--isa-7-14"
+      ],
+      "assertionsTotal": 116,
+      "unmatchedAssertionsCount": 2,
+      "unmatchedAssertionIds": [
+        "luke:luke-3-23-2->luke-3-23-3",
+        "luke:luke-3-35-5->luke-3-36-1"
+      ]
+    }
+  },
+  "interpretation": {
+    "sheets": "Static counts from the Product source-anchor HTML/SVG files; not a filter-performance, print, or visual-fidelity benchmark.",
+    "gospels": "Two Luke textual-genealogy adjacency assertions have no publishable relation crosswalk in this source snapshot; this is an audit boundary, not a historical adjudication or permission to add relation edges.",
+    "scope": "Source audit only; not Product route acceptance, ownership approval, or a raw-person production workload."
+  },
+  "submittedOutputPath": "pr742-sheets-openbible-gospels-submitted.json",
+  "submittedOutputSha256": "d16692e22e3965182014f54b43217f02717d391626c73aba57153f7d38d0ac1b",
+  "rerunOutputPath": "pr742-sheets-openbible-gospels-rerun-output.json",
+  "rerunOutputSha256": "5c03857b2a89d25ff096e4b1e9939b9283c4f51bcc2497f52444dbf492de883b"
+}

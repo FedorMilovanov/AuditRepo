@@ -1,0 +1,70 @@
+{
+  "measuredAtUtc": "2026-12-10",
+  "source": "Exact npm package tarballs downloaded with npm pack from registry.npmjs.org; measurements run in /tmp only.",
+  "toolchain": {
+    "node": "v22.22.3",
+    "terser": "5.51.2",
+    "terserArgs": "-c passes=2 -m",
+    "compression": "gzip -n -9 (normalized header; filename and timestamp omitted)"
+  },
+  "scope": "Published standalone package artifacts, not a tree-shaken Product application bundle or an application-specific browser chunk.",
+  "results": [
+    {
+      "package": "d3-dag",
+      "version": "1.2.2",
+      "license": "MIT",
+      "artifact": "dist/d3-dag.iife.min.js",
+      "sourceBytes": 143370,
+      "terserOutputBytes": 137471,
+      "gzip9Bytes": 42115,
+      "reference": "lfcfoundry/JS-modules#223 reports 137471 minified / 42115 gzipped for this published IIFE after Terser. Minified bytes match; normalized gzip is 42110 bytes, 5 bytes lower."
+    },
+    {
+      "package": "d3-dag",
+      "version": "2.0.0",
+      "license": "MIT",
+      "artifact": "dist/d3-dag.iife.min.js (the package also exports dist/index.js)",
+      "sourceBytes": 146706,
+      "terserOutputBytes": null,
+      "gzip9Bytes": 46847,
+      "gzip9BytesMeaning": "Direct gzip of the published IIFE because Terser 5.51.2 could not parse it.",
+      "terserError": "Unicode reference out of bounds in a String.raw tagged template.",
+      "reference": "Not measured by lfcfoundry/JS-modules#223; not comparable to its Terser-reminified 1.2.2 artifact or to a Product application bundle."
+    },
+    {
+      "package": "dagre",
+      "version": "0.8.5",
+      "license": "MIT",
+      "artifact": "dist/dagre.js",
+      "sourceBytes": 322586,
+      "terserOutputBytes": 101693,
+      "gzip9Bytes": 27767,
+      "reference": "lfcfoundry/JS-modules#223 reports 101693 minified / 27772 gzipped. Minified bytes match; normalized gzip differs by 5 bytes, likely due to gzip implementation or invocation details."
+    },
+    {
+      "package": "@dagrejs/dagre",
+      "version": "3.1.3",
+      "license": "MIT",
+      "artifact": "dist/dagre.js (standalone IIFE; includes graphlib implementation)",
+      "sourceBytes": 107513,
+      "terserOutputBytes": 49181,
+      "gzip9Bytes": 16298,
+      "reference": "Additional artifact check for the current Product package version; not an application bundle measurement."
+    },
+    {
+      "package": "elkjs",
+      "version": "0.12.1",
+      "license": "EPL-2.0 OR GPL-3.0-or-later",
+      "artifact": "lib/elk.bundled.js",
+      "sourceBytes": 1646241,
+      "terserOutputBytes": 1502625,
+      "gzip9Bytes": 439736,
+      "reference": "lfcfoundry/JS-modules#223 reports 1502625 minified / 439741 gzipped; minified bytes match and normalized gzip differs by 5 bytes, likely due to gzip implementation or invocation details. Sanoma-AI/sanoma#95 separately reports a 509 kB project graph chunk, a different artifact/build."
+    }
+  ],
+  "caveats": [
+    "These are package artifact sizes, not code-split/tree-shaken sizes of the Product route.",
+    "d3-dag 1.2.2 and 2.0.0 use different artifact/module layouts. The 2.0.0 IIFE was only directly compressed; Terser 5.51.2 failed, so no like-for-like minifier result is claimed.",
+    "The 27.8 KB Dagre / 42.1 KB d3-dag numbers cited by PR #742 refer to dagre 0.8.5 and d3-dag 1.2.2, not Product's @dagrejs/dagre 3.1.3 and the benchmark's d3-dag 2.0.0."
+  ]
+}
