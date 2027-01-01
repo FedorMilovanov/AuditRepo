@@ -1,0 +1,192 @@
+{
+  "generated": "2026-12-18",
+  "engineBlob": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+  "routeBlob": "87c94acfbb75a525dd1d5e9c805978df08dfb4c8",
+  "productSnapshot": "43fc2d9af2229fcc2e4fcf87094b7977142d3179",
+  "groundTruth": "Atlas-Ledger maps/README.md @ 1837bbe3c (Chromium 158, avraam-reference-baseline.mjs)",
+  "calibration": {
+    "points": [
+      "desktop-1920x1080",
+      "mobile-360x740"
+    ],
+    "charW": 0.64,
+    "reserveScale": 0.6,
+    "note": "fitPlate-метрики реального шрифта + эффективный масштаб резервов контролов"
+  },
+  "baseTexts": {
+    "total": 101,
+    "visibleAtOverview": 10
+  },
+  "viewports": [
+    {
+      "id": "desktop-1920x1080",
+      "w": 1920,
+      "h": 1080,
+      "real": 20,
+      "model": 21,
+      "delta": 1,
+      "hidden": [
+        "ann:Х А Н А А Н"
+      ],
+      "view": {
+        "x": 25,
+        "y": 71.6,
+        "w": 1950,
+        "s": 0.9846
+      }
+    },
+    {
+      "id": "desktop-1440x900",
+      "w": 1440,
+      "h": 900,
+      "real": 20,
+      "model": 21,
+      "delta": 1,
+      "hidden": [
+        "ann:Х А Н А А Н"
+      ],
+      "view": {
+        "x": 25,
+        "y": 10.6,
+        "w": 1950,
+        "s": 0.7385
+      }
+    },
+    {
+      "id": "desktop-1366x768",
+      "w": 1366,
+      "h": 768,
+      "real": 18,
+      "model": 20,
+      "delta": 2,
+      "hidden": [
+        "place:gerar",
+        "ann:Х А Н А А Н"
+      ],
+      "view": {
+        "x": 25,
+        "y": 71.8,
+        "w": 1950,
+        "s": 0.7005
+      }
+    },
+    {
+      "id": "tablet-1024x768",
+      "w": 1024,
+      "h": 768,
+      "real": 18,
+      "model": 19,
+      "delta": 1,
+      "hidden": [
+        "place:damascus",
+        "place:gerar",
+        "ann:Х А Н А А Н"
+      ],
+      "view": {
+        "x": 25,
+        "y": -111.3,
+        "w": 1950,
+        "s": 0.5251
+      }
+    },
+    {
+      "id": "mobile-430x932",
+      "w": 430,
+      "h": 932,
+      "real": 16,
+      "model": 17,
+      "delta": 1,
+      "hidden": [
+        "place:hebron",
+        "wp:wp:Урук",
+        "ann:ВЕЛИКОЕ МОРЕ",
+        "ann:Х А Н А А Н",
+        "ann:ЗАЛИВ"
+      ],
+      "view": {
+        "x": 72,
+        "y": -1347.5,
+        "w": 1750,
+        "s": 0.2457
+      }
+    },
+    {
+      "id": "mobile-390x844",
+      "w": 390,
+      "h": 844,
+      "real": 16,
+      "model": 17,
+      "delta": 1,
+      "hidden": [
+        "place:gerar",
+        "wp:wp:Урук",
+        "ann:ВЕЛИКОЕ МОРЕ",
+        "ann:Х А Н А А Н",
+        "ann:ЗАЛИВ"
+      ],
+      "view": {
+        "x": 72,
+        "y": -1344.6,
+        "w": 1750,
+        "s": 0.2229
+      }
+    },
+    {
+      "id": "mobile-360x800",
+      "w": 360,
+      "h": 800,
+      "real": 15,
+      "model": 15,
+      "delta": 0,
+      "hidden": [
+        "place:ur",
+        "place:gerar",
+        "wp:wp:Ниппур",
+        "ann:ВЕЛИКОЕ МОРЕ",
+        "ann:Х А Н А А Н",
+        "ann:ЗАЛИВ",
+        "ann:НЕГЕВ"
+      ],
+      "view": {
+        "x": 72,
+        "y": -1395.4,
+        "w": 1750,
+        "s": 0.2057
+      }
+    },
+    {
+      "id": "mobile-360x740",
+      "w": 360,
+      "h": 740,
+      "real": 15,
+      "model": 15,
+      "delta": 0,
+      "hidden": [
+        "place:ur",
+        "place:gerar",
+        "wp:wp:Ниппур",
+        "ann:ВЕЛИКОЕ МОРЕ",
+        "ann:Х А Н А А Н",
+        "ann:ЗАЛИВ",
+        "ann:НЕГЕВ"
+      ],
+      "view": {
+        "x": 72,
+        "y": -1249.6,
+        "w": 1750,
+        "s": 0.2057
+      }
+    }
+  ],
+  "knownResiduals": [
+    "1920x1080: +1 (одна подпись/аннотация, которую реальный declutter прячет, модель удерживает — точные метрики шрифта и стыки резервов требуют браузера)",
+    "1366x768: +2 (та же причина, усиленная сжатием)"
+  ],
+  "compositionFindings": [
+    ".me-route-label{display:none} — метки этапов не в счётчике",
+    "​.me-map #me-compass{display:none!important} — компас в DOM не считается (−4 к наивной сумме)",
+    "g#debate style=\"display:none\" — 5 текстов спора не рендерятся",
+    "cartouche/shechemRidges/highlandRelief/starMoriah несут class=lbl-z1 на группе; sinaiPeak/hermonRelief — lbl-z2 (скрыты на overview)",
+    "состав 20 @1920: 9 overview-подписей мест + 3 waypoint + 8 из 10 крупных топонимов базовой географии (2 прячет declutter)"
+  ]
+}

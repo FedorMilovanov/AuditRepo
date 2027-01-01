@@ -7,3 +7,5 @@
 - Community post approved and merged into https://community.openai.com/t/instant-mode-consuming-5-hour-usage-limit-1-per-message/1438350 ; Reddit attempts not verified published. Do not repost.
 
 Dec 27 supplemental primary evidence: five historical Gmail threads and direct public forum post #7 verified; see HISTORICAL_PRODUCT_FEEDBACK.md and PUBLIC_COMMUNITY.md. Search scope is connected mailbox, not all accounts.
+
+2027-01-01 · [OA-017](OA-017-ATLAS.md) · Эталон W13, выданный HTML W10, код генератора и протокол браузерных проверок сопоставлены с исходным поручением. Отправка подтверждена в почте. Частная переписка, снимки экрана и идентификаторы исключены.

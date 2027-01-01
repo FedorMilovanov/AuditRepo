@@ -257,7 +257,19 @@ ALLOWED_ROOT_DIRS = {
 }
 ALLOWED_ROOT_FILES = {'.gitattributes', '.gitignore', '.gitleaksignore'}
 for p in ROOT.iterdir():
-    if p.is_dir():
+    if p.name == '.git' and p.is_symlink():
+        fail(f'unexpected root symbolic link: {p.name}', errors)
+    elif p.name == '.git' and p.is_file():
+        # A linked worktree has a .git pointer file instead of a directory.
+        # Accept only Git's explicit pointer format; do not relax other root files.
+        try:
+            pointer = p.read_text(encoding='utf-8')
+        except (OSError, UnicodeError):
+            fail(f'invalid .git worktree pointer: {p.name}', errors)
+        else:
+            if not pointer.startswith('gitdir: '):
+                fail(f'invalid .git worktree pointer: {p.name}', errors)
+    elif p.is_dir():
         if p.name not in ALLOWED_ROOT_DIRS:
             fail(f'unexpected root directory: {p.name}/ (внесите в ALLOWED_ROOT_DIRS осознанно или уберите в projects/<proj>/)', errors)
     elif p.suffix != '.md' and p.name not in ALLOWED_ROOT_FILES:

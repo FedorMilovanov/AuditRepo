@@ -1,0 +1,31 @@
+G09 CYCLE-29 — FOLIO LAB #2632 KEYBOARD CENSUS + PRINT ROOT-CAUSE (CORRECTS C28) — 2026-12-30
+(AuditRepo ШТУРМАН; lab @4a0ce6f7, build SHA-256 = c26 control; errors [] all runs)
+
+1. KEYBOARD CENSUS (successor evidence for GBS-GENEALOGY-EDGE-KEYBOARD-TRAVERSAL):
+- 2D mode: 46 visible tabbables, incl. 20 INSIDE the SVG graph (person nodes are
+  focusable, e.g. «Каин · Быт 4:1», «Раскрыть пропущенные имена, 8»). Tab walk
+  proceeds sensibly through chrome (К родословию -> Схема 2D -> Древо 3D -> ...).
+- 3D mode (?mode=3d&person=jacob&layer=leah): 59 tabbables (canvas + DOM chrome
+  and lists, e.g. «Лия 6»), Tab walk sane.
+- Contrast: legacy main detailed graph = 2 tabbables (EDGE row, c23). Lab 2D graph
+  keyboard traversal is materially present — integration-relevant for EDGE.
+
+2. PRINT ROOT-CAUSE + CORRECTION OF CYCLE-28:
+- Mechanism (app.js): «Печать схемы»/beforeprint has TWO branches. If allPrint or
+  spread-dialog open (modal='spread') -> builds ALL sheets as .spreadPage
+  sections with «Лист i из N» heads. Else -> single overview/family #printgraph.
+- Cycle-28 tested pdf() WITHOUT opening the spread dialog -> single-sheet branch
+  (1 page main / 2 pages person). That tested the wrong branch; c28's
+  «NOT reproduced» wording is hereby CORRECTED.
+- Cycle-29 штатн. path: click button[data-act="sheets"] -> spread dialog opens
+  («От Адама до Ноя», «Лист 1 из 13») -> beforeprint builds exactly 13 .spreadPage
+  (Лист 1 из 13 ... Лист 13 из 13, #paper.fullPrint) -> Chromium printToPDF =
+  13 pages (/Count 13; page tree 8+5; 370,391 B; A4 landscape per @page).
+  README claim «13 print sheets» VERIFIED via intended path. Family-sheet branch
+  (?person=jacob single printgraph) = 2 pages per c28 — consistent by design.
+
+DISPOSITION: EDGE-row lab clause appended (keyboard census); BQ correction of c28
+print wording + verification. No status/arithmetic change; rows stay OPEN for
+product main (lab pending owner decision; integration reverify still required).
+Frame: img/g09-c29-spread.jpg (md5 a267bfc237c16aea8565689c59729527).
+Reports/PDFs rig-local: /tmp/g09b2632/c29-report.json, c29b-report.json, c29-sheets.pdf.

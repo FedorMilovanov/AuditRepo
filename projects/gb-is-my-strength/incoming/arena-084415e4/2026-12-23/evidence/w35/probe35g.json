@@ -1,0 +1,121 @@
+{
+ "meta": "wave-35g: audio-harness — route **/tts* and **/audio* (and */speech*) -> 127.0.0.1:8790/tone.wav; ember playing breach both themes",
+ "ember": {
+  "dark": {
+   "theme": "dark",
+   "before": {
+    "state": "idle",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Озвучка",
+    "media": null
+   },
+   "afterClick800": {
+    "state": "idle",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1,
+     "src": "blob:http://127.0.0.1:8788/ccb74ea7-a68a-4e9e-8788-385f55c5935c"
+    }
+   },
+   "afterClick33s": {
+    "state": "idle",
+    "htmlDark": true,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1,
+     "src": "blob:http://127.0.0.1:8788/ccb74ea7-a68a-4e9e-8788-385f55c5935c"
+    }
+   },
+   "clickWindowRequests": [
+    {
+     "url": "http://127.0.0.1:8788/js/vosk-tts-worker.js?v=4acb3d42",
+     "rt": "script"
+    },
+    {
+     "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Great_Isaiah_Scroll.jpg?width=900",
+     "rt": "image"
+    }
+   ],
+   "routed": [],
+   "audioHits": [],
+   "consoleErrors": [
+    "[GBReaderTTS] playback failed synthesis-failed",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ]
+  },
+  "light": {
+   "theme": "light",
+   "before": {
+    "state": "idle",
+    "htmlDark": false,
+    "animName": "none",
+    "filter": "none",
+    "anims": [],
+    "aria": "Озвучка",
+    "media": null
+   },
+   "afterClick800": {
+    "state": "idle",
+    "htmlDark": false,
+    "animName": "none",
+    "filter": "drop-shadow(color(srgb 0.847059 0.666667 0.427451 / 0.42) 0px 0px 7px)",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1,
+     "src": "blob:http://127.0.0.1:8788/8a2b761e-e1e4-43f6-8e6e-68efa95ad51a"
+    }
+   },
+   "afterClick33s": {
+    "state": "idle",
+    "htmlDark": false,
+    "animName": "none",
+    "filter": "drop-shadow(color(srgb 0.847059 0.666667 0.427451 / 0.42) 0px 0px 7px)",
+    "anims": [],
+    "aria": "Повторить озвучку",
+    "media": {
+     "tag": "AUDIO",
+     "paused": true,
+     "ct": 0,
+     "rate": 1,
+     "src": "blob:http://127.0.0.1:8788/8a2b761e-e1e4-43f6-8e6e-68efa95ad51a"
+    }
+   },
+   "clickWindowRequests": [
+    {
+     "url": "http://127.0.0.1:8788/js/vosk-tts-worker.js?v=4acb3d42",
+     "rt": "script"
+    },
+    {
+     "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Great_Isaiah_Scroll.jpg?width=900",
+     "rt": "image"
+    }
+   ],
+   "routed": [],
+   "audioHits": [],
+   "consoleErrors": [
+    "[GBReaderTTS] playback failed synthesis-failed",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ]
+  }
+ }
+}

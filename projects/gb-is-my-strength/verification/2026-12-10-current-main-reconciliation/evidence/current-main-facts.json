@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "productRepository": "FedorMilovanov/gb-is-my-strength",
+  "productMain": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+  "mergedPullRequest": 2616,
+  "mergedPullRequestHead": "cb366391df376472824548186a7d65146b225166",
+  "mergedPullRequestBaseParent": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+  "openCandidatePullRequests": {
+    "2536": {
+      "head": "462af36f17395d738391245877bba01a5eea9e38",
+      "currentMainRelation": "diverged; candidate is not an ancestor of product main",
+      "disposition": "candidate-only evidence"
+    },
+    "2622": {
+      "head": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+      "currentMainRelation": "diverged; product main is ahead 6 and candidate is ahead 14 in the GitHub comparison",
+      "disposition": "candidate-only Reader evidence"
+    }
+  },
+  "w13CurrentMain": {
+    "routeComponent": {
+      "path": "src/components/karty/avraam/AvraamMap.astro",
+      "blob": "ea5a26dcbac574aaaefa1d5ae825c259c59e6ff6",
+      "engineReference": "/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js",
+      "line": 144
+    },
+    "engine": {
+      "path": "public/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js",
+      "blob": "09b63f4371d4ea382d364c3bbc928979f6734209",
+      "sha256": "66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024",
+      "artworkOnchangeLine": 4208,
+      "artworkOnchangeExcerpt": "const artwork=document.querySelector('#artwork');artwork.onchange=()=>{art(artwork.selectedIndex);map.refreshLabels()};",
+      "afterprintLine": 5347,
+      "afterprintExcerpt": "screenArt=null;ruler();map.refreshLabels()",
+      "currentMainDisposition": "OPEN-CURRENT source defect; candidate #2536 repair is not merged"
+    },
+    "buildArchiveEngineSha256": "66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024"
+  },
+  "buildWitness": {
+    "root": "/tmp/product-head-63c832e9-audit",
+    "node": "22.23.4",
+    "productionLikeExit": 0,
+    "filesChecked": 699,
+    "pagesBuilt": 115,
+    "legacyFilesCopied": 1088,
+    "postBuildGuards": "passed",
+    "browserAcceptance": "blocked; no launchable Playwright Chromium/WebKit executable"
+  },
+  "currentHeadWorkflowReadback": {
+    "readerControls": {
+      "run": 52553050743,
+      "conclusion": "success"
+    },
+    "readerLinear": {
+      "run": 52553050938,
+      "conclusion": "success"
+    },
+    "runtimeInteractive": {
+      "run": 52553050890,
+      "conclusion": "success"
+    },
+    "sourceLinkAudit": {
+      "run": 52553050843,
+      "conclusion": "failure",
+      "http404Count": 5,
+      "penelopeTlsFailureCount": 2
+    },
+    "grok": {
+      "run": 52553051114,
+      "conclusion": "cancelled"
+    }
+  },
+  "atlasSourceGate": {
+    "maps": 11,
+    "pass": 5,
+    "g2Fail": 6,
+    "markerPileAudit": {
+      "intentional": 43,
+      "unintentional": 0
+    },
+    "browserAcceptance": "not run; executable unavailable"
+  },
+  "promotion": {
+    "run": 52553050977,
+    "job": 162617063538,
+    "conclusion": "success",
+    "deployment": 8935275636,
+    "deploymentSha": "63c832e926de6eacf8ea929f5be7c4dacd225cb5",
+    "liveCurrentJsonIdentity": "wave-59 canonical witness: releaseSha == controlPlaneSha == product main 63c832e9; independently recorded in incoming/arena-8533aa13/2026-12-29-r57/evidence/live-current.json"
+  },
+  "canonicalArithmetic": {
+    "direct": 42,
+    "improvements": 3,
+    "residual": 1,
+    "systems": 20,
+    "active": 66,
+    "note": "Three wave-11 direct admissions remain; candidate-only G09 composition/history rows are removed from active arithmetic and current-main W13 is admitted; wave-59 promotion-stall closure remains independently retained."
+  },
+  "genealogyCurrentMain": {
+    "componentRoot": "src/components/genealogy/",
+    "componentFiles": [
+      "DetailPanel.tsx",
+      "GenealogyTree.css",
+      "GenealogyTree.tsx",
+      "PersonNode.tsx",
+      "RelationshipInspector.tsx",
+      "SplitView.css",
+      "SplitView.tsx",
+      "focusGraph.ts",
+      "gospelSequences.ts",
+      "layout.ts",
+      "publishableAdapter.d.ts",
+      "publishableAdapter.mjs",
+      "search.ts",
+      "semanticGraph.ts",
+      "theme.ts",
+      "types.ts"
+    ],
+    "spatialAtlasViewFiles": [],
+    "spatialSceneFiles": [],
+    "classicToggleOrAcceptanceStrings": [],
+    "disposition": "The #2536 spatial/classic closure witness is candidate-only; current main lacks that candidate implementation, so no current-main classic closure or classic-history defect is asserted."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "generated_at_utc": "2026-12-30T00:20:40.269Z",
+  "product_repo": "FedorMilovanov/TheLegendaryPoet",
+  "product_head_sha": "267d40f66cb54ec7e9374cb7e34d9604f9c83ee6",
+  "findings": {
+    "community_target_authority": {
+      "generator_imports_truncated_poets_ts": true,
+      "poem_card_target_type_line": 165,
+      "runtime_poem_count": 56,
+      "canonical_poem_count": 115,
+      "missing_poem_count": 59,
+      "sample_missing_ids": [
+        "blok-5",
+        "blok-6",
+        "blok-7",
+        "blok-9",
+        "blok-10",
+        "blok-11",
+        "blok-8",
+        "blok-12",
+        "blok-13",
+        "blok-14"
+      ],
+      "open_fix_pr": 734
+    },
+    "turnstile_dead_script_recovery": {
+      "first_attempt_result": null,
+      "dead_script_retained_in_head": 1,
+      "second_attempt_result": "hung_waiting_on_dead_script_5000ms_timeout",
+      "scheduled_5000ms_timeouts": [
+        5000
+      ],
+      "open_fix_pr": 734
+    },
+    "community_helpful_collapse_and_offline_stall": {
+      "file": "src/utils/communityTargetStore.ts",
+      "handle_remote_mutation_line": 362,
+      "handle_remote_mutation_text": "if (mutation.kind !== 'rating' && record.modeCounts.full > 0) void loadComments(record, true);",
+      "vm_comments_loaded_before_helpful": 30,
+      "vm_comments_loaded_after_helpful": 10,
+      "has_online_recovery_listener": false,
+      "open_fix_pr": 735
+    },
+    "audio_deferred_teardown": {
+      "file": "src/components/music/AudioPlayerProvider.tsx",
+      "unconditional_settimeout_reset_line": 445,
+      "open_fix_pr": 734
+    },
+    "vite_dev_server_advisory": {
+      "package_json_vite": "7.3.7",
+      "package_lock_vite": "7.3.7",
+      "advisory": "GHSA-p4f5-76q4-ffq7",
+      "open_fix_pr": 738
+    }
+  }
+}

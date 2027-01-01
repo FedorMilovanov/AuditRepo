@@ -1,0 +1,71 @@
+G09 cycle-17 — forensic dispositions for remaining genealogy-family historical IDs
+(AuditRepo, 2026-12-29, ШТУРМАН own lane). Canonical contexts via
+matrix_coverage_lib.build_report unregisteredEvidence + direct file reads.
+Product source checks at exact main 077097203acb57556fc18fbc50c70e0763cafb4c
+(local checkout /tmp/g09main; genealogy paths unchanged at current main
+6bc57ac4 — PR #2625 file list has zero genealogy/workflow overlap).
+========================================================================
+
+Registered in verified/MATRIX_ID_ALIASES.json (aliases 107 -> 124):
+
+RETIRED (5)
+- GB-GENEALOGY-EDITORIAL-CLOSURE: VERIFIED_CLOSED retired-form row in
+  MASTER_BUG_MATRIX (corrected #2137 head 9f6edc25, run 35927303479
+  candidate+promotion PASS, CAS merge d0e04a9c).
+- SYS-GENEALOGY-WEBKIT-WITNESS: closed lane per matrix retired-form row
+  (#2139 merged; #2141 merge 15a2e533; Chromium/WebKit/Firefox +
+  reduced-motion gates PASS, run 35796264804); reverify 2026-10-28
+  calls it historically closed.
+- GENEALOGY-NO-ERROR-BOUNDARY: exact-source recheck @07709720 —
+  ErrorBoundary/componentDidCatch present in
+  src/components/genealogy/GenealogyTree.tsx (7 matches in src);
+  claim was 0 matches at cb3681e.
+- GENEALOGY-ID-INVALID-SPACE: exact-data recheck @07709720
+  genealogy.json — 154 persons, 0 ids with leading/trailing space;
+  claim was " lud_shem" id+ref at cb3681e.
+- GENEALOGY-LINEAGE-ANCESTOR-TRACE: exact-source recheck @07709720 —
+  computeFocusLineage (src/components/genealogy/focusGraph.ts) follows
+  father and mother ancestors for any person; claim at 485db8c was
+  mother-only-for-jesus / paternal-only otherwise.
+
+INFORMATIONAL (12) — document/lane/grouping tokens, not findings:
+GENEALOGY-ARCHITECTURE-2026-06-19 (docs/ dated architecture fixation),
+GENEALOGY-AUDIT-VS-REFERENCES-2026-07-11 (docs/ historical SVG review),
+GENEALOGY-DEEP-ANALYSIS-2026-06-18 (docs/ base document),
+GENEALOGY-MASTERPLAN-2026-06-18 (docs/ v1 strategy),
+GENEALOGY-ENGINE-CONTRACT (docs/GENEALOGY-ENGINE-CONTRACT-2026-07-11.md),
+GENEALOGY-INTERFACE-SPEC (GENEALOGY-INTERFACE-SPEC-2026-07-11.md),
+GENEALOGY-UNCERTAINTY-CONTRACT (proposal doc title),
+GENEALOGY-PROGRESS-2026-07-17 (source labels P3/INFO historical),
+GENEALOGY-ATLAS-V1-MILESTONE (milestone heading),
+GENEALOGY-DEVELOPMENT (spec-criteria document token),
+R-GENEALOGY-DELIVERY (lane label in reverify report),
+GENEALOGY-DATA-INTEGRITY (grouping label for the integrity package:
+space-id + lineage + dangling children + no ErrorBoundary).
+
+LEFT UNRESOLVED (3) — deliberately not registered:
+- GENEALOGY-CHILDREN-UNRESOLVED: exact-data recheck @07709720 STILL
+  finds 59 dangling children[] refs (e.g. cain->hanoch_cain,
+  eber->joktan, terah->nahor_haran/haran, abram->ishmael); claim from
+  2026-08-19 persists at main source. _status banner text changed (no
+  "0 orphan references" overclaim in current banner). Owner-lane
+  canonical admission candidate; retiring would be false.
+- CI-GENEALOGY-SCOPE: claim (astra-ci 2026-12-07) named Deploy
+  Candidate + Deploy name-only-diff-in-if scope gating. At @07709720
+  deploy-candidate-contract.yml uses raw -z --no-renames diff with
+  mode=full default on uncertainty, and deploy.yml IndexNow delta
+  guards ref validity with fail-safe full-corpus fallback — but the
+  identical `git diff --name-only | grep -Eq` inside-if pattern
+  persists in interactive-audit.yml (lines 195, 204, 303, 312).
+  Mechanism defect class not extinguished repo-wide; left for owner lane.
+- GBS-GENEALOGY-RUN-TELESCOPING: spec-proposal token (include
+  pre-layout run decomposition in spec "upon decisions"); no owner
+  decision documented. Left.
+
+Canonical recount after repair: unresolved total 2182 -> 2165;
+genealogy-family 20 -> 3 (the three above). Repo-wide remainder stays
+the per-ID forensic backlog via matrix_coverage_contexts.py.
+
+Verdict: 17 sourced dispositions registered; 3 honestly left with
+recorded reasons. No canonical row or arithmetic changes (38/63).
+No Product PASS claimed (source checks at exact main SHA only).

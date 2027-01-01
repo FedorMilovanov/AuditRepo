@@ -9,3 +9,5 @@
 - Dec 24: documentation/rate card/Pro tier checks and external reports; paid-action clarification.
 - Dec 26: client request fields recorded; no backend proof.
 - Dec 27: consolidation and separation from PromptRepo autonomy. No new causal finding.
+
+- 2027-01-01 · [OA-017](OA-017-ATLAS.md) · После замечания владельца проведено сравнение рельефа и отменена визуальная приёмка W10. Отправлено обращение в поддержку.

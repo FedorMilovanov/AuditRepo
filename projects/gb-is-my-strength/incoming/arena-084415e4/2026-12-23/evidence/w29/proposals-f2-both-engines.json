@@ -1,0 +1,156 @@
+{
+ "passed": 0,
+ "failed": 6,
+ "results": [
+  {
+   "engine": "chromium",
+   "vp": {
+    "width": 390,
+    "height": 600
+   },
+   "geometry": {
+    "inView": true,
+    "summary": {
+     "y": 554.1,
+     "bottom": 598.1
+    },
+    "barH": 72,
+    "flowPad": 0,
+    "hitIsSummary": false,
+    "hitIsBtoc": true,
+    "hitCls": "mobile-btoc-section"
+   },
+   "tap": {
+    "scrollY": 0,
+    "beforeY": 34918,
+    "quizOpen": false
+   },
+   "ok": false
+  },
+  {
+   "engine": "chromium",
+   "vp": {
+    "width": 375,
+    "height": 667
+   },
+   "geometry": {
+    "inView": true,
+    "summary": {
+     "y": 620.8,
+     "bottom": 664.8
+    },
+    "barH": 72,
+    "flowPad": 0,
+    "hitIsSummary": false,
+    "hitIsBtoc": true,
+    "hitCls": "mobile-btoc-section"
+   },
+   "tap": {
+    "scrollY": 0,
+    "beforeY": 36268,
+    "quizOpen": false
+   },
+   "ok": false
+  },
+  {
+   "engine": "chromium",
+   "vp": {
+    "width": 320,
+    "height": 568
+   },
+   "geometry": {
+    "inView": true,
+    "summary": {
+     "y": 521.9,
+     "bottom": 565.9
+    },
+    "barH": 62,
+    "flowPad": 0,
+    "hitIsSummary": false,
+    "hitIsBtoc": false,
+    "hitCls": "[object SVGAnimatedString]"
+   },
+   "tap": {
+    "scrollY": 0,
+    "beforeY": 43156,
+    "quizOpen": false
+   },
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "vp": {
+    "width": 390,
+    "height": 600
+   },
+   "geometry": {
+    "inView": true,
+    "summary": {
+     "y": 554.8,
+     "bottom": 598.8
+    },
+    "barH": 72,
+    "flowPad": 0,
+    "hitIsSummary": false,
+    "hitIsBtoc": true,
+    "hitCls": "mobile-btoc-section"
+   },
+   "tap": {
+    "scrollY": 0,
+    "beforeY": 35135,
+    "quizOpen": false
+   },
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "vp": {
+    "width": 375,
+    "height": 667
+   },
+   "geometry": {
+    "inView": true,
+    "summary": {
+     "y": 622,
+     "bottom": 666
+    },
+    "barH": 72,
+    "flowPad": 0,
+    "hitIsSummary": false,
+    "hitIsBtoc": true,
+    "hitCls": "mobile-btoc-section"
+   },
+   "tap": {
+    "scrollY": 0,
+    "beforeY": 36460,
+    "quizOpen": false
+   },
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "vp": {
+    "width": 320,
+    "height": 568
+   },
+   "geometry": {
+    "inView": true,
+    "summary": {
+     "y": 522.4,
+     "bottom": 566.4
+    },
+    "barH": 62,
+    "flowPad": 0,
+    "hitIsSummary": false,
+    "hitIsBtoc": false,
+    "hitCls": "[object SVGAnimatedString]"
+   },
+   "tap": {
+    "scrollY": 0,
+    "beforeY": 43474,
+    "quizOpen": false
+   },
+   "ok": false
+  }
+ ]
+}

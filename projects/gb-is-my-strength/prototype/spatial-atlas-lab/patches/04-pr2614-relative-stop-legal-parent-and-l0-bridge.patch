@@ -1,0 +1,96 @@
+diff --git a/src/components/genealogy/DetailPanel.tsx b/src/components/genealogy/DetailPanel.tsx
+index 43238a26f..964b66841 100644
+--- a/src/components/genealogy/DetailPanel.tsx
++++ b/src/components/genealogy/DetailPanel.tsx
+@@ -116,7 +116,7 @@ function FamilyPath({ origin, people, relations, inspect, initialTarget }: {
+           {steps.map((edge, index) => {
+             const reverse = edge.from !== walk[index];
+             const arrow = edge.kind === 'spouse' ? 'и' : reverse ? '←' : '→';
+-            const reference = edge.evidence.refsStatus === 'editorially-reviewed' ? edge.evidence.refs[0] : null;
++            const reference = edge.evidence.refsStatus === 'editorially-reviewed' && edge.evidence.refs.length ? edge.evidence.refs.join(' · ') : null;
+             const type = edge.kind === 'legal-parent' ? 'Юридическая связь' :
+               edge.kind === 'spouse' ? 'Супруги' :
+               edge.evidence.confidence === 'certain-textual-genealogy' ? 'По родословной' :
+diff --git a/src/components/genealogy/SpatialAtlasView.tsx b/src/components/genealogy/SpatialAtlasView.tsx
+index 0431cbbc2..1744c7776 100644
+--- a/src/components/genealogy/SpatialAtlasView.tsx
++++ b/src/components/genealogy/SpatialAtlasView.tsx
+@@ -1401,7 +1401,7 @@ export function SpatialAtlasView({
+     const item = stops[index];
+     if (!item) return;
+     const zoom = Math.max(MIN_CAMERA_ZOOM, Math.min(
+-      Math.max(camera.zoom, 1.12), (stageSize.width - 24) / item.w, (stageSize.height - 24) / item.h,
++      Math.max(cameraRef.current.zoom, 1.12), (stageSize.width - 24) / item.w, (stageSize.height - 24) / item.h,
+     ));
+     const next = { zoom, x: cx - item.cx * zoom, y: cy - item.cy * zoom };
+     if (isLandscapeStage) {
+@@ -1410,7 +1410,7 @@ export function SpatialAtlasView({
+     }
+     pendingFlight.current = cameraRef.current;
+     setCamera(next);
+-  }, [stops, camera.zoom, stageSize, cx, cy, isLandscapeStage]);
++  }, [stops, stageSize, cx, cy, isLandscapeStage]);
+   const toggleFamilyExtent = () => {
+     if (nav.level !== 'l1' || nav.clusterId !== 'abraham-descendants') return;
+     if (stageMode !== 'desktop') { setLeftOpen(false); setRightOpen(false); }
+diff --git a/src/components/genealogy/spatialScene.ts b/src/components/genealogy/spatialScene.ts
+index fc3989723..c3de393f3 100644
+--- a/src/components/genealogy/spatialScene.ts
++++ b/src/components/genealogy/spatialScene.ts
+@@ -1572,18 +1572,49 @@ export function sceneStops(
+   return overview.anchors.flatMap(a => a.person ? [stop({ ...a, person: a.person })] : []);
+ }
+ 
+-// Navigation only follows recorded parent edges. Spacing, succession, legal
+-// links and shared surnames never establish a kinship. Preserve scene order.
++// Navigation follows recorded biological parent and explicit legal-parent edges
++// (never spouse links or spacing) and bridges skipped generations to the nearest visible stop.
+ export function relativeStop(
+   stops: ReturnType<typeof sceneStops>, relations: readonly RuntimeGenealogyRelation[],
+   id: string, key: string,
+ ): number {
+-  const edges = relations.filter(r => r.kind === 'parent');
+-  const parents = new Set(edges.filter(r => r.to === id).map(r => r.from));
+-  const nearest = (ids: Set<string>) => stops.findIndex(s => ids.has(s.person.id));
+-  if (key === 'ArrowUp') return nearest(parents);
+-  if (key === 'ArrowDown') return nearest(new Set(edges.filter(r => r.from === id).map(r => r.to)));
++  const stopIndexById = new Map<string, number>();
++  stops.forEach((s, idx) => {
++    if (!stopIndexById.has(s.person.id)) stopIndexById.set(s.person.id, idx);
++  });
++  const edges = relations.filter(r => r.kind === 'parent' || r.kind === 'legal-parent');
++  const parentsOf = new Map<string, string[]>();
++  const childrenOf = new Map<string, string[]>();
++  for (const e of edges) {
++    if (!parentsOf.has(e.to)) parentsOf.set(e.to, []);
++    parentsOf.get(e.to)!.push(e.from);
++    if (!childrenOf.has(e.from)) childrenOf.set(e.from, []);
++    childrenOf.get(e.from)!.push(e.to);
++  }
++  const nearestVisible = (adj: Map<string, string[]>) => {
++    const visited = new Set([id]);
++    let frontier = adj.get(id) ?? [];
++    while (frontier.length > 0) {
++      let best = -1;
++      const next: string[] = [];
++      for (const cand of frontier) {
++        if (visited.has(cand)) continue;
++        visited.add(cand);
++        const idx = stopIndexById.get(cand);
++        if (idx !== undefined && (best < 0 || idx < best)) best = idx;
++        for (const step of adj.get(cand) ?? []) {
++          if (!visited.has(step)) next.push(step);
++        }
++      }
++      if (best >= 0) return best;
++      frontier = next;
++    }
++    return -1;
++  };
++  if (key === 'ArrowUp') return nearestVisible(parentsOf);
++  if (key === 'ArrowDown') return nearestVisible(childrenOf);
+   if (key !== 'ArrowLeft' && key !== 'ArrowRight') return -1;
++  const parents = new Set(parentsOf.get(id) ?? []);
+   const siblings = new Set(edges.filter(r => parents.has(r.from)).map(r => r.to));
+   const start = stops.findIndex(s => s.person.id === id);
+   if (start < 0) return -1;
