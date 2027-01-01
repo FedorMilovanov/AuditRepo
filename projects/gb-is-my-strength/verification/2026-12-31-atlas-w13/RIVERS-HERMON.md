@@ -17,8 +17,8 @@
 | Окрестности Дамаска | День, F | [Было](rivers/damascus-original.png) | [Стало](rivers/damascus-detail.png) |
 | Окрестности Дамаска | Ночь, H | [Было](rivers/damascus-night-original.png) | [Стало](rivers/damascus-night-detail.png) |
 | Долина Нила | День, F | [Было](rivers/nile-original.png) | [Стало](rivers/nile-detail.png) |
-| Долина Нила | Ночь, H | [Было](rivers/nile-night-original.png) | [Стало](rivers/nile-night-detail.png) |
-| Нижний Евфрат | Ночь, H | [Было](rivers/ur-original.png) | [Стало](rivers/ur-detail.png) |
+| Долина Нила | Ночь, H | [Было](regions/nile-night-detail.png) | [Стало](rivers/nile-night-detail.png) |
+| Нижний Евфрат | Ночь, H | [Было](regions/ur-detail.png) | [Стало](rivers/ur-detail.png) |
 | Нижний Евфрат | День, F | [Было](rivers/ur-day-original.png) | [Стало](rivers/ur-day-detail.png) |
 
 ## Что изменилось в источниках

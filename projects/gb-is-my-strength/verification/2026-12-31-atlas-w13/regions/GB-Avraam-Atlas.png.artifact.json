@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "projects/gb-is-my-strength/verification/2026-12-31-atlas-w13/regions/GB-Avraam-Atlas.png",
+  "sha256": "abc8ef4bf34bcc065b53bed157adf52ba5c750bee67ebf2bc002672f8a2cd375",
+  "sizeBytes": 2151730,
+  "purpose": "Проверка рельефа при одинаковом масштабе. Харран, Нил, Кадеш и Ур.",
+  "provenance": "Сравнение кадров GB #2638 для W13 от 1 января 2027 г. Исходные пары снимков и ссылки на версии приведены в projects/gb-is-my-strength/verification/2026-12-31-atlas-w13/ATLAS-REGIONS.md.",
+  "retention": "Сохранять вместе с отчётом и исходными кадрами до замены проверенным набором сравнений и явного решения об архивировании."
+}

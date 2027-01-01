@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "projects/gb-is-my-strength/verification/2026-12-31-atlas-w13/canaan/GB-Avraam-Canaan.png",
+  "sha256": "e3b2593b2e8552981f2592e8b832b03d2e818ce51b1ba80a62e26aa55e9c0bb8",
+  "sizeBytes": 2107450,
+  "purpose": "Проверка рельефа при одинаковом масштабе. Галилея, Иудея и Негев.",
+  "provenance": "Сравнение кадров GB #2638 для W13 от 1 января 2027 г. Исходные пары снимков и ссылки на версии приведены в projects/gb-is-my-strength/verification/2026-12-31-atlas-w13/CANAAN.md.",
+  "retention": "Сохранять вместе с отчётом и исходными кадрами до замены проверенным набором сравнений и явного решения об архивировании."
+}
