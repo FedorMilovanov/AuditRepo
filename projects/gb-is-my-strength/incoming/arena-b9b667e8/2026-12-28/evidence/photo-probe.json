@@ -1,0 +1,116 @@
+[
+  {
+    "w": 320,
+    "h": 844,
+    "state": {
+      "focus": "BODY",
+      "focusClass": "has-app-search-map",
+      "imgTabIndex": -1,
+      "imgRole": null,
+      "imgAlt": "Золотая голова быка с лиры из Ура. U.12353, PG/1237, таблица 116. Иллюстрация из оцифрованного издания, Internet Archive Book Images."
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Оригинал ↗",
+        "className": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "→",
+        "className": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "×",
+        "className": "me-panel__close"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "↑",
+        "className": "me-panel__scroll-top"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Фото",
+        "className": "me-tab me-tab--active"
+      },
+      {
+        "tag": "DIV",
+        "text": "Зиккурат Ура, 20 сентября 2005 года.\n\nHardnfast · CC BY 3.0\n\nЗагрузить",
+        "className": "me-content"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Загрузить фото",
+        "className": ""
+      },
+      {
+        "tag": "A",
+        "text": "Оригинал ↗",
+        "className": ""
+      }
+    ],
+    "fixtures": [
+      "commons.wikimedia.org"
+    ],
+    "err": []
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "state": {
+      "focus": "BODY",
+      "focusClass": "has-app-search-map",
+      "imgTabIndex": -1,
+      "imgRole": null,
+      "imgAlt": "Золотая голова быка с лиры из Ура. U.12353, PG/1237, таблица 116. Иллюстрация из оцифрованного издания, Internet Archive Book Images."
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Оригинал ↗",
+        "className": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "→",
+        "className": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "×",
+        "className": "me-panel__close"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "↑",
+        "className": "me-panel__scroll-top"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Фото",
+        "className": "me-tab me-tab--active"
+      },
+      {
+        "tag": "DIV",
+        "text": "Зиккурат Ура, 20 сентября 2005 года.\n\nHardnfast · CC BY 3.0\n\nЗагрузить",
+        "className": "me-content"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Загрузить фото",
+        "className": ""
+      },
+      {
+        "tag": "A",
+        "text": "Оригинал ↗",
+        "className": ""
+      }
+    ],
+    "fixtures": [
+      "commons.wikimedia.org"
+    ],
+    "err": []
+  }
+]
