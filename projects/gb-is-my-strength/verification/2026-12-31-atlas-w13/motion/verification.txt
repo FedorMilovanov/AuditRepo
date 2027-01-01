@@ -1,0 +1,81 @@
+Motion on local page • d9a38551
+{"fps":120,"frames":11521,"checks":109345,"maxDrift":9.094947017729282e-13,"minHooves":2,"worstChange":2.128217836296244}
+1024 stable captions, ruler and 8 direct seeks
+390 stable captions, ruler and 8 direct seeks
+568 stable captions, ruler and 8 direct seeks
+Playing 1 → 2 peak 1.00 cached 2
+Playing 2 → 3 peak 1.00 cached 2
+Playing 3 → 4 peak 1.00 cached 2
+Playing 4 → 5 peak 1.00 cached 2
+Playing 5 → 6 peak 1.00 cached 2
+Playing 6 → 7 peak 1.00 cached 2
+Playing 7 → 8 peak 1.00 cached 2
+After a five-second stall, timeline change in tenths 1
+PASS 7 automatic transitions, 7 backwards, interrupted skip, seek and release
+
+Local page • d9a38551
+1440 900 8 views, start/end checked. Issues so far 0
+390 844 8 views, start/end checked. Issues so far 0
+320 568 8 views, start/end checked. Issues so far 0
+568 320 8 views, start/end checked. Issues so far 0
+844 390 8 views, start/end checked. Issues so far 0
+768 1024 8 views, start/end checked. Issues so far 0
+1024 768 8 views, start/end checked. Issues so far 0
+1280 720 8 views, start/end checked. Issues so far 0
+PASS 64 scenes, 128 placements, zoom, restore, theme, reduced motion, dossier and step return with recovery
+
+Dossier and static witnesses
+Avraam dossier witness: 324/324 states; failures=0; warnings=0
+Avraam static projection witness passed: 5 records.
+
+Portable file • d9a38551
+1440 900 8 views, start/end checked. Issues so far 0
+390 844 8 views, start/end checked. Issues so far 0
+320 568 8 views, start/end checked. Issues so far 0
+568 320 8 views, start/end checked. Issues so far 0
+844 390 8 views, start/end checked. Issues so far 0
+768 1024 8 views, start/end checked. Issues so far 0
+1024 768 8 views, start/end checked. Issues so far 0
+1280 720 8 views, start/end checked. Issues so far 0
+PASS 64 scenes, 128 placements, zoom, restore, theme, reduced motion, dossier and step return offline
+
+Touch emulation • d9a38551
+360 800 { dpr: 3, excess: 0, phase: 8, h: 441, w: 901, cache: 1, zoom: false }
+800 360 {
+  dpr: 3,
+  excess: 0,
+  phase: 129,
+  h: 388,
+  w: 1333,
+  cache: 1,
+  zoom: false
+}
+412 915 {
+  dpr: 3,
+  excess: 0,
+  phase: 249,
+  h: 498,
+  w: 1016,
+  cache: 1,
+  zoom: false
+}
+915 412 {
+  dpr: 3,
+  excess: 0,
+  phase: 369,
+  h: 408,
+  w: 1359,
+  cache: 1,
+  zoom: false
+}
+PASS touch and 3x rotation offline
+| Viewport | State | Offscreen labels | Label overlaps | Controls <44px | Verification failures | Console errors | Failed requests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| desktop-1920x1080 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1440x900 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1366x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| tablet-1024x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-430x932 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-390x844 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-360x800 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-360x740 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
