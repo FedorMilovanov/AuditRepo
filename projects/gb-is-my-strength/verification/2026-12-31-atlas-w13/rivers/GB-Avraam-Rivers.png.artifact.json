@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "projects/gb-is-my-strength/verification/2026-12-31-atlas-w13/rivers/GB-Avraam-Rivers.png",
+  "sha256": "eee6890bd6c0e62997cd84e5594cb4ddc95ac702fff45bb97fe445966ee8653d",
+  "sizeBytes": 2968290,
+  "purpose": "Проверка рельефа при одинаковом масштабе. Ермон, Дамаск, Нил и Евфрат.",
+  "provenance": "Сравнение кадров GB #2638 для W13 от 1 января 2027 г. Исходные пары снимков и ссылки на версии приведены в projects/gb-is-my-strength/verification/2026-12-31-atlas-w13/RIVERS-HERMON.md.",
+  "retention": "Сохранять вместе с отчётом и исходными кадрами до замены проверенным набором сравнений и явного решения об архивировании."
+}

@@ -1,0 +1,62 @@
+play-latest
+1440 900 8 views, start/end checked. Issues so far 0
+390 844 8 views, start/end checked. Issues so far 0
+320 568 8 views, start/end checked. Issues so far 0
+568 320 8 views, start/end checked. Issues so far 0
+844 390 8 views, start/end checked. Issues so far 0
+768 1024 8 views, start/end checked. Issues so far 0
+1024 768 8 views, start/end checked. Issues so far 0
+1280 720 8 views, start/end checked. Issues so far 0
+PASS 64 scenes, 128 placements, zoom, restore, theme, reduced motion, dossier and step return with recovery
+motion-latest
+{"fps":120,"frames":11521,"checks":109345,"maxDrift":9.094947017729282e-13,"minHooves":2,"worstChange":2.9855034731067462}
+1024 stable captions, ruler and 8 direct seeks
+390 stable captions, ruler and 8 direct seeks
+568 stable captions, ruler and 8 direct seeks
+Playing 1 → 2 peak 0.01 cached 2
+Playing 2 → 3 peak 0.00 cached 2
+Playing 3 → 4 peak 0.01 cached 2
+Playing 4 → 5 peak 0.01 cached 2
+Playing 5 → 6 peak 0.01 cached 2
+Playing 6 → 7 peak 0.01 cached 2
+Playing 7 → 8 peak 0.00 cached 2
+After a five-second stall, timeline change in tenths 2
+PASS 7 automatic transitions, 7 backwards, interrupted skip, seek and release
+play-offline
+1440 900 8 views, start/end checked. Issues so far 0
+390 844 8 views, start/end checked. Issues so far 0
+320 568 8 views, start/end checked. Issues so far 0
+568 320 8 views, start/end checked. Issues so far 0
+844 390 8 views, start/end checked. Issues so far 0
+768 1024 8 views, start/end checked. Issues so far 0
+1024 768 8 views, start/end checked. Issues so far 0
+1280 720 8 views, start/end checked. Issues so far 0
+PASS 64 scenes, 128 placements, zoom, restore, theme, reduced motion, dossier and step return offline
+motion-offline
+{"fps":120,"frames":11521,"checks":109345,"maxDrift":9.094947017729282e-13,"minHooves":2,"worstChange":2.9855034731067462}
+1024 stable captions, ruler and 8 direct seeks
+390 stable captions, ruler and 8 direct seeks
+568 stable captions, ruler and 8 direct seeks
+Playing 1 → 2 peak 0.01 cached 2
+Playing 2 → 3 peak 0.00 cached 2
+Playing 3 → 4 peak 0.01 cached 2
+Playing 4 → 5 peak 0.01 cached 2
+Playing 5 → 6 peak 0.01 cached 2
+Playing 6 → 7 peak 0.01 cached 2
+Playing 7 → 8 peak 0.00 cached 2
+After a five-second stall, timeline change in tenths 1
+PASS 7 automatic transitions, 7 backwards, interrupted skip, seek and release
+dossier-witness
+Avraam dossier witness: 324/324 states; failures=0; warnings=0
+static-projection-witness
+Avraam static projection witness passed: 5 records.
+reference-baseline
+Capturing desktop-1920x1080...
+Capturing desktop-1440x900...
+Capturing desktop-1366x768...
+Capturing tablet-1024x768...
+Capturing mobile-430x932...
+Capturing mobile-390x844...
+Capturing mobile-360x800...
+Capturing mobile-360x740...
+Avraam baseline captured: 8/8 viewports; verificationFailures=0; output=local-baseline

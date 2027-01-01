@@ -1,0 +1,1549 @@
+{
+  "registryDigest": "12d92a0a3702288b39c15d9a8224d8d99ce26967031f5934cc18dc472f4f7ebd",
+  "cards": 144,
+  "uniquePlaces": 123,
+  "registeredWithGeo": 105,
+  "byMap": {
+    "avraam": {
+      "cards": 22,
+      "geo": 21,
+      "overview": 7,
+      "multiple-records": 11,
+      "match": 18,
+      "review": 4,
+      "detail": 14,
+      "area": 4,
+      "no-point": 4,
+      "missing": 1
+    },
+    "early-church": {
+      "cards": 11,
+      "geo": 10,
+      "detail": 8,
+      "missing": 1,
+      "review": 1,
+      "overview": 2
+    },
+    "ishod": {
+      "cards": 11,
+      "geo": 11,
+      "overview": 8,
+      "multiple-records": 11,
+      "authority-no-point": 1,
+      "review": 3,
+      "detail": 3
+    },
+    "maccabim": {
+      "cards": 12,
+      "geo": 12,
+      "detail": 10,
+      "overview": 2,
+      "review": 3,
+      "multiple-records": 1
+    },
+    "melachim": {
+      "cards": 17,
+      "geo": 17,
+      "detail": 16,
+      "multiple-records": 3,
+      "overview": 1,
+      "review": 1,
+      "area": 1
+    },
+    "nachalo": {
+      "cards": 9,
+      "missing": 4,
+      "review": 4,
+      "geo": 5,
+      "overview": 5,
+      "multiple-records": 1
+    },
+    "pavel": {
+      "cards": 10,
+      "geo": 10,
+      "overview": 4,
+      "outside": 5,
+      "detail": 1
+    },
+    "revelation": {
+      "cards": 7,
+      "geo": 7,
+      "overview": 7
+    },
+    "shoftim": {
+      "cards": 12,
+      "geo": 12,
+      "detail": 12,
+      "multiple-records": 4
+    },
+    "shvatim": {
+      "cards": 18,
+      "missing": 12,
+      "area": 13,
+      "geo": 6,
+      "detail": 6,
+      "role-mismatch": 1,
+      "multiple-records": 1
+    },
+    "yeshua": {
+      "cards": 15,
+      "geo": 15,
+      "detail": 15,
+      "multiple-records": 3,
+      "area": 1
+    }
+  },
+  "records": [
+    {
+      "map": "avraam",
+      "local": "ur",
+      "placeId": "ur",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        1710,
+        897
+      ],
+      "w13XY": [
+        1578.193,
+        1008.417
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "urfa",
+      "placeId": "urfa",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [
+        "review"
+      ],
+      "legacyXY": [
+        979,
+        159
+      ],
+      "w13XY": [
+        974.113,
+        398.155
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "harran",
+      "placeId": "harran",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [],
+      "legacyXY": [
+        1003,
+        194
+      ],
+      "w13XY": [
+        994.012,
+        427.05
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "damascus",
+      "placeId": "damascus",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [],
+      "legacyXY": [
+        731,
+        594
+      ],
+      "w13XY": [
+        768.789,
+        757.352
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "shechem",
+      "placeId": "shechem",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [],
+      "legacyXY": [
+        628,
+        748
+      ],
+      "w13XY": [
+        684.161,
+        885.156
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "bethel",
+      "placeId": "bethel",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        624,
+        782
+      ],
+      "w13XY": [
+        680.81,
+        913.802
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "egypt",
+      "placeId": "egypt",
+      "coverage": "overview",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ],
+      "w13": "no-point"
+    },
+    {
+      "map": "avraam",
+      "local": "hebron",
+      "placeId": "mamre",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        610,
+        829
+      ],
+      "w13XY": [
+        669.571,
+        949.877
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "dan",
+      "placeId": "dan",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [],
+      "legacyXY": [
+        665,
+        625
+      ],
+      "w13XY": [
+        714.73,
+        783.17
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "hovah",
+      "placeId": "hovah",
+      "coverage": "detail",
+      "registryType": "region",
+      "flags": [
+        "multiple-records",
+        "area"
+      ],
+      "w13": "no-point"
+    },
+    {
+      "map": "avraam",
+      "local": "salem",
+      "placeId": "salem-moriah",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "review"
+      ],
+      "legacyXY": [
+        623,
+        800
+      ],
+      "w13XY": [
+        680.214,
+        928.194
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "sodom",
+      "placeId": "sodom",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        658,
+        866
+      ],
+      "w13XY": [
+        697.979,
+        984.16
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "hammam",
+      "placeId": "hammam",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "review"
+      ],
+      "legacyXY": [
+        667,
+        818
+      ],
+      "w13XY": [
+        716.581,
+        921.986
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "zoar",
+      "placeId": "zoar",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        652,
+        893
+      ],
+      "w13XY": [
+        701.154,
+        1001.061
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "gerar",
+      "placeId": "gerar",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        561,
+        847
+      ],
+      "w13XY": [
+        628.363,
+        967.059
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "beersheba",
+      "placeId": "beersheba",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        584,
+        864
+      ],
+      "w13XY": [
+        647.721,
+        980.591
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "kadesh",
+      "placeId": "kadesh-barnea",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records",
+        "review"
+      ],
+      "legacyXY": [
+        542,
+        934
+      ],
+      "w13XY": [
+        613.14,
+        1039.335
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "shur",
+      "placeId": "shur",
+      "coverage": "overview",
+      "registryType": "region",
+      "flags": [
+        "multiple-records",
+        "area"
+      ],
+      "w13": "no-point"
+    },
+    {
+      "map": "avraam",
+      "local": "lahairoi",
+      "placeId": "lahairoi",
+      "coverage": "detail",
+      "registryType": "spring",
+      "flags": [
+        "multiple-records"
+      ],
+      "legacyXY": [
+        524,
+        924
+      ],
+      "w13XY": [
+        605.797,
+        1035.477
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "babylon",
+      "placeId": "babylon",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [],
+      "legacyXY": [
+        1543,
+        708
+      ],
+      "w13XY": [
+        1439.227,
+        852.678
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "mari",
+      "placeId": "mari",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [],
+      "legacyXY": [
+        1190,
+        468
+      ],
+      "w13XY": [
+        1147.36,
+        654.835
+      ],
+      "registryDeltaUnits": 0.0
+    },
+    {
+      "map": "avraam",
+      "local": "paran-region",
+      "placeId": "paran",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ],
+      "w13": "no-point"
+    },
+    {
+      "map": "early-church",
+      "local": "jerusalem_upper",
+      "placeId": "jerusalem-upper-room",
+      "coverage": "detail",
+      "registryType": "structure",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "temple_early",
+      "placeId": "temple-beautiful-gate",
+      "coverage": "detail",
+      "registryType": "sanctuary",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "solomons_porch",
+      "placeId": "solomons-porch",
+      "coverage": "detail",
+      "registryType": "sanctuary",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "gaza_road",
+      "placeId": "gaza-road",
+      "coverage": "missing",
+      "registryType": "road",
+      "flags": [
+        "review"
+      ]
+    },
+    {
+      "map": "early-church",
+      "local": "samaria_philip",
+      "placeId": "samaria",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "lydda",
+      "placeId": "lydda",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "joppa",
+      "placeId": "joppa",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "caesarea_cornelius",
+      "placeId": "caesarea-cornelius",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "damascus",
+      "placeId": "damascus",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "tarsus",
+      "placeId": "tarsus",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "early-church",
+      "local": "antioch_church",
+      "placeId": "antioch",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "ishod",
+      "local": "rameses",
+      "placeId": "rameses",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "succoth",
+      "placeId": "succoth",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "etham",
+      "placeId": "etham",
+      "coverage": "overview",
+      "registryType": "camp",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "pihahiroth",
+      "placeId": "pihahiroth",
+      "coverage": "overview",
+      "registryType": "camp",
+      "flags": [
+        "multiple-records",
+        "authority-no-point"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "marah",
+      "placeId": "marah",
+      "coverage": "overview",
+      "registryType": "spring",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "elim",
+      "placeId": "elim",
+      "coverage": "overview",
+      "registryType": "spring",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "rephidim",
+      "placeId": "rephidim",
+      "coverage": "overview",
+      "registryType": "camp",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "sinai",
+      "placeId": "mount-sinai",
+      "coverage": "overview",
+      "registryType": "mountain",
+      "flags": [
+        "multiple-records",
+        "review"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "kadesh_barnea",
+      "placeId": "kadesh-barnea",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records",
+        "review"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "aaron_mount",
+      "placeId": "aaron-mount",
+      "coverage": "detail",
+      "registryType": "mountain",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "ishod",
+      "local": "plains_moab",
+      "placeId": "plains-moab",
+      "coverage": "detail",
+      "registryType": "camp",
+      "flags": [
+        "multiple-records",
+        "review"
+      ]
+    },
+    {
+      "map": "maccabim",
+      "local": "tyre",
+      "placeId": "tyre",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "jerusalem_meet",
+      "placeId": "jerusalem",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "alexandria",
+      "placeId": "alexandria",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "modiin",
+      "placeId": "modiin",
+      "coverage": "detail",
+      "registryType": "town",
+      "flags": [
+        "review"
+      ]
+    },
+    {
+      "map": "maccabim",
+      "local": "antioch_syria",
+      "placeId": "antioch",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "beth_horon",
+      "placeId": "beth-horon",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "emmaus",
+      "placeId": "emmaus",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records",
+        "review"
+      ]
+    },
+    {
+      "map": "maccabim",
+      "local": "beth_zur",
+      "placeId": "beth-zur",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "beit_shean",
+      "placeId": "beit-shean",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "samaria_hasm",
+      "placeId": "samaria",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "gerasa",
+      "placeId": "gerasa",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "maccabim",
+      "local": "masada",
+      "placeId": "masada",
+      "coverage": "detail",
+      "registryType": "structure",
+      "flags": [
+        "review"
+      ]
+    },
+    {
+      "map": "melachim",
+      "local": "jerusalem_kings",
+      "placeId": "jerusalem",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "gibeah",
+      "placeId": "gibeah",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "melachim",
+      "local": "hebron_kings",
+      "placeId": "hebron",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "shechem_kings",
+      "placeId": "shechem",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "samaria",
+      "placeId": "samaria",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "carmel",
+      "placeId": "carmel",
+      "coverage": "detail",
+      "registryType": "mountain",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "bethel_kings",
+      "placeId": "bethel",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "melachim",
+      "local": "dan_kings",
+      "placeId": "dan",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "gezer",
+      "placeId": "gezer",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "megiddo_kings",
+      "placeId": "megiddo",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "hazor_kings",
+      "placeId": "hazor",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "lachish",
+      "placeId": "lachish",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "mizpah_judah",
+      "placeId": "mizpah-judah",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "melachim",
+      "local": "babylon",
+      "placeId": "babylon",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "jezreel",
+      "placeId": "jezreel",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "kir_haraseth",
+      "placeId": "kir-haraseth",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "melachim",
+      "local": "syria_aram",
+      "placeId": "syria-aram",
+      "coverage": "detail",
+      "registryType": "region",
+      "flags": [
+        "review",
+        "area"
+      ]
+    },
+    {
+      "map": "nachalo",
+      "local": "eden",
+      "placeId": "eden",
+      "coverage": "missing",
+      "registryType": "garden",
+      "flags": [
+        "review"
+      ]
+    },
+    {
+      "map": "nachalo",
+      "local": "ararat",
+      "placeId": "ararat",
+      "coverage": "missing",
+      "registryType": "mountain",
+      "flags": [
+        "review"
+      ]
+    },
+    {
+      "map": "nachalo",
+      "local": "nineveh",
+      "placeId": "nineveh",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "nachalo",
+      "local": "calah",
+      "placeId": "calah",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "nachalo",
+      "local": "akkad",
+      "placeId": "akkad",
+      "coverage": "missing",
+      "registryType": "city",
+      "flags": [
+        "review"
+      ]
+    },
+    {
+      "map": "nachalo",
+      "local": "babylon",
+      "placeId": "babylon",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "nachalo",
+      "local": "uruk-city",
+      "placeId": "uruk-city",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "nachalo",
+      "local": "ur",
+      "placeId": "ur",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "nachalo",
+      "local": "resen",
+      "placeId": "resen",
+      "coverage": "missing",
+      "registryType": "city",
+      "flags": [
+        "review"
+      ]
+    },
+    {
+      "map": "pavel",
+      "local": "antioch",
+      "placeId": "antioch",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "cyprus",
+      "placeId": "salamis",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "iconium",
+      "placeId": "iconium",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "philippi",
+      "placeId": "philippi",
+      "coverage": "outside",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "thessalonica",
+      "placeId": "thessalonica",
+      "coverage": "outside",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "athens",
+      "placeId": "athens-areopagus",
+      "coverage": "outside",
+      "registryType": "mountain",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "corinth",
+      "placeId": "corinth",
+      "coverage": "outside",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "ephesus",
+      "placeId": "ephesus",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "jerusalem",
+      "placeId": "jerusalem",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "pavel",
+      "local": "rome",
+      "placeId": "rome",
+      "coverage": "outside",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "revelation",
+      "local": "ephesus_rev",
+      "placeId": "ephesus",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "revelation",
+      "local": "smyrna",
+      "placeId": "smyrna",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "revelation",
+      "local": "pergamon",
+      "placeId": "pergamon",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "revelation",
+      "local": "thyatira",
+      "placeId": "thyatira",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "revelation",
+      "local": "sardis",
+      "placeId": "sardis",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "revelation",
+      "local": "philadelphia",
+      "placeId": "philadelphia",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "revelation",
+      "local": "laodicea",
+      "placeId": "laodicea",
+      "coverage": "overview",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "shiloh",
+      "placeId": "shiloh",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "hazor",
+      "placeId": "hazor",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "megiddo",
+      "placeId": "megiddo",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "tabor",
+      "placeId": "tabor",
+      "coverage": "detail",
+      "registryType": "mountain",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "ophrah",
+      "placeId": "ophrah",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "shoftim",
+      "local": "harod",
+      "placeId": "harod",
+      "coverage": "detail",
+      "registryType": "spring",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "kishon",
+      "placeId": "kishon",
+      "coverage": "detail",
+      "registryType": "river",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "shoftim",
+      "local": "timnah",
+      "placeId": "timnah",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "shoftim",
+      "local": "gaza",
+      "placeId": "gaza",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "sorek",
+      "placeId": "sorek",
+      "coverage": "detail",
+      "registryType": "valley",
+      "flags": []
+    },
+    {
+      "map": "shoftim",
+      "local": "mizpah_gilead",
+      "placeId": "mizpah-gilead",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "shoftim",
+      "local": "hebron",
+      "placeId": "hebron",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shvatim",
+      "local": "judah",
+      "placeId": "judah",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "ephraim",
+      "placeId": "ephraim",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "manasseh_n",
+      "placeId": "manasseh-n",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "manasseh_e",
+      "placeId": "manasseh-e",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "benjamin",
+      "placeId": "benjamin",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "dan",
+      "placeId": "dan",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "area",
+        "role-mismatch"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "simeon",
+      "placeId": "simeon",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "issachar",
+      "placeId": "issachar",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "zebulun",
+      "placeId": "zebulun",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "naphtali",
+      "placeId": "naphtali",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "asher",
+      "placeId": "asher",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "gad",
+      "placeId": "gad",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "reuben",
+      "placeId": "reuben",
+      "coverage": "missing",
+      "registryType": "region",
+      "flags": [
+        "area"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "jericho",
+      "placeId": "jericho",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shvatim",
+      "local": "ai",
+      "placeId": "ai",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "shvatim",
+      "local": "gibeon",
+      "placeId": "gibeon",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shvatim",
+      "local": "hazor_conquest",
+      "placeId": "hazor",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "shvatim",
+      "local": "mount_ebal",
+      "placeId": "mount-ebal",
+      "coverage": "detail",
+      "registryType": "mountain",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "bethlehem",
+      "placeId": "bethlehem",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "nazareth",
+      "placeId": "nazareth",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "jerusalem_temple",
+      "placeId": "jerusalem-temple",
+      "coverage": "detail",
+      "registryType": "sanctuary",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "jordan_baptism",
+      "placeId": "bethany-beyond-jordan",
+      "coverage": "detail",
+      "registryType": "region",
+      "flags": [
+        "multiple-records",
+        "area"
+      ]
+    },
+    {
+      "map": "yeshua",
+      "local": "capernaum",
+      "placeId": "capernaum",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "yeshua",
+      "local": "sea_galilee",
+      "placeId": "sea-galilee",
+      "coverage": "detail",
+      "registryType": "lake",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "mount_beatitudes",
+      "placeId": "mount-beatitudes",
+      "coverage": "detail",
+      "registryType": "mountain",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "nain",
+      "placeId": "nain",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "caesarea_philippi",
+      "placeId": "caesarea-philippi",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "jericho",
+      "placeId": "jericho-nt",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "bethany",
+      "placeId": "bethany",
+      "coverage": "detail",
+      "registryType": "city",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "jerusalem_passion",
+      "placeId": "jerusalem-upper-room",
+      "coverage": "detail",
+      "registryType": "structure",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "gethsemane",
+      "placeId": "gethsemane",
+      "coverage": "detail",
+      "registryType": "garden",
+      "flags": []
+    },
+    {
+      "map": "yeshua",
+      "local": "golgotha",
+      "placeId": "golgotha",
+      "coverage": "detail",
+      "registryType": "mountain",
+      "flags": [
+        "multiple-records"
+      ]
+    },
+    {
+      "map": "yeshua",
+      "local": "tomb",
+      "placeId": "resurrection-tomb",
+      "coverage": "detail",
+      "registryType": "structure",
+      "flags": []
+    }
+  ]
+}

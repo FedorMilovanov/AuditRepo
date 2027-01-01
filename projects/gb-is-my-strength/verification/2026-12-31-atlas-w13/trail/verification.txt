@@ -1,0 +1,45 @@
+1440 900 8 views, start/end checked. Issues so far 0
+390 844 8 views, start/end checked. Issues so far 0
+320 568 8 views, start/end checked. Issues so far 0
+568 320 8 views, start/end checked. Issues so far 0
+844 390 8 views, start/end checked. Issues so far 0
+768 1024 8 views, start/end checked. Issues so far 0
+1024 768 8 views, start/end checked. Issues so far 0
+1280 720 8 views, start/end checked. Issues so far 0
+PASS 64 scenes, 128 placements, zoom, restore, theme, reduced motion, dossier and step return with recovery
+1440 900 8 views, start/end checked. Issues so far 0
+390 844 8 views, start/end checked. Issues so far 0
+320 568 8 views, start/end checked. Issues so far 0
+568 320 8 views, start/end checked. Issues so far 0
+844 390 8 views, start/end checked. Issues so far 0
+768 1024 8 views, start/end checked. Issues so far 0
+1024 768 8 views, start/end checked. Issues so far 0
+1280 720 8 views, start/end checked. Issues so far 0
+PASS 64 scenes, 128 placements, zoom, restore, theme, reduced motion, dossier and step return offline
+MapEngine Intro focus contract: PASS (6 cases)
+PASS avraam 390x844 [shared-engine fixture]: 22 markers and 0 outlines before/after zoom; negative controls detected
+PASS avraam 1280x900 [shared-engine fixture]: 22 markers and 0 outlines before/after zoom; negative controls detected
+PASS early-church 390x844 [shared-engine fixture]: 11 markers and 0 outlines before/after zoom; negative controls detected
+PASS early-church 1280x900 [shared-engine fixture]: 11 markers and 0 outlines before/after zoom; negative controls detected
+PASS ishod 390x844 [shared-engine fixture]: 11 markers and 0 outlines before/after zoom; negative controls detected
+PASS ishod 1280x900 [shared-engine fixture]: 11 markers and 0 outlines before/after zoom; negative controls detected
+PASS maccabim 390x844 [shared-engine fixture]: 12 markers and 0 outlines before/after zoom; negative controls detected
+PASS maccabim 1280x900 [shared-engine fixture]: 12 markers and 0 outlines before/after zoom; negative controls detected
+PASS melachim 390x844 [shared-engine fixture]: 17 markers and 0 outlines before/after zoom; negative controls detected
+PASS melachim 1280x900 [shared-engine fixture]: 17 markers and 0 outlines before/after zoom; negative controls detected
+PASS nachalo 390x844 [shared-engine fixture]: 9 markers and 0 outlines before/after zoom; negative controls detected
+PASS nachalo 1280x900 [shared-engine fixture]: 9 markers and 0 outlines before/after zoom; negative controls detected
+PASS pavel 390x844 [shared-engine fixture]: 10 markers and 0 outlines before/after zoom; negative controls detected
+PASS pavel 1280x900 [shared-engine fixture]: 10 markers and 0 outlines before/after zoom; negative controls detected
+PASS revelation 390x844 [shared-engine fixture]: 7 markers and 0 outlines before/after zoom; negative controls detected
+PASS revelation 1280x900 [shared-engine fixture]: 7 markers and 0 outlines before/after zoom; negative controls detected
+PASS shoftim 390x844 [shared-engine fixture]: 12 markers and 0 outlines before/after zoom; negative controls detected
+PASS shoftim 1280x900 [shared-engine fixture]: 12 markers and 0 outlines before/after zoom; negative controls detected
+PASS shvatim 390x844 [shared-engine fixture]: 5 markers and 13 outlines before/after zoom; negative controls detected
+PASS shvatim 1280x900 [shared-engine fixture]: 5 markers and 13 outlines before/after zoom; negative controls detected
+PASS yeshua 390x844 [shared-engine fixture]: 15 markers and 0 outlines before/after zoom; negative controls detected
+PASS yeshua 1280x900 [shared-engine fixture]: 15 markers and 0 outlines before/after zoom; negative controls detected
+PASS runtime placement: 262 marker and 26 outline/viewport cases; browser 140.0.7339.0
+Avraam dossier witness: 324/324 states; failures=0; warnings=0
+Avraam static projection witness passed: 5 records.
+Avraam baseline captured: 8/8 viewports; verificationFailures=0

@@ -1,0 +1,91 @@
+--- a/atlas-edition.js
++++ b/atlas-edition.js
+@@ -35,5 +35,6 @@
+     };
+   },
+-  afterCreate({instance, route, resources}) {
++  async afterCreate({instance, route, resources}) {
++    await mapProof.verifyTerrain(resources.study,7);
+     attachEdition(instance, route, resources.study);
+     document.getElementById('recovery')?.remove();
+@@ -105,5 +106,5 @@
+    ['ur','Ур Халдейский · южная версия','11:31',0],
+    ['harran','Харран','11:31–32',0],
+-   ['shechem','Сихем · дубрава Море','12:6–7',1],
++   ['shechem','Сихем · дубрава Море','12:4–7',1],
+    ['bethel','Между Бет-Элем и Гаем','12:8',1],
+    ['negev','Негев · область','12:9',1],
+@@ -133,5 +134,5 @@
+   }
+   function endJourney(){
+-   journey.hidden=true;current=-1;delete main.dataset.travel
++   leaf.leave();journey.hidden=true;current=-1;delete main.dataset.travel
+    if(begin.textContent!==beginLabel)begin.textContent=beginLabel
+    clearStop()
+@@ -141,5 +142,5 @@
+    leaveComparison();document.querySelector("#brief").textContent=notes[i];journey.style.setProperty("--done",100*(i+1)/sequence.length+"%")
+    const [id,label,ref,chapter]=sequence[i]
+-   illustrate(i)
++   illustrate(i);leaf.visit(i)
+    closeDossier();if(current<0){if(main.dataset.activeStory!=='main')map.setStory('main')}
+    clearStop()
+@@ -158,5 +159,5 @@
+    // Measure after the new heading and reference have wrapped on narrow screens.
+    const ratio=main.clientWidth/main.clientHeight
+-   map.flyTo(x,y-(innerWidth<=560?32:0),Math.max(w,260*ratio),420,{avoidControls:true})
++   map.flyTo(x,y-(innerWidth<=560?32:0),id==='shechem'?Math.max(201,165*ratio):Math.max(w,260*ratio),matchMedia('(prefers-reduced-motion: reduce)').matches?0:420,{avoidControls:true})
+    document.querySelector('#jump').onclick=()=>{if(place)map.open(place.id);else{dlg.showModal();document.querySelectorAll('#steps section')[chapter].scrollIntoView()}}
+   }
+@@ -175,5 +176,5 @@
+    'Фарра выводит семью из Ура. Цель пути уже названа — земля Ханаанская.',
+    'Семья останавливается в Харране. Отсюда Аврам отправится в Ханаан.',
+-   'У дубравы Море Аврам получает обещание о земле и строит жертвенник.',
++   'Аврам выходит из Харрана с Сарой и Лотом. У Сихема Бог обещает его потомству эту землю. Аврам строит жертвенник.',
+    'Точка обозначает возможное место Вефиля. Шатёр стоял восточнее, между Вефилем и Гаем. Точное место неизвестно.',
+    'Аврам снимает шатёр и продолжает путь на юг.',
+@@ -834,5 +835,6 @@
+    const stroke=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    stroke.setAttribute('aria-hidden','true');layer.append(stroke)
+-   let illustrations=true,clean=false,selected=null,frame,settle
++   let illustrations=false,clean=false,selected=null,frame,settle
++   setIllustrations(false)
+    const restore=document.createElement('button')
+    restore.id='restoreFrame';restore.textContent='‹ Прежний вид';restore.hidden=true
+@@ -913,8 +915,9 @@
+     main.classList.toggle("no-etchings",!value)
+    }
+-   function setClean(value){
+-    if(value){endJourney();leaveComparison();closeDossier();restore.hidden=true;selected=null}
+-    clean=value;main.classList.toggle('bare',clean);document.body.classList.toggle('bare-mode',clean)
+-    menu.textContent=clean?'Музей +':'Музей'
++   function setClean(value,keepReading=false){
++    main.toggleAttribute('data-terrain-only',value && keepReading)
++    if(value&&!keepReading){endJourney();leaveComparison();closeDossier();restore.hidden=true;selected=null}
++    clean=value;main.classList.toggle('bare',clean);document.body.classList.toggle('bare-mode',clean&&!keepReading)
++    menu.textContent=clean&&!keepReading?'Музей +':'Музей'
+     layout()
+    }
+@@ -969,5 +972,10 @@
+     show()
+    }
+-   menu.onclick=()=>clean?setClean(false):shelf()
++   menu.onclick=()=>{
++    if(!clean)return shelf()
++    const preview=main.hasAttribute('data-terrain-only')
++    setClean(false)
++    if(preview)shelf()
++   }
+    get('shelf').onclick=shelf;get('dismiss').onclick=()=>dialog.close()
+    function revealLayers(id){
+@@ -1199,8 +1207,10 @@
+    }).observe(main)
+   }
++  const leaf=mapProof.attach({main,journey,frieze,sequence,map,collection})
++  travel(2)
+   let screenArt=null
+   window.addEventListener('beforeprint',()=>{
+    if(screenArt===null)screenArt=chosen
+-   art(5);ruler();main.append(document.querySelector('#ruler'))
++   leaf.pause();art(5);ruler();main.append(document.querySelector('#ruler'))
+   })
+   window.addEventListener('afterprint',()=>{

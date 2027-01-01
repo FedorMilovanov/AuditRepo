@@ -1,0 +1,66 @@
+[
+  {
+    "map": "avraam",
+    "story": "lot",
+    "mode": "timeline",
+    "place": "bethel",
+    "stage": "Этап 4 · водораздел Иудейских гор",
+    "active": 3
+  },
+  {
+    "map": "avraam",
+    "story": "lot",
+    "mode": "dot",
+    "place": "bethel",
+    "stage": "Этап 4 · водораздел Иудейских гор",
+    "active": 3
+  },
+  {
+    "map": "avraam",
+    "story": "lot",
+    "mode": "tour",
+    "place": "bethel",
+    "stage": "Этап 4 · водораздел Иудейских гор",
+    "active": 3
+  },
+  {
+    "map": "avraam",
+    "story": "main",
+    "mode": "main",
+    "place": "bethel",
+    "stage": "Этап 2 · водораздел Иудейских гор",
+    "active": 1
+  },
+  {
+    "map": "melachim",
+    "story": "judah",
+    "mode": "timeline",
+    "place": "jerusalem_kings",
+    "stage": "Этап 4 · Столица Иудеи",
+    "active": 3
+  },
+  {
+    "map": "melachim",
+    "story": "judah",
+    "mode": "dot",
+    "place": "jerusalem_kings",
+    "stage": "Этап 4 · Столица Иудеи",
+    "active": 3
+  },
+  {
+    "map": "melachim",
+    "story": "judah",
+    "mode": "tour",
+    "place": "jerusalem_kings",
+    "stage": "Этап 4 · Столица Иудеи",
+    "active": 3
+  },
+  {
+    "map": "melachim",
+    "story": "main",
+    "mode": "main",
+    "place": "jerusalem_kings",
+    "stage": "Этап 2 · Столица Иудеи",
+    "active": 1
+  }
+]

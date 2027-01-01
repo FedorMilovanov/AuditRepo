@@ -1,0 +1,140 @@
+{
+  "head": "85d6bf67c95bb1f201dde68428329dc48015eef7",
+  "previous": "1fc5cf7f8fddf0bc700cafc871649338274b8c13",
+  "verification": {
+    "W13": 65,
+    "chromeSharedChecks": 222,
+    "chromeSharedFailures": 0,
+    "chromiumStatic": [
+      {
+        "name": "nojs-desktop-1440x900",
+        "failures": [],
+        "text": 11910
+      },
+      {
+        "name": "nojs-mobile-390x844",
+        "failures": [],
+        "text": 11896
+      },
+      {
+        "name": "print-desktop-1440x900",
+        "failures": [],
+        "text": 11910
+      },
+      {
+        "name": "print-mobile-390x844",
+        "failures": [],
+        "text": 11896
+      },
+      {
+        "name": "print-a4-pdf",
+        "failures": [],
+        "bytes": 166295
+      }
+    ],
+    "reference": {
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          360,
+          740
+        ]
+      ],
+      "failures": 0
+    },
+    "dossiers": {
+      "headSha": "85d6bf67c95bb1f201dde68428329dc48015eef7",
+      "failures": [],
+      "warnings": [],
+      "expectedStates": 324,
+      "actualStates": 324,
+      "contrastSummary": {
+        "samples": 654,
+        "minimum": 11.378,
+        "maximum": 11.378,
+        "invalid": 0
+      },
+      "devices": [
+        {
+          "viewport": "desktop-1440x900",
+          "count": 162
+        },
+        {
+          "viewport": "mobile-390x844",
+          "count": 162
+        }
+      ]
+    }
+  },
+  "terrainWitness": {
+    "wide": [
+      "1440-H 660.8043478260871 860.5424415187314 72 49.9375 changed pixels in central crop 0.790",
+      "1440-F 660.8043478260871 860.5424415187314 72 49.9375 changed pixels in central crop 0.860",
+      "galilee-1440-H 671.5434782608693 801.9351935817298 72 49.9375 changed pixels in central crop 0.703",
+      "galilee-1440-F 671.5434782608693 801.9351935817298 72 49.9375 changed pixels in central crop 0.758",
+      "judea-1440-H 643.4565217391305 926.5371576830863 72 49.9375 changed pixels in central crop 0.627",
+      "judea-1440-F 643.4565217391305 926.5371576830863 72 49.9375 changed pixels in central crop 0.692",
+      "dead-sea-1440-H 662.8695652173914 915.7022042829685 72 49.9375 changed pixels in central crop 0.582",
+      "dead-sea-1440-F 662.8695652173914 915.7022042829685 72 49.9375 changed pixels in central crop 0.635",
+      "negev-1440-H 615.7826086956521 958.5495200016167 72 49.9375 changed pixels in central crop 0.426",
+      "negev-1440-F 615.7826086956521 958.5495200016167 72 49.9375 changed pixels in central crop 0.433"
+    ],
+    "phone": [
+      "2x phone: no regional detail requests, local sheets released",
+      "390-H 660.8043478260871 822.3727299802698 72 126.27692307692308 changed pixels in central crop 0.457",
+      "390-F 660.8043478260871 822.3727299802698 72 126.27692307692308 changed pixels in central crop 0.498",
+      "galilee-390-H 671.5434782608693 763.7654820432682 72 126.27692307692308 changed pixels in central crop 0.601",
+      "galilee-390-F 671.5434782608693 763.7654820432682 72 126.27692307692308 changed pixels in central crop 0.652",
+      "judea-390-H 643.4565217391305 888.3674461446248 72 126.27692307692308 changed pixels in central crop 0.479",
+      "judea-390-F 643.4565217391305 888.3674461446248 72 126.27692307692308 changed pixels in central crop 0.534",
+      "dead-sea-390-H 662.8695652173914 877.532492744507 72 126.27692307692308 changed pixels in central crop 0.436",
+      "dead-sea-390-F 662.8695652173914 877.532492744507 72 126.27692307692308 changed pixels in central crop 0.495",
+      "negev-390-H 615.7826086956521 920.3798084631551 72 126.27692307692308 changed pixels in central crop 0.379",
+      "negev-390-F 615.7826086956521 920.3798084631551 72 126.27692307692308 changed pixels in central crop 0.382"
+    ],
+    "stops": [
+      "Return to step 3 samaria",
+      "Return to step 9 judea",
+      "Return to step 12 judea",
+      "Return to step 16 negev",
+      "Return to step 18 negev",
+      "Return to step 19 judea"
+    ],
+    "faults": "Corrupt focus, retry, theme rejection and initial failure checked",
+    "deviceScaleFactor2": {
+      "before": "journey [\"512.4682836120403 632.0118797407862 270 407.671875\",390,589,\"galilee\",\"0.00401361581059799\",\"samariaDem/galileeDem/judeaDem/negevDem\"] galilee7,samaria7,judea7,negev7",
+      "after": "journey [\"512.4682836120403 632.0118797407862 270 407.671875\",390,589,\"base\",\"0\",\"\"] "
+    }
+  },
+  "files": {
+    "png": "e3b2593b2e8552981f2592e8b832b03d2e818ce51b1ba80a62e26aa55e9c0bb8",
+    "html": "69d90b3f447de9ed0e4a5d5fcbbc8ad5e9734f2f85e14a1244102f98ae7604b2"
+  }
+}

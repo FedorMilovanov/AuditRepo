@@ -1,0 +1,81 @@
+
+static
+/karty/avraam/ W13 186 assets OK
+
+refcheck
+Baseline matches 23 current 23 delta 0 0 [] []
+[] []
+Reference equality true
+
+full
+dossier-witness 0
+Avraam dossier witness: 324/324 states; failures=0; warnings=0
+static-projection-witness 0
+Avraam static projection witness passed: 5 records.
+reference-baseline 0
+Capturing mobile-360x740...
+Avraam baseline captured: 8/8 viewports; verificationFailures=0; output=finish/baseline
+
+caravan2
+1440 900 22 views, start/end checked. Issues so far 0
+390 844 22 views, start/end checked. Issues so far 0
+320 568 22 views, start/end checked. Issues so far 0
+568 320 22 views, start/end checked. Issues so far 0
+844 390 22 views, start/end checked. Issues so far 0
+768 1024 22 views, start/end checked. Issues so far 0
+1024 768 22 views, start/end checked. Issues so far 0
+1280 720 22 views, start/end checked. Issues so far 0
+Middle Euphrates detail and single journey labels OK
+19 event round trips OK
+PASS 176 scenes, 352 placements, zoom, restore, theme, reduced motion, dossier and step return with recovery
+
+motion-final
+{"fps":120,"frames":31681,"checks":300627,"maxDrift":3.637978807091713e-12,"minHooves":2,"worstChange":3.1392201342714543}
+Formation 0.22 peak displacement per 1/100 s 1.772
+Formation 2 peak displacement per 1/100 s 2.733
+Formation 8 peak displacement per 1/100 s 4.552
+1024 stable captions, ruler and 22 direct seeks
+390 stable captions, ruler and 22 direct seeks
+568 stable captions, ruler and 22 direct seeks
+Playing 1 → 2 peak 0.01 cached 2
+Playing 2 → 3 peak 0.00 cached 2
+Playing 3 → 4 peak 0.01 cached 2
+Playing 4 → 5 peak 0.01 cached 2
+Playing 5 → 6 peak 0.01 cached 2
+Playing 6 → 7 peak 0.00 cached 2
+Playing 7 → 8 peak 0.00 cached 2
+Playing 8 → 9 peak 0.00 cached 2
+Playing 9 → 10 peak 0.01 cached 2
+Playing 10 → 11 peak 0.00 cached 2
+Playing 11 → 12 peak 0.00 cached 2
+Playing 12 → 13 peak 0.00 cached 2
+Playing 13 → 14 peak 0.01 cached 2
+Playing 14 → 15 peak 0.05 cached 2
+Playing 15 → 16 peak 0.03 cached 2
+Playing 16 → 17 peak 0.00 cached 2
+Playing 17 → 18 peak 0.05 cached 2
+Playing 18 → 19 peak 0.00 cached 2
+Playing 19 → 20 peak 0.00 cached 2
+Playing 20 → 21 peak 0.00 cached 2
+Playing 21 → 22 peak 0.03 cached 2
+After a five-second stall, timeline change in tenths 1
+PASS 21 automatic transitions, 23 backwards, interrupted skip, seek and release
+
+menu-final
+320 568 [ 0, 24, 44, 1, 0 ]
+568 320 [ 0, 24, 44, 1, 0 ]
+390 844 [ 0, 24, 44, 1, 0 ]
+1440 900 [ 0, 24, 44, 1, 0 ]
+PASS 33 selections, 24 chapters, 4 layouts, keyboard and focus offline
+
+Initial screen and normal atlas controls
+| Viewport | State | Offscreen labels | Label overlaps | Controls <44px | Verification failures | Console errors | Failed requests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| desktop-1920x1080 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1440x900 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1366x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| tablet-1024x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-430x932 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-390x844 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-360x800 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-360x740 | captured | 0 | 0 | 0 | 0 | 0 | 0 |

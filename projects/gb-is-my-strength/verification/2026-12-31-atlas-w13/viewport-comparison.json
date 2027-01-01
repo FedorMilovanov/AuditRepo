@@ -1,0 +1,620 @@
+{
+  "engine": "e030bb6b86fbc0ffb11894bfb0ae4a43737883caeb6c2ea948f2141d063ad27d",
+  "viewport": [
+    384,
+    824
+  ],
+  "theme": "dark",
+  "reducedMotion": true,
+  "trialStyle": "#stage[data-travel] .me-canvas {top:60px; bottom:60px;}",
+  "steps": [
+    {
+      "step": 1,
+      "place": "ur",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "ur"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "ur"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 2,
+      "place": "harran",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "harran"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "harran"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 3,
+      "place": "shechem",
+      "full": {
+        "height": 551.96875,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba"
+        ],
+        "underControls": [
+          "kadesh"
+        ]
+      },
+      "separate": {
+        "height": 431.96875,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 4,
+      "place": "bethel",
+      "full": {
+        "height": 535.078125,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba"
+        ],
+        "underControls": [
+          "kadesh"
+        ]
+      },
+      "separate": {
+        "height": 415.078125,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 5,
+      "place": "negev",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": [
+          "damascus"
+        ]
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 6,
+      "place": "egypt",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 7,
+      "place": "negev",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": [
+          "damascus"
+        ]
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 8,
+      "place": "bethel",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 9,
+      "place": "hebron",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 10,
+      "place": "dan",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan"
+        ],
+        "underControls": [
+          "salem"
+        ]
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "damascus",
+          "shechem",
+          "dan"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 11,
+      "place": "hovah",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "harran",
+          "damascus",
+          "shechem",
+          "bethel",
+          "dan",
+          "gerar"
+        ],
+        "underControls": [
+          "hebron",
+          "salem"
+        ]
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "harran",
+          "damascus",
+          "shechem",
+          "dan"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 12,
+      "place": "hebron",
+      "full": {
+        "height": 551.96875,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": [
+          "damascus"
+        ]
+      },
+      "separate": {
+        "height": 431.96875,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 13,
+      "place": "sodom",
+      "full": {
+        "height": 551.96875,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 431.96875,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "salem",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 14,
+      "place": "zoar",
+      "full": {
+        "height": 585.75,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 465.75,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 15,
+      "place": "gerar",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 16,
+      "place": "beersheba",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": [
+          "damascus"
+        ]
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 17,
+      "place": "salem",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "damascus",
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 18,
+      "place": "beersheba",
+      "full": {
+        "height": 568.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": [
+          "damascus"
+        ]
+      },
+      "separate": {
+        "height": 448.859375,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    },
+    {
+      "step": 19,
+      "place": "hebron",
+      "full": {
+        "height": 551.96875,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": [
+          "damascus"
+        ]
+      },
+      "separate": {
+        "height": 431.96875,
+        "visible": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "dan",
+          "salem",
+          "sodom",
+          "zoar",
+          "gerar",
+          "beersheba",
+          "kadesh"
+        ],
+        "underControls": []
+      }
+    }
+  ]
+}

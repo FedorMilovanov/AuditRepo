@@ -1,0 +1,112 @@
+{
+  "head": "c4d1e08d8d2638641c55868dac03f48ae998b578",
+  "viewport": [
+    384,
+    824
+  ],
+  "steps": 19,
+  "occlusions": [
+    {
+      "step": 3,
+      "current": "shechem",
+      "id": "kadesh",
+      "control": "me-zoom",
+      "x": 91,
+      "y": 643,
+      "clearAfterPan": true
+    },
+    {
+      "step": 4,
+      "current": "bethel",
+      "id": "kadesh",
+      "control": "me-zoom",
+      "x": 96,
+      "y": 594,
+      "clearAfterPan": true
+    },
+    {
+      "step": 5,
+      "current": "negev",
+      "id": "damascus",
+      "control": "me-theme-btn",
+      "x": 343,
+      "y": 111,
+      "clearAfterPan": true
+    },
+    {
+      "step": 7,
+      "current": "negev",
+      "id": "damascus",
+      "control": "me-theme-btn",
+      "x": 343,
+      "y": 111,
+      "clearAfterPan": true
+    },
+    {
+      "step": 10,
+      "current": "dan",
+      "id": "salem",
+      "control": "me-zoom",
+      "x": 143,
+      "y": 638,
+      "clearAfterPan": true
+    },
+    {
+      "step": 11,
+      "current": "hovah",
+      "id": "hebron",
+      "control": "me-zoom",
+      "x": 51,
+      "y": 644,
+      "clearAfterPan": true
+    },
+    {
+      "step": 11,
+      "current": "hovah",
+      "id": "salem",
+      "control": "me-zoom",
+      "x": 60,
+      "y": 625,
+      "clearAfterPan": true
+    },
+    {
+      "step": 12,
+      "current": "hebron",
+      "id": "damascus",
+      "control": "me-theme-btn",
+      "x": 333,
+      "y": 150,
+      "clearAfterPan": true
+    },
+    {
+      "step": 16,
+      "current": "beersheba",
+      "id": "damascus",
+      "control": "me-theme-btn",
+      "x": 364,
+      "y": 114,
+      "clearAfterPan": true
+    },
+    {
+      "step": 18,
+      "current": "beersheba",
+      "id": "damascus",
+      "control": "me-theme-btn",
+      "x": 364,
+      "y": 114,
+      "clearAfterPan": true
+    },
+    {
+      "step": 19,
+      "current": "hebron",
+      "id": "damascus",
+      "control": "me-theme-btn",
+      "x": 333,
+      "y": 150,
+      "clearAfterPan": true
+    }
+  ],
+  "errors": [],
+  "browser": "149.0.7827.0",
+  "engine": "e030bb6b86fbc0ffb11894bfb0ae4a43737883caeb6c2ea948f2141d063ad27d"
+}

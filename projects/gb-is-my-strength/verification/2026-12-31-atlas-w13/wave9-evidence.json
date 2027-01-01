@@ -1,0 +1,418 @@
+{
+  "asOf": "2027-01-01",
+  "pr": 2638,
+  "head": "2316cbf46997b10b1009fde6d972e529615779da",
+  "tree": "46d7b60e2b51cae989dd9d8b9dc6c35033c4d63a",
+  "previousHead": "99453d0febf8d8e84d8ac679a3c5d3b78b384766",
+  "base": "432063d607300a99597cfe74584b48e1426ab8ce",
+  "changedFiles": [
+    {
+      "path": "karty/_engine/map-engine.js",
+      "additions": 128,
+      "deletions": 84
+    },
+    {
+      "path": "karty/avraam/atlas-edition.js",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "karty/ishod/pihahiroth-authority.json",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "karty/melachim/route.json",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "scripts/astro-ishod-pilot-audit.js",
+      "additions": 6,
+      "deletions": 1
+    },
+    {
+      "path": "scripts/map-engine-correctness-browser-test.mjs",
+      "additions": 34,
+      "deletions": 3
+    },
+    {
+      "path": "scripts/map-engine-p0-regression-test.js",
+      "additions": 27,
+      "deletions": 3
+    },
+    {
+      "path": "scripts/pihahiroth-uncertainty-browser-contract.mjs",
+      "additions": 227,
+      "deletions": 22
+    },
+    {
+      "path": "scripts/pihahiroth-uncertainty-release-contract.mjs",
+      "additions": 9,
+      "deletions": 1
+    },
+    {
+      "path": "src/components/karty/ishod/IshodMap.astro",
+      "additions": 252,
+      "deletions": 11
+    },
+    {
+      "path": "src/components/karty/ishod/IshodStaticProjection.astro",
+      "additions": 22,
+      "deletions": 16
+    }
+  ],
+  "routeBlobs": {
+    "avraam": "732a6535b1018f04ca3a27409dab1f1ba8a0af0b",
+    "ishod": "003dc13674dfa472fae707bad2a065f07f221f66",
+    "shvatim": "0a4af8dbfeb7f530dc8c12012a22ee4abff3e536",
+    "shoftim": "a53d0a5ed7209b293b1e1c43df56818256218098",
+    "melachim": "a225d413ef4b3b06b2e2b13639be95ca841dc8aa",
+    "maccabim": "41d1b2737cabbd319d357ed181374800daa6ec8d",
+    "yeshua": "a9f64d422a7780f7173a282272b4396fff143a64",
+    "early-church": "2bdc28ff6ae603bb9eb50e4803665aaf41075eb7",
+    "pavel": "a8745f7d78dad39e6866ca347599a604ccd9c188",
+    "revelation": "70483d9a5209ec2fb5f5452f2b387104bbb73a4b",
+    "nachalo": "23aeff60bd70fb85d35e9243e753dfb49cb23038"
+  },
+  "research": {
+    "snapshot": "a0bc169f735444da661a9a7348c99e467a715991",
+    "researchMain": "4539db31d63ea703687e33b7e52d5eef6c464a34",
+    "path": "data/atlas-pihahiroth-authority-2026-08-02.json",
+    "snapshotBlob": "d4cd4c52bc6b39fe28e5c4d6cd5200663d84eb19",
+    "mainBlob": "d4cd4c52bc6b39fe28e5c4d6cd5200663d84eb19",
+    "identical": true,
+    "queuePr": 698,
+    "queueCommit": "c2db96e7d175af8fcf75963e1d106aa3cdab91fb",
+    "placeCount": 32,
+    "interpretationCount": 103
+  },
+  "sourceContract": {
+    "total": 9,
+    "displayedIds": 7,
+    "referencesPerCorridor": 6,
+    "approvedExactCoordinates": 0,
+    "approvedDirectQuotes": 0
+  },
+  "comparison": {
+    "old": "99453d0febf8d8e84d8ac679a3c5d3b78b384766",
+    "firstImplementation": "5484620a588a6606877c8c91643984bb0209cab0",
+    "selectedCorridor": [
+      0,
+      3
+    ],
+    "distinctScientificDescriptions": [
+      1,
+      3
+    ],
+    "onMissingCapability": [
+      "ready with historical record",
+      "error and text projection"
+    ],
+    "note": "Selection counts are measured across three separate activations. Bibliography checked by data-source-id in the browser suite, not by the retired class name."
+  },
+  "localNodeGuards": [
+    "map-engine-p0-regression-test.js",
+    "map-layers-theme-regression-test.js",
+    "map-uncertainty-area-contract-test.js",
+    "map-archaeology-projection-contract-test.mjs",
+    "pihahiroth-uncertainty-release-contract.mjs",
+    "map-keyboard-contract-test.js"
+  ],
+  "storyChecks": {
+    "routes": 11,
+    "stories": 52,
+    "steps": 90,
+    "unresolvedBefore": 4,
+    "unresolvedAfter": 0,
+    "browser": 8,
+    "browserHead": "e04f7ddfe65594e62c17a0a92a94c79e94a0a15b"
+  },
+  "offlineReview": {
+    "name": "GB-Ishod-Wave9.html",
+    "sha256": "6e6ecc5069f997e1d3760cbfb6ad14ea6e8956d8baff018a98aecad4622d4347",
+    "testing": "Chromium file URL 320x568. Three source lists, search, keyboard, next dossier and opener restoration. On version 1 Escape, Stop and three text alternatives with JavaScript disabled also passed.",
+    "scope": "Inline engine and edition, SVG and JSON resources. Simplified print projection, no inline photo package or site archaeology bootstrap.",
+    "witness": [
+      "Three distinct candidate IDs with 6 sources each",
+      "Timsah search",
+      "Next dossier",
+      "Focus on ph-open after closing",
+      "Escape cancels autoplay",
+      "Stop stays on Раамсес",
+      "Three no-JS sections, content width 288px at 320px"
+    ]
+  },
+  "rollout": {
+    "published": false,
+    "merged": false,
+    "physicalDevice": false,
+    "webkit": false
+  },
+  "earlierFullBuild": {
+    "head": "5484620a588a6606877c8c91643984bb0209cab0",
+    "productionLike": 0,
+    "astroCheck": 0,
+    "pilot": 0,
+    "avraam": 0,
+    "baselineBrowserFailures": 2,
+    "scope": "Desktop navigation timed out before page load. Phone did not open the expected dossier using a fractional hit point. See the later contract results."
+  },
+  "comparisonSuite": {
+    "baseHead": "e04f7ddfe65594e62c17a0a92a94c79e94a0a15b",
+    "file": "ishod-comparison-221.json",
+    "scope": "Chromium. Three comparison profiles only, in a minimal component shell, with the original code and data. Total count excludes the recovery and no-script profiles.",
+    "tests": 221,
+    "failures": 0
+  },
+  "productionLike": {
+    "head": "47ac135496312ac32f77603e65a95b0af3eddd6d",
+    "configuration": "strangler:build:production-like",
+    "pilot": 0,
+    "verify": 0,
+    "productionLike": 0,
+    "header": "Windows Chromium failed the compact header spacing condition. The next revision reduces width and allows long words to wrap."
+  },
+  "exportedModelCheck": {
+    "scope": "The 11 active-or-source inputs were checked by blob. W13 uses its distribution package. Ishod uses the authority projection. Empty stage arrays do not create transitions.",
+    "fixtureIndicesZeroBased": true,
+    "priorComparator": "Single place.stage after route authority processing",
+    "checkedAt": "ba1fe57f0de3ef79d3c89ddcc7d646c6bee34b46",
+    "changedSelectorsOnly": [
+      [
+        "avraam",
+        "lot",
+        3,
+        "bethel"
+      ],
+      [
+        "ishod",
+        "main",
+        1,
+        "pihahiroth"
+      ],
+      [
+        "ishod",
+        "departure",
+        1,
+        "pihahiroth"
+      ],
+      [
+        "melachim",
+        "judah",
+        3,
+        "jerusalem_kings"
+      ]
+    ]
+  },
+  "confirmedFiles": [
+    {
+      "path": "karty/_engine/map-engine.js",
+      "sha": "99bb4d72655dd1777d99c642a7fa6939988ed2d6"
+    },
+    {
+      "path": "scripts/pihahiroth-uncertainty-browser-contract.mjs",
+      "sha": "f4bde656e3c73892bb02ab708cf31b93a9202337"
+    },
+    {
+      "path": "src/components/karty/ishod/IshodMap.astro",
+      "sha": "2be3656be499a534bfadc95d73fc9635afc7f3cf"
+    },
+    {
+      "path": "scripts/map-engine-correctness-browser-test.mjs",
+      "sha": "84ecac29c228df48eb46ad917701bf5c9846b1cb"
+    }
+  ],
+  "progression": [
+    [
+      "baseline",
+      "99453d0febf8d8e84d8ac679a3c5d3b78b384766"
+    ],
+    [
+      "first browser comparison",
+      "5484620a588a6606877c8c91643984bb0209cab0"
+    ],
+    [
+      "second full build",
+      "47ac135496312ac32f77603e65a95b0af3eddd6d"
+    ],
+    [
+      "story-specific places",
+      "e04f7ddfe65594e62c17a0a92a94c79e94a0a15b"
+    ],
+    [
+      "tour and compact layout",
+      "ba1fe57f0de3ef79d3c89ddcc7d646c6bee34b46"
+    ],
+    [
+      "only the Lot browser regression contract",
+      "2316cbf46997b10b1009fde6d972e529615779da"
+    ]
+  ],
+  "windowsSourceChecks": [
+    "cache",
+    "pihahiroth-uncertainty-release-contract.mjs",
+    "map-engine-p0-regression-test.js",
+    "map-engine-version-sync-contract.mjs",
+    "map-layers-theme-regression-test.js",
+    "map-capabilities-contract-test.js",
+    "map-keyboard-contract-test.js",
+    "validate-map-routes.js",
+    "map-uncertainty-area-contract-test.js",
+    "map-archaeology-projection-contract-test.mjs"
+  ],
+  "localChromium": {
+    "phone": 77,
+    "assertions": [
+      "tour controls separated",
+      "Escape cancels the next automatic stop",
+      "stop keeps the current place"
+    ],
+    "scope": "390 x 844, component-level shell. A complete repeat with final autoplay actions. Phone and desktop browser tests on the full candidate tracked separately.",
+    "manualControl": [
+      {
+        "profile": "comparison-phone",
+        "contract": "tour opens the non-point dossier",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "profile": "comparison-phone",
+        "contract": "tour controls separated",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "profile": "comparison-phone",
+        "contract": "Escape cancels the next automatic stop",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "profile": "comparison-phone",
+        "contract": "stop keeps the current place",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "profile": "comparison-phone",
+        "contract": "no script errors",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "file": "ishod-phone-77.json",
+    "incompleteRun": "A separate Linux rerun with three profiles hit an overall timeout, exit 124. Its stale JSON was discarded. Only the completed single-profile run is published here."
+  },
+  "priorIssues": [
+    {
+      "head": "5484620a588a6606877c8c91643984bb0209cab0",
+      "browserFailureCount": 2,
+      "scope": "load timeout and a fractional hit in the phone profile"
+    },
+    {
+      "head": "47ac135496312ac32f77603e65a95b0af3eddd6d",
+      "scope": "compact header fit, observed on Windows Chromium"
+    },
+    {
+      "head": "e04f7ddfe65594e62c17a0a92a94c79e94a0a15b",
+      "scope": "The compact header still did not fit. The general browser suite required an empty panel when Lot returned to Bethel. 220/221. The new test exercises both the assigned and unassigned story cases."
+    }
+  ],
+  "githubAtReview": {
+    "head": "2316cbf46997b10b1009fde6d972e529615779da",
+    "queued": 29,
+    "pending": 1
+  },
+  "windowsStage": {
+    "sourceHead": "ba1fe57f0de3ef79d3c89ddcc7d646c6bee34b46",
+    "sourceTree": "9335896b59437f8a2369b0d0b747b015b83a246b",
+    "buildBase": "47ac135496312ac32f77603e65a95b0af3eddd6d",
+    "method": "Incremental verification of a production-like build. Updated shared JS and route/edition assets. Injected the verified compact stylesheet delta into the built Ishod page and refreshed cache keys. Not a clean build of HEAD.",
+    "sourceChecksPassed": 10,
+    "refresh": 0,
+    "pilot": 0,
+    "verify": 0,
+    "inspection": 0,
+    "basemap": 0,
+    "uncertainty": {
+      "exit": 0,
+      "finished": "2027-01-01T03:28:02+03:00",
+      "counts": [
+        {
+          "Name": "comparison-compact",
+          "Count": 77
+        },
+        {
+          "Name": "comparison-desktop",
+          "Count": 76
+        },
+        {
+          "Name": "comparison-phone",
+          "Count": 77
+        },
+        {
+          "Name": "desktop-1440",
+          "Count": 35
+        },
+        {
+          "Name": "mobile-390",
+          "Count": 35
+        },
+        {
+          "Name": "no-js-desktop-dark",
+          "Count": 27
+        },
+        {
+          "Name": "no-js-desktop-light",
+          "Count": 27
+        },
+        {
+          "Name": "no-js-mobile-dark",
+          "Count": 27
+        },
+        {
+          "Name": "no-js-mobile-light",
+          "Count": 27
+        },
+        {
+          "Name": "recovery",
+          "Count": 5
+        }
+      ],
+      "passed": 413,
+      "failed": 0
+    },
+    "mapRuntimeFallback": {
+      "exit": 0,
+      "passed": 10,
+      "failed": 0
+    },
+    "placement": {
+      "exit": 0,
+      "markerViewportCases": 288,
+      "chromium": "151.0.7922.34"
+    },
+    "enginePriorExit": 1
+  },
+  "browserCorrectness": {
+    "head": "2316cbf46997b10b1009fde6d972e529615779da",
+    "tree": "46d7b60e2b51cae989dd9d8b9dc6c35033c4d63a",
+    "file": "scripts/map-engine-correctness-browser-test.mjs",
+    "syntax": 0,
+    "completed": "2027-01-01T03:34:00+03:00",
+    "passed": 222,
+    "failed": 0,
+    "status": "pass",
+    "scope": "No runtime changes after ba1fe57f. The original general browser assertion failed when the panel opened as intended. A negative fixture now protects the unassigned stage separately.",
+    "lotChecks": [
+      "Avraam fixture retains noncontiguous Lot stages [3,5]",
+      "Lot chronology has no direct stage-3 place and includes Bethel at stage 1",
+      "Web edition opens Bethel on the return visit in the Lot story",
+      "Lot tour caption uses authored stage 3 content",
+      "Lot tour animates the stage-3 dot, not sequence index 0",
+      "Unassigned Lot stage shows its caption without a dossier from another story",
+      "Search cannot promote Ur outside the active Lot story"
+    ]
+  }
+}

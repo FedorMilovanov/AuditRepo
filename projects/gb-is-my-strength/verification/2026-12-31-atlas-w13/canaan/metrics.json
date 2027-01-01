@@ -1,0 +1,213 @@
+{
+  "galilee": {
+    "view": "671.5434782608693 801.9351935817298 72 49.9375",
+    "w": 1152,
+    "h": 799,
+    "palette": "H",
+    "total": 920448,
+    "changedByMoreThan12": 594420,
+    "regions": {
+      "water": {
+        "pixels": 28805,
+        "changed": 0,
+        "max": 0
+      },
+      "ground": {
+        "pixels": 883794,
+        "changed": 871223,
+        "max": 319
+      },
+      "coast": {
+        "pixels": 7849,
+        "changed": 4647,
+        "max": 97
+      }
+    },
+    "sample": {
+      "lonlat": [
+        35.58,
+        32.81
+      ],
+      "radius": 12,
+      "pixels": 451,
+      "changed": 0
+    }
+  },
+  "judea": {
+    "view": "643.4565217391305 926.5371576830863 72 49.9375",
+    "w": 1152,
+    "h": 799,
+    "palette": "F",
+    "total": 920448,
+    "changedByMoreThan12": 615253,
+    "regions": {
+      "water": {
+        "pixels": 135661,
+        "changed": 0,
+        "max": 0
+      },
+      "ground": {
+        "pixels": 762347,
+        "changed": 761355,
+        "max": 284
+      },
+      "coast": {
+        "pixels": 22440,
+        "changed": 13235,
+        "max": 174
+      }
+    },
+    "sample": {
+      "lonlat": [
+        35.5,
+        31.54
+      ],
+      "radius": 12,
+      "pixels": 448,
+      "changed": 0
+    }
+  },
+  "negev": {
+    "view": "615.7826086956521 958.5495200016167 72 49.9375",
+    "w": 1152,
+    "h": 799,
+    "palette": "H",
+    "total": 920448,
+    "changedByMoreThan12": 510271,
+    "regions": {
+      "water": {
+        "pixels": 0,
+        "changed": 0,
+        "max": 0
+      },
+      "ground": {
+        "pixels": 920448,
+        "changed": 875007,
+        "max": 267
+      },
+      "coast": {
+        "pixels": 0,
+        "changed": 0,
+        "max": 0
+      }
+    }
+  },
+  "dead-sea": {
+    "view": "662.8695652173914 915.7022042829685 72 49.9375",
+    "w": 1152,
+    "h": 799,
+    "palette": "F",
+    "total": 920448,
+    "changedByMoreThan12": 601823,
+    "regions": {
+      "water": {
+        "pixels": 109747,
+        "changed": 0,
+        "max": 0
+      },
+      "ground": {
+        "pixels": 795321,
+        "changed": 763784,
+        "max": 288
+      },
+      "coast": {
+        "pixels": 15380,
+        "changed": 8950,
+        "max": 178
+      }
+    },
+    "sample": {
+      "lonlat": [
+        35.5,
+        31.54
+      ],
+      "radius": 12,
+      "pixels": 447,
+      "changed": 0
+    }
+  },
+  "seam-s": {
+    "view": "656.2608695652176 947.7145666014986 72 49.9375",
+    "w": 1152,
+    "h": 799,
+    "palette": "H",
+    "total": 920448,
+    "changedByMoreThan12": 553563,
+    "regions": {
+      "water": {
+        "pixels": 124956,
+        "changed": 0,
+        "max": 0
+      },
+      "ground": {
+        "pixels": 771735,
+        "changed": 737364,
+        "max": 343
+      },
+      "coast": {
+        "pixels": 23757,
+        "changed": 13989,
+        "max": 131
+      }
+    },
+    "sample": {
+      "lonlat": [
+        35.49,
+        31.32
+      ],
+      "radius": 12,
+      "pixels": 453,
+      "changed": 262
+    }
+  },
+  "seam-m": {
+    "view": "651.3043478260869 883.6898419644378 72 49.9375",
+    "w": 1152,
+    "h": 799,
+    "palette": "F",
+    "total": 920448,
+    "changedByMoreThan12": 310282,
+    "regions": {
+      "water": {
+        "pixels": 9721,
+        "changed": 0,
+        "max": 0
+      },
+      "ground": {
+        "pixels": 907568,
+        "changed": 572677,
+        "max": 257
+      },
+      "coast": {
+        "pixels": 3159,
+        "changed": 1881,
+        "max": 122
+      }
+    }
+  },
+  "seam-n": {
+    "view": "657.0869565217391 831.4850664911421 72 49.9375",
+    "w": 1152,
+    "h": 799,
+    "palette": "H",
+    "total": 920448,
+    "changedByMoreThan12": 289400,
+    "regions": {
+      "water": {
+        "pixels": 4058,
+        "changed": 0,
+        "max": 0
+      },
+      "ground": {
+        "pixels": 914332,
+        "changed": 573696,
+        "max": 318
+      },
+      "coast": {
+        "pixels": 2058,
+        "changed": 1250,
+        "max": 83
+      }
+    }
+  }
+}

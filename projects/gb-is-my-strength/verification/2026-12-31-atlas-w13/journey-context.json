@@ -1,0 +1,243 @@
+{
+  "head": "99453d0febf8d8e84d8ac679a3c5d3b78b384766",
+  "prior": "c4d1e08d8d2638641c55868dac03f48ae998b578",
+  "profiles": [
+    {
+      "width": 384,
+      "height": 824,
+      "steps": 19,
+      "before": 157,
+      "after": 161,
+      "hitBefore": 11,
+      "hitAfter": 0,
+      "coveredBefore": 14,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "steps": 19,
+      "before": 146,
+      "after": 154,
+      "hitBefore": 13,
+      "hitAfter": 0,
+      "coveredBefore": 16,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "steps": 19,
+      "before": 158,
+      "after": 160,
+      "hitBefore": 13,
+      "hitAfter": 0,
+      "coveredBefore": 16,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "steps": 19,
+      "before": 160,
+      "after": 162,
+      "hitBefore": 10,
+      "hitAfter": 0,
+      "coveredBefore": 11,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "steps": 19,
+      "before": 163,
+      "after": 164,
+      "hitBefore": 9,
+      "hitAfter": 0,
+      "coveredBefore": 11,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 432,
+      "height": 768,
+      "steps": 19,
+      "before": 138,
+      "after": 146,
+      "hitBefore": 5,
+      "hitAfter": 0,
+      "coveredBefore": 4,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "steps": 19,
+      "before": 133,
+      "after": 137,
+      "hitBefore": 12,
+      "hitAfter": 0,
+      "coveredBefore": 19,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 560,
+      "height": 810,
+      "steps": 19,
+      "before": 158,
+      "after": 159,
+      "hitBefore": 1,
+      "hitAfter": 0,
+      "coveredBefore": 1,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 708,
+      "height": 481,
+      "steps": 19,
+      "before": 127,
+      "after": 128,
+      "hitBefore": 2,
+      "hitAfter": 0,
+      "coveredBefore": 4,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "steps": 19,
+      "before": 162,
+      "after": 164,
+      "hitBefore": 0,
+      "hitAfter": 0,
+      "coveredBefore": 0,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "steps": 19,
+      "before": 131,
+      "after": 132,
+      "hitBefore": 0,
+      "hitAfter": 0,
+      "coveredBefore": 1,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 800,
+      "height": 360,
+      "steps": 19,
+      "before": 131,
+      "after": 132,
+      "hitBefore": 0,
+      "hitAfter": 0,
+      "coveredBefore": 3,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "steps": 19,
+      "before": 128,
+      "after": 129,
+      "hitBefore": 0,
+      "hitAfter": 0,
+      "coveredBefore": 0,
+      "coveredAfter": 0,
+      "lost": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "steps": 19,
+      "before": 131,
+      "after": 132,
+      "hitBefore": 0,
+      "hitAfter": 0,
+      "coveredBefore": 0,
+      "coveredAfter": 0,
+      "lost": []
+    }
+  ],
+  "taps": [
+    [
+      3,
+      "kadesh",
+      "Кадеш (Кадеш-Барнеа)"
+    ],
+    [
+      4,
+      "kadesh",
+      "Кадеш (Кадеш-Барнеа)"
+    ],
+    [
+      5,
+      "damascus",
+      "Дамаск"
+    ],
+    [
+      7,
+      "damascus",
+      "Дамаск"
+    ],
+    [
+      10,
+      "salem",
+      "Шалем · гора Мория"
+    ],
+    [
+      11,
+      "hebron",
+      "Мамре у Хеврона"
+    ],
+    [
+      11,
+      "salem",
+      "Шалем · гора Мория"
+    ],
+    [
+      12,
+      "damascus",
+      "Дамаск"
+    ],
+    [
+      13,
+      "sodom",
+      "Содом · кандидат"
+    ],
+    [
+      16,
+      "damascus",
+      "Дамаск"
+    ],
+    [
+      18,
+      "damascus",
+      "Дамаск"
+    ],
+    [
+      19,
+      "damascus",
+      "Дамаск"
+    ]
+  ],
+  "errors": [],
+  "browser": "151.0.7922.34",
+  "hashes": {
+    "/karty/_engine/map-engine.js": "244c235ce8e945af365627967838b65b5114206dc2a3a9fc22f16e2077b8139f",
+    "/karty/avraam/atlas-edition.js": "8878a8e5b6e941dd776d291b86a5a5f499e08042ede3265d276e1d11ea402898",
+    "/karty/avraam/atlas-w13/atlas-fd61b51bbbad5d19.css": "fd61b51bbbad5d198fd1ce635aa8d0e79500b7e531e5069bdcab55955a66bc62"
+  }
+}

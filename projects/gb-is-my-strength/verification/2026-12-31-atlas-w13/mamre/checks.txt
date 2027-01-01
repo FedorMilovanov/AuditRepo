@@ -1,0 +1,114 @@
+
+static
+/karty/avraam/ W13 186 assets OK
+
+ref-final
+Baseline matches 23 current 23 delta 0 0 [] []
+[] []
+Reference equality true
+
+full
+dossier-witness 0
+Avraam dossier witness: 324/324 states; failures=0; warnings=0
+static-projection-witness 0
+Avraam static projection witness passed: 5 records.
+reference-baseline 0
+Capturing mobile-360x740...
+Avraam baseline captured: 8/8 viewports; verificationFailures=0; output=turns/baseline
+
+motion-local
+{"fps":120,"frames":17281,"checks":163997,"maxDrift":1.8189894035458565e-12,"minHooves":2,"worstChange":2.985503473107201}
+Formation 0.22 peak displacement per 1/100 s 1.772
+Formation 2 peak displacement per 1/100 s 2.707
+Formation 8 peak displacement per 1/100 s 4.552
+1024 stable captions, ruler and 12 direct seeks
+390 stable captions, ruler and 12 direct seeks
+568 stable captions, ruler and 12 direct seeks
+Playing 1 → 2 peak 0.01 cached 2
+Playing 2 → 3 peak 0.00 cached 2
+Playing 3 → 4 peak 0.01 cached 2
+Playing 4 → 5 peak 0.01 cached 2
+Playing 5 → 6 peak 0.01 cached 2
+Playing 6 → 7 peak 0.01 cached 2
+Playing 7 → 8 peak 0.00 cached 2
+Playing 8 → 9 peak 0.00 cached 2
+Playing 9 → 10 peak 0.01 cached 2
+Playing 10 → 11 peak 0.00 cached 2
+Playing 11 → 12 peak 0.00 cached 2
+After a five-second stall, timeline change in tenths 1
+PASS 11 automatic transitions, 13 backwards, interrupted skip, seek and release
+
+motion-file
+{"fps":120,"frames":17281,"checks":163997,"maxDrift":1.8189894035458565e-12,"minHooves":2,"worstChange":2.985503473107201}
+Formation 0.22 peak displacement per 1/100 s 1.772
+Formation 2 peak displacement per 1/100 s 2.707
+Formation 8 peak displacement per 1/100 s 4.552
+1024 stable captions, ruler and 12 direct seeks
+390 stable captions, ruler and 12 direct seeks
+568 stable captions, ruler and 12 direct seeks
+Playing 1 → 2 peak 0.01 cached 2
+Playing 2 → 3 peak 0.00 cached 2
+Playing 3 → 4 peak 0.01 cached 2
+Playing 4 → 5 peak 0.01 cached 2
+Playing 5 → 6 peak 0.01 cached 2
+Playing 6 → 7 peak 0.01 cached 2
+Playing 7 → 8 peak 0.00 cached 2
+Playing 8 → 9 peak 0.00 cached 2
+Playing 9 → 10 peak 0.01 cached 2
+Playing 10 → 11 peak 0.00 cached 2
+Playing 11 → 12 peak 0.00 cached 2
+After a five-second stall, timeline change in tenths 2
+PASS 11 automatic transitions, 13 backwards, interrupted skip, seek and release
+
+caravan-local
+1440 900 12 views, start/end checked. Issues so far 0
+390 844 12 views, start/end checked. Issues so far 0
+320 568 12 views, start/end checked. Issues so far 0
+568 320 12 views, start/end checked. Issues so far 0
+844 390 12 views, start/end checked. Issues so far 0
+768 1024 12 views, start/end checked. Issues so far 0
+1024 768 12 views, start/end checked. Issues so far 0
+1280 720 12 views, start/end checked. Issues so far 0
+Middle Euphrates detail and single journey labels OK
+PASS 96 scenes, 192 placements, zoom, restore, theme, reduced motion, dossier and step return with recovery
+
+caravan-file
+1440 900 12 views, start/end checked. Issues so far 0
+390 844 12 views, start/end checked. Issues so far 0
+320 568 12 views, start/end checked. Issues so far 0
+568 320 12 views, start/end checked. Issues so far 0
+844 390 12 views, start/end checked. Issues so far 0
+768 1024 12 views, start/end checked. Issues so far 0
+1024 768 12 views, start/end checked. Issues so far 0
+1280 720 12 views, start/end checked. Issues so far 0
+Middle Euphrates detail and single journey labels OK
+PASS 96 scenes, 192 placements, zoom, restore, theme, reduced motion, dossier and step return offline
+
+Initial screen and normal atlas controls
+| Viewport | State | Offscreen labels | Label overlaps | Controls <44px | Verification failures | Console errors | Failed requests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| desktop-1920x1080 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1440x900 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1366x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| tablet-1024x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-430x932 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-390x844 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-360x800 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-360x740 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+
+
+Regional checks
+2x phone: no regional detail requests, local sheets released
+1440 regional views, layer order, theme changes and release OK
+390 regional views, layer order, theme changes and release OK
+Regional failure and retry OK
+
+Regional layer 360x800 DPR1. Tenth of second, opacity, visible regional images, active images.
+before
+111 0.00 0 0
+120 0.00 0 0
+136 0.00 0 0
+v2
+111 1.00 3 3
+120 1.00 3 3
+136 1.00 2 2

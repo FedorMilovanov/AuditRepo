@@ -1,0 +1,687 @@
+[
+  {
+    "slug": "avraam",
+    "places": 22,
+    "stages": 8,
+    "stories": 5,
+    "pairs": []
+  },
+  {
+    "slug": "early-church",
+    "places": 11,
+    "stages": 4,
+    "stories": 5,
+    "pairs": [
+      {
+        "a": "temple_early",
+        "b": "solomons_porch",
+        "distance": 0,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "temple-beautiful-gate",
+          "solomons-porch"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_upper",
+        "b": "temple_early",
+        "distance": 1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-upper-room",
+          "temple-beautiful-gate"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_upper",
+        "b": "solomons_porch",
+        "distance": 1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-upper-room",
+          "solomons-porch"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ishod",
+    "places": 11,
+    "stages": 6,
+    "stories": 4,
+    "pairs": []
+  },
+  {
+    "slug": "maccabim",
+    "places": 12,
+    "stages": 5,
+    "stories": 6,
+    "pairs": [
+      {
+        "a": "modiin",
+        "b": "beth_horon",
+        "distance": 5.7,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "modiin",
+          "beth-horon"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "beth_horon",
+        "b": "emmaus",
+        "distance": 11.4,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "beth-horon",
+          "emmaus"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "modiin",
+        "b": "emmaus",
+        "distance": 12.1,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "modiin",
+          "emmaus"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "melachim",
+    "places": 17,
+    "stages": 6,
+    "stories": 7,
+    "pairs": [
+      {
+        "a": "jerusalem_kings",
+        "b": "gibeah",
+        "distance": 5.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem",
+          "gibeah"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethel_kings",
+        "b": "mizpah_judah",
+        "distance": 5.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethel",
+          "mizpah-judah"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "gibeah",
+        "b": "mizpah_judah",
+        "distance": 8.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "gibeah",
+          "mizpah-judah"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "shechem_kings",
+        "b": "samaria",
+        "distance": 10.6,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "shechem",
+          "samaria"
+        ],
+        "hasAnchorOrLeader": [
+          false,
+          false
+        ]
+      },
+      {
+        "a": "jerusalem_kings",
+        "b": "mizpah_judah",
+        "distance": 13,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "jerusalem",
+          "mizpah-judah"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "gibeah",
+        "b": "bethel_kings",
+        "distance": 13,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "gibeah",
+          "bethel"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "megiddo_kings",
+        "b": "jezreel",
+        "distance": 15.5,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "megiddo",
+          "jezreel"
+        ],
+        "hasAnchorOrLeader": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "nachalo",
+    "places": 9,
+    "stages": 5,
+    "stories": 0,
+    "pairs": []
+  },
+  {
+    "slug": "pavel",
+    "places": 10,
+    "stages": 3,
+    "stories": 4,
+    "pairs": []
+  },
+  {
+    "slug": "revelation",
+    "places": 7,
+    "stages": 1,
+    "stories": 5,
+    "pairs": []
+  },
+  {
+    "slug": "shoftim",
+    "places": 12,
+    "stages": 6,
+    "stories": 6,
+    "pairs": [
+      {
+        "a": "timnah",
+        "b": "sorek",
+        "distance": 8.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "timnah",
+          "sorek"
+        ],
+        "hasAnchorOrLeader": [
+          false,
+          false
+        ]
+      },
+      {
+        "a": "ophrah",
+        "b": "harod",
+        "distance": 9.9,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "ophrah",
+          "harod"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "megiddo",
+        "b": "ophrah",
+        "distance": 11.2,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "megiddo",
+          "ophrah"
+        ],
+        "hasAnchorOrLeader": [
+          false,
+          true
+        ]
+      },
+      {
+        "a": "tabor",
+        "b": "ophrah",
+        "distance": 14.1,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "tabor",
+          "ophrah"
+        ],
+        "hasAnchorOrLeader": [
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shvatim",
+    "places": 18,
+    "stages": 3,
+    "stories": 5,
+    "pairs": [
+      {
+        "a": "ai",
+        "b": "gibeon",
+        "distance": 11.3,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "ai",
+          "gibeon"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "yeshua",
+    "places": 15,
+    "stages": 5,
+    "stories": 5,
+    "pairs": [
+      {
+        "a": "jerusalem_temple",
+        "b": "jerusalem_passion",
+        "distance": 0,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-temple",
+          "jerusalem-upper-room"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "golgotha",
+        "b": "tomb",
+        "distance": 0,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "golgotha",
+          "resurrection-tomb"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_temple",
+        "b": "golgotha",
+        "distance": 1.4,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-temple",
+          "golgotha"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_temple",
+        "b": "tomb",
+        "distance": 1.4,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-temple",
+          "resurrection-tomb"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_passion",
+        "b": "golgotha",
+        "distance": 1.4,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-upper-room",
+          "golgotha"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_passion",
+        "b": "tomb",
+        "distance": 1.4,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-upper-room",
+          "resurrection-tomb"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_temple",
+        "b": "gethsemane",
+        "distance": 3.6,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-temple",
+          "gethsemane"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_passion",
+        "b": "gethsemane",
+        "distance": 3.6,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-upper-room",
+          "gethsemane"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "gethsemane",
+        "b": "golgotha",
+        "distance": 4.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "gethsemane",
+          "golgotha"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "gethsemane",
+        "b": "tomb",
+        "distance": 4.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "gethsemane",
+          "resurrection-tomb"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethany",
+        "b": "gethsemane",
+        "distance": 4.5,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethany",
+          "gethsemane"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "capernaum",
+        "b": "mount_beatitudes",
+        "distance": 5,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "capernaum",
+          "mount-beatitudes"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "jerusalem_temple",
+        "b": "bethany",
+        "distance": 5.4,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "jerusalem-temple",
+          "bethany"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethany",
+        "b": "jerusalem_passion",
+        "distance": 5.4,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethany",
+          "jerusalem-upper-room"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethany",
+        "b": "golgotha",
+        "distance": 6.7,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethany",
+          "golgotha"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethany",
+        "b": "tomb",
+        "distance": 6.7,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethany",
+          "resurrection-tomb"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethlehem",
+        "b": "jerusalem_temple",
+        "distance": 9.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethlehem",
+          "jerusalem-temple"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethlehem",
+        "b": "jerusalem_passion",
+        "distance": 9.1,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethlehem",
+          "jerusalem-upper-room"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethlehem",
+        "b": "bethany",
+        "distance": 9.2,
+        "kind": "dot-overlap",
+        "placeIds": [
+          "bethlehem",
+          "bethany"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethlehem",
+        "b": "golgotha",
+        "distance": 10,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "bethlehem",
+          "golgotha"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethlehem",
+        "b": "tomb",
+        "distance": 10,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "bethlehem",
+          "resurrection-tomb"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "nazareth",
+        "b": "nain",
+        "distance": 10.3,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "nazareth",
+          "nain"
+        ],
+        "hasAnchorOrLeader": [
+          false,
+          false
+        ]
+      },
+      {
+        "a": "jordan_baptism",
+        "b": "jericho",
+        "distance": 11.2,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "bethany-beyond-jordan",
+          "jericho-nt"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "bethlehem",
+        "b": "gethsemane",
+        "distance": 11.7,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "bethlehem",
+          "gethsemane"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          true
+        ]
+      },
+      {
+        "a": "capernaum",
+        "b": "sea_galilee",
+        "distance": 13.6,
+        "kind": "decoration-clash",
+        "placeIds": [
+          "capernaum",
+          "sea-galilee"
+        ],
+        "hasAnchorOrLeader": [
+          true,
+          false
+        ]
+      }
+    ]
+  }
+]

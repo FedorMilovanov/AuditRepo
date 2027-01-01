@@ -1,0 +1,524 @@
+[
+  {
+    "slug": "early-church",
+    "width": 390,
+    "pairs": 3,
+    "attempts": [
+      {
+        "id": "temple_early",
+        "hits": [
+          "solomons_porch",
+          "temple_early"
+        ]
+      },
+      {
+        "id": "solomons_porch",
+        "hits": [
+          "solomons_porch"
+        ]
+      },
+      {
+        "id": "jerusalem_upper",
+        "hits": [
+          "jerusalem_upper"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "early-church",
+    "width": 1280,
+    "pairs": 3,
+    "attempts": [
+      {
+        "id": "temple_early",
+        "hits": [
+          "solomons_porch",
+          "temple_early"
+        ]
+      },
+      {
+        "id": "solomons_porch",
+        "hits": [
+          "solomons_porch"
+        ]
+      },
+      {
+        "id": "jerusalem_upper",
+        "hits": [
+          "jerusalem_upper"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "maccabim",
+    "width": 390,
+    "pairs": 3,
+    "attempts": [
+      {
+        "id": "modiin",
+        "hits": [
+          "modiin"
+        ]
+      },
+      {
+        "id": "beth_horon",
+        "hits": [
+          "beth_horon"
+        ]
+      },
+      {
+        "id": "emmaus",
+        "hits": [
+          "emmaus"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "maccabim",
+    "width": 1280,
+    "pairs": 3,
+    "attempts": [
+      {
+        "id": "modiin",
+        "hits": [
+          "modiin"
+        ]
+      },
+      {
+        "id": "beth_horon",
+        "hits": [
+          "beth_horon"
+        ]
+      },
+      {
+        "id": "emmaus",
+        "hits": [
+          "emmaus"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "melachim",
+    "width": 390,
+    "pairs": 7,
+    "attempts": [
+      {
+        "id": "jerusalem_kings",
+        "hits": [
+          "jerusalem_kings"
+        ]
+      },
+      {
+        "id": "gibeah",
+        "hits": [
+          "gibeah"
+        ]
+      },
+      {
+        "id": "bethel_kings",
+        "hits": [
+          "bethel_kings"
+        ]
+      },
+      {
+        "id": "mizpah_judah",
+        "hits": [
+          "mizpah_judah"
+        ]
+      },
+      {
+        "id": "shechem_kings",
+        "hits": [
+          "shechem_kings"
+        ]
+      },
+      {
+        "id": "samaria",
+        "hits": [
+          "samaria"
+        ]
+      },
+      {
+        "id": "megiddo_kings",
+        "hits": [
+          "megiddo_kings"
+        ]
+      },
+      {
+        "id": "jezreel",
+        "hits": [
+          "jezreel"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "melachim",
+    "width": 1280,
+    "pairs": 7,
+    "attempts": [
+      {
+        "id": "jerusalem_kings",
+        "hits": [
+          "jerusalem_kings"
+        ]
+      },
+      {
+        "id": "gibeah",
+        "hits": [
+          "gibeah"
+        ]
+      },
+      {
+        "id": "bethel_kings",
+        "hits": [
+          "bethel_kings"
+        ]
+      },
+      {
+        "id": "mizpah_judah",
+        "hits": [
+          "mizpah_judah"
+        ]
+      },
+      {
+        "id": "shechem_kings",
+        "hits": [
+          "shechem_kings"
+        ]
+      },
+      {
+        "id": "samaria",
+        "hits": [
+          "samaria"
+        ]
+      },
+      {
+        "id": "megiddo_kings",
+        "hits": [
+          "megiddo_kings"
+        ]
+      },
+      {
+        "id": "jezreel",
+        "hits": [
+          "jezreel"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shoftim",
+    "width": 390,
+    "pairs": 4,
+    "attempts": [
+      {
+        "id": "timnah",
+        "hits": [
+          "timnah"
+        ]
+      },
+      {
+        "id": "sorek",
+        "hits": [
+          "sorek"
+        ]
+      },
+      {
+        "id": "ophrah",
+        "hits": [
+          "ophrah"
+        ]
+      },
+      {
+        "id": "harod",
+        "hits": [
+          "harod"
+        ]
+      },
+      {
+        "id": "megiddo",
+        "hits": [
+          "megiddo"
+        ]
+      },
+      {
+        "id": "tabor",
+        "hits": [
+          "tabor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shoftim",
+    "width": 1280,
+    "pairs": 4,
+    "attempts": [
+      {
+        "id": "timnah",
+        "hits": [
+          "timnah"
+        ]
+      },
+      {
+        "id": "sorek",
+        "hits": [
+          "sorek"
+        ]
+      },
+      {
+        "id": "ophrah",
+        "hits": [
+          "ophrah"
+        ]
+      },
+      {
+        "id": "harod",
+        "hits": [
+          "harod"
+        ]
+      },
+      {
+        "id": "megiddo",
+        "hits": [
+          "megiddo"
+        ]
+      },
+      {
+        "id": "tabor",
+        "hits": [
+          "tabor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shvatim",
+    "width": 390,
+    "pairs": 1,
+    "attempts": [
+      {
+        "id": "ai",
+        "hits": [
+          "ai"
+        ]
+      },
+      {
+        "id": "gibeon",
+        "hits": [
+          "gibeon"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shvatim",
+    "width": 1280,
+    "pairs": 1,
+    "attempts": [
+      {
+        "id": "ai",
+        "hits": [
+          "ai"
+        ]
+      },
+      {
+        "id": "gibeon",
+        "hits": [
+          "gibeon"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "yeshua",
+    "width": 390,
+    "pairs": 25,
+    "attempts": [
+      {
+        "id": "jerusalem_temple",
+        "hits": [
+          "tomb",
+          "jerusalem_temple"
+        ]
+      },
+      {
+        "id": "jerusalem_passion",
+        "hits": [
+          "jerusalem_passion"
+        ]
+      },
+      {
+        "id": "golgotha",
+        "hits": [
+          "tomb",
+          "tomb",
+          "golgotha"
+        ]
+      },
+      {
+        "id": "tomb",
+        "hits": [
+          "tomb"
+        ]
+      },
+      {
+        "id": "gethsemane",
+        "hits": [
+          "gethsemane"
+        ]
+      },
+      {
+        "id": "bethany",
+        "hits": [
+          "bethany"
+        ]
+      },
+      {
+        "id": "capernaum",
+        "hits": [
+          "capernaum"
+        ]
+      },
+      {
+        "id": "mount_beatitudes",
+        "hits": [
+          "mount_beatitudes"
+        ]
+      },
+      {
+        "id": "bethlehem",
+        "hits": [
+          "bethlehem"
+        ]
+      },
+      {
+        "id": "nazareth",
+        "hits": [
+          "nazareth"
+        ]
+      },
+      {
+        "id": "nain",
+        "hits": [
+          "nain"
+        ]
+      },
+      {
+        "id": "jordan_baptism",
+        "hits": [
+          "jordan_baptism"
+        ]
+      },
+      {
+        "id": "jericho",
+        "hits": [
+          "jericho"
+        ]
+      },
+      {
+        "id": "sea_galilee",
+        "hits": [
+          "sea_galilee"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "yeshua",
+    "width": 1280,
+    "pairs": 25,
+    "attempts": [
+      {
+        "id": "jerusalem_temple",
+        "hits": [
+          "jerusalem_temple"
+        ]
+      },
+      {
+        "id": "jerusalem_passion",
+        "hits": [
+          "jerusalem_passion"
+        ]
+      },
+      {
+        "id": "golgotha",
+        "hits": [
+          "tomb",
+          "golgotha"
+        ]
+      },
+      {
+        "id": "tomb",
+        "hits": [
+          "tomb"
+        ]
+      },
+      {
+        "id": "gethsemane",
+        "hits": [
+          "gethsemane"
+        ]
+      },
+      {
+        "id": "bethany",
+        "hits": [
+          "bethany"
+        ]
+      },
+      {
+        "id": "capernaum",
+        "hits": [
+          "capernaum"
+        ]
+      },
+      {
+        "id": "mount_beatitudes",
+        "hits": [
+          "mount_beatitudes"
+        ]
+      },
+      {
+        "id": "bethlehem",
+        "hits": [
+          "bethlehem"
+        ]
+      },
+      {
+        "id": "nazareth",
+        "hits": [
+          "nazareth"
+        ]
+      },
+      {
+        "id": "nain",
+        "hits": [
+          "nain"
+        ]
+      },
+      {
+        "id": "jordan_baptism",
+        "hits": [
+          "jordan_baptism"
+        ]
+      },
+      {
+        "id": "jericho",
+        "hits": [
+          "jericho"
+        ]
+      },
+      {
+        "id": "sea_galilee",
+        "hits": [
+          "sea_galilee"
+        ]
+      }
+    ]
+  }
+]

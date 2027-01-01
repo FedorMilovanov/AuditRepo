@@ -1,0 +1,1405 @@
+{
+  "source": "b63e1ae1a5868409aa8c7916795f01447f73daf9",
+  "candidate": "8f1a1ebe0b02db0a671c8d0dc8964ec831f7b5d7",
+  "testedTree": "e722d6b41f079dd740b10822c58d6d8c6a69c84c",
+  "before": [
+    {
+      "width": 390,
+      "height": 844,
+      "reducedMotion": "no-preference",
+      "errors": [
+        "map is not defined",
+        "map is not defined"
+      ],
+      "engine": "0.61.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          952,
+          501,
+          false
+        ],
+        [
+          "harran",
+          195,
+          452,
+          true
+        ],
+        [
+          "ur",
+          195,
+          452,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BODY",
+        false
+      ]
+    },
+    {
+      "width": 320,
+      "height": 760,
+      "reducedMotion": "no-preference",
+      "errors": [
+        "map is not defined",
+        "map is not defined"
+      ],
+      "engine": "0.61.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          766,
+          424,
+          false
+        ],
+        [
+          "harran",
+          341,
+          33,
+          false
+        ],
+        [
+          "ur",
+          761,
+          451,
+          false
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BODY",
+        false
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.61.0",
+      "profile": {
+        "height": 106,
+        "scale": 0.5326633165829145,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.61.0",
+      "profile": {
+        "height": 106,
+        "scale": 0.5326633165829145,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 499,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.61.0",
+      "profile": {
+        "height": 106,
+        "scale": 0.5326633165829145,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 500,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.61.0",
+      "profile": {
+        "height": 106,
+        "scale": 0.5326633165829145,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 501,
+      "reducedMotion": "no-preference",
+      "errors": [
+        "map is not defined",
+        "map is not defined"
+      ],
+      "engine": "0.61.0",
+      "profile": {
+        "height": 199,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      },
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          952,
+          398,
+          false
+        ],
+        [
+          "harran",
+          195,
+          295,
+          true
+        ],
+        [
+          "ur",
+          195,
+          295,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BODY",
+        false
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "reducedMotion": "no-preference",
+      "errors": [
+        "map is not defined",
+        "map is not defined"
+      ],
+      "engine": "0.61.0",
+      "profile": {
+        "height": 199,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      },
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          864,
+          423,
+          true
+        ],
+        [
+          "harran",
+          864,
+          422,
+          true
+        ],
+        [
+          "ur",
+          864,
+          423,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BODY",
+        false
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "reducedMotion": "reduce",
+      "errors": [
+        "map is not defined",
+        "map is not defined"
+      ],
+      "engine": "0.61.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          195,
+          452,
+          true
+        ],
+        [
+          "harran",
+          195,
+          452,
+          true
+        ],
+        [
+          "ur",
+          195,
+          452,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BODY",
+        false
+      ]
+    },
+    {
+      "width": 320,
+      "height": 760,
+      "reducedMotion": "reduce",
+      "errors": [
+        "map is not defined",
+        "map is not defined"
+      ],
+      "engine": "0.61.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          160,
+          385,
+          true
+        ],
+        [
+          "harran",
+          160,
+          393,
+          true
+        ],
+        [
+          "ur",
+          160,
+          385,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BODY",
+        false
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "reducedMotion": "reduce",
+      "errors": [
+        "map is not defined",
+        "map is not defined"
+      ],
+      "engine": "0.61.0",
+      "profile": {
+        "height": 199,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      },
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          864,
+          423,
+          true
+        ],
+        [
+          "harran",
+          864,
+          422,
+          true
+        ],
+        [
+          "ur",
+          864,
+          423,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BODY",
+        false
+      ]
+    }
+  ],
+  "candidateRuns": [
+    {
+      "width": 390,
+      "height": 844,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          195,
+          452,
+          true
+        ],
+        [
+          "harran",
+          195,
+          452,
+          true
+        ],
+        [
+          "ur",
+          195,
+          452,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BUTTON",
+        true
+      ],
+      "Enter": [
+        true,
+        true
+      ],
+      "Space": [
+        true,
+        true
+      ]
+    },
+    {
+      "width": 320,
+      "height": 760,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          160,
+          385,
+          true
+        ],
+        [
+          "harran",
+          160,
+          393,
+          true
+        ],
+        [
+          "ur",
+          160,
+          385,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BUTTON",
+        true
+      ],
+      "Enter": [
+        true,
+        true
+      ],
+      "Space": [
+        true,
+        true
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "profile": {
+        "height": 106,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "profile": {
+        "height": 106,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 499,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "profile": {
+        "height": 106,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 500,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "profile": {
+        "height": 106,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 501,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "profile": {
+        "height": 199,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      },
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          195,
+          296,
+          true
+        ],
+        [
+          "harran",
+          195,
+          295,
+          true
+        ],
+        [
+          "ur",
+          195,
+          295,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BUTTON",
+        true
+      ],
+      "Enter": [
+        true,
+        true
+      ],
+      "Space": [
+        true,
+        true
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "engine": "0.63.0",
+      "profile": {
+        "height": 199,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      },
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          864,
+          423,
+          true
+        ],
+        [
+          "harran",
+          864,
+          422,
+          true
+        ],
+        [
+          "ur",
+          864,
+          423,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BUTTON",
+        true
+      ],
+      "Enter": [
+        true,
+        true
+      ],
+      "Space": [
+        true,
+        true
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "reducedMotion": "reduce",
+      "errors": [],
+      "engine": "0.63.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          195,
+          452,
+          true
+        ],
+        [
+          "harran",
+          195,
+          452,
+          true
+        ],
+        [
+          "ur",
+          195,
+          452,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BUTTON",
+        true
+      ],
+      "Enter": [
+        true,
+        true
+      ],
+      "Space": [
+        true,
+        true
+      ]
+    },
+    {
+      "width": 320,
+      "height": 760,
+      "reducedMotion": "reduce",
+      "errors": [],
+      "engine": "0.63.0",
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          160,
+          385,
+          true
+        ],
+        [
+          "harran",
+          160,
+          393,
+          true
+        ],
+        [
+          "ur",
+          160,
+          385,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BUTTON",
+        true
+      ],
+      "Enter": [
+        true,
+        true
+      ],
+      "Space": [
+        true,
+        true
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "reducedMotion": "reduce",
+      "errors": [],
+      "engine": "0.63.0",
+      "profile": {
+        "height": 199,
+        "scale": 1,
+        "labels": [
+          "0",
+          "300",
+          "600",
+          "м",
+          "0",
+          "924,8 км"
+        ]
+      },
+      "print": [
+        "B",
+        "F",
+        "B"
+      ],
+      "journey": [
+        [
+          "ur",
+          864,
+          423,
+          true
+        ],
+        [
+          "harran",
+          864,
+          422,
+          true
+        ],
+        [
+          "ur",
+          864,
+          423,
+          true
+        ]
+      ],
+      "end": [
+        true,
+        "begin"
+      ],
+      "photo": [
+        "1",
+        "BUTTON",
+        true
+      ],
+      "Enter": [
+        true,
+        true
+      ],
+      "Space": [
+        true,
+        true
+      ]
+    }
+  ],
+  "journeyAndRegions": [
+    {
+      "width": 390,
+      "steps": [
+        [
+          "ur",
+          true
+        ],
+        [
+          "harran",
+          true
+        ],
+        [
+          "shechem",
+          true
+        ],
+        [
+          "bethel",
+          true
+        ],
+        [
+          "negev",
+          "area"
+        ],
+        [
+          "egypt",
+          "area"
+        ],
+        [
+          "negev",
+          "area"
+        ],
+        [
+          "bethel",
+          true
+        ],
+        [
+          "hebron",
+          true
+        ],
+        [
+          "dan",
+          true
+        ],
+        [
+          "hovah",
+          "area"
+        ],
+        [
+          "hebron",
+          true
+        ],
+        [
+          "sodom",
+          true
+        ],
+        [
+          "zoar",
+          true
+        ],
+        [
+          "gerar",
+          true
+        ],
+        [
+          "beersheba",
+          true
+        ],
+        [
+          "salem",
+          true
+        ],
+        [
+          "beersheba",
+          true
+        ],
+        [
+          "hebron",
+          true
+        ]
+      ],
+      "proofs": [
+        [
+          "ur",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "sodom",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "sodom",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "zoar",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "zoar",
+          true,
+          true,
+          0,
+          3
+        ]
+      ],
+      "collection": true,
+      "originals": true,
+      "film": 13
+    },
+    {
+      "width": 1440,
+      "steps": [
+        [
+          "ur",
+          true
+        ],
+        [
+          "harran",
+          true
+        ],
+        [
+          "shechem",
+          true
+        ],
+        [
+          "bethel",
+          true
+        ],
+        [
+          "negev",
+          "area"
+        ],
+        [
+          "egypt",
+          "area"
+        ],
+        [
+          "negev",
+          "area"
+        ],
+        [
+          "bethel",
+          true
+        ],
+        [
+          "hebron",
+          true
+        ],
+        [
+          "dan",
+          true
+        ],
+        [
+          "hovah",
+          "area"
+        ],
+        [
+          "hebron",
+          true
+        ],
+        [
+          "sodom",
+          true
+        ],
+        [
+          "zoar",
+          true
+        ],
+        [
+          "gerar",
+          true
+        ],
+        [
+          "beersheba",
+          true
+        ],
+        [
+          "salem",
+          true
+        ],
+        [
+          "beersheba",
+          true
+        ],
+        [
+          "hebron",
+          true
+        ]
+      ],
+      "proofs": [
+        [
+          "ur",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "sodom",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "sodom",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "zoar",
+          true,
+          true,
+          0,
+          3
+        ],
+        [
+          "zoar",
+          true,
+          true,
+          0,
+          3
+        ]
+      ],
+      "collection": true,
+      "originals": true,
+      "film": 13
+    }
+  ],
+  "targetSizes": [
+    {
+      "width": 320,
+      "height": 760,
+      "nav": [
+        [
+          "artwork",
+          62,
+          44
+        ],
+        [
+          "sequence",
+          62,
+          44
+        ],
+        [
+          "profile",
+          84,
+          44
+        ],
+        [
+          "area",
+          84,
+          44
+        ],
+        [
+          "sites",
+          84,
+          44
+        ],
+        [
+          "museum",
+          62,
+          44
+        ],
+        [
+          "begin",
+          62,
+          44
+        ]
+      ],
+      "canvas": [
+        320,
+        600
+      ],
+      "overflow": 0,
+      "stories": [
+        5,
+        3
+      ],
+      "zoom": [
+        44,
+        44
+      ],
+      "markers": 18
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "nav": [
+        [
+          "artwork",
+          72,
+          44
+        ],
+        [
+          "sequence",
+          72,
+          44
+        ],
+        [
+          "profile",
+          98,
+          44
+        ],
+        [
+          "area",
+          98,
+          44
+        ],
+        [
+          "sites",
+          98,
+          44
+        ],
+        [
+          "museum",
+          72,
+          44
+        ],
+        [
+          "begin",
+          72,
+          44
+        ]
+      ],
+      "canvas": [
+        360,
+        480
+      ],
+      "overflow": 0,
+      "stories": [
+        5,
+        4
+      ],
+      "zoom": [
+        44,
+        44
+      ],
+      "markers": 18
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "nav": [
+        [
+          "artwork",
+          80,
+          44
+        ],
+        [
+          "sequence",
+          80,
+          44
+        ],
+        [
+          "profile",
+          108,
+          44
+        ],
+        [
+          "area",
+          108,
+          44
+        ],
+        [
+          "sites",
+          108,
+          44
+        ],
+        [
+          "museum",
+          80,
+          44
+        ],
+        [
+          "begin",
+          80,
+          44
+        ]
+      ],
+      "canvas": [
+        390,
+        684
+      ],
+      "overflow": 0,
+      "stories": [
+        5,
+        4
+      ],
+      "zoom": [
+        44,
+        44
+      ],
+      "markers": 18
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "nav": [
+        [
+          "artwork",
+          98,
+          44
+        ],
+        [
+          "sequence",
+          52,
+          44
+        ],
+        [
+          "profile",
+          65,
+          44
+        ],
+        [
+          "area",
+          112,
+          44
+        ],
+        [
+          "sites",
+          190,
+          44
+        ],
+        [
+          "museum",
+          40,
+          44
+        ],
+        [
+          "begin",
+          71,
+          44
+        ]
+      ],
+      "canvas": [
+        768,
+        949
+      ],
+      "overflow": 0,
+      "stories": [
+        5,
+        5
+      ],
+      "zoom": [
+        44,
+        44
+      ],
+      "markers": 18
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "nav": [
+        [
+          "artwork",
+          116,
+          44
+        ],
+        [
+          "sequence",
+          78,
+          44
+        ],
+        [
+          "profile",
+          81,
+          44
+        ],
+        [
+          "area",
+          129,
+          44
+        ],
+        [
+          "sites",
+          197,
+          44
+        ],
+        [
+          "museum",
+          65,
+          44
+        ],
+        [
+          "begin",
+          98,
+          44
+        ]
+      ],
+      "canvas": [
+        1152,
+        799
+      ],
+      "overflow": 0,
+      "stories": [
+        5,
+        5
+      ],
+      "zoom": [
+        44,
+        44
+      ],
+      "markers": 18
+    }
+  ]
+}

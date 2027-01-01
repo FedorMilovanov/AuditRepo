@@ -1,0 +1,195 @@
+{
+  "coverage": {
+    "Euphrates": {
+      "samples": 1010,
+      "withLocalCore": 129,
+      "withRegionalCore": 1010,
+      "minimumClearanceInDegrees": 0.061
+    },
+    "Orontes and Lebanon": {
+      "samples": 606,
+      "withLocalCore": 192,
+      "withRegionalCore": 606,
+      "minimumClearanceInDegrees": 0.128
+    },
+    "Rift to Sinai": {
+      "samples": 808,
+      "withLocalCore": 616,
+      "withRegionalCore": 808,
+      "minimumClearanceInDegrees": 0.128
+    }
+  },
+  "columns": [
+    "first",
+    "second",
+    "palette",
+    "opaqueSamples",
+    "meanAbsChannel",
+    "p95",
+    "p99"
+  ],
+  "pairs": [
+    [
+      "delta",
+      "sinai",
+      "F",
+      221675,
+      1.272,
+      4,
+      5
+    ],
+    [
+      "delta",
+      "sinai",
+      "H",
+      221675,
+      1.077,
+      3,
+      5
+    ],
+    [
+      "sinai",
+      "jordan",
+      "F",
+      245203,
+      0.794,
+      3,
+      5
+    ],
+    [
+      "sinai",
+      "jordan",
+      "H",
+      245203,
+      0.98,
+      3,
+      5
+    ],
+    [
+      "jordan",
+      "lebanon",
+      "F",
+      261291,
+      1.927,
+      6,
+      9
+    ],
+    [
+      "jordan",
+      "lebanon",
+      "H",
+      261291,
+      1.605,
+      5,
+      8
+    ],
+    [
+      "lebanon",
+      "orontes",
+      "F",
+      268864,
+      1.002,
+      3,
+      5
+    ],
+    [
+      "lebanon",
+      "orontes",
+      "H",
+      268864,
+      0.913,
+      3,
+      5
+    ],
+    [
+      "orontes",
+      "upper",
+      "F",
+      344424,
+      1.093,
+      3,
+      5
+    ],
+    [
+      "orontes",
+      "upper",
+      "H",
+      344424,
+      0.976,
+      3,
+      5
+    ],
+    [
+      "upper",
+      "khabur",
+      "F",
+      113184,
+      1.174,
+      4,
+      5
+    ],
+    [
+      "upper",
+      "khabur",
+      "H",
+      113184,
+      0.82,
+      3,
+      5
+    ],
+    [
+      "khabur",
+      "anbar",
+      "F",
+      201216,
+      0.907,
+      3,
+      4
+    ],
+    [
+      "khabur",
+      "anbar",
+      "H",
+      201216,
+      0.569,
+      2,
+      3
+    ],
+    [
+      "anbar",
+      "babylon",
+      "F",
+      387222,
+      0.399,
+      2,
+      3
+    ],
+    [
+      "anbar",
+      "babylon",
+      "H",
+      387222,
+      0.457,
+      2,
+      3
+    ],
+    [
+      "babylon",
+      "sumer",
+      "F",
+      256620,
+      0.309,
+      2,
+      2
+    ],
+    [
+      "babylon",
+      "sumer",
+      "H",
+      256620,
+      0.091,
+      1,
+      1
+    ]
+  ]
+}

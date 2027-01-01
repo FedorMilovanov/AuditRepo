@@ -1,0 +1,470 @@
+{
+  "authorityId": "PRODUCT-ATLAS-PIHAHIROTH-UNCERTAINTY-2026-08-02",
+  "route": "/karty/ishod/",
+  "generatedAt": "2027-01-01T00:18:26.190Z",
+  "results": [
+    {
+      "profile": "comparison-phone",
+      "contract": "interaction:entry-overlays-cleared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "no invented waypoint polyline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "separate header controls",
+      "ok": true,
+      "detail": "{\"backGap\":22.1875,\"themeGap\":6,\"overflow\":[0,0,0,0]}"
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "default:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "default:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "default:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-0:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-0:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-0:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-2:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-2:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-2:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-1:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-1:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "switch-1:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowLeft-0:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowLeft-0:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowLeft-0:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice focus ArrowLeft-0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowLeft-2:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowLeft-2:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowLeft-2:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice focus ArrowLeft-2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowRight-0:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowRight-0:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowRight-0:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice focus ArrowRight-0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-End-2:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-End-2:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-End-2:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice focus End-2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-Home-0:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-Home-0:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-Home-0:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice focus Home-0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowRight-1:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowRight-1:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice-key-ArrowRight-1:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "choice focus ArrowRight-1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "three different arguments",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "return:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "return:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "return:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "return to trigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-0:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-0:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-0:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "focus-0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-1:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-1:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-1:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "focus-1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-2:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-2:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "key-2:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "focus-2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "no camera jump",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-0:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-0:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-0:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-1:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-1:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-1:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-2:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-2:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "point-2:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "search selection:selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "search selection:evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "search selection:fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "return from another place",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "clearing search respects story",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "outside story has no zero position",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "tour opens the non-point dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "tour controls separated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "Escape cancels the next automatic stop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "stop keeps the current place",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "profile": "comparison-phone",
+      "contract": "no script errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": []
+}
