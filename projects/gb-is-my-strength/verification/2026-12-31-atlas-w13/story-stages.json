@@ -1,0 +1,810 @@
+{
+  "counts": {
+    "routes": 11,
+    "stories": 52,
+    "steps": 90,
+    "unresolvedBefore": 4,
+    "unresolvedAfter": 0
+  },
+  "changes": [
+    [
+      "avraam",
+      "lot",
+      3,
+      "bethel"
+    ],
+    [
+      "ishod",
+      "main",
+      1,
+      "pihahiroth"
+    ],
+    [
+      "ishod",
+      "departure",
+      1,
+      "pihahiroth"
+    ],
+    [
+      "melachim",
+      "judah",
+      3,
+      "jerusalem_kings"
+    ]
+  ],
+  "maps": [
+    {
+      "slug": "avraam",
+      "file": "public/karty/avraam/atlas-w13/route-befe35f89de6b1ee.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": []
+        },
+        {
+          "story": "lekh-lekha",
+          "steps": [
+            {
+              "index": 0,
+              "before": "ur",
+              "after": "ur"
+            },
+            {
+              "index": 1,
+              "before": "damascus",
+              "after": "damascus"
+            }
+          ]
+        },
+        {
+          "story": "lot",
+          "steps": [
+            {
+              "index": 3,
+              "before": null,
+              "after": "bethel"
+            },
+            {
+              "index": 5,
+              "before": "sodom",
+              "after": "sodom"
+            }
+          ]
+        },
+        {
+          "story": "war",
+          "steps": [
+            {
+              "index": 4,
+              "before": "dan",
+              "after": "dan"
+            }
+          ]
+        },
+        {
+          "story": "akeda",
+          "steps": [
+            {
+              "index": 7,
+              "before": "salem",
+              "after": "salem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ishod",
+      "file": "karty/ishod/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "rameses",
+              "after": "rameses"
+            },
+            {
+              "index": 1,
+              "before": null,
+              "after": "pihahiroth"
+            },
+            {
+              "index": 2,
+              "before": "marah",
+              "after": "marah"
+            },
+            {
+              "index": 3,
+              "before": "sinai",
+              "after": "sinai"
+            },
+            {
+              "index": 4,
+              "before": "kadesh_barnea",
+              "after": "kadesh_barnea"
+            },
+            {
+              "index": 5,
+              "before": "aaron_mount",
+              "after": "aaron_mount"
+            }
+          ]
+        },
+        {
+          "story": "departure",
+          "steps": [
+            {
+              "index": 0,
+              "before": "rameses",
+              "after": "rameses"
+            },
+            {
+              "index": 1,
+              "before": null,
+              "after": "pihahiroth"
+            }
+          ]
+        },
+        {
+          "story": "sinai",
+          "steps": [
+            {
+              "index": 2,
+              "before": "marah",
+              "after": "marah"
+            },
+            {
+              "index": 3,
+              "before": "sinai",
+              "after": "sinai"
+            }
+          ]
+        },
+        {
+          "story": "wilderness",
+          "steps": [
+            {
+              "index": 4,
+              "before": "kadesh_barnea",
+              "after": "kadesh_barnea"
+            },
+            {
+              "index": 5,
+              "before": "aaron_mount",
+              "after": "aaron_mount"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shvatim",
+      "file": "karty/shvatim/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "ephraim",
+              "after": "ephraim"
+            },
+            {
+              "index": 1,
+              "before": "judah",
+              "after": "judah"
+            },
+            {
+              "index": 2,
+              "before": "manasseh_e",
+              "after": "manasseh_e"
+            }
+          ]
+        },
+        {
+          "story": "north",
+          "steps": [
+            {
+              "index": 0,
+              "before": "ephraim",
+              "after": "ephraim"
+            }
+          ]
+        },
+        {
+          "story": "south",
+          "steps": [
+            {
+              "index": 1,
+              "before": "judah",
+              "after": "judah"
+            }
+          ]
+        },
+        {
+          "story": "transjordan",
+          "steps": [
+            {
+              "index": 2,
+              "before": "manasseh_e",
+              "after": "manasseh_e"
+            }
+          ]
+        },
+        {
+          "story": "conquest",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "slug": "shoftim",
+      "file": "karty/shoftim/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "hebron",
+              "after": "hebron"
+            },
+            {
+              "index": 1,
+              "before": "hazor",
+              "after": "hazor"
+            },
+            {
+              "index": 2,
+              "before": "ophrah",
+              "after": "ophrah"
+            },
+            {
+              "index": 3,
+              "before": "mizpah_gilead",
+              "after": "mizpah_gilead"
+            },
+            {
+              "index": 4,
+              "before": "timnah",
+              "after": "timnah"
+            },
+            {
+              "index": 5,
+              "before": "shiloh",
+              "after": "shiloh"
+            }
+          ]
+        },
+        {
+          "story": "early",
+          "steps": [
+            {
+              "index": 0,
+              "before": "hebron",
+              "after": "hebron"
+            }
+          ]
+        },
+        {
+          "story": "deborah",
+          "steps": [
+            {
+              "index": 1,
+              "before": "hazor",
+              "after": "hazor"
+            }
+          ]
+        },
+        {
+          "story": "gideon",
+          "steps": [
+            {
+              "index": 2,
+              "before": "ophrah",
+              "after": "ophrah"
+            }
+          ]
+        },
+        {
+          "story": "jephthah",
+          "steps": [
+            {
+              "index": 3,
+              "before": "mizpah_gilead",
+              "after": "mizpah_gilead"
+            }
+          ]
+        },
+        {
+          "story": "samson",
+          "steps": [
+            {
+              "index": 4,
+              "before": "timnah",
+              "after": "timnah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "melachim",
+      "file": "karty/melachim/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "gibeah",
+              "after": "gibeah"
+            },
+            {
+              "index": 1,
+              "before": "jerusalem_kings",
+              "after": "jerusalem_kings"
+            },
+            {
+              "index": 2,
+              "before": "gezer",
+              "after": "gezer"
+            },
+            {
+              "index": 3,
+              "before": "shechem_kings",
+              "after": "shechem_kings"
+            },
+            {
+              "index": 4,
+              "before": "lachish",
+              "after": "lachish"
+            },
+            {
+              "index": 5,
+              "before": "mizpah_judah",
+              "after": "mizpah_judah"
+            }
+          ]
+        },
+        {
+          "story": "united",
+          "steps": [
+            {
+              "index": 0,
+              "before": "gibeah",
+              "after": "gibeah"
+            },
+            {
+              "index": 1,
+              "before": "jerusalem_kings",
+              "after": "jerusalem_kings"
+            },
+            {
+              "index": 2,
+              "before": "gezer",
+              "after": "gezer"
+            }
+          ]
+        },
+        {
+          "story": "israel",
+          "steps": [
+            {
+              "index": 3,
+              "before": "shechem_kings",
+              "after": "shechem_kings"
+            }
+          ]
+        },
+        {
+          "story": "judah",
+          "steps": [
+            {
+              "index": 3,
+              "before": null,
+              "after": "jerusalem_kings"
+            },
+            {
+              "index": 4,
+              "before": "lachish",
+              "after": "lachish"
+            }
+          ]
+        },
+        {
+          "story": "exile",
+          "steps": [
+            {
+              "index": 5,
+              "before": "babylon",
+              "after": "babylon"
+            }
+          ]
+        },
+        {
+          "story": "prophets",
+          "steps": [
+            {
+              "index": 3,
+              "before": "carmel",
+              "after": "carmel"
+            },
+            {
+              "index": 4,
+              "before": "lachish",
+              "after": "lachish"
+            }
+          ]
+        },
+        {
+          "story": "exile_return",
+          "steps": [
+            {
+              "index": 5,
+              "before": "mizpah_judah",
+              "after": "mizpah_judah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maccabim",
+      "file": "karty/maccabim/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "tyre",
+              "after": "tyre"
+            },
+            {
+              "index": 1,
+              "before": "alexandria",
+              "after": "alexandria"
+            },
+            {
+              "index": 2,
+              "before": "modiin",
+              "after": "modiin"
+            },
+            {
+              "index": 3,
+              "before": "beth_horon",
+              "after": "beth_horon"
+            },
+            {
+              "index": 4,
+              "before": "samaria_hasm",
+              "after": "samaria_hasm"
+            }
+          ]
+        },
+        {
+          "story": "alexander",
+          "steps": [
+            {
+              "index": 0,
+              "before": "tyre",
+              "after": "tyre"
+            }
+          ]
+        },
+        {
+          "story": "ptolemy",
+          "steps": [
+            {
+              "index": 1,
+              "before": "alexandria",
+              "after": "alexandria"
+            }
+          ]
+        },
+        {
+          "story": "seleucid",
+          "steps": [
+            {
+              "index": 2,
+              "before": "modiin",
+              "after": "modiin"
+            }
+          ]
+        },
+        {
+          "story": "revolt",
+          "steps": [
+            {
+              "index": 3,
+              "before": "beth_horon",
+              "after": "beth_horon"
+            }
+          ]
+        },
+        {
+          "story": "hasmonean",
+          "steps": [
+            {
+              "index": 4,
+              "before": "samaria_hasm",
+              "after": "samaria_hasm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "yeshua",
+      "file": "karty/yeshua/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "bethlehem",
+              "after": "bethlehem"
+            },
+            {
+              "index": 1,
+              "before": "jordan_baptism",
+              "after": "jordan_baptism"
+            },
+            {
+              "index": 2,
+              "before": "sea_galilee",
+              "after": "sea_galilee"
+            },
+            {
+              "index": 3,
+              "before": "jericho",
+              "after": "jericho"
+            },
+            {
+              "index": 4,
+              "before": "jerusalem_passion",
+              "after": "jerusalem_passion"
+            }
+          ]
+        },
+        {
+          "story": "birth",
+          "steps": [
+            {
+              "index": 0,
+              "before": "bethlehem",
+              "after": "bethlehem"
+            }
+          ]
+        },
+        {
+          "story": "galilee",
+          "steps": [
+            {
+              "index": 1,
+              "before": "jordan_baptism",
+              "after": "jordan_baptism"
+            },
+            {
+              "index": 2,
+              "before": "sea_galilee",
+              "after": "sea_galilee"
+            }
+          ]
+        },
+        {
+          "story": "judea",
+          "steps": [
+            {
+              "index": 3,
+              "before": "jericho",
+              "after": "jericho"
+            }
+          ]
+        },
+        {
+          "story": "passion",
+          "steps": [
+            {
+              "index": 4,
+              "before": "jerusalem_passion",
+              "after": "jerusalem_passion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "early-church",
+      "file": "karty/early-church/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "jerusalem_upper",
+              "after": "jerusalem_upper"
+            },
+            {
+              "index": 1,
+              "before": "lydda",
+              "after": "lydda"
+            },
+            {
+              "index": 2,
+              "before": "gaza_road",
+              "after": "gaza_road"
+            },
+            {
+              "index": 3,
+              "before": "damascus",
+              "after": "damascus"
+            }
+          ]
+        },
+        {
+          "story": "jerusalem_church",
+          "steps": [
+            {
+              "index": 0,
+              "before": "jerusalem_upper",
+              "after": "jerusalem_upper"
+            }
+          ]
+        },
+        {
+          "story": "peter_john",
+          "steps": [
+            {
+              "index": 1,
+              "before": "lydda",
+              "after": "lydda"
+            }
+          ]
+        },
+        {
+          "story": "stephen_philip",
+          "steps": [
+            {
+              "index": 2,
+              "before": "gaza_road",
+              "after": "gaza_road"
+            }
+          ]
+        },
+        {
+          "story": "paul_early",
+          "steps": [
+            {
+              "index": 3,
+              "before": "damascus",
+              "after": "damascus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pavel",
+      "file": "karty/pavel/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "antioch",
+              "after": "antioch"
+            },
+            {
+              "index": 1,
+              "before": "philippi",
+              "after": "philippi"
+            },
+            {
+              "index": 2,
+              "before": "ephesus",
+              "after": "ephesus"
+            }
+          ]
+        },
+        {
+          "story": "journey1",
+          "steps": [
+            {
+              "index": 0,
+              "before": "antioch",
+              "after": "antioch"
+            }
+          ]
+        },
+        {
+          "story": "journey2",
+          "steps": [
+            {
+              "index": 1,
+              "before": "philippi",
+              "after": "philippi"
+            }
+          ]
+        },
+        {
+          "story": "journey3",
+          "steps": [
+            {
+              "index": 2,
+              "before": "ephesus",
+              "after": "ephesus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "revelation",
+      "file": "karty/revelation/route.json",
+      "stories": [
+        {
+          "story": "main",
+          "steps": [
+            {
+              "index": 0,
+              "before": "ephesus_rev",
+              "after": "ephesus_rev"
+            }
+          ]
+        },
+        {
+          "story": "first_love",
+          "steps": [
+            {
+              "index": 0,
+              "before": "ephesus_rev",
+              "after": "ephesus_rev"
+            }
+          ]
+        },
+        {
+          "story": "suffering",
+          "steps": [
+            {
+              "index": 0,
+              "before": "smyrna",
+              "after": "smyrna"
+            }
+          ]
+        },
+        {
+          "story": "compromise",
+          "steps": [
+            {
+              "index": 0,
+              "before": "thyatira",
+              "after": "thyatira"
+            }
+          ]
+        },
+        {
+          "story": "faithful",
+          "steps": [
+            {
+              "index": 0,
+              "before": "philadelphia",
+              "after": "philadelphia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nachalo",
+      "file": "karty/nachalo/route.json",
+      "stories": []
+    }
+  ]
+}
