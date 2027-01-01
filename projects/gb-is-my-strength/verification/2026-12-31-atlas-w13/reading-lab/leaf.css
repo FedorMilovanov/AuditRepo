@@ -1,0 +1,87 @@
+/* Same view of the same pixels. Keep water, topography, scale and pan/zoom. */
+#stage[data-terrain-only] #me-base-geo > :not(#relief,#detailDem,#modern-hydrography),
+#stage[data-terrain-only] .me-canvas > svg > :not(#me-base-geo,defs,desc),
+#stage[data-terrain-only] :is(#illuminations,.me-header,.me-layers) {display:none!important}
+#earth {position:fixed;z-index:102;right:10px;top:11px;width:92px;height:44px;background:#1f313e;border:1px solid #6c8490;color:#ffdfa3;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:6px;font:14px pt-sans,system-ui,sans-serif}
+#earth svg{width:24px}
+#earth[aria-pressed=true]{color:#102537;background:#ffdea4}
+#earth:hover,#plate button:hover{border-color:#f6cb90}
+#earth:focus-visible,#plate :focus-visible{outline:3px solid #41ccc7;outline-offset:1px}
+#stage.bare~#journey:not([hidden]){visibility:visible}
+#journey #frieze[hidden],#journey #plate[hidden]{display:none!important}
+#journey .stride{animation:none!important}
+#journey[data-illustrated]:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;grid-template-rows:auto auto;gap:3px 9px;padding:0 12px 8px;align-items:center;background:linear-gradient(to bottom,#152835,#0f1d29);color:#fff3dd;border-top:1px solid #b68b53}
+#journey[data-illustrated] #previous{grid-area:2/1}
+#journey[data-illustrated] >div{grid-area:2/2;min-width:0}
+#journey[data-illustrated] #next{grid-area:2/3}
+#journey[data-illustrated] #end{grid-area:2/4}
+body #journey[data-illustrated] #jump{color:#ffebc5;min-height:44px;padding:2px 6px}
+#journey[data-illustrated] #brief{color:#e2e8e9;font:15px/1.26 pt-sans,system-ui,sans-serif;text-wrap:pretty}
+#journey[data-illustrated] #stepRef {color:#dcbd82;letter-spacing:.045em;font:13px pt-sans,system-ui,sans-serif}
+#journey[data-illustrated] #stepRef::after{content:"    ·    Художественная сцена"}
+#journey #plate{margin:0 -12px;position:relative;grid-area:1/1/2/-1;min-width:0;align-self:stretch}
+#trail{width:100%;height:clamp(112px,17vh,208px);display:block;cursor:pointer}
+#journey.large-art #trail{height:min(32vh,28vw)}
+#journey #plate figcaption{height:44px;display:flex;align-items:center;gap:14px;background:#101d28;border-bottom:1px solid #e8c87933;padding:0 12px}
+#journey #plate button{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;color:#ffdc9c;font:600 14px pt-sans,system-ui,sans-serif;background:transparent;padding:0 5px}
+#journey #plate button#widen[aria-pressed=true]{color:white;background:#2c414d}
+#motion{gap:9px;min-width:92px!important;white-space:nowrap}
+#motion::before{content:"";border-left:11px solid #f1c687;border-top:7px solid transparent;border-bottom:7px solid transparent}
+#motion[data-icon=pause]::before{border:0;border-left:4px solid;border-right:4px solid;width:4px;height:13px}
+#motion[data-icon=replay]::before{content:"↻";font-size:21px;border:0}
+#act{font:14px Georgia,serif;color:#f3dec0;min-width:64px;text-align:right}
+#timeLeaf{min-width:34px;flex:1;cursor:pointer;height:40px;accent-color:#edbf7a}
+#timeLeaf::-webkit-slider-runnable-track{background:#61727b;border-radius:5px;height:3px}
+#timeLeaf::-webkit-slider-thumb{margin-top:-6px}
+@media(min-width:950px) and (min-height:560px){
+ #journey[data-illustrated]:not([hidden]):not(.large-art){grid-template-columns:minmax(0,50%) 44px minmax(0,1fr) 44px 44px;grid-template-rows:auto;padding-bottom:0}
+ #journey[data-illustrated]:not(.large-art) #plate{grid-area:1/1;margin:0 0 0 -12px;align-self:center}
+ #journey[data-illustrated]:not(.large-art) #previous{grid-area:1/2}
+ #journey[data-illustrated]:not(.large-art) >div{grid-area:1/3}
+ #journey[data-illustrated]:not(.large-art) #next{grid-area:1/4}
+ #journey[data-illustrated]:not(.large-art) #end{grid-area:1/5}
+ #journey[data-illustrated]:not(.large-art) #trail{height:clamp(116px,11vw,205px)}
+}
+@media(max-width:960px),(max-height:480px){
+ #earth{width:44px;right:5px;top:5px}
+ #earth span{display:none}
+}
+@media(max-width:750px) {
+ #journey[data-illustrated]:not([hidden]){gap:0 3px;padding:0 4px 4px}
+ #journey #plate{margin:0 -4px 5px}
+ #journey #plate figcaption{padding:0 3px;gap:3px}
+ #journey[data-illustrated] #brief{font-size:13px;line-height:1.28}
+ #journey[data-illustrated] #stepRef{font-size:12px}
+ #journey[data-illustrated] #stepRef::after{content:" · Рисунок"}
+ #journey #trail{height:clamp(85px,25vw,136px)}
+ #journey.large-art #trail{height:min(25vh,40vw)}
+}
+@media(max-height:700px){
+ #journey[data-illustrated] #brief{max-height:3.85em;overflow:auto}
+ #journey[data-illustrated] #trail{height:90px}
+ #journey.large-art #trail{height:min(29vh,37vw)}
+}
+@media(max-height:559px){
+ #journey[data-illustrated]:not([hidden]){grid-template-columns:minmax(0,42%) 44px minmax(0,1fr) 44px 44px;grid-template-rows:auto;padding-bottom:0;gap:2px}
+ #journey[data-illustrated] #plate{grid-area:1/1;margin:0;align-self:center}
+ #journey[data-illustrated] #previous{grid-area:1/2}
+ #journey[data-illustrated] >div{grid-area:1/3}
+ #journey[data-illustrated] #next{grid-area:1/4}
+ #journey[data-illustrated] #end{grid-area:1/5}
+ #journey #act,#journey #widen,#journey[data-illustrated] #stepRef::after{display:none!important}
+ #journey #plate figcaption{padding:0 3px;gap:3px}
+ #journey[data-illustrated] #trail{height:68px}
+ #journey[data-illustrated] #brief{font-size:12px;max-height:3.6em}
+}
+@media(max-height:559px) and (max-width:535px){
+ #journey[data-illustrated]:not([hidden]){grid-template-columns:44px minmax(0,1fr) 44px 44px;grid-template-rows:auto auto}
+ #journey[data-illustrated] #plate{grid-area:1/1/2/-1;display:grid;grid-template-columns:52% 48%;align-items:center}
+ #journey[data-illustrated] #previous{grid-area:2/1}
+ #journey[data-illustrated] >div{grid-area:2/2}
+ #journey[data-illustrated] #next{grid-area:2/3}
+ #journey[data-illustrated] #end{grid-area:2/4}
+}
+@media(max-height:420px) and (max-width:707px){body:has(#stage[data-travel]) #earth{display:none}}
+@media print{body #earth,body #journey[data-illustrated]:not([hidden]){display:none!important}}
+
+body:has(#stage[data-terrain-only]) footer span:first-child{visibility:hidden}
