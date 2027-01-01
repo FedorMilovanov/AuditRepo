@@ -1,0 +1,1026 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      525
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      525
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      525
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "view-bekaa",
+    "detail": "hermon",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      486
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      525
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      525
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "view-sinai",
+    "detail": "kadesh",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      486
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      465,
+      497
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      289
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      269
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      289
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "view-bekaa",
+    "detail": "hermon",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      269
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      269
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      269
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "view-sinai",
+    "detail": "kadesh",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      289
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      390,
+      269
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      122
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      122
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      139
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "view-bekaa",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      105
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      122
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      122
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "view-sinai",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      122
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      320,
+      122
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      116
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      116
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      116
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "view-bekaa",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      116
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      116
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      116
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "view-sinai",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      116
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      216,
+      101
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      180
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      180
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      180
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "view-bekaa",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      164
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      180
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      180
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "view-sinai",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      180
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      281,
+      164
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "view-bekaa",
+    "detail": "hermon",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "view-sinai",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      269,
+      678
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      445
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      445
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      445
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "view-bekaa",
+    "detail": "hermon",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      422
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      445
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      445
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "view-sinai",
+    "detail": "kadesh",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      445
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      359,
+      422
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "ur",
+    "detail": "ur",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      368
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "view-middle",
+    "detail": "base",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      368
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "harran",
+    "detail": "harran",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      368
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "view-bekaa",
+    "detail": "hermon",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      331
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "samaria",
+    "detail": "samaria",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      368
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "negev",
+    "detail": "negev",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      368
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "view-sinai",
+    "detail": "kadesh",
+    "mid": "ready",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      331
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "chapter": "nile",
+    "detail": "nile",
+    "mid": "base",
+    "overflowX": 0,
+    "overflowY": 0,
+    "cut": 0,
+    "overlap": 0,
+    "controls": [],
+    "map": [
+      413,
+      343
+    ]
+  }
+]

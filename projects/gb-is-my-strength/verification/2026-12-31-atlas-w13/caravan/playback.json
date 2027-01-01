@@ -1,0 +1,65 @@
+{
+  "data": {
+    "visits": [
+      {
+        "key": "01Ур",
+        "start": 1,
+        "time": 113,
+        "ready": 1,
+        "ticks": 89
+      },
+      {
+        "key": "02Евфрат",
+        "start": 122,
+        "time": 12226,
+        "ready": 127,
+        "ticks": 76
+      },
+      {
+        "key": "03Харран",
+        "start": 247,
+        "time": 24756,
+        "ready": 256,
+        "ticks": 97
+      },
+      {
+        "key": "04Бекаа",
+        "start": 360,
+        "time": 36671,
+        "ready": 375,
+        "ticks": 94
+      },
+      {
+        "key": "05Сихем",
+        "start": 491,
+        "time": 49148,
+        "ready": 499,
+        "ticks": 100
+      },
+      {
+        "key": "06Негев",
+        "start": 606,
+        "time": 60569,
+        "ready": 614,
+        "ticks": 95
+      },
+      {
+        "key": "07Синай",
+        "start": 725,
+        "time": 72446,
+        "ready": 730,
+        "ticks": 106
+      },
+      {
+        "key": "08Египет",
+        "start": 845,
+        "time": 84462,
+        "ready": 852,
+        "ticks": 106
+      }
+    ],
+    "milliseconds": 96056
+  },
+  "errors": [],
+  "outside": []
+}

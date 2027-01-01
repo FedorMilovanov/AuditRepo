@@ -1,0 +1,73 @@
+2x phone: no regional detail requests, local sheets released
+390-H 660.8043478260871 822.3727299802698 72 126.27692307692308 changed pixels in central crop 0.182
+390-F 660.8043478260871 822.3727299802698 72 126.27692307692308 changed pixels in central crop 0.270
+galilee-390-H 671.5434782608693 763.7654820432682 72 126.27692307692308 changed pixels in central crop 0.201
+galilee-390-F 671.5434782608693 763.7654820432682 72 126.27692307692308 changed pixels in central crop 0.303
+judea-390-H 643.4565217391305 888.3674461446248 72 126.27692307692308 changed pixels in central crop 0.227
+judea-390-F 643.4565217391305 888.3674461446248 72 126.27692307692308 changed pixels in central crop 0.357
+dead-sea-390-H 662.8695652173914 877.532492744507 72 126.27692307692308 changed pixels in central crop 0.194
+dead-sea-390-F 662.8695652173914 877.532492744507 72 126.27692307692308 changed pixels in central crop 0.312
+negev-390-H matches to projected source, detail/base/total 2813 27 5175
+negev-390-H 615.7826086956521 920.3798084631551 72 126.27692307692308 changed pixels in central crop 0.101
+negev-390-F matches to projected source, detail/base/total 3289 12 5175
+negev-390-F 615.7826086956521 920.3798084631551 72 126.27692307692308 changed pixels in central crop 0.142
+harran-390-H matches to projected source, detail/base/total 5999 0 8280
+harran-390-H 967.6791892398346 379.5298851153621 43.119882389896006 75.62563988381761 changed pixels in central crop 0.112
+harran-390-F matches to projected source, detail/base/total 7143 0 8280
+harran-390-F 967.6791892398346 379.5298851153621 43.119882389896006 75.62563988381761 changed pixels in central crop 0.366
+nile-390-H 328.5679108747248 1063.1155696973813 42.559830424463286 74.64339489828946 changed pixels in central crop 0.178
+nile-390-F 328.5679108747248 1063.1155696973813 42.559830424463286 74.64339489828946 changed pixels in central crop 0.232
+ur-390-H matches to projected source, detail/base/total 1398 0 8280
+ur-390-H 1559.507583175026 974.07399937814 38.28918147603455 67.1533336656606 changed pixels in central crop 0.038
+ur-390-F matches to projected source, detail/base/total 4155 0 8280
+ur-390-F 1559.507583175026 974.07399937814 38.28918147603455 67.1533336656606 changed pixels in central crop 0.046
+kadesh-390-H 587.6480393921838 1011.5022131134045 34.9213125199806 61.246609650427516 changed pixels in central crop 0.193
+kadesh-390-F 587.6480393921838 1011.5022131134045 34.9213125199806 61.246609650427516 changed pixels in central crop 0.219
+hermon-390-H 708.4200206326044 738.6579651520303 31.552070750021517 55.33747793080697 changed pixels in central crop 0.729
+hermon-390-F 708.4200206326044 738.6579651520303 31.552070750021517 55.33747793080697 changed pixels in central crop 0.772
+damascus-390-H 738.0788275795204 722.8980329336773 40.53799701487192 71.09741014915998 changed pixels in central crop 0.565
+damascus-390-F 738.0788275795204 722.8980329336773 40.53799701487192 71.09741014915998 changed pixels in central crop 0.748
+1440-H 660.8043478260871 860.5424415187314 72 49.9375 changed pixels in central crop 0.374
+1440-F 660.8043478260871 860.5424415187314 72 49.9375 changed pixels in central crop 0.550
+galilee-1440-H 671.5434782608693 801.9351935817298 72 49.9375 changed pixels in central crop 0.283
+galilee-1440-F 671.5434782608693 801.9351935817298 72 49.9375 changed pixels in central crop 0.426
+judea-1440-H 643.4565217391305 926.5371576830863 72 49.9375 changed pixels in central crop 0.363
+judea-1440-F 643.4565217391305 926.5371576830863 72 49.9375 changed pixels in central crop 0.537
+dead-sea-1440-H 662.8695652173914 915.7022042829685 72 49.9375 changed pixels in central crop 0.332
+dead-sea-1440-F 662.8695652173914 915.7022042829685 72 49.9375 changed pixels in central crop 0.468
+negev-1440-H matches to projected source, detail/base/total 16002 0 23432
+negev-1440-H 615.7826086956521 958.5495200016167 72 49.9375 changed pixels in central crop 0.213
+negev-1440-F matches to projected source, detail/base/total 18381 0 23432
+negev-1440-F 615.7826086956521 958.5495200016167 72 49.9375 changed pixels in central crop 0.264
+harran-1440-H matches to projected source, detail/base/total 22745 0 28280
+harran-1440-H 953.2391304347826 392.3739550572709 72 49.9375 changed pixels in central crop 0.262
+harran-1440-F matches to projected source, detail/base/total 25646 0 28280
+harran-1440-F 953.2391304347826 392.3739550572709 72 49.9375 changed pixels in central crop 0.474
+nile-1440-H 313.84782608695645 1075.468517146526 72 49.9375 changed pixels in central crop 0.469
+nile-1440-F 313.84782608695645 1075.468517146526 72 49.9375 changed pixels in central crop 0.526
+ur-1440-H matches to projected source, detail/base/total 6872 0 28280
+ur-1440-H 1542.6521739130433 982.6819162109703 72 49.9375 changed pixels in central crop 0.042
+ur-1440-F matches to projected source, detail/base/total 15834 0 28280
+ur-1440-F 1542.6521739130433 982.6819162109703 72 49.9375 changed pixels in central crop 0.051
+kadesh-1440-H 569.1086956521741 1017.1567679386183 72 49.9375 changed pixels in central crop 0.361
+kadesh-1440-F 569.1086956521741 1017.1567679386183 72 49.9375 changed pixels in central crop 0.392
+hermon-1440-H 696.7391304347824 743.2201316757988 72 49.9375 changed pixels in central crop 0.627
+hermon-1440-F 696.7391304347824 743.2201316757988 72 49.9375 changed pixels in central crop 0.731
+damascus-1440-H 722.3478260869564 733.4779880082573 72 49.9375 changed pixels in central crop 0.562
+damascus-1440-F 722.3478260869564 733.4779880082573 72 49.9375 changed pixels in central crop 0.741
+Corrupt focus, retry, theme rejection and initial failure checked
+Delayed Hermon tile, backing release, cancelled blend and palette change OK
+Return to step 1 ur
+Return to step 2 harran
+Return to step 3 samaria
+Return to step 6 nile
+Return to step 9 judea
+Return to step 10 hermon
+Return to step 11 damascus
+Return to step 12 judea
+Return to step 16 negev
+Return to step 18 negev
+Return to step 19 judea
+1440 regional views, layer order, theme changes and release OK
+390 regional views, layer order, theme changes and release OK
+Regional failure and retry OK

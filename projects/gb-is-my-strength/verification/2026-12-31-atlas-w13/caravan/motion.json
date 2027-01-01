@@ -1,0 +1,74 @@
+[
+  {
+    "label": "Nile–Sinai",
+    "count": 84,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 3
+  },
+  {
+    "label": "Sinai–Jordan",
+    "count": 102,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 3
+  },
+  {
+    "label": "Jordan–Lebanon",
+    "count": 94,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 2
+  },
+  {
+    "label": "Lebanon–Orontes",
+    "count": 106,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 2
+  },
+  {
+    "label": "Orontes–upper",
+    "count": 87,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 3
+  },
+  {
+    "label": "upper–Khabur",
+    "count": 111,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 3
+  },
+  {
+    "label": "Khabur–Anbar",
+    "count": 107,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 3
+  },
+  {
+    "label": "Anbar–Babylon",
+    "count": 110,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 3
+  },
+  {
+    "label": "Babylon–Sumer",
+    "count": 89,
+    "gap": 0,
+    "fade": 0,
+    "failures": 0,
+    "maxConcurrent": 3
+  }
+]

@@ -1,0 +1,197 @@
+#expedition,#windowView,#legendBook,#whereBook,#rollBook,#viewsBook{display:none}
+#review #enterBook{font-size:12px;width:92px;gap:4px;display:flex;align-items:center;justify-content:center}
+#enterBook svg{width:14px;height:14px;fill:currentColor}
+#review #enterBook span{display:none}
+#review #enterBook{width:44px}
+@media print{#review{display:none}}
+@media screen {
+body.book-open{
+  --night:#0e1c25;--vellum:#f9ecd4;--brass:#eabc75;--muted:#aec1c2;--line:#31404a;
+  display:grid;grid-template-columns: minmax(0,2.1fr) minmax(300px,1fr);
+  grid-template-rows: 76px minmax(270px,1fr) auto 76px 70px;
+  grid-template-areas:"head head" "art land" "caption where" "run run" "nav nav";
+  font:16px/1.35 pt-sans,Arial,sans-serif;
+  background:var(--night);color:var(--vellum);
+  margin:0;height:100dvh;overflow-y:auto;overflow-x:hidden
+}
+body.book-open #atlasNav,body.book-open #rail,body.book-open #journey,body.book-open #compare,body.book-open #review,body.book-open .map-document>footer{display:none}
+body.book-open #stage{grid-area:land;position:relative;min-width:0;min-height:0;border-left:1px solid #b18957;overflow:hidden}
+body.book-open #stage::before,body.book-open #stage::after,body.book-open #stage .me-header,body.book-open #stage .me-layers,body.book-open #stage #reader,body.book-open #stage #overviewTitle,body.book-open #stage #restoreFrame{display:none}
+body.book-open #stage .me-zoom{display:flex;flex-direction:column;right:12px;bottom:12px;top:auto;left:auto;transform:none;background:none;gap:3px}
+body.book-open #stage .me-zoom :not([data-zoom="in"],[data-zoom="out"]):is(button){display:none}
+body.book-open #stage .me-zoom button{background:#0b1b25da;color:var(--vellum);box-shadow:none;border:1px solid #ffecbf57;border-radius:50%;width:44px;height:44px}
+body.book-open #stage .me-canvas svg #me-base-geo>:not(#relief,#detailDem,[data-terrain-plate],#modern-hydrography){display:none}
+body.book-open #stage .me-canvas svg>:not(defs,#me-base-geo,desc){display:none}
+body.book-open #stage #illuminations,body.book-open #stage #locators{display:none}
+body.book-open :is(#expedition,#legendBook,#whereBook,#rollBook,#viewsBook){display:flex;align-items:center;min-width:0}
+body.book-open :is(#expedition,#windowView,#legendBook,#whereBook,#rollBook,#viewsBook) button{font:inherit;border:none;border-radius:0;color:inherit;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px;transition:background .15s ease}
+body.book-open :is(#expedition,#windowView,#whereBook,#rollBook,#viewsBook) button:hover{background:#ffffff0c;color:#ffce85}
+body.book-open button:focus-visible,body.book-open input:focus-visible{outline:2px solid #ffd28b;outline-offset:-3px}
+body.book-open :is(#expedition button,#windowView,#whereBook,#rollBook,#viewsBook) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.book-open #expedition{grid-area:head;justify-content:space-between;padding:0 clamp(17px,3vw,60px);border-bottom:1px solid #866e49}
+#expedition .brand{display:flex;align-items:center;gap:13px;font:600 28px/1.07 alegreya,Georgia,serif}
+.brand svg{height:45px;width:45px}
+.brand span,.folio-title,#originStory,.insignia{font:600 12px/1.4 pt-sans,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.brand span{display:block;font-size:10px;letter-spacing:.24em}
+.folio-title{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.26em;color:#d4be9e}
+.folio-title i{font-style:normal;color:var(--brass);margin:0 12px}
+body.book-open #expedition #leaveBook{font-size:16px;border:1px solid #948063;color:#f5d399;border-radius:5px;padding:0 15px}
+body.book-open #windowView{grid-area:art;display:block;position:relative;min-height:0;min-width:0;overflow:hidden;background:#1f3038}
+#caravanFrame{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.insignia{position:absolute;inset:22px auto auto 4.5%;display:flex;align-items:center;gap:11px;color:#fff4d8;pointer-events:none;text-shadow:0 1px 5px #0e1c25}
+.insignia b{width:35px;height:1px;background:#d6af72}
+#windowView #panorama{position:absolute;right:14px;top:11px;border-radius:4px;background:#0a1c2659;color:#fff2d6}
+#windowView #panorama[aria-pressed=true]{background:#10232bad}
+body.book-open #legendBook{grid-area:caption;justify-content:flex-start;gap:clamp(20px,3vw,52px);padding:clamp(19px,3.8vh,44px) 4.5%;border-top:1px solid #65553d}
+#legendBook>div{flex:0 0 36%;min-width:0}
+#originStory{font-size:clamp(10px,1vw,13px);letter-spacing:.135em}
+#legendBook h1{font:500 clamp(31px,3.25vw,62px)/1.03 alegreya,Georgia,serif;color:#fff0d4;margin:8px 0 0}
+#legendBook p{margin:0;color:#e4e6df;font:400 clamp(18px,1.42vw,24px)/1.37 alegreya,Georgia,serif;max-width:39em}
+body.book-open #whereBook{grid-area:where;border-left:1px solid var(--line);border-top:1px solid #65553d;justify-content:center;align-items:stretch;flex-direction:column;gap:6px;padding:15px 7%;background:#13232d}
+#whereBook>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#whereBook #centerBook{padding:0;text-align:left;color:#f7d396;font:600 18px/1.08 alegreya,Georgia,serif}
+#whereBook #dayBook{font-size:14px;border:1px solid #52616a;border-radius:5px;flex-shrink:0;min-width:60px}
+#whereBook>span{display:block;font-size:12px;color:#b1c3c6}
+body.book-open #rollBook{grid-area:run;gap:16px;padding:0 2.5%;border-top:1px solid var(--line);background:#101f29}
+.running{display:flex;gap:4px;align-items:center}
+#rollBook #playBook{background:#efc380;color:#162229;border-radius:40px;padding:0 17px;font-weight:600;min-width:120px;gap:6px}
+#rollBook #playBook:hover{background:#ffda9d}
+#rollBook #playBook svg{fill:currentColor;stroke:none;width:17px}
+#rollBook button:disabled{opacity:.34;cursor:default}
+#rollBook #clockBook{font:14px pt-sans;letter-spacing:.045em;font-variant-numeric:tabular-nums;color:#dac29b;white-space:nowrap}
+#rollBook #bookTime{flex:1;min-width:0;margin:0;height:44px;appearance:none;background:transparent;cursor:pointer;accent-color:#edc181}
+#bookTime::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#edc181 var(--pos),#41515a var(--pos));border-radius:8px}
+#bookTime::-webkit-slider-thumb{appearance:none;display:block;width:14px;height:14px;border-radius:50%;margin-top:-5px;background:#f7d99d;box-shadow:0 0 0 4px #edc18125}
+#bookTime::-moz-range-track{height:4px;background:#41515a}
+#bookTime::-moz-range-progress{height:4px;background:#edc181}
+#bookTime::-moz-range-thumb{background:#f7d99d;border:none}
+#viewsBook{grid-area:nav;justify-content:stretch;align-items:stretch;border-top:1px solid var(--line);overflow:auto;scrollbar-width:thin}
+#viewsBook button{position:relative;flex:1;color:#b7c8cb;white-space:nowrap;min-height:100%;gap:8px;font-size:clamp(13px,1.15vw,18px)}
+#viewsBook button i{font-style:normal;font-size:12px;color:#be9e74;font-variant-numeric:tabular-nums}
+#viewsBook button[aria-current=true]{background:#1d2b33;color:#ffe1a4;box-shadow:inset 0 3px #edc181}
+body.book-open.zoom-book{grid-template-columns:100%;grid-template-areas:"head" "art" "caption" "run" "nav"}
+body.book-open.zoom-book :is(#stage,#whereBook){display:none}
+body.book-open.zoom-book #legendBook{justify-content:center}
+body.book-open.zoom-book #legendBook>div{flex:0 0 26%}
+body.book-open #bookDialog{max-width:min(91vw,640px);background:#f8f1df;color:#1a2934;font:18px/1.4 alegreya;padding:24px;max-height:88dvh}
+#bookDialog button{float:right;font:16px pt-sans}
+#bookDialog h2{margin:4px 0 12px}
+#bookDialog::backdrop{background:#081217b8}
+@media(max-width:1050px){
+  body.book-open{grid-template-columns:minmax(0,1.85fr) minmax(264px,1fr);grid-template-rows:65px minmax(245px,1fr) auto 63px 58px}
+  body.book-open #legendBook{display:block;padding:18px 5%}
+  #legendBook h1{font-size:30px;margin:2px 0 6px}
+  #legendBook p{font-size:17px;max-width:100%}
+  #whereBook #centerBook{font-size:16px;gap:6px}
+  #viewsBook button{min-width:max-content;flex:1 0 auto;padding:0 11px}
+}
+@media(max-width:740px) and (orientation:portrait){
+  body.book-open{grid-template-columns:100%;grid-template-areas:"head" "art" "caption" "land" "where" "run" "nav";grid-template-rows:59px clamp(146px,49vw,32dvh) auto minmax(120px,1fr) auto 56px 49px}
+  body.book-open #expedition{padding:0 13px}
+  #expedition .brand{font-size:22px;gap:7px}
+  .brand svg{width:34px;height:34px}
+  .brand span{font-size:8px}
+  .folio-title{display:none}
+  body.book-open #expedition #leaveBook{font-size:14px;gap:6px;padding:0 10px}
+  .insignia{top:12px;font-size:10px}
+  #windowView #panorama{top:2px;right:4px}
+  body.book-open #legendBook{padding:11px 5% 13px}
+  #legendBook h1{font-size:28px;line-height:1.05;margin:3px 0 6px}
+  #legendBook p{font-size:16px;line-height:1.22}
+  #originStory{font-size:10px}
+  body.book-open #whereBook{padding:0 4% 5px;gap:0;border:0}
+  #whereBook #centerBook{font-size:16px}
+  #whereBook>span{font-size:10px}
+  #whereBook #dayBook{border:none}
+  body.book-open #stage{border:0}
+  body.book-open #stage .me-zoom{right:7px;bottom:7px;flex-direction:row}
+  body.book-open #rollBook{padding:0 5px;gap:5px}
+  #rollBook #playBook{min-width:44px;padding:0;gap:0}
+  #playBook span{display:none}
+  .running{gap:0}
+  #rollBook #clockBook{font-size:12px}
+  body.book-open.zoom-book{grid-template-areas:"head" "art" "caption" "run" "nav";grid-template-rows:59px minmax(220px,1fr) auto 56px 49px}
+}
+@media(max-height:650px) and (orientation:landscape){
+ body.book-open,body.book-open.zoom-book{grid-template-rows:48px minmax(149px,1fr) auto 48px 45px}
+ body.book-open{grid-template-columns:minmax(0,2fr) minmax(216px,1fr)}
+ body.book-open.zoom-book{grid-template-columns:100%}
+ body.book-open #expedition{padding:0 12px}
+ #expedition .brand{font-size:22px}
+ #expedition .brand span,.folio-title{display:none}
+ .brand svg{width:31px;height:31px}
+ body.book-open #legendBook{padding:6px 12px;display:block}
+ #legendBook #originStory,#legendBook #panoramaName{display:inline;font-size:14px;margin:0 9px 0 0}
+ #legendBook p{font-size:15px;line-height:1.12}
+ body.book-open #whereBook{padding:4px 8px;gap:0}
+ #whereBook #centerBook{font-size:14px}
+ #whereBook>span{font-size:10px}
+ #whereBook #dayBook{font-size:12px;border:0}
+ .insignia{top:12px;font-size:9px}
+ #windowView #panorama{top:2px;right:4px}
+}
+}
+
+@media screen {
+body.book-open #stage>#ruler{bottom:11px;left:12px;max-width:calc(100% - 85px);font:13px pt-sans,Arial}
+body.book-open #stage>#ruler output{flex:none}
+body.book-open #stage>#ruler i{flex:none}
+body.book-open #viewsBook{align-items:stretch}
+body.book-open #viewsBook button{min-height:44px}
+body.book-open #whereBook>span{font-size:12px}
+body.book-open #stage .me-zoom button.me-zoom-btn{color:#ffedc9;background:#10202ddd;font:22px pt-sans}
+#review #enterBook:not(.compact){width:92px}
+#review #enterBook:not(.compact) span{display:inline}
+#review #prior,#review #current{width:44px}
+#review:has(.compact){display:grid;grid-template-columns:44px 44px}
+#review:has(.compact) #enterBook{grid-row:1;grid-column:1}
+#review:has(.compact) #prior,#review:has(.compact) #current{grid-row:1;grid-column:2}
+#review:has(.compact) button[aria-pressed=true]{display:none}
+@media(max-width:700px) and (min-height:481px),(max-width:480px){
+  #review:has(.compact){grid-template-columns:44px}
+  #review:has(.compact) #prior,#review:has(.compact) #current{grid-row:2;grid-column:1}
+  #review #enterBook:not(.compact){width:44px}
+  #review #enterBook:not(.compact) span{display:none}
+}
+@media(max-height:716px) and (orientation:portrait){
+  body.book-open{grid-template-rows:49px clamp(115px,23dvh,155px) auto minmax(88px,1fr) 44px 48px 45px}
+  body.book-open #whereBook{padding:0 12px}
+  body.book-open #whereBook>span{display:none}
+  body.book-open #legendBook{padding:6px 12px 8px}
+  #legendBook h1{font-size:24px;margin:2px 0 4px}
+  #legendBook p{font-size:15px;line-height:1.15}
+  body.book-open #stage .me-zoom{bottom:6px}
+}
+@media(max-width:740px) and (orientation:portrait){
+ body.book-open.zoom-book{grid-template-rows:59px minmax(210px,1fr) auto 56px 49px}
+ body.book-open.zoom-book #windowView {display:grid;align-items:center}
+ body.book-open.zoom-book #caravanFrame{position:relative;max-height:76vw}
+ body.book-open #whereBook>span{font-size:10px}
+ body.book-open #stage>#ruler{bottom:11px;left:6px;font-size:11px}
+}
+@media(max-height:370px) and (orientation:landscape){
+ body.book-open{grid-template-rows:44px minmax(96px,1fr) auto 44px 44px}
+ body.book-open #legendBook{padding:3px 10px}
+ #legendBook p{font-size:13px}
+ #legendBook #panoramaName{font-size:14px}
+ body.book-open #whereBook>span{display:none}
+ body.book-open #stage>#ruler{font-size:10px;left:4px;bottom:5px}
+}
+}
+@media screen{
+ body.book-open #stage>#ruler{transform:none}
+ body.book-open #stage .me-zoom{box-shadow:none}
+ body.book-open #stage .me-zoom button:focus-visible{outline:2px solid #ffc96e}
+ body.book-open #windowView:not(:hover) #panorama{background:#10232b6b}
+ body.book-open #panorama svg{pointer-events:none}
+ body.book-open #legendBook>div{overflow-wrap:break-word}
+}
+@media screen and (max-width:740px) and (orientation:portrait){
+ body.book-open #legendBook p{font-size:clamp(15px,4.2vw,18px)}
+}
+@media screen and (orientation:landscape) and (max-height:380px){
+ body.book-open #stage .me-zoom{bottom:4px;right:4px;flex-direction:column}
+ body.book-open #stage>#ruler{font-size:10px;padding:2px 3px}
+ body.book-open #whereBook #dayBook{padding:0 4px;min-width:44px}
+ body.book-open #rollBook #playBook{min-width:93px;padding:0 9px}
+}

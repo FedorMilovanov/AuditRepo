@@ -1,0 +1,39 @@
+<header id="expedition">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="#f3cd88" d="M32 0 36 26 54 10 39 29 64 32 39 35 54 54 36 38 32 64 28 38 10 54 25 35 0 32 25 29 10 10 28 26Z"/><circle cx="32" cy="32" r="20" stroke="#dcbe8d" fill="none" stroke-width=".8"/><circle cx="32" cy="32" r="3" fill="#192935"/></svg><div><span>Библейский атлас</span>Путь Авраама</div></div>
+  <div class="folio-title">Бытие <i>✦</i> 11–12</div>
+  <button id="leaveBook" type="button" title="Открыть подробный атлас и 19 событий">К атласу <svg viewBox="0 0 24 24"><path d="M3 5 9 2l6 3 6-3v17l-6 3-6-3-6 3Z M9 2v17 M15 5v17"/></svg></button>
+</header>
+<section id="windowView" aria-label="Художественная панорама">
+  <canvas id="caravanFrame" role="img"></canvas>
+  <div class="insignia"><span id="panelNo"></span> <b></b> <span>Караван</span></div>
+  <button type="button" id="panorama" title="Развернуть панораму" aria-label="Развернуть панораму" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></svg></button>
+</section>
+<section id="legendBook">
+  <div aria-live="polite" aria-atomic="true"><div id="originStory"></div><h1 id="panoramaName"></h1></div>
+  <p id="pageNote"></p>
+</section>
+<section id="whereBook" aria-label="Рельеф на карте">
+  <div><button id="centerBook" type="button" title="Вернуть исходный вид"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 0v7 M12 17v7 M0 12h7 M17 12h7"/><circle cx="12" cy="12" r="1"/></svg><span id="nameBook"></span></button>
+  <button id="dayBook" type="button" aria-label="Сменить освещение карты">День</button></div>
+  <span>Современный рельеф · Mapzen / USGS / NOAA</span>
+</section>
+<div id="rollBook" role="group" aria-label="Управление панорамой">
+  <div class="running">
+    <button id="prevBook" type="button" title="Предыдущий вид" aria-label="Предыдущий вид"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+    <button id="playBook" type="button"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 3 16 10 5 17Z"/></svg> <span>В путь</span></button>
+    <button id="nextBook" type="button" title="Следующий вид" aria-label="Следующий вид"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  </div>
+  <input id="bookTime" type="range" min="0" max="960" value="0" aria-label="Перейти к моменту панорамы">
+  <span id="clockBook"></span>
+  <button id="aboutBook" type="button" aria-label="Как устроены панорамы" title="Как устроены панорамы" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 10h2v7 M10 17h4 M12 6.5v.5"/></svg></button>
+</div>
+<nav id="viewsBook" aria-label="Восемь панорам"></nav>
+<dialog id="bookDialog" aria-labelledby="bookHeading">
+  <button id="closeAbout" type="button">Закрыть</button>
+  <h2 id="bookHeading">Как читать панорамы</h2>
+  <p>Первые главы пути охватывают Бытие 11:31–12:10. В этих стихах патриарх ещё носит имя Аврам. Восемь видов помогают представить разные ландшафты. Выбор самих видов и порядок переходов между ними условны.</p>
+  <p>В сценах с пометкой «География» показаны примеры местности. Точная дорога и промежуточные стоянки неизвестны. Для Ура выбрана южная локализация. В Египте место пребывания семьи не указано.</p>
+  <p>Дальние планы построены по современным высотам Mapzen Terrarium. Рельеф показан с юга, вертикальный масштаб усилен. Путники, одежда, постройки, растения, вода и освещение в панорамах — художественные детали. Карта показывает выбранный район. Её можно передвигать и увеличивать.</p>
+  <p>На карте у Ура и Нила видны современные русла и каналы по ESA WorldCover 2021. Источники и пояснения доступны в атласе, в разделе «8 этапов».</p>
+  <p>Пробел запускает или останавливает показ. Стрелки переключают панорамы. В режиме уменьшения движения кнопка меняет кадры по одному. Escape возвращает к карте.</p>
+</dialog>
