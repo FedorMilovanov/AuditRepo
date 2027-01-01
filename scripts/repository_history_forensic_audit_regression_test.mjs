@@ -12,11 +12,22 @@ import {
   associatedPrSnapshot,
   requiresBranchReview,
   pathsAtCommit,
+  historyOptions,
   verifyRetentions,
   reviewedDisposition,
   reconcileBranch,
   strictSummaryProblems,
 } from './repository_history_forensic_audit.mjs';
+
+const workflow = historyOptions(['--strict']);
+assert.equal(workflow.strict, true);
+assert.equal(path.basename(workflow.reports), 'reports');
+assert.equal(historyOptions([]).strict, false);
+assert.deepEqual(historyOptions(['--reports-dir', '../local history', '--strict']),
+  { strict: true, reports: path.resolve('../local history') });
+assert.throws(() => historyOptions(['--reports-dir']));
+assert.throws(() => historyOptions(['--reports-dir=']), /Empty/);
+assert.throws(() => historyOptions(['--reports-dir', '--strict']));
 
 const zeroSummary = Object.fromEntries(STRICT_ZERO_SUMMARY_KEYS.map((key) => [key, 0]));
 assert.deepEqual(strictSummaryProblems(zeroSummary), []);

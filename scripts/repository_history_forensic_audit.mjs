@@ -9,13 +9,13 @@
  * graph and GitHub API.
  */
 import { createHash } from 'node:crypto';
+import { parseArgs } from 'node:util';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REPORTS = path.join(ROOT, 'reports');
 const LEDGER_PATH = path.join(
   ROOT,
   'projects/gb-is-my-strength/verified/closed-unmerged-pr-dispositions.json',
@@ -23,7 +23,6 @@ const LEDGER_PATH = path.join(
 const REPOSITORY = process.env.GITHUB_REPOSITORY || 'FedorMilovanov/AuditRepo';
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const API = process.env.GITHUB_API_URL || 'https://api.github.com';
-const STRICT = process.argv.includes('--strict');
 const problems = [];
 
 export const STRICT_ZERO_SUMMARY_KEYS = Object.freeze([
@@ -526,7 +525,20 @@ function markdown(report) {
   ].join('\n');
 }
 
+// Workflows collect reports/ after validation. A reusable checkout can send
+// both output files to a separate directory without changing the root policy.
+export function historyOptions(args) {
+  const { values } = parseArgs({ args, options: {
+    strict: { type: 'boolean', default: false },
+    'reports-dir': { type: 'string' },
+  } });
+  const dir = values['reports-dir'];
+  if (dir !== undefined && !dir.trim()) throw new Error('Empty --reports-dir');
+  return { strict: values.strict, reports: dir ? path.resolve(dir) : path.join(ROOT, 'reports') };
+}
+
 async function main() {
+  const { strict, reports } = historyOptions(process.argv.slice(2));
   const ledger = loadLedger();
   git(['fetch', '--prune', 'origin', '+refs/heads/*:refs/remotes/origin/*']);
   if (git(['rev-parse', '--is-shallow-repository']).stdout !== 'false') {
@@ -577,7 +589,7 @@ async function main() {
     missingIntroducedPaths: closedUnmerged.reduce((sum, pr) => sum + pr.missingIntroducedPaths.length, 0),
     manualReviewCandidates: closedUnmerged.filter((pr) => pr.reviewPriority > 0).length,
   };
-  if (STRICT) problems.push(...strictSummaryProblems(summary));
+  if (strict) problems.push(...strictSummaryProblems(summary));
 
   const report = {
     generatedAt: new Date().toISOString(),
@@ -597,15 +609,15 @@ async function main() {
     problems,
   };
 
-  fs.mkdirSync(REPORTS, { recursive: true });
-  fs.writeFileSync(path.join(REPORTS, 'repository-history-forensic-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
-  fs.writeFileSync(path.join(REPORTS, 'repository-history-forensic-audit.md'), markdown(report));
+  fs.mkdirSync(reports, { recursive: true });
+  fs.writeFileSync(path.join(reports, 'repository-history-forensic-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
+  fs.writeFileSync(path.join(reports, 'repository-history-forensic-audit.md'), markdown(report));
 
   console.log(`AuditRepo history: ${report.summary.remoteBranches} branches, ${report.summary.pullRequests} PRs, ${report.summary.closedUnmergedPrs} closed-unmerged PRs`);
   console.log(`Recoverability: ${report.summary.inaccessibleClosedHeads} inaccessible heads; ${report.summary.manualReviewCandidates} manual candidates`);
   console.log(`Branch reconciliation: ${report.summary.unexplainedRemoteBranches} unexplained refs`);
   for (const problem of problems) console.error(`ERROR ${problem}`);
-  if (STRICT && problems.length) process.exit(1);
+  if (strict && problems.length) process.exit(1);
   console.log('✅ AuditRepo repository history forensic inventory completed');
 }
 
