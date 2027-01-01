@@ -1,0 +1,77 @@
+[
+  {
+    "w": 568,
+    "h": 320,
+    "status": 200,
+    "result": {
+      "viewBox": "0 0 504 199",
+      "preserve": "none",
+      "height": 106,
+      "width": 504,
+      "ctmY": 0.5326633165829145,
+      "textHeight": 7.313468933105469,
+      "textFont": null
+    },
+    "errors": []
+  },
+  {
+    "w": 667,
+    "h": 375,
+    "status": 200,
+    "result": {
+      "viewBox": "0 0 603 199",
+      "preserve": "none",
+      "height": 106,
+      "width": 603,
+      "ctmY": 0.5326633165829145,
+      "textHeight": 7.313468933105469,
+      "textFont": null
+    },
+    "errors": []
+  },
+  {
+    "w": 390,
+    "h": 499,
+    "status": 200,
+    "result": {
+      "viewBox": "0 0 326 199",
+      "preserve": "none",
+      "height": 106,
+      "width": 326,
+      "ctmY": 0.5326633165829145,
+      "textHeight": 7.313468933105469,
+      "textFont": null
+    },
+    "errors": []
+  },
+  {
+    "w": 390,
+    "h": 501,
+    "status": 200,
+    "result": {
+      "viewBox": "0 0 330 199",
+      "preserve": "none",
+      "height": 199,
+      "width": 330,
+      "ctmY": 1,
+      "textHeight": 14,
+      "textFont": null
+    },
+    "errors": []
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "status": 200,
+    "result": {
+      "viewBox": "0 0 618 199",
+      "preserve": "none",
+      "height": 199,
+      "width": 618,
+      "ctmY": 1,
+      "textHeight": 14,
+      "textFont": null
+    },
+    "errors": []
+  }
+]
