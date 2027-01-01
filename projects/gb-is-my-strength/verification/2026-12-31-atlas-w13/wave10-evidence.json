@@ -1,0 +1,1279 @@
+{
+  "date": "2027-01-01",
+  "repository": "FedorMilovanov/gb-is-my-strength",
+  "before": "2316cbf46997b10b1009fde6d972e529615779da",
+  "commits": [
+    "f9eaa1a32d67de71fbb9a2b93e91414037b91119",
+    "ef03ad5bab99616999c9cf20d8ddb707395c18c0",
+    "75c88f1e59974c4d1115c3545e5959a11a2cc002"
+  ],
+  "tree": "725c605b787e080f06e2ca70dd0bd080385b89a0",
+  "head": "75c88f1e59974c4d1115c3545e5959a11a2cc002",
+  "files": [
+    {
+      "filename": "audit/atlas-preview/atlas-reader.js",
+      "status": "modified",
+      "additions": 80,
+      "deletions": 20,
+      "changes": 100,
+      "previous_filename": null
+    },
+    {
+      "filename": "karty/_engine/map-engine.js",
+      "status": "modified",
+      "additions": 65,
+      "deletions": 3,
+      "changes": 68,
+      "previous_filename": null
+    },
+    {
+      "filename": "karty/_shared/route.schema.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "karty/shvatim/route.json",
+      "status": "modified",
+      "additions": 301,
+      "deletions": 152,
+      "changes": 453,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/atlas-sheet-input-contract-test.js",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/atlas-shvatim-browser.mjs",
+      "status": "added",
+      "additions": 125,
+      "deletions": 0,
+      "changes": 125,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/atlas-shvatim-study.mjs",
+      "status": "added",
+      "additions": 162,
+      "deletions": 0,
+      "changes": 162,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/lib/atlas-effective-route.js",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/lib/regions-grammar.js",
+      "status": "modified",
+      "additions": 66,
+      "deletions": 1,
+      "changes": 67,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/lib/sheet-engine.js",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 5,
+      "changes": 27,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/map-capabilities-browser-test.js",
+      "status": "modified",
+      "additions": 42,
+      "deletions": 1,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/validate-map-routes.js",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 7,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "src/components/karty/shvatim/readings.json",
+      "status": "added",
+      "additions": 93,
+      "deletions": 0,
+      "changes": 93,
+      "previous_filename": null
+    },
+    {
+      "filename": "src/components/karty/shvatim/study.css",
+      "status": "added",
+      "additions": 148,
+      "deletions": 0,
+      "changes": 148,
+      "previous_filename": null
+    },
+    {
+      "filename": "src/components/karty/shvatim/study.js",
+      "status": "added",
+      "additions": 87,
+      "deletions": 0,
+      "changes": 87,
+      "previous_filename": null
+    }
+  ],
+  "verification": {
+    "html": {
+      "name": "GB-Shvatim-Wave10.html",
+      "size": 71532,
+      "sha256": "1512408f03b44b4d9d31d73e2f89419648797f624f0f08e9298d051ec7ef61e0",
+      "standalone": true,
+      "publicRouteChanged": false
+    },
+    "source": {
+      "engineBlob": "5e85ae206638c5a1cc2f7545e1ea0ecdef691882",
+      "baseSvgBlob": "182d893e5a00b226ab78bacb16eb06ba558a2562",
+      "sourceBibleBlob": "bab05142471395b62d60f92a000c5035a2985fae"
+    },
+    "linux": {
+      "scope": "Targeted checkout and exact final source files from #2638, no production build",
+      "checks": [
+        {
+          "script": "map-capabilities-contract-test.js",
+          "exit": 0,
+          "result": "MAP CAPABILITIES CONTRACT: PASS — 11 governed routes + fail-closed runtime projection + regions"
+        },
+        {
+          "script": "atlas-sheet-input-contract-test.js",
+          "exit": 0,
+          "result": "PASS Atlas sheet input: 33 negative cases at each entrypoint, 13 canonical regions, 10 no-region maps"
+        },
+        {
+          "script": "validate-map-routes.js",
+          "exit": 0,
+          "result": "✅ Map route validation passed: 11 route file(s)"
+        },
+        {
+          "script": "map-engine-p0-regression-test.js",
+          "exit": 0,
+          "result": "✅ map-engine regression guard passed"
+        },
+        {
+          "script": "map-keyboard-contract-test.js",
+          "exit": 0,
+          "result": "   editable fields/modifiers isolated; numeric tabs are DOM-derived and map fixtures are engine-classified"
+        },
+        {
+          "script": "map-layers-theme-regression-test.js",
+          "exit": 0,
+          "result": "✅ map layer membership/theme/runtime/authored-route/projection/geometry/story-id regression guard passed (11 routes)"
+        },
+        {
+          "script": "map-uncertainty-area-contract-test.js",
+          "exit": 0,
+          "result": "PASS map uncertainty-area mutation contract"
+        },
+        {
+          "script": "map-archaeology-projection-contract-test.mjs",
+          "exit": 0,
+          "result": {
+            "avraamPlaces": 9,
+            "runtimeScopes": 13,
+            "runtimeCards": 13,
+            "sources": 40
+          }
+        },
+        {
+          "script": "map-verse-quotes-contract-test.js",
+          "exit": 0,
+          "result": "MAP VERSE QUOTES CONTRACT: PASS — 11 routes, 126 canonical block quotes vs RUSSYN + 3 deuterocanonical vs pinned Synodal witness + 141 inline quotes checked, 20 RED mutations killed (incl. short-alias, prefix-ref, unknown-book fail-closed), 8 GREEN controls clean, avraam ratchets (11 block + 14 inline) anti-substitutio"
+        },
+        {
+          "script": "map-primary-source-facts-contract-test.js",
+          "exit": 0,
+          "result": "MAP PRIMARY SOURCE FACTS CONTRACT: PASS — 11 routes, 31 rules, 48 RED regression mutation groups killed (including 5 Ishod follow-up), negative-evidence GREEN controls clean"
+        },
+        {
+          "script": "map-reference-bounds-contract-test.js",
+          "exit": 0,
+          "result": "MAP REFERENCE BOUNDS CONTRACT: PASS — 11 routes (1589 book citations / 2285 verse endpoints), 20 RED mutations killed, 15 GREEN controls clean, avraam #2445 ratchet anti-substitution verified"
+        },
+        {
+          "script": "map-copy-integrity-contract-test.js",
+          "exit": 0,
+          "result": "MAP COPY INTEGRITY CONTRACT: PASS — 11 routes, 21 RED mutations killed, 15 GREEN false-positive controls clean, ratchet anti-substitution verified"
+        },
+        {
+          "script": "map-engine-version-sync-contract.mjs",
+          "exit": 0,
+          "result": "PASS: engine self-declaration consistent and all registered consumers agree."
+        }
+      ],
+      "browserContract": "MAP CAPABILITIES BROWSER CONTRACT: PASS — fail-closed and declared DOM surfaces (+ regions)",
+      "runtime": {
+        "routes": [
+          {
+            "slug": "avraam",
+            "same": true,
+            "before": {
+              "paths": 15,
+              "points": 22,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 15,
+              "points": 22,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "early-church",
+            "same": true,
+            "before": {
+              "paths": 4,
+              "points": 11,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 4,
+              "points": 11,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "ishod",
+            "same": true,
+            "before": {
+              "paths": 3,
+              "points": 10,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 3,
+              "points": 10,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "maccabim",
+            "same": true,
+            "before": {
+              "paths": 4,
+              "points": 12,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 4,
+              "points": 12,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "melachim",
+            "same": true,
+            "before": {
+              "paths": 4,
+              "points": 17,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 4,
+              "points": 17,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "nachalo",
+            "same": true,
+            "before": {
+              "paths": 1,
+              "points": 9,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 1,
+              "points": 9,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "pavel",
+            "same": true,
+            "before": {
+              "paths": 3,
+              "points": 10,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 3,
+              "points": 10,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "revelation",
+            "same": true,
+            "before": {
+              "paths": 1,
+              "points": 7,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 1,
+              "points": 7,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "shoftim",
+            "same": true,
+            "before": {
+              "paths": 3,
+              "points": 12,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 3,
+              "points": 12,
+              "areas": 0,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "shvatim",
+            "same": false,
+            "before": {
+              "paths": 3,
+              "points": 18,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 0,
+              "points": 5,
+              "areas": 13,
+              "invalid": false
+            }
+          },
+          {
+            "slug": "yeshua",
+            "same": true,
+            "before": {
+              "paths": 5,
+              "points": 15,
+              "areas": 0,
+              "invalid": false
+            },
+            "after": {
+              "paths": 5,
+              "points": 15,
+              "areas": 0,
+              "invalid": false
+            }
+          }
+        ],
+        "errors": [],
+        "browser": "149.0.7827.0"
+      },
+      "standalone": {
+        "profiles": [
+          {
+            "width": 390,
+            "height": 844,
+            "mobile": true,
+            "counts": {
+              "land": 13,
+              "refuge": 6,
+              "event": 5
+            },
+            "areaHits": 13,
+            "keyboard": true,
+            "back": true,
+            "print": 24,
+            "errors": []
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "mobile": false,
+            "counts": {
+              "land": 13,
+              "refuge": 6,
+              "event": 5
+            },
+            "areaHits": 13,
+            "keyboard": true,
+            "back": true,
+            "print": 24,
+            "errors": []
+          },
+          {
+            "width": 320,
+            "height": 568,
+            "mobile": true,
+            "counts": {
+              "land": 13,
+              "refuge": 6,
+              "event": 5
+            },
+            "areaHits": 13,
+            "keyboard": true,
+            "back": true,
+            "print": 24,
+            "errors": []
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "mobile": false,
+            "counts": {
+              "land": 13,
+              "refuge": 6,
+              "event": 5
+            },
+            "areaHits": 13,
+            "keyboard": true,
+            "back": true,
+            "print": 24,
+            "errors": []
+          }
+        ],
+        "browser": "149.0.7827.0",
+        "noJS": {
+          "articles": 24,
+          "links": 24,
+          "quotes": 18
+        }
+      },
+      "sheet": {
+        "commit": "ef03ad5bab99616999c9cf20d8ddb707395c18c0",
+        "note": "Product commit 3 only changes common MapEngine and browser test. The atlas sheet has its own reader.",
+        "started": "2027-01-01T01:41:16.772Z",
+        "suite": "territorial sheet",
+        "profiles": [
+          {
+            "width": 390,
+            "height": 844,
+            "errors": [],
+            "touch": [
+              {
+                "id": "manasseh_w",
+                "expected": "Манассия (запад)",
+                "opened": "Манассия (запад)",
+                "restored": "manasseh_w"
+              },
+              {
+                "id": "manasseh_e",
+                "expected": "Манассия (восток)",
+                "opened": "Манассия (восток)",
+                "restored": "manasseh_e"
+              }
+            ],
+            "keys": [
+              {
+                "id": "manasseh_w",
+                "keyOpen": "Манассия (запад)",
+                "focus": "manasseh_w"
+              },
+              {
+                "id": "manasseh_e",
+                "keyOpen": "Манассия (восток)",
+                "focus": "manasseh_e"
+              }
+            ],
+            "stages": [
+              {
+                "n": "0",
+                "count": 6,
+                "frame": "468.5 606.2 292.0 194.7"
+              },
+              {
+                "n": "1",
+                "count": 4,
+                "frame": "459.7 759.3 243.6 162.4"
+              },
+              {
+                "n": "2",
+                "count": 3,
+                "frame": "493.7 602.8 390.6 260.4"
+              }
+            ],
+            "pass": true,
+            "hits": [
+              {
+                "rid": "asher",
+                "pid": "asher",
+                "x": 191,
+                "y": 60,
+                "text": "Асир",
+                "hit": "asher"
+              },
+              {
+                "rid": "naphtali",
+                "pid": "naphtali",
+                "x": 208,
+                "y": 53,
+                "text": "Неффалим",
+                "hit": "naphtali"
+              },
+              {
+                "rid": "zebulun",
+                "pid": "zebulun",
+                "x": 194,
+                "y": 76,
+                "text": "Завулон",
+                "hit": "zebulun"
+              },
+              {
+                "rid": "issachar",
+                "pid": "issachar",
+                "x": 206,
+                "y": 87,
+                "text": "Иссахар",
+                "hit": "issachar"
+              },
+              {
+                "rid": "manasseh_w",
+                "pid": "manasseh_n",
+                "x": 188,
+                "y": 105,
+                "text": "Манассия · запад",
+                "hit": "manasseh_w"
+              },
+              {
+                "rid": "ephraim",
+                "pid": "ephraim",
+                "x": 188,
+                "y": 130,
+                "text": "Ефрем",
+                "hit": "ephraim"
+              },
+              {
+                "rid": "dan",
+                "pid": "dan",
+                "x": 169,
+                "y": 149,
+                "text": "Дан",
+                "hit": "dan"
+              },
+              {
+                "rid": "benjamin",
+                "pid": "benjamin",
+                "x": 195,
+                "y": 154,
+                "text": "Вениамин",
+                "hit": "benjamin"
+              },
+              {
+                "rid": "judah",
+                "pid": "judah",
+                "x": 178,
+                "y": 179,
+                "text": "Иуда",
+                "hit": "judah"
+              },
+              {
+                "rid": "simeon",
+                "pid": "simeon",
+                "x": 164,
+                "y": 206,
+                "text": "Симеон",
+                "hit": "simeon"
+              },
+              {
+                "rid": "manasseh_e",
+                "pid": "manasseh_e",
+                "x": 249,
+                "y": 67,
+                "text": "Манассия · восток",
+                "hit": "manasseh_e"
+              },
+              {
+                "rid": "gad",
+                "pid": "gad",
+                "x": 242,
+                "y": 120,
+                "text": "Гад",
+                "hit": "gad"
+              },
+              {
+                "rid": "reuben",
+                "pid": "reuben",
+                "x": 244,
+                "y": 165,
+                "text": "Рувим",
+                "hit": "reuben"
+              }
+            ]
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "errors": [],
+            "touch": [
+              {
+                "id": "manasseh_w",
+                "expected": "Манассия (запад)",
+                "opened": "Манассия (запад)",
+                "restored": "manasseh_w"
+              },
+              {
+                "id": "manasseh_e",
+                "expected": "Манассия (восток)",
+                "opened": "Манассия (восток)",
+                "restored": "manasseh_e"
+              }
+            ],
+            "keys": [
+              {
+                "id": "manasseh_w",
+                "keyOpen": "Манассия (запад)",
+                "focus": "manasseh_w"
+              },
+              {
+                "id": "manasseh_e",
+                "keyOpen": "Манассия (восток)",
+                "focus": "manasseh_e"
+              }
+            ],
+            "stages": [
+              {
+                "n": "0",
+                "count": 6,
+                "frame": "468.5 606.2 292.0 194.7"
+              },
+              {
+                "n": "1",
+                "count": 4,
+                "frame": "459.7 759.3 243.6 162.4"
+              },
+              {
+                "n": "2",
+                "count": 3,
+                "frame": "493.7 602.8 390.6 260.4"
+              }
+            ],
+            "pass": true,
+            "hits": [
+              {
+                "rid": "asher",
+                "pid": "asher",
+                "x": 703,
+                "y": 199,
+                "text": "Асир",
+                "hit": "asher"
+              },
+              {
+                "rid": "naphtali",
+                "pid": "naphtali",
+                "x": 771,
+                "y": 171,
+                "text": "Неффалим",
+                "hit": "naphtali"
+              },
+              {
+                "rid": "zebulun",
+                "pid": "zebulun",
+                "x": 717,
+                "y": 261,
+                "text": "Завулон",
+                "hit": "zebulun"
+              },
+              {
+                "rid": "issachar",
+                "pid": "issachar",
+                "x": 762,
+                "y": 303,
+                "text": "Иссахар",
+                "hit": "issachar"
+              },
+              {
+                "rid": "manasseh_w",
+                "pid": "manasseh_n",
+                "x": 695,
+                "y": 371,
+                "text": "Манассия · запад",
+                "hit": "manasseh_w"
+              },
+              {
+                "rid": "ephraim",
+                "pid": "ephraim",
+                "x": 695,
+                "y": 467,
+                "text": "Ефрем",
+                "hit": "ephraim"
+              },
+              {
+                "rid": "dan",
+                "pid": "dan",
+                "x": 621,
+                "y": 543,
+                "text": "Дан",
+                "hit": "dan"
+              },
+              {
+                "rid": "benjamin",
+                "pid": "benjamin",
+                "x": 720,
+                "y": 560,
+                "text": "Вениамин",
+                "hit": "benjamin"
+              },
+              {
+                "rid": "judah",
+                "pid": "judah",
+                "x": 655,
+                "y": 659,
+                "text": "Иуда",
+                "hit": "judah"
+              },
+              {
+                "rid": "simeon",
+                "pid": "simeon",
+                "x": 602,
+                "y": 763,
+                "text": "Симеон",
+                "hit": "simeon"
+              },
+              {
+                "rid": "manasseh_e",
+                "pid": "manasseh_e",
+                "x": 929,
+                "y": 224,
+                "text": "Манассия · восток",
+                "hit": "manasseh_e"
+              },
+              {
+                "rid": "gad",
+                "pid": "gad",
+                "x": 903,
+                "y": 430,
+                "text": "Гад",
+                "hit": "gad"
+              },
+              {
+                "rid": "reuben",
+                "pid": "reuben",
+                "x": 909,
+                "y": 605,
+                "text": "Рувим",
+                "hit": "reuben"
+              }
+            ]
+          }
+        ],
+        "complete": true,
+        "htmlSha256": "8987533a9b59513934c1f4c9387f6229c62f4bf96b9f0fff15be048b5ef25716",
+        "scriptSha256": "1728ff5e75615eb9a6f65b2706a44391c0106346daa91b50a82d6a59b147ff42",
+        "browser": "149.0.7827.0",
+        "finished": "2027-01-01T01:41:25.589Z"
+      }
+    },
+    "geometry": {
+      "before": {
+        "routeSHA256": "2c5c98612506acbbd2725a95e00da17393f46d0d9be5be9aa6b52dee37bd3f1e",
+        "baseSHA256": "c95741890eb0be7ade8eed8bac1ed4aa028570a281f40f81d37539aa9fd72e52",
+        "shapes": 13,
+        "waterEdges": {
+          "Mediterranean": [
+            "asher"
+          ],
+          "Dead Sea": [
+            "ephraim",
+            "gad",
+            "reuben"
+          ],
+          "Kinneret": [
+            "naphtali",
+            "manasseh_e"
+          ],
+          "Lower Jordan": [
+            "issachar",
+            "manasseh_w",
+            "ephraim"
+          ],
+          "Middle Jordan": [],
+          "Upper Jordan": [],
+          "Arnon": [
+            "reuben"
+          ]
+        },
+        "crossingOrInteriorVertex": [
+          {
+            "pair": [
+              "zebulun",
+              "issachar"
+            ],
+            "crossings": 1,
+            "verticesInsideOther": [
+              1,
+              1
+            ]
+          },
+          {
+            "pair": [
+              "zebulun",
+              "manasseh_w"
+            ],
+            "crossings": 1,
+            "verticesInsideOther": [
+              0,
+              1
+            ]
+          },
+          {
+            "pair": [
+              "issachar",
+              "manasseh_w"
+            ],
+            "crossings": 0,
+            "verticesInsideOther": [
+              0,
+              1
+            ]
+          },
+          {
+            "pair": [
+              "manasseh_e",
+              "gad"
+            ],
+            "crossings": 1,
+            "verticesInsideOther": [
+              1,
+              0
+            ]
+          }
+        ],
+        "selfCrossing": [],
+        "legacyXYOutside": [
+          "asher",
+          "naphtali",
+          "zebulun",
+          "issachar",
+          "manasseh_w",
+          "ephraim",
+          "dan"
+        ],
+        "labelOutside": [],
+        "pointInDrawnAreas": {
+          "jericho": [
+            "ephraim"
+          ],
+          "ai": [
+            "ephraim"
+          ],
+          "gibeon": [
+            "ephraim"
+          ],
+          "hazor_conquest": [],
+          "mount_ebal": [
+            "manasseh_w"
+          ]
+        }
+      },
+      "after": {
+        "routeSHA256": "4d4398d5587f81aea66e421845a64b56c7aa4afae3edcd0836859f1fcc79bd26",
+        "baseSHA256": "c95741890eb0be7ade8eed8bac1ed4aa028570a281f40f81d37539aa9fd72e52",
+        "shapes": 13,
+        "waterEdges": {
+          "Mediterranean": [],
+          "Dead Sea": [],
+          "Kinneret": [],
+          "Lower Jordan": [],
+          "Middle Jordan": [],
+          "Upper Jordan": [],
+          "Arnon": []
+        },
+        "crossingOrInteriorVertex": [
+          {
+            "pair": [
+              "judah",
+              "simeon"
+            ],
+            "crossings": 0,
+            "verticesInsideOther": [
+              0,
+              10
+            ]
+          }
+        ],
+        "selfCrossing": [],
+        "legacyXYOutside": [
+          "asher",
+          "naphtali",
+          "zebulun",
+          "dan",
+          "benjamin"
+        ],
+        "labelOutside": [],
+        "pointInDrawnAreas": {
+          "jericho": [
+            "benjamin"
+          ],
+          "ai": [
+            "benjamin"
+          ],
+          "gibeon": [
+            "benjamin"
+          ],
+          "hazor_conquest": [],
+          "mount_ebal": [
+            "manasseh_w"
+          ]
+        }
+      }
+    },
+    "scripture": {
+      "sourceSHA256": "759c5380ced6c54cc80db69db567f9fa978f152f10c250af506d722144fe3ff7",
+      "verbatim": [
+        {
+          "place": "judah",
+          "printed": "14:13",
+          "russyn": "14:13",
+          "chars": 80
+        },
+        {
+          "place": "ephraim",
+          "printed": "16:9",
+          "russyn": "16:9",
+          "chars": 83
+        },
+        {
+          "place": "manasseh_n",
+          "printed": "17:5",
+          "russyn": "17:5",
+          "chars": 90
+        },
+        {
+          "place": "manasseh_e",
+          "printed": "22:7",
+          "russyn": "22:7",
+          "chars": 142
+        },
+        {
+          "place": "benjamin",
+          "printed": "18:11",
+          "russyn": "18:11",
+          "chars": 63
+        },
+        {
+          "place": "dan",
+          "printed": "19:46",
+          "russyn": "19:46",
+          "chars": 40
+        },
+        {
+          "place": "simeon",
+          "printed": "19:9",
+          "russyn": "19:9",
+          "chars": 61
+        },
+        {
+          "place": "issachar",
+          "printed": "19:22",
+          "russyn": "19:22",
+          "chars": 67
+        },
+        {
+          "place": "zebulun",
+          "printed": "19:12",
+          "russyn": "19:12",
+          "chars": 84
+        },
+        {
+          "place": "naphtali",
+          "printed": "19:34",
+          "russyn": "19:34",
+          "chars": 58
+        },
+        {
+          "place": "asher",
+          "printed": "19:29",
+          "russyn": "19:29",
+          "chars": 60
+        },
+        {
+          "place": "gad",
+          "printed": "13:27",
+          "russyn": "13:27",
+          "chars": 67
+        },
+        {
+          "place": "reuben",
+          "printed": "13:16",
+          "russyn": "13:16",
+          "chars": 54
+        },
+        {
+          "place": "jericho",
+          "printed": "6:23",
+          "russyn": "6:22",
+          "chars": 116
+        },
+        {
+          "place": "ai",
+          "printed": "7:11",
+          "russyn": "7:11",
+          "chars": 66
+        },
+        {
+          "place": "gibeon",
+          "printed": "9:14",
+          "russyn": "9:14",
+          "chars": 50
+        },
+        {
+          "place": "hazor_conquest",
+          "printed": "11:19",
+          "russyn": "11:19",
+          "chars": 100
+        },
+        {
+          "place": "mount_ebal",
+          "printed": "8:34",
+          "russyn": "8:34",
+          "chars": 95
+        }
+      ]
+    },
+    "windows": {
+      "scope": "Detached full worktree at the final product commit. Native browser suite used an isolated copy of the previously built pages with the final engine inserted. No new full production build.",
+      "browser": "159.0.8154.113",
+      "head": "75c88f1e59974c4d1115c3545e5959a11a2cc002",
+      "tree": "725c605b787e080f06e2ca70dd0bd080385b89a0",
+      "results": [
+        {
+          "script": "map-capabilities-contract-test.js",
+          "exit": 0
+        },
+        {
+          "script": "validate-map-routes.js",
+          "exit": 0
+        },
+        {
+          "script": "atlas-sheet-input-contract-test.js",
+          "exit": 0
+        },
+        {
+          "script": "atlas-placement-invariant-contract.mjs",
+          "exit": 0
+        },
+        {
+          "script": "map-keyboard-contract-test.js",
+          "exit": 0
+        },
+        {
+          "script": "map-engine-p0-regression-test.js",
+          "exit": 0
+        },
+        {
+          "script": "map-engine-version-sync-contract.mjs",
+          "exit": 0
+        },
+        {
+          "script": "atlas-export-transaction-contract-test.js",
+          "exit": 0
+        },
+        {
+          "script": "atlas-placement-consistency.js --check",
+          "exit": 0
+        },
+        {
+          "script": "atlas-shvatim-browser.mjs",
+          "exit": 0
+        },
+        {
+          "script": "map-capabilities-browser-test.js",
+          "exit": 0
+        },
+        {
+          "script": "map-engine-correctness-browser-test.mjs",
+          "exit": 0
+        }
+      ],
+      "native": {
+        "engineBlob": "5e85ae206638c5a1cc2f7545e1ea0ecdef691882",
+        "results": 222,
+        "status": "pass"
+      }
+    }
+  },
+  "githubActions": [
+    {
+      "name": "Map Keyboard Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Shared Files Guard",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Avraam Dossier Witness",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Print Paper Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Site Sections Menu Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Map Engine Correctness",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Overlay Runtime Browser",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Document Authority",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Scripture Occurrence Index Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Metadata & IndexNow Readiness",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Map Uncertainty Area Contract",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "MapEngine Intro Focus Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Atlas Placement Browser Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Editorial Dateline Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Head Asset Authority Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Route Registry Validators",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Skip Link Focus Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Search Modal Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Visual Parity Guard — pixel-diff",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Metadata SSOT Closure",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Deploy Candidate Contract",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Pihahiroth uncertainty release",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Avraam Static Projection Witness",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Map Archaeology Projection",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Native Source Contract",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Node Toolchain Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Secret scanning",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Glossary Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Source Authority Contract",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "name": "Avraam Reference Baseline",
+      "status": "queued",
+      "conclusion": null
+    }
+  ]
+}
