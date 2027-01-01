@@ -490,6 +490,42 @@
         604
       ],
       "note": "Intermediate Gitleaks baseline draft #603 was superseded by clean PR #604. The clean successor carries all intended exact-fingerprint dispositions, validator support and manual full-history preflight; no canonical product or evidence change was lost."
+    },
+    "621": {
+      "category": "diagnostic",
+      "reviewedHead": "75639026c229313037298715c0fc339c3c2ac984",
+      "reviewedAt": "2027-01-01",
+      "note": "ARGENT ended with three branch-only commits and no net file delta from the merge base. Keep history for provenance. No additional import or Milovi closure is implied."
+    },
+    "727": {
+      "category": "superseded",
+      "reviewedHead": "6804d823dcd9b71bae906468b818bbee12912a07",
+      "reviewedAt": "2027-01-01",
+      "note": "A single W101/W102 edit recorded an in-progress deployment for Product #2496. The current compact SYS-DELIVERY-EVIDENCE-AUTHORITY row governs the outstanding release checks. Restoring that transient snapshot would regress the matrix."
+    },
+    "736": {
+      "category": "prototype",
+      "reviewedHead": "7be56fca29469504c32832128a1a719a4949d95d",
+      "reviewedAt": "2027-01-01",
+      "note": "Historical G09 geometry research on Product 850a1ca4. Retain all 104 paths on the source ref for reproducibility. It supplies classic layout measurements only and does not qualify the current genealogy candidate."
+    },
+    "746": {
+      "category": "superseded",
+      "reviewedHead": "d2b38136ac56876b9467ada85961ba45ec55910b",
+      "reviewedAt": "2027-01-01",
+      "note": "The single report at this exact head is covered by the merged r3 (28/28) and r5 (11/11) independent checks under incoming/arena-737f99e6. The four W13 files added AFTER closure at e1c0ade7 are outside this disposition."
+    },
+    "808": {
+      "category": "superseded",
+      "reviewedHead": "845f01139518240f8709597934f4283159f30c55",
+      "reviewedAt": "2027-01-01",
+      "note": "The closed PR has no changed files and its recorded tip is in main. Existing issue #589 remains the cross-project SEO register. No parallel register is needed."
+    },
+    "842": {
+      "category": "diagnostic",
+      "reviewedHead": "675e50b842498a3ce179127e495d609b0a32d292",
+      "reviewedAt": "2027-01-01",
+      "note": "Withdrawn because the task lacked permission to write here. Do not import its four paths. Product video-channel-manager #1416 merged a narrow change. VCM-RETRY remains open in the current matrix for separate runtime checks."
     }
   }
 }
