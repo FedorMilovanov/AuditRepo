@@ -389,7 +389,8 @@ class RuntimeManagerTransportTests(unittest.TestCase):
                 "NODE_OPTIONS": "--require=/tmp/pwn.js", "LD_PRELOAD": "/tmp/pwn.so",
             }, clear=False):
                 with mock.patch.object(manager, "run", side_effect=fake_run):
-                    with contextlib.redirect_stdout(io.StringIO()):
+                    with contextlib.redirect_stdout(io.StringIO()) as summary, \
+                            mock.patch.object(manager.os, "open", wraps=os.open) as opened:
                         code = manager.cmd_browser_smoke(args)
             receipt_path = results / "browser-capability.json"
             self.assertEqual(code, 1)
@@ -397,11 +398,68 @@ class RuntimeManagerTransportTests(unittest.TestCase):
             self.assertEqual(receipt["status"], "BLOCKED")
             self.assertFalse(receipt["ok"])
             self.assertEqual(receipt["failureClass"], "BROWSER_SMOKE_DID_NOT_WRITE_RECEIPT")
-            self.assertEqual(receipt_path.stat().st_mode & 0o077, 0)
+            writes = [call.args for call in opened.call_args_list
+                      if call.args[0] == receipt_path and call.args[1] & os.O_CREAT]
+            self.assertEqual(len(writes), 1)
+            self.assertTrue(writes[0][1] & os.O_EXCL)
+            self.assertEqual(writes[0][2], 0o600)
+            output = json.loads(summary.getvalue())
+            self.assertFalse(output["ok"])
+            if os.name == "nt":
+                # Windows mode bits cannot attest a private ACL. A successful
+                # write alone must not grant a trusted read on this platform.
+                self.assertIn("not a private single-link regular file", output["receiptReadError"])
+                with self.assertRaisesRegex(RuntimeError, "not a private single-link regular file"):
+                    manager.read_private_json(receipt_path)
+            else:
+                self.assertEqual(receipt_path.stat().st_mode & 0o077, 0)
+                self.assertEqual(manager.read_private_json(receipt_path), receipt)
+                self.assertNotIn("receiptReadError", output)
             self.assertTrue((work / "home").is_dir())
             self.assertTrue((work / "tmp").is_dir())
             self.assertTrue((work / ".arena-browser-work-owner").is_file())
             self.assertTrue((results / ".arena-browser-results-owner").is_file())
+
+    def test_browser_smoke_rejects_untrusted_success_and_reports_why(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            results = root / "results"
+            args = manager.argparse.Namespace(
+                engines=["chromium"], prefix=None, webkit_install="", config=root / "config.json",
+                catalog=manager.TOOLS / "runtime-catalog.json", work=str(root / "work"),
+                results_dir=str(results), out=None, timeout=10,
+            )
+
+            def runner(command, **kwargs):
+                path = pathlib.Path(command[command.index("--out") + 1])
+                path.write_text('{"status":"VERIFIED_SESSION_SPECIFIC","ok":true}', encoding="utf-8")
+                path.chmod(0o644)
+                return {"exitCode": 0}
+
+            with mock.patch.object(manager, "run", side_effect=runner), \
+                    contextlib.redirect_stdout(io.StringIO()) as summary:
+                self.assertEqual(manager.cmd_browser_smoke(args), 1)
+            output = json.loads(summary.getvalue())
+            self.assertFalse(output["ok"])
+            self.assertEqual(output["status"], "BLOCKED")
+            self.assertEqual(output["runnerExitCode"], 0)
+            self.assertIn("not a private single-link regular file", output["receiptReadError"])
+
+    def test_browser_smoke_handles_a_non_object_receipt_as_blocked(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            args = manager.argparse.Namespace(
+                engines=["chromium"], prefix=None, webkit_install="", config=root / "config.json",
+                catalog=manager.TOOLS / "runtime-catalog.json", work=str(root / "work"),
+                results_dir=str(root / "results"), out=None, timeout=10,
+            )
+            with mock.patch.object(manager, "run", return_value={"exitCode": 0}), \
+                    mock.patch.object(manager, "read_private_json", return_value=[]), \
+                    contextlib.redirect_stdout(io.StringIO()) as summary:
+                self.assertEqual(manager.cmd_browser_smoke(args), 1)
+            output = json.loads(summary.getvalue())
+            self.assertEqual(output["status"], "BLOCKED")
+            self.assertIn("must be a JSON object", output["receiptReadError"])
 
     def test_browser_smoke_rejects_repository_output_paths_before_directory_creation(self):
         with tempfile.TemporaryDirectory(prefix="arena-browser-smoke-path-guard-") as td:

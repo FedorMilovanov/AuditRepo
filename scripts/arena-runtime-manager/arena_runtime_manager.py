@@ -1114,14 +1114,19 @@ def cmd_browser_smoke(args: argparse.Namespace) -> int:
             "runner": result, "resultsDir": str(results), "workDir": str(work),
             "resultsRunId": results_run_id, "workRunId": work_run_id,
         })
+    receipt_error = None
     try:
         receipt = read_private_json(out)
+        if not isinstance(receipt, dict):
+            raise ValueError("browser receipt must be a JSON object")
     except Exception as e:
-        receipt = {"status": "BLOCKED", "ok": False, "receiptReadError": f"{type(e).__name__}: {e}"}
+        receipt_error = f"{type(e).__name__}: {e}"
+        receipt = {"status": "BLOCKED", "ok": False}
     ok = result["exitCode"] == 0 and receipt.get("ok") is True and receipt.get("status") == "VERIFIED_SESSION_SPECIFIC"
     print(json.dumps({
         "ok": ok, "out": str(out), "status": receipt.get("status", "BLOCKED"),
         "runnerExitCode": result["exitCode"], "selectedEngines": engines,
+        **({"receiptReadError": receipt_error} if receipt_error else {}),
         "engineStatuses": {e.get("name"): e.get("status") for e in receipt.get("engines", []) if isinstance(e, dict)},
         "resultsDir": str(results), "workDir": str(work),
     }, indent=2))
