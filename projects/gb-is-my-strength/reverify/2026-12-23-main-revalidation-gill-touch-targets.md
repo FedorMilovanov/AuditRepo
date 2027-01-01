@@ -113,3 +113,24 @@ scope; owner-only per Reader policy). Sandbox has no WebKit.
 Owner decisions still open: (a) include the series-TOC addendum in the Gill integration or not;
 (b) who integrates the updated #2575 (MAX GB, lane owner). I am not doing either (Product
 READ-ONLY).
+
+## 6. Re-measure 2026-12-31 on Product `main@432063d60` (after #2616)
+
+Product moved: #2575 was **closed** 2026-12-29 and superseded by **#2616** (merged `63c832e9`,
+`cb366391` → tree-identical to the accepted #2575 source). A clean clone of `432063d60`, `npm ci`,
+`npm run strangler:build` (Node 22.23.4) and the same probe:
+
+| element | main `432063d60`, 320 / 390 / 430 |
+|---|---|
+| settings A− / A+ | 44×44 / 44×44 — **closed** |
+| settings grabber | 48×28 — **closed** |
+| part-TOC grabber | 48×28 — ok |
+| **series grabber `#seriesTocOverlay`** | **48×5 — still sub-24, no open Product PR fixes it** |
+| page errors | 0 |
+
+`gill:chrome:guard` exit 0. `git apply --check` of `B-PRIME-ADDENDUM-series-toc-handle.patch` on
+`432063d60`: **applies**. Evidence: `evidence/2026-12-31-main-432063d60-geometry.json`.
+
+Conclusion: the defect is **narrowed, not closed**. The only measured remaining control is the
+series TOC grabber. Decision for the Product integrator/owner: apply the addendum (verified on the
+#2575 head, applies cleanly to current main) or waive it explicitly. Product READ-ONLY: not applied here.
