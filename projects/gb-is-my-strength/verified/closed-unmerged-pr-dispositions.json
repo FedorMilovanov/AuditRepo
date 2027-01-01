@@ -490,6 +490,167 @@
         604
       ],
       "note": "Intermediate Gitleaks baseline draft #603 was superseded by clean PR #604. The clean successor carries all intended exact-fingerprint dispositions, validator support and manual full-history preflight; no canonical product or evidence change was lost."
+    },
+    "621": {
+      "category": "diagnostic",
+      "reviewedHead": "75639026c229313037298715c0fc339c3c2ac984",
+      "reviewedAt": "2027-01-01",
+      "note": "ARGENT ended with three branch-only commits and no net file delta from the merge base. Keep history for provenance. No additional import or Milovi closure is implied."
+    },
+    "727": {
+      "category": "superseded",
+      "reviewedHead": "6804d823dcd9b71bae906468b818bbee12912a07",
+      "reviewedAt": "2027-01-01",
+      "note": "A single W101/W102 edit recorded an in-progress deployment for Product #2496. The current compact SYS-DELIVERY-EVIDENCE-AUTHORITY row governs the outstanding release checks. Restoring that transient snapshot would regress the matrix."
+    },
+    "736": {
+      "category": "prototype",
+      "reviewedHead": "7be56fca29469504c32832128a1a719a4949d95d",
+      "reviewedAt": "2027-01-01",
+      "note": "Historical G09 geometry research on Product 850a1ca4. Retain all 104 paths on the source ref for reproducibility. It supplies classic layout measurements only and does not qualify the current genealogy candidate."
+    },
+    "746": {
+      "category": "superseded",
+      "reviewedHead": "d2b38136ac56876b9467ada85961ba45ec55910b",
+      "reviewedAt": "2027-01-01",
+      "note": "The single report at this exact head is covered by the merged r3 (28/28) and r5 (11/11) independent checks under incoming/arena-737f99e6. The four W13 files added AFTER closure at e1c0ade7 are outside this disposition."
+    },
+    "808": {
+      "category": "superseded",
+      "reviewedHead": "845f01139518240f8709597934f4283159f30c55",
+      "reviewedAt": "2027-01-01",
+      "note": "The closed PR has no changed files and its recorded tip is in main. Existing issue #589 remains the cross-project SEO register. No parallel register is needed."
+    },
+    "842": {
+      "category": "diagnostic",
+      "reviewedHead": "675e50b842498a3ce179127e495d609b0a32d292",
+      "reviewedAt": "2027-01-01",
+      "note": "Withdrawn because the task lacked permission to write here. Do not import its four paths. Product video-channel-manager #1416 merged a narrow change. VCM-RETRY remains open in the current matrix for separate runtime checks."
     }
+  },
+  "retainedEvidence": {
+    "report": "verification/2027-01-01-branch-recovery/REPORT.md",
+    "refs": [
+      {
+        "ref": "arena/bd092453-auditrepo",
+        "head": "224d1dd3a644ff365d612d73d8d520e1ecb03f54",
+        "tipPaths": 79,
+        "reason": "Reader touch captures and the deduplicated handoff. Keep originals through owner review."
+      },
+      {
+        "ref": "arena/0f6c1b22-auditrepo",
+        "head": "e1c0ade795c808a15f40cb23074e4f9b2d70adcb",
+        "tipPaths": 4,
+        "reason": "Four new W13 paths after the single-report closure of #746. Keep reproducible source history."
+      },
+      {
+        "ref": "arena/01fd2e2e-auditrepo",
+        "head": "e913fa27989ca7a8406fff66d48aa09829cbf2f4",
+        "tipPaths": 1,
+        "reason": "Retain the original offline runtime experiment until #897 is integrated and the remaining WIP is reviewed."
+      },
+      {
+        "ref": "arena/886b14a1-auditrepo",
+        "head": "b6dee47ae598a09a4b1ec74d91372c2cd7fb3d5b",
+        "tipPaths": 1,
+        "reason": "Independent Movie and TLP prototypes, including mixed latency results. Preserve both source histories."
+      },
+      {
+        "ref": "arena/8494d681-auditrepo",
+        "head": "a029f09c0996cf0235acb7e5ea82aa717955b385",
+        "tipPaths": 1,
+        "reason": "The branch advanced 35 commits after #693. Preserve the later corrections and their measurements."
+      },
+      {
+        "ref": "arena/63143ce1-auditrepo",
+        "head": "7b6e70729483ea5efff8fba598f96b5beeeb832f",
+        "tipPaths": 7,
+        "reason": "Seven relocated SABLE payloads after #624. Preserve original commit provenance pending retirement review."
+      },
+      {
+        "ref": "audit/max-atlas-g09-w452-w459-2026-12-12",
+        "head": "56c950c9feac6550eb6986d4c22cbd943d750c88",
+        "tipPaths": 69,
+        "reason": "Keep the historical A03 correction and the W31 reference intact without republishing the private bundle."
+      },
+      {
+        "snapshotRefSha256": "0a8199e58e98a21d0dc4005daa246f5b61116897c4922607a26cfd54d10dbdc8",
+        "head": "a4f886529a0067c2fac870e6bf785c29da635cdf",
+        "tipPaths": 3,
+        "reason": "Imena mobile viewport and local search reflow checks."
+      },
+      {
+        "snapshotRefSha256": "de09c1afe38ef6419ea59d165c2bfcb80f03acc21b7c751d726832b5219e408f",
+        "head": "340f6882725bc4da53b9617a3b06e3cf26512841",
+        "tipPaths": 1,
+        "reason": "Imena modal verification for the Sozvezdie prototype."
+      },
+      {
+        "snapshotRefSha256": "d4bfe8dac0e30aaed2be55d8cf62eb116fd44e85beb933e2a63ed728bf380d2d",
+        "head": "7a4289b37a50dee455521429ad6425a4ee3ee98f",
+        "tipPaths": 5,
+        "reason": "Previous registry and GB search and TLP analytics reconciliation. Do not overwrite current matrices."
+      },
+      {
+        "snapshotRefSha256": "488bd165d70ed38936a9b64b5ccd9b23ded3533891b5555d7b421d98326bc2b8",
+        "head": "bd2c9845822a210187fd06c71007cb64ab45c441",
+        "tipPaths": 1,
+        "reason": "TLP community abuse verification on b216e10."
+      },
+      {
+        "snapshotRefSha256": "d8d766d19a4f1bc48ee3d48de3eb59d95a80f6adb20418ada313deb882d2be3e",
+        "head": "0adb8b1967bab03b95d523f584c1566c0ef4826e",
+        "tipPaths": 3,
+        "reason": "TLP terminal live review on e5d34db and its ledger context."
+      },
+      {
+        "snapshotRefSha256": "0c58dcf5288a15aeba128b27aaa6b484f98786a37ad8bf4ccf2d3ddffe1cf20b",
+        "head": "32c42f3db1582ad97dac3a991f65cbe8e34f71f0",
+        "tipPaths": 1,
+        "reason": "TLP independent live community check on 3963f2f."
+      },
+      {
+        "snapshotRefSha256": "f796487290355facb79c987e14e53d0605e3506250e0aa68924a23b810ed510b",
+        "head": "b9f0619131d9b7336688d713a18530a9383fd50f",
+        "tipPaths": 3,
+        "reason": "TLP closure on b216e10. Equal to the three recorded blobs at 9fbdbd80, with separate provenance."
+      },
+      {
+        "snapshotRefSha256": "d63960736fde8dfe453f2e3c0edd6c381d0f26e65dbc8de37821765ee1cf910d",
+        "head": "9fbdbd808e3402137cf8b194bda11c67d76c64b1",
+        "tipPaths": 3,
+        "reason": "TLP closure on b216e10. Equal to the three recorded blobs at b9f06191, with separate provenance."
+      },
+      {
+        "snapshotRefSha256": "3dfd24caaaebbf335ce05c345e9a1a95d3a24d2e411e99d81163b3f3dbec7504",
+        "head": "9e6cd55fd1013a5aba7ef98de73712d7a40f7e20",
+        "tipPaths": 4,
+        "reason": "TLP dialog lifetime review. Four matching payloads at 13ff0953, separate provenance."
+      },
+      {
+        "snapshotRefSha256": "cdd8c661c0bbb7ad1f001d0fe7cb50fb98f1c69ed74d907e9b6c854742175d8f",
+        "head": "13ff09530fbff4accae4d0cee316c34722f07539",
+        "tipPaths": 4,
+        "reason": "TLP dialog lifetime review. Four matching payloads at 9e6cd55f, separate provenance."
+      },
+      {
+        "snapshotRefSha256": "0f8e29e1cad90cd10857c1f4433419b6e8a36cbbd19bd49b3a031f630dbe8327",
+        "head": "0e268e2b6050be8e0737c129f61a3abcd59716e0",
+        "tipPaths": 1,
+        "reason": "Horeb NilePrelude scene revision. Compare with #543 before any recovery."
+      },
+      {
+        "snapshotRefSha256": "7b58a8954bbd2f36d60c6b4ed420916f3c05a0cf6765475901493f6dce41a40f",
+        "head": "5de3c44d995a7209617eda41177158a8beeaf268",
+        "tipPaths": 3,
+        "reason": "Imena modal, browser checks and source manifest. Keep together for comparison with #538."
+      },
+      {
+        "snapshotRefSha256": "65131daf4a5c780c5b59be3992806bb046f4ec3aa5f9d730d0ebe29f7de07c5c",
+        "head": "11abf81c05f91b275c72e46e8948f9d8f4a7a8ae",
+        "tipPaths": 3,
+        "reason": "Premium library scene and geometry. Only SeriesCase matches #545 at the same path."
+      }
+    ]
   }
 }

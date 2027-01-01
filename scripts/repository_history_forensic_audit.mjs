@@ -8,13 +8,14 @@
  * live Git graph. New branches and PRs are still discovered from the live Git
  * graph and GitHub API.
  */
+import { createHash } from 'node:crypto';
+import { parseArgs } from 'node:util';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REPORTS = path.join(ROOT, 'reports');
 const LEDGER_PATH = path.join(
   ROOT,
   'projects/gb-is-my-strength/verified/closed-unmerged-pr-dispositions.json',
@@ -22,7 +23,6 @@ const LEDGER_PATH = path.join(
 const REPOSITORY = process.env.GITHUB_REPOSITORY || 'FedorMilovanov/AuditRepo';
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const API = process.env.GITHUB_API_URL || 'https://api.github.com';
-const STRICT = process.argv.includes('--strict');
 const problems = [];
 
 export const STRICT_ZERO_SUMMARY_KEYS = Object.freeze([
@@ -44,15 +44,15 @@ export function strictSummaryProblems(summary) {
   });
 }
 
-function git(args, { allowFailure = false } = {}) {
-  const result = spawnSync('git', args, { cwd: ROOT, encoding: 'utf8' });
+function git(args, { allowFailure = false, cwd = ROOT, raw = false } = {}) {
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (result.error) throw result.error;
   if (result.status !== 0 && !allowFailure) {
     throw new Error(`git ${args.join(' ')} failed (${result.status}): ${result.stderr || result.stdout}`);
   }
   return {
     status: result.status,
-    stdout: result.stdout.trim(),
+    stdout: raw ? result.stdout : result.stdout.trim(),
     stderr: result.stderr.trim(),
   };
 }
@@ -123,8 +123,17 @@ function referencedPrNumbers(pr, comments = [], disposition = null) {
     .sort((a, b) => a - b);
 }
 
-function currentPathExists(filename) {
-  return fs.existsSync(path.join(ROOT, filename));
+// The working tree may be sparse, dirty, or on a candidate branch.
+export function pathsAtCommit(sha, cwd = ROOT) {
+  const { stdout } = git(['ls-tree', '-r', '-z', '--name-only', sha], { cwd, raw: true });
+  return new Set(stdout.split('\0').filter(Boolean));
+}
+
+export function reviewedDisposition(entry, headSha) {
+  if (!entry) return null;
+  // Entries from the original ledger predate revision pins.
+  if (!Object.hasOwn(entry, 'reviewedHead')) return entry;
+  return /^[a-f0-9]{40}$/.test(entry.reviewedHead) && entry.reviewedHead === headSha ? entry : null;
 }
 
 function missingPathKind(filename) {
@@ -149,13 +158,15 @@ export function closedPrReviewPriority({ headAccessible, disposition, category, 
   return priority;
 }
 
-function associatedPrSnapshot(pr, closedByNumber) {
+export function associatedPrSnapshot(pr, closedByNumber) {
   const closed = closedByNumber.get(pr.number);
   return {
     number: pr.number,
     title: pr.title,
     state: pr.state,
     mergedAt: pr.merged_at || null,
+    headRef: pr.head?.ref || null,
+    headSha: pr.head?.sha || null,
     // Regex classification is triage only. A branch is terminally explained only
     // after a reviewed disposition has been written to the durable ledger.
     category: closed?.ledgerDisposition ? closed.category : null,
@@ -169,19 +180,27 @@ export function reconcileBranch(branch, archivedRefsBySha = new Map()) {
     .filter((name) => name !== branch.name)
     .sort();
 
+  // A reused ref is history, not proof for the bytes at its new tip.
+  // An open PR owns only its own ref, even when two refs point to one SHA.
+  const sameRef = branch.associatedPrs.filter((pr) => pr.headRef && `origin/${pr.headRef}` === branch.name);
+  const exact = branch.associatedPrs.filter((pr) => pr.headSha && pr.headSha === branch.sha);
+  const live = sameRef.filter((pr) => pr.state === 'open');
+  const closed = exact.filter((pr) => pr.state === 'closed');
   let reconciliation = 'orphan-branch';
   if (branch.name === 'origin/main') reconciliation = 'main';
   else if (branch.name.startsWith('origin/archive/')) reconciliation = 'archived-recovery-branch';
+  else if (live.some((pr) => pr.headSha !== branch.sha)) reconciliation = 'pr-head-mismatch';
+  else if (live.length) reconciliation = 'open-pr-head';
   else if (branch.mergedIntoMain) reconciliation = 'git-ancestor-of-main';
-  else if (branch.associatedPrs.some((pr) => pr.mergedAt)) reconciliation = 'merged-pr-head-squash-or-rebase';
-  else if (branch.associatedPrs.some((pr) => pr.state === 'open')) reconciliation = 'open-pr-head';
-  else if (branch.associatedPrs.some((pr) => pr.category === 'superseded')) reconciliation = 'closed-superseded-pr-head';
-  else if (branch.associatedPrs.some((pr) => pr.category === 'diagnostic')) reconciliation = 'closed-diagnostic-pr-head';
-  else if (branch.associatedPrs.some((pr) => pr.category === 'prototype')) reconciliation = 'closed-prototype-pr-head';
-  else if (branch.associatedPrs.some((pr) => pr.category === 'archived')) reconciliation = 'closed-archived-pr-head';
+  else if (closed.some((pr) => pr.mergedAt)) reconciliation = 'merged-pr-head-squash-or-rebase';
+  else if (closed.some((pr) => pr.category === 'superseded')) reconciliation = 'closed-superseded-pr-head';
+  else if (closed.some((pr) => pr.category === 'diagnostic')) reconciliation = 'closed-diagnostic-pr-head';
+  else if (closed.some((pr) => pr.category === 'prototype')) reconciliation = 'closed-prototype-pr-head';
+  else if (closed.some((pr) => pr.category === 'archived')) reconciliation = 'closed-archived-pr-head';
   else if (archiveRefs.length) reconciliation = 'archived-source-ref';
-  else if (branch.associatedPrs.some((pr) => pr.category === 'parked')) reconciliation = 'closed-parked-pr-head';
-  else if (branch.associatedPrs.length) reconciliation = 'closed-unclassified-pr-head';
+  else if (closed.some((pr) => pr.category === 'parked')) reconciliation = 'closed-parked-pr-head';
+  else if (closed.length) reconciliation = 'closed-unclassified-pr-head';
+  else if (sameRef.length) reconciliation = 'pr-head-mismatch';
   else if (/(?:trigger|materializ|diagnostic|verification|reconcile|_temp|temp-)/i.test(`${branch.name} ${branch.subject || ''}`)) {
     reconciliation = 'diagnostic-transaction-branch';
   }
@@ -189,7 +208,64 @@ export function reconcileBranch(branch, archivedRefsBySha = new Map()) {
   return { reconciliation, archiveRefs };
 }
 
-function branchInventory(prs, closedByNumber) {
+export function requiresBranchReview(branch) {
+  // A diagnostic-looking name is a triage hint, never a retention decision.
+  return [
+    'orphan-branch', 'closed-parked-pr-head', 'closed-unclassified-pr-head',
+    'pr-head-mismatch', 'diagnostic-transaction-branch',
+  ].includes(branch.reconciliation);
+}
+
+// Retention is an obligation to keep an exact source available. It gives no
+// permission to merge or delete. A moved or missing source breaks the audit.
+function changedAtTip(sha) {
+  const paths = git(['diff', '--no-renames', '--no-ext-diff', '--name-only', '-z',
+    `${sha}^1`, sha, '--'], { raw: true }).stdout;
+  return paths.split('\0').filter(Boolean).length;
+}
+
+export function verifyRetentions(branches, records, countPaths = changedAtTip) {
+  if (!Array.isArray(records)) throw new Error('Expected retained evidence records');
+  const matched = new Map();
+  const failures = [];
+  for (const entry of records) {
+    // Snapshot branch names embed local directory names. Pin the complete
+    // UTF-8 ref name without origin/ by digest to avoid republishing them.
+    const snapshot = Object.hasOwn(entry, 'snapshotRefSha256');
+    const validRef = snapshot
+      ? !Object.hasOwn(entry, 'ref') && /^[0-9a-f]{64}$/.test(entry.snapshotRefSha256)
+      : typeof entry.ref === 'string' && entry.ref.length > 0;
+    if (!validRef || !/^[0-9a-f]{40}$/.test(entry.head) || typeof entry.reason !== 'string'
+        || !entry.reason.trim() || !Number.isSafeInteger(entry.tipPaths) || entry.tipPaths < 1) {
+      throw new Error('Incomplete retained evidence record');
+    }
+    const matches = branches.filter(({ name }) => snapshot
+      ? name.startsWith('origin/preserve/dirty-')
+        && createHash('sha256').update(name.slice('origin/'.length)).digest('hex') === entry.snapshotRefSha256
+      : name === `origin/${entry.ref}`);
+    const source = matches[0];
+    if (matches.length !== 1 || source.sha !== entry.head || matched.has(source.name)
+        || source.name === 'origin/main' || source.name.startsWith('origin/archive/')
+        || countPaths(source.sha) !== entry.tipPaths) {
+      failures.push(`Retained evidence ${entry.head} is missing, duplicated, moved or differs from its reviewed delta`);
+      continue;
+    }
+    matched.set(source.name, entry);
+  }
+  for (const branch of branches) {
+    const entry = matched.get(branch.name);
+    if (!entry || !requiresBranchReview(branch)) continue;
+    // Never use retention to resolve an unreviewed PR or a racing open head.
+    if (branch.associatedPrs.some((pr) => pr.state === 'open' && `origin/${pr.headRef}` === branch.name)
+        || !['orphan-branch', 'diagnostic-transaction-branch', 'pr-head-mismatch'].includes(branch.reconciliation)) continue;
+    branch.observedReconciliation = branch.reconciliation;
+    branch.reconciliation = 'reviewed-retained-ref';
+    branch.retentionReason = entry.reason;
+  }
+  return failures;
+}
+
+function branchInventory(prs, closedByNumber, mainSha) {
   const byHeadRef = new Map();
   const byHeadSha = new Map();
   for (const pr of prs) {
@@ -209,7 +285,7 @@ function branchInventory(prs, closedByNumber) {
 
   const rows = git([
     'for-each-ref',
-    '--format=%(refname:short)\t%(objectname)\t%(committerdate:iso8601-strict)\t%(subject)',
+    '--format=%(refname:strip=2)\t%(objectname)\t%(committerdate:iso8601-strict)\t%(subject)',
     'refs/remotes/origin',
   ]).stdout.split(/\r?\n/).filter(Boolean);
 
@@ -229,8 +305,8 @@ function branchInventory(prs, closedByNumber) {
 
   return branches
     .map((branch) => {
-      const mergedIntoMain = git(['merge-base', '--is-ancestor', branch.sha, 'origin/main'], { allowFailure: true }).status === 0;
-      const counts = git(['rev-list', '--left-right', '--count', `origin/main...${branch.sha}`], { allowFailure: true });
+      const mergedIntoMain = git(['merge-base', '--is-ancestor', branch.sha, mainSha], { allowFailure: true }).status === 0;
+      const counts = git(['rev-list', '--left-right', '--count', `${mainSha}...${branch.sha}`], { allowFailure: true });
       let mainOnly = null;
       let branchOnly = null;
       if (counts.status === 0) [mainOnly, branchOnly] = counts.stdout.split(/\s+/).map(Number);
@@ -261,7 +337,7 @@ function branchInventory(prs, closedByNumber) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-async function closedUnmergedInventory(prs, prsByNumber, ledger) {
+async function closedUnmergedInventory(prs, prsByNumber, ledger, mainPaths) {
   const candidates = prs.filter((pr) => pr.state === 'closed' && !pr.merged_at);
   const results = [];
 
@@ -274,7 +350,9 @@ async function closedUnmergedInventory(prs, prsByNumber, ledger) {
     const commit = headSha
       ? await request(`/repos/${REPOSITORY}/commits/${headSha}`, { allowNotFound: true })
       : null;
-    const disposition = ledger.pullRequests[String(pr.number)] || null;
+    const entry = ledger.pullRequests[String(pr.number)];
+    const disposition = reviewedDisposition(entry, headSha);
+    if (entry && !disposition) problems.push(`PR #${pr.number}: reviewed head differs from current head ${headSha || '(missing)'}`);
     const category = disposition?.category || classifyClosedPr(pr, comments);
     const references = referencedPrNumbers(pr, comments, disposition);
     const referencedPullRequests = references
@@ -295,7 +373,7 @@ async function closedUnmergedInventory(prs, prsByNumber, ledger) {
       additions: file.additions,
       deletions: file.deletions,
       changes: file.changes,
-      existsInMain: currentPathExists(file.filename),
+      existsInMain: mainPaths.has(file.filename),
     }));
     const missingIntroduced = normalizedFiles
       .filter((file) => ['added', 'renamed'].includes(file.status) && !file.existsInMain)
@@ -344,7 +422,7 @@ async function closedUnmergedInventory(prs, prsByNumber, ledger) {
   return results.sort((a, b) => b.reviewPriority - a.reviewPriority || b.number - a.number);
 }
 
-function validateLedger(ledger, prsByNumber, closedUnmerged) {
+function validateLedger(ledger, prsByNumber, closedUnmerged, mainSha) {
   const closedNumbers = new Set(closedUnmerged.map((pr) => String(pr.number)));
   for (const [number, disposition] of Object.entries(ledger.pullRequests)) {
     const pr = prsByNumber.get(Number(number));
@@ -359,7 +437,7 @@ function validateLedger(ledger, prsByNumber, closedUnmerged) {
     for (const commit of disposition.landedCommits || []) {
       if (git(['cat-file', '-e', `${commit}^{commit}`], { allowFailure: true }).status !== 0) {
         problems.push(`PR #${number}: configured landed commit ${commit} is not present in fetched history`);
-      } else if (git(['merge-base', '--is-ancestor', commit, 'origin/main'], { allowFailure: true }).status !== 0) {
+      } else if (git(['merge-base', '--is-ancestor', commit, mainSha], { allowFailure: true }).status !== 0) {
         problems.push(`PR #${number}: configured landed commit ${commit} is not an ancestor of origin/main`);
       }
     }
@@ -385,7 +463,7 @@ function markdown(report) {
     ));
   const branchRows = report.branches
     .filter((branch) => branch.name !== 'origin/main' && !['git-ancestor-of-main', 'merged-pr-head-squash-or-rebase', 'archived-recovery-branch', 'archived-source-ref'].includes(branch.reconciliation))
-    .map((branch) => `| \`${branch.name}\` | ${branch.reconciliation} | ${branch.branchOnly ?? '?'} | ${branch.mainOnly ?? '?'} | ${branch.associatedPrs.map((pr) => `#${pr.number}`).join(', ') || '—'} |`);
+    .map((branch) => `| \`${branch.name}\` @ \`${branch.sha.slice(0, 10)}\` | ${[branch.reconciliation, branch.observedReconciliation].filter(Boolean).join(" / ")} | ${branch.branchOnly ?? '?'} | ${branch.mainOnly ?? '?'} | ${branch.associatedPrs.map((pr) => `#${pr.number}@${pr.headSha?.slice(0, 10) || '?'}`).join(', ') || '—'} |`);
   const prRows = report.closedUnmerged.map((pr) =>
     `| #${pr.number} | ${pr.category} | ${pr.ledgerDisposition ? 'yes' : 'no'} | ${pr.headAccessible ? 'yes' : '**NO**'} | ${pr.missingIntroducedPaths.length} | ${pr.referencedPullRequests.filter((item) => item.mergedAt).map((item) => `#${item.number}`).join(', ') || '—'} | ${pr.reviewPriority} | ${pr.title.replace(/\|/g, '\\|')} |`,
   );
@@ -401,11 +479,12 @@ function markdown(report) {
     `- Disposition ledger: \`${report.dispositionLedger}\``,
     `- Remote branches: ${report.summary.remoteBranches}`,
     `- Reconciled merged refs: ${report.summary.reconciledMergedBranches}`,
+    `- Retained sources with verified exact heads: ${report.summary.reviewedRetainedBranches}`,
     `- Archived recovery refs: ${report.summary.archivedRecoveryBranches}`,
     `- Source refs preserved at an exact-SHA archive ref: ${report.summary.archivedSourceBranches}`,
     `- Open PR refs: ${report.summary.openPrBranches}`,
-    `- Explained closed/transaction refs: ${report.summary.explainedClosedBranches}`,
-    `- Orphan or unclassified refs: ${report.summary.unexplainedRemoteBranches}`,
+    `- Explained closed refs: ${report.summary.explainedClosedBranches}`,
+    `- Refs requiring review: ${report.summary.unexplainedRemoteBranches}`,
     `- Pull requests: ${report.summary.pullRequests}`,
     `- Closed without merge: ${report.summary.closedUnmergedPrs}`,
     `- Closed without durable ledger disposition: ${report.summary.unledgeredClosedUnmergedPrs}`,
@@ -420,7 +499,7 @@ function markdown(report) {
     '',
     '## Remote refs not fully reconciled by ancestry/archive/open-or-reviewed PR',
     '',
-    '| Branch | Reconciliation | Branch-only | Main-only | Associated PRs |',
+    '| Branch @ tip | Reconciliation | Branch-only | Main-only | Associated PRs @ head |',
     '|---|---|---:|---:|---|',
     ...(branchRows.length ? branchRows : ['| — | fully reconciled | 0 | 0 | — |']),
     '',
@@ -446,16 +525,44 @@ function markdown(report) {
   ].join('\n');
 }
 
+// Workflows collect reports/ after validation. A reusable checkout can send
+// both output files to a separate directory without changing the root policy.
+export function historyOptions(args) {
+  const { values } = parseArgs({ args, options: {
+    strict: { type: 'boolean', default: false },
+    'reports-dir': { type: 'string' },
+  } });
+  const dir = values['reports-dir'];
+  if (dir !== undefined && !dir.trim()) throw new Error('Empty --reports-dir');
+  return { strict: values.strict, reports: dir ? path.resolve(dir) : path.join(ROOT, 'reports') };
+}
+
 async function main() {
+  const { strict, reports } = historyOptions(process.argv.slice(2));
   const ledger = loadLedger();
   git(['fetch', '--prune', 'origin', '+refs/heads/*:refs/remotes/origin/*']);
+  if (git(['rev-parse', '--is-shallow-repository']).stdout !== 'false') {
+    throw new Error('History audit requires a full commit graph. Unshallow the clone first.');
+  }
   const mainSha = git(['rev-parse', 'origin/main']).stdout;
   const prs = await listPaged(`/repos/${REPOSITORY}/pulls?state=all&sort=created&direction=asc`);
   const prsByNumber = new Map(prs.map((pr) => [pr.number, pr]));
-  const closedUnmerged = await closedUnmergedInventory(prs, prsByNumber, ledger);
-  validateLedger(ledger, prsByNumber, closedUnmerged);
+  const closedUnmerged = await closedUnmergedInventory(prs, prsByNumber, ledger, pathsAtCommit(mainSha));
+  validateLedger(ledger, prsByNumber, closedUnmerged, mainSha);
   const closedByNumber = new Map(closedUnmerged.map((pr) => [pr.number, pr]));
-  const branches = branchInventory(prs, closedByNumber);
+  const branches = branchInventory(prs, closedByNumber, mainSha);
+  if (branches.find((branch) => branch.name === 'origin/main')?.sha !== mainSha) {
+    throw new Error('origin/main changed during inventory. Rerun against one snapshot.');
+  }
+
+  if (Object.hasOwn(ledger, 'retainedEvidence')) {
+    const { report, refs } = ledger.retainedEvidence;
+    if (typeof report !== 'string' || !/^verification\/[a-z0-9-]+\/REPORT\.md$/.test(report)
+        || !pathsAtCommit('HEAD').has(report)) {
+      throw new Error('Missing tracked evidence for reviewed retentions');
+    }
+    problems.push(...verifyRetentions(branches, refs));
+  }
 
   const reconciledMerged = new Set(['main', 'git-ancestor-of-main', 'merged-pr-head-squash-or-rebase']);
   const explainedClosed = new Set([
@@ -463,16 +570,16 @@ async function main() {
     'closed-diagnostic-pr-head',
     'closed-prototype-pr-head',
     'closed-archived-pr-head',
-    'diagnostic-transaction-branch',
   ]);
   const summary = {
     remoteBranches: branches.length,
     reconciledMergedBranches: branches.filter((branch) => reconciledMerged.has(branch.reconciliation)).length,
+    reviewedRetainedBranches: branches.filter((branch) => branch.reconciliation === 'reviewed-retained-ref').length,
     archivedRecoveryBranches: branches.filter((branch) => branch.reconciliation === 'archived-recovery-branch').length,
     archivedSourceBranches: branches.filter((branch) => branch.reconciliation === 'archived-source-ref').length,
     openPrBranches: branches.filter((branch) => branch.reconciliation === 'open-pr-head').length,
     explainedClosedBranches: branches.filter((branch) => explainedClosed.has(branch.reconciliation)).length,
-    unexplainedRemoteBranches: branches.filter((branch) => ['orphan-branch', 'closed-parked-pr-head', 'closed-unclassified-pr-head'].includes(branch.reconciliation)).length,
+    unexplainedRemoteBranches: branches.filter(requiresBranchReview).length,
     pullRequests: prs.length,
     mergedPrs: prs.filter((pr) => Boolean(pr.merged_at)).length,
     closedUnmergedPrs: closedUnmerged.length,
@@ -482,7 +589,7 @@ async function main() {
     missingIntroducedPaths: closedUnmerged.reduce((sum, pr) => sum + pr.missingIntroducedPaths.length, 0),
     manualReviewCandidates: closedUnmerged.filter((pr) => pr.reviewPriority > 0).length,
   };
-  if (STRICT) problems.push(...strictSummaryProblems(summary));
+  if (strict) problems.push(...strictSummaryProblems(summary));
 
   const report = {
     generatedAt: new Date().toISOString(),
@@ -502,15 +609,15 @@ async function main() {
     problems,
   };
 
-  fs.mkdirSync(REPORTS, { recursive: true });
-  fs.writeFileSync(path.join(REPORTS, 'repository-history-forensic-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
-  fs.writeFileSync(path.join(REPORTS, 'repository-history-forensic-audit.md'), markdown(report));
+  fs.mkdirSync(reports, { recursive: true });
+  fs.writeFileSync(path.join(reports, 'repository-history-forensic-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
+  fs.writeFileSync(path.join(reports, 'repository-history-forensic-audit.md'), markdown(report));
 
   console.log(`AuditRepo history: ${report.summary.remoteBranches} branches, ${report.summary.pullRequests} PRs, ${report.summary.closedUnmergedPrs} closed-unmerged PRs`);
   console.log(`Recoverability: ${report.summary.inaccessibleClosedHeads} inaccessible heads; ${report.summary.manualReviewCandidates} manual candidates`);
   console.log(`Branch reconciliation: ${report.summary.unexplainedRemoteBranches} unexplained refs`);
   for (const problem of problems) console.error(`ERROR ${problem}`);
-  if (STRICT && problems.length) process.exit(1);
+  if (strict && problems.length) process.exit(1);
   console.log('✅ AuditRepo repository history forensic inventory completed');
 }
 
