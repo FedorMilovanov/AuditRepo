@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 2,
+  "recordType": "auditrepo-assigned-branch-and-product-main-reconciliation",
+  "reconciliationDate": "2026-12-01",
+  "historicalEvidenceCutoff": "2026-12-01",
+  "timezone": "UTC",
+  "temporalInterpretation": "Arena supplies the current session date as 2026-12-01 UTC. Live GitHub payloads in this wave returned source timestamps through 2026-12-29, later than that session date. Preserve those timestamps literally as external metadata; do not use them to override the session date or infer local QA/browser execution time. Recheck chronology if event timing is material.",
+  "auditRepo": {
+    "assignedBranch": "arena/644d5a58-auditrepo",
+    "assignedBranchStatus": "active",
+    "localHeadAtPreSyncSnapshot": "c733a5c11bfea4b6f432b3127366f0792fbbf08a",
+    "assignedRemoteHeadAtPreSyncSnapshot": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+    "mainHead": "de906052dbdd45d4890d6b101a14442d56632712",
+    "mainCommitDate": "2026-12-29T10:33:54Z",
+    "mainHeadParent": "6a882b8154dc007431012d8973ebf3d27eb2604e",
+    "latestMainPullRequest": 885,
+    "shallowClone": true,
+    "localHeadVsAssignedRemote": {
+      "localOnlyCommits": 0,
+      "remoteOnlyCommits": 2,
+      "remoteOnlyShas": [
+        "54316f0407d99b88148badc8788d6d1da81827e4",
+        "d4609a1ba2ac7851088444e151c59a1864f75b1b"
+      ]
+    },
+    "assignedRemoteVsMainCompare": {
+      "status": "diverged",
+      "mainAheadBy": 542,
+      "assignedBranchAheadBy": 2,
+      "branchOnlyShas": [
+        "54316f0407d99b88148badc8788d6d1da81827e4",
+        "d4609a1ba2ac7851088444e151c59a1864f75b1b"
+      ],
+      "comparedAssignedTip": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+      "comparedMainHead": "de906052dbdd45d4890d6b101a14442d56632712"
+    },
+    "remoteOnlyCommitsReviewed": [
+      {
+        "sha": "54316f0407d99b88148badc8788d6d1da81827e4",
+        "subject": "audit: preserve exact-head browser gate evidence",
+        "committedAt": "2026-12-24T00:16:01Z",
+        "filesChanged": 54,
+        "insertions": 88195,
+        "deletions": 4
+      },
+      {
+        "sha": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+        "subject": "Harden runtime browser checks and WebKit source gate",
+        "committedAt": "2026-12-24T01:29:11Z",
+        "filesChanged": 19,
+        "insertions": 3566,
+        "deletions": 386
+      }
+    ],
+    "combinedRemoteDiff": {
+      "paths": 73,
+      "insertions": 91761,
+      "deletions": 390
+    },
+    "worktreeBeforeSync": {
+      "statusPaths": 80,
+      "modifiedTrackedPaths": 16,
+      "untrackedPaths": 64,
+      "stagedPaths": 0,
+      "remoteChangedPathsByteIdentical": 58,
+      "remoteChangedPathsDifferentFromWorktree": 13,
+      "remoteAddedPngsNotMaterialized": 2,
+      "localOnlyPathsAbsentFromRemoteTree": 7,
+      "modifiedPathsNotChangedByRemoteCommits": 2,
+      "targetedHeadToMainTreeDiffOnStatusNames": 0,
+      "treeDiffInterpretation": "Committed-tree/path comparison only; it does not compare uncommitted bytes, reconcile the assigned remote tip, or establish integration into main."
+    },
+    "assignedBranchPullRequests": [],
+    "commitPullRequestAssociations": {
+      "54316f0407d99b88148badc8788d6d1da81827e4": [],
+      "d4609a1ba2ac7851088444e151c59a1864f75b1b": []
+    },
+    "mergedMainPullRequests": [
+      {
+        "number": 876,
+        "state": "closed",
+        "mergedAt": "2026-12-28T19:05:13Z",
+        "mergeCommit": "39cddf00e2ba043cf4a7abcb4eb67719afdc7403"
+      },
+      {
+        "number": 877,
+        "state": "closed",
+        "mergedAt": "2026-12-28T19:47:24Z",
+        "mergeCommit": "f11faa909b39e0a9bf6902f9fcb71cb36884acae"
+      },
+      {
+        "number": 744,
+        "state": "closed",
+        "mergedAt": "2026-12-29T01:46:50Z",
+        "mergeCommit": "d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
+        "scope": "AuditRepo infrastructure/evidence integrity only; no Product/browser evidence."
+      },
+      {
+        "number": 881,
+        "state": "closed",
+        "mergedAt": "2026-12-29T01:58:46Z",
+        "mergeCommit": "3eba67767afb1d76416dd2fd9bebc0b65a7232d3",
+        "head": "4c429bbf590f4431ae30a4a5d8794c1205ec502f",
+        "scope": "Repository structure validator rejects symlinked required paths and adds regressions; no Product/browser evidence."
+      },
+      {
+        "number": 878,
+        "state": "closed",
+        "mergedAt": "2026-12-29T02:08:05Z",
+        "mergeCommit": "619c2fef82bb3a091fad24acf403ebbed208680c",
+        "head": "16c3399df7ec4b9652b4054259084f0daca8be1d",
+        "scope": "Read-only AuditRepo evidence snapshot of Product PR #2622; no Product source change."
+      },
+      {
+        "number": 883,
+        "state": "closed",
+        "mergedAt": "2026-12-29T03:11:47Z",
+        "mergeCommit": "13da592e8ec17838eef0bc4c0beb00f7721c1fd6",
+        "head": "545904b781883f4f684234be0a060fdeccd06901",
+        "scope": "Read-only both-engine harness report and MAX PR #2622 boundary snapshot; no Product source changes."
+      },
+      {
+        "number": 885,
+        "state": "closed",
+        "mergedAt": "2026-12-29T10:33:55Z",
+        "mergeCommit": "de906052dbdd45d4890d6b101a14442d56632712",
+        "head": "cba20ce26c5679940903cfed8959ac8df1c52e7f",
+        "scope": "Read-only CSS-v4 parser negative-controls report; no Product source changes."
+      }
+    ],
+    "mainChecks": {
+      "checkRuns": 2,
+      "success": 2,
+      "failure": 0,
+      "nonterminal": 0,
+      "queued": 0,
+      "inProgress": 0,
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0,
+      "observedRuns": [
+        {
+          "name": "preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "pngDisposition": {
+      "decision": "Keep the two duplicate screenshot paths out of the competency evidence package; preserve their byte-identical canonical copies at the WebKit evidence paths.",
+      "packageInventoryEvidenceFiles": 50,
+      "packageVerifierStatus": "PASS",
+      "screenshots": [
+        {
+          "remotePath": "verification/arena-browser-competency-gate-2026-12-01/results/webkit/acceptance.png",
+          "sha256": "50e6c68b3fa91c536f6f88b988f077ddce800b0fce888858d09da250cd5c0e65",
+          "bytes": 8501,
+          "dimensions": [
+            800,
+            600
+          ],
+          "canonicalPath": "verification/arena-webkit-original-2026-12-13/results/webkit-acceptance.png",
+          "canonicalCopyByteIdentical": true
+        },
+        {
+          "remotePath": "verification/arena-browser-competency-gate-2026-12-01/results/webkit/interaction-viewport.png",
+          "sha256": "098d0c25b50443455cfe993a8015e7fb69b702e058dfe23b1364b1c733b0914e",
+          "bytes": 20573,
+          "dimensions": [
+            900,
+            700
+          ],
+          "canonicalPath": "verification/arena-webkit-original-2026-12-13/results/interaction-viewport.png",
+          "canonicalCopyByteIdentical": true
+        }
+      ],
+      "originalRemoteBlobsRemainInAssignedTipAncestor": true
+    },
+    "localMatrixFix": {
+      "behavior": "Require exact unique identity coverage between selected engines and reported engine receipts before matrix PASS.",
+      "negativeAndPositiveCases": 5,
+      "nodeTestSuiteTotal": 19
+    },
+    "currentRuntimeManagerSourceSha256": "51afe7016af48ffd15a8d52a67cf094fd77d696d722a639a98511c0d7ba2fcaa",
+    "w21BrowserReplaySha256": "fa63102cb7ff1d5ef0c8c2ac1182642eaa7cca4a328f5b003a0ad6a8b16b4005",
+    "w21BrowserReplayManifestMatches": true,
+    "playwrightApiSourcePolicy": "BLOCKED",
+    "npmRegistryFallbackForBlockedWebkitPolicy": "PROHIBITED",
+    "firefox": "BLOCKED",
+    "webkitInternalProcessSandbox": "NOT_ESTABLISHED",
+    "independentW21Acceptance": "OPEN",
+    "w16Ia001": "OPEN",
+    "postSyncReconciliationCommit": "bb0824e699d8694620426f66e364c173731b9015",
+    "postSyncReconciliationParent": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+    "rebaseMethod": "git rebase origin/arena/644d5a58-auditrepo",
+    "rebaseConflictPathsResolved": 13,
+    "postSyncLocalHeadVsAssignedRemote": {
+      "localOnlyCommits": 1,
+      "remoteOnlyCommits": 0,
+      "remoteTipIsAncestor": true,
+      "localOnlyCommit": "bb0824e699d8694620426f66e364c173731b9015"
+    },
+    "postSyncCumulativeDiffVsAssignedRemote": {
+      "paths": 24,
+      "insertions": 1971,
+      "deletions": 125,
+      "binaryScreenshotDeletions": 2
+    },
+    "mainHeadSecondParent": "cba20ce26c5679940903cfed8959ac8df1c52e7f",
+    "publicationReceipt": {
+      "status": "SUCCESS",
+      "target": "origin/arena/644d5a58-auditrepo",
+      "method": "ordinary git push; non-force",
+      "remoteTipBeforeFirstPush": "d4609a1ba2ac7851088444e151c59a1864f75b1b",
+      "firstPushedHead": "e8bf0edb57a25b5d3b9acc35c912e07a8393bb12",
+      "localCommitsPushed": 5,
+      "verifiedByPostPushFetch": true,
+      "localRemoteAheadBehindAfterFetch": {
+        "localAhead": 0,
+        "localBehind": 0
+      },
+      "assignedBranchPullRequests": [],
+      "checkRunsAtFirstPushedHead": 0,
+      "combinedStatusAtFirstPushedHead": "pending",
+      "combinedStatusContextsAtFirstPushedHead": 0,
+      "receiptScope": "Receipt applies only to the initial code/reconciliation/report push ending at e8bf0ed; it does not certify publication of the later documentation refresh."
+    },
+    "publishedBranchVsMainCompare": {
+      "publishedHead": "e8bf0edb57a25b5d3b9acc35c912e07a8393bb12",
+      "mainHead": "de906052dbdd45d4890d6b101a14442d56632712",
+      "status": "diverged",
+      "branchAheadBy": 7,
+      "mainAheadBy": 542,
+      "scope": "First published head comparison; this does not include the later documentation-only follow-up."
+    },
+    "firstPublishedTreeDiffVsAssignedRemote": {
+      "paths": 24,
+      "insertions": 1722,
+      "deletions": 125,
+      "binaryScreenshotDeletions": 2
+    },
+    "pr878SnapshotPaths": [
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-29-r52/REPORT.md",
+      "projects/gb-is-my-strength/incoming/arena-8533aa13/2026-12-29-r52/evidence/hosted-2622-and-main.txt"
+    ],
+    "pr883SnapshotPaths": [
+      "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/FORENSICS-W36-BOTH-ENGINES-4c46b169.md",
+      "projects/gb-is-my-strength/incoming/arena-084415e4/2026-12-23/evidence/w36/w36-harness-combined-4c46b169.json"
+    ],
+    "followUpStartingCheckout": {
+      "localHead": "c733a5c11bfea4b6f432b3127366f0792fbbf08a",
+      "assignedRemoteHead": "e8bf0edb57a25b5d3b9acc35c912e07a8393bb12",
+      "localAhead": 0,
+      "localBehind": 7,
+      "verifiedMergeBase": "c733a5c11bfea4b6f432b3127366f0792fbbf08a",
+      "mergeBaseIsAncestorOfAssignedRemote": true,
+      "completeWorktreeTreeDeltaVsAssignedRemote": {
+        "paths": 7,
+        "insertions": 331,
+        "deletions": 82
+      },
+      "changedPaths": [
+        "verification/arena-browser-competency-gate-2026-12-01/README.md",
+        "verification/arena-browser-competency-gate-2026-12-01/REPORT.md",
+        "verification/arena-browser-competency-gate-2026-12-01/SHA256SUMS",
+        "verification/arena-main-reconciliation-2026-12-01/README.md",
+        "verification/arena-main-reconciliation-2026-12-01/REPORT.md",
+        "verification/arena-main-reconciliation-2026-12-01/results/reconciliation.json",
+        "verification/arena-main-reconciliation-2026-12-01/SHA256SUMS"
+      ],
+      "scope": "Documentation, normalized API snapshot and checksum refresh only; all other worktree content matched the fetched first-published tree."
+    },
+    "pr885SnapshotPaths": [
+      "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r32/README.md",
+      "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r32/REPORT.md",
+      "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r32/evidence/css-v4-parser-review.json"
+    ]
+  },
+  "product": {
+    "currentMain": "077097203acb57556fc18fbc50c70e0763cafb4c",
+    "currentMainCommitDate": "2026-12-29T04:44:26Z",
+    "pr2583": {
+      "number": 2583,
+      "state": "closed",
+      "merged": true,
+      "draftFlagReturned": true,
+      "headSha": "5291caf9b76a8ff94021127a8ea02ed3c3e5388e",
+      "baseSha": "ff321eea4d665300bd2c08ca86c7f54676a04fd3",
+      "mergeCommitSha": "5291caf9b76a8ff94021127a8ea02ed3c3e5388e",
+      "mergedAt": "2026-12-25T01:01:02Z",
+      "productMainAheadOfMergeBy": 285
+    },
+    "currentMainChecks": {
+      "checkRuns": 61,
+      "completed": 61,
+      "success": 24,
+      "skipped": 36,
+      "queued": 0,
+      "inProgress": 0,
+      "cancelled": 0,
+      "failure": 1,
+      "combinedStatus": "pending",
+      "combinedStatusContexts": 0,
+      "failingRuns": [
+        {
+          "name": "Promote exact readiness candidate",
+          "actionRunId": "52450994680",
+          "checkSuiteId": "141835516623",
+          "completedAt": "2026-12-29T05:07:32Z",
+          "failureCause": "NOT_ESTABLISHED_BY_THIS_READ"
+        }
+      ],
+      "claimBoundary": "Current Product-main API state only; no Product-main browser rerun or owner visual sign-off for merged PR #2583 established.",
+      "refreshNote": "A later paginated read at the same Product-main SHA returned 61 runs; it supersedes the earlier 58-run tally from this wave."
+    },
+    "w57Manifest": {
+      "path": "research/reader-w57-pilot/MANIFEST.json",
+      "assetEntries": 12,
+      "matchingMainBlobHashesAndByteLengths": 12,
+      "mismatches": 0,
+      "claimBoundary": "Current source identity only; no Product-main browser run or owner visual acceptance established.",
+      "verifiedAtMain": "077097203acb57556fc18fbc50c70e0763cafb4c"
+    },
+    "pr2622": {
+      "number": 2622,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "headRef": "lane/reader-shared-rail-20261228",
+      "headSha": "9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+      "baseRef": "main",
+      "baseSha": "077097203acb57556fc18fbc50c70e0763cafb4c",
+      "updatedAt": "2026-12-29T09:43:53Z",
+      "commits": 6,
+      "changedFiles": 25,
+      "mergeable": true,
+      "mergeableState": "unstable",
+      "compareToBase": {
+        "status": "ahead",
+        "aheadBy": 6,
+        "behindBy": 0
+      },
+      "currentHeadCheckRunSnapshot": {
+        "total": 46,
+        "success": 42,
+        "skipped": 3,
+        "inProgress": 1,
+        "queued": 0,
+        "cancelled": 0,
+        "failure": 0,
+        "nonterminalChecks": [
+          "Chromium + Firefox + WebKit Reader controls and real-asset contracts"
+        ],
+        "successfulPreviouslyFailingChecks": [
+          "a4-paper",
+          "Chromium + WebKit full-site menu contract",
+          "public-surface-browser-matrix"
+        ],
+        "combinedStatus": "pending",
+        "combinedStatusContexts": 0
+      },
+      "reviews": [],
+      "comments": [],
+      "ownerVisualAcceptance": "NOT_ESTABLISHED",
+      "historicalF8HeadRateLimitedRefresh": {
+        "headSha": "f8daa4e08bc3558ec3a19b828666c795e41150b1",
+        "status": "BLOCKED_RATE_LIMIT",
+        "httpStatus": 403,
+        "reportedAt": "2026-12-29T02:10:19Z",
+        "note": "A later direct check-run refresh for the new 9377cbd head succeeded; this earlier rate-limit event is historical."
+      },
+      "auditRepoPr878Snapshot": {
+        "source": "AuditRepo PR #878 merged evidence report; source report says observed around 2026-12-29 01:50 UTC",
+        "headSha": "f8daa4e08bc3558ec3a19b828666c795e41150b1",
+        "checkRuns": {
+          "total": 31,
+          "success": 24,
+          "failure": 2,
+          "inProgress": 5
+        },
+        "checks": {
+          "total": 44,
+          "success": 33,
+          "failure": 3,
+          "skipped": 3,
+          "pending": 5
+        },
+        "failingRuns": [
+          "Site Sections Menu Contract",
+          "Print Paper Contract"
+        ],
+        "failingChecks": [
+          "a4-paper",
+          "Chromium + WebKit full-site menu contract",
+          "public-surface-browser-matrix"
+        ],
+        "rootCause": "NOT_ESTABLISHED; source report says logs/summaries unavailable.",
+        "mergeReadinessAtSnapshot": "NOT_MERGE_READY"
+      },
+      "claimBoundary": "Current #2622 PR-head checks are distinct from Product-main checks and PR #2583 acceptance. The PR remains draft; one check is in progress, combined status is pending, and no owner visual sign-off is established.",
+      "headCommitDate": "2026-12-29T09:38:26Z"
+    }
+  },
+  "testSuites": [
+    {
+      "command": "python3 scripts/arena-runtime-manager/arena_runtime_manager_test.py",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "command": "node --test scripts/arena-runtime-manager/browser_capability_test.test.cjs",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "command": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "command": "python3 verification/arena-webkit-original-2026-12-13/playwright_api_source_test.py",
+      "passed": 4,
+      "failed": 0,
+      "assertionBoundary": "Regression tests verify that the unpinned WebKit package source is blocked before fetch/target creation; policy remains BLOCKED."
+    },
+    {
+      "command": "python3 verification/arena-webkit-original-2026-12-13/fetch_material_test.py",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "python3 verification/arena-main-reconciliation-2026-12-01/tests/test_verify_integrity.py",
+      "passed": 21,
+      "failed": 0
+    }
+  ],
+  "testCaseTotal": 83,
+  "repositoryValidator": "PASS",
+  "competencyPackageIntegrity": {
+    "status": "PASS",
+    "evidenceFileCount": 50,
+    "excludedFiles": [
+      "SHA256SUMS",
+      "verify_integrity.py"
+    ]
+  },
+  "productW57AssetHashAndLengthChecks": {
+    "passed": 12,
+    "total": 12,
+    "verifiedAtMain": "077097203acb57556fc18fbc50c70e0763cafb4c"
+  },
+  "gitDiffCheck": "PASS",
+  "apiSources": [
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/main",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/d4609a1ba2ac7851088444e151c59a1864f75b1b...d33705a03caf7fcea1f829a7903e2b8fd03e2da9",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/744",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/876",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/877",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/d33705a03caf7fcea1f829a7903e2b8fd03e2da9/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/d33705a03caf7fcea1f829a7903e2b8fd03e2da9/status",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2583",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/main",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/5291caf9b76a8ff94021127a8ea02ed3c3e5388e...4c46b1693e19cc81ee27bc84f00524d5fe154745",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4c46b1693e19cc81ee27bc84f00524d5fe154745/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/4c46b1693e19cc81ee27bc84f00524d5fe154745/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/881",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/881/files",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/d4609a1ba2ac7851088444e151c59a1864f75b1b...3eba67767afb1d76416dd2fd9bebc0b65a7232d3",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/3eba67767afb1d76416dd2fd9bebc0b65a7232d3/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/3eba67767afb1d76416dd2fd9bebc0b65a7232d3/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/3eba67767afb1d76416dd2fd9bebc0b65a7232d3...e8bf0edb57a25b5d3b9acc35c912e07a8393bb12",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/e8bf0edb57a25b5d3b9acc35c912e07a8393bb12/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/e8bf0edb57a25b5d3b9acc35c912e07a8393bb12/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/3eba67767afb1d76416dd2fd9bebc0b65a7232d3...e8bf0edb57a25b5d3b9acc35c912e07a8393bb12",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/e8bf0edb57a25b5d3b9acc35c912e07a8393bb12/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/e8bf0edb57a25b5d3b9acc35c912e07a8393bb12/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/878",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/878/files",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/619c2fef82bb3a091fad24acf403ebbed208680c/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/619c2fef82bb3a091fad24acf403ebbed208680c/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/d4609a1ba2ac7851088444e151c59a1864f75b1...619c2fef82bb3a091fad24acf403ebbed208680c",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/619c2fef82bb3a091fad24acf403ebbed208680c...e8bf0edb57a25b5d3b9acc35c912e07a8393bb12",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/4c46b1693e19cc81ee27bc84f00524d5fe154745...f8daa4e08bc3558ec3a19b828666c795e41150b1",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/f8daa4e08bc3558ec3a19b828666c795e41150b1/check-runs?per_page=100 (rate-limited HTTP 403; no tally returned)",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/13da592e8ec17838eef0bc4c0beb00f7721c1fd6",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/13da592e8ec17838eef0bc4c0beb00f7721c1fd6/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/13da592e8ec17838eef0bc4c0beb00f7721c1fd6/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/883",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/883/files",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/d4609a1ba2ac7851088444e151c59a1864f75b1...13da592e8ec17838eef0bc4c0beb00f7721c1fd6",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/13da592e8ec17838eef0bc4c0beb00f7721c1fd6...e8bf0edb57a25b5d3b9acc35c912e07a8393bb12",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/077097203acb57556fc18fbc50c70e0763cafb4c/check-runs?per_page=100 (paginated)",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/077097203acb57556fc18fbc50c70e0763cafb4c/status",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/5291caf9b76a8ff94021127a8ea02ed3c3e5388e...077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622/commits",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622/files",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622/reviews",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/pulls/2622/comments",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/compare/077097203acb57556fc18fbc50c70e0763cafb4c...9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/9377cbd9afe1412288bc29c718e75bfa10a47fe1/check-runs?per_page=100 (paginated)",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/9377cbd9afe1412288bc29c718e75bfa10a47fe1/status",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/MANIFEST.json?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_universal_preview.css?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_argon_first.css?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_editorial_refinement.css?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_editorial_consolidation.css?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_editorial_w51.css?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_w57.css?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_universal_contract.js?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_universal_preview.js?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_editorial_refinement.js?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_editorial_consolidation.js?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_w57.js?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/contents/research/reader-w57-pilot/assets/reader_w57_annotations.js?ref=077097203acb57556fc18fbc50c70e0763cafb4c",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/077097203acb57556fc18fbc50c70e0763cafb4c/check-runs?per_page=100 (paginated; latest Product-main tally)",
+    "https://api.github.com/repos/FedorMilovanov/gb-is-my-strength/commits/9377cbd9afe1412288bc29c718e75bfa10a47fe1",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/de906052dbdd45d4890d6b101a14442d56632712",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/de906052dbdd45d4890d6b101a14442d56632712/check-runs?per_page=100",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/commits/de906052dbdd45d4890d6b101a14442d56632712/status",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/885",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/pulls/885/files",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/d4609a1ba2ac7851088444e151c59a1864f75b1b...de906052dbdd45d4890d6b101a14442d56632712",
+    "https://api.github.com/repos/FedorMilovanov/AuditRepo/compare/de906052dbdd45d4890d6b101a14442d56632712...e8bf0edb57a25b5d3b9acc35c912e07a8393bb12"
+  ]
+}

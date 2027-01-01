@@ -1,0 +1,99 @@
+{
+  "productSource": {
+    "repository": "FedorMilovanov/gb-is-my-strength",
+    "commit": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "workingTree": "UNVERIFIED: the local Product checkout/status receipt was not preserved. The saved local contract reports identify the audited SHA but are not an independent checkout proof.",
+    "workflowPath": ".github/workflows/site-sections-menu.yml",
+    "workflowSha256": "7282869bb1914955c3450d5c068475e594834b152ee2cbe3638ac52981117145",
+    "contractPath": "scripts/reader-controls-residual-browser-contract.mjs",
+    "contractSha256": "95f368ae470a1aac96e078d97072f6aac5b5a8209a4e1107ee0d6f3dd08545c6",
+    "packageLock": {
+      "path": "package-lock.json",
+      "reportedSha256": "5fa7defa3c535c0d9a9f9d8d6f86575298dfa2a83fddd03a162550e121964cf8",
+      "presentInEvidencePackage": false,
+      "verificationStatus": "UNVERIFIED; the package-lock file itself is absent"
+    }
+  },
+  "hostedWorkflow": {
+    "runnerLabel": "ubuntu-latest",
+    "runnerImagePin": "none; the ubuntu-latest image is mutable",
+    "timeoutMinutes": 35,
+    "node": "22.23.4",
+    "dependencyInstall": "npm ci",
+    "browserInstall": "npx playwright install --with-deps chromium webkit",
+    "playwright": "1.62.1 (reported from original lockfile inspection; package-lock snapshot absent)",
+    "playwrightCore": "1.62.1 (reported from original lockfile inspection; package-lock snapshot absent)",
+    "playwrightCoreBrowsersManifestSha256": "f306eed529599b1eaf2f8a85db9de2b23e1a3fe36c2b66434b7c9434fb627a99",
+    "browserManifest": {
+      "chromium": {
+        "revision": "1234",
+        "browserVersion": "151.0.7922.34"
+      },
+      "webkit": {
+        "revision": "2336",
+        "browserVersion": "26.5"
+      }
+    },
+    "versionEvidenceBoundary": "The captured Playwright 1.62.1 browser manifest declares the versions below. The Product package-lock.json and hosted browser-version stdout are absent, so binding that manifest to the exact hosted install is reported, not independently verified. Runner OS image details and runtime version stdout were not captured.",
+    "sourceSha": "Set by the workflow as github.event.pull_request.head.sha || github.sha and separately proven by a commit-identity step.",
+    "browserMatrix": "The workflow sets SOURCE_SHA only. The contract default is chromium,webkit; the hosted behavior step invokes the script once with that combined default matrix.",
+    "commands": [
+      "npm run strangler:build:production-like",
+      "SOURCE_SHA=<exact PR head> node scripts/reader-controls-residual-browser-contract.mjs",
+      "SOURCE_SHA=<exact PR head> node scripts/site-sections-menu-visual-contract.mjs",
+      "SOURCE_SHA=<exact PR head> node scripts/site-sections-menu-filter-browser-contract.mjs"
+    ]
+  },
+  "localReproduction": {
+    "common": {
+      "node": "22.23.4 (reported at capture; local stdout logs are absent, so not independently verified)",
+      "os": "Debian GNU/Linux 12 (bookworm), x86_64, glibc 2.36 (reported local environment; not independently tied to the missing Chromium/build logs)",
+      "sourceSha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d (identified in local report JSON; independent checkout receipt absent)",
+      "dependencyInstall": "UNVERIFIED: the local npm install/audit console output is not preserved; package-count and advisory-count claims are not confirmed by this package.",
+      "build": {
+        "command": "npm run strangler:build:production-like",
+        "result": "UNVERIFIED",
+        "previouslyReportedResult": "PASS, but the referenced original output is missing",
+        "missingArtifact": "results/product-build.log",
+        "claimBoundary": "No local build result, generated-dist statistics, or dependency-install statistics are independently verified from the preserved evidence."
+      },
+      "contractInvocationShape": "Reported capture shape: the same Product contract file was run in separate Node processes, once per engine. The original stdout logs are absent, so the invocation sequence is not independently confirmed.",
+      "sourceShaEnv": "The local JSON reports identify the exact Product SHA. The original command logs and a checkout identity receipt are absent, so setting SOURCE_SHA in the local process is reported, not independently confirmed.",
+      "adapter": "The adapter source snapshots are preserved under adapters/. The local report JSON/Markdown files are preserved, but the referenced engine stdout logs are absent; this package cannot independently replay or confirm the original invocations.",
+      "productWorktree": "UNVERIFIED: the local Product checkout status output was not preserved; the original report described it as clean."
+    },
+    "chromium": {
+      "playwright": "1.62.1 (recorded in results/chromium/product-playwright-smoke.json; Product package-lock.json is not preserved)",
+      "browserPackage": "@sparticuz/chromium 153.0.0",
+      "browserVersion": "153.0.8010.0",
+      "runtimeRestore": "VERIFIED_SESSION_SPECIFIC; 2 verified, 0 blocked",
+      "adapterChanges": "Adapter supplied an external executablePath and launch args --no-sandbox --disable-dev-shm-usage; the hosted script calls the default Playwright launcher with headless:true.",
+      "matrixOverride": "READER_CONTROLS_BROWSERS=chromium",
+      "result": "Recorded PASS, 1568/1568 checks, 80 menu routes, 6 article routes, mobile and desktop; the original stdout log is absent.",
+      "smoke": "PASS; title, text, click, screenshot (1280x800). Separate Product-Playwright smoke also passed with Playwright 1.62.1 and Chromium 153.0.8010.0.",
+      "artifacts": "results/chromium/"
+    },
+    "webkit": {
+      "playwright": "1.65.2 (recorded in results/webkit/reinstall.json; not the reported Product lockfile version)",
+      "browserRevision": 2388,
+      "browserVersion": "27.2",
+      "runtime": "The preserved reinstall receipt describes an isolated Debian 12 WebKit/WPE bundle, headless software Mesa, and a non-official browser artifact. Its source/provenance does not satisfy the independent immutable-source-pin gate tracked under W21; this package is not W21 fresh-install acceptance.",
+      "matrixOverride": "READER_CONTROLS_BROWSERS=webkit",
+      "result": "Recorded PASS, 1568/1568 checks, 80 menu routes, 6 article routes, mobile and desktop; the original stdout log is absent.",
+      "acceptance": "The preserved receipt records 10/10 runtime acceptance parts, 13/13 interaction checks, and a passing dependency audit; this is supplemental local evidence, not independent W21 acceptance.",
+      "limits": [
+        "WebKit internal OS process sandbox is not established in this build; external bwrap mode is separate.",
+        "No GPU, headful, physical-device, or mobile Safari claim.",
+        "Product Playwright 1.62.1 against this separate WebKit runtime failed a compatibility smoke at Emulation.setAuthCredentials; the contract pass used Playwright 1.65.2 via an adapter.",
+        "W21 source policy remains BLOCKED; W21 acceptance and W16-IA-001 remain OPEN. This supplemental runtime receipt does not close those gates."
+      ],
+      "artifacts": "results/webkit/"
+    },
+    "evidenceBoundary": "Local engine contract JSON and Markdown reports are preserved and their recorded check counts can be inspected. The local build log, Chromium stdout log, WebKit stdout log, and a Product checkout identity/status receipt are absent."
+  },
+  "parityConclusion": "Both preserved local engine-specific JSON reports record passing checks, but neither pair of browser binaries/runtime launch paths matches the reported intended hosted matrix. The hosted run attempt 2 subsequently passed the workflow itself on the same Product SHA, including the combined behavior contract, visual contract, and desktop-filter contract.",
+  "otherBrowserBoundary": {
+    "firefox": "Not part of the Site Sections Menu Contract workflow. Official Playwright Firefox restore was blocked at the approved-egress boundary; the alternative Firefox binary could not launch because libgtk-3.so.0/libgdk-3.so.0 were missing.",
+    "scope": "These Firefox constraints do not affect the two-engine workflow result and are retained only as environment limitations."
+  }
+}

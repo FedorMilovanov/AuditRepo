@@ -1,0 +1,138 @@
+{
+  "productRepository": "FedorMilovanov/gb-is-my-strength",
+  "pullRequest": {
+    "number": 2583,
+    "state": "open",
+    "draft": true,
+    "headSha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "headRef": "arena/f4bdf44c-gb-is-my-strength",
+    "baseRef": "lane/system-reader-selection-safety-20261210",
+    "baseSha": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b"
+  },
+  "workflow": {
+    "id": 331326282,
+    "name": "Site Sections Menu Contract",
+    "path": ".github/workflows/site-sections-menu.yml",
+    "jobName": "Chromium + WebKit full-site menu contract",
+    "runId": 51309712469,
+    "runUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712469",
+    "jobUrlAttempt1": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712469/job/158505454784",
+    "jobUrlAttempt2": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712469/job/158737359399",
+    "headSha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d"
+  },
+  "initialAttemptState": {
+    "attempt": 1,
+    "jobId": 158505454784,
+    "conclusion": "failure",
+    "failedStep": "Run full-site menu behavior contract",
+    "skippedAfterFailure": [
+      "Run full-site menu visual geometry contract",
+      "Verify desktop filter against built real routes"
+    ],
+    "failureAnnotation": {
+      "path": ".github",
+      "line": 28,
+      "message": "Process completed with exit code 1."
+    },
+    "exactHeadCheckCountsBeforeRetry": {
+      "total": 23,
+      "success": 20,
+      "skipped": 2,
+      "failure": 1
+    }
+  },
+  "retryState": {
+    "attempt": 2,
+    "jobId": 158737359399,
+    "conclusion": "success",
+    "successfulSteps": [
+      "Checkout exact tested commit",
+      "Prove commit identity",
+      "Set up Node 22.23.4",
+      "Test checked-out source identity resolver",
+      "Install exact dependencies and browsers",
+      "Source ownership and cache-bust guards",
+      "Build production-like dist",
+      "Verify nested Bible App entrypoints in built public shells",
+      "Run full-site menu behavior contract",
+      "Run full-site menu visual geometry contract",
+      "Verify desktop filter against built real routes",
+      "Upload exact-head proof and screenshots"
+    ],
+    "artifact": {
+      "id": 17683766274,
+      "name": "site-sections-menu-51309712469",
+      "sizeBytes": 2288348,
+      "expired": false
+    }
+  },
+  "currentExactHeadCheckRunsAtApiRead": {
+    "total": 23,
+    "success": 21,
+    "skipped": 2,
+    "failure": 0,
+    "inProgress": 0,
+    "menuContract": {
+      "checkRunId": 158737359399,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "logAndArtifactAccess": {
+    "attempt1Logs": "Unavailable: GitHub Actions log retrieval returned EOF.",
+    "attempt2Logs": "Unavailable: GitHub Actions log retrieval returned EOF.",
+    "attempt2ArtifactPayload": "Unavailable: GitHub API exposed artifact metadata, but the download redirected to a storage host outside the approved egress boundary and returned EOF.",
+    "preservedMetadata": "results/ci/raw/ contains the GitHub API snapshots; no signed download URLs or credential-bearing query strings are stored."
+  },
+  "interpretation": {
+    "currentCheck": "The same-SHA hosted retry passed the behavior contract and both downstream browser-contract steps; this exact-head check is green at the latest API read.",
+    "historicalFailureCause": "UNRESOLVED_NOT_REPRODUCED. The first attempt's failing log is unavailable; a passing retry does not identify why attempt 1 exited 1.",
+    "localRunsAreNotCiParity": "Local per-engine checks used custom browser adapters and browser versions different from the lockfile-declared CI versions; they do not diagnose the first CI failure."
+  },
+  "timestampCaveat": "The GitHub API snapshots report 2026-12-23 timestamps, later than the declared 2026-12-01 audit-date label. Preserve those API values as source metadata only; the QA execution date remains UNVERIFIED and no chronology is inferred from them.",
+  "predecessorComparison": {
+    "baseSha": "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+    "headSha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "aheadBy": 1,
+    "changedFiles": [
+      {
+        "path": "scripts/reader-share-browser-outcome-contract.cjs",
+        "additions": 6,
+        "deletions": 2
+      }
+    ],
+    "directChangesToMenuWorkflowContractOrLockfile": false,
+    "priorExactHeadMenuCheck": {
+      "runId": 51066156439,
+      "jobId": 157674674351,
+      "conclusion": "success",
+      "detailsUrl": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51066156439/job/157674674351",
+      "totalCheckRuns": 23
+    },
+    "priorRunner": {
+      "name": "GitHub Actions 1000374845",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    },
+    "currentRunAttemptRunners": {
+      "1": {
+        "jobId": 158505454784,
+        "runnerName": "GitHub Actions 1000375023",
+        "runnerLabels": [
+          "ubuntu-latest"
+        ],
+        "conclusion": "failure"
+      },
+      "2": {
+        "jobId": 158737359399,
+        "runnerName": "GitHub Actions 1000375588",
+        "runnerLabels": [
+          "ubuntu-latest"
+        ],
+        "conclusion": "success"
+      }
+    },
+    "interpretation": "The menu behavior check passed on the immediate predecessor, and the single subsequent commit changed only scripts/reader-share-browser-outcome-contract.cjs. The relevant workflow, residual contract, and dependency lock were unchanged. This weakens a direct deterministic-source-change explanation but does not identify the attempt-1 failure cause; the runner image is mutable and logs remain unavailable."
+  }
+}

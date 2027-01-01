@@ -1,0 +1,125 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "01e54fac8c64f8ac85d53aeec98dd074f27f0cb99d8ab246a5effa9e78091213",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [
+    {
+      "bytes": 58366720,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "firefox-binary",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "60.7.0"
+      },
+      "path": "node_modules/firefox-binary",
+      "sha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "url": "https://registry.npmjs.org/firefox-binary/-/firefox-binary-60.7.0.tgz"
+    }
+  ],
+  "dependencyClosure": "VERIFIED_SESSION_SPECIFIC",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-browser-gate-firefox-alt-644d5a58/node_modules/firefox-binary/firefox/firefox"
+    },
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/arena-browser-gate-firefox-alt-644d5a58/node_modules/firefox-binary/firefox/firefox-bin"
+    }
+  ],
+  "generatedAt": "2026-12-23T15:39:20Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/arena-browser-gate-firefox-alt-644d5a58/npm-cache",
+        "--userconfig",
+        "/tmp/arena-browser-gate-firefox-alt-644d5a58/npm-user.npmrc",
+        "--globalconfig",
+        "/tmp/arena-browser-gate-firefox-alt-644d5a58/npm-global.npmrc"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 1 package in 2s",
+      "stdoutSha256": "da13ab9d025b19c91553bc7d4c450975d3e4e36dd7c5fef6f223f8008ba39547"
+    }
+  ],
+  "installSourceBinding": "all selected npm/PyPI archives verified by SHA-256/size and package identity before local-only install",
+  "installedClosureComparison": {
+    "match": true,
+    "npm": {
+      "expected": 1,
+      "observed": {
+        "node_modules/firefox-binary": {
+          "name": "firefox-binary",
+          "version": "60.7.0"
+        }
+      }
+    },
+    "pypi": {
+      "expected": {},
+      "observed": {}
+    }
+  },
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/arena-browser-gate-firefox-alt-644d5a58/package-lock.json",
+    "sha256": "f37e5225644311cefbbd3d4be9400be0f4c8cbad4951c115c7dc4da9a9b24ceb"
+  },
+  "pipListJson": [],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/arena-browser-gate-firefox-alt-644d5a58",
+  "profiles": [
+    "firefox-alt"
+  ],
+  "requestedArtifactIds": [
+    "firefox-binary"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 58366720,
+      "actualSha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "expectedBytes": 58366720,
+      "expectedSha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "hashMatch": true,
+      "id": "firefox-binary",
+      "localVerifiedPath": "/tmp/arena-browser-gate-firefox-alt-644d5a58/verified-artifacts/firefox-binary.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/firefox-binary/-/firefox-binary-60.7.0.tgz"
+    }
+  ]
+}

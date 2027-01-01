@@ -1,0 +1,620 @@
+{
+  "candidateGitHead": "54316f0407d99b88148badc8788d6d1da81827e4",
+  "candidateWorktreeDirty": true,
+  "catalogVersion": "2026-12-16-w21-2",
+  "chromiumRestore": {
+    "catalogSha256": "01e54fac8c64f8ac85d53aeec98dd074f27f0cb99d8ab246a5effa9e78091213",
+    "catalogVersion": "2026-12-16-w21-2",
+    "installedClosureMatch": true,
+    "prefixOwnerRunIdPresent": true,
+    "profiles": [
+      "chromium"
+    ],
+    "receiptSha256": "8c273693b5fb4f62b005f307e994f8f127e6a997542d6893c68da7fa8794c378",
+    "requestedArtifactIds": [
+      "chromium-sparticuz",
+      "playwright-1641"
+    ],
+    "runtimePath": "/tmp/arena-w21-chromium-1709ebe3b20e4a56afd3da07b6ba17c4",
+    "status": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "combinedBrowserSmoke": {
+    "engines": {
+      "chromium": {
+        "browserManifest": {
+          "browserVersion": "156.0.8078.4",
+          "name": "chromium",
+          "revision": "1248"
+        },
+        "browserVersion": "153.0.8010.0",
+        "checks": [
+          {
+            "name": "playwright-package-and-core-version",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "@sparticuz/chromium",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "safe-chromium-launch-arguments",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "chromium-linux-elf-and-nss-nspr-dependencies",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "local-fixture-dom-and-js",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "real-button-click",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "input-fill",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "engine-user-agent",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "canvas-2d-png",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "inline-svg-layout",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "css-computed-style",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "valid-png-screenshot",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "exact-browser-version",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "network-and-console-diagnostics",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "clean-close-and-repeat-launch",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          }
+        ],
+        "diagnostics": {
+          "consoleErrors": [],
+          "externalRequests": [],
+          "httpErrors": [],
+          "pageErrors": [],
+          "requestFailures": []
+        },
+        "engineReceipt": {
+          "bytes": 17274,
+          "path": "/tmp/arena-w21-current-browser-results-6547bc99d834f77c/browser-chromium.json",
+          "sha256": "b1022a4fcc32075b262b729ead4465a48672d16f42c8b4c0884141638e42f494"
+        },
+        "launch": {
+          "args": [
+            "--no-sandbox",
+            "--disable-dev-shm-usage"
+          ],
+          "chromiumPackageVersion": "153.0.0",
+          "executableSha256": "53a15d6c3a3d27dfb54c4ba60278b1683136f70cf1e67e989da7dfbd3d451ef0",
+          "playwrightCoreVersion": "1.64.1",
+          "playwrightVersion": "1.64.1"
+        },
+        "launchLimits": [
+          "Headless Chromium from the exact npm package; the local fixture establishes only the listed DOM/JS/screenshot behavior.",
+          "Chromium uses --no-sandbox in this container; no Chromium browser-process sandbox/security certification is claimed.",
+          "Software/headless only; no GPU, physical-device, headful, mobile-Safari, or arbitrary-web coverage."
+        ],
+        "playwright": {
+          "packageJsonSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+          "version": "1.64.1"
+        },
+        "playwrightCore": {
+          "packageJsonSha256": "8aa1c9863fa8dea324e674254158cdc79440f4124ef2d84d38053013541cb7d6",
+          "version": "1.64.1"
+        },
+        "restoreProvenance": {
+          "catalogSha256": "01e54fac8c64f8ac85d53aeec98dd074f27f0cb99d8ab246a5effa9e78091213",
+          "catalogVersion": "2026-12-16-w21-2",
+          "closureMatch": true,
+          "profile": "chromium",
+          "receiptSha256": "8c273693b5fb4f62b005f307e994f8f127e6a997542d6893c68da7fa8794c378",
+          "requiredArtifactIds": [
+            "chromium-sparticuz",
+            "playwright-1641"
+          ],
+          "status": "VERIFIED_SESSION_SPECIFIC"
+        },
+        "screenshot": {
+          "bytes": 12825,
+          "dimensions": {
+            "height": 600,
+            "width": 800
+          },
+          "sha256": "cc0826a4362aca59455eda6e2c466d2b37a4dc41831ec1a9caf3e29974bfedb6"
+        },
+        "status": "VERIFIED_SESSION_SPECIFIC",
+        "statusScope": "Existing Runtime Manager-owned Chromium prefix; session-specific package closure and browser behavior only.",
+        "summary": {
+          "errors": 0,
+          "failed": 0,
+          "total": 15,
+          "verified": 15
+        }
+      },
+      "webkit": {
+        "browserManifest": {
+          "browserVersion": "27.2",
+          "name": "webkit",
+          "revision": "2388"
+        },
+        "browserVersion": "27.2",
+        "checks": [
+          {
+            "name": "original-webkit-binary-and-launcher-identity",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "playwright-version-and-webkit-revision",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "complete-webkit-elf-dependency-and-abi-audit",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "webkit-launcher-elf-runtime-and-nss-nspr",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "dangerous-webkit-sandbox-override-absent",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "local-fixture-dom-and-js",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "real-button-click",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "input-fill",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "engine-user-agent",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "canvas-2d-png",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "inline-svg-layout",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "css-computed-style",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "valid-png-screenshot",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "exact-browser-version",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "network-and-console-diagnostics",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          },
+          {
+            "name": "clean-close-and-repeat-launch",
+            "status": "VERIFIED_SESSION_SPECIFIC"
+          }
+        ],
+        "diagnostics": {
+          "consoleErrors": [],
+          "externalRequests": [],
+          "httpErrors": [],
+          "pageErrors": [],
+          "requestFailures": []
+        },
+        "engineReceipt": {
+          "bytes": 38412,
+          "path": "/tmp/arena-w21-current-browser-results-6547bc99d834f77c/browser-webkit.json",
+          "sha256": "fae4df0c1932fd5c7fcbeb361585d519355c0ad447dc4f4d70119a0e2d03677c"
+        },
+        "installReceipt": {
+          "matchesPinnedIdentity": true,
+          "sha256": "c38003918aa9c5a68d3ca48c6db46e21ada734adf660244c82c618a19cec2bb4",
+          "status": "VERIFIED_SESSION_SPECIFIC"
+        },
+        "launch": {
+          "dangerousFlagPassed": false,
+          "internalSandbox": "NOT_ESTABLISHED",
+          "launcherSha256": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046",
+          "minibrowserSha256": "9dee6b7db29c45211044a850de213cb27fa4e7ba8b0f5ce7192d05a9135c3fbd",
+          "revision": 2388
+        },
+        "launchLimits": [
+          "Headless original Playwright WPE WebKit with software Mesa/surfaceless; no GPU, physical-device, headful, or mobile-Safari claim.",
+          "WebKit internal process sandbox remains NOT_ESTABLISHED. This browser-smoke did not run external bubblewrap containment.",
+          "No CDN, apt, browser download, or system WebKit substitute was used."
+        ],
+        "packageSourcePolicyStatus": "BLOCKED",
+        "playwright": {
+          "packageJsonSha256": "d3b3f37fddb0762afacc4098a7bdd13c4ca321edd4645402bf9f739ecda69c0d",
+          "version": "1.65.2"
+        },
+        "playwrightCore": {
+          "packageJsonSha256": "96d8b553749b238389842ba6c1e534bf7956ed4f492910125eb58fb1304ea239",
+          "version": "1.65.2"
+        },
+        "screenshot": {
+          "bytes": 16210,
+          "dimensions": {
+            "height": 600,
+            "width": 800
+          },
+          "sha256": "7fddbeb94968b6047910233b0425706bde72fb4460b9f93c5f1fd62faa2cdb9a"
+        },
+        "status": "VERIFIED_SESSION_SPECIFIC",
+        "statusScope": "Browser behavior against an already staged session tree; does not establish Playwright package source provenance or a fresh-install route.",
+        "summary": {
+          "errors": 0,
+          "failed": 0,
+          "total": 16,
+          "verified": 16
+        }
+      }
+    },
+    "hostileEnvironmentControl": {
+      "invokedWith": {
+        "LANG": "xx_YY",
+        "LC_ALL": "evil",
+        "NODE_OPTIONS": "--require=/tmp/pwn.js",
+        "PATH": "/tmp/attacker-bin"
+      },
+      "observed": "The smoke still completed; Runtime Manager supplies fixed PATH=/usr/local/bin:/usr/bin:/bin and C.UTF-8 locale, and omits NODE_OPTIONS from the child environment.",
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    },
+    "ok": true,
+    "rawReceipt": {
+      "bytes": 60425,
+      "path": "/tmp/arena-w21-current-browser-results-6547bc99d834f77c/browser-capability.json",
+      "sha256": "2124693e3fc4e6d9b52748ff007058d3eb964a63e872a1af6cd6792c5bdb515d"
+    },
+    "runId": "a724dee0a16616f8bd1c41d9",
+    "runnerExitCode": 0,
+    "selectedEngines": [
+      "chromium",
+      "webkit"
+    ],
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "summary": {
+      "VERIFIED_SESSION_SPECIFIC": 2
+    }
+  },
+  "evidenceClass": "WRITER_SESSION_EVIDENCE_NOT_INDEPENDENT_ACCEPTANCE",
+  "externalBwrap": {
+    "interactionSmoke": {
+      "browserVersion": "27.2",
+      "checks": 14,
+      "ok": true,
+      "statuses": {
+        "CSS: custom property, computed style, class toggle, media query": "PASS",
+        "DOM: create, mutate, remove, dataset, attributes": "PASS",
+        "SVG: geometry, viewBox, click hit-testing on a shape": "PASS",
+        "console/page errors: none during DOM interactions": "PASS",
+        "external bwrap OS sandbox: namespaces isolated and session trees hidden": "PASS",
+        "keyboard: type, Tab focus, Enter, modifier": "PASS",
+        "launch and browser.version": "PASS",
+        "mouse: hover, move, click, dblclick, wheel": "PASS",
+        "navigation: forward, hash, back, reload": "PASS",
+        "navigation: title and heading": "PASS",
+        "pointer: down/move/up with pointerType": "PASS",
+        "screenshots: viewport, element, full page, clip": "PASS",
+        "touch: touchscreen.tap produces touchstart/touchend and responsive layout": "PASS",
+        "trace: Playwright trace zip written with trace entries": "PASS"
+      }
+    },
+    "limits": [
+      "This is external whole-command bubblewrap containment, not WebKit internal process sandbox.",
+      "Network namespace is shared intentionally for localhost fixtures; Seccomp=0 in these wrapper controls.",
+      "A separate internal portal/Flatpak diagnostic was run and concluded NOT_ESTABLISHED; see webkitInternalSandboxDiagnostic."
+    ],
+    "negativeControls": {
+      "capEff": "0000000000000000",
+      "checks": 9,
+      "isolatedNamespaces": [
+        "user",
+        "pid",
+        "mnt",
+        "ipc",
+        "uts"
+      ],
+      "networkNamespace": "shared intentionally for localhost fixtures",
+      "noNewPrivs": 1,
+      "ok": true,
+      "seccompMode": 0,
+      "statuses": {
+        "/home/user and /run are fresh empty tmpfs mounts": "PASS",
+        "base OS bind mounts are read-only": "PASS",
+        "host /tmp marker is invisible; sandbox /tmp is private": "PASS",
+        "host process is neither visible nor signalable": "PASS",
+        "namespaces isolated: user/pid/mnt/ipc/uts differ from parent": "PASS",
+        "network namespace intentionally shared for localhost fixtures": "PASS",
+        "original-session trees are absent from the sandbox filesystem": "PASS",
+        "parent namespace ids and host pid supplied": "PASS",
+        "process credentials: no capabilities, NoNewPrivs set": "PASS"
+      }
+    },
+    "rawReceipts": {
+      "interactionSmoke": {
+        "bytes": 4418,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/interactions-sandboxed.json",
+        "sha256": "616ff3edec716702e5e7f23fecfa30afd2eeac9367d8e4f53e809658dae00b07"
+      },
+      "negativeControls": {
+        "bytes": 4582,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/sandbox-negative-controls.json",
+        "sha256": "c5f4c5a1a45d61d497d9a9d7ac1abcc59a9bb70ec8baacde278753210d7521eb"
+      }
+    },
+    "status": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "platform": {
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "os": "Debian 12 x86_64",
+    "python": "CPython 3.11.2"
+  },
+  "playwrightApiPackageSourcePolicy": {
+    "immutableCommit": null,
+    "installFromGithubCreatedMaterialOrTarget": false,
+    "installFromGithubExitCode": 3,
+    "meaning": "The prior WebKit-ready tree is a session fixture from before this source gate; its browser archive pins do not independently pin Playwright npm package source trees. Current drivers fail before fetch or target creation. Do not use npm registry fallback.",
+    "packageTreeSha256": {
+      "playwright": null,
+      "playwright-core": null
+    },
+    "policyOnlyExitCode": 3,
+    "policyPath": "verification/arena-webkit-original-2026-12-13/playwright-api-source-policy.json",
+    "policySha256": "2db42677439f165c2c64b8509ebcfadb13e9ac555229010f428dd119584e961e",
+    "reinstallCreatedTarget": false,
+    "reinstallExitCode": 3,
+    "repository": "microsoft/playwright",
+    "requiredSourceHost": "api.github.com",
+    "status": "BLOCKED"
+  },
+  "projectContractReplay": {
+    "chromiumCompatibility": {
+      "browserVersion": "153.0.8010.0",
+      "checkGroups": 3,
+      "compatibilityReceipt": {
+        "bytes": 434,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/chromium-compatibility.json",
+        "sha256": "68479f1bc956cde26b183ed8128b831c05aed5b76093e191d3a4a16e7b7f24f5"
+      },
+      "consoleErrors": 0,
+      "expectedVersion": "153.0.8010.0",
+      "failedRequests": 0,
+      "packages": {
+        "@sparticuz/chromium": "153.0.0",
+        "playwright": "1.64.1"
+      },
+      "pageErrors": 0,
+      "projectBrowserVersion": "153.0.8010.0",
+      "projectContractOk": true,
+      "projectReport": {
+        "bytes": 2076,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/project-contract-chromium-verify-report.json",
+        "sha256": "37d9b3a7dc7cb275af9de052ac16fbb51e774dbd402f541a00cdad4956fa0580"
+      },
+      "smokeOk": true,
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    },
+    "projectHead": "54316f0407d99b88148badc8788d6d1da81827e4",
+    "verifierPath": "projects/gb-is-my-strength/prototype/spatial-atlas-lab/verify_lab.mjs",
+    "verifierSha256": "38f6744b069fd12122a59df6d491ee84f88fa51eec15c95c0c36d4c5bc082bce",
+    "webkit": {
+      "browserVersion": "27.2",
+      "checkGroups": 3,
+      "consoleErrors": 0,
+      "execution": "unchanged project verifier, via temporary module-resolution adapter mapping Chromium imports to original Playwright WebKit 27.2",
+      "failedRequests": 0,
+      "ok": true,
+      "pageErrors": 0,
+      "receipt": {
+        "bytes": 2381,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/project-contract-webkit-verify-report.json",
+        "sha256": "d64bb93c940cc514ed623ad31c60527e4b3c48e44e0d410d4ba4debb3c8fed33"
+      },
+      "status": "VERIFIED_SESSION_SPECIFIC"
+    }
+  },
+  "recordedDate": "2026-12-01",
+  "schemaVersion": 1,
+  "sourceHashes": {
+    "browserConfigJson": "078b512e19bab9dba99067e4189f5b1b25c4e87617d9f225807d350d6080afba",
+    "browserHarnessCjs": "6666418a2c9ba3720f79742441485b016999e3fbb4b00d5ce62347e05d9bd581",
+    "browserHarnessNodeTests": "71015d819dabbb488eb8b7fc3f2004d00c0b4fea8a096ec015e0ce482c5b70b2",
+    "playwrightApiSourceCheckerPy": "6b48730073cc917cb1cf62eb9d7fe96b879224a81abdc7830886ebda27a79a21",
+    "playwrightApiSourcePolicyJson": "2db42677439f165c2c64b8509ebcfadb13e9ac555229010f428dd119584e961e",
+    "playwrightApiSourceTestsPy": "ee540590fb6f911d608bbabcba96f6c33584247f953fabe5e0542017833f7d0d",
+    "playwrightInstallDriver": "c1034789113bc2bf1bdce232dfdf98003d64e3701e70b9141e637a7cae96b0ee",
+    "playwrightReinstallDriver": "6be3d651a4a8eccdd6d5d37205ffa1f9796061193c34cd53cc3b791ea4b55dca",
+    "projectVerifyLabMjs": "38f6744b069fd12122a59df6d491ee84f88fa51eec15c95c0c36d4c5bc082bce",
+    "runtimeCatalogJson": "01e54fac8c64f8ac85d53aeec98dd074f27f0cb99d8ab246a5effa9e78091213",
+    "runtimeManagerPy": "abc1131a57dc16637e7d24546a4916b6f8e41b9f719b69088795bae9901bd4b8",
+    "runtimeManagerPythonTests": "e33d50e11b9dae0fafa8e6634ae20dc62365e46d60d2a78641eefe38c45a8b44"
+  },
+  "timestampPolicy": "Raw process-clock timestamps are omitted from the durable summary. The sandbox process clock reported 2026-12-24 during this replay, while the controlling session date is 2026-12-01; recordedDate uses the controlling session date.",
+  "unresolved": [
+    "Firefox remains BLOCKED; no approved immutable Playwright Firefox archive was fetched or used.",
+    "Chromium compatibility and browser smoke explicitly use --no-sandbox; no Chromium browser-process sandbox/security claim.",
+    "WebKit internal process sandbox is NOT_ESTABLISHED; separate external bubblewrap passed writer-session controls but shares the network namespace and uses Seccomp=0.",
+    "Fresh WebKit reinstall is BLOCKED by missing independently reviewed immutable API-only Playwright npm package-source pins; current browser smoke reused an existing session tree and does not establish source provenance.",
+    "The unchanged project verify_lab.mjs contract passed earlier on WebKit 27.2 via adapter and Chromium 153.0.8010.0; this is not a full Web Platform Tests run.",
+    "All observations are writer-session evidence; independent W21 acceptance and W16-IA-001 remain OPEN.",
+    "Runtime/material/work paths and full raw receipts remain under /tmp and are reconstructible session state, not committed browser binaries."
+  ],
+  "webkitInternalSandboxDiagnostic": {
+    "baseline": {
+      "checks": 6,
+      "childSeccompModes": [
+        0,
+        0,
+        0
+      ],
+      "childrenShareLauncherNamespaces": true,
+      "flatpakInfoPresent": false,
+      "flatpakSpawnShimInvoked": false,
+      "log": {
+        "bytes": 6463,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/internal-sandbox-audit.NA49jijx/internal-sandbox-baseline.log",
+        "sha256": "c98d4c1c419ad0d9b4b55106d9a04bc21d4fc7b62368481464503b6ce1f5c417"
+      },
+      "ok": true,
+      "receipt": {
+        "bytes": 7188,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/internal-sandbox-audit.NA49jijx/internal-sandbox-audit-baseline.json",
+        "sha256": "b8ad5407f14bbcd05801016363fe85d1ee644039a1b3d31ef7dad906d2e20186"
+      }
+    },
+    "browserVersion": "27.2",
+    "conclusion": "WebKit internal process sandbox NOT ESTABLISHED. Baseline and forced portal probes show WPE children share the launcher namespaces and Seccomp=0; the forced flatpak-spawn request is refused. The successful external bubblewrap wrapper is separate.",
+    "forcedPortalMarker": {
+      "checks": 6,
+      "childSeccompModes": [
+        0,
+        0,
+        0
+      ],
+      "childrenShareLauncherNamespaces": true,
+      "flatpakInfoPresent": true,
+      "flatpakSpawnShimInvoked": true,
+      "log": {
+        "bytes": 4465,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/internal-sandbox-audit.NA49jijx/internal-sandbox-forced-portal.log",
+        "sha256": "6caf1b2b51b67be300ec78b87715d3ff477da54a7a9789d5ebde05bbf184593d"
+      },
+      "ok": true,
+      "receipt": {
+        "bytes": 7561,
+        "path": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87/results/internal-sandbox-audit.NA49jijx/internal-sandbox-audit-forced-portal.json",
+        "sha256": "2521566b282c273bb87cb4f72769b105b4a273e72fed6c277a4ee33f3ab56dde"
+      },
+      "shimCallCount": 1,
+      "warning": "flatpak-spawn --sandbox is not usable; WebKit reports sandboxed processes will be spawned without a sandbox."
+    },
+    "launcherSha256": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046",
+    "limits": [
+      "Synthetic /.flatpak-info was used only to verify the portal request path.",
+      "Diagnostic evidence is writer-session only, not a security certification."
+    ],
+    "minibrowserSha256": "9dee6b7db29c45211044a850de213cb27fa4e7ba8b0f5ce7192d05a9135c3fbd",
+    "sourcePolicyStatus": "BLOCKED",
+    "status": "DIAGNOSTIC_CONFIRMED_NOT_ESTABLISHED"
+  },
+  "webkitMaterial": {
+    "actionsRunCreated": false,
+    "archivePins": {
+      "webkit-debian-12.zip": {
+        "bytes": 106290873,
+        "chunkCount": 5,
+        "sha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+        "sourceRef": "2225d7b45ccb006285d330de9dd377c7106f02a0"
+      },
+      "webkit-debian12-libs.tar.gz": {
+        "bytes": 198511693,
+        "chunkCount": 10,
+        "sha256": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4",
+        "sourceRef": "5bb1f0d27294e9c253a4c0d012d82d45f45d8e51"
+      }
+    },
+    "receiptSha256": "455e1ce3c43c801ac0dfd378ded09a2e0c945a8e8dea912b68186a9de41903f3",
+    "redirectsFollowed": false,
+    "scope": "API-only byte provenance for the two pinned WebKit browser/runtime archives; not an independent API-source pin for Playwright npm package trees.",
+    "sourceHost": "api.github.com",
+    "status": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "webkitProcedureHashes": {
+    "chromiumCompatibilityRunner": "4ee99084c0c35915147e79f3aac88c48b40da88ee5a9353743e8383173948f44",
+    "externalSandboxNegativeControls": "722ac9d128e81f4586dc3cf8c271e8754082977719189eafc719b3c8b0f7841c",
+    "externalSandboxRunner": "2bf7dfd63942740574b1a0064ea0fff2185c6bb892439f1f93e7e7c4c575345e",
+    "fetchMaterialScript": "66222b45290ffffffcfd0f2c6fc52ea7fbc54c60f7f1bede62c6cbad8d5abad2",
+    "installFromGithubDriver": "c1034789113bc2bf1bdce232dfdf98003d64e3701e70b9141e637a7cae96b0ee",
+    "internalSandboxAuditProbe": "15f15fe7ed1695c4f505b8dd8da46ac62a5de37aa1e5a90d79c6ab34894bd43b",
+    "internalSandboxAuditRunner": "52d47b508b269edcde231bdc0a609c61083afb1a1659b9432e5fdd2a992a71f1",
+    "projectContractRunner": "4bf42c51670f4655a68e0092bee6d2f23a64e3ce0c6947eeb27c90c8df464098",
+    "reinstallScript": "6be3d651a4a8eccdd6d5d37205ffa1f9796061193c34cd53cc3b791ea4b55dca",
+    "sandboxShimRootBuilder": "cf7ff5567fe28ddae73cb2aa08d1f6c9291e736824591170f51e40d0a0f56348",
+    "sandboxedInteractionSmoke": "08450bfb075a35f328b8810664a6c5d2f33c3caa50ddace0a1a93c98a7004d72",
+    "sourcePolicy": "2db42677439f165c2c64b8509ebcfadb13e9ac555229010f428dd119584e961e",
+    "sourcePolicyChecker": "6b48730073cc917cb1cf62eb9d7fe96b879224a81abdc7830886ebda27a79a21",
+    "sourcePolicyTests": "ee540590fb6f911d608bbabcba96f6c33584247f953fabe5e0542017833f7d0d",
+    "webKitLauncher": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046"
+  },
+  "webkitReinstall": {
+    "acceptance": {
+      "ok": true,
+      "parts": 10
+    },
+    "archives": {
+      "webkit-debian-12.zip": {
+        "bytes": 106290873,
+        "sha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba"
+      },
+      "webkit-debian12-libs.tar.gz": {
+        "bytes": 198511693,
+        "sha256": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4"
+      }
+    },
+    "currentRepeatability": "BLOCKED_BY_PLAYWRIGHT_API_PACKAGE_SOURCE_POLICY",
+    "dependencyAudit": {
+      "browserElfFiles": 25,
+      "bundleElfFiles": 875,
+      "declaredSonames": 574,
+      "ok": true
+    },
+    "historicalQualification": "The recorded 10/10 acceptance, 13/13 interaction smoke, and dependency audit are prior writer-session results from a staged tree. Current reinstall.sh stops before extraction/target creation until the Playwright source policy has reviewed immutable commit and per-package tree hashes.",
+    "interactionSmoke": {
+      "checks": 13,
+      "ok": true
+    },
+    "launcherSha256": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046",
+    "limits": [
+      "Headless WPE/software-Mesa only; no GPU, headful, physical-device or mobile-Safari claim.",
+      "WebKit internal OS process sandbox NOT ESTABLISHED; external bwrap is separate and not run by reinstall.sh.",
+      "Runtime bundle is a captured Debian 12 dependency set, not an official Playwright artifact."
+    ],
+    "materialSourceStatus": "VERIFIED_SESSION_SPECIFIC",
+    "miniBrowserSha256": "9dee6b7db29c45211044a850de213cb27fa4e7ba8b0f5ce7192d05a9135c3fbd",
+    "readyReceiptSha256": "c38003918aa9c5a68d3ca48c6db46e21ada734adf660244c82c618a19cec2bb4",
+    "reinstallReceiptSha256": "524798d97a32a1daf9d0b0ec290d0661e8ceaf3147e0b292abd23b1a92be589f",
+    "runtimePath": "/tmp/arena-webkit-install-e7511fa6c7dc452c9b94859eb2f65b87",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "versions": {
+      "browserVersion": "27.2",
+      "glibc": "2.36",
+      "os": "Debian 12 x86_64",
+      "playwright": "1.65.2",
+      "webkitRevision": 2388
+    }
+  }
+}

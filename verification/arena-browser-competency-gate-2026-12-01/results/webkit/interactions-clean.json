@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2026-12-23T15:37:41.641Z",
+  "engine": "webkit",
+  "checks": [
+    {
+      "name": "launch and browser.version",
+      "status": "PASS",
+      "detail": {
+        "version": "27.2"
+      }
+    },
+    {
+      "name": "navigation: title and heading",
+      "status": "PASS",
+      "detail": {
+        "url": "http://127.0.0.1:41943/"
+      }
+    },
+    {
+      "name": "mouse: hover, move, click, dblclick, wheel",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          "enter",
+          "leave",
+          "enter",
+          "click:1",
+          "click:1",
+          "click:2",
+          "dblclick",
+          "wheel:1"
+        ]
+      }
+    },
+    {
+      "name": "pointer: down/move/up with pointerType",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          "move:mouse",
+          "down:mouse",
+          "move:mouse",
+          "move:mouse",
+          "move:mouse",
+          "move:mouse",
+          "up:mouse"
+        ]
+      }
+    },
+    {
+      "name": "keyboard: type, Tab focus, Enter, modifier",
+      "status": "PASS",
+      "detail": {
+        "typed": "WebKit 27.2",
+        "afterShiftHomeBackspace": "",
+        "focusedAfterTab": "btn",
+        "keyEvents": 15
+      }
+    },
+    {
+      "name": "DOM: create, mutate, remove, dataset, attributes",
+      "status": "PASS",
+      "detail": {
+        "rowsBefore": 1,
+        "rowsAfter": 3,
+        "rowsCreated": 2,
+        "dom": {
+          "before": 3,
+          "after": 3,
+          "kind": "generated",
+          "role": "listitem",
+          "cloneRemoved": true
+        }
+      }
+    },
+    {
+      "name": "CSS: custom property, computed style, class toggle, media query",
+      "status": "PASS",
+      "detail": {
+        "accent": "#c0392b",
+        "bg": "rgb(192, 57, 43)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "mq": false
+      }
+    },
+    {
+      "name": "SVG: geometry, viewBox, click hit-testing on a shape",
+      "status": "PASS",
+      "detail": {
+        "x": 10,
+        "y": 10,
+        "w": 90,
+        "h": 60,
+        "viewBox": "0 0 220 90",
+        "circles": 1
+      }
+    },
+    {
+      "name": "navigation: forward, hash, back, reload",
+      "status": "PASS",
+      "detail": {
+        "historyLength": 5
+      }
+    },
+    {
+      "name": "screenshots: viewport, element, full page, clip",
+      "status": "PASS",
+      "detail": {
+        "viewport": [
+          900,
+          700
+        ],
+        "element": [
+          220,
+          91
+        ],
+        "clip": [
+          300,
+          160
+        ],
+        "bytes": [
+          20573,
+          1730,
+          8407
+        ]
+      }
+    },
+    {
+      "name": "console/page errors: none during DOM interactions",
+      "status": "PASS",
+      "detail": {
+        "pageErrors": 0
+      }
+    },
+    {
+      "name": "touch: touchscreen.tap produces touchstart/touchend and responsive layout",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          "start:1",
+          "end"
+        ],
+        "mobileBoxWidth": 100
+      }
+    },
+    {
+      "name": "trace: Playwright trace zip written with trace entries",
+      "status": "PASS",
+      "detail": {
+        "bytes": 35751,
+        "entries": 7,
+        "hasTrace": true,
+        "hasNetwork": true
+      }
+    }
+  ],
+  "ok": true,
+  "browserVersion": "27.2"
+}

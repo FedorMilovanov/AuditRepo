@@ -88,13 +88,15 @@
   "limits": [
     "All receipts are writer-generated and session-specific; no independent acceptance is claimed.",
     "Supported route remains target-specific to Linux x86_64 / CPython 3.11.2 marker environment.",
-    "Firefox-alt and node-runtime package closure restores were replayed; WebKit remains incomplete; browser/runtime operations and Node executable behavior were not tested.",
-    "Writer performed a synthetic same-name/version poisoned npm cache control; reviewer comment 7805232900 independently reports a narrower file-key warm-cache control. Neither alone proves resistance to every cache-poisoning method.",
-    "W16-IA-001 remains open pending independent review and acceptance."
+    "Firefox remains BLOCKED; current fresh WebKit reinstall is BLOCKED by missing independently reviewed immutable API-only Playwright package-source pins; the latest WebKit browser smoke reused an existing session tree.",
+    "WebKit internal process sandbox remains NOT_ESTABLISHED; external bubblewrap is separate, shares the network namespace, and uses Seccomp=0.",
+    "The unchanged project verify_lab.mjs contract passed on the staged WebKit 27.2 and Chromium 153.0.8010.0 runtimes; this is not a full WPT run.",
+    "W16-IA-001 and independent W21 acceptance remain open."
   ],
   "receiptSha256": {
     "chromium-closure.json": "25e8226dcbf630164ac7c458c41edafc570999cfb7833c269f00d5d77546eac3",
     "chromium-dual-core-versions.json": "3159f5c8b4b93409716d6f69e964f35b2630ea315bb49d83443d81582eb2b572",
+    "browser-runtime-replay.json": "fa63102cb7ff1d5ef0c8c2ac1182642eaa7cca4a328f5b003a0ad6a8b16b4005",
     "documents-closure.json": "6e7d3b6b520177cdfb3159858714db7a80f0b7eb5915da8d603f146e7aebdb86",
     "documents-optional-closure.json": "8747520c13ae356ecafb06d146283c445f493e2fe22b40b88efd303445c39745",
     "esbuild-optional-platform-catalog.json": "acd2b81f8149c97918ead0e2c73cd4f19e5883b76cf5bcb787fc279133f45822",
@@ -166,11 +168,31 @@
     "status": "writer regression coverage; live post-fix esbuild archive replay pending independent verification",
     "requiredEdgeRegression": "test_platform_incompatible_package_is_not_skipped_when_required_edge_reaches_it"
   },
+  "browserRuntimeReplay": {
+    "receipt": "browser-runtime-replay.json",
+    "recordedDate": "2026-12-01",
+    "sourceHead": "54316f0407d99b88148badc8788d6d1da81827e4",
+    "sourceBranch": "arena/644d5a58-auditrepo",
+    "selectedEngines": [
+      "chromium",
+      "webkit"
+    ],
+    "result": "latest combined browser-smoke passed 15/15 Chromium 153.0.8010.0 and 16/16 WebKit 27.2 checks with repeat launches and zero external/network/console/page errors; WebKit used an already staged session tree; current API-only Playwright package-source policy blocks fresh reinstall; internal WebKit sandbox NOT_ESTABLISHED",
+    "status": "WRITER_SESSION_EVIDENCE_NOT_INDEPENDENT_ACCEPTANCE",
+    "rawReceiptSha256": "2124693e3fc4e6d9b52748ff007058d3eb964a63e872a1af6cd6792c5bdb515d",
+    "limits": "Chromium --no-sandbox; WebKit source policy BLOCKED for fresh install; WebKit internal sandbox NOT_ESTABLISHED; external bubblewrap is separate and shares network/Seccomp=0; Firefox BLOCKED; no full WPT; independent W16-IA-001 acceptance remains open."
+  },
   "coverageReconciliation": {
+    "chromium-browser-operation": "current combined Runtime Manager smoke passed 15/15 checks at Chromium 153.0.8010.0; owner-bound closure attestation matches; compatibility smoke and prior unchanged project contract pass; headless/no-sandbox only",
+    "webkit-browser-operation": "current combined smoke passed 16/16 checks at WebKit 27.2 against an already staged session tree; not a fresh install or Playwright package-source provenance result; current source policy blocks fresh reinstall",
     "firefox-alt": "writer package closure replayed; browser runtime not tested",
     "node-runtime": "writer package closure replayed; executable behavior not tested",
     "warmCache": "writer synthetic same-name/version cache artifact control in poisoned-warm-cache-controls.json; independent W31 has separate narrowly scoped file-key warm cache control reported in PR comment 7805232900",
-    "independentProfileControls": "Reviewer-reported seven routine profile package restores and truthful Firefox/WebKit special routes in PR comment 7805267841; not writer-authored receipts"
+    "independentProfileControls": "Reviewer-reported seven routine profile package restores and truthful Firefox/WebKit special routes in PR comment 7805267841; not writer-authored receipts",
+    "project-contract-webkit": "unchanged verify_lab.mjs (SHA-256 38f6744b069fd12122a59df6d491ee84f88fa51eec15c95c0c36d4c5bc082bce) previously passed on the staged WebKit 27.2 tree via adapter at source HEAD 54316f0407d99b88148badc8788d6d1da81827e4; not a fresh source-qualified install or full WPT",
+    "chromium-project-compatibility": "Chromium 153.0.8010.0 smoke and unchanged project verify_lab.mjs contract ok=true, 3 groups, zero console/page/request errors; packages @sparticuz/chromium 153.0.0 / Playwright 1.64.1",
+    "webkit-internal-sandbox": "latest hardened baseline + forced synthetic portal diagnostics each passed 6/6 assertions but concluded NOT ESTABLISHED; three sampled children share launcher namespaces, Seccomp=0; forced flatpak-spawn request refused",
+    "playwright-api-package-source": "BLOCKED: policy has null immutableCommit and null playwright/playwright-core package tree hashes; both install drivers exited 3 before material/target creation; no npm registry fallback"
   },
   "liveOptionalPlatformReplay": {
     "receipt": "esbuild-optional-platform-live-replay.json",
@@ -202,5 +224,19 @@
     },
     "disposition": "Reviewer reports the two concrete W21 optional-platform counterexamples repaired for the tested cases, but explicitly leaves final IA-001 disposition to authorized review owner; this is not a closure claim by the writer.",
     "scopeLimit": "No assertion of universal ecosystem/platform coverage, hostile same-UID race safety, exhaustive cache poisoning, or browser/runtime operation. W19 methodological feedback is separate."
+  },
+  "playwrightApiPackageSourcePolicy": {
+    "status": "BLOCKED",
+    "policy": "playwright-api-source-policy.json",
+    "policySha256": "2db42677439f165c2c64b8509ebcfadb13e9ac555229010f428dd119584e961e",
+    "immutableCommit": null,
+    "packageTreeSha256": {
+      "playwright": null,
+      "playwright-core": null
+    },
+    "policyOnlyExitCode": 3,
+    "installFromGithubExitCode": 3,
+    "reinstallExitCode": 3,
+    "materialOrTargetCreated": false
   }
 }

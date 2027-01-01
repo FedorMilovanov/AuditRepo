@@ -16,6 +16,7 @@ import json
 import pathlib
 import re
 import subprocess
+import tempfile
 import urllib.parse
 from typing import Any
 
@@ -109,7 +110,10 @@ def one_curl(url: str, method: str, accept: str | None, body_path: pathlib.Path,
     metrics = parse_metrics(p.stdout)
     headers = parse_headers(headers_path.read_text(encoding="utf-8", errors="replace") if headers_path.exists() else "")
     tls = parse_tls(p.stderr)
-    data = body_path.read_bytes() if method.upper() == "GET" and body_path.exists() else b""
+    # A recorded zero-byte GET has a digest. A missing capture and a HEAD
+    # response provide no bytes to verify.
+    captured = method.upper() == "GET" and body_path.is_file()
+    data = body_path.read_bytes() if captured else b""
     loc = headers.get("location")
     redirect_host = host_of(loc) if loc else None
     return {
@@ -119,7 +123,7 @@ def one_curl(url: str, method: str, accept: str | None, body_path: pathlib.Path,
         "headers": headers,
         "tls": tls,
         "bodyBytes": len(data),
-        "bodySha256": hashlib.sha256(data).hexdigest() if data else None,
+        "bodySha256": hashlib.sha256(data).hexdigest() if captured else None,
         "redirectHost": redirect_host,
         "redirectLocationRedacted": redact_location(loc),
         "redirectTargetAllowed": (redirect_host in ALLOWED_HOSTS) if redirect_host else None,
@@ -130,6 +134,13 @@ ALLOWED_HOSTS: set[str] = set()
 
 
 def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str, Any]:
+    # The work root may be reused across runs. Only this call's captures can
+    # supply a response, even if the transport never creates an output file.
+    with tempfile.TemporaryDirectory(prefix=f"probe-{idx}-", dir=tmp) as capture:
+        return _probe_entry(entry, pathlib.Path(capture), idx)
+
+
+def _probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str, Any]:
     url = entry["url"]
     method = entry.get("method", "HEAD")
     repeat = int(entry.get("repeat", 2 if method == "HEAD" else 1))
@@ -212,14 +223,14 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
     all_semantic_size_ok = True
     if method == "GET" and expected_sha:
         all_semantic_hash_ok = all(h == expected_sha for h in semantic_shas)
-    if method == "GET" and expected_size:
+    if method == "GET" and expected_size is not None:
         all_semantic_size_ok = all(n == expected_size for n in semantic_sizes)
     success = all_curl_ok and all_http_ok
     if host_blocked or blocked_redirect or not success:
         status = "BLOCKED"
     elif method == "GET" and expected_sha and not all_semantic_hash_ok:
         status = "BLOCKED"
-    elif method == "GET" and expected_size and not all_semantic_size_ok:
+    elif not all_semantic_size_ok:
         status = "BLOCKED"
     elif method == "GET" and semantic_mismatch:
         status = "BLOCKED"
