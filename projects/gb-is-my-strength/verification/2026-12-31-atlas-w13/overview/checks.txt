@@ -1,0 +1,117 @@
+Avraam W13. Tested 2027-01-01. No deployment.
+Full site build + original interactive overview e8ab3779ae914b26352b3d4c0ec4a87970ea893c
+Final timing revision 0cea5f88880942bec3c5f9d3517a5a2f6414eab5 changes the edition JS and its motion witness only.
+
+Overview checks on the route snapshot
+/karty/avraam/ W13 186 assets OK
+Baseline matches 23 current 23 delta 0 0 [] []
+[] []
+Reference equality true
+1440 900 22 views, start/end checked. Issues so far 0
+390 844 22 views, start/end checked. Issues so far 0
+320 568 22 views, start/end checked. Issues so far 0
+568 320 22 views, start/end checked. Issues so far 0
+844 390 22 views, start/end checked. Issues so far 0
+768 1024 22 views, start/end checked. Issues so far 0
+1024 768 22 views, start/end checked. Issues so far 0
+1280 720 22 views, start/end checked. Issues so far 0
+PASS 40 overviews, 8 Harran taps and keyboard to Egypt
+Middle Euphrates detail and single journey labels OK
+19 event round trips OK
+PASS 176 scenes, 352 placements, zoom, restore, theme, reduced motion, dossier and step return with recovery
+320 568 [ 0, 24, 44, 1, 0 ]
+568 320 [ 0, 24, 44, 1, 0 ]
+390 844 [ 0, 24, 44, 1, 0 ]
+1440 900 [ 0, 24, 44, 1, 0 ]
+PASS 33 selections, 24 chapters, 4 layouts, keyboard and focus offline
+1440 Overview taps 0 1 2 4 7 11.45 12
+1440 PASS tremor, quiet tap, drag, restore
+390 Overview taps 0 1 2 4 7 11.45 12
+390 PASS tremor, quiet tap, drag, restore
+PASS offline
+PASS daylight, night, active overview
+dossier-witness 0
+Avraam dossier witness: 324/324 states; failures=0; warnings=0
+static-projection-witness 0
+Avraam static projection witness passed: 5 records.
+
+| Viewport | State | Offscreen labels | Label overlaps | Controls <44px | Verification failures | Console errors | Failed requests |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| desktop-1920x1080 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1440x900 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| desktop-1366x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| tablet-1024x768 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-430x932 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-390x844 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+| mobile-360x800 | captured | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Final timing and offline reader
+{"ticks":2641,"paths":19084,"segments":5956572,"partial":2120,"bridges":0}
+2x 14 1.2 seconds left peak 0.03536 time 1686
+2x 14 0.1 seconds left peak 0.03536 time 1686
+2x 15 1.2 seconds left peak 0.01626 time 1806
+2x 15 0.1 seconds left peak 0.01626 time 1806
+2x 17 1.2 seconds left peak 0.02292 time 2046
+2x 17 0.1 seconds left peak 0.02288 time 2046
+2x 21 1.2 seconds left peak 0.01223 time 2526
+2x 21 0.1 seconds left peak 0.01227 time 2526
+PASS 8 transfers at 2x with repeated delayed frames
+412 915 {"bad":[],"stops":7,"clock":6,"mode":"true","engines":1,"excess":0}
+915 412 {"bad":[],"stops":7,"clock":12,"mode":"true","engines":1,"excess":0}
+360 780 {"bad":[],"stops":6,"clock":18,"mode":"true","engines":1,"excess":0}
+780 360 {"bad":[],"stops":6,"clock":26,"mode":"true","engines":1,"excess":0}
+393 873 {"bad":[],"stops":7,"clock":33,"mode":"true","engines":1,"excess":0}
+873 393 {"bad":[],"stops":7,"clock":39,"mode":"true","engines":1,"excess":0}
+384 854 {"bad":[],"stops":7,"clock":41,"mode":"true","engines":1,"excess":0}
+854 384 {"bad":[],"stops":7,"clock":47,"mode":"true","engines":1,"excess":0}
+432 960 {"bad":[],"stops":7,"clock":54,"mode":"true","engines":1,"excess":0}
+960 432 {"bad":[],"stops":7,"clock":60,"mode":"true","engines":1,"excess":0}
+320 568 {"bad":[],"stops":7,"clock":66,"mode":"true","engines":1,"excess":0}
+568 320 {"bad":[],"stops":6,"clock":72,"mode":"true","engines":1,"excess":0}
+412 915 {"bad":[],"stops":7,"clock":78,"mode":"true","engines":1,"excess":0}
+Panorama requests [ [ 'fetch', 'panoramas-2409d780be9138fb.json' ] ] body bytes [ 787375 ]
+PASS 13 viewport states, 12 rotations, single panorama request after two entries, no media
+{"profile":"390x844 DPR 2, offline 2x","seen":["Из Ура Халдейского","У Евфрата","Из Харрана","Долина Бекаа","Сихем · дубрава Море","Восточнее Вефиля","Дальше к югу","Северный Синай","В Египет","Возвращение из Египта","На пути в Ханаан","Снова в Негеве","У прежнего жертвенника","Мамре у Хеврона","Погоня до Дана","К северу от Дамаска","Три путника у шатра","Лот у ворот Содома","Бегство в Цоар","Авраам в Гераре","Клятва у колодца","Авраам и Исаак","В Беэр-Шеву","Поле и пещера"],"time":2640,"backwards":0,"frames":3969,"cache":2,"errors":[]}
+{"fps":120,"frames":31681,"checks":300627,"maxDrift":3.637978807091713e-12,"minHooves":2,"worstChange":3.1392201342714543}
+PASS 96 manual starts inside transfers at 2x with stalled callbacks
+Formation 0.22 peak displacement per 1/100 s 1.772
+Formation 2 peak displacement per 1/100 s 2.733
+Formation 8 peak displacement per 1/100 s 4.552
+1024 stable captions, ruler and 22 direct seeks
+390 stable captions, ruler and 22 direct seeks
+568 stable captions, ruler and 22 direct seeks
+Playing 1 → 2 peak 0.01 cached 2
+Playing 2 → 3 peak 0.00 cached 2
+Playing 3 → 4 peak 0.01 cached 2
+Playing 4 → 5 peak 0.01 cached 2
+Playing 5 → 6 peak 0.01 cached 2
+Playing 6 → 7 peak 0.00 cached 2
+Playing 7 → 8 peak 0.00 cached 2
+Playing 8 → 9 peak 0.00 cached 2
+Playing 9 → 10 peak 0.01 cached 2
+Playing 10 → 11 peak 0.00 cached 2
+Playing 11 → 12 peak 0.00 cached 2
+Playing 12 → 13 peak 0.00 cached 2
+Playing 13 → 14 peak 0.01 cached 2
+Playing 14 → 15 peak 0.03 cached 2
+Playing 15 → 16 peak 0.01 cached 2
+Playing 16 → 17 peak 0.00 cached 2
+Playing 17 → 18 peak 0.02 cached 2
+Playing 18 → 19 peak 0.00 cached 2
+Playing 19 → 20 peak 0.00 cached 2
+Playing 20 → 21 peak 0.00 cached 2
+Playing 21 → 22 peak 0.01 cached 2
+PASS 4 paused transfers, identical viewBox, ink, actors and panorama, 4 direct starts
+After a five-second stall, timeline change in tenths 1
+PASS 21 automatic transitions, 23 backwards, interrupted skip, seek and release
+
+Unsuccessful attempts and corrections
+A first browser capture target crashed. The same 176 scenes passed on rerun.
+Before the timing fix the 14 transfer peaked at 0.16914 relative to its view width. The limit remained 0.13.
+A later freeze comparison at transfer 17 found a changed frame after pause. The final implementation leaves the submitted pixels intact until time advances.
+With concurrent local browser tasks, one attempt exceeded a 30 s timeout. The serial motion log above retains the standard timeout and assertions.
+
+Standalone review HTML, bytes 52815934, SHA-256
+6ff800f0c55cc74e6be7fcd4344e5105a5b05b98b75dd7dae8533de7ba1f1be3
+Preceding HTML 52808140. Net increase 7794 bytes. No video or audio.
+GitHub Actions are tracked in the draft. Local checks do not replace their results.
