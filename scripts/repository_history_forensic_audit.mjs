@@ -8,6 +8,7 @@
  * live Git graph. New branches and PRs are still discovered from the live Git
  * graph and GitHub API.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -216,6 +217,55 @@ export function requiresBranchReview(branch) {
   ].includes(branch.reconciliation);
 }
 
+// Retention is an obligation to keep an exact source available. It gives no
+// permission to merge or delete. A moved or missing source breaks the audit.
+function changedAtTip(sha) {
+  const paths = git(['diff', '--no-renames', '--no-ext-diff', '--name-only', '-z',
+    `${sha}^1`, sha, '--'], { raw: true }).stdout;
+  return paths.split('\0').filter(Boolean).length;
+}
+
+export function verifyRetentions(branches, records, countPaths = changedAtTip) {
+  if (!Array.isArray(records)) throw new Error('Expected retained evidence records');
+  const matched = new Map();
+  const failures = [];
+  for (const entry of records) {
+    // Snapshot branch names embed local directory names. Pin the complete
+    // UTF-8 ref name without origin/ by digest to avoid republishing them.
+    const snapshot = Object.hasOwn(entry, 'snapshotRefSha256');
+    const validRef = snapshot
+      ? !Object.hasOwn(entry, 'ref') && /^[0-9a-f]{64}$/.test(entry.snapshotRefSha256)
+      : typeof entry.ref === 'string' && entry.ref.length > 0;
+    if (!validRef || !/^[0-9a-f]{40}$/.test(entry.head) || typeof entry.reason !== 'string'
+        || !entry.reason.trim() || !Number.isSafeInteger(entry.tipPaths) || entry.tipPaths < 1) {
+      throw new Error('Incomplete retained evidence record');
+    }
+    const matches = branches.filter(({ name }) => snapshot
+      ? name.startsWith('origin/preserve/dirty-')
+        && createHash('sha256').update(name.slice('origin/'.length)).digest('hex') === entry.snapshotRefSha256
+      : name === `origin/${entry.ref}`);
+    const source = matches[0];
+    if (matches.length !== 1 || source.sha !== entry.head || matched.has(source.name)
+        || source.name === 'origin/main' || source.name.startsWith('origin/archive/')
+        || countPaths(source.sha) !== entry.tipPaths) {
+      failures.push(`Retained evidence ${entry.head} is missing, duplicated, moved or differs from its reviewed delta`);
+      continue;
+    }
+    matched.set(source.name, entry);
+  }
+  for (const branch of branches) {
+    const entry = matched.get(branch.name);
+    if (!entry || !requiresBranchReview(branch)) continue;
+    // Never use retention to resolve an unreviewed PR or a racing open head.
+    if (branch.associatedPrs.some((pr) => pr.state === 'open' && `origin/${pr.headRef}` === branch.name)
+        || !['orphan-branch', 'diagnostic-transaction-branch', 'pr-head-mismatch'].includes(branch.reconciliation)) continue;
+    branch.observedReconciliation = branch.reconciliation;
+    branch.reconciliation = 'reviewed-retained-ref';
+    branch.retentionReason = entry.reason;
+  }
+  return failures;
+}
+
 function branchInventory(prs, closedByNumber, mainSha) {
   const byHeadRef = new Map();
   const byHeadSha = new Map();
@@ -414,7 +464,7 @@ function markdown(report) {
     ));
   const branchRows = report.branches
     .filter((branch) => branch.name !== 'origin/main' && !['git-ancestor-of-main', 'merged-pr-head-squash-or-rebase', 'archived-recovery-branch', 'archived-source-ref'].includes(branch.reconciliation))
-    .map((branch) => `| \`${branch.name}\` @ \`${branch.sha.slice(0, 10)}\` | ${branch.reconciliation} | ${branch.branchOnly ?? '?'} | ${branch.mainOnly ?? '?'} | ${branch.associatedPrs.map((pr) => `#${pr.number}@${pr.headSha?.slice(0, 10) || '?'}`).join(', ') || '—'} |`);
+    .map((branch) => `| \`${branch.name}\` @ \`${branch.sha.slice(0, 10)}\` | ${[branch.reconciliation, branch.observedReconciliation].filter(Boolean).join(" / ")} | ${branch.branchOnly ?? '?'} | ${branch.mainOnly ?? '?'} | ${branch.associatedPrs.map((pr) => `#${pr.number}@${pr.headSha?.slice(0, 10) || '?'}`).join(', ') || '—'} |`);
   const prRows = report.closedUnmerged.map((pr) =>
     `| #${pr.number} | ${pr.category} | ${pr.ledgerDisposition ? 'yes' : 'no'} | ${pr.headAccessible ? 'yes' : '**NO**'} | ${pr.missingIntroducedPaths.length} | ${pr.referencedPullRequests.filter((item) => item.mergedAt).map((item) => `#${item.number}`).join(', ') || '—'} | ${pr.reviewPriority} | ${pr.title.replace(/\|/g, '\\|')} |`,
   );
@@ -430,6 +480,7 @@ function markdown(report) {
     `- Disposition ledger: \`${report.dispositionLedger}\``,
     `- Remote branches: ${report.summary.remoteBranches}`,
     `- Reconciled merged refs: ${report.summary.reconciledMergedBranches}`,
+    `- Retained sources with verified exact heads: ${report.summary.reviewedRetainedBranches}`,
     `- Archived recovery refs: ${report.summary.archivedRecoveryBranches}`,
     `- Source refs preserved at an exact-SHA archive ref: ${report.summary.archivedSourceBranches}`,
     `- Open PR refs: ${report.summary.openPrBranches}`,
@@ -492,6 +543,15 @@ async function main() {
     throw new Error('origin/main changed during inventory. Rerun against one snapshot.');
   }
 
+  if (Object.hasOwn(ledger, 'retainedEvidence')) {
+    const { report, refs } = ledger.retainedEvidence;
+    if (typeof report !== 'string' || !/^verification\/[a-z0-9-]+\/REPORT\.md$/.test(report)
+        || !pathsAtCommit('HEAD').has(report)) {
+      throw new Error('Missing tracked evidence for reviewed retentions');
+    }
+    problems.push(...verifyRetentions(branches, refs));
+  }
+
   const reconciledMerged = new Set(['main', 'git-ancestor-of-main', 'merged-pr-head-squash-or-rebase']);
   const explainedClosed = new Set([
     'closed-superseded-pr-head',
@@ -502,6 +562,7 @@ async function main() {
   const summary = {
     remoteBranches: branches.length,
     reconciledMergedBranches: branches.filter((branch) => reconciledMerged.has(branch.reconciliation)).length,
+    reviewedRetainedBranches: branches.filter((branch) => branch.reconciliation === 'reviewed-retained-ref').length,
     archivedRecoveryBranches: branches.filter((branch) => branch.reconciliation === 'archived-recovery-branch').length,
     archivedSourceBranches: branches.filter((branch) => branch.reconciliation === 'archived-source-ref').length,
     openPrBranches: branches.filter((branch) => branch.reconciliation === 'open-pr-head').length,

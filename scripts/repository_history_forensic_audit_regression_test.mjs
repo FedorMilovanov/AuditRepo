@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -11,6 +12,7 @@ import {
   associatedPrSnapshot,
   requiresBranchReview,
   pathsAtCommit,
+  verifyRetentions,
   reviewedDisposition,
   reconcileBranch,
   strictSummaryProblems,
@@ -106,6 +108,38 @@ assert.equal(classify([active], { name: 'origin/arena/twin', subject: '' }).reco
 assert.equal(requiresBranchReview(classify([active])), false);
 assert.equal(requiresBranchReview(classify([])), true, 'verification in subject cannot clear an orphan');
 
+
+
+// A retained source is still unmerged. It has a live obligation with a
+// reviewed tip and delta. The next commit must receive a fresh review.
+const retained = { ref, head: tip, reason: 'post-closure correction', tipPaths: 4 };
+const drift = { ...orphan, sha: tip, ...classify([previous]) };
+const checked = { ...drift };
+assert.deepEqual(verifyRetentions([checked], [retained], () => 4), []);
+assert.equal(checked.reconciliation, 'reviewed-retained-ref');
+assert.equal(checked.observedReconciliation, 'pr-head-mismatch');
+assert.equal(checked.mergedIntoMain, false);
+for (const [sources, records, files] of [
+  [[], [retained], 4],
+  [[{ ...drift, sha: preservedSha }], [retained], 4],
+  [[{ ...drift, name: 'origin/arena/twin' }], [retained], 4],
+  [[{ ...drift }], [retained], 5],
+  [[{ ...drift }], [retained, retained], 4],
+]) assert.equal(verifyRetentions(sources, records, () => files).length, 1);
+assert.throws(() => verifyRetentions([], [{ ...retained, reason: '' }]), /Incomplete/);
+const race = { ...drift, associatedPrs: [associatedPrSnapshot({ ...active, head: { ref, sha: preservedSha } }, new Map())] };
+verifyRetentions([race], [retained], () => 4);
+assert.ok(requiresBranchReview(race));
+const undecided = { ...drift, reconciliation: 'closed-unclassified-pr-head' };
+verifyRetentions([undecided], [retained], () => 4);
+assert.ok(requiresBranchReview(undecided));
+const snapshot = 'preserve/dirty-example';
+const pin = { head: tip, reason: 'independent snapshot', tipPaths: 1,
+  snapshotRefSha256: createHash('sha256').update(snapshot).digest('hex') };
+const saved = { ...drift, name: `origin/${snapshot}`, reconciliation: 'orphan-branch' };
+assert.deepEqual(verifyRetentions([saved], [pin], () => 1), []);
+assert.equal(saved.reconciliation, 'reviewed-retained-ref');
+assert.equal(verifyRetentions([saved], [{ ...pin, snapshotRefSha256: '0'.repeat(64) }], () => 1).length, 1);
 
 const pinned = { category: 'diagnostic', reviewedHead: preservedSha };
 assert.equal(reviewedDisposition(pinned, preservedSha), pinned);
