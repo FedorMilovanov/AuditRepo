@@ -1042,3 +1042,13 @@ Closed history does not remain in the active engineering matrix. Detailed histor
 - Arithmetic: `5` active units (`3 P1 + 2 P2`, unchanged).
 - Evidence: `../verification/2026-12-30-wave19-tlp-main-267d40f6-deps-and-pr-reverify/REPORT.md` and `evidence/wave19-tlp-facts.json`.
 
+## 2027-01-01 — community and audio source verification
+
+[Product #747](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/747) landed on `c6cbebbfedcfcfaec4778a0191d70e26de9fef64`. Its Git tree matches the tested head. The four source findings below passed their targeted checks on the resulting main checkout.
+
+- `TLP-COMMUNITY-TARGET-AUTHORITY-001`
+- `TLP-COMMUNITY-TURNSTILE-DEAD-SCRIPT-001`
+- `TLP-COMMUNITY-HELPFUL-COLLAPSE-AND-OFFLINE-STALL-001`
+- `TLP-AUDIO-DEFERRED-TEARDOWN-001`
+
+[Evidence and reproduction](../verification/2027-01-01-tlp-main-c6cbebbf-reader-community/REPORT.md) cover the source release. Pages delivery and a live community service rollout require separate proof.
