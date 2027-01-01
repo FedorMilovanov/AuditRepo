@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused regressions for Runtime Manager transport and browser-smoke gates."""
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -14,6 +15,78 @@ from unittest import mock
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import arena_runtime_manager as manager  # noqa: E402
+import source_probe  # noqa: E402
+
+
+class SourceProbeReceiptTests(unittest.TestCase):
+    """Run the real probe against offline curl responses, including repeats."""
+
+    def check_get(self, payloads, *, size, digest_bytes, blob=False, method="GET", stale=None):
+        replies = iter(payloads)
+        entry = {
+            "id": "fixture", "url": "https://fixture.invalid/object",
+            "method": method, "repeatGet": len(payloads), "decodeGitBlob": blob,
+            "expectedSize": size, "expectedSha256": hashlib.sha256(digest_bytes).hexdigest(),
+        }
+
+        def respond(cmd, **kwargs):
+            payload, http_code, exit_code = next(replies)
+            if payload is not None:
+                pathlib.Path(cmd[cmd.index("-o") + 1]).write_bytes(payload)
+            return subprocess.CompletedProcess(cmd, exit_code, f"http_code={http_code}\n", "")
+
+        with tempfile.TemporaryDirectory() as work, \
+                mock.patch.object(source_probe, "ALLOWED_HOSTS", {"fixture.invalid"}), \
+                mock.patch.object(source_probe.subprocess, "run", side_effect=respond) as run:
+            previous = pathlib.Path(work) / "probe-0-0.body"
+            if stale is not None:
+                previous.write_bytes(stale)
+            result = source_probe.probe_entry(entry, pathlib.Path(work), 0)
+            if stale is not None:
+                self.assertEqual(previous.read_bytes(), stale)
+            self.assertEqual(run.call_count, len(payloads))
+            return result
+
+    def test_repeated_blob_requires_two_matching_successful_responses(self):
+        # The envelope formatting may differ. The decoded object must match.
+        first = (b'{"content":"YWJj"}', 200, 0)
+        second = (b'{ "content": "YWJj" }', 200, 0)
+        good = self.check_get([first, second], size=3, digest_bytes=b"abc", blob=True)
+        self.assertEqual(good["status"], "VERIFIED_SESSION_SPECIFIC")
+        self.assertEqual(good["semanticPayloadBytes"], [3, 3])
+        for bad in ((b'{"content":"eHl6"}', 200, 0), (b'{"content":"!!!"}', 200, 0),
+                    (second[0], 500, 0), (second[0], 200, 7)):
+            for replies in ([first, bad], [bad, first]):
+                with self.subTest(replies=replies):
+                    result = self.check_get(replies, size=3, digest_bytes=b"abc", blob=True)
+                    self.assertEqual(result["status"], "BLOCKED")
+
+    def test_zero_is_an_explicit_size_even_when_digest_matches(self):
+        for blob, data in ((False, b"abc"), (True, b'{"content":"YWJj"}')):
+            with self.subTest(blob=blob):
+                result = self.check_get([(data, 200, 0)], size=0, digest_bytes=b"abc", blob=blob)
+                self.assertEqual(result["status"], "BLOCKED")
+                self.assertFalse(result["allSemanticSizeOk"])
+        optional = self.check_get([(b"abc", 200, 0)], size=None, digest_bytes=b"abc")
+        self.assertEqual(optional["status"], "VERIFIED_SESSION_SPECIFIC")
+
+    def test_reused_work_directory_cannot_supply_a_missing_response(self):
+        for blob, stale in ((False, b"abc"), (True, b'{"content":"YWJj"}')):
+            with self.subTest(blob=blob):
+                result = self.check_get([(None, 200, 0)], size=3, digest_bytes=b"abc",
+                                        blob=blob, stale=stale)
+                self.assertEqual(result["status"], "BLOCKED")
+
+    def test_empty_capture_is_distinct_from_missing_capture_and_head(self):
+        empty = self.check_get([(b"", 200, 0)], size=0, digest_bytes=b"")
+        self.assertEqual(empty["status"], "VERIFIED_SESSION_SPECIFIC")
+        self.assertEqual(empty["sha256"], hashlib.sha256(b"").hexdigest())
+        absent = self.check_get([(None, 200, 0)], size=0, digest_bytes=b"")
+        self.assertEqual(absent["status"], "BLOCKED")
+        self.assertIsNone(absent["sha256"])
+        head = self.check_get([(b"", 200, 0)], size=0, digest_bytes=b"", method="HEAD")
+        self.assertEqual(head["status"], "PARTIAL")
+        self.assertIsNone(head["sha256"])
 
 
 class RuntimeManagerTransportTests(unittest.TestCase):
