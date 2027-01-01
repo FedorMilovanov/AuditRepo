@@ -1,0 +1,32 @@
+G09 CYCLE-27 — LEGACY ROUTE REVERIFY @ PRODUCT main@1577c857 — 2026-12-30
+(AuditRepo ШТУРМАН; matrix hygiene wave — rows lacking a current-main witness)
+
+METHOD: rig /tmp/g09main rebuilt at Product main 1577c857191c0ca705576b20959d66cd4a7c59e0
+(astro build, 115 pages), served :4323. Headless Chromium probes c27/c27d/c27e/c27f/c27g;
+zero pageerrors (60 rig-static 404 console lines only — python server asset misses).
+
+RESULTS (all four claims retested on current legacy /rodosloviye/):
+1. SEARCH-KEYBOARD (PRESENT reproduced): «Ио» + 8xArrowDown @320x568 ->
+   aria-activedescendant=genealogy-search-option-jehoshaphat, focus stays in input,
+   list scrollTop=0 (scrollH 688 / clientH 271), active option 0px visible (optH 74).
+2. PANEL-OFFSCREEN (behavior core re-confirmed): graph-node click (Адам) opens
+   .genealogy-details and focus lands on «Закрыть панель» (preventScroll pattern
+   present @1577c857). Exact offscreen-top geometry is recipe-dependent: in this
+   recipe panel top=374 (in view); c18/original negative-top witnesses stand.
+   Search Enter without ArrowDown-selection does not open the panel (combobox
+   requires selection; «Ада»+ArrowDown sets activedescendant=...-adam).
+3. SPLIT (narrowing corroborated): «Мф / Лк» @667x375 -> dialog footer margin-top=0px
+   (64px leak absent, as c18 found); column headers/counts visible, first name
+   rows clipped at the fold — severely constrained viewport stands.
+4. TOUR (sample-confirm): «Тур» @320x568 opens «Шаг 1 из 75»; panel extends to
+   y=957 (below 568 fold; controls not in viewport); Escape does NOT close
+   (corroborates c22/c24). Frame: tour panel top peeks at fold bottom.
+
+DISPOSITION: fresh @1577c857 witnesses appended to SEARCH-KEYBOARD, PANEL, SPLIT,
+TOUR rows. All four rows stay OPEN (legacy route defects; #2632 lab is the pending
+successor, owner decision outstanding). No status/arithmetic change.
+
+FRAMES (evidence/img/, jpg q82, md5s):
+  g09-c27-split.jpg ab2e4aeb3d39ed968b969d1798370ab1
+  g09-c27-tour.jpg  971061888b0f54ae88260f79faf0d771
+Reports: /tmp/g09main/c27-report.json, c27d/c27e/c27f/c27g-report.json.

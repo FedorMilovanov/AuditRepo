@@ -1,0 +1,447 @@
+{
+ "meta": {
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8788",
+  "note": "wave-35 candidate probes: W57 sync matrix (fix attempt for wave-34 partial), badge rate-shift (rail opened first, fix attempt), dark-pulse (trusted Play click first), F4-control discovery (hover-first), F3-kak discovery"
+ },
+ "w57sync": [
+  {
+   "width": 1121,
+   "theme": null,
+   "toggleFound": false
+  },
+  {
+   "width": 1121,
+   "theme": "dark",
+   "toggleFound": false
+  },
+  {
+   "width": 1280,
+   "theme": null,
+   "toggleFound": false
+  },
+  {
+   "width": 1280,
+   "theme": "dark",
+   "toggleFound": false
+  },
+  {
+   "width": 1359,
+   "theme": null,
+   "toggleFound": false
+  },
+  {
+   "width": 1359,
+   "theme": "dark",
+   "toggleFound": false
+  },
+  {
+   "width": 1360,
+   "theme": null,
+   "toggleFound": false
+  },
+  {
+   "width": 1360,
+   "theme": "dark",
+   "toggleFound": false
+  },
+  {
+   "width": 1366,
+   "theme": null,
+   "toggleFound": false
+  },
+  {
+   "width": 1366,
+   "theme": "dark",
+   "toggleFound": false
+  }
+ ],
+ "rateShift": [
+  {
+   "theme": "light",
+   "at1x": {
+    "x": 1294.05,
+    "txt": "1×"
+   },
+   "playwrap": {
+    "x": 1277.7,
+    "y": 208
+   },
+   "ratesVisible": [
+    {
+     "v": "0.75",
+     "x": 1223.87,
+     "y": 143,
+     "vis": true
+    },
+    {
+     "v": "1",
+     "x": 1223.87,
+     "y": 169,
+     "vis": true
+    },
+    {
+     "v": "1.25",
+     "x": 1223.87,
+     "y": 195,
+     "vis": true
+    },
+    {
+     "v": "1.5",
+     "x": 1223.87,
+     "y": 221,
+     "vis": true
+    },
+    {
+     "v": "1.75",
+     "x": 1223.87,
+     "y": 247,
+     "vis": true
+    },
+    {
+     "v": "2",
+     "x": 1223.87,
+     "y": 273,
+     "vis": true
+    }
+   ],
+   "at125": {
+    "x": 1291.21,
+    "txt": "1.25×"
+   },
+   "at075": {
+    "x": 1291.21,
+    "txt": "0.75×"
+   },
+   "shift125": -2.84,
+   "shift075": -2.84
+  },
+  {
+   "theme": "dark",
+   "at1x": {
+    "x": 1294.05,
+    "txt": "1×"
+   },
+   "playwrap": {
+    "x": 1277.7,
+    "y": 208
+   },
+   "ratesVisible": [
+    {
+     "v": "0.75",
+     "x": 1223.87,
+     "y": 143,
+     "vis": true
+    },
+    {
+     "v": "1",
+     "x": 1223.87,
+     "y": 169,
+     "vis": true
+    },
+    {
+     "v": "1.25",
+     "x": 1223.87,
+     "y": 195,
+     "vis": true
+    },
+    {
+     "v": "1.5",
+     "x": 1223.87,
+     "y": 221,
+     "vis": true
+    },
+    {
+     "v": "1.75",
+     "x": 1223.87,
+     "y": 247,
+     "vis": true
+    },
+    {
+     "v": "2",
+     "x": 1223.87,
+     "y": 273,
+     "vis": true
+    }
+   ],
+   "at125": {
+    "x": 1291.21,
+    "txt": "1.25×"
+   },
+   "at075": {
+    "x": 1291.21,
+    "txt": "0.75×"
+   },
+   "shift125": -2.84,
+   "shift075": -2.84
+  }
+ ],
+ "darkPulse": {
+  "playBtn": {
+   "x": 1277.7,
+   "y": 208
+  },
+  "stateAfterPlay": {
+   "cls": "gb-ember",
+   "state": "idle",
+   "anim": 0,
+   "animNames": []
+  },
+  "sample0": {
+   "state": "idle",
+   "cls": "gb-ember",
+   "anim": 0,
+   "names": [],
+   "outerAnim": "none"
+  },
+  "rate2attempt": {
+   "v": "2",
+   "x": 1223.87,
+   "y": 273
+  },
+  "sample1": {
+   "state": "idle",
+   "cls": "gb-ember",
+   "anim": 0,
+   "names": [],
+   "outerAnim": "none"
+  },
+  "sample2": {
+   "state": "idle",
+   "cls": "gb-ember",
+   "anim": 0,
+   "names": [],
+   "outerAnim": "none"
+  }
+ },
+ "f4controls": [
+  {
+   "route": "kak-hranit-serdce",
+   "theme": "light",
+   "foundAtRest": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    },
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active "
+   },
+   "afterHover": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    }
+   },
+   "notes": []
+  },
+  {
+   "route": "kak-hranit-serdce",
+   "theme": "dark",
+   "foundAtRest": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    },
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active "
+   },
+   "afterHover": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    }
+   },
+   "notes": []
+  },
+  {
+   "route": "dzhon-gill",
+   "theme": "light",
+   "foundAtRest": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    },
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active "
+   },
+   "afterHover": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    }
+   },
+   "notes": []
+  },
+  {
+   "route": "dzhon-gill",
+   "theme": "dark",
+   "foundAtRest": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    },
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active "
+   },
+   "afterHover": {
+    "playwrap": null,
+    "badge": {
+     "cls": "gbs-rail-spdbadge",
+     "rect": {
+      "x": 1290,
+      "y": 214,
+      "w": 22,
+      "h": 15
+     },
+     "vis": true
+    },
+    "play": {
+     "cls": "gb-ember gbs-rail-ember",
+     "rect": {
+      "x": 1262,
+      "y": 192,
+      "w": 32,
+      "h": 32
+     },
+     "vis": true
+    }
+   },
+   "notes": []
+  }
+ ],
+ "f3kak": {
+  "detailsFound": false,
+  "detailsId": null,
+  "open": null,
+  "hits": [
+   "",
+   "",
+   "np-u-sub",
+   "",
+   "np-u-sub",
+   "",
+   "np-u-sub",
+   "",
+   "np-u-sub",
+   "",
+   "np-u-sub",
+   ""
+  ],
+  "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-pre"
+ }
+}

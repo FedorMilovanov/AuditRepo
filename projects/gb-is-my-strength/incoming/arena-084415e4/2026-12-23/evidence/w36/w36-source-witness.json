@@ -1,0 +1,51 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "productAnchorNew": "4c46b1693e19cc81ee27bc84f00524d5fe154745",
+ "productAnchorPrev": "475e575d387399f5a846abfe44b98f1610378f2d",
+ "compare_475e575d_to_4c46b169": {
+  "ahead_by": 139,
+  "files_changed": 17,
+  "reader_mechanism_files_changed": 0,
+  "files": [
+   "audit/arena-cohort evidence x5",
+   "scripts/chrome-label-focus-traversal-contract.mjs",
+   "scripts/nagornaya-bar-asset-browser-test.js",
+   "src/components/article-pilots/lawson/sourceRegistry.ts",
+   "src/components/article-pilots/nebo-sarsekim/NeboSarsekimArticlePage.astro",
+   "src/components/nagornaya/*PageChrome.astro x8"
+  ]
+ },
+ "blob_identity_475e575d_vs_4c46b169": {
+  "src/components/article-pilots/gill-series/GillAnalyticsStudy.astro": "e6a57e95ec61 IDENTICAL",
+  "src/components/article-pilots/_shared/speedSlot.ts": "40c0bb24d204 IDENTICAL",
+  "src/runtime/reader-controls-a11y.js": "5901e4ec786f IDENTICAL",
+  "src/runtime/article-quiz.js": "00a2082b4ce5 IDENTICAL"
+ },
+ "candidate_PR2622_MAX_draft": {
+  "head": "f8daa4e08bc3558ec3a19b828666c795e41150b1",
+  "state": "OPEN draft (owner/MAX lane) — no competing implementation by this lane",
+  "touches": [
+   "ReaderIntegratedRailToggle.astro",
+   "reader_argon_first.css",
+   "reader_w57.css",
+   "reader_universal_preview.js/css",
+   "ReaderRail*.astro",
+   "ReaderMobileActions.astro",
+   "gill-series/GillSeriesRail.astro",
+   "..."
+  ],
+  "does_not_touch": [
+   "GillSeriesMobileBar.astro (F1/F2)",
+   "GillAnalyticsStudy.astro (F3)",
+   "speedSlot.ts (F5)",
+   "article-quiz.js (F3 inline)",
+   "css/floating-cluster.css (F4 legacy badge block)"
+  ],
+  "block_witness": {
+   "ReaderIntegratedRailToggle readerDesktop line": "identical main vs 2622: readerDesktop = window.matchMedia('(min-width:1121px)'); // Owner-approved W57 series rail.",
+   "argon_first.css .gbs-rail-spdbadge blocks": "5 blocks md5-identical main vs 2622 (51a415a5e1 2abdf2d116 2f7b08a42e ba6c1c8965 d822c45a41)"
+  },
+  "disposition": "candidate preserves measured mechanisms; rows unchanged by draft; re-witness W57 panel surface if/when merged"
+ }
+}

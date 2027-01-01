@@ -22,6 +22,22 @@ ACTION_PATH = re.compile(
 DOCKER_DIGEST = re.compile(r"^docker://[^@\s]+@sha256:[0-9a-fA-F]{64}$")
 STRICT_HISTORY_COMMAND = "repository_history_forensic_audit.mjs --strict"
 FETCH_DEPTH = re.compile(r"(?m)^\s+fetch-depth:\s*['\"]?([^'\"\s#]+)")
+CLEAN_TREE_STEP = re.compile(
+    r"(?i)^verify (?:clean tracked tree|tracked tree(?: is)? unchanged)$"
+)
+
+
+class DuplicateJSONKeyError(ValueError):
+    """A duplicate member has parser-dependent meaning and is not trustworthy."""
+
+
+def reject_duplicate_json_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateJSONKeyError(f"duplicate JSON object key {key!r}")
+        result[key] = value
+    return result
 
 
 def verify_vendor(
@@ -29,10 +45,19 @@ def verify_vendor(
     manifest_path: Path = VENDOR_MANIFEST,
 ) -> list[str]:
     errors: list[str] = []
+    if manifest_path.is_symlink():
+        return [f"{manifest_path}: pinned vendor manifest must not be a symbolic link"]
+    if not manifest_path.is_file():
+        return [f"{manifest_path}: pinned vendor manifest must be a regular file"]
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        manifest = json.loads(
+            manifest_path.read_text(encoding="utf-8"),
+            object_pairs_hook=reject_duplicate_json_keys,
+        )
+    except (OSError, UnicodeError, json.JSONDecodeError, DuplicateJSONKeyError) as exc:
         return [f"{manifest_path}: cannot read vendor manifest: {exc}"]
+    if not isinstance(manifest, dict):
+        return [f"{manifest_path}: vendor manifest must be a JSON object"]
 
     if (
         manifest.get("package") != "PyYAML"
@@ -44,11 +69,14 @@ def verify_vendor(
     if not isinstance(expected, dict) or not expected:
         return errors + [f"{manifest_path}: files must be a non-empty mapping"]
 
-    actual_paths = {
-        path.relative_to(vendor_root).as_posix()
-        for path in vendor_root.rglob("*")
-        if path.is_file() and "__pycache__" not in path.parts
-    }
+    if vendor_root.is_symlink():
+        return errors + [f"{vendor_root}: pinned vendor root must not be a symbolic link"]
+    actual_paths: set[str] = set()
+    for path in vendor_root.rglob("*"):
+        if path.is_symlink():
+            errors.append(f"{path}: pinned vendor entries must not be symbolic links")
+        elif path.is_file() and "__pycache__" not in path.parts:
+            actual_paths.add(path.relative_to(vendor_root).as_posix())
     expected_paths = set(expected)
     for missing in sorted(expected_paths - actual_paths):
         errors.append(f"{vendor_root / missing}: pinned vendor file is missing")
@@ -123,6 +151,47 @@ def strict_history_checkout_error(text: str) -> str | None:
     )
 
 
+def clean_tree_step_errors(path: Path, root: MappingNode) -> list[str]:
+    """Ensure named tracked-tree guards detect staged as well as unstaged changes."""
+    errors: list[str] = []
+    jobs = [
+        value for key, value in root.value
+        if isinstance(key, ScalarNode) and key.value == "jobs"
+    ]
+    for jobs_node in jobs:
+        if not isinstance(jobs_node, MappingNode):
+            continue
+        for _job_name, job_node in jobs_node.value:
+            if not isinstance(job_node, MappingNode):
+                continue
+            for key, steps_node in job_node.value:
+                if not isinstance(key, ScalarNode) or key.value != "steps":
+                    continue
+                for step_node in getattr(steps_node, "value", []):
+                    if not isinstance(step_node, MappingNode):
+                        continue
+                    step_fields = {
+                        name.value: value
+                        for name, value in step_node.value
+                        if isinstance(name, ScalarNode)
+                    }
+                    name_node = step_fields.get("name")
+                    if (
+                        not isinstance(name_node, ScalarNode)
+                        or not CLEAN_TREE_STEP.fullmatch(name_node.value.strip())
+                    ):
+                        continue
+                    run_node = step_fields.get("run")
+                    if not isinstance(run_node, ScalarNode) or not re.search(
+                        r"(?m)^\s*git diff HEAD --exit-code\s*$", run_node.value,
+                    ):
+                        errors.append(
+                            f"{location(path, step_node)}: tracked-tree guard must run "
+                            "`git diff HEAD --exit-code` so staged tracked changes fail too"
+                        )
+    return errors
+
+
 def inspect_node(path: Path, node: object, errors: list[str]) -> None:
     if isinstance(node, MappingNode):
         seen: dict[str, object] = {}
@@ -183,6 +252,7 @@ def check_workflow_file(path: Path) -> list[str]:
         errors.append(f"{location(path, jobs_values[0])}: jobs must be a non-empty mapping")
 
     inspect_node(path, root, errors)
+    errors.extend(clean_tree_step_errors(path, root))
     history_problem = strict_history_checkout_error(text)
     if history_problem:
         errors.append(f"{path}: {history_problem}")

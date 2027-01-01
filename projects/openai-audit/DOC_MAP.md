@@ -18,3 +18,5 @@
 - [Public community contributions](PUBLIC_COMMUNITY.md): verified author post and external reports.
 
 - [Image generation research](IMAGE_GENERATION_RESEARCH.md): recovered TheLegendaryPoet evidence and existing mitigation protocols.
+
+- [OA-017](OA-017-ATLAS.md) · Карты. Потеря визуального требования при продолжении долгой задачи и пределы технических тестов.

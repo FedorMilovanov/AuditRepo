@@ -1,0 +1,242 @@
+{
+  "repoAnchor": "475e575d387399f5a846abfe44b98f1610378f2d",
+  "sharedMapEngine": {
+    "file": "karty/_engine/map-engine.js",
+    "cancelsFlyToOnResize": true,
+    "declutterOnly2PosesMirror": true,
+    "resizeBlockLines": [
+      {
+        "line": 1873,
+        "text": "      scaleResizeObserver = new ResizeObserver(() => {"
+      },
+      {
+        "line": 1874,
+        "text": "        const rect=canvas.getBoundingClientRect();"
+      },
+      {
+        "line": 1875,
+        "text": "        if(!(rect.width>1&&rect.height>1))return;"
+      },
+      {
+        "line": 1876,
+        "text": "        const nextHeight=view.w*rect.height/rect.width;"
+      },
+      {
+        "line": 1877,
+        "text": "        if(Math.abs(nextHeight-view.h)>0.01){"
+      },
+      {
+        "line": 1878,
+        "text": "          // Keep the map centre and zoom on resize; an old animation target"
+      },
+      {
+        "line": 1879,
+        "text": "          // belongs to the previous aspect ratio and must not overwrite it."
+      },
+      {
+        "line": 1880,
+        "text": "          cancelAnimationFrame(rafId);"
+      },
+      {
+        "line": 1881,
+        "text": "          view=clampViewAround(view.x+view.w/2,view.y+view.h/2,view.w);"
+      },
+      {
+        "line": 1882,
+        "text": "        }"
+      },
+      {
+        "line": 1883,
+        "text": "        applyViewBox();"
+      },
+      {
+        "line": 1884,
+        "text": "      });"
+      },
+      {
+        "line": 1885,
+        "text": "      scaleResizeObserver.observe(canvas);"
+      },
+      {
+        "line": 1886,
+        "text": "    }"
+      },
+      {
+        "line": 1887,
+        "text": ""
+      },
+      {
+        "line": 1888,
+        "text": "    // Panel backdrop. It is purely a dimming layer: it must stay inert so a"
+      }
+    ]
+  },
+  "mapsCount": 11,
+  "maps": [
+    {
+      "map": "avraam",
+      "status": "live-interactive",
+      "placesCount": 22,
+      "closePairsUnder50WorldPx": 12,
+      "minPairDistWorldPx": 18,
+      "hasMobileViewportInit": true,
+      "hasCoordSystem": true,
+      "saHybrid": {
+        "placed": 22,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 9
+      }
+    },
+    {
+      "map": "early-church",
+      "status": "holding-page",
+      "placesCount": 11,
+      "closePairsUnder50WorldPx": 8,
+      "minPairDistWorldPx": 0,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 11,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 2
+      }
+    },
+    {
+      "map": "ishod",
+      "status": "live-interactive",
+      "placesCount": 11,
+      "closePairsUnder50WorldPx": 2,
+      "minPairDistWorldPx": 42.4,
+      "hasMobileViewportInit": true,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 11,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0
+      }
+    },
+    {
+      "map": "maccabim",
+      "status": "holding-page",
+      "placesCount": 12,
+      "closePairsUnder50WorldPx": 15,
+      "minPairDistWorldPx": 5.7,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 12,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 3
+      }
+    },
+    {
+      "map": "melachim",
+      "status": "holding-page",
+      "placesCount": 17,
+      "closePairsUnder50WorldPx": 31,
+      "minPairDistWorldPx": 5.1,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 17,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 6
+      }
+    },
+    {
+      "map": "nachalo",
+      "status": "no-astro-page",
+      "placesCount": 9,
+      "closePairsUnder50WorldPx": 3,
+      "minPairDistWorldPx": 21.1,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 9,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0
+      }
+    },
+    {
+      "map": "pavel",
+      "status": "holding-page",
+      "placesCount": 10,
+      "closePairsUnder50WorldPx": 0,
+      "minPairDistWorldPx": null,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 10,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 1
+      }
+    },
+    {
+      "map": "revelation",
+      "status": "holding-page",
+      "placesCount": 7,
+      "closePairsUnder50WorldPx": 4,
+      "minPairDistWorldPx": 32.9,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 7,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 0
+      }
+    },
+    {
+      "map": "shoftim",
+      "status": "holding-page",
+      "placesCount": 12,
+      "closePairsUnder50WorldPx": 17,
+      "minPairDistWorldPx": 8.1,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 12,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 3
+      }
+    },
+    {
+      "map": "shvatim",
+      "status": "holding-page",
+      "placesCount": 18,
+      "closePairsUnder50WorldPx": 26,
+      "minPairDistWorldPx": 11.3,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 18,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 5
+      }
+    },
+    {
+      "map": "yeshua",
+      "status": "holding-page",
+      "placesCount": 15,
+      "closePairsUnder50WorldPx": 48,
+      "minPairDistWorldPx": 0,
+      "hasMobileViewportInit": false,
+      "hasCoordSystem": false,
+      "saHybrid": {
+        "placed": 15,
+        "unresolved": 0,
+        "overlaps": 0,
+        "leaders": 4
+      }
+    }
+  ]
+}

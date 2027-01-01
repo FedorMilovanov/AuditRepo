@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 2,
+ "agent": "HEB arena-084415e4 (Nazariy)",
+ "wave": 38,
+ "productAnchor": "6bc57ac44278699898bb8bca739a5b6462beefb1",
+ "method": "separate per-engine harness invocations (single-process dual-launch breaks Chromium under playwright-core 1.62.1 — root-caused wave-36, reproduced 3x). Chromium: playwright-core 1.62.1 + sparticuz Chromium 158.0.8127.0 (CHROMIUM_BIN=/tmp/chromium, NSS source-build libs). WebKit: bundled playwright 1.65.2 + repo-pinned WebKit 27.2 launcher.sh; CHROMIUM_BIN=/nonexistent-w38 forces the in-harness Chromium launch to fail caught (recorded in receipt engines.chromium.error) so only WebKit runs. WebKit split F1-F3 / F4-F5 receipts (wave-36 pattern).",
+ "exitCodes": {
+  "chromium": 1,
+  "webkit-a": 1,
+  "webkit-b": 1,
+  "note": "1 = F3 kak leg counted-errored (studyHostPresent=false by design) and F4 control predicate false by design; identical expected shape to wave-36. No engine crashed after wave-38 F5 settle patch."
+ },
+ "chromium": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F2": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F3": {
+   "legsRecorded": 4,
+   "legsErrored": 1,
+   "reproducedIn": 3,
+   "allReproduced": false
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "webkit": {
+  "F1": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F2": {
+   "legsRecorded": 4,
+   "legsErrored": 0,
+   "reproducedIn": 4,
+   "allReproduced": true
+  },
+  "F3": {
+   "legsRecorded": 4,
+   "legsErrored": 1,
+   "reproducedIn": 3,
+   "allReproduced": false
+  },
+  "F4": {
+   "legsRecorded": 10,
+   "legsErrored": 0,
+   "reproducedIn": 6,
+   "allReproduced": false
+  },
+  "F5": {
+   "legsRecorded": 2,
+   "legsErrored": 0,
+   "reproducedIn": 2,
+   "allReproduced": true
+  }
+ },
+ "headerLabelProbe": {
+  "chromium": "8/8 PASS",
+  "webkit": "8/8 PASS",
+  "note": "375/390/401/430 x light/dark; ink «Аналитика» inside trigger, no speed overlap, hits owned by trigger, tap opens no rail. Geometry identical to wave-37 @07709720."
+ },
+ "combinedReading": "F1 4/4, F2 4/4, F3 3/4 (kak premise), F4 paper 6/6 reproducedIn of 10 legs (controls measure, predicate false by design), F5 2/2 — on BOTH engines at 6bc57ac4. Same shape as wave-36 @4c46b169 and wave-37 probes @07709720.",
+ "firstWebkitAttempt": "combined F1-F5 WebKit run crashed at f5 line 458 (badge null after ArrowRight body-drop unmount) exit 2, JSON legs F1-F4 recorded, no verdict — superseded by split a/b receipts after settle patch; crashed-run frames were not packaged (split runs re-captured every finding).",
+ "harnessPatch": "reader-findings-repro.mjs F5 Shift+Tab loop: re-wait .reader-mobile-speed-badge (8s, caught) + null-safe focus, wave-38 comment. Verdict logic untouched."
+}

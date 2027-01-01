@@ -15,3 +15,7 @@
 
 ## Additional historical findings OA-009–016
 See [Historical product feedback](HISTORICAL_PRODUCT_FEEDBACK.md) for eight additional distinct observations from five support threads. No current defect admission.
+
+## [OA-017](OA-017-ATLAS.md) · 2027-01-01 · Карты и соответствие образцу
+
+Карта прошла функциональные проверки, но потеряла детальный рельеф эталона. Ошибка конкретного результата подтверждена сравнением. Обращение отправлено. Серверная причина и размер расхода не установлены.

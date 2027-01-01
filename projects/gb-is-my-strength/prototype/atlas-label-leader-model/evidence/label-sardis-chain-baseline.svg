@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1193 453.0 197.02999999999997 97.0" width="788.1199999999999" height="388.0">
+<rect x="1193" y="453.0" width="197.02999999999997" height="97.0" fill="#fbf7ec"/>
+<text x="1196" y="463.0" font-family="Georgia,serif" font-size="4" fill="#4a3520">baseline (l/r + one shift) — sardis-chain — overlaps: 0</text>
+<circle cx="1213" cy="490" r="1.2" fill="#8a3520"/>
+<rect x="1221.0" y="483.0" width="64.4" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="1253.2" y="491.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Сардис</text>
+<circle cx="1244" cy="501" r="1.2" fill="#8a3520"/>
+<rect x="1252.0" y="506.0" width="118.0" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="1311.0" y="514.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Филадельфия</text>
+</svg>

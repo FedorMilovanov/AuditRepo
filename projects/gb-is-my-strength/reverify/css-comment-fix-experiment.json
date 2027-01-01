@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "experiment": "r30 comment-aware CSS validator candidate isolation",
+  "source": {
+    "product_repo": "FedorMilovanov/gb-is-my-strength",
+    "product_main": "475e575d387399f5a846abfe44b98f1610378f2d",
+    "validator_sha256": "a134d0d8006208b63613da22467d462f26ef51e85b5c3f46c304968d875e7d46",
+    "contract_test_sha256": "8511820bff7f90d9345468c84dd6f7bdc19fc7d1eadd00dc00363dc053d49161",
+    "baselines_sha256": "ee7f097502e80467d34a955d73e474d3a9c964b1873cb8f0b205868181c56d11",
+    "product_mutated": false
+  },
+  "commands": {
+    "project": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
+    "single_roots": [
+      "node scripts/css-layer-validator.js css/site.css --single",
+      "node scripts/css-layer-validator.js css/home.css --single",
+      "node scripts/css-layer-validator.js css/floating-cluster.css --single"
+    ],
+    "contract": "node scripts/css-layer-baselines-contract-test.js",
+    "reproducer": "PYTHONDONTWRITEBYTECODE=1 python3 <packaged-reproducer> --product-root <isolated-candidate> --source-sha 475e575d387399f5a846abfe44b98f1610378f2d --output <result.json>"
+  },
+  "candidates": {
+    "v1": {
+      "transformations": [
+        {
+          "file": "scripts/css-layer-validator.js",
+          "change": "Read CSS through stripCssComments before all downstream raw-CSS checks."
+        }
+      ],
+      "reproduction": {
+        "control": {
+          "exit": 0,
+          "layered_pct": "19.0",
+          "important": "197"
+        },
+        "diluted": {
+          "exit": 0,
+          "layered_pct": "18.5"
+        },
+        "diluted_plus_inert_comment": {
+          "exit": 0,
+          "layered_pct": "18.5"
+        },
+        "inverse_exits": {
+          "inert_fake_layer_comment": 0,
+          "inert_important_comment": 0
+        },
+        "contract_test": {
+          "exit": 1,
+          "stdout": ""
+        },
+        "comment_stripped_files_equal": true
+      }
+    },
+    "v2": {
+      "transformations": [
+        {
+          "file": "scripts/css-layer-validator.js",
+          "change": "v1 normalization."
+        },
+        {
+          "file": "scripts/css-layer-baselines-contract-test.js",
+          "change": "Make the fixture !important counter comment-aware; use site floor 18.6 in the real-root and dilution witnesses."
+        },
+        {
+          "file": "data/css-cascade-baselines.json",
+          "change": "Simulate css/site.css layeredFloorPct 18.0 -> 18.6 in the isolated candidate only."
+        }
+      ],
+      "reproduction": {
+        "control": {
+          "exit": 0,
+          "layered_pct": "19.0",
+          "important": "197"
+        },
+        "diluted": {
+          "exit": 1,
+          "layered_pct": "18.5"
+        },
+        "diluted_plus_inert_comment": {
+          "exit": 1,
+          "layered_pct": "18.5"
+        },
+        "inverse_exits": {
+          "inert_fake_layer_comment": 0,
+          "inert_important_comment": 0
+        },
+        "contract_test": {
+          "exit": 0,
+          "stdout": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)"
+        },
+        "comment_stripped_files_equal": true
+      }
+    },
+    "v3": {
+      "transformations": [
+        {
+          "file": "scripts/css-layer-validator.js",
+          "change": "v2 plus replace each removed comment with one space instead of an empty string."
+        }
+      ],
+      "reproduction": {
+        "control": {
+          "exit": 0,
+          "layered_pct": "19.0",
+          "important": "197"
+        },
+        "diluted": {
+          "exit": 1,
+          "layered_pct": "18.5"
+        },
+        "diluted_plus_inert_comment": {
+          "exit": 1,
+          "layered_pct": "18.5"
+        },
+        "inverse_exits": {
+          "inert_fake_layer_comment": 0,
+          "inert_important_comment": 0
+        },
+        "contract_test": {
+          "exit": 0,
+          "stdout": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)"
+        },
+        "comment_stripped_files_equal": true
+      }
+    },
+    "v4": {
+      "transformations": [
+        {
+          "file": "scripts/css-layer-validator.js",
+          "change": "v3 baseline/test simulation plus a quote- and escape-aware comment scanner; string contents are preserved and removed comments become one space."
+        },
+        {
+          "file": "scripts/css-layer-baselines-contract-test.js",
+          "change": "Same comment-aware counter and 18.6 site-floor simulation as v2."
+        },
+        {
+          "file": "data/css-cascade-baselines.json",
+          "change": "Same isolated 18.0 -> 18.6 site-floor simulation as v2; not applied to Product."
+        }
+      ],
+      "reproduction": {
+        "control": {
+          "exit": 0,
+          "layered_pct": "19.0",
+          "important": "197"
+        },
+        "diluted": {
+          "exit": 1,
+          "layered_pct": "18.5"
+        },
+        "diluted_plus_inert_comment": {
+          "exit": 1,
+          "layered_pct": "18.5"
+        },
+        "inverse_exits": {
+          "inert_fake_layer_comment": 0,
+          "inert_important_comment": 0
+        },
+        "contract_test": {
+          "exit": 0,
+          "stdout": "PASS css layer baselines contract test (15 groups, incl. priority and discovery negative witnesses)"
+        },
+        "comment_stripped_files_equal": true
+      }
+    }
+  },
+  "real_root_metrics": {
+    "v1": {
+      "site": {
+        "layered_pct": "19.0",
+        "important": "197",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/site.css --single"
+      },
+      "home": {
+        "layered_pct": "36.2",
+        "important": "52",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/home.css --single"
+      },
+      "floating_cluster": {
+        "layered_pct": "10.1",
+        "important": "518",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/floating-cluster.css --single"
+      }
+    },
+    "v2": {
+      "site": {
+        "layered_pct": "19.0",
+        "important": "197",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/site.css --single"
+      },
+      "home": {
+        "layered_pct": "36.2",
+        "important": "52",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/home.css --single"
+      },
+      "floating_cluster": {
+        "layered_pct": "10.1",
+        "important": "518",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/floating-cluster.css --single"
+      }
+    },
+    "v3": {
+      "site": {
+        "layered_pct": "19.0",
+        "important": "197",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/site.css --single"
+      },
+      "home": {
+        "layered_pct": "36.2",
+        "important": "52",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/home.css --single"
+      },
+      "floating_cluster": {
+        "layered_pct": "10.1",
+        "important": "518",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/floating-cluster.css --single"
+      }
+    },
+    "v4": {
+      "site": {
+        "layered_pct": "19.0",
+        "important": "197",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/site.css --single"
+      },
+      "home": {
+        "layered_pct": "36.2",
+        "important": "52",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/home.css --single"
+      },
+      "floating_cluster": {
+        "layered_pct": "10.1",
+        "important": "518",
+        "passed": true,
+        "exit": 0,
+        "command": "node scripts/css-layer-validator.js css/floating-cluster.css --single"
+      }
+    }
+  },
+  "v4_project_fanout": {
+    "command": "node scripts/css-layer-validator.js css/site.css --ceiling=200",
+    "exit": 0
+  },
+  "additional_witnesses": {
+    "original_and_v2": {
+      "original": {
+        "comment_braces.css": {
+          "exit": 1,
+          "important": "1",
+          "layered": "41.4",
+          "errors": [
+            "Unbalanced brace at position 59: closing brace without opening",
+            "@layer fake used but not declared in order (at pos 63)",
+            "VALIDATION FAILED — 2 error(s)"
+          ]
+        },
+        "comment_important.css": {
+          "exit": 1,
+          "important": "1",
+          "layered": "36.6",
+          "errors": [
+            "!important count 1 exceeds ceiling 0",
+            "VALIDATION FAILED — 1 error(s)"
+          ]
+        },
+        "actual_important.css": {
+          "exit": 1,
+          "important": "1",
+          "layered": "39.1",
+          "errors": [
+            "!important count 1 exceeds ceiling 0",
+            "VALIDATION FAILED — 1 error(s)"
+          ]
+        },
+        "token_boundary.css": {
+          "exit": 0,
+          "important": "0",
+          "layered": "31.8",
+          "errors": []
+        }
+      },
+      "candidate_v2": {
+        "comment_braces.css": {
+          "exit": 0,
+          "important": "0",
+          "layered": "44.2",
+          "errors": []
+        },
+        "comment_important.css": {
+          "exit": 0,
+          "important": "0",
+          "layered": "44.2",
+          "errors": []
+        },
+        "actual_important.css": {
+          "exit": 1,
+          "important": "1",
+          "layered": "39.1",
+          "errors": [
+            "!important count 1 exceeds ceiling 0",
+            "VALIDATION FAILED — 1 error(s)"
+          ]
+        },
+        "token_boundary.css": {
+          "exit": 1,
+          "important": "0",
+          "layered": "69.4",
+          "errors": [
+            "@layer fake used but not declared in order (at pos 56)",
+            "@layer other used but not declared in order (at pos 70)",
+            "VALIDATION FAILED — 2 error(s)"
+          ]
+        }
+      }
+    },
+    "v3": {
+      "comment_braces.css": {
+        "exit": 0,
+        "important": "0",
+        "errors": []
+      },
+      "comment_important.css": {
+        "exit": 0,
+        "important": "0",
+        "errors": []
+      },
+      "actual_important.css": {
+        "exit": 1,
+        "important": "1",
+        "errors": [
+          "!important count 1 exceeds ceiling 0",
+          "VALIDATION FAILED — 1 error(s)"
+        ]
+      },
+      "token_boundary.css": {
+        "exit": 0,
+        "important": "0",
+        "errors": []
+      }
+    },
+    "v4": {
+      "comment_braces.css": {
+        "exit": 0,
+        "layered": "43.6",
+        "important": "0",
+        "errors": []
+      },
+      "comment_important.css": {
+        "exit": 0,
+        "layered": "43.6",
+        "important": "0",
+        "errors": []
+      },
+      "actual_important.css": {
+        "exit": 1,
+        "layered": "39.1",
+        "important": "1",
+        "errors": [
+          "!important count 1 exceeds ceiling 0",
+          "VALIDATION FAILED — 1 error(s)"
+        ]
+      },
+      "token_boundary.css": {
+        "exit": 0,
+        "layered": "39.1",
+        "important": "0",
+        "errors": []
+      },
+      "css-comment-string-witness.css": {
+        "exit": 1,
+        "layered": "2.7",
+        "important": "0",
+        "errors": [
+          "Layered coverage 2.7% is under the ratchet floor 40% (governed by data/css-cascade-baselines.json; raising the floor is welcome, lowering it is a reviewed baseline edit)",
+          "VALIDATION FAILED — 1 error(s)"
+        ]
+      }
+    },
+    "string_probe_floor_40": {
+      "command": "node scripts/css-layer-validator.js <string-witness.css> --single --floor=40 --ceiling=1000",
+      "original": {
+        "exit": 1,
+        "layered": "2.7",
+        "errors": [
+          "Layered coverage 2.7% is under the ratchet floor 40% (governed by data/css-cascade-baselines.json; raising the floor is welcome, lowering it is a reviewed baseline edit)",
+          "VALIDATION FAILED — 1 error(s)"
+        ]
+      },
+      "v3": {
+        "exit": 0,
+        "layered": "44.2",
+        "errors": []
+      },
+      "v4": {
+        "exit": 1,
+        "layered_pct": "2.7",
+        "interpretation": "The quote-aware scanner preserves the string and retains the original below-floor result."
+      },
+      "fixture_construction": "@layer reset, base; @layer reset { .a { color: red; } } .b { content: \"/*\" + (\"x\" repeated 1200 times) + \"*/\"; }"
+    },
+    "command_note": "Fixture contents are defined in the accompanying reverify report; commands use the isolated candidate working directory.",
+    "unclosed_comment_probe": {
+      "command": "node scripts/css-layer-validator.js <unclosed-comment.css> --single --floor=0 --ceiling=1000",
+      "fixture": "Valid reset declaration/block followed by /* unclosed comment and a balanced-looking .b rule body.",
+      "original": {
+        "exit": 0,
+        "errors": [],
+        "layered": "35.4"
+      },
+      "v4": {
+        "exit": 0,
+        "errors": [],
+        "layered": "35.4"
+      },
+      "interpretation": "Both exit 0; unclosed-comment detection remains an open parser requirement."
+    }
+  },
+  "v4_strip_function": {
+    "before": "function stripCssComments(cssText) {\n  return cssText.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '');\n}",
+    "after": "function stripCssComments(cssText) {\n  let result = '';\n  let quote = null;\n  for (let i = 0; i < cssText.length; i++) {\n    const ch = cssText[i];\n    if (quote !== null) {\n      result += ch;\n      if (ch === '\\\\' && i + 1 < cssText.length) result += cssText[++i];\n      else if (ch === quote) quote = null;\n      continue;\n    }\n    if (ch === '\\\"' || ch === \"'\") {\n      quote = ch;\n      result += ch;\n      continue;\n    }\n    if (ch === '/' && cssText[i + 1] === '*') {\n      const end = cssText.indexOf('*/', i + 2);\n      if (end === -1) return cssText;\n      result += ' ';\n      i = end + 1;\n      continue;\n    }\n    result += ch;\n  }\n  return result;\n}"
+  },
+  "candidate_sha256": {
+    "v4_validator": "eecd2027d03f3fd95908932dcc50cc91d8b79c14e9dc2756de47ff1e58b40d0c",
+    "v4_contract_test": "4e92e4960c50d3d8e7ef185553622d6abb765f8f675da716c8ec95da8dc6c4a6",
+    "v4_baselines": "ba6db744721742abe7925a537bbd69c702cc99461c5459b93b52a4804aa86f33"
+  },
+  "disposition": {
+    "original_defect": "Confirmed and still present in the read-only Product source.",
+    "v1": "Rejected: diluted negative no longer fails and the original contract test fails.",
+    "v2": "Passes existing witnesses only after baseline/test simulation, but empty stripping has a token-boundary false-RED probe.",
+    "v3": "Passes the initial probes but introduces a string-content false-PASS probe.",
+    "v4": "Promising isolated candidate for the selected comment/priority/string witnesses; not approved. The unclosed-comment probe also exits 0 in v4 and must be fixed, alongside parser review, baseline-owner review and independent acceptance."
+  },
+  "limitations": [
+    "Synthetic source-gate and temporary-copy experiments only; no browser, build, live-site, visual or production acceptance.",
+    "The 18.6 site floor is a simulation of a baseline migration, not an owner-approved baseline change.",
+    "The scanner is an experiment, not a complete CSS tokenizer; unclosed comments, escapes, url tokens and parser edge cases need dedicated review.",
+    "All candidate runs are same-agent reproducibility, not independent-reviewer acceptance.",
+    "No Product file or shared MASTER matrix was edited."
+  ]
+}

@@ -1,0 +1,26 @@
+--- a/karty/_engine/map-engine.js
++++ b/karty/_engine/map-engine.js
+@@ -1874,10 +1874,23 @@
+         const rect=canvas.getBoundingClientRect();
+         if(!(rect.width>1&&rect.height>1))return;
+         const nextHeight=view.w*rect.height/rect.width;
+         if(Math.abs(nextHeight-view.h)>0.01){
+-          // Keep the map centre and zoom on resize; an old animation target
+-          // belongs to the previous aspect ratio and must not overwrite it.
+-          cancelAnimationFrame(rafId);
+-          view=clampViewAround(view.x+view.w/2,view.y+view.h/2,view.w);
++          // Retarget any active flyTo animation to the new container aspect
++          // instead of aborting mobile story transitions mid-flight.
++          if (typeof activeAnim === 'object' && activeAnim !== null) {
++            const targetCx = activeAnim.toCx ?? (view.x + view.w / 2);
++            const targetCy = activeAnim.toCy ?? (view.y + view.h / 2);
++            const targetW = activeAnim.toW ?? view.w;
++            activeAnim.startView = clampViewAround(view.x + view.w / 2, view.y + view.h / 2, view.w);
++            activeAnim.endView = clampViewAround(targetCx, targetCy, targetW);
++            view = { ...activeAnim.startView };
++          } else {
++            view=clampViewAround(view.x+view.w/2,view.y+view.h/2,view.w);
++          }
+         }
+         applyViewBox();
+       });

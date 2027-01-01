@@ -1,0 +1,125 @@
+{
+ "anchor": "475e575d387399f5a846abfe44b98f1610378f2d",
+ "compare_base": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "checks": [
+  {
+   "finding": "F2",
+   "check": "fixed-bottom-bar block (absolute bottom:6px, padding drives rendered height)",
+   "selector": "[data-gill-v16] .mobile-bottom-bar{",
+   "file_475e": "css/floating-cluster.css",
+   "line_475e": 1456,
+   "block_md5_475e": "25e43ee2037d59fc6e50f46461ff968c",
+   "file_8c68656e4": "css/floating-cluster.css",
+   "line_8c68656e4": 1456,
+   "block_md5_8c68656e4": "25e43ee2037d59fc6e50f46461ff968c",
+   "block_identical": true
+  },
+  {
+   "finding": "F4",
+   "check": "legacy paper badge typography block",
+   "selector": ".gb-floater .gbs-rail-spdbadge {",
+   "file_475e": "css/floating-cluster.css",
+   "line_475e": 4972,
+   "block_md5_475e": "2e1f837a632f3df91309c30687d6dea2",
+   "file_8c68656e4": "css/floating-cluster.css",
+   "line_8c68656e4": 4972,
+   "block_md5_8c68656e4": "2e1f837a632f3df91309c30687d6dea2",
+   "block_identical": true
+  },
+  {
+   "finding": "F1",
+   "check": "rail mask fade (clipped-scroll affordance)",
+   "selector": "-webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 10px),transparent 100%);",
+   "file_475e": "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+   "line_475e": 620,
+   "block_md5_475e": "e61f970615c6fc02a2049cd34a206365",
+   "file_8c68656e4": "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+   "line_8c68656e4": 602,
+   "block_md5_8c68656e4": "e61f970615c6fc02a2049cd34a206365",
+   "block_identical": true
+  },
+  {
+   "finding": "HEADER-LABEL",
+   "check": "optical-alignment clamp (fix presence)",
+   "selector": "const lastCentre = bounds.right",
+   "file_475e": "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+   "line_475e": 312,
+   "block_md5_475e": "87ede071f224dbbfc5f189e4ac56e595",
+   "file_8c68656e4": "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+   "line_8c68656e4": 309,
+   "block_md5_8c68656e4": "87ede071f224dbbfc5f189e4ac56e595",
+   "block_identical": true
+  },
+  {
+   "finding": "SPEED-BADGE-DARK",
+   "check": "dark pulse keyframes gbEmberBreathDark absent from source tree",
+   "grep": "gbEmberBreathDark",
+   "hits_475e": 0
+  },
+  {
+   "finding": "F4/SPEED-BADGE",
+   "check": "built dist CSS artifact witness",
+   "dist_files": {
+    "legacy_800_8px": [
+     "ReaderSettings.BpDXxQGL.css",
+     "index.CwEFPj5S.css"
+    ],
+    "lining_nums": [
+     "SeriesReaderChrome.DglxEMiF.css",
+     "g3EditorialMedia.TIDH2teo.css",
+     "graphics.Dkje42R_.css",
+     "index.DWKa_aph.css"
+    ]
+   }
+  }
+ ],
+ "generatedAt": "2026-12-28",
+ "agent": "arena-084415e4",
+ "method": "W2 source witness + W3 built-dist artifact witness. No browser runtime in this sandbox (see recovery_log); mechanisms compared block-wise (md5) and blob-wise (git blob sha via API) between Product 8c68656e4 (audit anchor) and 475e575d (current main).",
+ "blob_identity": [
+  {
+   "file": "src/components/article-pilots/gill-series/GillAnalyticsStudy.astro",
+   "identical": true
+  },
+  {
+   "file": "src/components/article-pilots/_shared/speedSlot.ts",
+   "identical": true
+  },
+  {
+   "file": "src/runtime/reader-controls-a11y.js",
+   "identical": true
+  },
+  {
+   "file": "src/runtime/article-quiz.js",
+   "identical": true
+  }
+ ],
+ "compare_8c68656e4_to_475e575d": {
+  "ahead_commits": 166,
+  "changed_files": 122,
+  "reader_mechanism_files_changed": [
+   "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+   "css/floating-cluster.css",
+   "js/floating-cluster-controller.js",
+   "src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro",
+   "research/reader-w57-pilot/assets/reader_argon_first.css",
+   "research/reader-w57-pilot/assets/reader_universal_preview.js"
+  ],
+  "reader_mechanism_files_unchanged": [
+   "GillAnalyticsStudy.astro",
+   "speedSlot.ts",
+   "reader-controls-a11y.js",
+   "article-quiz.js"
+  ]
+ },
+ "recovery_log": [
+  "system browser/NSS search over /usr,/opt,/home,full-fs bounded: none present",
+  "npm @sparticuz/chromium 158.0.1 and 153.0.0: binary extracts to /tmp/chromium but ldd shows libnspr4/libnss3/libnssutil3 missing; playwright-core launch fails (target closed)",
+  "@sparticuz older tarballs (100.0.1 pack probe): no bundled .so",
+  "CDN reachability: storage.googleapis.com, playwright.azureedge.net, cdn.playwright.dev, objects.githubusercontent.com all connection-fail (000) from sandbox",
+  "apt cache: no .deb present; PyPI nss]==3.8.5 wheel: pure-python stub, no .so",
+  "NSS 3.115 + NSPR 4.35 built from codeload tarballs in /tmp: NSPR built+installed OK; NSS legacy coreconf fails (rules.mk multiple target patterns, GNU make 4.3); NSS gyp build via build.sh fails to propagate nspr_include_dir into ninja rules (plarena.h not found) across three invocation shapes; manual gyp missing build.sh define set (enable_sslkeylogfile undefined). No libnss3.so produced. Recovery stopped at timebox; runtime legs remain pending for a sandbox with system NSS or reachable browser CDN."
+ ],
+ "node_for_build": "v22.23.4 via npm `node` package (sandbox node 22.22.3 fails Astro contract >=22.23.4); build: npm run strangler:build:production-like rc=0",
+ "dispositions_summary": "No row closed. F1/F2/F3/F4/F5 mechanisms persist at source (byte-identical blocks/files). SPEED-BADGE-DARK pulse absent at source (fixed by merge). HEADER-LABEL clamp present. W57 >=1121 logic present. All runtime legs pending."
+}
